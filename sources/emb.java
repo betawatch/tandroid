@@ -1,116 +1,246 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.TextUtils;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class emb {
-    public final int a;
-    public final em1 b;
-    public final hvb c;
-    public final u89 d;
-    public TL_account.TL_birthday e;
-    public asb f;
-    public asb[] g;
-    public asb[] h;
-    public boolean i;
-    public asb j;
-    public final RectF k = new RectF();
-    public final Paint l = new Paint(1);
-    public final u51 m;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class emb implements ia4 {
+    public final jmb a;
+    public final or4 b;
+    public final ArrayList c;
+    public p9c f;
+    public ka4 g;
+    public ut5 h;
+    public int i;
+    public byte j;
+    public long[] k;
+    public long l;
+    public byte[] e = dkc.b;
+    public final r48 d = new r48();
 
-    public emb(int i, em1 em1Var, hvb hvbVar) {
-        this.a = i;
-        this.b = em1Var;
-        this.c = hvbVar;
-        u89 u89Var = new u89(R.raw.cake, pl.M(66.0f), pl.M(66.0f), true, null);
-        this.d = u89Var;
-        u89Var.D(false);
-        this.m = new u51(em1Var);
+    public emb(jmb jmbVar, or4 or4Var) {
+        or4 or4Var2;
+        this.a = jmbVar;
+        if (or4Var != null) {
+            nr4 a = or4Var.a();
+            a.s = al7.n("application/x-media3-cues");
+            a.k = or4Var.t;
+            a.T = jmbVar.u();
+            or4Var2 = new or4(a);
+        } else {
+            or4Var2 = null;
+        }
+        this.b = or4Var2;
+        this.c = new ArrayList();
+        this.j = (byte) 0;
+        this.k = dkc.c;
+        this.l = -9223372036854775807L;
     }
 
-    public final void a(Canvas canvas) {
-        int M = pl.M(66.0f);
-        em1 em1Var = this.b;
-        int width = (em1Var.getWidth() - M) / 2;
-        int M2 = pl.M(13.0f) + M;
-        u89 u89Var = this.d;
-        u89Var.setBounds(width, pl.M(13.0f), width + M, M2);
-        u89Var.draw(canvas);
-        this.f.c((em1Var.getWidth() - this.f.j()) / 2.0f, pl.M(19.0f) + M, 1.0f, -1, canvas);
-        int h = (int) (this.f.h() + pl.M(19.0f) + M + pl.M(17.0f));
-        int i = 0;
-        for (int i2 = 0; i2 < this.g.length; i2++) {
-            i = (int) (Math.max(this.g[i2].j(), this.h[i2].j()) + pl.M(9.0f) + pl.M(9.0f) + i);
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x0078, code lost:
+    
+        if (r19.i != r13) goto L32;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x007d, code lost:
+    
+        if (r1 == (-1)) goto L71;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x007f, code lost:
+    
+        r3 = r19.l;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:53:0x0083, code lost:
+    
+        if (r3 == (-9223372036854775807L)) goto L36;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:54:0x0085, code lost:
+    
+        r1 = new imb(r3, true);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:55:0x008d, code lost:
+    
+        r17 = r1;
+        r1 = new java.util.concurrent.atomic.AtomicLong(-9223372036854775807L);
+        r19.a.s(r19.e, 0, r19.i, r17, new b7a(r19, r1, (byte) 8));
+        java.util.Collections.sort(r8);
+        r19.k = new long[r8.size()];
+        r3 = r21;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:57:0x00ba, code lost:
+    
+        if (r3 >= r8.size()) goto L75;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:58:0x00bc, code lost:
+    
+        r19.k[r3] = ((dmb) r8.get(r3)).a;
+        r3 = r3 + 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:61:0x00d1, code lost:
+    
+        if (r1.get() == (-9223372036854775807L)) goto L46;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:62:0x00d3, code lost:
+    
+        r3 = r19.f;
+        r3.getClass();
+        r3.d(r1.get());
+        r3 = r19.h;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:63:0x00e1, code lost:
+    
+        if (r3 == null) goto L46;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:64:0x00e3, code lost:
+    
+        r3.c = r1.get();
+        r1 = r19.g;
+        r1.getClass();
+        r1.l0(r19.h);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:65:0x00f3, code lost:
+    
+        r19.e = dkc.b;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:66:0x00f7, code lost:
+    
+        r19.j = 4;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:68:0x008b, code lost:
+    
+        r1 = imb.c;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:69:0x00fa, code lost:
+    
+        r0 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:71:0x0101, code lost:
+    
+        throw u48.a("SubtitleParser failed.", r0);
+     */
+    @Override // ia4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int b(ja4 ja4Var, z21 z21Var) {
+        int i;
+        byte b = this.j;
+        u4f.p((b == 0 || b == 5) ? false : true);
+        byte b2 = this.j;
+        if (b2 == 1) {
+            int b3 = ((hd3) ja4Var).c != -1 ? oye.b(((hd3) ja4Var).c) : 1024;
+            if (b3 > this.e.length) {
+                this.e = new byte[b3];
+            }
+            this.i = 0;
+            this.j = (byte) 2;
+            b2 = 2;
         }
-        int width2 = (em1Var.getWidth() - i) / 2;
-        int i3 = 0;
-        while (i3 < this.g.length) {
-            float max = Math.max(this.g[i3].j(), this.h[i3].j()) + pl.M(9.0f) + pl.M(9.0f);
-            float f = width2;
-            float f2 = (max / 2.0f) + f;
-            int i4 = (int) (f + max);
-            asb asbVar = this.g[i3];
-            asbVar.c(f2 - (asbVar.j() / 2.0f), h, 0.75f, -1, canvas);
-            asb asbVar2 = this.h[i3];
-            asbVar2.c(f2 - (asbVar2.j() / 2.0f), pl.M(16.0f) + h, 1.0f, -1, canvas);
-            i3++;
-            width2 = i4;
+        ArrayList arrayList = this.c;
+        if (b2 == 2) {
+            byte[] bArr = this.e;
+            if (bArr.length == this.i) {
+                bArr = Arrays.copyOf(bArr, bArr.length + 1024);
+                this.e = bArr;
+            }
+            int i2 = this.i;
+            hd3 hd3Var = (hd3) ja4Var;
+            int read = hd3Var.read(bArr, i2, bArr.length - i2);
+            if (read != -1) {
+                this.i += read;
+            }
+            long j = hd3Var.c;
+            if (j != -1) {
+                i = 0;
+            } else {
+                i = 0;
+            }
+        } else {
+            i = 0;
         }
-        if (this.i) {
-            int M3 = pl.M(38.0f) + h;
-            canvas.save();
-            float j = this.j.j() + pl.M(26.0f);
-            float M4 = pl.M(30.0f);
-            float f3 = M3;
-            RectF rectF = this.k;
-            rectF.set((em1Var.getWidth() - j) / 2.0f, f3, (em1Var.getWidth() + j) / 2.0f, f3 + M4);
-            float a = this.m.a(0.1f);
-            canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-            float f4 = M4 / 2.0f;
-            canvas.drawRoundRect(rectF, f4, f4, this.l);
-            this.j.c(pl.M(13.0f) + rectF.left, rectF.centerY(), 1.0f, -1, canvas);
-            canvas.restore();
+        if (this.j == 3) {
+            if (((hd3) ja4Var).k(((hd3) ja4Var).c != -1 ? oye.b(((hd3) ja4Var).c) : 1024) == -1) {
+                long j2 = this.l;
+                for (int f = j2 == -9223372036854775807L ? i : dkc.f(this.k, j2, true); f < arrayList.size(); f++) {
+                    g((dmb) arrayList.get(f));
+                }
+                this.j = (byte) 4;
+            }
+        }
+        if (this.j == 4) {
+            return -1;
+        }
+        return i;
+    }
+
+    @Override // ia4
+    public final boolean c(ja4 ja4Var) {
+        return true;
+    }
+
+    @Override // ia4
+    public final void d(long j, long j2) {
+        byte b = this.j;
+        byte b2 = 1;
+        u4f.p((b == 0 || b == 5) ? false : true);
+        this.l = j2;
+        byte b3 = this.j;
+        if (b3 == 2) {
+            this.j = (byte) 1;
+        } else {
+            b2 = b3;
+        }
+        if (b2 == 4) {
+            this.j = (byte) 3;
         }
     }
 
-    public final void b() {
-        rj.l(this.b.getContext(), ag6.M0(2131751629, null), ag6.M0(2131751628, null), this.e, new pw9(this, (byte) 18), null, true, false, this.c).W0();
+    @Override // ia4
+    public final List e() {
+        ws5 ws5Var = ys5.b;
+        return ig9.e;
     }
 
-    public final void c(e97 e97Var) {
-        TLRPC.TL_messageActionSuggestBirthday tL_messageActionSuggestBirthday = (TLRPC.TL_messageActionSuggestBirthday) e97Var.k.action;
-        this.e = tL_messageActionSuggestBirthday.birthday;
-        asb asbVar = new asb(TextUtils.concat(e97Var.v, ":"), 13.0f, null);
-        asbVar.l(6);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        asbVar.a();
-        asbVar.o(pl.M(174.0f) - pl.M(32.0f));
-        this.f = asbVar;
-        int i = (tL_messageActionSuggestBirthday.birthday.flags & 1) != 0 ? 3 : 2;
-        asb[] asbVarArr = new asb[i];
-        this.g = asbVarArr;
-        this.h = new asb[i];
-        asbVarArr[0] = new asb(ag6.M0(2131751631, null), 11.0f, null);
-        this.h[0] = new asb(String.valueOf(tL_messageActionSuggestBirthday.birthday.day), 11.0f, pl.o());
-        this.g[1] = new asb(ag6.M0(2131751630, null), 11.0f, null);
-        asb[] asbVarArr2 = this.h;
-        int i2 = tL_messageActionSuggestBirthday.birthday.month - 1;
-        asbVarArr2[1] = new asb((i2 < 0 || i2 >= 12) ? String.valueOf(i2) : ag6.M0(new int[]{2131748832, 2131750786, 2131748426, 2131754158, 2131748405, 2131748810, 2131748812, 2131753880, 2131745237, 2131747504, 2131747509, 2131751562}[i2], null), 11.0f, pl.o());
-        if ((tL_messageActionSuggestBirthday.birthday.flags & 1) != 0) {
-            this.g[2] = new asb(ag6.M0(2131751626, null), 11.0f, null);
-            this.h[2] = new asb(String.valueOf(tL_messageActionSuggestBirthday.birthday.year), 11.0f, pl.o());
+    @Override // ia4
+    public final void f(ka4 ka4Var) {
+        u4f.p(this.j == 0);
+        this.g = ka4Var;
+        p9c a0 = ka4Var.a0(0, 3);
+        this.f = a0;
+        or4 or4Var = this.b;
+        if (or4Var != null) {
+            a0.g(or4Var);
+            ka4Var.B();
+            ut5 ut5Var = new ut5(-9223372036854775807L, new long[]{0}, new long[]{0});
+            this.h = ut5Var;
+            ka4Var.l0(ut5Var);
         }
-        this.i = !e97Var.P3();
-        hvb hvbVar = this.c;
-        this.l.setColor(lvb.p1(0.12f, hvbVar != null ? hvbVar.b() : lvb.I.o() ? -1 : -16777216));
-        this.j = new asb(ag6.M0(2131743989, null), 14.0f, pl.o());
+        this.j = (byte) 1;
+    }
+
+    public final void g(dmb dmbVar) {
+        this.f.getClass();
+        byte[] bArr = dmbVar.b;
+        int length = bArr.length;
+        int length2 = bArr.length;
+        r48 r48Var = this.d;
+        r48Var.L(length2, bArr);
+        this.f.e(length, r48Var);
+        this.f.a(dmbVar.a, 1, length, 0, null);
+    }
+
+    @Override // ia4
+    public final void release() {
+        if (this.j == 5) {
+            return;
+        }
+        this.a.reset();
+        this.j = (byte) 5;
+    }
+
+    @Override // ia4
+    public final ia4 a() {
+        return this;
     }
 }

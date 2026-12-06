@@ -1,6 +1,94 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public interface ry2 {
+    boolean A(TLRPC.Document document);
+
+    void B(TLRPC.Document document);
+
+    String D(boolean z);
+
+    void E(CharSequence charSequence, String str, yy1 yy1Var);
+
+    void G(TLRPC.Document document);
+
+    boolean H();
+
+    sy5 I(ViewGroup viewGroup);
+
+    void J(oea oeaVar);
+
+    void K(Object obj, Object obj2);
+
+    boolean M();
+
+    void N();
+
+    void P();
+
+    void Q(TLRPC.InputStickerSet inputStickerSet, boolean z);
+
+    boolean R(TLRPC.Document document);
+
+    void S(String str);
+
+    Boolean T(TLRPC.Document document);
+
+    boolean U();
+
+    long a();
+
+    boolean b();
+
+    boolean c();
+
+    TLRPC.TL_messageMediaPoll d();
+
+    boolean e(TLRPC.Document document);
+
+    boolean f();
+
+    TLRPC.PollAnswer g();
+
+    boolean h();
+
+    boolean i();
+
+    boolean j(int i);
+
+    void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2);
+
+    void l(String str);
+
+    void m(TLRPC.Document document);
+
+    boolean n();
+
+    void o(TLRPC.Document document);
+
+    void p();
+
+    void q();
+
+    void r(TLRPC.Document document);
+
+    void s(TLRPC.StickerSet stickerSet, String str);
+
+    boolean t();
+
+    void u(Object obj, Object obj2, boolean z, int i, int i2);
+
+    void v(String str);
+
+    k97 w();
+
+    boolean x();
+
+    void y(TLRPC.Document document);
+
+    boolean z();
 }

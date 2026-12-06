@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class gte implements gx7 {
-    public static final gte a = new gte();
+import java.io.Serializable;
 
-    static {
-        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public abstract class gte {
+    public static String a(byte[] bArr) {
+        StringBuilder sb = new StringBuilder(bArr.length << 1);
+        for (byte b : bArr) {
+            sb.append(String.format("%02x", Byte.valueOf(b)));
+        }
+        return sb.toString();
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    /* JADX WARN: Multi-variable type inference failed */
+    public static long[] b(Serializable serializable) {
+        if (!(serializable instanceof int[])) {
+            if (serializable instanceof long[]) {
+                return (long[]) serializable;
+            }
+            return null;
         }
-        throw null;
+        int[] iArr = (int[]) serializable;
+        long[] jArr = new long[iArr.length];
+        for (int i = 0; i < iArr.length; i++) {
+            jArr[i] = iArr[i];
+        }
+        return jArr;
     }
 }

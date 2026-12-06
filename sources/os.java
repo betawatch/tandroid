@@ -1,94 +1,79 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.ViewGroup;
+import android.net.Uri;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class os extends la {
-    public final /* synthetic */ ps d;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class os extends c4 {
+    public static final Parcelable.Creator<os> CREATOR = new mtd(27);
+    public final String a;
+    public final String b;
+    public final ArrayList c;
+    public final String d;
+    public final Uri e;
+    public final String f;
+    public final String h;
+    public final Boolean n;
+    public final Boolean r;
 
-    public os(ps psVar) {
-        this.d = psVar;
+    public os(String str, String str2, ArrayList arrayList, String str3, Uri uri, String str4, String str5, Boolean bool, Boolean bool2) {
+        this.a = str;
+        this.b = str2;
+        this.c = arrayList;
+        this.d = str3;
+        this.e = uri;
+        this.f = str4;
+        this.h = str5;
+        this.n = bool;
+        this.r = bool2;
     }
 
-    @Override // sd9
-    public final boolean D(ue9 ue9Var) {
-        int i = ue9Var.f;
-        return (i == 2 || i == 0) ? false : true;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof os)) {
+            return false;
+        }
+        os osVar = (os) obj;
+        return we1.d(this.a, osVar.a) && we1.d(this.b, osVar.b) && we1.d(this.c, osVar.c) && we1.d(this.d, osVar.d) && we1.d(this.e, osVar.e) && we1.d(this.f, osVar.f) && we1.d(this.h, osVar.h);
     }
 
-    @Override // yd9
-    public final int b() {
-        return this.d.h.size();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f});
     }
 
-    @Override // yd9
-    public final int d(int i) {
-        ArrayList arrayList = this.d.h;
-        if (i < 0 || i >= arrayList.size()) {
-            return 0;
-        }
-        return ((ns) arrayList.get(i)).a;
+    public final String toString() {
+        ArrayList arrayList = this.c;
+        int size = arrayList == null ? 0 : arrayList.size();
+        String valueOf = String.valueOf(this.e);
+        StringBuilder l = pvb.l("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
+        l.append(size);
+        l.append(", senderAppIdentifier: ");
+        l.append(this.d);
+        l.append(", senderAppLaunchUrl: ");
+        ez6.u(l, valueOf, ", iconUrl: ", this.f, ", type: ");
+        l.append(this.h);
+        return l.toString();
     }
 
-    @Override // yd9
-    public final void t(ue9 ue9Var, int i) {
-        boolean z;
-        if (i < 0 || i >= this.d.h.size()) {
-            return;
-        }
-        ns nsVar = (ns) this.d.h.get(i);
-        int i2 = i + 1;
-        int i3 = 0;
-        boolean z2 = i2 < this.d.h.size() && ((ns) this.d.h.get(i2)).a == nsVar.a;
-        int i4 = ue9Var.f;
-        if (i4 == 0) {
-            ((pj5) ue9Var.a).setText(nsVar.c);
-            return;
-        }
-        if (i4 == 2) {
-            tsb tsbVar = (tsb) ue9Var.a;
-            if (TextUtils.isEmpty(nsVar.c)) {
-                tsbVar.setFixedSize(12);
-                tsbVar.setText(null);
-                return;
-            } else {
-                tsbVar.setFixedSize(0);
-                tsbVar.setText(nsVar.c);
-                return;
-            }
-        }
-        if (i4 == 1) {
-            hsb hsbVar = (hsb) ue9Var.a;
-            byte b = nsVar.d;
-            if (b == 1) {
-                z = this.d.d.keep_archived_unmuted;
-                hsbVar.setCheckBoxIcon(0);
-            } else if (b == 4) {
-                z = this.d.d.keep_archived_folders;
-                hsbVar.setCheckBoxIcon(0);
-            } else {
-                if (b != 7) {
-                    return;
-                }
-                ps psVar = this.d;
-                boolean z3 = psVar.d.archive_and_mute_new_noncontact_peers;
-                if (!psVar.getUserConfig().p() && !this.d.getMessagesController().n4.W0.f) {
-                    i3 = R.drawable.permission_locked;
-                }
-                hsbVar.setCheckBoxIcon(i3);
-                z = z3;
-            }
-            hsbVar.f(nsVar.c, z, z2);
-        }
-    }
-
-    @Override // yd9
-    public final ue9 x(ViewGroup viewGroup, int i) {
-        ps psVar = this.d;
-        return new dd9(i == 0 ? new pj5(psVar.getParentActivity()) : i == 1 ? new hsb(psVar.getParentActivity()) : new tsb(psVar.getParentActivity()));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 2, this.a);
+        u6f.l(parcel, 3, this.b);
+        u6f.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
+        u6f.l(parcel, 6, this.d);
+        u6f.k(parcel, 7, this.e, i);
+        u6f.l(parcel, 8, this.f);
+        u6f.l(parcel, 9, this.h);
+        u6f.a(parcel, 10, this.n);
+        u6f.a(parcel, 11, this.r);
+        u6f.s(parcel, r);
     }
 }

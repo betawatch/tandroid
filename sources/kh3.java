@@ -1,34 +1,68 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class kh3 extends ReplacementSpan {
-    public final int a;
+public final class kh3 extends jeb {
+    public final /* synthetic */ sh3 S;
 
-    public kh3(int i) {
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kh3(sh3 sh3Var) {
+        super(null, false);
+        this.S = sh3Var;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt == null) {
-            fontMetricsInt = paint.getFontMetricsInt();
-        }
-        if (fontMetricsInt != null) {
-            int i3 = 1 - (fontMetricsInt.descent - fontMetricsInt.ascent);
-            fontMetricsInt.descent = i3;
-            fontMetricsInt.bottom = i3;
-            fontMetricsInt.ascent = -1;
-            fontMetricsInt.top = -1;
-        }
-        return this.a;
+    @Override // jeb
+    public final boolean c(TLRPC.Chat chat, TLRPC.User user) {
+        return (((chat == null || chat.linked_community_id == 0) && (user == null || user.linked_community_id == 0)) || this.S.O0) ? false : true;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    @Override // jeb
+    public final boolean d(long j) {
+        sh3 sh3Var = this.S;
+        xl3 xl3Var = sh3Var.D4;
+        if (xl3Var == null || sh3Var.O0) {
+            return false;
+        }
+        int i = sh3Var.F0;
+        if (j > 0) {
+            TLRPC.User X1 = qh7.s1(i).X1(Long.valueOf(j));
+            if (X1 == null || X1.linked_community_id == 0) {
+                return false;
+            }
+            xl3Var.showDialog(new sq2(xl3Var, X1.linked_community_id));
+            return true;
+        }
+        TLRPC.Chat M0 = qh7.s1(i).M0(Long.valueOf(-j));
+        if (M0 == null || M0.linked_community_id == 0) {
+            return false;
+        }
+        xl3Var.showDialog(new sq2(xl3Var, M0.linked_community_id));
+        return true;
+    }
+
+    @Override // jeb
+    public final void e() {
+        sh3 sh3Var = this.S;
+        oh3 oh3Var = sh3Var.d0;
+        if (oh3Var == null) {
+            return;
+        }
+        oh3Var.v(sh3Var);
+    }
+
+    @Override // jeb
+    public final void f(long j) {
+        sh3 sh3Var = this.S;
+        oh3 oh3Var = sh3Var.d0;
+        if (oh3Var == null) {
+            return;
+        }
+        if (sh3Var.J0 != 0) {
+            oh3Var.s();
+        } else {
+            oh3Var.k(sh3Var);
+        }
     }
 }

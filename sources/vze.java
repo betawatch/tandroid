@@ -1,27 +1,95 @@
 // default package
 
+import android.content.Context;
 import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+import java.util.ArrayDeque;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class vze extends c4 {
-    public static final Parcelable.Creator<vze> CREATOR = new oue((byte) 17);
-    public Bundle a;
-    public ab4[] b;
-    public int c;
-    public uu2 d;
+public final /* synthetic */ class vze implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ okf b;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.b(parcel, 1, this.a);
-        q6f.o(parcel, 2, this.b, i);
-        int i2 = this.c;
-        q6f.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        q6f.k(parcel, 4, this.d, i);
-        q6f.s(parcel, r);
+    public /* synthetic */ vze(okf okfVar, byte b) {
+        this.a = b;
+        this.b = okfVar;
+    }
+
+    private final void a() {
+        while (true) {
+            okf okfVar = this.b;
+            synchronized (okfVar) {
+                if (okfVar.a != 2) {
+                    return;
+                }
+                ArrayDeque arrayDeque = okfVar.d;
+                if (arrayDeque.isEmpty()) {
+                    okfVar.d();
+                    return;
+                }
+                gof gofVar = (gof) arrayDeque.poll();
+                SparseArray sparseArray = okfVar.e;
+                int i = gofVar.a;
+                sparseArray.put(i, gofVar);
+                ((ScheduledExecutorService) okfVar.f.c).schedule(new dw4((Object) okfVar, (Object) gofVar, (byte) 22), 30L, TimeUnit.SECONDS);
+                if (Log.isLoggable("MessengerIpcClient", 3)) {
+                    Log.d("MessengerIpcClient", "Sending ".concat(String.valueOf(gofVar)));
+                }
+                ktf ktfVar = okfVar.f;
+                Messenger messenger = okfVar.b;
+                byte b = gofVar.c;
+                Message obtain = Message.obtain();
+                obtain.what = b;
+                obtain.arg1 = i;
+                obtain.replyTo = messenger;
+                Bundle bundle = new Bundle();
+                bundle.putBoolean("oneWay", gofVar.a());
+                bundle.putString("pkg", ((Context) ktfVar.b).getPackageName());
+                bundle.putBundle("data", gofVar.d);
+                obtain.setData(bundle);
+                try {
+                    bec becVar = okfVar.c;
+                    Messenger messenger2 = (Messenger) becVar.b;
+                    if (messenger2 != null) {
+                        messenger2.send(obtain);
+                    } else {
+                        l0e l0eVar = (l0e) becVar.c;
+                        if (l0eVar == null) {
+                            throw new IllegalStateException("Both messengers are null");
+                        }
+                        l0eVar.a.send(obtain);
+                    }
+                } catch (RemoteException e) {
+                    okfVar.b(e.getMessage());
+                }
+            }
+        }
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                okf okfVar = this.b;
+                synchronized (okfVar) {
+                    if (okfVar.a == 1) {
+                        okfVar.b("Timed out while binding");
+                    }
+                }
+                return;
+            case 1:
+                a();
+                return;
+            default:
+                this.b.b("Service disconnected");
+                return;
+        }
     }
 }

@@ -1,30 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.text.TextUtils;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class h2d extends FrameLayout {
-    public final /* synthetic */ j2d a;
+public final /* synthetic */ class h2d implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m2d b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h2d(j2d j2dVar, Context context) {
-        super(context);
-        this.a = j2dVar;
+    public /* synthetic */ h2d(m2d m2dVar, byte b) {
+        this.a = b;
+        this.b = m2dVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(-getLeft(), -getTop());
-        z1d z1dVar = this.a.j;
-        z1dVar.c(canvas);
-        canvas.restore();
-        super.dispatchDraw(canvas);
-        if (z1dVar.d()) {
-            postInvalidateOnAnimation();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        m2d m2dVar = this.b;
+        switch (b) {
+            case 0:
+                if (m2dVar.y != null) {
+                    ul.v1(m2dVar.O);
+                    m2dVar.m0(m2dVar.y, null);
+                    break;
+                }
+                break;
+            case 1:
+                if (m2dVar.y != null) {
+                    ul.v1(m2dVar.O);
+                    m2dVar.m0(m2dVar.y, null);
+                    break;
+                }
+                break;
+            case 2:
+                ClipboardManager clipboardManager = (ClipboardManager) m2dVar.getParentActivity().getSystemService("clipboard");
+                if (clipboardManager != null && clipboardManager.hasPrimaryClip()) {
+                    ClipData primaryClip = clipboardManager.getPrimaryClip();
+                    if (primaryClip != null && primaryClip.getItemCount() != 0) {
+                        CharSequence coerceToText = primaryClip.getItemAt(0).coerceToText(m2dVar.getParentActivity());
+                        if (!TextUtils.isEmpty(coerceToText)) {
+                            m2dVar.O.setText(coerceToText.toString().trim());
+                            n7 n7Var = m2dVar.O;
+                            n7Var.setSelection(n7Var.length());
+                            break;
+                        } else {
+                            m2dVar.T = false;
+                            m2dVar.p0(true);
+                            break;
+                        }
+                    } else {
+                        m2dVar.T = false;
+                        m2dVar.p0(true);
+                        break;
+                    }
+                } else {
+                    m2dVar.T = false;
+                    m2dVar.p0(true);
+                    break;
+                }
+                break;
+            default:
+                m2dVar.i0();
+                break;
         }
     }
 }

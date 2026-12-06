@@ -1,61 +1,38 @@
 // default package
 
 import android.app.Activity;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.text.TextUtils;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class l4a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p4a b;
-    public final /* synthetic */ Activity c;
-    public final /* synthetic */ qd d;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class l4a extends rm3 {
+    public final /* synthetic */ xl3 g0;
+    public final /* synthetic */ el3 h0;
 
-    public /* synthetic */ l4a(p4a p4aVar, Activity activity, qd qdVar, byte b) {
-        this.a = b;
-        this.b = p4aVar;
-        this.c = activity;
-        this.d = qdVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l4a(el3 el3Var, ce9 ce9Var, Activity activity, int i, int i2, xl3 xl3Var) {
+        super(ce9Var, activity, i, i2);
+        this.h0 = el3Var;
+        this.g0 = xl3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qd qdVar = this.d;
-        Activity activity = this.c;
-        p4a p4aVar = this.b;
-        switch (b) {
-            case 0:
-                p4aVar.n = false;
-                if (!activity.isFinishing()) {
-                    try {
-                        qdVar.dismiss();
-                        break;
-                    } catch (Exception e) {
-                        ef4.g(e, true);
-                        return;
-                    }
-                }
-                break;
-            default:
-                if (!activity.isFinishing()) {
-                    p4aVar.n = false;
-                    try {
-                        qdVar.dismiss();
-                    } catch (Exception e2) {
-                        ef4.g(e2, true);
-                    }
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-                    String M0 = ag6.M0(R.string.AppName, null);
-                    qd qdVar2 = alertDialog$Builder.a;
-                    qdVar2.S = M0;
-                    qdVar2.U = ag6.M0(2131751707, null);
-                    alertDialog$Builder.j(ag6.M0(2131747505, null), null);
-                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
-                    break;
-                }
-                break;
+    @Override // hhc
+    public final void O(boolean z) {
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        ArrayList arrayList3;
+        ArrayList arrayList4;
+        super.O(z);
+        d4a d4aVar = this.h0.j0;
+        d4aVar.e(this.Z || this.a0 || (arrayList = this.S) == null || !arrayList.isEmpty() || (arrayList2 = this.T) == null || !arrayList2.isEmpty() || (arrayList3 = this.V) == null || !arrayList3.isEmpty() || (arrayList4 = this.U) == null || !arrayList4.isEmpty(), z);
+        if (!TextUtils.isEmpty(this.e0)) {
+            d4aVar.d.setText(fg6.M0(2131747846, null));
+            d4aVar.e.setVisibility(8);
+        } else {
+            d4aVar.d.setText(fg6.M0(2131747910, null));
+            d4aVar.e.setVisibility(0);
+            d4aVar.e.setText(fg6.M0(2131747911, null));
         }
     }
 }

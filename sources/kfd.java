@@ -1,19 +1,20 @@
 // default package
 
-import com.google.android.gms.common.api.Scope;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class kfd {
-    public static final vv5 a;
-    public static final no b;
+public final class kfd {
+    public final oc6 a;
+    public final eb4[] b;
+    public final boolean c;
+    public final short d;
+    public final /* synthetic */ fg9 e;
 
-    static {
-        lo loVar = new lo();
-        vv5 vv5Var = new vv5((byte) 2);
-        a = vv5Var;
-        new Scope(1, "profile");
-        new Scope(1, "email");
-        b = new no("SignIn.API", vv5Var, loVar);
+    /* JADX WARN: Multi-variable type inference failed */
+    public kfd(fg9 fg9Var, oc6 oc6Var, eb4[] eb4VarArr, boolean z, int i) {
+        this.e = fg9Var;
+        this.a = oc6Var;
+        this.b = eb4VarArr;
+        this.c = z;
+        this.d = i;
     }
 }

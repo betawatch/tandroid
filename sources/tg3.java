@@ -1,6 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class tg3 {
+public final class tg3 {
+    public final isb a;
+    public final char b;
+    public final boolean c;
+    public final boolean d;
+    public tg3 e;
+    public tg3 f;
+    public int g = 1;
+    public int h = 1;
+
+    public tg3(isb isbVar, char c, boolean z, boolean z2, tg3 tg3Var) {
+        this.a = isbVar;
+        this.b = c;
+        this.c = z;
+        this.d = z2;
+        this.e = tg3Var;
+    }
 }

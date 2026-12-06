@@ -1,208 +1,71 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGL14;
-import android.opengl.EGLConfig;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLExt;
-import android.opengl.EGLSurface;
-import android.view.Surface;
-import org.webrtc.EglBase;
-import org.webrtc.EglBase14;
-import org.webrtc.c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class erc {
+    public static final erc k;
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final float f;
+    public final float[] g;
+    public final float h;
+    public final float i;
+    public final float j;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class erc implements EglBase14 {
-    public EGLContext a;
-    public EGLConfig b;
-    public EGLDisplay c;
-    public EGLSurface d;
-    public EGLSurface e;
-
-    public final void a() {
-        if (this.c == EGL14.EGL_NO_DISPLAY || this.a == EGL14.EGL_NO_CONTEXT || this.b == null) {
-            ol4.i("This object has been released");
+    static {
+        float c = (float) ((j13.c() * 63.66197723675813d) / 100.0d);
+        float[] fArr = j13.c;
+        float f = fArr[0];
+        float[][] fArr2 = j13.a;
+        float[] fArr3 = fArr2[0];
+        float f2 = fArr3[0] * f;
+        float f3 = fArr[1];
+        float f4 = (fArr3[1] * f3) + f2;
+        float f5 = fArr[2];
+        float f6 = (fArr3[2] * f5) + f4;
+        float[] fArr4 = fArr2[1];
+        float f7 = (fArr4[2] * f5) + (fArr4[1] * f3) + (fArr4[0] * f);
+        float[] fArr5 = fArr2[2];
+        float f8 = (f5 * fArr5[2]) + (f3 * fArr5[1]) + (f * fArr5[0]);
+        float B = pvb.B((float) Math.exp(((-c) - 42.0f) / 92.0f), 0.2777778f, 1.0f, 1.0f);
+        double d = B;
+        if (d > 1.0d) {
+            B = 1.0f;
+        } else if (d < 0.0d) {
+            B = 0.0f;
         }
+        float[] fArr6 = {(((100.0f / f6) * B) + 1.0f) - B, (((100.0f / f7) * B) + 1.0f) - B, (((100.0f / f8) * B) + 1.0f) - B};
+        float f9 = 1.0f / ((5.0f * c) + 1.0f);
+        float C = pvb.C(f9, f9, f9, f9);
+        float f10 = 1.0f - C;
+        float cbrt = (0.1f * f10 * f10 * ((float) Math.cbrt(c * 5.0d))) + (C * c);
+        float c2 = j13.c() / fArr[1];
+        double d2 = c2;
+        float sqrt = ((float) Math.sqrt(d2)) + 1.48f;
+        float pow = 0.725f / ((float) Math.pow(d2, 0.2d));
+        float[] fArr7 = {(float) Math.pow(((fArr6[0] * cbrt) * f6) / 100.0d, 0.42d), (float) Math.pow(((fArr6[1] * cbrt) * f7) / 100.0d, 0.42d), (float) Math.pow(((fArr6[2] * cbrt) * f8) / 100.0d, 0.42d)};
+        float f11 = fArr7[0];
+        float f12 = (f11 * 400.0f) / (f11 + 27.13f);
+        float f13 = fArr7[1];
+        float f14 = (f13 * 400.0f) / (f13 + 27.13f);
+        float f15 = fArr7[2];
+        float[] fArr8 = {f12, f14, (400.0f * f15) / (f15 + 27.13f)};
+        k = new erc(c2, pvb.z(fArr8[2], 0.05f, (fArr8[0] * 2.0f) + fArr8[1], pow), pow, pow, 0.69f, 1.0f, fArr6, cbrt, (float) Math.pow(cbrt, 0.25d), sqrt);
     }
 
-    public final void b(Object obj, boolean z) {
-        if (!(obj instanceof Surface) && !(obj instanceof SurfaceTexture)) {
-            xob.c("Input must be either a Surface or SurfaceTexture");
-            return;
-        }
-        a();
-        if ((z ? this.e : this.d) != EGL14.EGL_NO_SURFACE) {
-            ol4.i("Already has an EGLSurface");
-            return;
-        }
-        EGLSurface eglCreateWindowSurface = EGL14.eglCreateWindowSurface(this.c, this.b, obj, new int[]{12344}, 0);
-        if (eglCreateWindowSurface == EGL14.EGL_NO_SURFACE) {
-            ucc.j(Integer.toHexString(EGL14.eglGetError()), "Failed to create window surface: 0x");
-        } else if (z) {
-            this.e = eglCreateWindowSurface;
-        } else {
-            this.d = eglCreateWindowSurface;
-        }
-    }
-
-    public final void c(EGLSurface eGLSurface) {
-        a();
-        if (eGLSurface == EGL14.EGL_NO_SURFACE) {
-            ol4.i("No EGLSurface - can't make current");
-            return;
-        }
-        synchronized (EglBase.lock) {
-            if (!EGL14.eglMakeCurrent(this.c, eGLSurface, eGLSurface, this.a)) {
-                throw new RuntimeException("eglMakeCurrent failed: 0x" + Integer.toHexString(EGL14.eglGetError()));
-            }
-        }
-    }
-
-    @Override // org.webrtc.EglBase
-    public final void createDummyPbufferSurface() {
-        createPbufferSurface(1, 1);
-    }
-
-    @Override // org.webrtc.EglBase
-    public final void createPbufferSurface(int i, int i2) {
-        a();
-        if (this.d != EGL14.EGL_NO_SURFACE) {
-            ol4.i("Already has an EGLSurface");
-            return;
-        }
-        EGLSurface eglCreatePbufferSurface = EGL14.eglCreatePbufferSurface(this.c, this.b, new int[]{12375, i, 12374, i2, 12344}, 0);
-        this.d = eglCreatePbufferSurface;
-        if (eglCreatePbufferSurface != EGL14.EGL_NO_SURFACE) {
-            return;
-        }
-        StringBuilder o = zt2.o("Failed to create pixel buffer surface with size ", i, "x", i2, ": 0x");
-        o.append(Integer.toHexString(EGL14.eglGetError()));
-        throw new RuntimeException(o.toString());
-    }
-
-    @Override // org.webrtc.EglBase
-    public final void createSurface(Surface surface) {
-        b(surface, false);
-    }
-
-    public final void d(boolean z) {
-        if (z) {
-            EGLSurface eGLSurface = this.e;
-            if (eGLSurface != EGL14.EGL_NO_SURFACE) {
-                EGL14.eglDestroySurface(this.c, eGLSurface);
-                this.e = EGL14.EGL_NO_SURFACE;
-                return;
-            }
-            return;
-        }
-        EGLSurface eGLSurface2 = this.d;
-        if (eGLSurface2 != EGL14.EGL_NO_SURFACE) {
-            EGL14.eglDestroySurface(this.c, eGLSurface2);
-            this.d = EGL14.EGL_NO_SURFACE;
-        }
-    }
-
-    @Override // org.webrtc.EglBase
-    public final void detachCurrent() {
-        synchronized (EglBase.lock) {
-            EGLDisplay eGLDisplay = this.c;
-            EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
-            if (!EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL14.EGL_NO_CONTEXT)) {
-                throw new RuntimeException("eglDetachCurrent failed: 0x" + Integer.toHexString(EGL14.eglGetError()));
-            }
-        }
-    }
-
-    public final void e(boolean z) {
-        a();
-        EGLSurface eGLSurface = z ? this.e : this.d;
-        if (eGLSurface == EGL14.EGL_NO_SURFACE) {
-            ol4.i("No EGLSurface - can't swap buffers");
-        } else {
-            synchronized (EglBase.lock) {
-                EGL14.eglSwapBuffers(this.c, eGLSurface);
-            }
-        }
-    }
-
-    @Override // org.webrtc.EglBase
-    public final EglBase.Context getEglBaseContext() {
-        return new drc(this.a);
-    }
-
-    @Override // org.webrtc.EglBase
-    public final boolean hasSurface() {
-        return this.d != EGL14.EGL_NO_SURFACE;
-    }
-
-    @Override // org.webrtc.EglBase
-    public final void makeCurrent() {
-        c(this.d);
-    }
-
-    @Override // org.webrtc.EglBase
-    public final void release() {
-        a();
-        d(false);
-        d(true);
-        detachCurrent();
-        synchronized (EglBase.lock) {
-            EGL14.eglDestroyContext(this.c, this.a);
-        }
-        EGL14.eglReleaseThread();
-        EGL14.eglTerminate(this.c);
-        this.a = EGL14.EGL_NO_CONTEXT;
-        this.c = EGL14.EGL_NO_DISPLAY;
-        this.b = null;
-    }
-
-    @Override // org.webrtc.EglBase
-    public final void releaseSurface() {
-        d(false);
-    }
-
-    @Override // org.webrtc.EglBase
-    public final void setDetachSurfaceOnRelease(boolean z) {
-        int i = c.a;
-    }
-
-    @Override // org.webrtc.EglBase
-    public final int surfaceHeight() {
-        int[] iArr = new int[1];
-        EGL14.eglQuerySurface(this.c, this.d, 12374, iArr, 0);
-        return iArr[0];
-    }
-
-    @Override // org.webrtc.EglBase
-    public final int surfaceWidth() {
-        int[] iArr = new int[1];
-        EGL14.eglQuerySurface(this.c, this.d, 12375, iArr, 0);
-        return iArr[0];
-    }
-
-    @Override // org.webrtc.EglBase
-    public final void swapBuffers(long j) {
-        a();
-        EGLSurface eGLSurface = this.d;
-        if (eGLSurface == EGL14.EGL_NO_SURFACE) {
-            ol4.i("No EGLSurface - can't swap buffers");
-            return;
-        }
-        synchronized (EglBase.lock) {
-            EGLExt.eglPresentationTimeANDROID(this.c, eGLSurface, j);
-            EGL14.eglSwapBuffers(this.c, eGLSurface);
-        }
-    }
-
-    @Override // org.webrtc.EglBase
-    public final void createSurface(SurfaceTexture surfaceTexture) {
-        b(surfaceTexture, false);
-    }
-
-    @Override // org.webrtc.EglBase
-    public final void swapBuffers() {
-        e(false);
+    public erc(float f, float f2, float f3, float f4, float f5, float f6, float[] fArr, float f7, float f8, float f9) {
+        this.f = f;
+        this.a = f2;
+        this.b = f3;
+        this.c = f4;
+        this.d = f5;
+        this.e = f6;
+        this.g = fArr;
+        this.h = f7;
+        this.i = f8;
+        this.j = f9;
     }
 }

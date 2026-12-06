@@ -1,71 +1,54 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class u71 extends ka {
-    public final int c;
-    public String d;
-    public String e;
-    public int f;
-    public long g;
-    public int h;
-    public boolean i;
-    public boolean j;
+public final class u71 extends qy0 {
+    public static final /* synthetic */ int i1 = 0;
+    public final /* synthetic */ byte h1;
 
-    public u71(int i, String str) {
-        super(i, true);
-        this.c = -1;
-        this.d = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ u71(int i, nvb nvbVar, Context context, boolean z) {
+        super(i, nvbVar, context, z);
+        this.h1 = (byte) 2;
     }
 
-    public static u71 b(int i, long j, String str, int i2) {
-        u71 u71Var = new u71(11);
-        u71Var.f = i;
-        u71Var.d = str;
-        u71Var.g = j;
-        u71Var.h = i2;
-        u71Var.j = false;
-        return u71Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj == null || u71.class != obj.getClass()) {
+    @Override // qy0
+    public final boolean B() {
+        switch (this.h1) {
+            case 0:
                 return false;
-            }
-            u71 u71Var = (u71) obj;
-            int i = this.a;
-            if (i != u71Var.a) {
-                return false;
-            }
-            if (i != 9 && i != 10 && i != 8 && i != 4 && i != 2 && i != 0 && i != 13) {
-                if (i == 3) {
-                    return Objects.equals(this.d, u71Var.d);
-                }
-                if (i == 1) {
-                    return Objects.equals(this.e, u71Var.e);
-                }
-                if (i == 11) {
-                    if (this.f != u71Var.f || this.g != u71Var.g) {
-                        return false;
-                    }
-                } else if (i != 7 || this.c != u71Var.c) {
-                    return false;
-                }
-            }
+            default:
+                return super.B();
         }
-        return true;
     }
 
-    public u71(int i, int i2) {
-        super(7, true);
-        this.c = i;
+    @Override // qy0
+    public final void l0() {
+        switch (this.h1) {
+            case 2:
+                super.l0();
+                try {
+                    int w0 = svb.w0(svb.h5, this.H0);
+                    if (this.F0 != w0) {
+                        G(w0);
+                        break;
+                    }
+                } catch (Exception e) {
+                    if4.g(e, true);
+                    return;
+                }
+                break;
+            default:
+                super.l0();
+                break;
+        }
     }
 
-    public u71(int i) {
-        super(i, true);
-        this.c = -1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ u71(byte b, Context context, boolean z) {
+        super(context, z);
+        this.h1 = b;
     }
 }

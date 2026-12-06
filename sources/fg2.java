@@ -1,47 +1,35 @@
 // default package
 
-import java.util.concurrent.Executor;
+import android.widget.Toast;
+import java.util.ArrayList;
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fg2 implements Executor {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class fg2 implements ResultCallback {
+    public final /* synthetic */ vg2 a;
+    public final /* synthetic */ jg2 b;
 
-    public /* synthetic */ fg2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public fg2(jg2 jg2Var, vg2 vg2Var) {
+        this.b = jg2Var;
+        this.a = vg2Var;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((vq3) obj).b(runnable);
-                break;
-            case 1:
-                ((gob) obj).e(runnable);
-                break;
-            case 2:
-                ((q35) obj).post(runnable);
-                break;
-            case 3:
-                wjc.X(((g27) obj).l, runnable);
-                break;
-            case 4:
-                ((y27) obj).m0(runnable);
-                break;
-            case 5:
-                ((a47) obj).R(runnable);
-                break;
-            case 6:
-                ((jy9) obj).b.post(runnable);
-                break;
-            default:
-                ((wq3) obj).postRunnable(runnable);
-                break;
-        }
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onComplete(Object obj) {
+        ArrayList d = this.a.d(7);
+        jg2 jg2Var = this.b;
+        yt7.f(jg2Var.a).d(new cc2(this, d, (byte) 8));
+        jg2Var.Q1 = false;
+    }
+
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(TLRPC.TL_error tL_error) {
+        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
+    }
+
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(Throwable th) {
     }
 }

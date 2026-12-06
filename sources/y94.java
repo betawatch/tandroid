@@ -1,18 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class y94 {
-    public static final x94 a = new x94();
-    public static final x94 b;
-
-    static {
-        f39 f39Var = f39.c;
-        x94 x94Var = null;
-        try {
-            x94Var = (x94) Class.forName("androidx.datastore.preferences.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        b = x94Var;
-    }
+public abstract class y94 extends wg0 {
 }

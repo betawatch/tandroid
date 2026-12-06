@@ -1,43 +1,31 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
-import android.widget.ImageView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class a6b extends qfc {
-    public static final /* synthetic */ int b = 0;
+public final class a6b extends ClickableSpan {
+    public final /* synthetic */ qy0[] a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ boolean c;
 
-    static {
-        qfc.h(new a6b());
+    public a6b(qy0[] qy0VarArr, Context context, boolean z) {
+        this.a = qy0VarArr;
+        this.b = context;
+        this.c = z;
     }
 
-    @Override // qfc
-    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
-        b6b b6bVar = (b6b) view;
-        ImageView imageView = b6bVar.b;
-        vn vnVar = b6bVar.a;
-        int i = b6bVar.c;
-        int i2 = rfcVar.d;
-        boolean z2 = i == i2;
-        b6bVar.c = i2;
-        vnVar.c(rfcVar.m, z2, true);
-        lvb.u0(rfcVar.r ? lvb.o6 : lvb.G6);
-        jwb.U(vnVar, rfcVar.r ? lvb.o6 : lvb.G6, null);
-        jwb.s(imageView, rfcVar.r ? lvb.o6 : lvb.G6, null, PorterDuff.Mode.SRC_IN);
-        if (z2) {
-            imageView.animate().rotation(rfcVar.f ? 0.0f : 180.0f).setDuration(340L).setInterpolator(j63.h);
-        } else {
-            imageView.setRotation(rfcVar.f ? 0.0f : 180.0f);
-        }
-        b6bVar.d = z;
-        b6bVar.setWillNotDraw(!z);
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        q11.u(this.b, fg6.M0(this.c ? 2131744526 : 2131744523, null));
     }
 
-    @Override // qfc
-    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
-        return new b6b(context);
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

@@ -1,55 +1,23 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class wsd extends nrd implements Set, j$.util.Set {
-    public transient esd b;
+public final class wsd extends c4 {
+    public static final Parcelable.Creator<wsd> CREATOR = new pmd((byte) 27);
+    public final int a;
 
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    public wsd(int i) {
+        this.a = i;
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
-        }
-        return i;
-    }
-
-    @Override // nrd
-    public esd k() {
-        esd esdVar = this.b;
-        if (esdVar != null) {
-            return esdVar;
-        }
-        esd n = n();
-        this.b = n;
-        return n;
-    }
-
-    public esd n() {
-        Object[] array = toArray(nrd.a);
-        srd srdVar = esd.b;
-        return esd.o(array.length, array);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u6f.s(parcel, r);
     }
 }

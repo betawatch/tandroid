@@ -1,61 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
+import android.animation.ValueAnimator;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class zu5 extends dv5 {
-    public ImageReceiver a;
-    public float b;
-    public final /* synthetic */ r c;
+public final /* synthetic */ class zu5 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zu5(r rVar, Context context) {
-        super(context);
-        this.c = rVar;
-        setWillNotDraw(false);
+    public /* synthetic */ zu5(r rVar, byte b) {
+        this.a = b;
+        this.b = rVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        r rVar = this.c;
-        FrameLayout frameLayout = rVar.y;
-        bv9 bv9Var = rVar.x;
-        yu5 yu5Var = rVar.E;
-        super.dispatchDraw(canvas);
-        if (this.a == null) {
-            return;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        r rVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue() * rVar.getMeasuredHeight() * 0.5f;
+                rVar.z0 = floatValue;
+                rVar.w.setTranslationY(floatValue + rVar.y0);
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rVar.B0 = floatValue2;
+                jw9 jw9Var = rVar.Q;
+                if (jw9Var != null) {
+                    jw9Var.y(floatValue2);
+                    break;
+                }
+                break;
         }
-        float f = this.b;
-        if (f < 1.0f) {
-            this.b = Math.min(1.0f, f + 0.064f);
-            invalidate();
-        }
-        canvas.save();
-        canvas.translate(yu5Var.getLeft() + frameLayout.getLeft() + bv9Var.getLeft(), yu5Var.getTop() + frameLayout.getTop() + bv9Var.getTop());
-        if (this.a.N0 != yu5Var.getWidth()) {
-            float width = yu5Var.getWidth() / this.a.N0;
-            canvas.scale(width, width);
-        }
-        ImageReceiver imageReceiver = this.a;
-        canvas.translate(-imageReceiver.L0, -imageReceiver.M0);
-        float alpha = this.a.getAlpha();
-        this.a.setAlpha(this.b);
-        this.a.h(canvas, null);
-        this.a.setAlpha(alpha);
-        canvas.restore();
-    }
-
-    @Override // dv5
-    public final void setImageReceiver(ImageReceiver imageReceiver) {
-        if (this.a == null) {
-            this.b = 0.0f;
-        }
-        this.a = imageReceiver;
-        invalidate();
     }
 }

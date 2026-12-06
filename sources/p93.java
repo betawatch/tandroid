@@ -1,29 +1,57 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class p93 extends xy2 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public ef9 d;
-    public na3 e;
-    public /* synthetic */ Object f;
-    public final /* synthetic */ q93 h;
-    public int n;
+public final class p93 extends InputStream {
+    public final l93 a;
+    public final r93 b;
+    public boolean d = false;
+    public boolean e = false;
+    public final byte[] c = new byte[1];
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p93(q93 q93Var, xy2 xy2Var) {
-        super(xy2Var);
-        this.h = q93Var;
+    public p93(l93 l93Var, r93 r93Var) {
+        this.a = l93Var;
+        this.b = r93Var;
     }
 
-    @Override // og0
-    public final Object invokeSuspend(Object obj) {
-        this.f = obj;
-        this.n |= TLObject.FLAG_31;
-        return this.h.a(null, this);
+    @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        if (this.e) {
+            return;
+        }
+        this.a.close();
+        this.e = true;
+    }
+
+    @Override // java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        u4f.p(!this.e);
+        boolean z = this.d;
+        l93 l93Var = this.a;
+        if (!z) {
+            l93Var.open(this.b);
+            this.d = true;
+        }
+        int read = l93Var.read(bArr, i, i2);
+        if (read == -1) {
+            return -1;
+        }
+        return read;
+    }
+
+    @Override // java.io.InputStream
+    public final int read(byte[] bArr) {
+        return read(bArr, 0, bArr.length);
+    }
+
+    @Override // java.io.InputStream
+    public final int read() {
+        byte[] bArr = this.c;
+        if (read(bArr, 0, bArr.length) == -1) {
+            return -1;
+        }
+        return bArr[0] & 255;
     }
 }

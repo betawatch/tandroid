@@ -1,18 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class y6e implements gx7 {
+public final class y6e implements nx7 {
     public static final y6e a = new y6e();
-    public static final ud4 b = new ud4("identifyLanguageConfidenceThreshold", a10.n(wub.p(ild.class, new akd(1))));
-    public static final ud4 c = new ud4("identifyAllLanguagesConfidenceThreshold", a10.n(wub.p(ild.class, new akd(2))));
-    public static final ud4 d = new ud4("confidenceThreshold", a10.n(wub.p(ild.class, new akd(3))));
 
-    @Override // p54
-    public final void a(Object obj, Object obj2) {
-        hx7 hx7Var = (hx7) obj2;
-        hx7Var.a(b, null);
-        hx7Var.a(c, null);
-        hx7Var.a(d, ((jte) obj).a);
+    static {
+        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override // t54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

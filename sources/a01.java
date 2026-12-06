@@ -1,55 +1,50 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class a01 implements yz0 {
+    public final r48 a;
+    public final int b;
+    public final int c;
+    public int d;
+    public short e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class a01 extends n5a {
-    public final /* synthetic */ byte n0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a01(Context context, dxb dxbVar) {
-        super(dxbVar, context, false);
-        this.n0 = (byte) 3;
+    public a01(pm7 pm7Var) {
+        r48 r48Var = pm7Var.e;
+        this.a = r48Var;
+        r48Var.N(12);
+        this.c = r48Var.E() & yt7.d4;
+        this.b = r48Var.E();
     }
 
-    @Override // n5a, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.n0) {
-            case 0:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                break;
-            case 1:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                break;
-            case 2:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                break;
-            default:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                break;
+    @Override // yz0
+    public final int a() {
+        return -1;
+    }
+
+    @Override // yz0
+    public final int b() {
+        return this.b;
+    }
+
+    /* JADX WARN: Type inference failed for: r0v4, types: [int, short] */
+    @Override // yz0
+    public final int c() {
+        r48 r48Var = this.a;
+        int i = this.c;
+        if (i == 8) {
+            return r48Var.A();
         }
-        return d(motionEvent);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ a01(Context context, boolean z, hvb hvbVar, byte b) {
-        super(hvbVar, context, z);
-        this.n0 = b;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ a01(Context context) {
-        super(context);
-        this.n0 = (byte) 1;
+        if (i == 16) {
+            return r48Var.H();
+        }
+        int i2 = this.d;
+        this.d = i2 + 1;
+        if (i2 % 2 != 0) {
+            return this.e & 15;
+        }
+        ?? A = r48Var.A();
+        this.e = A;
+        return (A & yt7.O3) >> 4;
     }
 }

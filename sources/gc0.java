@@ -1,41 +1,36 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class gc0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ float a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ mc0 d;
+public final class gc0 extends d6 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rc0 b;
 
-    public gc0(mc0 mc0Var, float f, float f2, boolean z) {
-        this.d = mc0Var;
-        this.a = f;
-        this.b = f2;
-        this.c = z;
+    public /* synthetic */ gc0(rc0 rc0Var, byte b) {
+        this.a = b;
+        this.b = rc0Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        a aVar;
-        a aVar2;
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        mc0 mc0Var = this.d;
-        mc0Var.O = floatValue;
-        float T1 = pl.T1(this.a, this.b, floatValue);
-        aVar = ((e) mc0Var).actionBar;
-        aVar.getTitleTextView().setAlpha(mc0Var.O);
-        if (mc0Var.G && !this.c) {
-            mc0Var.n0(false, 1.0f - mc0Var.O);
+    @Override // d6
+    public final void b(int i) {
+        byte b = this.a;
+        rc0 rc0Var = this.b;
+        switch (b) {
+            case 0:
+                if (i == -1) {
+                    rc0Var.i0();
+                    break;
+                }
+                break;
+            default:
+                if (i == -1) {
+                    rc0Var.i0();
+                }
+                if (i == 1) {
+                    rc0Var.k0();
+                    break;
+                }
+                break;
         }
-        mc0Var.r.setTranslationY(T1);
-        mc0Var.y.setTranslationY(T1);
-        mc0Var.fragmentView.invalidate();
-        aVar2 = ((e) mc0Var).actionBar;
-        aVar2.invalidate();
     }
 }

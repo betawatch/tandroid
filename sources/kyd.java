@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.io.Serializable;
+
 /* loaded from: classes.dex */
-public final class kyd implements gx7 {
-    public static final kyd a = new kyd();
+public enum kyd {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(iqd.class, iqd.c),
+    s(Integer.class, null),
+    w(Object.class, null);
 
-    static {
-        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)), 3)), 4)));
-    }
+    public final Class a;
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    kyd(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

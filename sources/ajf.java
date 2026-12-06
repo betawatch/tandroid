@@ -1,33 +1,38 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ajf extends c4 {
-    public static final Parcelable.Creator<ajf> CREATOR = new zcf((byte) 10);
-    public final String a;
-    public final float b;
-    public final String c;
-    public final int d;
+public final class ajf extends xrf {
+    private static final ajf zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private long zzg;
 
-    public ajf(float f, int i, String str, String str2) {
-        this.a = str;
-        this.b = f;
-        this.c = str2;
-        this.d = i;
+    static {
+        ajf ajfVar = new ajf();
+        zzb = ajfVar;
+        xrf.e(ajf.class, ajfVar);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.l(parcel, 1, this.a);
-        q6f.q(parcel, 2, 4);
-        parcel.writeFloat(this.b);
-        q6f.l(parcel, 3, this.c);
-        q6f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        q6f.s(parcel, r);
+    @Override // xrf
+    public final Object h(int i, xrf xrfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new utf(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
+        }
+        if (i2 == 3) {
+            return new ajf();
+        }
+        if (i2 == 4) {
+            return new xle(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

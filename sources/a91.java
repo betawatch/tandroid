@@ -1,295 +1,367 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import java.io.File;
 import java.util.ArrayList;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.Components.CheckBox;
-import org.telegram.ui.Components.r;
+import java.util.HashSet;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class a91 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public abstract class a91 extends FrameLayout implements kvb, wp7 {
+    public static final /* synthetic */ int H = 0;
+    public boolean E;
+    public final ib F;
+    public p81 G;
+    public final je0 a;
+    public final ArrayList b;
+    public final FrameLayout c;
+    public final sqc d;
+    public final e e;
+    public final ArrayList f;
+    public h81 h;
+    public final tqc n;
+    public final y81[] r;
+    public o81 s;
+    public int w;
+    public final gsa x;
+    public int y;
 
-    public a91(z42 z42Var, fe9 fe9Var) {
-        this.a = (byte) 28;
-        this.b = z42Var;
+    public a91(Context context, e eVar, t25 t25Var, gsa gsaVar) {
+        super(context);
+        this.b = new ArrayList();
+        this.f = new ArrayList();
+        y81[] y81VarArr = new y81[5];
+        this.r = y81VarArr;
+        final byte b = 1;
+        this.F = new ib(this, b);
+        this.e = eVar;
+        this.x = gsaVar;
+        if (gsaVar != null) {
+            setClipChildren(false);
+            setClipToPadding(false);
+        }
+        y81VarArr[0] = new y81(fg6.M0(2131750754, null), 0, new q81(this));
+        y81VarArr[1] = new y81(fg6.M0(2131748395, null), 1, new v81(this));
+        y81VarArr[2] = new y81(fg6.M0(2131745087, null), 2, new s81(this));
+        y81VarArr[3] = new y81(fg6.M0(2131748063, null), 3, new x81(this));
+        int i = 0;
+        while (true) {
+            y81[] y81VarArr2 = this.r;
+            if (i >= y81VarArr2.length) {
+                break;
+            }
+            y81 y81Var = y81VarArr2[i];
+            if (y81Var != null) {
+                this.f.add(i, y81Var);
+            }
+            i++;
+        }
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        tqc tqcVar = gsaVar == null ? new tqc(getContext(), null) : new fe9(context, eVar.getResourceProvider(), gsaVar);
+        this.n = tqcVar;
+        tqcVar.setAllowDisallowInterceptTouch(false);
+        if (t25Var != null) {
+            t25Var.c(tqcVar);
+        }
+        addView(tqcVar, n0f.d(-1, -1.0f, 48, 0.0f, (t25Var == null && gsaVar == null) ? 48.0f : 0.0f, 0.0f, 0.0f));
+        sqc k = tqcVar.k(t25Var != null ? -2 : 3, true);
+        this.d = k;
+        frameLayout.addView(k, n0f.c(48.0f, -1));
+        if (t25Var != null) {
+            frameLayout.setPadding(ul.M(4.0f), ul.M(4.0f), ul.M(4.0f), ul.M(4.0f));
+        }
+        addView(frameLayout, n0f.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
+        tqcVar.setAdapter(new l81(this, context, t25Var, eVar, gsaVar));
+        LinearLayout linearLayout = new LinearLayout(context);
+        qwb.h(svb.d6, null, linearLayout);
+        linearLayout.setAlpha(0.0f);
+        linearLayout.setClickable(true);
+        addView(linearLayout, n0f.c(48.0f, -1));
+        ul.V3(linearLayout, false, 1.0f, true, false);
+        ImageView imageView = new ImageView(context);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        je0 je0Var = new je0(true);
+        this.a = je0Var;
+        imageView.setImageDrawable(je0Var);
+        int i2 = svb.y8;
+        je0Var.a(svb.x0(null, i2, false));
+        int i3 = svb.z8;
+        kg0 f0 = svb.f0(svb.x0(null, i3, false), 1, -1);
+        mwb M = qwb.M(i3);
+        imageView.setBackground(f0);
+        qwb.j(imageView, f0, null, M, null);
+        imageView.setContentDescription(fg6.M0(2131751999, null));
+        linearLayout.addView(imageView, new LinearLayout.LayoutParams(ul.M(54.0f), -1));
+        this.b.add(imageView);
+        final byte b2 = 0;
+        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: i81
+            public final /* synthetic */ a91 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                a91 a91Var = this.b;
+                switch (b3) {
+                    case 0:
+                        a91Var.G.s();
+                        break;
+                    default:
+                        a91Var.G.clear();
+                        break;
+                }
+            }
+        });
+        ao aoVar = new ao(context, true, true, true);
+        aoVar.setTextSize(ul.M(18.0f));
+        aoVar.setTypeface(ul.o());
+        qwb.U(aoVar, i2, null);
+        linearLayout.addView(aoVar, n0f.m(1.0f, 0, -1, 18, 0, 0));
+        this.b.add(aoVar);
+        t7 t7Var = new t7(context, null, svb.x0(null, i3, false), svb.x0(null, i2, false), false, null);
+        t7Var.setIcon(R.drawable.msg_clear);
+        if (t7Var.getBackground() != null) {
+            Drawable background = t7Var.getBackground();
+            mwb M2 = qwb.M(i3);
+            t7Var.setBackground(background);
+            qwb.j(t7Var, background, null, M2, null);
+        }
+        if (t7Var.getIconView() != null) {
+            qwb.s(t7Var.getIconView(), i2, null, PorterDuff.Mode.SRC_IN);
+        }
+        t7Var.setContentDescription(fg6.M0(2131751556, null));
+        t7Var.setDuplicateParentStateEnabled(false);
+        linearLayout.addView(t7Var, new LinearLayout.LayoutParams(ul.M(54.0f), -1));
+        this.b.add(t7Var);
+        t7Var.setOnClickListener(new View.OnClickListener(this) { // from class: i81
+            public final /* synthetic */ a91 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                a91 a91Var = this.b;
+                switch (b3) {
+                    case 0:
+                        a91Var.G.s();
+                        break;
+                    default:
+                        a91Var.G.clear();
+                        break;
+                }
+            }
+        });
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 18:
-                ((w62) this.b).a.d0 = null;
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
+    public final ce9 a(View view) {
+        if (view == null) {
+            return null;
+        }
+        return view instanceof z81 ? ((z81) view).a : (ce9) view;
+    }
+
+    public final void b(g81 g81Var, r81 r81Var) {
+        ce9 listView = getListView();
+        if (r81Var.e == 2) {
+            if (!(listView.getAdapter() instanceof s81)) {
+                return;
+            }
+            PhotoViewer r0 = PhotoViewer.r0();
+            e eVar = this.e;
+            r0.T1(null, eVar, null);
+            o81 o81Var = this.s;
+            if (o81Var == null) {
+                o81Var = new o81(this);
+                this.s = o81Var;
+            }
+            o81Var.a = listView;
+            File file = g81Var.a;
+            File file2 = g81Var.a;
+            String lowerCase = file.getName().toLowerCase();
+            if (file.getName().endsWith("mp4") || file.getName().endsWith(".jpg") || lowerCase.endsWith(".jpeg") || lowerCase.endsWith(".png") || lowerCase.endsWith(".gif")) {
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(new ct6(0, file2.getPath(), 0, g81Var.d == 1, 0, 0));
+                PhotoViewer.r0().o1(arrayList, 0, -1, false, this.s, null);
+            } else {
+                ul.u2(file2, file2.getName(), null, eVar.getParentActivity(), null, false);
+            }
+        }
+        if (r81Var.e == 3) {
+            if (!MediaController.z().H(g81Var.f)) {
+                MediaController.z().V(g81Var.f);
+            } else if (MediaController.z().G()) {
+                MediaController.z().V(g81Var.f);
+            } else {
+                MediaController.z().U(g81Var.f, true);
+            }
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 1:
-                ((mb1) obj).x = null;
-                break;
-            case 2:
-                qc1 qc1Var = ((kc1) obj).h0;
-                if (qc1Var.g0 == animator) {
-                    qc1Var.g0 = null;
-                    qc1Var.f.getEditText().setScrollY(qc1Var.c0);
+    public final void c(t81 t81Var, v81 v81Var, ce9 ce9Var) {
+        ArrayList arrayList = v81Var.e;
+        PhotoViewer.r0().T1(null, this.e, null);
+        o81 o81Var = this.s;
+        if (o81Var == null) {
+            o81Var = new o81(this);
+            this.s = o81Var;
+        }
+        o81Var.a = ce9Var;
+        if (arrayList.indexOf(t81Var) >= 0) {
+            PhotoViewer.r0().o1(v81Var.r, arrayList.indexOf(t81Var), -1, false, this.s, null);
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:67:0x00f8 A[LOOP:2: B:65:0x00f2->B:67:0x00f8, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x0110  */
+    /* JADX WARN: Removed duplicated region for block: B:73:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void d() {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = this.f;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        if (this.h != null) {
+            int i = 0;
+            while (true) {
+                y81[] y81VarArr = this.r;
+                if (i >= y81VarArr.length) {
                     break;
                 }
-                break;
-            case 3:
-                xg1 xg1Var = (xg1) ((y) obj).b;
-                if (animator.equals(xg1Var.S)) {
-                    xg1Var.S = null;
-                    break;
-                }
-                break;
-            case 4:
-                xg1 xg1Var2 = (xg1) obj;
-                if (animator.equals(xg1Var2.S)) {
-                    xg1Var2.S = null;
-                    break;
-                }
-                break;
-            case 5:
-                ((uh1) obj).I.setVisibility(8);
-                break;
-            case 6:
-                xi1 xi1Var = (xi1) obj;
-                hi1 hi1Var = xi1Var.n0;
-                if (hi1Var != null) {
-                    if (hi1Var.getParent() != null) {
-                        ((ViewGroup) xi1Var.n0.getParent()).removeView(xi1Var.n0);
+                y81 y81Var = y81VarArr[i];
+                if (y81Var != null) {
+                    if (y81Var.b == 0 && !this.h.b.isEmpty()) {
+                        arrayList2.add(y81VarArr[i]);
+                    } else if (y81VarArr[i].b == 1 && !this.h.d.isEmpty()) {
+                        arrayList2.add(y81VarArr[i]);
+                    } else if (y81VarArr[i].b == 2 && !this.h.e.isEmpty()) {
+                        arrayList2.add(y81VarArr[i]);
+                    } else if (y81VarArr[i].b == 3 && !this.h.f.isEmpty()) {
+                        arrayList2.add(y81VarArr[i]);
+                    } else if (y81VarArr[i].b == 5 && !this.h.g.isEmpty()) {
+                        arrayList2.add(y81VarArr[i]);
+                    } else if (y81VarArr[i].b == 4 && !this.h.h.isEmpty()) {
+                        arrayList2.add(y81VarArr[i]);
                     }
-                    xi1Var.n0 = null;
                 }
-                xi1Var.p0 = null;
-                super.onAnimationEnd(animator);
-                break;
-            case 7:
-                eq1 eq1Var = (eq1) obj;
-                if (eq1Var.a) {
-                    eq1Var.d.setTranslationY(0.0f);
+                i++;
+            }
+        }
+        int size = arrayList2.size();
+        tqc tqcVar = this.n;
+        if (size == 1 && this.h.a) {
+            this.d.setVisibility(8);
+            ((ViewGroup.MarginLayoutParams) tqcVar.getLayoutParams()).topMargin = 0;
+        }
+        int size2 = arrayList.size();
+        int size3 = arrayList2.size();
+        gsa gsaVar = this.x;
+        if (size2 == size3) {
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                if (((y81) arrayList.get(i2)).b == ((y81) arrayList2.get(i2)).b) {
                 }
-                if (eq1Var.b) {
-                    eq1Var.e.setTranslationY(0.0f);
-                }
-                if (eq1Var.f) {
-                    eq1Var.h.setTranslationY(0.0f);
-                }
-                bf0 bf0Var = eq1Var.c;
-                if (bf0Var != null) {
-                    bf0Var.setTranslationY(0.0f);
-                }
-                eq1Var.n.W2[1] = null;
-                break;
-            case 8:
-                ns1 ns1Var = (ns1) obj;
-                ns1Var.setAnimatedTop(0);
-                View view = ns1Var.v2;
-                if (view != null && view.getVisibility() == 0) {
-                    ns1Var.v2.setTranslationY(((1.0f - ns1Var.getTopViewEnterProgress()) * ns1Var.v2.getLayoutParams().height) + ns1Var.I2);
-                }
-                ns1Var.c8.O9 = null;
-                break;
-            case 9:
-                iu1 iu1Var = (iu1) ((v5) obj).c;
-                r rVar = iu1Var.c.R.q3;
-                if (rVar != null) {
-                    rVar.setIsMessageTransition(false);
-                    iu1Var.c.R.q3.m();
-                    iu1Var.c.R.q3.setVisibility(4);
-                    break;
-                }
-                break;
-            case 10:
-                iu1 iu1Var2 = (iu1) obj;
-                ku1 ku1Var = iu1Var2.c;
-                ArrayList arrayList = ku1Var.R.F6;
-                ld2 ld2Var = iu1Var2.b;
-                arrayList.remove(ld2Var);
-                View view2 = ku1Var.R.fragmentView;
-                if (view2 != null) {
-                    view2.invalidate();
-                    ku1Var.R.A0.invalidate();
-                }
-                ld2Var.setAlpha(1.0f);
-                ld2Var.getTransitionParams().y0 = false;
-                break;
-            case 11:
-                ((zy1) obj).f.c0.setVisibility(8);
-                break;
-            case 12:
-                ((c02) obj).g0 = 1.0f;
-                break;
-            case 13:
-                ((w22) ((u12) obj).d).A0.setVisibility(8);
-                break;
-            case 14:
-                ((x12) obj).d.B0.setVisibility(8);
-                break;
-            case 15:
-                ((r32) obj).T.setVisibility(8);
-                break;
-            case 16:
-                super.onAnimationEnd(animator);
-                c52 c52Var = (c52) obj;
-                c52Var.L.setVisibility(8);
-                c52Var.d.e.g();
-                c52Var.J = (byte) 0;
-                q42 q42Var = c52Var.K;
-                q42Var.setAlpha(1.0f);
-                q42Var.setScaleX(1.0f);
-                q42Var.setScaleY(1.0f);
-                q42Var.setTranslationX(0.0f);
-                q42Var.invalidate();
-                break;
-            case 17:
-                c52 c52Var2 = ((b52) obj).Y;
-                if (c52Var2.T.getTag() == null) {
-                    c52Var2.T.setVisibility(4);
-                }
-                c52Var2.U = null;
-                break;
-            case 18:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((w62) obj).a;
-                if (animator.equals(chatAttachAlertPhotoLayout.d0)) {
-                    chatAttachAlertPhotoLayout.o0 = true;
-                    chatAttachAlertPhotoLayout.d0 = null;
-                    break;
-                }
-                break;
-            case 19:
-                o72 o72Var = (o72) obj;
-                p72 p72Var = o72Var.Q;
-                p72Var.V = null;
-                p72Var.W = false;
-                o72Var.invalidate();
-                break;
-            case 20:
-                m72 m72Var = (m72) obj;
-                m72Var.b.R = true;
-                m72Var.O.z.invalidate();
-                break;
-            case 21:
-                j92 j92Var = (j92) obj;
-                if (j92Var.c0 == animator) {
-                    j92Var.c0 = null;
-                    j92Var.a0 = false;
-                    j92Var.setListTopProgress(1.0f);
-                    break;
-                }
-                break;
-            case 22:
-                ((ha2) obj).w.setVisibility(4);
-                break;
-            case 23:
-                y87 y87Var = (y87) obj;
-                y87Var.j = false;
-                y87Var.i = false;
-                break;
-            case 24:
-                qe2 qe2Var = (qe2) obj;
-                qe2Var.M = 0.0f;
-                qe2Var.L = 1.0f;
-                wr1 wr1Var = qe2Var.b0;
-                if (wr1Var != null) {
-                    wr1Var.invalidate();
-                }
-                qe2Var.U.invalidate();
-                bp1 bp1Var = qe2Var.Z;
-                if (bp1Var != null) {
-                    bp1Var.run();
-                    qe2Var.Z = null;
-                    break;
-                }
-                break;
-            case 25:
-                mf2 mf2Var = (mf2) obj;
-                mf2Var.setVisibility(8);
-                lf2 lf2Var = mf2Var.b;
-                if (lf2Var != null) {
-                    mf2Var.removeView(lf2Var);
-                    mf2Var.b = null;
-                }
-                mf2Var.e = null;
-                break;
-            case 26:
-                eg2 eg2Var = (eg2) obj;
-                gyb gybVar = eg2Var.G1;
-                if (gybVar != null) {
-                    if (gybVar.getParent() != null) {
-                        ((ViewGroup) eg2Var.G1.getParent()).removeView(eg2Var.G1);
-                    }
-                    eg2Var.G1 = null;
-                }
-                eg2Var.I1 = null;
-                super.onAnimationEnd(animator);
-                break;
-            case 27:
-                gyb gybVar2 = (gyb) obj;
-                gybVar2.c = null;
-                gybVar2.a.setShader(null);
-                gybVar2.n = null;
-                gybVar2.r = null;
-                gybVar2.setImageDrawable(null);
-                pl.D2(gybVar2);
-                break;
-            case 28:
-                z42 z42Var = (z42) obj;
-                vn4 vn4Var = z42Var.b;
-                vn4Var.setAlpha(1.0f);
-                fe9.w0(vn4Var);
-                ((rh2) z42Var.d).c.removeView(vn4Var);
-                break;
-            case 29:
-                CheckBox checkBox = (CheckBox) obj;
-                if (animator.equals(checkBox.s)) {
-                    checkBox.s = null;
-                }
-                if (!checkBox.y) {
-                    checkBox.H = null;
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                break;
+            }
+            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                m81 m81Var = ((y81) arrayList2.get(i3)).c;
+                ((y81) arrayList2.get(i3)).c.F();
+            }
+            if (gsaVar == null) {
+                gsaVar.s();
+                return;
+            }
+            return;
+        }
+        tqcVar.D(gsaVar == null);
+        while (i3 < arrayList2.size()) {
+        }
+        if (gsaVar == null) {
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                k91 k91Var = (k91) this.b;
-                for (int i = 0; i < k91Var.b.getChildCount(); i++) {
-                    h91 h91Var = (h91) k91Var.b.getChildAt(i);
-                    int i2 = k91Var.Q;
-                    int i3 = k91Var.R;
-                    int i4 = h91.E;
-                    h91Var.c(i2, i3);
-                }
-                break;
-            default:
-                super.onAnimationStart(animator);
-                break;
+    public final void e() {
+        int i = 0;
+        while (true) {
+            tqc tqcVar = this.n;
+            if (i >= tqcVar.getViewPages().length) {
+                return;
+            }
+            ce9 a = a(tqcVar.getViewPages()[i]);
+            if (a != null) {
+                ul.X3(a);
+            }
+            i++;
         }
     }
 
-    public /* synthetic */ a91(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ce9 getListView() {
+        return a(this.n.getCurrentView());
+    }
+
+    public tqc getViewPager() {
+        return this.n;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        getViewTreeObserver().addOnPreDrawListener(this.F);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        getViewTreeObserver().removeOnPreDrawListener(this.F);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+    }
+
+    public void setCacheModel(h81 h81Var) {
+        this.h = h81Var;
+        d();
+    }
+
+    public void setDelegate(p81 p81Var) {
+        this.G = p81Var;
+    }
+
+    public void setTargetTabsPosition(int i) {
+        this.y = i;
+    }
+
+    @Override // kvb
+    public final void updateColors() {
+        try {
+            this.a.a(svb.x0(null, svb.y8, false));
+            invalidate();
+        } catch (Exception e) {
+            if4.g(e, true);
+        }
+    }
+
+    @Override // kvb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

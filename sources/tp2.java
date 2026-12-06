@@ -1,6 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public interface tp2 {
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class tp2 extends rz0 {
+    public final mi2 O1;
+    public hhc P1;
+
+    public tp2(Context context, TLRPC.Chat chat, Runnable runnable) {
+        super((nvb) null, context, false);
+        this.A1 = ul.M(30.0f);
+        ce9 ce9Var = this.j1;
+        int i = this.s0;
+        ce9Var.setPadding(i, 0, i, ul.M(130.0f) + ul.n);
+        this.j1.setClipToPadding(false);
+        g61 g61Var = new g61(this.H0, context, true);
+        g61Var.setText(fg6.M0(2131752563, null));
+        g61Var.e();
+        g61Var.f();
+        g61Var.setOnClickListener(new x91(this, (byte) 18));
+        boolean V = se2.V(chat);
+        g61 g61Var2 = new g61(this.H0, context, true);
+        g61Var2.setText(fg6.M0(V ? 2131751882 : 2131751880, null));
+        g61Var2.f();
+        g61Var2.setOnClickListener(new xc1((Object) this, (Object) runnable, (byte) 23));
+        mi2 mi2Var = new mi2(context, (byte) 3);
+        TextView textView = (TextView) mi2Var.d;
+        TextView textView2 = (TextView) mi2Var.c;
+        this.O1 = mi2Var;
+        mi2Var.setPadding(ul.M(20.0f), 0, ul.M(20.0f), ul.M(17.0f));
+        ((gf0) mi2Var.b).g(chat, new uc0(chat));
+        textView2.setText(ai3.l(chat));
+        int i2 = svb.G6;
+        qwb.X(textView2, i2, this.H0);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "* ");
+        spannableStringBuilder.setSpan(new ro2(R.drawable.mini_ephemeral_hidden_14, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) fg6.M0(V ? 2131751883 : 2131751881, null));
+        qwb.X(textView, i2, this.H0);
+        textView.setText(spannableStringBuilder);
+        this.b.addView(g61Var2, n0f.f(48.0f, -1, 80, ul.M(12.0f) + this.s0, 0, ul.M(12.0f) + this.s0, ul.M(70.0f) + ul.n));
+        this.b.addView(g61Var, n0f.f(48.0f, -1, 80, ul.M(12.0f) + this.s0, 0, ul.M(12.0f) + this.s0, ul.M(12.0f) + ul.n));
+        this.P1.O(false);
+    }
+
+    @Override // rz0
+    public final be9 B0(ce9 ce9Var) {
+        hhc hhcVar = new hhc(this.j1, getContext(), this.a, 0, true, new ga2(this, (byte) 8), this.H0);
+        this.P1 = hhcVar;
+        hhcVar.r = false;
+        return hhcVar;
+    }
+
+    @Override // rz0
+    public final CharSequence E0() {
+        return null;
+    }
 }

@@ -1,57 +1,65 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class m22 extends n22 {
-    public byte b;
-    public final /* synthetic */ w22 c;
+public final class m22 extends d6 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b32 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m22(w22 w22Var, Context context) {
-        super(context);
-        this.c = w22Var;
-        setWillNotDraw(false);
-        setFocusable(true);
-        hvb hvbVar = w22Var.a;
-        n35 n35Var = new n35(context);
-        n35Var.d = hvbVar;
-        n35Var.R = true;
-        n35Var.U = true;
-        TextView textView = n35Var.a;
-        textView.setTextSize(1, 11.0f);
-        textView.setPadding(pl.M(8.0f), 0, pl.M(8.0f), 0);
-        n35Var.b(false);
-        n35Var.b.setLayoutParams(j0f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        n35Var.x = lvb.v0(lvb.Tl, hvbVar);
-        n35Var.s = lvb.v0(lvb.Rl, hvbVar);
-        n35Var.w = lvb.v0(lvb.Sl, hvbVar);
-        n35Var.a();
-        this.a = n35Var;
-        addView(n35Var, j0f.c(-1.0f, -1));
+    public /* synthetic */ m22(b32 b32Var, byte b) {
+        this.a = b;
+        this.b = b32Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a(int i, String str, m35 m35Var) {
-        this.a.setText(str);
-        this.a.setTabAnimation(m35Var);
-        this.b = i;
-    }
-
-    public final void b(boolean z) {
-        this.a.f(((long) this.b) == this.c.f2, z);
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        b(false);
+    @Override // d6
+    public final void b(int i) {
+        p22 p22Var;
+        byte b = this.a;
+        b32 b32Var = this.b;
+        switch (b) {
+            case 0:
+                p22 p22Var2 = b32Var.H1;
+                if (i != -1) {
+                    p22Var2.I(i);
+                    break;
+                } else if (!p22Var2.s()) {
+                    b32Var.dismiss();
+                    break;
+                }
+                break;
+            default:
+                ata ataVar = b32Var.h2;
+                if (i != -100) {
+                    if (i != -101) {
+                        if (i != -102) {
+                            if (i != -103) {
+                                if (i != -1 && (p22Var = b32Var.j4) != null) {
+                                    p22Var.I(i);
+                                    break;
+                                } else {
+                                    b32Var.g2.getActionBarMenuOnItemClick().b(i);
+                                    break;
+                                }
+                            } else {
+                                ataVar.T(b32Var.o2, b32Var.w2);
+                                break;
+                            }
+                        } else {
+                            t7 t7Var = b32Var.u2;
+                            if (t7Var != null) {
+                                t7Var.callOnClick();
+                                break;
+                            }
+                        }
+                    } else {
+                        b32Var.s2.callOnClick();
+                        break;
+                    }
+                } else {
+                    ataVar.T(b32Var.l2, b32Var.q2);
+                    break;
+                }
+                break;
+        }
     }
 }

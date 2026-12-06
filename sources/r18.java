@@ -2,61 +2,41 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.graphics.Paint;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class r18 extends TextView {
-    public boolean a;
-    public Drawable b;
+public final class r18 extends View {
+    public int a;
+    public float b;
+    public final /* synthetic */ s18 c;
 
-    public r18(Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r18(s18 s18Var, Context context) {
         super(context);
-        setTextColor(-1);
-        setTextSize(1, 14.0f);
-        setCurrent(false);
-        setEllipsize(TextUtils.TruncateAt.END);
-        setSingleLine();
+        this.c = s18Var;
+        setPadding(ul.M(4.0f), ul.M(4.0f), ul.M(4.0f), ul.M(4.0f));
+        setLayoutParams(new qe9(-2, 0));
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, pl.M(-1.0f));
         super.onDraw(canvas);
-        canvas.restore();
-        if (this.a) {
-            int D = xq8.D(16.0f, getHeight(), 2);
-            boolean z = ag6.a0;
-            Drawable drawable = this.b;
-            if (z) {
-                drawable.setBounds(pl.M(7.0f), D, pl.M(23.0f), pl.M(16.0f) + D);
-            } else {
-                drawable.setBounds(getWidth() - pl.M(23.0f), D, getWidth() - pl.M(7.0f), pl.M(16.0f) + D);
-            }
-            this.b.draw(canvas);
+        s18 s18Var = this.c;
+        Paint paint = s18Var.h3;
+        s18Var.g3.setColor(this.a);
+        float min = Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f;
+        if (this.b != 0.0f) {
+            min -= (paint.getStrokeWidth() + ul.M(3.0f)) * this.b;
         }
-    }
-
-    public void setCurrent(boolean z) {
-        this.a = z;
-        if (z) {
-            setPadding(pl.M(ag6.a0 ? 27.0f : 12.0f), pl.M(6.0f), pl.M(ag6.a0 ? 12.0f : 27.0f), pl.M(6.0f));
-            setBackground(dvb.d(0, dvb.b(1090519039), pl.M(32.0f)));
-        } else {
-            setPadding(pl.M(24.0f), pl.M(14.0f), pl.M(24.0f), pl.M(14.0f));
-            setBackground(dvb.d(0, dvb.b(-14145495), 0.0f));
+        float width = ((getWidth() / 2.0f) + getPaddingLeft()) - getPaddingRight();
+        float height = ((getHeight() / 2.0f) + getPaddingTop()) - getPaddingBottom();
+        s18.H1(width, height, min, this.a, canvas);
+        if (this.b != 0.0f) {
+            paint.setColor(this.a);
+            paint.setAlpha(yt7.d4);
+            canvas.drawCircle(width, height, (Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f) - ul.M(2.0f), paint);
         }
-        if (this.a && this.b == null) {
-            Drawable drawable = getContext().getDrawable(R.drawable.photo_expand);
-            this.b = drawable;
-            drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        }
-        invalidate();
     }
 }

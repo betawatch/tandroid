@@ -1,147 +1,53 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.ArrayList;
+import android.view.ViewGroup;
+import android.widget.HorizontalScrollView;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class wv extends View implements ltb, qw {
-    public final an5 a;
-    public final qx b;
-    public ow c;
-    public final int d;
-    public int e;
-    public TL_iv.pageBlockRelatedArticles f;
+public final class wv extends HorizontalScrollView {
+    public final /* synthetic */ gn5 a;
+    public final /* synthetic */ yv b;
 
-    public wv(Activity activity, an5 an5Var, qx qxVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wv(yv yvVar, Activity activity, gn5 gn5Var) {
         super(activity);
-        this.d = pl.M(18.0f);
-        this.a = an5Var;
-        this.b = qxVar;
-    }
-
-    @Override // qw
-    public int getBoundLeft() {
-        ow owVar = this.c;
-        if (owVar == null) {
-            return -1;
-        }
-        return xq8.h(this.a, 18.0f, owVar.m() + owVar.s);
-    }
-
-    @Override // qw
-    public int getBoundRight() {
-        ow owVar = this.c;
-        if (owVar == null) {
-            return -1;
-        }
-        return xq8.C(this.a, 18.0f, owVar.n() + owVar.s);
-    }
-
-    @Override // qw
-    public int getLastLineBoundRight() {
-        ow owVar = this.c;
-        if (owVar == null) {
-            return -1;
-        }
-        return xq8.C(this.a, 18.0f, owVar.o() + owVar.s);
-    }
-
-    public /* bridge */ /* synthetic */ int getMinWidth() {
-        return xq8.a(this);
-    }
-
-    @Override // ltb
-    public final void k(ArrayList arrayList) {
-        ow owVar = this.c;
-        if (owVar != null) {
-            arrayList.add(owVar);
-        }
+        this.b = yvVar;
+        this.a = gn5Var;
     }
 
     @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ow owVar = this.c;
-        if (owVar != null) {
-            owVar.k(this);
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        yv yvVar;
+        TL_iv.pageBlockPreformatted pageblockpreformatted;
+        super.onScrollChanged(i, i2, i3, i4);
+        gn5 gn5Var = this.a;
+        if (gn5Var.d != null) {
+            gn5Var.d = null;
+            gn5Var.f = null;
         }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ow owVar = this.c;
-        if (owVar != null) {
-            owVar.h(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.f == null || this.c == null) {
+        yv yvVar2 = this.b;
+        TL_iv.pageBlockPreformatted pageblockpreformatted2 = yvVar2.f;
+        if (pageblockpreformatted2 == null || !pageblockpreformatted2.diff || yvVar2.n) {
             return;
         }
-        canvas.save();
-        canvas.translate(this.d, this.e);
-        o.s(this.a, canvas, this, 0);
-        this.c.d(canvas, this);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
-        accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setClickable(false);
-        accessibilityNodeInfo.setLongClickable(false);
-        ow owVar = this.c;
-        if (owVar == null) {
-            return;
+        vx vxVar = yvVar2.b;
+        if (vxVar != null) {
+            vxVar.I = i;
         }
-        accessibilityNodeInfo.setText(o.f(2131754852, o.g(this.a, this.b, owVar)));
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        wv wvVar;
-        int size = View.MeasureSpec.getSize(i);
-        TL_iv.pageBlockRelatedArticles pageblockrelatedarticles = this.f;
-        if (pageblockrelatedarticles != null) {
-            wvVar = this;
-            ow n = o.n(this.a, wvVar, null, pageblockrelatedarticles.title, size - pl.M(52.0f), 0, this.f, Layout.Alignment.ALIGN_NORMAL, 1, this.b);
-            wvVar.c = n;
-            if (n != null) {
-                wvVar.e = ((pl.M(32.0f) - wvVar.c.d.getHeight()) / 2) + pl.M(6.0f);
+        if (yvVar2.getParent() instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) yvVar2.getParent();
+            for (int i5 = 0; i5 < viewGroup.getChildCount(); i5++) {
+                View childAt = viewGroup.getChildAt(i5);
+                if (childAt != yvVar2 && (childAt instanceof yv) && (pageblockpreformatted = (yvVar = (yv) childAt).f) != null && pageblockpreformatted.diff) {
+                    yvVar.n = true;
+                    yvVar.d.scrollTo(i, 0);
+                    yvVar.n = false;
+                }
             }
-        } else {
-            wvVar = this;
         }
-        if (wvVar.c == null) {
-            wvVar.setMeasuredDimension(size, 1);
-            return;
-        }
-        wvVar.setMeasuredDimension(size, pl.M(38.0f));
-        ow owVar = wvVar.c;
-        owVar.s = wvVar.d;
-        owVar.w = wvVar.e;
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) || super.onTouchEvent(motionEvent);
-    }
-
-    public void setBlock(TL_iv.pageBlockRelatedArticles pageblockrelatedarticles) {
-        this.f = pageblockrelatedarticles;
-        requestLayout();
     }
 }

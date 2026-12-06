@@ -1,85 +1,90 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class z28 extends bw1 {
-    public final /* synthetic */ yjc Vd;
-    public final /* synthetic */ j38 Wd;
+public final class z28 extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oib b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z28(j38 j38Var, yjc yjcVar) {
-        super(null);
-        this.Wd = j38Var;
-        this.Vd = yjcVar;
-    }
-
-    @Override // bw1
-    public final boolean X7() {
-        return false;
-    }
-
-    @Override // bw1, l02
-    public final long a() {
-        return 0L;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // bw1, ch6
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint;
-        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint2;
-        if (messageMedia instanceof TLRPC.TL_messageMediaGeo) {
-            tL_mediaAreaGeoPoint2 = new TL_stories.TL_mediaAreaGeoPoint();
-            tL_mediaAreaGeoPoint2.geo = messageMedia.geo;
-        } else {
-            if (!(messageMedia instanceof TLRPC.TL_messageMediaVenue)) {
-                return;
-            }
-            TLRPC.TL_messageMediaVenue tL_messageMediaVenue = (TLRPC.TL_messageMediaVenue) messageMedia;
-            long j2 = tL_messageMediaVenue.query_id;
-            if (j2 == -1 || j2 == -2) {
-                TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint3 = new TL_stories.TL_mediaAreaGeoPoint();
-                tL_mediaAreaGeoPoint3.geo = messageMedia.geo;
-                TL_stories.TL_geoPointAddress tL_geoPointAddress = tL_messageMediaVenue.geoAddress;
-                tL_mediaAreaGeoPoint3.address = tL_geoPointAddress;
-                if (tL_geoPointAddress != null) {
-                    tL_mediaAreaGeoPoint3.flags |= 1;
-                }
-                Utilities.e.b(new mj7(messageMedia, tL_mediaAreaGeoPoint3, (byte) 29));
-                tL_mediaAreaGeoPoint = tL_mediaAreaGeoPoint3;
-            } else {
-                TL_stories.TL_inputMediaAreaVenue tL_inputMediaAreaVenue = new TL_stories.TL_inputMediaAreaVenue();
-                tL_inputMediaAreaVenue.query_id = tL_messageMediaVenue.query_id;
-                tL_inputMediaAreaVenue.result_id = tL_messageMediaVenue.result_id;
-                tL_mediaAreaGeoPoint = tL_inputMediaAreaVenue;
-            }
-            tL_mediaAreaGeoPoint2 = tL_mediaAreaGeoPoint;
+    public z28(oib oibVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = oibVar;
+                super(context);
+                break;
+            default:
+                this.b = oibVar;
+                setWillNotDraw(false);
+                break;
         }
-        this.Vd.a(messageMedia, tL_mediaAreaGeoPoint2);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final Activity getParentActivity() {
-        return pl.X(this.Wd.getContext());
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 1:
+                if (this.b.Q1) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
     }
 
-    @Override // bw1, org.telegram.ui.ActionBar.e
-    public final hvb getResourceProvider() {
-        return this.Wd.A1;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                super.onDraw(canvas);
+                oib oibVar = this.b;
+                Paint paint = oibVar.R0;
+                z18 z18Var = oibVar.L0;
+                paint.setAlpha((int) ((1.0f - oibVar.T0) * z18Var.getAlpha() * 20.0f));
+                RectF rectF = ul.P;
+                z18Var.b(rectF);
+                float translationY = z18Var.getTranslationY() + oibVar.t0.getTranslationY() + z18Var.getTop() + r3.getTop();
+                float f = rectF.left;
+                k28 k28Var = oibVar.M0;
+                rectF.set(ul.T1(f, k28Var.getLeft(), oibVar.T0), ul.T1(rectF.top + translationY, k28Var.getTop() - k28Var.getTranslationY(), oibVar.T0), ul.T1(rectF.right, k28Var.getRight(), oibVar.T0), ul.T1(translationY + rectF.bottom, k28Var.getBottom() - k28Var.getTranslationY(), oibVar.T0));
+                float M = ul.M(ul.W1(oibVar.T0, 32, 16));
+                Paint paint2 = oibVar.S0;
+                int alpha = paint2.getAlpha();
+                paint2.setAlpha((int) (alpha * oibVar.T0));
+                canvas.drawRoundRect(rectF, M, M, paint2);
+                paint2.setAlpha(alpha);
+                canvas.drawRoundRect(rectF, M, M, paint);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
     }
 
-    @Override // bw1, l02
-    public final TLRPC.User h() {
-        return nic.h(this.currentAccount).f();
-    }
-
-    @Override // bw1, org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        return false;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if (motionEvent.getActionMasked() == 0) {
+                    oib oibVar = this.b;
+                    if (oibVar.U0) {
+                        oibVar.J0(false);
+                        return true;
+                    }
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return false;
+        }
     }
 }

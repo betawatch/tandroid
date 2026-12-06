@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class vte implements gx7 {
-    public static final vte a = new vte();
-
-    static {
-        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
+public final class vte extends hde {
+    public final void c(ove oveVar) {
+        b();
+        hue.q((hue) this.b, (hwe) oveVar.a());
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public final void d(x3f x3fVar) {
+        b();
+        hue.s((hue) this.b, (f4f) x3fVar.a());
     }
 }

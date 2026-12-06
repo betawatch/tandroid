@@ -1,82 +1,118 @@
 // default package
 
-import android.opengl.GLES20;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public class pd0 {
-    public int a;
-    public int b;
-    public int c;
+public final class pd0 {
+    public final ArrayList a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final float k;
+    public final String l;
 
-    public pd0(String str, String str2) {
-        int l = yu9.l(35633, str);
-        this.b = l;
-        int l2 = yu9.l(35632, str2);
-        this.c = l2;
-        int glCreateProgram = GLES20.glCreateProgram();
-        GLES20.glAttachShader(glCreateProgram, l);
-        GLES20.glAttachShader(glCreateProgram, l2);
-        GLES20.glBindAttribLocation(glCreateProgram, 0, "aPosition");
-        GLES20.glBindAttribLocation(glCreateProgram, 1, "aTextureCoord");
-        GLES20.glLinkProgram(glCreateProgram);
-        int[] iArr = new int[1];
-        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
-        if (iArr[0] == 0) {
-            String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
-            GLES20.glDeleteProgram(glCreateProgram);
-            xob.c(a10.i("Unable to link program: ", glGetProgramInfoLog));
-            throw null;
-        }
-        this.a = glCreateProgram;
-        int glGetUniformLocation = GLES20.glGetUniformLocation(glCreateProgram, "sTexture");
-        GLES20.glUseProgram(glCreateProgram);
-        GLES20.glUniform1i(glGetUniformLocation, 0);
+    public pd0(ArrayList arrayList, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, float f, String str) {
+        this.a = arrayList;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.h = i7;
+        this.i = i8;
+        this.j = i9;
+        this.k = f;
+        this.l = str;
     }
 
-    public static pd0 a(int i, byte[] bArr) {
-        bi5 bi5Var = new bi5();
-        bi5Var.a = bArr;
-        bi5Var.b = Math.min(i, bArr.length);
-        if (bi5Var.b() != -1590787827) {
-            return null;
+    public static pd0 a(r48 r48Var) {
+        String str;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        float f;
+        int i7;
+        int i8;
+        try {
+            r48Var.O(4);
+            int A = (r48Var.A() & 3) + 1;
+            if (A == 3) {
+                throw new IllegalStateException();
+            }
+            ArrayList arrayList = new ArrayList();
+            int A2 = r48Var.A() & 31;
+            for (int i9 = 0; i9 < A2; i9++) {
+                int H = r48Var.H();
+                int i10 = r48Var.b;
+                r48Var.O(H);
+                byte[] bArr = r48Var.a;
+                byte[] bArr2 = new byte[H + 4];
+                System.arraycopy(mm2.a, 0, bArr2, 0, 4);
+                System.arraycopy(bArr, i10, bArr2, 4, H);
+                arrayList.add(bArr2);
+            }
+            int A3 = r48Var.A();
+            for (int i11 = 0; i11 < A3; i11++) {
+                int H2 = r48Var.H();
+                int i12 = r48Var.b;
+                r48Var.O(H2);
+                byte[] bArr3 = r48Var.a;
+                byte[] bArr4 = new byte[H2 + 4];
+                System.arraycopy(mm2.a, 0, bArr4, 0, 4);
+                System.arraycopy(bArr3, i12, bArr4, 4, H2);
+                arrayList.add(bArr4);
+            }
+            if (A2 > 0) {
+                zo7 k = fod.k(4, ((byte[]) arrayList.get(0)).length, (byte[]) arrayList.get(0));
+                int i13 = k.e;
+                int i14 = k.f;
+                int i15 = k.h + 8;
+                int i16 = k.i + 8;
+                int i17 = k.p;
+                int i18 = k.q;
+                int i19 = k.r;
+                int i20 = k.s;
+                float f2 = k.g;
+                int i21 = k.a;
+                int i22 = k.b;
+                int i23 = k.c;
+                byte[] bArr5 = mm2.a;
+                str = String.format("avc1.%02X%02X%02X", Integer.valueOf(i21), Integer.valueOf(i22), Integer.valueOf(i23));
+                i6 = i20;
+                f = f2;
+                i7 = i18;
+                i8 = i19;
+                i4 = i16;
+                i5 = i17;
+                i2 = i14;
+                i3 = i15;
+                i = i13;
+            } else {
+                str = null;
+                i = -1;
+                i2 = -1;
+                i3 = -1;
+                i4 = -1;
+                i5 = -1;
+                i6 = 16;
+                f = 1.0f;
+                i7 = -1;
+                i8 = -1;
+            }
+            return new pd0(arrayList, A, i, i2, i3, i4, i5, i7, i8, i6, f, str);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            throw u48.a("Error parsing AVC config", e);
         }
-        bi5Var.c();
-        bi5Var.b();
-        int b = bi5Var.b();
-        if (bi5Var.d || b <= 0) {
-            return null;
-        }
-        int b2 = bi5Var.b();
-        bi5Var.c();
-        int b3 = bi5Var.b();
-        bi5Var.b();
-        if (bi5Var.d || b2 < 0) {
-            return null;
-        }
-        long j = bi5Var.c + b2;
-        if (j > i) {
-            return null;
-        }
-        int i2 = (int) j;
-        return new pd0(b3, i2, i - i2);
-    }
-
-    public final void b() {
-        GLES20.glDeleteProgram(this.a);
-        GLES20.glDeleteShader(this.b);
-        GLES20.glDeleteShader(this.c);
-    }
-
-    public /* synthetic */ pd0(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-    }
-
-    public pd0() {
-        this.a = 0;
-        this.b = 0;
-        this.c = 0;
     }
 }

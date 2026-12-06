@@ -1,149 +1,35 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class wtc extends FrameLayout {
-    public TextView[] a;
-    public TextView b;
-    public FrameLayout c;
-    public auc d;
-    public CharSequence e;
-    public boolean f;
-    public ValueAnimator h;
-    public boolean n;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wtc implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ gk7 c;
 
-    public final void a(View view, View view2, Runnable runnable) {
-        view.setVisibility(0);
-        view2.setVisibility(0);
-        view2.setTranslationY(pl.M(15.0f));
-        view2.setAlpha(0.0f);
-        this.f = true;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.h = ofFloat;
-        ofFloat.addUpdateListener(new jcb(view2, view, (byte) 3));
-        this.h.addListener(new b22(this, view, view2, runnable, (byte) 6));
-        this.h.setDuration(250L).setInterpolator(j63.f);
-        this.h.start();
+    public /* synthetic */ wtc(VoIPService voIPService, gk7 gk7Var, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = gk7Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b(String str, boolean z, boolean z2) {
-        View view = this.d;
-        TextView[] textViewArr = this.a;
-        if (z) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
-            SpannableString spannableString = new SpannableString(".");
-            spannableString.setSpan(new jrc(textViewArr), 0, 1, 33);
-            spannableStringBuilder.append((CharSequence) spannableString);
-            str = spannableStringBuilder;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        gk7 gk7Var = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startOutgoingCall$11(gk7Var, tLObject, tL_error);
+                break;
+            default:
+                voIPService.lambda$acceptIncomingCall$100(gk7Var, tLObject, tL_error);
+                break;
         }
-        if (TextUtils.isEmpty(textViewArr[0].getText())) {
-            z2 = false;
-        }
-        if (!z2) {
-            ValueAnimator valueAnimator = this.h;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.f = false;
-            textViewArr[0].setText(str);
-            textViewArr[0].setVisibility(0);
-            textViewArr[1].setVisibility(8);
-            view.setVisibility(8);
-            return;
-        }
-        if (this.f) {
-            this.e = str;
-            return;
-        }
-        if (this.n) {
-            textViewArr[0].setText(str);
-            a(view, textViewArr[0], null);
-        } else {
-            if (textViewArr[0].getText().equals(str)) {
-                return;
-            }
-            textViewArr[1].setText(str);
-            a(textViewArr[0], textViewArr[1], new nnc(this, (byte) 13));
-        }
-    }
-
-    public final void c(boolean z) {
-        FrameLayout frameLayout = this.c;
-        if (!z) {
-            if (frameLayout.getVisibility() == 8) {
-                return;
-            }
-            frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setInterpolator(j63.f).setListener(new vtc(this, (byte) 1)).setDuration(300L).start();
-        } else if (frameLayout.getVisibility() != 0) {
-            frameLayout.setVisibility(0);
-            frameLayout.setAlpha(0.0f);
-            frameLayout.setScaleY(0.6f);
-            frameLayout.setScaleX(0.6f);
-            frameLayout.animate().setListener(null).cancel();
-            xq8.t(frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f), j63.k, 300L);
-        }
-    }
-
-    public final void d(boolean z, boolean z2) {
-        TextView textView = this.b;
-        if (!z2) {
-            textView.animate().setListener(null).cancel();
-            textView.setVisibility(z ? 0 : 8);
-        } else {
-            if (!z) {
-                textView.animate().alpha(0.0f).setListener(new vtc(this, (byte) 0)).setDuration(150L).start();
-                return;
-            }
-            if (textView.getVisibility() != 0) {
-                textView.setVisibility(0);
-                textView.setAlpha(0.0f);
-            }
-            textView.animate().setListener(null).cancel();
-            textView.animate().alpha(1.0f).setDuration(150L).start();
-        }
-    }
-
-    public final void e(boolean z) {
-        auc aucVar = this.d;
-        TextView[] textViewArr = this.a;
-        if (TextUtils.isEmpty(textViewArr[0].getText())) {
-            z = false;
-        }
-        if (this.n) {
-            return;
-        }
-        aucVar.a();
-        if (z) {
-            if (this.f) {
-                this.e = "timer";
-                return;
-            } else {
-                this.n = true;
-                a(textViewArr[0], aucVar, null);
-                return;
-            }
-        }
-        ValueAnimator valueAnimator = this.h;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.n = true;
-        this.f = false;
-        textViewArr[0].setVisibility(8);
-        textViewArr[1].setVisibility(8);
-        aucVar.setVisibility(0);
-    }
-
-    public void setSignalBarCount(int i) {
-        this.d.setSignalBarCount(i);
     }
 }

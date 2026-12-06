@@ -1,23 +1,94 @@
 // default package
 
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.graphics.drawable.BitmapDrawable;
-import java.util.List;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class k3d extends BitmapDrawable {
-    public final List a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class k3d {
+    public static final Rect f = new Rect();
+    public final n35 a = new n35();
+    public final m35 b = new m35();
+    public final f27 c = new f27(new lec((byte) 11));
+    public final f27 d = new f27(new lec((byte) 12));
+    public final f27 e = new f27(new lec((byte) 13));
 
-    public k3d(Bitmap bitmap, List list) {
-        super(bitmap);
-        this.a = list;
+    public final int a(l35 l35Var) {
+        if (l35Var instanceof n35) {
+            return ((n35) l35Var).b;
+        }
+        if (l35Var instanceof m35) {
+            return ((Integer) this.d.I(((m35) l35Var).d)).intValue();
+        }
+        if (l35Var instanceof r35) {
+            return a(((r35) l35Var).a);
+        }
+        return 0;
     }
 
-    public static BitmapDrawable a(Bitmap bitmap, List list) {
-        if (bitmap == null) {
-            return null;
+    public final int b(l35 l35Var) {
+        if (l35Var instanceof n35) {
+            return ((n35) l35Var).b;
         }
-        return (list == null || list.isEmpty()) ? new BitmapDrawable(bitmap) : new k3d(bitmap, list);
+        if (l35Var instanceof m35) {
+            return ((Integer) this.e.I(((m35) l35Var).d)).intValue();
+        }
+        if (l35Var instanceof r35) {
+            return b(((r35) l35Var).a);
+        }
+        return 0;
+    }
+
+    public final l35 c(Drawable drawable) {
+        boolean z = drawable instanceof ColorDrawable;
+        n35 n35Var = this.a;
+        if (z) {
+            n35Var.a(((ColorDrawable) drawable).getColor());
+            return n35Var;
+        }
+        boolean z2 = drawable instanceof em7;
+        m35 m35Var = this.b;
+        if (z2) {
+            em7 em7Var = (em7) drawable;
+            if (em7Var.s < 0) {
+                n35Var.a(-16777216);
+                return n35Var;
+            }
+            m35Var.b(em7Var.h);
+            return m35Var;
+        }
+        boolean z3 = drawable instanceof BitmapDrawable;
+        f27 f27Var = this.c;
+        if (z3) {
+            m35Var.b((Bitmap) f27Var.I(((BitmapDrawable) drawable).getBitmap()));
+            return m35Var;
+        }
+        if (drawable instanceof z92) {
+            return c(((z92) drawable).c(false));
+        }
+        if (drawable != null) {
+            Bitmap bitmap = m35Var.n;
+            if (bitmap == null || bitmap.isRecycled() || m35Var.n.getWidth() != 120 || m35Var.n.getHeight() != 120) {
+                m35Var.n = Bitmap.createBitmap(yt7.E1, yt7.E1, Bitmap.Config.ARGB_8888);
+            } else {
+                m35Var.n.eraseColor(0);
+            }
+            Canvas canvas = new Canvas(m35Var.n);
+            canvas.scale(1.0f, 1.3333334f);
+            Rect bounds = drawable.getBounds();
+            Rect rect = f;
+            rect.set(bounds);
+            drawable.setBounds(0, 0, yt7.E1, yt7.p2);
+            drawable.draw(canvas);
+            drawable.setBounds(rect);
+            m35Var.b(m35Var.n);
+            m35Var.n = null;
+            m35Var.b((Bitmap) f27Var.I(m35Var.d));
+        }
+        return m35Var;
     }
 }

@@ -1,90 +1,150 @@
 // default package
 
-import org.telegram.messenger.support.LongSparseIntArray;
+import android.os.SystemClock;
+import android.util.SparseArray;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final /* synthetic */ class uc7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kh7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ int h;
+    public final /* synthetic */ qh7 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ uc7(kh7 kh7Var, long j, int i, boolean z, int i2, int i3, byte b) {
+    public /* synthetic */ uc7(qh7 qh7Var, int i, byte b) {
         this.a = b;
-        this.b = kh7Var;
-        this.c = j;
-        this.d = i;
-        this.e = z;
-        this.f = i2;
-        this.h = i3;
+        this.b = qh7Var;
+        this.c = i;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0049  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0068  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0082  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0094  */
     @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        boolean z;
         int i;
+        boolean z;
+        long j;
+        boolean z2;
+        long j2;
+        long j3;
+        int i2 = 0;
+        boolean z3 = true;
         switch (this.a) {
             case 0:
-                pl.e3(new uc7(this.b, this.c, this.d, this.e, this.f, this.h, (byte) 1));
+                this.b.getConnectionsManager().cancelRequestsForGuid(this.c);
                 break;
-            default:
-                kh7 kh7Var = this.b;
-                qv7 notificationsController = kh7Var.getNotificationsController();
-                long j = this.c;
-                notificationsController.L(null, j, this.d, 0, this.e);
-                TLRPC.Dialog dialog = (TLRPC.Dialog) kh7Var.T.f(j);
-                if (dialog != null) {
-                    int i2 = dialog.unread_count;
-                    int i3 = this.f;
-                    if (i3 != 0) {
-                        int i4 = dialog.top_message;
-                        int i5 = this.h;
-                        if (i5 > i4) {
-                            int max = Math.max(i2 - i3, 0);
-                            dialog.unread_count = max;
-                            if (i5 != Integer.MAX_VALUE && max > (i = i5 - dialog.top_message)) {
-                                dialog.unread_count = i;
-                            }
-                            z = dialog.unread_mark;
-                            if (z) {
-                                dialog.unread_mark = false;
-                                kh7Var.getMessagesStorage().I1(dialog.id, false);
-                            }
-                            if ((i2 == 0 || z) && dialog.unread_count == 0) {
-                                kh7Var.p2(j, 0L, null);
-                                if (kh7Var.l0()) {
-                                    kh7Var.i5(null);
-                                    kh7Var.getNotificationCenter().k(3, new Object[0]);
+            case 1:
+                qh7 qh7Var = this.b;
+                int i3 = this.c;
+                if ((qh7Var.Q1 == null && qh7Var.R1 == null && !qh7Var.O1) || ((i = qh7Var.P1) != 0 && i3 < i)) {
+                    qm6 qm6Var = null;
+                    Utilities.d.b(new zb7(qh7Var, qm6Var, qm6Var, (byte) 2));
+                    break;
+                }
+                break;
+            case 2:
+                qh7 qh7Var2 = this.b;
+                int i4 = this.c;
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                qm6 qm6Var2 = qh7Var2.D0;
+                int m = qm6Var2.m();
+                int i5 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                int i6 = 0;
+                while (i6 < m) {
+                    SparseArray sparseArray = (SparseArray) qm6Var2.n(i6);
+                    if (sparseArray == null) {
+                        z = z3;
+                        j = elapsedRealtime;
+                    } else {
+                        int size = sparseArray.size();
+                        int i7 = i2;
+                        while (true) {
+                            int i8 = 1000;
+                            if (i7 < size) {
+                                k97 k97Var = (k97) sparseArray.valueAt(i7);
+                                TLRPC.Poll poll = ((TLRPC.TL_messageMediaPoll) k97Var.k.media).poll;
+                                int i9 = poll.close_date;
+                                boolean z4 = (i9 == 0 || poll.closed) ? false : z3;
+                                if (z4) {
+                                    if (i9 <= i4) {
+                                        z2 = z3;
+                                        j2 = elapsedRealtime;
+                                        boolean z5 = z2;
+                                        if (Math.abs(j2 - k97Var.w0) < i8) {
+                                            k97Var.w0 = j2;
+                                            TLRPC.TL_messages_getPollResults tL_messages_getPollResults = new TLRPC.TL_messages_getPollResults();
+                                            tL_messages_getPollResults.peer = qh7Var2.j1(k97.B0(k97Var.k));
+                                            tL_messages_getPollResults.msg_id = k97Var.f1();
+                                            TLRPC.Message message = k97Var.k;
+                                            if (message != null && k97Var.D == 17) {
+                                                TLRPC.MessageMedia o1 = k97.o1(message);
+                                                if (o1 instanceof TLRPC.TL_messageMediaPoll) {
+                                                    j3 = ((TLRPC.TL_messageMediaPoll) o1).poll.hash;
+                                                    tL_messages_getPollResults.poll_hash = j3;
+                                                    qh7Var2.getConnectionsManager().sendRequest(tL_messages_getPollResults, new w91((byte) 6, qh7Var2, z4));
+                                                }
+                                            }
+                                            j3 = 0;
+                                            tL_messages_getPollResults.poll_hash = j3;
+                                            qh7Var2.getConnectionsManager().sendRequest(tL_messages_getPollResults, new w91((byte) 6, qh7Var2, z4));
+                                        } else if (!k97Var.v0 && !z4) {
+                                            sparseArray.remove(k97Var.f1());
+                                            size--;
+                                            i7--;
+                                        }
+                                        i7++;
+                                        z3 = z5;
+                                        elapsedRealtime = j2;
+                                    } else {
+                                        i5 = Math.min(i5, i9 - i4);
+                                    }
+                                }
+                                z2 = z3;
+                                i8 = 30000;
+                                j2 = elapsedRealtime;
+                                boolean z52 = z2;
+                                if (Math.abs(j2 - k97Var.w0) < i8) {
+                                }
+                                i7++;
+                                z3 = z52;
+                                elapsedRealtime = j2;
+                            } else {
+                                z = z3;
+                                j = elapsedRealtime;
+                                if (i5 < 5) {
+                                    qh7Var2.F0 = Math.min(qh7Var2.F0, System.currentTimeMillis() - ((5 - i5) * 1000));
+                                }
+                                if (sparseArray.size() == 0) {
+                                    qm6Var2.l(qm6Var2.j(i6));
+                                    m--;
+                                    i6--;
                                 }
                             }
-                            kh7Var.getNotificationCenter().k(2, 256);
                         }
                     }
-                    dialog.unread_count = 0;
-                    z = dialog.unread_mark;
-                    if (z) {
-                    }
-                    if (i2 == 0) {
-                    }
-                    kh7Var.p2(j, 0L, null);
-                    if (kh7Var.l0()) {
-                    }
-                    kh7Var.getNotificationCenter().k(2, 256);
+                    i6++;
+                    i2 = 0;
+                    z3 = z;
+                    elapsedRealtime = j;
                 }
-                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
-                longSparseIntArray.put(j, 0);
-                kh7Var.getNotificationsController().J(longSparseIntArray);
+                qh7Var2.E0 = qm6Var2.m();
                 break;
+            default:
+                qh7 qh7Var3 = this.b;
+                int i10 = this.c;
+                if (i10 != 1) {
+                    qh7Var3.u4(i10);
+                    break;
+                } else {
+                    qh7Var3.j0 = false;
+                    qh7Var3.B();
+                    break;
+                }
         }
     }
 }

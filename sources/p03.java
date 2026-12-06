@@ -1,40 +1,36 @@
 // default package
 
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.io.File;
-import java.io.FilenameFilter;
-import java.util.ArrayList;
+import j$.util.function.BiConsumer$-CC;
+import java.util.List;
+import java.util.function.BiConsumer;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class p03 implements FilenameFilter {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class p03 implements BiConsumer {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ rz0 b;
 
-    public /* synthetic */ p03(byte b) {
+    public /* synthetic */ p03(rz0 rz0Var, byte b) {
         this.a = b;
+        this.b = rz0Var;
     }
 
-    @Override // java.io.FilenameFilter
-    public final boolean accept(File file, String str) {
-        switch (this.a) {
+    @Override // java.util.function.BiConsumer
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        rz0 rz0Var = this.b;
+        switch (b) {
             case 0:
-                return str.startsWith("aqs.");
-            case 1:
-                return str.startsWith(".ae");
-            case 2:
-                Object[] objArr = {"trigger-type-anomaly", "trigger-type-oom"};
-                ArrayList arrayList = new ArrayList(2);
-                for (int i = 0; i < 2; i++) {
-                    Object obj = objArr[i];
-                    Objects.requireNonNull(obj);
-                    arrayList.add(obj);
-                }
-                return DesugarCollections.unmodifiableList(arrayList).contains(str);
-            case 3:
-                return str.startsWith("event");
+                ((t03) rz0Var).S1.addAll((List) obj2);
+                break;
             default:
-                return str.startsWith("event") && !str.endsWith("_");
+                ((w9a) rz0Var).b2.addAll((List) obj2);
+                break;
         }
+    }
+
+    public final /* synthetic */ BiConsumer andThen(BiConsumer biConsumer) {
+        byte b = this.a;
+        return BiConsumer$-CC.$default$andThen(this, biConsumer);
     }
 }

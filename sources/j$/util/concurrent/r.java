@@ -9,7 +9,7 @@ import java.util.function.IntFunction;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes4.dex */
 public final class r extends b implements Collection {
     private static final long serialVersionUID = 2249069246763182397L;
@@ -117,7 +117,7 @@ public final class r extends b implements Collection {
         return z;
     }
 
-    @Override // java.util.Collection, java.lang.Iterable, j$.util.Collection
+    @Override // java.util.Collection, java.lang.Iterable, j$.util.Collection, java.util.Set
     public final Spliterator spliterator() {
         ConcurrentHashMap concurrentHashMap = this.a;
         long j = concurrentHashMap.j();

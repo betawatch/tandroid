@@ -1,20 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ddf extends rhc {
-    @Override // rhc
-    public final void m(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
+public final class ddf extends c4 {
+    public static final Parcelable.Creator<ddf> CREATOR = new fdf((byte) 4);
+    public final byte[] a;
+
+    public ddf(byte[] bArr) {
+        this.a = bArr;
     }
 
-    @Override // rhc
-    public final void n(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
-
-    @Override // rhc
-    public final void o(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.c(parcel, 1, this.a);
+        u6f.s(parcel, r);
     }
 }

@@ -1,47 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class f5f {
-    public static final int a(int i, int i2, int i3) {
-        if (i3 > 0) {
-            if (i < i2) {
-                int i4 = i2 % i3;
-                if (i4 < 0) {
-                    i4 += i3;
-                }
-                int i5 = i % i3;
-                if (i5 < 0) {
-                    i5 += i3;
-                }
-                int i6 = (i4 - i5) % i3;
-                if (i6 < 0) {
-                    i6 += i3;
-                }
-                return i2 - i6;
-            }
-        } else {
-            if (i3 >= 0) {
-                zf6.i("Step is zero.");
-                return 0;
-            }
-            if (i > i2) {
-                int i7 = -i3;
-                int i8 = i % i7;
-                if (i8 < 0) {
-                    i8 += i7;
-                }
-                int i9 = i2 % i7;
-                if (i9 < 0) {
-                    i9 += i7;
-                }
-                int i10 = (i8 - i9) % i7;
-                if (i10 < 0) {
-                    i10 += i7;
-                }
-                return i10 + i2;
-            }
-        }
-        return i2;
+public final class f5f extends yze {
+    public final byte[] c;
+
+    public f5f(byte[] bArr) {
+        super(Arrays.copyOfRange(bArr, 0, 25));
+        this.c = bArr;
+    }
+
+    @Override // yze
+    public final byte[] T() {
+        return this.c;
     }
 }

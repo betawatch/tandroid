@@ -1,11 +1,152 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class et8 extends c7f {
-    public static final et8 b = new et8();
-    public static final et8 c = new et8();
-    public static final et8 d = new et8();
-    public static final et8 e = new et8();
-    public static final et8 f = new et8();
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.style.ImageSpan;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class et8 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final StaticLayout c;
+    public final float d;
+    public final float e;
+    public final int f;
+    public final int h;
+    public final boolean n;
+    public final zm r;
+    public boolean s;
+    public float w;
+    public ValueAnimator x;
+    public final /* synthetic */ ft8 y;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public et8(ft8 ft8Var, Context context, String str, boolean z) {
+        super(context);
+        CharSequence upperCase;
+        this.y = ft8Var;
+        TextPaint textPaint = new TextPaint(1);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.r = new zm(this, 0L, 220L, n63.h);
+        this.s = true;
+        this.n = z;
+        paint.setColor(-15098625);
+        paint2.setColor(1610612736);
+        textPaint.setTextSize(ul.M(13.0f));
+        textPaint.setColor(-1);
+        textPaint.setTypeface(ul.o());
+        if (z) {
+            SpannableString spannableString = new SpannableString(">");
+            Drawable mutate = getResources().getDrawable(R.drawable.attach_arrow_right).mutate();
+            mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            mutate.setBounds(0, 0, ul.M(12.0f), ul.M(12.0f));
+            spannableString.setSpan(new ImageSpan(mutate, 2), 0, spannableString.length(), 33);
+            upperCase = fg6.a0 ? new SpannableStringBuilder(spannableString).append((CharSequence) "\u2009").append((CharSequence) str.toUpperCase()) : new SpannableStringBuilder(str.toUpperCase()).append((CharSequence) "\u2009").append((CharSequence) spannableString);
+        } else {
+            upperCase = str.toUpperCase();
+        }
+        StaticLayout staticLayout = new StaticLayout(upperCase, textPaint, ul.M(180.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.c = staticLayout;
+        this.d = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
+        float lineWidth = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
+        this.e = lineWidth;
+        int M = ul.M(48.0f) + ((int) lineWidth);
+        this.f = M;
+        if (!z) {
+            this.f = Math.max(ul.M(80.0f), M);
+        }
+        this.h = ul.M(40.0f);
+        setOnClickListener(new os7(this, (byte) 29));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (isPressed()) {
+            float f = this.w;
+            if (f != 1.0f) {
+                float min = (Math.min(40.0f, 1000.0f / ul.r) / 80.0f) + f;
+                this.w = min;
+                this.w = Utilities.i(min, 1.0f, 0.0f);
+                invalidate();
+            }
+        }
+        float e = this.r.e(false, this.s ? 1.0f : 0.5f);
+        int saveCount = canvas.getSaveCount();
+        if (e < 1.0f) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (e * 255.0f), 31);
+        }
+        float f2 = ((1.0f - this.w) * 0.1f) + 0.9f;
+        canvas.save();
+        canvas.scale(f2, f2, getWidth() / 2.0f, getHeight() / 2.0f);
+        canvas.drawRect(ul.M(25.0f), ul.M(4.0f), getWidth() - ul.M(25.0f), getHeight() - ul.M(4.0f), this.b);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), yt7.d4, 31);
+        RectF rectF = ul.P;
+        rectF.set(ul.M(10.0f), ul.M(4.0f), getWidth() - ul.M(10.0f), getHeight() - ul.M(4.0f));
+        canvas.drawRoundRect(rectF, ul.M(20.0f), ul.M(20.0f), this.a);
+        canvas.save();
+        float M = (((this.f - this.e) / 2.0f) + ul.M(this.n ? 3.0f : 0.0f)) - this.d;
+        int height = getHeight();
+        StaticLayout staticLayout = this.c;
+        canvas.translate(M, (height - staticLayout.getHeight()) / 2.0f);
+        staticLayout.draw(canvas);
+        canvas.restore();
+        canvas.restoreToCount(saveCount);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.f, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.h, TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            if (z && (valueAnimator = this.x) != null) {
+                valueAnimator.removeAllListeners();
+                this.x.cancel();
+            }
+            if (z) {
+                return;
+            }
+            float f = this.w;
+            if (f != 0.0f) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                this.x = ofFloat;
+                ofFloat.addUpdateListener(new ud6(this, (byte) 21));
+                this.x.addListener(new m58(this, (byte) 23));
+                f10.o(1.5f, this.x);
+                this.x.setDuration(350L);
+                this.x.start();
+            }
+        }
+    }
 }

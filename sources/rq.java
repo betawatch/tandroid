@@ -1,34 +1,110 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import android.database.DataSetObserver;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ListAdapter;
+import android.widget.SpinnerAdapter;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public interface rq {
-    boolean a();
+public final class rq implements ListAdapter, SpinnerAdapter {
+    public SpinnerAdapter a;
+    public ListAdapter b;
 
-    int b();
+    @Override // android.widget.ListAdapter
+    public final boolean areAllItemsEnabled() {
+        ListAdapter listAdapter = this.b;
+        if (listAdapter != null) {
+            return listAdapter.areAllItemsEnabled();
+        }
+        return true;
+    }
 
-    void c(int i);
+    @Override // android.widget.Adapter
+    public final int getCount() {
+        SpinnerAdapter spinnerAdapter = this.a;
+        if (spinnerAdapter == null) {
+            return 0;
+        }
+        return spinnerAdapter.getCount();
+    }
 
-    void dismiss();
+    @Override // android.widget.SpinnerAdapter
+    public final View getDropDownView(int i, View view, ViewGroup viewGroup) {
+        SpinnerAdapter spinnerAdapter = this.a;
+        if (spinnerAdapter == null) {
+            return null;
+        }
+        return spinnerAdapter.getDropDownView(i, view, viewGroup);
+    }
 
-    CharSequence f();
+    @Override // android.widget.Adapter
+    public final Object getItem(int i) {
+        SpinnerAdapter spinnerAdapter = this.a;
+        if (spinnerAdapter == null) {
+            return null;
+        }
+        return spinnerAdapter.getItem(i);
+    }
 
-    Drawable h();
+    @Override // android.widget.Adapter
+    public final long getItemId(int i) {
+        SpinnerAdapter spinnerAdapter = this.a;
+        if (spinnerAdapter == null) {
+            return -1L;
+        }
+        return spinnerAdapter.getItemId(i);
+    }
 
-    void i(CharSequence charSequence);
+    @Override // android.widget.Adapter
+    public final int getItemViewType(int i) {
+        return 0;
+    }
 
-    void j(Drawable drawable);
+    @Override // android.widget.Adapter
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        return getDropDownView(i, view, viewGroup);
+    }
 
-    void k(int i);
+    @Override // android.widget.Adapter
+    public final int getViewTypeCount() {
+        return 1;
+    }
 
-    void l(int i);
+    @Override // android.widget.Adapter
+    public final boolean hasStableIds() {
+        SpinnerAdapter spinnerAdapter = this.a;
+        return spinnerAdapter != null && spinnerAdapter.hasStableIds();
+    }
 
-    void m(int i, int i2);
+    @Override // android.widget.Adapter
+    public final boolean isEmpty() {
+        return getCount() == 0;
+    }
 
-    int n();
+    @Override // android.widget.ListAdapter
+    public final boolean isEnabled(int i) {
+        ListAdapter listAdapter = this.b;
+        if (listAdapter != null) {
+            return listAdapter.isEnabled(i);
+        }
+        return true;
+    }
 
-    void p(ListAdapter listAdapter);
+    @Override // android.widget.Adapter
+    public final void registerDataSetObserver(DataSetObserver dataSetObserver) {
+        SpinnerAdapter spinnerAdapter = this.a;
+        if (spinnerAdapter != null) {
+            spinnerAdapter.registerDataSetObserver(dataSetObserver);
+        }
+    }
+
+    @Override // android.widget.Adapter
+    public final void unregisterDataSetObserver(DataSetObserver dataSetObserver) {
+        SpinnerAdapter spinnerAdapter = this.a;
+        if (spinnerAdapter != null) {
+            spinnerAdapter.unregisterDataSetObserver(dataSetObserver);
+        }
+    }
 }

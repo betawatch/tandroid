@@ -1,435 +1,219 @@
 // default package
 
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.EnumMap;
-import java.util.Set;
-import java.util.regex.Pattern;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class ml2 implements sbd {
-    static {
-        Pattern.compile("[0-9]+");
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public abstract class ml2 extends Drawable {
+    public final Paint a;
+    public long b;
+    public final RectF c;
+    public float d;
+    public boolean e;
+    public int f;
+    public int g;
+
+    public ml2(float f) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.c = new RectF();
+        this.g = yt7.d4;
+        paint.setColor(-1);
+        paint.setStrokeWidth(ul.M(f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStyle(Paint.Style.STROKE);
+        this.f = ul.M(8.0f);
     }
 
-    public static int a(int i, CharSequence charSequence) {
-        char charAt;
-        int length = charSequence.length();
-        if (i < length) {
-            char charAt2 = charSequence.charAt(i);
-            if (charAt2 == 241) {
-                return 4;
-            }
-            if (charAt2 >= '0' && charAt2 <= '9') {
-                int i2 = i + 1;
-                return (i2 >= length || (charAt = charSequence.charAt(i2)) < '0' || charAt > '9') ? 2 : 3;
-            }
-        }
-        return 1;
+    public int a() {
+        return svb.x0(null, svb.fg, false);
     }
 
-    public static boolean[] b(int i, ArrayList arrayList) {
-        int i2 = i % rt7.n1;
-        if (i2 < 0) {
-            zf6.i("Unable to compute a valid input checksum");
-            return null;
-        }
-        int[][] iArr = q83.a;
-        arrayList.add(iArr[i2]);
-        arrayList.add(iArr[106]);
-        int size = arrayList.size();
-        int i3 = 0;
-        int i4 = 0;
-        while (i4 < size) {
-            Object obj = arrayList.get(i4);
-            i4++;
-            for (int i5 : (int[]) obj) {
-                i3 += i5;
-            }
-        }
-        boolean[] zArr = new boolean[i3];
-        int size2 = arrayList.size();
-        int i6 = 0;
-        int i7 = 0;
-        while (i7 < size2) {
-            Object obj2 = arrayList.get(i7);
-            i7++;
-            boolean z = true;
-            int i8 = 0;
-            int i9 = i6;
-            for (int i10 : (int[]) obj2) {
-                int i11 = 0;
-                while (i11 < i10) {
-                    zArr[i9] = z;
-                    i11++;
-                    i9++;
-                }
-                i8 += i10;
-                z = !z;
-            }
-            i6 += i8;
-        }
-        return zArr;
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:198:0x0248, code lost:
-    
-        if (r6 > 244) goto L171;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:217:0x027a, code lost:
-    
-        if (a(r5 + 3, r28) == 3) goto L170;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:218:0x0298, code lost:
-    
-        r6 = 99;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:224:0x028a, code lost:
-    
-        if (r14 == r9) goto L171;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:228:0x0296, code lost:
-    
-        if (r6 == 3) goto L170;
-     */
-    @Override // sbd
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0149  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x015b  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x016d  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x017f  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x01b5  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x01be  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x0156  */
+    @Override // android.graphics.drawable.Drawable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final qk0 o(String str, zf0 zf0Var, EnumMap enumMap) {
-        int i;
-        int i2;
-        boolean[] b;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int a;
-        int i7;
-        int i8;
-        boolean z;
-        Object obj = null;
-        if (str.isEmpty()) {
-            zf6.i("Found empty contents");
-            return null;
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float x;
+        Paint paint;
+        float f5;
+        long currentTimeMillis = System.currentTimeMillis();
+        int a = a();
+        Paint paint2 = this.a;
+        if (a != 0) {
+            this.g = Color.alpha(a);
+            paint2.setColor(qo2.o(a, yt7.d4));
         }
-        Set singleton = Collections.singleton(zf0.b);
-        if (singleton != null && !singleton.contains(zf0Var)) {
-            k32.h("Can only encode ", singleton, ", but got ", zf0Var);
-            return null;
+        long j = this.b;
+        if (j != 0) {
+            long j2 = currentTimeMillis - j;
+            boolean z = this.e;
+            if (z || this.d != 0.0f) {
+                float f6 = ((j2 * 360) / 500.0f) + this.d;
+                this.d = f6;
+                if (z || f6 < 720.0f) {
+                    this.d = f6 - (((int) (f6 / 720.0f)) * 720);
+                } else {
+                    this.d = 0.0f;
+                }
+                invalidateSelf();
+            }
         }
-        m54 m54Var = m54.c;
-        int parseInt = enumMap.containsKey(m54Var) ? Integer.parseInt(enumMap.get(m54Var).toString()) : 10;
-        m54 m54Var2 = m54.y;
-        int i9 = -1;
-        int i10 = 0;
-        int i11 = 2;
-        if (enumMap.containsKey(m54Var2)) {
-            String obj2 = enumMap.get(m54Var2).toString();
-            obj2.getClass();
-            switch (obj2.hashCode()) {
-                case 65:
-                    if (obj2.equals("A")) {
-                        z = false;
-                        break;
-                    }
-                    z = -1;
-                    break;
-                case rt7.C0 /* 66 */:
-                    if (obj2.equals("B")) {
-                        z = true;
-                        break;
-                    }
-                    z = -1;
-                    break;
-                case rt7.D0 /* 67 */:
-                    if (obj2.equals("C")) {
-                        z = 2;
-                        break;
-                    }
-                    z = -1;
-                    break;
-                default:
-                    z = -1;
-                    break;
-            }
-            switch (z) {
-                case false:
-                    i = 101;
-                    break;
-                case true:
-                    i = 100;
-                    break;
-                case true:
-                    i = 99;
-                    break;
-                default:
-                    zf6.i("Unsupported code set hint: ".concat(obj2));
-                    return null;
-            }
+        if (this.g == 255 || getBounds() == null || getBounds().isEmpty()) {
+            canvas2 = canvas;
+            canvas2.save();
         } else {
-            i = -1;
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, this.g, 31);
         }
-        int length = str.length();
-        for (int i12 = 0; i12 < length; i12++) {
-            char charAt = str.charAt(i12);
-            switch (charAt) {
-                case rt7.P3 /* 241 */:
-                case rt7.Q3 /* 242 */:
-                case rt7.R3 /* 243 */:
-                case rt7.S3 /* 244 */:
-                    break;
-                default:
-                    if (charAt > 127) {
-                        zf6.i(io9.j(charAt, "Bad character in input: ASCII value="));
-                        return null;
-                    }
-                    break;
+        canvas2.translate(ul.M(24.0f) / 2, ul.M(24.0f) / 2);
+        canvas2.rotate(-45.0f);
+        float f7 = this.d;
+        if (f7 < 0.0f || f7 >= 90.0f) {
+            if (f7 >= 90.0f && f7 < 180.0f) {
+                f4 = xg4.x(f7, 90.0f, 90.0f, 1.0f);
+                f2 = 0.0f;
+                f = 0.0f;
+                f3 = 1.0f;
+            } else if (f7 < 180.0f || f7 >= 270.0f) {
+                if (f7 >= 270.0f && f7 < 360.0f) {
+                    x = (f7 - 270.0f) / 90.0f;
+                } else if (f7 >= 360.0f && f7 < 450.0f) {
+                    x = xg4.x(f7, 360.0f, 90.0f, 1.0f);
+                } else if (f7 >= 450.0f && f7 < 540.0f) {
+                    f2 = (f7 - 450.0f) / 90.0f;
+                    f4 = 0.0f;
+                    f3 = 0.0f;
+                    f = 0.0f;
+                } else if (f7 >= 540.0f && f7 < 630.0f) {
+                    f4 = (f7 - 540.0f) / 90.0f;
+                    f3 = 0.0f;
+                    f = 0.0f;
+                    f2 = 1.0f;
+                } else if (f7 < 630.0f || f7 >= 720.0f) {
+                    f = 0.0f;
+                    f2 = 1.0f;
+                    f4 = f2;
+                } else {
+                    f3 = (f7 - 630.0f) / 90.0f;
+                    f = 0.0f;
+                    f2 = 1.0f;
+                    f4 = 1.0f;
+                }
+                f = x;
+                f2 = 0.0f;
+                f4 = f2;
+            } else {
+                f3 = xg4.x(f7, 180.0f, 90.0f, 1.0f);
+                f2 = 0.0f;
+                f4 = 0.0f;
+                f = 0.0f;
             }
-            switch (i) {
-                case rt7.j1 /* 99 */:
-                    if (charAt < '0' || ((charAt > '9' && charAt <= 127) || charAt == 242 || charAt == 243 || charAt == 244)) {
-                        zf6.i(io9.j(charAt, "Bad character in input for forced code set C: ASCII value="));
-                        return null;
-                    }
-                    break;
-                    break;
-                case rt7.k1 /* 100 */:
-                    if (charAt < ' ') {
-                        zf6.i(io9.j(charAt, "Bad character in input for forced code set B: ASCII value="));
-                        return null;
-                    }
-                    break;
-                case 101:
-                    if (charAt > '_' && charAt <= 127) {
-                        zf6.i(io9.j(charAt, "Bad character in input for forced code set A: ASCII value="));
-                        return null;
-                    }
-                    break;
+            if (f2 == 0.0f) {
+                paint = paint2;
+                canvas2.drawLine(0.0f, 0.0f, 0.0f, this.f * f2, paint);
+            } else {
+                paint = paint2;
             }
+            if (f4 != 0.0f) {
+                canvas.drawLine((-this.f) * f4, 0.0f, 0.0f, 0.0f, paint);
+            }
+            if (f3 != 0.0f) {
+                canvas.drawLine(0.0f, (-this.f) * f3, 0.0f, 0.0f, paint);
+            }
+            if (f != 1.0f) {
+                float f8 = this.f;
+                canvas.drawLine(f8 * f, 0.0f, f8, 0.0f, paint);
+            }
+            canvas.restore();
+            int centerX = getBounds().centerX();
+            int centerY = getBounds().centerY();
+            int i = this.f;
+            float f9 = centerX - i;
+            float f10 = centerY - i;
+            float f11 = centerX + i;
+            float f12 = centerY + i;
+            RectF rectF = this.c;
+            rectF.set(f9, f10, f11, f12);
+            f5 = this.d;
+            float f13 = (f5 >= 360.0f ? f5 - 360.0f : 0.0f) - 45.0f;
+            if (f5 >= 360.0f) {
+                f5 = 720.0f - f5;
+            }
+            canvas.drawArc(rectF, f13, f5, false, paint);
+            this.b = currentTimeMillis;
         }
-        m54 m54Var3 = m54.E;
-        char c = 241;
-        char c2 = ' ';
-        if (enumMap.containsKey(m54Var3) && Boolean.parseBoolean(enumMap.get(m54Var3).toString())) {
-            aj2 aj2Var = new aj2((byte) 16, false);
-            int[] iArr = {4, str.length()};
-            Class cls = Integer.TYPE;
-            aj2Var.b = (int[][]) Array.newInstance((Class<?>) cls, iArr);
-            aj2Var.c = (int[][]) Array.newInstance((Class<?>) cls, 4, str.length());
-            aj2Var.u(4, 0, str);
-            ArrayList arrayList = new ArrayList();
-            int[] iArr2 = {0};
-            int[] iArr3 = {1};
-            int length2 = str.length();
-            i2 = 0;
-            int i13 = 4;
-            while (i10 < length2) {
-                int i14 = ((int[][]) aj2Var.c)[xq8.F(i13)][i10];
-                int F = xq8.F(i14);
-                if (F == 0) {
-                    aj2.d(arrayList, i10 == 0 ? 103 : 101, iArr2, iArr3, i10);
-                    i7 = 1;
-                } else if (F == 1) {
-                    aj2.d(arrayList, i10 == 0 ? 104 : 100, iArr2, iArr3, i10);
-                    i7 = 2;
-                } else if (F != 2) {
-                    if (F == 3) {
-                        aj2.d(arrayList, 98, iArr2, iArr3, i10);
-                    }
-                    i7 = i13;
-                } else {
-                    aj2.d(arrayList, i10 == 0 ? 105 : 99, iArr2, iArr3, i10);
-                    i7 = 3;
-                }
-                if (i7 != 3) {
-                    switch (str.charAt(i10)) {
-                        case rt7.P3 /* 241 */:
-                            i8 = 102;
-                            break;
-                        case rt7.Q3 /* 242 */:
-                            i8 = 97;
-                            break;
-                        case rt7.R3 /* 243 */:
-                            i8 = 96;
-                            break;
-                        case rt7.S3 /* 244 */:
-                            if ((i7 != 1 || i14 == 4) && (i7 != 2 || i14 != 4)) {
-                                i8 = 100;
-                                break;
-                            } else {
-                                i8 = 101;
-                                break;
-                            }
-                        default:
-                            i8 = str.charAt(i10) - ' ';
-                            break;
-                    }
-                    if (((i7 == 1 && i14 != 4) || (i7 == 2 && i14 == 4)) && i8 < 0) {
-                        i8 += 96;
-                    }
-                    aj2.d(arrayList, i8, iArr2, iArr3, i10);
-                } else if (str.charAt(i10) == 241) {
-                    aj2.d(arrayList, rt7.m1, iArr2, iArr3, i10);
-                } else {
-                    aj2.d(arrayList, Integer.parseInt(str.substring(i10, i10 + 2)), iArr2, iArr3, i10);
-                    int i15 = i10 + 1;
-                    if (i15 < length2) {
-                        i10 = i15;
-                    }
-                }
-                i10++;
-                i13 = i7;
-                obj = null;
-            }
-            aj2Var.b = obj;
-            aj2Var.c = obj;
-            b = b(iArr2[0], arrayList);
-        } else {
-            i2 = 0;
-            int length3 = str.length();
-            ArrayList arrayList2 = new ArrayList();
-            int i16 = 1;
-            int i17 = 0;
-            int i18 = 0;
-            int i19 = 0;
-            while (i17 < length3) {
-                if (i == i9) {
-                    int a2 = a(i17, str);
-                    if (a2 == i11) {
-                        i4 = i19 == 101 ? 101 : 100;
-                        i3 = 96;
-                    } else if (a2 == 1) {
-                        if (i17 < str.length()) {
-                            char charAt2 = str.charAt(i17);
-                            if (charAt2 < c2) {
-                                i3 = 96;
-                            } else if (i19 == 101) {
-                                i3 = 96;
-                                if (charAt2 >= '`') {
-                                    if (charAt2 >= c) {
-                                    }
-                                    i4 = 100;
-                                }
-                            }
-                            i4 = 101;
-                        }
-                        i3 = 96;
-                        i4 = 100;
-                    } else {
-                        i3 = 96;
-                        if (i19 != 101 || a2 != 4) {
-                            if (i19 == 99) {
-                                i4 = 99;
-                            } else if (i19 == 100) {
-                                if (a2 != 4 && (a = a(i17 + 2, str)) != 1 && a != i11) {
-                                    if (a != 4) {
-                                        int i20 = 3;
-                                        int i21 = i17 + 4;
-                                        while (true) {
-                                            int a3 = a(i21, str);
-                                            if (a3 == i20) {
-                                                i21 += 2;
-                                                i20 = 3;
-                                            }
-                                        }
-                                    }
-                                }
-                                i4 = 100;
-                            } else if (a2 == 4) {
-                                a2 = a(i17 + 1, str);
-                            }
-                        }
-                        i4 = 101;
-                    }
-                } else {
-                    i3 = 96;
-                    i4 = i;
-                }
-                if (i4 == i19) {
-                    switch (str.charAt(i17)) {
-                        case rt7.P3 /* 241 */:
-                            c2 = ' ';
-                            i6 = rt7.m1;
-                            break;
-                        case rt7.Q3 /* 242 */:
-                            c2 = ' ';
-                            i6 = 97;
-                            break;
-                        case rt7.R3 /* 243 */:
-                            c2 = ' ';
-                            i6 = i3;
-                            break;
-                        case rt7.S3 /* 244 */:
-                            c2 = ' ';
-                            if (i19 == 101) {
-                                i6 = 101;
-                                break;
-                            } else {
-                                i6 = 100;
-                                break;
-                            }
-                        default:
-                            if (i19 != 100) {
-                                if (i19 != 101) {
-                                    int i22 = i17 + 1;
-                                    if (i22 == length3) {
-                                        zf6.i("Bad number of characters for digit only encoding.");
-                                        return null;
-                                    }
-                                    i6 = Integer.parseInt(str.substring(i17, i17 + 2));
-                                    i17 = i22;
-                                } else {
-                                    char charAt3 = str.charAt(i17);
-                                    int i23 = charAt3 - ' ';
-                                    i6 = i23 < 0 ? charAt3 + '@' : i23;
-                                }
-                                c2 = ' ';
-                                break;
-                            } else {
-                                c2 = ' ';
-                                i6 = str.charAt(i17) - ' ';
-                                break;
-                            }
-                    }
-                    i17++;
-                    i5 = i19;
-                } else {
-                    c2 = ' ';
-                    i5 = i4;
-                    i6 = i19 == 0 ? i4 != 100 ? i4 != 101 ? 105 : 103 : 104 : i4;
-                }
-                int i24 = i11;
-                arrayList2.add(q83.a[i6]);
-                i18 += i6 * i16;
-                if (i17 != 0) {
-                    i16++;
-                }
-                i19 = i5;
-                i9 = -1;
-                c = 241;
-                i11 = i24;
-            }
-            b = b(i18, arrayList2);
+        f2 = 1.0f - (f7 / 90.0f);
+        f = 0.0f;
+        f4 = 1.0f;
+        f3 = f4;
+        if (f2 == 0.0f) {
         }
-        int length4 = b.length;
-        int i25 = parseInt + length4;
-        int i26 = i2;
-        int max = Math.max(i26, i25);
-        int i27 = max / i25;
-        int i28 = (max - (length4 * i27)) / 2;
-        qk0 qk0Var = new qk0(max, 1);
-        int i29 = i26;
-        while (i29 < length4) {
-            if (b[i29]) {
-                qk0Var.d(i28, i26, i27, 1);
-            }
-            i29++;
-            i28 += i27;
+        if (f4 != 0.0f) {
         }
-        return qk0Var;
+        if (f3 != 0.0f) {
+        }
+        if (f != 1.0f) {
+        }
+        canvas.restore();
+        int centerX2 = getBounds().centerX();
+        int centerY2 = getBounds().centerY();
+        int i2 = this.f;
+        float f92 = centerX2 - i2;
+        float f102 = centerY2 - i2;
+        float f112 = centerX2 + i2;
+        float f122 = centerY2 + i2;
+        RectF rectF2 = this.c;
+        rectF2.set(f92, f102, f112, f122);
+        f5 = this.d;
+        float f132 = (f5 >= 360.0f ? f5 - 360.0f : 0.0f) - 45.0f;
+        if (f5 >= 360.0f) {
+        }
+        canvas.drawArc(rectF2, f132, f5, false, paint);
+        this.b = currentTimeMillis;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return ul.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return ul.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    public ml2() {
+        this(2.0f);
     }
 }

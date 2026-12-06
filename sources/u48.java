@@ -1,27 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class u48 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ em2 b;
+import java.io.IOException;
 
-    public /* synthetic */ u48(em2 em2Var, byte b) {
-        this.a = b;
-        this.b = em2Var;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public class u48 extends IOException {
+    public final boolean a;
+    public final byte b;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public u48(String str, Exception exc, boolean z, int i) {
+        super(str, exc);
+        this.a = z;
+        this.b = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        em2 em2Var = this.b;
-        switch (b) {
-            case 0:
-                em2Var.E(1.0f);
-                break;
-            default:
-                em2Var.E(1.0f);
-                break;
-        }
+    public static u48 a(String str, Exception exc) {
+        return new u48(str, exc, true, 1);
+    }
+
+    public static u48 b(String str, Exception exc) {
+        return new u48(str, exc, true, 4);
+    }
+
+    public static u48 c(String str) {
+        return new u48(str, null, true, 8);
+    }
+
+    public static u48 d(String str) {
+        return new u48(str, null, false, 1);
+    }
+
+    @Override // java.lang.Throwable
+    public String getMessage() {
+        String message = super.getMessage();
+        StringBuilder sb = new StringBuilder(message != null ? message.concat(" ") : "");
+        sb.append("{contentIsMalformed=");
+        sb.append(this.a);
+        sb.append(", dataType=");
+        return to9.l(sb, this.b, "}");
     }
 }

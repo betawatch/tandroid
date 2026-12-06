@@ -1,38 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public enum q3c extends f4c {
+public enum q3c extends m4c {
     public q3c() {
-        super("DoctypePublicIdentifier_singleQuoted", 57);
+        super("Doctype", 50);
     }
 
-    @Override // f4c
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        g1c g1cVar = p1cVar.m;
-        char d = jl1Var.d();
-        if (d == 0) {
-            p1cVar.m(this);
-            g1cVar.f.append((char) 65533);
+    @Override // m4c
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        char d = pl1Var.d();
+        r3c r3cVar = m4c.p0;
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            w1cVar.c = r3cVar;
             return;
         }
-        if (d == '\'') {
-            p1cVar.c = f4c.w0;
-            return;
-        }
-        a2c a2cVar = f4c.a;
-        if (d == '>') {
-            p1cVar.m(this);
-            p1cVar.j();
-            p1cVar.c = a2cVar;
-        } else {
+        if (d != '>') {
             if (d != 65535) {
-                g1cVar.f.append(d);
+                w1cVar.m(this);
+                w1cVar.c = r3cVar;
                 return;
             }
-            p1cVar.l(this);
-            p1cVar.j();
-            p1cVar.c = a2cVar;
+            w1cVar.l(this);
         }
+        w1cVar.m(this);
+        w1cVar.m.s();
+        w1cVar.j();
+        w1cVar.c = m4c.a;
     }
 }

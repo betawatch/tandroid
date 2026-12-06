@@ -1,74 +1,97 @@
 // default package
 
-import android.util.SparseIntArray;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class lq1 implements tpc {
-    public final /* synthetic */ AtomicBoolean a;
-    public final /* synthetic */ LinearLayout b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ HorizontalScrollView d;
-    public final /* synthetic */ SparseIntArray e;
-    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout f;
-    public final /* synthetic */ int[] g;
+public final class lq1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ fw1 a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ tta c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ uv1 e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ gw1 h;
 
-    public lq1(AtomicBoolean atomicBoolean, LinearLayout linearLayout, int i, HorizontalScrollView horizontalScrollView, SparseIntArray sparseIntArray, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
-        this.a = atomicBoolean;
-        this.b = linearLayout;
-        this.c = i;
-        this.d = horizontalScrollView;
-        this.e = sparseIntArray;
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.g = iArr;
+    public lq1(gw1 gw1Var, fw1 fw1Var, boolean z, tta ttaVar, boolean z2, uv1 uv1Var, boolean z3) {
+        this.h = gw1Var;
+        this.a = fw1Var;
+        this.b = z;
+        this.c = ttaVar;
+        this.d = z2;
+        this.e = uv1Var;
+        this.f = z3;
     }
 
-    @Override // tpc
-    public final void a(int i) {
-        this.f.getSwipeBack().f(this.g[0], this.e.get(i), true);
-    }
-
-    @Override // tpc
-    public final void b(float f, int i, int i2) {
-        HorizontalScrollView horizontalScrollView;
-        if (this.a.get()) {
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        gw1 gw1Var = this.h;
+        fw1[] fw1VarArr = gw1Var.R2;
+        tta[] ttaVarArr = gw1Var.S2;
+        gf0[] gf0VarArr = gw1Var.Q2;
+        Object tag = gw1Var.U2.getTag();
+        NumberTextView numberTextView = gw1Var.U2;
+        if (tag != null) {
+            numberTextView.setVisibility(4);
+            int b7 = gw1Var.b7();
+            gw1Var.U2.a(Math.min(b7 - 1, Math.max(1, b7 - gw1Var.a5[0])), false);
+        } else {
+            numberTextView.setAlpha(1.0f);
         }
-        float f2 = -1.0f;
-        float f3 = -1.0f;
-        int i3 = 0;
-        while (true) {
-            LinearLayout linearLayout = this.b;
-            int childCount = linearLayout.getChildCount();
-            horizontalScrollView = this.d;
-            if (i3 >= childCount) {
-                break;
-            }
-            ia9 ia9Var = (ia9) linearLayout.getChildAt(i3);
-            ia9Var.setOutlineProgress(i3 == i ? 1.0f - f : i3 == (i + 1) % this.c ? f : 0.0f);
-            if (i3 == i) {
-                f2 = ia9Var.getX() - ((horizontalScrollView.getWidth() - ia9Var.getWidth()) / 2.0f);
-            }
-            if (i3 == i + 1) {
-                f3 = ia9Var.getX() - ((horizontalScrollView.getWidth() - ia9Var.getWidth()) / 2.0f);
-            }
-            i3++;
+        gw1Var.U2.setTranslationY(0.0f);
+        ttaVarArr[0].setTranslationX(0.0f);
+        ttaVarArr[1].setTranslationX(0.0f);
+        gw1Var.U2.setTranslationX(gw1Var.V2 + 0.0f);
+        fw1 fw1Var = this.a;
+        fw1Var.setTranslationY(0.0f);
+        tta ttaVar = this.c;
+        if (!this.b) {
+            fw1Var.setTranslationY(0.0f);
+            ttaVar.setTranslationY(0.0f);
         }
-        if (f2 != -1.0f && f3 != -1.0f) {
-            horizontalScrollView.setScrollX((int) tg4.A(f3, f2, f, f2));
+        boolean z = this.d;
+        uv1 uv1Var = this.e;
+        if (!z) {
+            uv1Var.setTranslationY(0.0f);
         }
-        SparseIntArray sparseIntArray = this.e;
-        this.f.getSwipeBack().f(this.g[0], (int) ((sparseIntArray.get(i + 1, 0) * f) + ((1.0f - f) * sparseIntArray.get(i, 0))), false);
-    }
-
-    @Override // tpc
-    public final void c(int i) {
-        if (i == 0) {
-            this.a.set(false);
+        fw1VarArr[0].setTranslationX(0.0f);
+        fw1VarArr[1].setTranslationX(0.0f);
+        gf0VarArr[1].setAlpha(1.0f);
+        gf0VarArr[1].setScaleX(1.0f);
+        gf0VarArr[1].setScaleY(1.0f);
+        gf0VarArr[0].setAlpha(1.0f);
+        gf0VarArr[0].setScaleX(1.0f);
+        gf0VarArr[0].setScaleY(1.0f);
+        tta ttaVar2 = ttaVarArr[0];
+        ttaVarArr[1] = ttaVar2;
+        ttaVarArr[0] = ttaVar;
+        ttaVar2.setVisibility(4);
+        uv1[] uv1VarArr = gw1Var.T2;
+        uv1 uv1Var2 = uv1VarArr[0];
+        uv1VarArr[1] = uv1Var2;
+        uv1VarArr[0] = uv1Var;
+        uv1Var2.setVisibility(4);
+        fw1 fw1Var2 = fw1VarArr[0];
+        if (fw1Var != fw1Var2) {
+            fw1VarArr[1] = fw1Var2;
+            fw1VarArr[0] = fw1Var;
+            fw1Var2.setVisibility(4);
         }
+        if (this.f) {
+            gf0VarArr[1].setImageBitmap(null);
+            gf0VarArr[1].setVisibility(4);
+        }
+        gf0 gf0Var = gf0VarArr[1];
+        gf0 gf0Var2 = gf0VarArr[0];
+        gf0VarArr[1] = gf0Var2;
+        gf0VarArr[0] = gf0Var;
+        gf0Var2.setAlpha(1.0f);
+        gf0VarArr[1].setScaleX(1.0f);
+        gf0VarArr[1].setScaleY(1.0f);
+        gf0VarArr[1].setVisibility(4);
+        gw1Var.W2[0] = null;
+        gw1Var.P2 = false;
     }
 }

@@ -1,105 +1,125 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Layout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_iv;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class ds9 extends ql9 implements evb, ltb {
-    public final hvb n;
-    public final tm9 r;
-    public bs9 s;
-    public final ArrayList w;
-    public boolean x;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class ds9 extends MetricAffectingSpan {
+    public final gs9 a;
+    public final int b;
+    public final boolean c;
+    public boolean d;
+    public int e;
 
-    public ds9(Context context, hvb hvbVar) {
-        super(context);
-        this.w = new ArrayList();
-        this.n = hvbVar;
-        f(pl.M(16.0f), pl.M(1.0f), pl.M(16.0f), pl.M(8.0f));
-        tm9 tm9Var = new tm9(context, hvbVar);
-        this.r = tm9Var;
-        tm9Var.setPadding(pl.M(2.0f), pl.M(1.0f), pl.M(2.0f), pl.M(1.0f));
-        tm9Var.setAllowNewlines(false);
-        tm9Var.setInputType(147457);
-        tm9Var.setGravity(8388659);
-        tm9Var.setTextSize(1, Math.max(8, tla.R0 - 2));
-        tm9Var.setTypeface(pl.p1("fonts/rmedium.ttf"));
-        tm9Var.setTextColorKey(lvb.Fi);
-        tm9Var.setAccentHint(true);
-        tm9Var.setHint(ag6.M0(2131754005, null));
-        tm9Var.setListener(new vp8(this, (byte) 11));
-        tm9Var.setDelegate(new pl9(this, (byte) 7));
-        addView(tm9Var, j0f.e(-1, -2, 51));
-        updateColors();
+    public ds9(gs9 gs9Var, int i, boolean z) {
+        this.a = gs9Var;
+        this.b = i;
+        this.c = z;
     }
 
-    @Override // evb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(lvb.Fi));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        bs9 bs9Var = this.s;
-        mtb textSelectionHelper = bs9Var != null ? ((ko9) bs9Var).a.getTextSelectionHelper() : null;
-        if (textSelectionHelper != null) {
-            ArrayList arrayList = this.w;
-            arrayList.clear();
-            k(arrayList);
-            for (int i = 0; i < arrayList.size(); i++) {
-                wtb wtbVar = (wtb) arrayList.get(i);
-                canvas.save();
-                canvas.translate(wtbVar.getX(), wtbVar.getY());
-                textSelectionHelper.Y(canvas, this, i);
-                canvas.restore();
+    public final void a(TextPaint textPaint) {
+        Typeface p1;
+        int M;
+        int w0;
+        int i = this.b;
+        int i2 = i & 15;
+        if (i2 == 8) {
+            p1 = Typeface.MONOSPACE;
+        } else if (i2 == 11) {
+            p1 = ul.o();
+        } else if (i2 >= 1 && i2 <= 6) {
+            p1 = TLObject.hasFlag(i, 32) ? ul.p1("fonts/rmediumitalic.ttf") : ul.o();
+        } else if (TLObject.hasFlag(i, 256)) {
+            p1 = Typeface.MONOSPACE;
+        } else {
+            boolean hasFlag = TLObject.hasFlag(i, 16);
+            boolean z = TLObject.hasFlag(i, 32) || i2 == 12;
+            p1 = hasFlag ? z ? ul.p1("fonts/rmediumitalic.ttf") : ul.o() : z ? ul.p1("fonts/ritalic.ttf") : null;
+        }
+        if (p1 != null) {
+            textPaint.setTypeface(p1);
+        }
+        int i3 = fma.R0;
+        if (i2 != 14 || !this.d) {
+            switch (i2) {
+                case 1:
+                    M = ul.M(i3 + 4);
+                    break;
+                case 2:
+                    M = ul.M(i3 + 2);
+                    break;
+                case 3:
+                    M = ul.M(i3 + 1);
+                    break;
+                case 4:
+                case 5:
+                case 6:
+                    M = ul.M(i3);
+                    break;
+                case 7:
+                case 13:
+                    M = ul.M(i3 - 2);
+                    break;
+                case 8:
+                    int i4 = i3 - 2;
+                    M = ul.M(Math.max(Math.min(10, i4), i4 - this.e));
+                    break;
+                case 9:
+                case 11:
+                case 12:
+                    M = ul.M(i3 - 2);
+                    break;
+                case 10:
+                    M = ul.M(i3 - 2);
+                    break;
+                case 14:
+                    M = ul.M(Math.max(8, i3 - 2));
+                    break;
+                case 15:
+                    M = ul.M(i3 - 2);
+                    break;
+                default:
+                    M = ul.M(i3);
+                    break;
+            }
+        } else {
+            M = ul.M(i3);
+        }
+        if (TLObject.hasFlag(i, 6144)) {
+            M -= ul.M(4.0f);
+        }
+        textPaint.setTextSize(M);
+        if (!this.c) {
+            textPaint.setFlags(TLObject.setFlag(TLObject.setFlag(textPaint.getFlags(), 8, TLObject.hasFlag(i, 64)), 16, TLObject.hasFlag(i, 128)));
+            if (i2 != 8) {
+                gs9 gs9Var = this.a;
+                if (i2 == 11) {
+                    w0 = svb.w0(gs9Var.D() ? svb.Tb : svb.Nd, gs9Var.D);
+                } else if (i2 == 10) {
+                    w0 = svb.r1(0.5f, svb.w0(gs9Var.D() ? svb.Wc : svb.Vc, gs9Var.D));
+                } else {
+                    w0 = svb.w0(gs9Var.D() ? svb.Wc : svb.Vc, gs9Var.D);
+                }
+                textPaint.setColor(w0);
             }
         }
-        super.dispatchDraw(canvas);
-    }
-
-    public final void g() {
-        kl0 kl0Var;
-        bs9 bs9Var = this.s;
-        if (bs9Var == null || (kl0Var = this.a) == null) {
-            return;
-        }
-        long j = kl0Var.t;
-        TL_iv.RichText f = bt9.f(this.r.getText());
-        HashMap hashMap = ((ko9) bs9Var).a.u3;
-        if (f == null || (f instanceof TL_iv.textEmpty)) {
-            hashMap.remove(Long.valueOf(j));
-        } else {
-            hashMap.put(Long.valueOf(j), f);
+        if (TLObject.hasFlag(i, TLObject.FLAG_12)) {
+            textPaint.baselineShift -= ul.M(6.0f);
+        } else if (TLObject.hasFlag(i, 2048)) {
+            textPaint.baselineShift = ul.M(2.0f) + textPaint.baselineShift;
         }
     }
 
-    public kl0 getRow() {
-        return this.a;
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        a(textPaint);
     }
 
-    @Override // ltb
-    public final void k(ArrayList arrayList) {
-        tm9 tm9Var = this.r;
-        Layout layout = tm9Var.getLayout();
-        if (layout == null) {
-            return;
-        }
-        arrayList.add(new as9(layout, tm9Var.getPaddingLeft() + tm9Var.getLeft(), tm9Var.getPaddingTop() + tm9Var.getTop(), (byte) 0));
-    }
-
-    @Override // evb
-    public final void updateColors() {
-        tm9 tm9Var = this.r;
-        tm9Var.updateColors();
-        int i = lvb.Fi;
-        hvb hvbVar = this.n;
-        tm9Var.setTextColor(lvb.v0(i, hvbVar));
-        tm9Var.setHintTextColor(lvb.p1(0.5f, lvb.v0(i, hvbVar)));
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        a(textPaint);
     }
 }

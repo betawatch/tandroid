@@ -1,6 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.hardware.camera2.CameraCharacteristics;
+import android.util.Range;
+import android.util.Size;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public interface nu9 {
+public final class nu9 {
+    public final String a;
+    public final cw9 b;
+    public final CameraCharacteristics c;
+    public final Size d;
+    public final int e;
+    public final dw9 f;
+    public final ew9 g;
+    public final Range h;
+    public final cq i;
+    public final float j;
+
+    public nu9(String str, cw9 cw9Var, CameraCharacteristics cameraCharacteristics, Size size, int i, dw9 dw9Var, ew9 ew9Var, Range range, cq cqVar, float f) {
+        this.a = str;
+        this.b = cw9Var;
+        this.c = cameraCharacteristics;
+        this.d = size;
+        this.e = i;
+        this.f = dw9Var;
+        this.g = ew9Var;
+        this.h = range;
+        this.i = cqVar;
+        this.j = f;
+    }
 }

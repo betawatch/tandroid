@@ -1,54 +1,86 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class qd5 extends hre {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ td5 c;
+public final class qd5 extends Drawable {
+    public long b;
+    public boolean d;
+    public final View e;
+    public final Paint a = new Paint(1);
+    public float c = 1.0f;
 
-    public qd5(td5 td5Var, ArrayList arrayList, ArrayList arrayList2) {
-        this.c = td5Var;
-        this.a = arrayList;
-        this.b = arrayList2;
+    public qd5(View view) {
+        this.e = view;
     }
 
-    @Override // hre
-    public final boolean a(int i, int i2) {
-        return true;
-    }
-
-    @Override // hre
-    public final boolean b(int i, int i2) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        td5 td5Var = this.c;
-        if (i < size && i2 < td5Var.e.size()) {
-            return ((me2) arrayList.get(i)).equals(td5Var.e.get(i2));
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int M;
+        int centerX = getBounds().centerX();
+        int centerY = getBounds().centerY();
+        View view = this.e;
+        if (view instanceof tta) {
+            M = ul.M(1.0f) + centerY;
+            centerX -= ul.M(3.0f);
+        } else {
+            M = ul.M(2.0f) + centerY;
         }
-        int size2 = i - arrayList.size();
-        ArrayList arrayList2 = td5Var.e;
-        ArrayList arrayList3 = td5Var.e;
-        ArrayList arrayList4 = td5Var.f;
-        int size3 = i2 - arrayList2.size();
-        ArrayList arrayList5 = this.b;
-        if (size3 < 0 || size3 >= arrayList4.size() || size2 < 0 || size2 >= arrayList5.size()) {
-            return e97.C1((i < arrayList.size() ? ((me2) arrayList.get(i)).a : (TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == e97.C1((i2 < arrayList3.size() ? ((me2) arrayList3.get(i2)).a : (TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
+        Paint paint = this.a;
+        paint.setColor(-1147527);
+        paint.setAlpha((int) (this.c * 255.0f));
+        canvas.drawCircle(centerX, M, ul.M(4.0f), paint);
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = elapsedRealtime - this.b;
+        if (j > 17) {
+            j = 17;
         }
-        return e97.C1(((TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == e97.C1(((TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
+        this.b = elapsedRealtime;
+        boolean z = this.d;
+        if (!z) {
+            float f = (j / 2000.0f) + this.c;
+            this.c = f;
+            if (f >= 1.0f) {
+                this.c = 1.0f;
+                this.d = true;
+            }
+        } else if (z) {
+            float f2 = this.c - (j / 2000.0f);
+            this.c = f2;
+            if (f2 < 0.5f) {
+                this.c = 0.5f;
+                this.d = false;
+            }
+        }
+        view.invalidate();
     }
 
-    @Override // hre
-    public final int c() {
-        td5 td5Var = this.c;
-        return td5Var.f.size() + td5Var.e.size();
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return ul.M(24.0f);
     }
 
-    @Override // hre
-    public final int d() {
-        return this.b.size() + this.a.size();
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return ul.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

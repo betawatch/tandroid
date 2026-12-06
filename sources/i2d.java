@@ -1,35 +1,40 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class i2d extends AnimatorListenerAdapter {
-    public final /* synthetic */ w22 a;
-    public final /* synthetic */ vzc b;
-    public final /* synthetic */ j2d c;
+public final /* synthetic */ class i2d implements mkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m2d b;
 
-    public i2d(j2d j2dVar, w22 w22Var, vzc vzcVar) {
-        this.c = j2dVar;
-        this.a = w22Var;
-        this.b = vzcVar;
+    public /* synthetic */ i2d(m2d m2dVar, byte b) {
+        this.a = b;
+        this.b = m2dVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        this.c.b();
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.c.b();
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        if (this.a != null) {
-            pl.v1(this.b);
+    @Override // mkc
+    public final void a(Object obj) {
+        n7 n7Var;
+        byte b = this.a;
+        m2d m2dVar = this.b;
+        switch (b) {
+            case 0:
+                m2dVar.f0((String) obj);
+                break;
+            default:
+                TLRPC.User user = (TLRPC.User) obj;
+                if (!m2dVar.isFinished && (n7Var = m2dVar.O) != null) {
+                    if (user != null) {
+                        ul.v1(n7Var);
+                        m2dVar.m0(null, user);
+                        break;
+                    } else {
+                        ul.e3(new j2d(m2dVar, (byte) 1));
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

@@ -1,46 +1,52 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.style.ReplacementSpan;
+import android.graphics.RectF;
+import org.telegram.ui.Components.d;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class bp3 extends ReplacementSpan {
-    public final Paint a;
-    private final Path b;
-    public final float c;
+public final /* synthetic */ class bp3 implements jp3, wz4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ip3 b;
 
-    public bp3() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Path();
-        this.c = 3.25f;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(pl.O(1.25f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+    public /* synthetic */ bp3(ip3 ip3Var, byte b) {
+        this.a = b;
+        this.b = ip3Var;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float M = f + pl.M(3.0f);
-        float textSize = i4 - (paint.getTextSize() * 0.36f);
-        int color = paint.getColor();
-        Paint paint2 = this.a;
-        paint2.setColor(color);
-        this.b.rewind();
-        Path path = this.b;
-        float f2 = this.c;
-        path.moveTo(M, textSize - pl.M(f2));
-        this.b.lineTo(pl.M(f2) + M, textSize);
-        this.b.lineTo(M, textSize + pl.M(f2));
-        canvas.drawPath(this.b, paint2);
+    @Override // wz4
+    public final void a(Canvas canvas) {
+        byte b = this.a;
+        ip3 ip3Var = this.b;
+        switch (b) {
+            case 3:
+                d dVar = ip3Var.f;
+                dVar.a.b2.getLocationInWindow(new int[2]);
+                ip3Var.w.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r0[0] - r3[0], r0[1] - r3[1]);
+                dVar.a(canvas);
+                canvas.restore();
+                break;
+            default:
+                d dVar2 = ip3Var.f;
+                dVar2.a.b2.getLocationInWindow(new int[2]);
+                ip3Var.w.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r0[0] - r3[0], r0[1] - r3[1]);
+                dVar2.a(canvas);
+                canvas.restore();
+                break;
+        }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return pl.M(this.c + 3.0f + 1.0f);
+    public final int b(float f, float f2) {
+        ip3 ip3Var = this.b;
+        RectF rectF = ip3Var.y;
+        if (ip3Var.p(rectF)) {
+            return ip3Var.x.a(f, f2, rectF);
+        }
+        return 0;
     }
 }

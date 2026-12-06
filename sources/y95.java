@@ -1,260 +1,294 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import android.media.projection.MediaProjectionManager;
-import android.text.Editable;
+import android.content.Context;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y95 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nd5 b;
+public final class y95 extends e implements ut7 {
+    public dta a;
+    public mhc b;
+    public y51 c;
+    public final int[] d;
+    public final String[] e;
+    public boolean f;
+    public int h;
+    public TL_account.TL_businessGreetingMessage n;
+    public boolean r;
+    public boolean s;
+    public int w;
 
-    public /* synthetic */ y95(nd5 nd5Var, byte b) {
-        this.a = b;
-        this.b = nd5Var;
+    public y95() {
+        super(null);
+        int[] iArr = {7, 14, 21, 28};
+        this.d = iArr;
+        this.h = -4;
+        this.w = 7;
+        this.e = new String[iArr.length];
+        int i = 0;
+        while (true) {
+            int[] iArr2 = this.d;
+            if (i >= iArr2.length) {
+                return;
+            }
+            this.e[i] = fg6.G(iArr2[i], "DaysSchedule", new Object[0]);
+            i++;
+        }
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        int i = 2;
-        byte b2 = 1;
-        nd5 nd5Var = this.b;
-        switch (b) {
-            case 0:
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance != null) {
-                    if (sharedInstance.getVideoState(true) == 2) {
-                        sharedInstance.stopScreenCapture();
-                        break;
-                    } else {
-                        LaunchActivity launchActivity = nd5Var.X1;
-                        if (launchActivity != null) {
-                            nd5Var.X1.startActivityForResult(((MediaProjectionManager) launchActivity.getSystemService("media_projection")).createScreenCaptureIntent(), 520);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 1:
-                nd5Var.X2.p();
-                nd5Var.X1.t0(new bwa());
-                nd5Var.dismiss();
-                break;
-            case 2:
-                le2 le2Var = nd5Var.P2;
-                if (le2Var != null && le2Var.w) {
-                    nd5Var.w1(nd5Var.D1.getTitleTextView());
-                    break;
-                }
-                break;
-            case 3:
-                sb5 sb5Var = nd5Var.w1;
-                if (sb5Var.o()) {
-                    sb5Var.k();
-                    break;
-                } else {
-                    sb5Var.l();
-                    break;
-                }
-            case 4:
-                Editable text = nd5Var.w1.getText();
-                TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-                tL_textWithEntities.text = text.toString();
-                tL_textWithEntities.entities = sw6.d0(nd5Var.a).Y(new CharSequence[]{text}, true, true);
-                nd5Var.o1(tL_textWithEntities);
-                break;
-            case 5:
-                int A0 = nd5Var.A0();
-                if (A0 > 0 && A0 != Integer.MAX_VALUE) {
-                    nd5Var.F1.A0(0, A0, null);
-                }
-                sb5 sb5Var2 = nd5Var.w1;
-                iw3 iw3Var = sb5Var2.a;
-                iw3Var.requestFocus();
-                ow3 ow3Var = sb5Var2.Q;
-                if (ow3Var != null) {
-                    ((w22) ((ghd) ow3Var).a).v(iw3Var);
-                    break;
-                } else {
-                    pl.G3(iw3Var);
-                    break;
-                }
-                break;
-            case 6:
-                le2 le2Var2 = nd5Var.P2;
-                if (le2Var2 != null && !le2Var2.k()) {
-                    if (VoIPService.getSharedInstance() != null) {
-                        VoIPService.getSharedInstance().toggleSpeakerphoneOrShowRouteSheet(nd5Var.getContext(), false);
-                        break;
-                    }
-                } else {
-                    nd5Var.V0(false);
-                    break;
-                }
-                break;
-            case 7:
-                le2 le2Var3 = nd5Var.P2;
-                if (le2Var3 != null && le2Var3.w) {
-                    nd5Var.w1(nd5Var.D1.getTitleTextView());
-                    break;
-                }
-                break;
-            case 8:
-                le2 le2Var4 = nd5Var.P2;
-                if (le2Var4 != null && le2Var4.w) {
-                    nd5Var.w1(nd5Var.D1.getTitleTextView());
-                    break;
-                }
-                break;
-            case 9:
-                ArrayList arrayList = nd5Var.N3;
-                u89 u89Var = nd5Var.s4;
-                ib5 ib5Var = nd5Var.P3;
-                hw3 hw3Var = ib5Var.i0;
-                if (ib5Var.h0) {
-                    pl.r(hw3Var);
-                }
-                pl.f3(hw3Var, 3000L);
-                ib5Var.h0 = true;
-                VoIPService sharedInstance2 = VoIPService.getSharedInstance();
-                if (sharedInstance2 != null && sharedInstance2.getVideoState(false) == 2) {
-                    sharedInstance2.switchCamera();
-                    if (nd5Var.t4 == 18) {
-                        nd5Var.t4 = (byte) 39;
-                        u89Var.L(39);
-                        u89Var.start();
-                    } else {
-                        u89Var.J(0, false, false);
-                        nd5Var.t4 = (byte) 18;
-                        u89Var.L(18);
-                        u89Var.start();
-                    }
-                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        ne5 ne5Var = (ne5) arrayList.get(i2);
-                        me2 me2Var = ne5Var.x;
-                        if (me2Var.a.self && !me2Var.b) {
-                            je5 je5Var = ne5Var.a;
-                            if (ne5Var.H0 == null) {
-                                ne5Var.I0 = false;
-                                ImageView imageView = ne5Var.x0;
-                                if (imageView == null) {
-                                    ne5Var.x0 = new ImageView(ne5Var.getContext());
-                                } else {
-                                    imageView.animate().cancel();
-                                }
-                                if (je5Var.d.c.P) {
-                                    Bitmap bitmap = je5Var.e.getBitmap(100, 100);
-                                    if (bitmap != null) {
-                                        Utilities.blurBitmap(bitmap, 3);
-                                        ne5Var.x0.setBackground(new BitmapDrawable(bitmap));
-                                    }
-                                    ne5Var.x0.setAlpha(0.0f);
-                                } else {
-                                    ne5Var.x0.setAlpha(1.0f);
-                                }
-                                if (ne5Var.x0.getParent() == null) {
-                                    je5Var.addView(ne5Var.x0);
-                                }
-                                ((FrameLayout.LayoutParams) ne5Var.x0.getLayoutParams()).gravity = 17;
-                                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                                ne5Var.H0 = ofFloat;
-                                ofFloat.addUpdateListener(new ie5(ne5Var, (byte) 1));
-                                ne5Var.H0.addListener(new le5(ne5Var, (byte) 2));
-                                ne5Var.H0.setDuration(400L);
-                                ne5Var.H0.setInterpolator(j63.f);
-                                ne5Var.H0.start();
-                            }
-                        }
-                    }
-                    break;
-                }
-                break;
-            case 10:
-                if (nd5Var.T0() != 1) {
-                    i = 1;
-                } else {
-                    VoIPService sharedInstance3 = VoIPService.getSharedInstance();
-                    if (sharedInstance3 == null || !sharedInstance3.isBluetoothHeadsetConnected()) {
-                        i = 0;
-                    }
-                }
-                nd5Var.j5 = Integer.valueOf(i);
-                nd5Var.G1(true, true);
-                nd5Var.j5 = null;
-                pl.e3(new ix1(nd5Var, i, b2));
-                break;
-            case 11:
-                s7 s7Var = nd5Var.X2;
-                b8 b8Var = nd5Var.l3;
-                b8 b8Var2 = nd5Var.m3;
-                b8 b8Var3 = nd5Var.c3;
-                le2 le2Var5 = nd5Var.P2;
-                if (le2Var5 != null && !nd5Var.P3.b) {
-                    if (le2Var5.b.join_muted) {
-                        int i3 = lvb.Yg;
-                        b8Var.d(lvb.w0(null, i3, false), lvb.w0(null, i3, false));
-                        b8Var.setChecked(false);
-                        int i4 = lvb.nh;
-                        b8Var2.d(lvb.w0(null, i4, false), lvb.w0(null, i4, false));
-                        b8Var2.setChecked(true);
-                    } else {
-                        int i5 = lvb.nh;
-                        b8Var.d(lvb.w0(null, i5, false), lvb.w0(null, i5, false));
-                        b8Var.setChecked(true);
-                        int i6 = lvb.Yg;
-                        b8Var2.d(lvb.w0(null, i6, false), lvb.w0(null, i6, false));
-                        b8Var2.setChecked(false);
-                    }
-                    nd5Var.a2 = false;
-                    s7Var.u(1);
-                    s7Var.u(2);
-                    if (VoIPService.getSharedInstance() != null && (VoIPService.getSharedInstance().hasEarpiece() || VoIPService.getSharedInstance().isBluetoothHeadsetConnected())) {
-                        int currentAudioRoute = VoIPService.getSharedInstance().getCurrentAudioRoute();
-                        if (currentAudioRoute == 2) {
-                            b8Var3.setIcon(R.drawable.msg_voice_bluetooth);
-                            b8Var3.setSubtext(VoIPService.getSharedInstance().currentBluetoothDeviceName != null ? VoIPService.getSharedInstance().currentBluetoothDeviceName : ag6.M0(2131743096, null));
-                        } else {
-                            int i7 = R.drawable.msg_voice_phone;
-                            if (currentAudioRoute == 0) {
-                                if (VoIPService.getSharedInstance().isHeadsetPlugged()) {
-                                    i7 = R.drawable.msg_voice_headphones;
-                                }
-                                b8Var3.setIcon(i7);
-                                b8Var3.setSubtext(ag6.M0(VoIPService.getSharedInstance().isHeadsetPlugged() ? 2131743094 : 2131743093, null));
-                            } else if (currentAudioRoute == 1) {
-                                if (VoipAudioManager.get().isSpeakerphoneOn()) {
-                                    b8Var3.setIcon(R.drawable.msg_voice_speaker);
-                                    b8Var3.setSubtext(ag6.M0(2131743092, null));
-                                } else {
-                                    b8Var3.setIcon(R.drawable.msg_voice_phone);
-                                    b8Var3.setSubtext(ag6.M0(2131743093, null));
-                                }
-                            }
-                        }
-                    }
-                    nd5Var.z1();
-                    s7Var.U(null, null);
-                    break;
-                }
-                break;
-            default:
-                ue5.g0 = false;
-                nd5Var.dismiss();
-                break;
+    public final void Z(boolean z) {
+        if (this.a == null) {
+            return;
         }
+        this.a.a(b0(), z);
+    }
+
+    public final void a0(ArrayList arrayList, hhc hhcVar) {
+        String M0 = fg6.M0(2131752749, null);
+        String M02 = fg6.M0(2131752747, null);
+        yfc yfcVar = new yfc(2);
+        yfcVar.m = M0;
+        yfcVar.p = M02;
+        yfcVar.n = "RestrictedEmoji";
+        yfcVar.o = "👋";
+        arrayList.add(yfcVar);
+        yfc i = yfc.i(1, fg6.M0(2131752743, null));
+        i.M(this.r);
+        arrayList.add(i);
+        arrayList.add(yfc.D(null));
+        if (this.r) {
+            c89 d = d89.f(this.currentAccount).d("hello");
+            if (d != null) {
+                yfc yfcVar2 = new yfc(17);
+                yfcVar2.H = d;
+                arrayList.add(yfcVar2);
+            } else {
+                yfc c = yfc.c(2, R.drawable.msg2_chats_add, fg6.M0(2131752748, null));
+                c.r = true;
+                arrayList.add(c);
+            }
+            arrayList.add(yfc.D(null));
+            arrayList.add(yfc.v(fg6.M0(2131752662, null)));
+            yfc y = yfc.y(3, fg6.M0(2131752755, null));
+            y.M(this.s);
+            arrayList.add(y);
+            yfc y2 = yfc.y(4, fg6.M0(2131752750, null));
+            y2.M(!this.s);
+            arrayList.add(y2);
+            arrayList.add(yfc.D(null));
+            this.c.a(arrayList, hhcVar, true);
+            arrayList.add(yfc.D(fg6.M0(2131752744, null)));
+            arrayList.add(yfc.v(fg6.M0(2131752746, null)));
+            int i2 = 0;
+            while (true) {
+                int[] iArr = this.d;
+                if (i2 >= iArr.length) {
+                    i2 = -1;
+                    break;
+                } else if (iArr[i2] == this.w) {
+                    break;
+                } else {
+                    i2++;
+                }
+            }
+            cm3 cm3Var = new cm3(this, (byte) 15);
+            yfc yfcVar3 = new yfc(14);
+            yfcVar3.q = this.e;
+            yfcVar3.A = i2;
+            yfcVar3.D = cm3Var;
+            yfcVar3.C = -1L;
+            arrayList.add(yfcVar3);
+            arrayList.add(yfc.D(fg6.M0(2131752745, null)));
+        }
+    }
+
+    public final boolean b0() {
+        y51 y51Var;
+        if (this.f) {
+            boolean z = this.r;
+            TL_account.TL_businessGreetingMessage tL_businessGreetingMessage = this.n;
+            if (z != (tL_businessGreetingMessage != null) || (z && tL_businessGreetingMessage != null && (tL_businessGreetingMessage.no_activity_days != this.w || tL_businessGreetingMessage.recipients.exclude_selected != this.s || ((y51Var = this.c) != null && y51Var.g())))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void c0() {
+        if (this.a.y.f) {
+            return;
+        }
+        if (!b0()) {
+            finishFragment();
+            return;
+        }
+        c89 d = d89.f(this.currentAccount).d("hello");
+        if (this.r) {
+            if (d == null) {
+                by0.E.a();
+                View I1 = this.b.I1(2);
+                int i = -this.h;
+                this.h = i;
+                ul.C3(i, I1, null);
+                return;
+            }
+            if (!this.c.k(this.b)) {
+                return;
+            }
+        }
+        this.a.b(true);
+        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
+        TL_account.updateBusinessGreetingMessage updatebusinessgreetingmessage = new TL_account.updateBusinessGreetingMessage();
+        if (this.r) {
+            TL_account.TL_inputBusinessGreetingMessage tL_inputBusinessGreetingMessage = new TL_account.TL_inputBusinessGreetingMessage();
+            updatebusinessgreetingmessage.message = tL_inputBusinessGreetingMessage;
+            tL_inputBusinessGreetingMessage.shortcut_id = d.a;
+            tL_inputBusinessGreetingMessage.recipients = this.c.e();
+            updatebusinessgreetingmessage.message.no_activity_days = this.w;
+            updatebusinessgreetingmessage.flags |= 1;
+            if (Y1 != null) {
+                Y1.flags2 |= 4;
+                TL_account.TL_businessGreetingMessage tL_businessGreetingMessage = new TL_account.TL_businessGreetingMessage();
+                Y1.business_greeting_message = tL_businessGreetingMessage;
+                tL_businessGreetingMessage.shortcut_id = d.a;
+                tL_businessGreetingMessage.recipients = this.c.f();
+                Y1.business_greeting_message.no_activity_days = this.w;
+            }
+        } else if (Y1 != null) {
+            Y1.flags2 &= -5;
+            Y1.business_greeting_message = null;
+        }
+        getConnectionsManager().sendRequest(updatebusinessgreetingmessage, new v55(this, (byte) 1));
+        getMessagesStorage().m2(Y1, false);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(fg6.M0(2131752749, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new jp2(this, (byte) 22));
+        this.a = this.simpleActionBar.C(1, fg6.M0(2131745619, null), null, null);
+        Z(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        y51 y51Var = new y51(this, new sk4(this, (byte) 29));
+        this.c = y51Var;
+        y51Var.n = true;
+        TL_account.TL_businessGreetingMessage tL_businessGreetingMessage = this.n;
+        y51Var.j(tL_businessGreetingMessage == null ? null : tL_businessGreetingMessage.recipients);
+        mhc mhcVar = new mhc(this, new ox4((Object) this, (byte) 9), new x95(this, (byte) 2), null);
+        this.b = mhcVar;
+        mhcVar.y1();
+        this.b.setSectionsDrawBackground(true);
+        mhc mhcVar2 = this.b;
+        mhcVar2.h3.r = false;
+        frameLayout.addView(mhcVar2, n0f.c(-1.0f, -1));
+        d0();
+        this.fragmentView = frameLayout;
+        return frameLayout;
+    }
+
+    public final void d0() {
+        hhc hhcVar;
+        if (this.f) {
+            return;
+        }
+        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
+        if (Y1 == null) {
+            getMessagesController().o3(getClassGuid(), getUserConfig().f(), true);
+            return;
+        }
+        TL_account.TL_businessGreetingMessage tL_businessGreetingMessage = Y1.business_greeting_message;
+        this.n = tL_businessGreetingMessage;
+        this.r = tL_businessGreetingMessage != null;
+        this.w = tL_businessGreetingMessage != null ? tL_businessGreetingMessage.no_activity_days : 7;
+        this.s = tL_businessGreetingMessage != null ? tL_businessGreetingMessage.recipients.exclude_selected : true;
+        y51 y51Var = this.c;
+        if (y51Var != null) {
+            y51Var.j(tL_businessGreetingMessage == null ? null : tL_businessGreetingMessage.recipients);
+        }
+        mhc mhcVar = this.b;
+        if (mhcVar != null && (hhcVar = mhcVar.h3) != null) {
+            hhcVar.O(true);
+        }
+        Z(true);
+        this.f = true;
+    }
+
+    @Override // ut7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        hhc hhcVar;
+        if (i != yt7.H1) {
+            if (i == yt7.G0) {
+                d0();
+            }
+        } else {
+            mhc mhcVar = this.b;
+            if (mhcVar != null && (hhcVar = mhcVar.h3) != null) {
+                hhcVar.O(true);
+            }
+            Z(true);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ce9 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onBackPressed(boolean z) {
+        if (!b0()) {
+            return super.onBackPressed(z);
+        }
+        byte b = 0;
+        if (z) {
+            if (!this.r) {
+                c0();
+                return false;
+            }
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+            String M0 = fg6.M0(2131743432, null);
+            wd wdVar = alertDialog$Builder.a;
+            wdVar.S = M0;
+            wdVar.U = fg6.M0(2131752742, null);
+            alertDialog$Builder.j(fg6.M0(2131754201, null), new x95(this, b));
+            alertDialog$Builder.g(fg6.M0(2131747255, null), new x95(this, (byte) 1));
+            showDialog(wdVar);
+        }
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        getNotificationCenter().b(this, yt7.H1);
+        getNotificationCenter().b(this, yt7.G0);
+        d89.f(this.currentAccount).h();
+        d0();
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, yt7.H1);
+        getNotificationCenter().n(this, yt7.G0);
+        super.onFragmentDestroy();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

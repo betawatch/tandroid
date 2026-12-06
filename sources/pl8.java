@@ -1,186 +1,109 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGL14;
-import android.opengl.EGLConfig;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-import android.opengl.GLES20;
-import android.opengl.GLU;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.os.Message;
-import java.util.Arrays;
-import java.util.Locale;
+import android.graphics.Bitmap;
+import android.text.TextUtils;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class pl8 extends HandlerThread implements Handler.Callback {
-    public dv3 a;
-    public Handler b;
-    public Error c;
-    public RuntimeException d;
-    public ql8 e;
+public abstract class pl8 {
+    public static br3 a;
+    public static final cx4 b = new cx4(25165824, (byte) 2);
+    public static final wu4 c = new wu4(16, 0.75f, true, (byte) 3);
+    public static final HashMap d = new HashMap();
+    public static final HashSet e = new HashSet();
 
-    public final void a(int i) {
-        EGLSurface eglCreatePbufferSurface;
-        this.a.getClass();
-        dv3 dv3Var = this.a;
-        int[] iArr = dv3Var.b;
-        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
-        zve.a("eglGetDisplay failed", eglGetDisplay != null);
-        int[] iArr2 = new int[2];
-        zve.a("eglInitialize failed", EGL14.eglInitialize(eglGetDisplay, iArr2, 0, iArr2, 1));
-        dv3Var.c = eglGetDisplay;
-        EGLConfig[] eGLConfigArr = new EGLConfig[1];
-        int[] iArr3 = new int[1];
-        boolean eglChooseConfig = EGL14.eglChooseConfig(eglGetDisplay, dv3.h, 0, eGLConfigArr, 0, 1, iArr3, 0);
-        boolean z = eglChooseConfig && iArr3[0] > 0 && eGLConfigArr[0] != null;
-        Object[] objArr = {Boolean.valueOf(eglChooseConfig), Integer.valueOf(iArr3[0]), eGLConfigArr[0]};
-        String str = wjc.a;
-        zve.a(String.format(Locale.US, "eglChooseConfig failed: success=%b, numConfigs[0]=%d, configs[0]=%s", objArr), z);
-        EGLConfig eGLConfig = eGLConfigArr[0];
-        EGLContext eglCreateContext = EGL14.eglCreateContext(dv3Var.c, eGLConfig, EGL14.EGL_NO_CONTEXT, i == 0 ? new int[]{12440, 2, 12344} : new int[]{12440, 2, 12992, 1, 12344}, 0);
-        zve.a("eglCreateContext failed", eglCreateContext != null);
-        dv3Var.d = eglCreateContext;
-        EGLDisplay eGLDisplay = dv3Var.c;
-        if (i == 1) {
-            eglCreatePbufferSurface = EGL14.EGL_NO_SURFACE;
-        } else {
-            eglCreatePbufferSurface = EGL14.eglCreatePbufferSurface(eGLDisplay, eGLConfig, i == 2 ? new int[]{12375, 1, 12374, 1, 12992, 1, 12344} : new int[]{12375, 1, 12374, 1, 12344}, 0);
-            zve.a("eglCreatePbufferSurface failed", eglCreatePbufferSurface != null);
+    public static int a(Bitmap bitmap) {
+        if (bitmap == null) {
+            return 0;
         }
-        zve.a("eglMakeCurrent failed", EGL14.eglMakeCurrent(eGLDisplay, eglCreatePbufferSurface, eglCreatePbufferSurface, eglCreateContext));
-        dv3Var.e = eglCreatePbufferSurface;
-        GLES20.glGenTextures(1, iArr, 0);
-        StringBuilder sb = new StringBuilder();
-        u4e.b(4, "initialCapacity");
-        Object[] objArr2 = new Object[4];
-        boolean z2 = false;
-        int i2 = 0;
-        while (true) {
-            int glGetError = GLES20.glGetError();
-            if (glGetError == 0) {
-                break;
-            }
-            if (z2) {
-                sb.append('\n');
-            }
-            String gluErrorString = GLU.gluErrorString(glGetError);
-            if (gluErrorString == null) {
-                gluErrorString = "error code: 0x" + Integer.toHexString(glGetError);
-            }
-            sb.append("glError: ");
-            sb.append(gluErrorString);
-            Integer valueOf = Integer.valueOf(glGetError);
-            int i3 = i2 + 1;
-            int b = ks5.b(objArr2.length, i3);
-            if (b > objArr2.length) {
-                objArr2 = Arrays.copyOf(objArr2, b);
-            }
-            objArr2[i2] = valueOf;
-            i2 = i3;
-            z2 = true;
-        }
-        if (z2) {
-            throw new y15(sb.toString(), rs5.o(i2, objArr2));
-        }
-        SurfaceTexture surfaceTexture = new SurfaceTexture(iArr[0]);
-        dv3Var.f = surfaceTexture;
-        surfaceTexture.setOnFrameAvailableListener(dv3Var);
-        SurfaceTexture surfaceTexture2 = this.a.f;
-        surfaceTexture2.getClass();
-        this.e = new ql8(this, surfaceTexture2, i != 0);
+        return bitmap.getAllocationByteCount();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b() {
-        this.a.getClass();
-        dv3 dv3Var = this.a;
-        dv3Var.a.removeCallbacks(dv3Var);
-        try {
-            SurfaceTexture surfaceTexture = dv3Var.f;
-            if (surfaceTexture != null) {
-                surfaceTexture.release();
-                GLES20.glDeleteTextures(1, dv3Var.b, 0);
+    public static void b(final int i, final k97 k97Var, Runnable runnable) {
+        TLRPC.Document F0 = k97Var.F0();
+        if (F0 != null) {
+            final long j = F0.id;
+            if (qh7.s1(i).n4.G0.f || b.get(Long.valueOf(j)) != null || c.containsKey(Long.valueOf(j))) {
+                return;
             }
-        } finally {
-            EGLDisplay eGLDisplay = dv3Var.c;
-            if (eGLDisplay != null && !eGLDisplay.equals(EGL14.EGL_NO_DISPLAY)) {
-                EGLDisplay eGLDisplay2 = dv3Var.c;
-                EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
-                EGL14.eglMakeCurrent(eGLDisplay2, eGLSurface, eGLSurface, EGL14.EGL_NO_CONTEXT);
-            }
-            EGLSurface eGLSurface2 = dv3Var.e;
-            if (eGLSurface2 != null && !eGLSurface2.equals(EGL14.EGL_NO_SURFACE)) {
-                EGL14.eglDestroySurface(dv3Var.c, dv3Var.e);
-            }
-            EGLContext eGLContext = dv3Var.d;
-            if (eGLContext != null) {
-                EGL14.eglDestroyContext(dv3Var.c, eGLContext);
-            }
-            EGL14.eglReleaseThread();
-            EGLDisplay eGLDisplay3 = dv3Var.c;
-            if (eGLDisplay3 != null && !eGLDisplay3.equals(EGL14.EGL_NO_DISPLAY)) {
-                EGL14.eglTerminate(dv3Var.c);
-            }
-            dv3Var.c = null;
-            dv3Var.d = null;
-            dv3Var.e = null;
-            dv3Var.f = null;
-        }
-    }
-
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        int i = message.what;
-        try {
-            if (i == 1) {
-                try {
-                    try {
-                        a(message.arg1);
-                        synchronized (this) {
-                            notify();
-                        }
-                        return true;
-                    } catch (RuntimeException e) {
-                        qnd.d("PlaceholderSurface", "Failed to initialize placeholder surface", e);
-                        this.d = e;
-                        synchronized (this) {
-                            notify();
-                        }
-                    }
-                } catch (Error e2) {
-                    qnd.d("PlaceholderSurface", "Failed to initialize placeholder surface", e2);
-                    this.c = e2;
-                    synchronized (this) {
-                        notify();
-                    }
-                } catch (y15 e3) {
-                    qnd.d("PlaceholderSurface", "Failed to initialize placeholder surface", e3);
-                    this.d = new IllegalStateException(e3);
-                    synchronized (this) {
-                        notify();
-                    }
+            HashMap hashMap = d;
+            ArrayList arrayList = (ArrayList) hashMap.get(Long.valueOf(j));
+            if (arrayList != null) {
+                if (runnable != null) {
+                    arrayList.add(runnable);
                 }
-            } else if (i == 2) {
-                try {
-                    b();
-                } finally {
-                    try {
-                        return true;
-                    } finally {
+                e.add(Long.valueOf(j));
+                return;
+            }
+            ArrayList arrayList2 = new ArrayList();
+            if (runnable != null) {
+                arrayList2.add(runnable);
+            }
+            hashMap.put(Long.valueOf(j), arrayList2);
+            final TLRPC.Message message = k97Var.k;
+            final String language = fg6.D0().y.getLanguage();
+            final float f = ul.p;
+            br3 br3Var = a;
+            if (br3Var == null) {
+                br3Var = new br3("pkpass", true);
+                a = br3Var;
+            }
+            br3Var.postRunnable(new Runnable() { // from class: ol8
+                /* JADX WARN: Code restructure failed: missing block: B:6:0x001c, code lost:
+                
+                    if (r4.exists() == false) goto L8;
+                 */
+                @Override // java.lang.Runnable
+                /*
+                    Code decompiled incorrectly, please refer to instructions dump.
+                */
+                public final void run() {
+                    File file;
+                    Bitmap copy;
+                    String str = language;
+                    float f2 = f;
+                    TLRPC.Message message2 = TLRPC.Message.this;
+                    kl8 kl8Var = null;
+                    if (message2 != null && !TextUtils.isEmpty(message2.attachPath)) {
+                        file = new File(message2.attachPath);
                     }
+                    file = null;
+                    int i2 = i;
+                    if (file == null) {
+                        df4.H(i2);
+                        File O = df4.O(message2, false, true);
+                        if (O != null && O.exists()) {
+                            file = O;
+                        }
+                    }
+                    long j2 = j;
+                    if (file == null) {
+                        ul.e3(new dd2(j2, i2, k97Var));
+                        return;
+                    }
+                    try {
+                        kl8 e2 = rl8.e(file, str, f2);
+                        Bitmap bitmap = e2.n;
+                        if (bitmap != null && (copy = bitmap.copy(Bitmap.Config.ARGB_8888, true)) != null) {
+                            Utilities.stackBlurBitmap(copy, Math.max(4, Math.max(copy.getWidth(), copy.getHeight()) / 24));
+                            e2.n.recycle();
+                            e2.n = copy;
+                        }
+                        kl8Var = e2;
+                    } catch (ql8 e3) {
+                        if4.b("pkpass: " + e3.getMessage());
+                    } catch (Throwable th) {
+                        if4.g(th, true);
+                    }
+                    ul.e3(new bu(kl8Var, j2, (byte) 26));
                 }
-                return true;
-            }
-            return true;
-        } catch (Throwable th) {
-            synchronized (this) {
-                notify();
-                throw th;
-            }
+            });
         }
     }
 }

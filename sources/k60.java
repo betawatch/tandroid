@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class k60 implements gx7 {
+public final class k60 implements nx7 {
     public static final k60 a = new k60();
-    public static final ud4 b = ud4.c("prequest");
+    public static final yd4 b = yd4.c("logRequest");
 
-    @Override // p54
+    @Override // t54
     public final void a(Object obj, Object obj2) {
-        ((hx7) obj2).a(b, ((ta0) ((da4) obj)).a);
+        ((ox7) obj2).a(b, ((b90) ((ei0) obj)).a);
     }
 }

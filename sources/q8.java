@@ -1,54 +1,40 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q8 implements View.OnTouchListener {
+public final /* synthetic */ class q8 implements td {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ w8 b;
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        switch (this.a) {
-            case 28:
-                int i = ChatActivityEnterView.Y7;
+    public /* synthetic */ q8(w8 w8Var, byte b) {
+        this.a = b;
+        this.b = w8Var;
+    }
+
+    @Override // td
+    public final void r(wd wdVar, int i) {
+        byte b = this.a;
+        w8 w8Var = this.b;
+        switch (b) {
             case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
-            case 15:
-            case 16:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-            case 21:
-            case 22:
-            case 23:
-            case 24:
-            case 25:
-            case 26:
-            case 27:
-                return true;
-            default:
-                if (motionEvent.getActionMasked() != 0 || view.getParent() == null) {
-                    return false;
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    w8Var.getParentActivity().startActivity(intent);
+                    break;
+                } catch (Exception e) {
+                    if4.g(e, true);
+                    return;
                 }
-                view.getParent().requestDisallowInterceptTouchEvent(true);
-                return false;
+            default:
+                im6 im6Var = new im6();
+                im6Var.G = (byte) 2;
+                w8Var.presentFragment(im6Var, true);
+                break;
         }
     }
 }

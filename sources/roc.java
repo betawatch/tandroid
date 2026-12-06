@@ -1,72 +1,34 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import org.telegram.messenger.beta.R;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoTrack;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public abstract class roc {
-    public static void a(WindowInsets windowInsets, View view) {
-        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener = (View.OnApplyWindowInsetsListener) view.getTag(R.id.tag_window_insets_animation_callback);
-        if (onApplyWindowInsetsListener != null) {
-            onApplyWindowInsetsListener.onApplyWindowInsets(view, windowInsets);
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class roc implements NativeLifecycleLock.NativePointerRunnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoTrack b;
+    public final /* synthetic */ VideoSink c;
+
+    public /* synthetic */ roc(VideoTrack videoTrack, VideoSink videoSink, byte b) {
+        this.a = b;
+        this.b = videoTrack;
+        this.c = videoSink;
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        byte b = this.a;
+        VideoSink videoSink = this.c;
+        VideoTrack videoTrack = this.b;
+        switch (b) {
+            case 0:
+                videoTrack.lambda$removeSink$1(videoSink, j);
+                break;
+            default:
+                videoTrack.lambda$addSink$0(videoSink, j);
+                break;
         }
-    }
-
-    public static tad b(View view, tad tadVar, Rect rect) {
-        WindowInsets g = tadVar.g();
-        if (g != null) {
-            return tad.h(view, view.computeSystemWindowInsets(g, rect));
-        }
-        rect.setEmpty();
-        return tadVar;
-    }
-
-    public static ColorStateList c(View view) {
-        return view.getBackgroundTintList();
-    }
-
-    public static PorterDuff.Mode d(View view) {
-        return view.getBackgroundTintMode();
-    }
-
-    public static float e(View view) {
-        return view.getElevation();
-    }
-
-    public static void f(View view, ColorStateList colorStateList) {
-        view.setBackgroundTintList(colorStateList);
-    }
-
-    public static void g(View view, PorterDuff.Mode mode) {
-        view.setBackgroundTintMode(mode);
-    }
-
-    public static void h(View view, float f) {
-        view.setElevation(f);
-    }
-
-    public static void i(View view, ux7 ux7Var) {
-        qoc qocVar = ux7Var != null ? new qoc(view, ux7Var) : null;
-        if (Build.VERSION.SDK_INT < 30) {
-            view.setTag(R.id.tag_on_apply_window_listener, qocVar);
-        }
-        if (view.getTag(R.id.tag_compat_insets_dispatch) != null) {
-            return;
-        }
-        if (qocVar != null) {
-            view.setOnApplyWindowInsetsListener(qocVar);
-        } else {
-            view.setOnApplyWindowInsetsListener((View.OnApplyWindowInsetsListener) view.getTag(R.id.tag_window_insets_animation_callback));
-        }
-    }
-
-    public static void j(View view) {
-        view.stopNestedScroll();
     }
 }

@@ -1,140 +1,110 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class dl2 extends pbd {
-    public final ArrayList l;
-    public final mzb m;
-    public final cx6 n;
-    public bl2 o;
-    public cl2 p;
-    public long q;
-    public long r;
+public final class dl2 extends Drawable {
+    public final Drawable a;
+    private Path b;
+    public final RectF c;
+    public final RectF d;
+    public boolean e;
+    public final float[] f;
 
-    public dl2(ey eyVar) {
-        super((qh0) eyVar.c);
-        this.n = new cx6((bx6) eyVar.d);
-        this.l = new ArrayList();
-        this.m = new mzb();
-    }
-
-    @Override // pbd
-    public final void A(nzb nzbVar) {
-        if (this.p != null) {
-            return;
+    public dl2(Drawable drawable) {
+        bo boVar = new bo(this, (byte) 3);
+        this.c = new RectF();
+        this.d = new RectF();
+        this.e = false;
+        this.f = new float[8];
+        Drawable drawable2 = this.a;
+        if (drawable2 != null) {
+            drawable2.setCallback(null);
         }
-        C(nzbVar);
+        this.a = drawable;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+            this.a.setCallback(boVar);
+        }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:31:0x0049  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x0056 A[LOOP:1: B:33:0x0054->B:34:0x0056, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x004b  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void C(nzb nzbVar) {
-        long j;
-        long j2;
-        long j3;
-        int size;
-        int i;
-        mzb mzbVar = this.m;
-        nzbVar.n(0, mzbVar);
-        long j4 = mzbVar.o;
-        ArrayList arrayList = this.l;
-        boolean isEmpty = arrayList.isEmpty();
-        cx6 cx6Var = this.n;
-        long j5 = Long.MIN_VALUE;
-        if (isEmpty || this.o == null || cx6Var.e) {
-            j = cx6Var.b;
-            long j6 = cx6Var.d;
-            if (cx6Var.f) {
-                long j7 = mzbVar.k;
-                j += j7;
-                if (j6 != Long.MIN_VALUE) {
-                    j3 = j7 + j6;
-                    j2 = Long.MIN_VALUE;
-                    this.q = j4 + j;
-                    this.r = j6 != j2 ? j2 : j4 + j3;
-                    size = arrayList.size();
-                    for (i = 0; i < size; i++) {
-                        al2 al2Var = (al2) arrayList.get(i);
-                        long j8 = this.q;
-                        long j9 = this.r;
-                        al2Var.n = j8;
-                        al2Var.r = j9;
-                    }
-                    j5 = j3;
-                }
+    public final void a() {
+        if (this.e) {
+            Path path = this.b;
+            if (path == null) {
+                this.b = new Path();
+            } else {
+                path.rewind();
             }
-            j2 = Long.MIN_VALUE;
-            j3 = j6;
-            this.q = j4 + j;
-            this.r = j6 != j2 ? j2 : j4 + j3;
-            size = arrayList.size();
-            while (i < size) {
+            Rect bounds = getBounds();
+            RectF rectF = this.c;
+            rectF.set(bounds);
+            float f = rectF.left;
+            RectF rectF2 = this.d;
+            rectF.left = f + rectF2.left;
+            rectF.top += rectF2.top;
+            rectF.right -= rectF2.right;
+            rectF.bottom -= rectF2.bottom;
+            this.b.addRoundRect(rectF, this.f, Path.Direction.CW);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+            if (!this.e) {
+                canvas.save();
+                canvas.clipRect(getBounds());
+                drawable.draw(canvas);
+                canvas.restore();
+                return;
             }
-            j5 = j3;
-        } else {
-            j = this.q - j4;
-            long j10 = this.r;
-            if (j10 != Long.MIN_VALUE) {
-                j5 = j10 - j4;
-            }
-        }
-        try {
-            bl2 bl2Var = new bl2(nzbVar, j, j5, cx6Var.h);
-            this.o = bl2Var;
-            n(bl2Var);
-        } catch (cl2 e) {
-            this.p = e;
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                ((al2) arrayList.get(i2)).s = this.p;
-            }
+            canvas.save();
+            a();
+            canvas.clipPath(this.b);
+            drawable.draw(canvas);
+            canvas.restore();
         }
     }
 
-    @Override // pbd, qh0
-    public final boolean a(nx6 nx6Var) {
-        qh0 qh0Var = this.k;
-        return qh0Var.a(nx6Var) && qh0Var.i().e.equals(nx6Var.e);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        Drawable drawable = this.a;
+        return drawable != null ? drawable.getIntrinsicHeight() : super.getIntrinsicHeight();
     }
 
-    @Override // qh0
-    public final gy6 c(d47 d47Var, z17 z17Var, long j) {
-        al2 al2Var = new al2(this.k.c(d47Var, z17Var, j), !this.n.g, this.q, this.r, 0);
-        this.l.add(al2Var);
-        return al2Var;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        Drawable drawable = this.a;
+        return drawable != null ? drawable.getIntrinsicWidth() : super.getIntrinsicWidth();
     }
 
-    @Override // ys2, qh0
-    public final void k() {
-        cl2 cl2Var = this.p;
-        if (cl2Var != null) {
-            throw cl2Var;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setAlpha(i);
         }
-        super.k();
     }
 
-    @Override // qh0
-    public final void o(gy6 gy6Var) {
-        ArrayList arrayList = this.l;
-        q4f.p(arrayList.remove(gy6Var));
-        this.k.o(((al2) gy6Var).a);
-        if (!arrayList.isEmpty() || this.n.e) {
-            return;
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setColorFilter(colorFilter);
         }
-        bl2 bl2Var = this.o;
-        bl2Var.getClass();
-        C(bl2Var.e);
-    }
-
-    @Override // ys2, qh0
-    public final void q() {
-        super.q();
-        this.p = null;
-        this.o = null;
     }
 }

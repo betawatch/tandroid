@@ -1,29 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class n7d extends d6 {
-    public final /* synthetic */ p7d a;
+import android.content.pm.PackageInfo;
+import android.os.Build;
+import java.lang.reflect.InvocationTargetException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-    public n7d(p7d p7dVar) {
-        this.a = p7dVar;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class n7d extends wo {
+    public final Pattern d;
+
+    public n7d() {
+        super("ALGORITHMIC_DARKENING", "ALGORITHMIC_DARKENING");
+        this.d = Pattern.compile("\\A\\d+");
     }
 
-    @Override // d6
-    public final void b(int i) {
-        p7d p7dVar = this.a;
-        e97 e97Var = p7dVar.n;
-        if (i == -1) {
-            p7dVar.finishFragment();
-            return;
+    @Override // wo
+    public final boolean b() {
+        int i;
+        PackageInfo packageInfo;
+        boolean b = super.b();
+        if (!b || (i = Build.VERSION.SDK_INT) >= 29) {
+            return b;
         }
-        if (i != 1) {
-            if (i == 2) {
-                p7d.a0(p7dVar.d, e97Var, p7dVar.getParentActivity(), p7dVar.r, p7dVar.e);
+        boolean z = m7d.a;
+        if (i >= 26) {
+            packageInfo = yu5.c();
+        } else {
+            try {
+                packageInfo = m7d.b();
+            } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
+                packageInfo = null;
             }
-        } else if (e97Var != null) {
-            e97Var.k.with_my_score = false;
-            p7dVar.showDialog(fla.B0(p7dVar.getParentActivity(), e97Var, null, false, p7dVar.h));
         }
+        if (packageInfo == null) {
+            return false;
+        }
+        Matcher matcher = this.d.matcher(packageInfo.versionName);
+        return matcher.find() && Integer.parseInt(packageInfo.versionName.substring(matcher.start(), matcher.end())) >= 105;
     }
 }

@@ -1,21 +1,18 @@
 // default package
 
-import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class zt1 extends ok5 {
-    public final /* synthetic */ bw1 l1;
+public final class zt1 extends qj8 {
+    public final /* synthetic */ gw1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zt1(bw1 bw1Var, Activity activity) {
-        super(activity, 3);
-        this.l1 = bw1Var;
+    public zt1(gw1 gw1Var) {
+        this.a = gw1Var;
     }
 
-    @Override // ok5, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        setTranslationY(((-getTop()) - pl.M(120.0f)) + this.l1.R1);
+    @Override // qj8, wj8
+    public final xj8 M(k97 k97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.a.c7(k97Var, fileLocation, i, z, false);
     }
 }

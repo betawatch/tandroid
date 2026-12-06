@@ -1,56 +1,45 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Picture;
+import android.graphics.BlendMode;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class j8d extends k8d {
-    public final Picture e;
-    public boolean f;
+public abstract class j8d {
+    public static final BlendMode[] a;
 
-    public j8d(int i, int i2, int i3, int i4) {
-        super(i, i2, i3, i4);
-        this.e = new Picture();
+    static {
+        BlendMode blendMode;
+        BlendMode blendMode2;
+        BlendMode blendMode3;
+        BlendMode blendMode4;
+        BlendMode blendMode5;
+        BlendMode blendMode6;
+        BlendMode blendMode7;
+        BlendMode blendMode8;
+        BlendMode blendMode9;
+        blendMode = BlendMode.SRC_OVER;
+        blendMode2 = BlendMode.SRC_IN;
+        blendMode3 = BlendMode.DST_IN;
+        blendMode4 = BlendMode.PLUS;
+        blendMode5 = BlendMode.SCREEN;
+        blendMode6 = BlendMode.OVERLAY;
+        blendMode7 = BlendMode.COLOR_DODGE;
+        blendMode8 = BlendMode.COLOR_BURN;
+        blendMode9 = BlendMode.SOFT_LIGHT;
+        a = new BlendMode[]{blendMode, blendMode2, BlendMode.SRC_OUT, BlendMode.SRC_ATOP, BlendMode.DST_OVER, blendMode3, BlendMode.DST_OUT, BlendMode.DST_ATOP, blendMode4, BlendMode.SRC, BlendMode.XOR, BlendMode.MULTIPLY, blendMode5, blendMode6, BlendMode.DARKEN, BlendMode.LIGHTEN, blendMode7, blendMode8, BlendMode.HARD_LIGHT, blendMode9, BlendMode.DIFFERENCE, BlendMode.EXCLUSION, BlendMode.HUE, BlendMode.SATURATION, BlendMode.COLOR, BlendMode.LUMINOSITY};
     }
 
-    @Override // k8d
-    public final Canvas a() {
-        this.f = true;
-        return this.e.beginRecording(Math.max(1, this.c - this.a), Math.max(1, this.d - this.b));
-    }
-
-    @Override // k8d
-    public final void b() {
-        if (this.f) {
-            d();
+    public static void a(int i, Paint paint) {
+        BlendMode blendMode;
+        if (i > 0) {
+            BlendMode[] blendModeArr = a;
+            if (i < blendModeArr.length) {
+                blendMode = blendModeArr[i];
+                paint.setBlendMode(blendMode);
+            }
         }
-    }
-
-    @Override // k8d
-    public final void c(Canvas canvas, float f) {
-        Canvas canvas2;
-        int save;
-        if (this.f || f <= 0.0f) {
-            return;
-        }
-        int i = this.b;
-        int i2 = this.a;
-        if (f < 1.0f) {
-            canvas2 = canvas;
-            save = canvas2.saveLayerAlpha(i2, i, this.c, this.d, Math.round(f * 255.0f));
-        } else {
-            canvas2 = canvas;
-            save = canvas2.save();
-        }
-        canvas2.translate(i2, i);
-        canvas2.drawPicture(this.e);
-        canvas2.restoreToCount(save);
-    }
-
-    @Override // k8d
-    public final void d() {
-        this.e.endRecording();
-        this.f = false;
+        blendMode = null;
+        paint.setBlendMode(blendMode);
     }
 }

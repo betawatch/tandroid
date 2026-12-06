@@ -1,18 +1,12 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class o25 {
+    public boolean a;
+    public final /* synthetic */ t25 b;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public interface o25 {
-    int a();
-
-    void d(float f, float f2, int i, Canvas canvas, RectF rectF);
-
-    int f();
-
-    int g();
-
-    boolean h();
+    public o25(t25 t25Var) {
+        this.b = t25Var;
+    }
 }

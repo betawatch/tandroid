@@ -1,44 +1,192 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.PasscodeActivity;
+import android.os.Bundle;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class oj6 extends ql2 {
-    public final /* synthetic */ byte h;
-    public final /* synthetic */ Object n;
+public final /* synthetic */ class oj6 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ vj6 b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ TLObject d;
+    public final /* synthetic */ String e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ oj6(byte b, Context context, Object obj) {
-        super(context);
-        this.h = b;
-        this.n = obj;
+    public /* synthetic */ oj6(vj6 vj6Var, TLRPC.TL_error tL_error, String str, TLObject tLObject) {
+        this.b = vj6Var;
+        this.c = tL_error;
+        this.e = str;
+        this.d = tLObject;
     }
 
-    @Override // ql2
-    public final void a() {
-        byte b = this.h;
-        Object obj = this.n;
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        byte b = this.a;
+        String str = this.e;
+        TLRPC.TL_error tL_error = this.c;
+        final byte b2 = 0;
+        final byte b3 = 1;
         switch (b) {
             case 0:
-                ((qj6) obj).h(null);
+                final vj6 vj6Var = this.b;
+                tj6 tj6Var = vj6Var.a;
+                im6 im6Var = vj6Var.a0;
+                im6Var.y1(false, true);
+                if (tL_error == null) {
+                    vj6Var.F = false;
+                    im6Var.K1(false, true);
+                    final Bundle bundle = new Bundle();
+                    bundle.putString("phone", vj6Var.J);
+                    bundle.putString("ephone", vj6Var.K);
+                    bundle.putString("phoneFormated", vj6Var.M);
+                    bundle.putString("phoneHash", vj6Var.N);
+                    bundle.putString("code", str);
+                    TLObject tLObject = this.d;
+                    if (tLObject instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
+                        TLRPC.TL_help_termsOfService tL_help_termsOfService = ((TLRPC.TL_auth_authorizationSignUpRequired) tLObject).terms_of_service;
+                        if (tL_help_termsOfService != null) {
+                            im6Var.s0 = tL_help_termsOfService;
+                        }
+                        vj6Var.n(new Runnable() { // from class: rj6
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b4 = b2;
+                                Bundle bundle2 = bundle;
+                                vj6 vj6Var2 = vj6Var;
+                                switch (b4) {
+                                    case 0:
+                                        vj6Var2.a0.J1(5, true, bundle2, false);
+                                        break;
+                                    default:
+                                        vj6Var2.a0.J1(6, true, bundle2, false);
+                                        break;
+                                }
+                            }
+                        });
+                    } else {
+                        vj6Var.n(new dx5(vj6Var, tLObject, bundle, false, (byte) 24));
+                    }
+                } else if (tL_error.text.contains("SESSION_PASSWORD_NEEDED")) {
+                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                    i = ((e) im6Var).currentAccount;
+                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new mj6(vj6Var, str, b3), 10);
+                } else {
+                    vj6Var.F = false;
+                    im6Var.K1(false, true);
+                    if (tL_error.text.contains("EMAIL_ADDRESS_INVALID")) {
+                        im6Var.z1(fg6.M0(2131745743, null), fg6.M0(2131751162, null));
+                    } else if (tL_error.text.contains("PHONE_NUMBER_INVALID")) {
+                        im6Var.z1(fg6.M0(2131745743, null), fg6.M0(2131748926, "InvalidPhoneNumber"));
+                    } else if (tL_error.text.contains("CODE_EMPTY") || tL_error.text.contains("CODE_INVALID") || tL_error.text.contains("EMAIL_CODE_INVALID") || tL_error.text.contains("PHONE_CODE_INVALID")) {
+                        pj6 pj6Var = vj6Var.T;
+                        uj6 uj6Var = vj6Var.R;
+                        byte b4 = 3;
+                        try {
+                            tj6Var.performHapticFeedback(3, 2);
+                        } catch (Exception unused) {
+                        }
+                        int i2 = 0;
+                        while (true) {
+                            jm2[] jm2VarArr = tj6Var.f;
+                            if (i2 < jm2VarArr.length) {
+                                jm2VarArr[i2].setText("");
+                                tj6Var.f[i2].B(1.0f);
+                                i2++;
+                            } else {
+                                if (uj6Var.getCurrentView() == vj6Var.e) {
+                                    uj6Var.showNext();
+                                    ul.V3(vj6Var.h, false, 1.0f, true, true);
+                                }
+                                tj6Var.f[0].requestFocus();
+                                ul.C3(10.0f, tj6Var, new pj6(vj6Var, b4));
+                                vj6Var.removeCallbacks(pj6Var);
+                                vj6Var.postDelayed(pj6Var, 5000L);
+                                vj6Var.S = true;
+                            }
+                        }
+                    } else if (tL_error.text.contains("EMAIL_NOT_ALLOWED")) {
+                        im6Var.z1(fg6.M0(2131745743, null), fg6.M0(2131751158, null));
+                    } else if (tL_error.text.contains("EMAIL_TOKEN_INVALID")) {
+                        im6Var.z1(fg6.M0(2131745743, null), fg6.M0(2131751155, null));
+                    } else if (tL_error.text.contains("EMAIL_VERIFY_EXPIRED")) {
+                        im6Var.J1(0, true, null, true);
+                        im6Var.z1(fg6.M0(2131745743, null), fg6.M0(2131751979, "CodeExpired"));
+                    } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
+                        im6Var.z1(fg6.M0(2131745743, null), fg6.M0(2131750640, "FloodWait"));
+                    } else {
+                        im6Var.z1(fg6.M0(2131745743, null), fg6.M0(2131751063, "ErrorOccurred") + "\n" + tL_error.text);
+                    }
+                    if (tj6Var.f != null) {
+                        int i3 = 0;
+                        while (true) {
+                            jm2[] jm2VarArr2 = tj6Var.f;
+                            if (i3 < jm2VarArr2.length) {
+                                jm2VarArr2[i3].setText("");
+                                i3++;
+                            } else {
+                                jm2VarArr2[0].requestFocus();
+                            }
+                        }
+                    }
+                    tj6Var.e = false;
+                }
+                vj6Var.G = null;
                 break;
-            case 1:
-                ((ik6) obj).h(null);
-                break;
-            case 2:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (!passcodeActivity.F) {
-                    postDelayed(new ob7(this, (byte) 28), 260L);
+            default:
+                final vj6 vj6Var2 = this.b;
+                vj6Var2.F = false;
+                im6 im6Var2 = vj6Var2.a0;
+                im6Var2.K1(false, true);
+                if (tL_error != null) {
+                    im6Var2.z1(fg6.M0(2131745743, null), tL_error.text);
                     break;
                 } else {
-                    passcodeActivity.u0();
-                    break;
+                    TL_account.Password password = (TL_account.Password) this.d;
+                    if (!TwoStepVerificationActivity.b0(password, true)) {
+                        xj.u0(im6Var2.getParentActivity(), fg6.M0(2131743417, "UpdateAppAlert"), true);
+                        break;
+                    } else {
+                        final Bundle bundle2 = new Bundle();
+                        SerializedData serializedData = new SerializedData(password.getObjectSize());
+                        password.serializeToStream(serializedData);
+                        bundle2.putString("password", Utilities.f(serializedData.toByteArray()));
+                        bundle2.putString("phoneFormated", vj6Var2.M);
+                        bundle2.putString("phoneHash", vj6Var2.N);
+                        bundle2.putString("code", str);
+                        vj6Var2.n(new Runnable() { // from class: rj6
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b42 = b3;
+                                Bundle bundle22 = bundle2;
+                                vj6 vj6Var22 = vj6Var2;
+                                switch (b42) {
+                                    case 0:
+                                        vj6Var22.a0.J1(5, true, bundle22, false);
+                                        break;
+                                    default:
+                                        vj6Var22.a0.J1(6, true, bundle22, false);
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    }
                 }
-            default:
-                ((efc) obj).H0();
-                break;
         }
+    }
+
+    public /* synthetic */ oj6(vj6 vj6Var, TLRPC.TL_error tL_error, TLObject tLObject, String str) {
+        this.b = vj6Var;
+        this.c = tL_error;
+        this.d = tLObject;
+        this.e = str;
     }
 }

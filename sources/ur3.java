@@ -1,39 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ur3 extends kh0 {
-    public zr3 d;
+public final class ur3 extends ReplacementSpan {
+    public int b;
+    public final Paint a = new Paint(1);
+    public float c = 3.0f;
+    public float d = 3.0f;
 
-    @Override // kh0
-    public final yd9 a() {
-        zr3 zr3Var = new zr3(nic.t0, this.a);
-        this.d = zr3Var;
-        zr3Var.r = this;
-        return zr3Var;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int color = paint.getColor();
+        Paint paint2 = this.a;
+        if (color != 0) {
+            paint2.setColor(paint.getColor());
+        }
+        canvas.drawCircle(f + (ul.O(this.c) / 2.0f), ((i5 - i3) / 2) + this.b, ul.O(this.d) / 2.0f, paint2);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        zr3 zr3Var = this.d;
-        Context context = getContext();
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        ArrayList arrayList = zr3Var.f;
-        bs3 bs3Var = new bs3(context, zr3Var.c);
-        int i3 = 0;
-        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-            bs3Var.a((as3) arrayList.get(i4));
-            bs3Var.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight, TLObject.FLAG_31));
-            ((as3) arrayList.get(i4)).e = i3;
-            i3 += bs3Var.getMeasuredHeight();
-        }
-        zr3Var.n = i3;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return ul.M(this.c);
     }
 }

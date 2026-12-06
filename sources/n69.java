@@ -1,23 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class n69 {
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final long f;
-    public final boolean g;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
 
-    public n69(String str, String str2, boolean z, boolean z2, boolean z3, long j, boolean z4) {
-        this.a = str;
-        this.b = str2;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
-        this.f = j;
-        this.g = z4;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class n69 implements td {
+    public final /* synthetic */ u69 a;
+
+    public /* synthetic */ n69(u69 u69Var) {
+        this.a = u69Var;
+    }
+
+    @Override // td
+    public final void r(wd wdVar, int i) {
+        u69 u69Var = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            u69Var.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            if4.g(e, true);
+        }
     }
 }

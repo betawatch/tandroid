@@ -1,34 +1,70 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class fx5 extends tsb {
-    public final /* synthetic */ gx5 E;
-    public final hw3 x;
-    public boolean y;
+public final class fx5 implements v96 {
+    public final /* synthetic */ gx5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fx5(gx5 gx5Var, Context context) {
-        super(context);
-        this.E = gx5Var;
-        this.x = new hw3(this, (byte) 18);
+    public fx5(gx5 gx5Var) {
+        this.a = gx5Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        hw3 hw3Var = this.x;
-        pl.r(hw3Var);
-        if (this.y) {
-            pl.f3(hw3Var, 500L);
+    @Override // v96
+    public final void a() {
+        lx5 lx5Var = this.a.c;
+        e eVar = lx5Var.K1;
+        if (eVar instanceof to6) {
+            to6 to6Var = (to6) eVar;
+            TLRPC.TL_chatInviteExported tL_chatInviteExported = lx5Var.h1;
+            ja6 ja6Var = new ja6(1, to6Var.n);
+            ja6Var.T = to6Var.t0;
+            ja6Var.d0(tL_chatInviteExported);
+            to6Var.presentFragment(ja6Var);
+        } else {
+            ja6 ja6Var2 = new ja6(1, lx5Var.W1);
+            ja6Var2.d0(lx5Var.h1);
+            ja6Var2.T = new ex5(this);
+            lx5Var.K1.presentFragment(ja6Var2);
         }
+        lx5Var.dismiss();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        pl.r(this.x);
+    @Override // v96
+    public final void e() {
+        lx5 lx5Var = this.a.c;
+        e eVar = lx5Var.K1;
+        if (eVar instanceof to6) {
+            ((to6) eVar).j0(lx5Var.h1);
+        } else {
+            TLRPC.TL_messages_editExportedChatInvite tL_messages_editExportedChatInvite = new TLRPC.TL_messages_editExportedChatInvite();
+            tL_messages_editExportedChatInvite.link = lx5Var.h1.link;
+            tL_messages_editExportedChatInvite.revoked = true;
+            tL_messages_editExportedChatInvite.peer = qh7.s1(lx5Var.a).j1(-lx5Var.W1);
+            ConnectionsManager.getInstance(lx5Var.a).sendRequest(tL_messages_editExportedChatInvite, new cx5(this, (byte) 0));
+        }
+        lx5Var.dismiss();
+    }
+
+    @Override // v96
+    public final void h() {
+        lx5 lx5Var = this.a.c;
+        e eVar = lx5Var.K1;
+        if (eVar instanceof to6) {
+            ((to6) eVar).e0(lx5Var.h1);
+        } else {
+            TLRPC.TL_messages_deleteExportedChatInvite tL_messages_deleteExportedChatInvite = new TLRPC.TL_messages_deleteExportedChatInvite();
+            tL_messages_deleteExportedChatInvite.link = lx5Var.h1.link;
+            tL_messages_deleteExportedChatInvite.peer = qh7.s1(lx5Var.a).j1(-lx5Var.W1);
+            ConnectionsManager.getInstance(lx5Var.a).sendRequest(tL_messages_deleteExportedChatInvite, new cx5(this, (byte) 1));
+        }
+        lx5Var.dismiss();
+    }
+
+    @Override // v96
+    public final void g() {
     }
 }

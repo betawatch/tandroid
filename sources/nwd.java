@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class nwd implements gx7 {
-    public static final nwd a = new nwd();
+public final class nwd implements Runnable {
+    public final w1e a;
+    public final b0e b;
 
-    static {
-        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)), 3)), 4)));
+    public nwd(w1e w1eVar, b0e b0eVar) {
+        this.a = w1eVar;
+        this.b = b0eVar;
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.lang.Runnable
+    public final void run() {
+        if (this.a.a == this) {
+            b0e b0eVar = this.b;
+            if (exd.h.f(this.a, this, w1e.h(b0eVar))) {
+                w1e.j(this.a);
+            }
         }
-        throw null;
     }
 }

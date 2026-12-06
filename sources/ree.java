@@ -1,54 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ree extends l0f {
-    private static final ree zzf;
-    private static volatile a9f zzg;
+public final class ree extends p0f {
+    private static final ree zzg;
+    private static volatile f9f zzh;
     private int zzc;
-    private long zzd;
-    private long zze;
+    private uee zzd;
+    private wee zze;
+    private m2f zzf = w9f.d;
 
     static {
         ree reeVar = new ree();
-        zzf = reeVar;
-        l0f.g(ree.class, reeVar);
+        zzg = reeVar;
+        p0f.g(ree.class, reeVar);
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [a9f, java.lang.Object] */
-    @Override // l0f
+    public static qee l() {
+        return (qee) ((l0f) zzg.d(5));
+    }
+
+    /* JADX WARN: Type inference failed for: r2v12, types: [f9f, java.lang.Object] */
+    @Override // p0f
     public final Object d(int i) {
-        a9f a9fVar;
-        switch (jfe.a[i - 1]) {
+        f9f f9fVar;
+        switch (ofe.a[i - 1]) {
             case 1:
                 return new ree();
             case 2:
-                return new xde(zzf);
+                return new qee(zzg);
             case 3:
-                return new p9f(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဂ\u0000\u0002ဂ\u0001", new Object[]{"zzc", "zzd", "zze"});
+                return new u9f(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b", new Object[]{"zzc", "zzd", "zze", "zzf", kee.class});
             case 4:
-                return zzf;
+                return zzg;
             case 5:
-                a9f a9fVar2 = zzg;
-                if (a9fVar2 != null) {
-                    return a9fVar2;
+                f9f f9fVar2 = zzh;
+                if (f9fVar2 != null) {
+                    return f9fVar2;
                 }
                 synchronized (ree.class) {
-                    a9f a9fVar3 = zzg;
-                    a9fVar = a9fVar3;
-                    if (a9fVar3 == null) {
-                        ?? g0fVar = new g0f();
-                        zzg = g0fVar;
-                        a9fVar = g0fVar;
+                    f9f f9fVar3 = zzh;
+                    f9fVar = f9fVar3;
+                    if (f9fVar3 == null) {
+                        ?? k0fVar = new k0f();
+                        zzh = k0fVar;
+                        f9fVar = k0fVar;
                     }
                 }
-                return a9fVar;
+                return f9fVar;
             case 6:
                 return (byte) 1;
             default:
-                b8d.b();
+                i8d.b();
             case 7:
                 return null;
         }
+    }
+
+    public final void j(uee ueeVar) {
+        this.zzd = ueeVar;
+        this.zzc |= 1;
+    }
+
+    public final void k(ArrayList arrayList) {
+        m2f m2fVar = this.zzf;
+        if (!m2fVar.zza()) {
+            int size = m2fVar.size();
+            this.zzf = m2fVar.zza(size == 0 ? 10 : size << 1);
+        }
+        sqe.a(arrayList, this.zzf);
     }
 }

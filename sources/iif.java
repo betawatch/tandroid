@@ -1,61 +1,121 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.content.ComponentName;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Message;
+import android.util.Log;
+import android.util.SparseArray;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class iif {
-    public static ubf a;
+public final /* synthetic */ class iif implements Handler.Callback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public static synchronized xgf a(egf egfVar) {
-        xgf xgfVar;
-        synchronized (iif.class) {
-            ubf ubfVar = a;
-            if (ubfVar == null) {
-                ubfVar = new ubf((byte) 2);
-                a = ubfVar;
-            }
-            xgfVar = (xgf) ubfVar.c(egfVar);
-        }
-        return xgfVar;
+    public /* synthetic */ iif(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static void b(int i, int i2) {
-        String a2;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a2 = tif.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    zf6.i(io9.j(i2, "negative size: "));
-                    return;
+    private final boolean a(Message message) {
+        int i = message.arg1;
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 30);
+            sb.append("Received response to request: ");
+            sb.append(i);
+            Log.d("MessengerIpcClient", sb.toString());
+        }
+        okf okfVar = (okf) this.b;
+        synchronized (okfVar) {
+            SparseArray sparseArray = okfVar.e;
+            gof gofVar = (gof) sparseArray.get(i);
+            if (gofVar == null) {
+                StringBuilder sb2 = new StringBuilder(String.valueOf(i).length() + 39);
+                sb2.append("Received response for unknown request: ");
+                sb2.append(i);
+                Log.w("MessengerIpcClient", sb2.toString());
+                return true;
+            }
+            sparseArray.remove(i);
+            okfVar.d();
+            Bundle data = message.getData();
+            if (data.getBoolean("unsupported", false)) {
+                gofVar.c(new y40("Not supported by GmsCore", null));
+                return true;
+            }
+            switch (gofVar.e) {
+                case 0:
+                    if (data.getBoolean("ack", false)) {
+                        gofVar.b(null);
+                        return true;
+                    }
+                    gofVar.c(new y40("Invalid response to one way request", null));
+                    return true;
+                default:
+                    Bundle bundle = data.getBundle("data");
+                    if (bundle == null) {
+                        bundle = Bundle.EMPTY;
+                    }
+                    gofVar.b(bundle);
+                    return true;
+            }
+        }
+    }
+
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        switch (this.a) {
+            case 0:
+                return a(message);
+            default:
+                int i = message.what;
+                if (i == 0) {
+                    mmf mmfVar = (mmf) this.b;
+                    synchronized (mmfVar.a) {
+                        agf agfVar = (agf) message.obj;
+                        kif kifVar = (kif) mmfVar.a.get(agfVar);
+                        if (kifVar != null && kifVar.a.isEmpty()) {
+                            if (kifVar.c) {
+                                agf agfVar2 = kifVar.e;
+                                mmf mmfVar2 = kifVar.h;
+                                mmfVar2.c.removeMessages(1, agfVar2);
+                                mmfVar2.d.b(mmfVar2.b, kifVar);
+                                kifVar.c = false;
+                                kifVar.b = (byte) 2;
+                            }
+                            mmfVar.a.remove(agfVar);
+                        }
+                    }
+                } else {
+                    if (i != 1) {
+                        return false;
+                    }
+                    mmf mmfVar3 = (mmf) this.b;
+                    synchronized (mmfVar3.a) {
+                        agf agfVar3 = (agf) message.obj;
+                        kif kifVar2 = (kif) mmfVar3.a.get(agfVar3);
+                        if (kifVar2 != null && kifVar2.b == 3) {
+                            String valueOf = String.valueOf(agfVar3);
+                            StringBuilder sb = new StringBuilder(valueOf.length() + 47);
+                            sb.append("Timeout waiting for ServiceConnection callback ");
+                            sb.append(valueOf);
+                            Log.e("GmsClientSupervisor", sb.toString(), new Exception());
+                            ComponentName componentName = kifVar2.f;
+                            if (componentName == null) {
+                                agfVar3.getClass();
+                                componentName = null;
+                            }
+                            if (componentName == null) {
+                                String str = agfVar3.b;
+                                r4f.h(str);
+                                componentName = new ComponentName(str, "unknown");
+                            }
+                            kifVar2.onServiceDisconnected(componentName);
+                        }
+                    }
                 }
-                a2 = tif.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a2);
+                return true;
         }
-    }
-
-    public static synchronized xgf c() {
-        xgf a2;
-        synchronized (iif.class) {
-            a2 = a(new egf());
-        }
-        return a2;
-    }
-
-    public static void d(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? e(i, i3, "start index") : (i2 < 0 || i2 > i3) ? e(i2, i3, "end index") : tif.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
-    }
-
-    public static String e(int i, int i2, String str) {
-        if (i < 0) {
-            return tif.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return tif.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        zf6.i(io9.j(i2, "negative size: "));
-        return null;
     }
 }

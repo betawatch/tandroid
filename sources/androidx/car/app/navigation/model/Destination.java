@@ -4,7 +4,7 @@ import androidx.car.app.model.CarIcon;
 import androidx.car.app.model.CarText;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class Destination {
     private final CarText mAddress;
@@ -48,7 +48,7 @@ public final class Destination {
         return "[name: " + CarText.toShortString(this.mName) + ", address: " + CarText.toShortString(this.mAddress) + ", image: " + this.mImage + "]";
     }
 
-    public Destination(tg3 tg3Var) {
+    public Destination(zg3 zg3Var) {
         throw null;
     }
 }

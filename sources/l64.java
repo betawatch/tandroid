@@ -1,72 +1,33 @@
 // default package
 
-import java.io.Serializable;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public interface l64 {
+    void A(n64 n64Var);
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class l64 extends z2 implements k64, Serializable {
-    public final Enum[] a;
+    void B(boolean z);
 
-    public l64(Enum[] enumArr) {
-        enumArr.getClass();
-        this.a = enumArr;
-    }
+    void C();
 
-    @Override // z2, java.util.List, java.util.Collection
-    public final boolean contains(Object obj) {
-        if (!(obj instanceof Enum)) {
-            return false;
-        }
-        Enum r3 = (Enum) obj;
-        int ordinal = r3.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        return ((ordinal < 0 || ordinal >= enumArr.length) ? null : enumArr[ordinal]) == r3;
-    }
+    void d(boolean z);
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        Enum[] enumArr = this.a;
-        int length = enumArr.length;
-        if (i >= 0 && i < length) {
-            return enumArr[i];
-        }
-        zt3.g(a10.h(i, length, "index: ", ", size: "));
-        return null;
-    }
+    void e(boolean z);
 
-    @Override // z2
-    public final int h() {
-        return this.a.length;
-    }
+    void f();
 
-    @Override // z2, java.util.List
-    public final int indexOf(Object obj) {
-        if (!(obj instanceof Enum)) {
-            return -1;
-        }
-        Enum r4 = (Enum) obj;
-        int ordinal = r4.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        if (((ordinal < 0 || ordinal >= enumArr.length) ? null : enumArr[ordinal]) == r4) {
-            return ordinal;
-        }
-        return -1;
-    }
+    void g();
 
-    @Override // z2, java.util.List
-    public final int lastIndexOf(Object obj) {
-        if (!(obj instanceof Enum)) {
-            return -1;
-        }
-        Enum r4 = (Enum) obj;
-        int ordinal = r4.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        if (((ordinal < 0 || ordinal >= enumArr.length) ? null : enumArr[ordinal]) == r4) {
-            return ordinal;
-        }
-        return -1;
-    }
+    boolean i(n64 n64Var);
+
+    void j(boolean z);
+
+    boolean o();
+
+    boolean p();
+
+    void u(float f, float f2, float[] fArr);
+
+    int[] v(n64 n64Var);
+
+    void x();
 }

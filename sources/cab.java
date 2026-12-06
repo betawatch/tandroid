@@ -1,149 +1,34 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.Build;
-import android.text.SpannableStringBuilder;
-import android.view.ContextThemeWrapper;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public abstract class cab extends b61 {
-    public final vm0 m0;
-    public final RectF n0;
-    public byte o0;
-    public final sab p0;
-    public final hvb q0;
-    public int r0;
-    public boolean s0;
+public final /* synthetic */ class cab implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fab b;
 
-    public cab(sab sabVar, ContextThemeWrapper contextThemeWrapper, hvb hvbVar, rm0 rm0Var) {
-        super(hvbVar, contextThemeWrapper, false);
-        this.n0 = new RectF();
-        this.r0 = 8;
-        this.q0 = hvbVar;
-        this.p0 = sabVar;
-        this.m0 = new vm0(rm0Var, this, 0, true);
-        setWillNotDraw(false);
-        setTextColor(-1);
-        setFlickeringLoading(true);
-        this.d.x(pl.o());
-        removeView(this.r);
-        setForeground(lvb.Y(lvb.p1(0.08f, -1), 8, 8));
-        setPadding(pl.M(24.0f), 0, pl.M(24.0f), 0);
+    public /* synthetic */ cab(fab fabVar, byte b) {
+        this.a = b;
+        this.b = fabVar;
     }
 
-    @Override // b61, android.view.View
-    public void onDraw(Canvas canvas) {
-        boolean z = this.i0;
-        RectF rectF = this.n0;
-        if (z) {
-            float c = this.d.c() + getPaddingLeft() + getPaddingRight();
-            rectF.set((getMeasuredWidth() - c) / 2.0f, 0.0f, (getMeasuredWidth() + c) / 2.0f, getMeasuredHeight());
-        } else {
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override // b61, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.s0) {
-            i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.d.c()), TLObject.FLAG_30);
-        }
-        super.onMeasure(i, i2);
-    }
-
-    @Override // android.view.View
-    public void setAlpha(float f) {
-        pab[] pabVarArr;
-        sab sabVar = this.p0;
-        if (!sabVar.E || (pabVarArr = sabVar.I) == null || pabVarArr.length <= 0) {
-            f = 0.0f;
-        }
-        super.setAlpha(f);
-    }
-
-    public void setCancelState(boolean z) {
-        this.o0 = (byte) 2;
-        i(ag6.M0(2131752562, null), z, true);
-    }
-
-    public void setCutOutState(boolean z) {
-        this.o0 = (byte) 0;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        no2 no2Var = new no2(R.drawable.media_magic_cut, 0);
-        no2Var.c(pl.M(22.0f));
-        no2Var.r = pl.M(1.0f);
-        no2Var.s = pl.M(2.0f);
-        no2Var.H = 1.2f;
-        spannableStringBuilder.setSpan(no2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ag6.M0(2131745352, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setEraseState(boolean z) {
-        this.o0 = (byte) 3;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        no2 no2Var = new no2(R.drawable.media_button_erase, 0);
-        no2Var.c(pl.M(20.0f));
-        no2Var.r = pl.M(-3.0f);
-        spannableStringBuilder.setSpan(no2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ag6.M0(2131745350, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setOutlineState(boolean z) {
-        this.o0 = (byte) 6;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        no2 no2Var = new no2(R.drawable.media_sticker_stroke, 0);
-        no2Var.c(pl.M(20.0f));
-        no2Var.r = pl.M(-3.0f);
-        spannableStringBuilder.setSpan(no2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ag6.M0(2131745349, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setRad(int i) {
-        this.r0 = i;
-        setForeground(lvb.Y(lvb.v0(lvb.i6, this.q0), i, i));
-    }
-
-    public void setRestoreState(boolean z) {
-        this.o0 = (byte) 4;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        no2 no2Var = new no2(R.drawable.media_button_restore, 0);
-        no2Var.c(pl.M(20.0f));
-        no2Var.r = pl.M(-3.0f);
-        spannableStringBuilder.setSpan(no2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ag6.M0(2131745348, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setUndoCutState(boolean z) {
-        this.o0 = (byte) 1;
-    }
-
-    public void setUndoState(boolean z) {
-        this.o0 = (byte) 5;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        no2 no2Var = new no2(R.drawable.photo_undo2, 0);
-        no2Var.c(pl.M(20.0f));
-        no2Var.r = pl.M(-3.0f);
-        spannableStringBuilder.setSpan(no2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ag6.M0(2131745346, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    @Override // android.view.View
-    public void setVisibility(int i) {
-        if (Build.VERSION.SDK_INT < 24) {
-            super.setVisibility(8);
-        } else {
-            super.setVisibility(i);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        fab fabVar = this.b;
+        switch (b) {
+            case 0:
+                fabVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fabVar.invalidate();
+                break;
+            case 1:
+                fabVar.m(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                fabVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fabVar.invalidate();
+                break;
         }
     }
 }

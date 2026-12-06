@@ -1,11 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class wv1 {
-    public final /* synthetic */ zv1 a;
+import android.animation.ValueAnimator;
+import android.view.View;
 
-    public wv1(zv1 zv1Var) {
-        this.a = zv1Var;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wv1 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xv1 b;
+
+    public /* synthetic */ wv1(xv1 xv1Var, byte b) {
+        this.a = b;
+        this.b = xv1Var;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        xv1 xv1Var = this.b;
+        switch (b) {
+            case 0:
+                xv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view = xv1Var.b.fragmentView;
+                if (view != null) {
+                    view.invalidate();
+                    break;
+                }
+                break;
+            case 1:
+                xv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view2 = xv1Var.b.fragmentView;
+                if (view2 != null) {
+                    view2.invalidate();
+                    break;
+                }
+                break;
+            default:
+                xv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view3 = xv1Var.b.fragmentView;
+                if (view3 != null) {
+                    view3.invalidate();
+                    break;
+                }
+                break;
+        }
     }
 }

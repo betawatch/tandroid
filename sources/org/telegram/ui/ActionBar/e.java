@@ -31,13 +31,13 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public abstract class e {
     protected a actionBar;
     protected Bundle arguments;
     private int bottomInset;
-    private q21 bulletinDelegate;
+    private v21 bulletinDelegate;
     protected boolean finishing;
     protected boolean fragmentBeginToShow;
     public View fragmentView;
@@ -50,32 +50,32 @@ public abstract class e {
     private ViewGroup listViewForSimpleGlass;
     protected View navigationBarFadeView;
     protected Dialog parentDialog;
-    protected zo5 parentLayout;
-    private ah0 previewDelegate;
+    protected fp5 parentLayout;
+    private fh0 previewDelegate;
     private boolean removingFromStack;
-    protected hvb resourceProvider;
-    public ArrayList<yg0> sheetsStack;
-    protected nsa simpleActionBar;
-    private dh0 simpleGlass;
-    private wsa simpleMenuOverlay;
+    protected nvb resourceProvider;
+    public ArrayList<dh0> sheetsStack;
+    protected ata simpleActionBar;
+    private hh0 simpleGlass;
+    private jta simpleMenuOverlay;
     private e simpleMenuOverlayHost;
     public Dialog visibleDialog;
-    protected int currentAccount = nic.t0;
+    protected int currentAccount = uic.t0;
     protected boolean hasOwnBackground = false;
     protected boolean isPaused = true;
     protected boolean inTransitionAnimation = false;
-    protected final n25 glassEngine = new n25();
-    private final hvb themedColors = new od(this, 1);
-    protected nu5 mSystemInsets = nu5.e;
+    protected final t25 glassEngine = new t25();
+    private final nvb themedColors = new ud(this, 1);
+    protected uu5 mSystemInsets = uu5.e;
     protected int classGuid = ConnectionsManager.generateClassGuid();
 
     public e(Bundle bundle) {
         this.arguments = bundle;
-        setBulletinDelegate(new xg0(this, (byte) 0));
+        setBulletinDelegate(new ch0(this, (byte) 0));
     }
 
     public static boolean hasFullyVisibleSheets(e eVar) {
-        w44 v;
+        a54 v;
         if (eVar == null) {
             return false;
         }
@@ -86,7 +86,7 @@ public abstract class e {
     }
 
     public static boolean hasSheets(e eVar) {
-        w44 v;
+        a54 v;
         if (eVar == null) {
             return false;
         }
@@ -100,16 +100,16 @@ public abstract class e {
         return isSwipeBackEnabled(motionEvent);
     }
 
-    public void addSheet(yg0 yg0Var) {
+    public void addSheet(dh0 dh0Var) {
         if (this.sheetsStack == null) {
             this.sheetsStack = new ArrayList<>();
         }
-        ujb lastStoryViewer = getLastStoryViewer();
+        dkb lastStoryViewer = getLastStoryViewer();
         if (lastStoryViewer != null) {
-            lastStoryViewer.w0 = yg0Var;
-            yg0Var.n(new gc8(lastStoryViewer, (byte) 3));
+            lastStoryViewer.w0 = dh0Var;
+            dh0Var.n(new nc8(lastStoryViewer, (byte) 3));
         }
-        this.sheetsStack.add(yg0Var);
+        this.sheetsStack.add(dh0Var);
         updateSheetsVisibility();
     }
 
@@ -124,10 +124,10 @@ public abstract class e {
     public void attachSheets(b bVar) {
         if (this.sheetsStack != null) {
             for (int i = 0; i < this.sheetsStack.size(); i++) {
-                yg0 yg0Var = this.sheetsStack.get(i);
-                if (yg0Var != null && yg0Var.w()) {
-                    pl.D2(yg0Var.d());
-                    bVar.addView(yg0Var.d());
+                dh0 dh0Var = this.sheetsStack.get(i);
+                if (dh0Var != null && dh0Var.x()) {
+                    ul.D2(dh0Var.d());
+                    bVar.addView(dh0Var.d());
                 }
             }
         }
@@ -145,13 +145,13 @@ public abstract class e {
     }
 
     public void clearSheets() {
-        ArrayList<yg0> arrayList = this.sheetsStack;
+        ArrayList<dh0> arrayList = this.sheetsStack;
         if (arrayList == null || arrayList.isEmpty()) {
             return;
         }
         int size = this.sheetsStack.size() - 1;
         while (true) {
-            ArrayList<yg0> arrayList2 = this.sheetsStack;
+            ArrayList<dh0> arrayList2 = this.sheetsStack;
             if (size < 0) {
                 arrayList2.clear();
                 return;
@@ -171,7 +171,7 @@ public abstract class e {
                     onRemoveFromParent();
                     viewGroup.removeViewInLayout(this.fragmentView);
                 } catch (Exception e) {
-                    ef4.g(e, true);
+                    if4.g(e, true);
                 }
             }
             this.fragmentView = null;
@@ -183,14 +183,14 @@ public abstract class e {
                 try {
                     viewGroup2.removeViewInLayout(this.actionBar);
                 } catch (Exception e2) {
-                    ef4.g(e2, true);
+                    if4.g(e2, true);
                 }
             }
             this.actionBar = null;
         }
-        nsa nsaVar = this.simpleActionBar;
-        if (nsaVar != null) {
-            pl.D2(nsaVar);
+        ata ataVar = this.simpleActionBar;
+        if (ataVar != null) {
+            ul.D2(ataVar);
             this.simpleActionBar = null;
         }
         clearSheets();
@@ -206,23 +206,23 @@ public abstract class e {
     }
 
     public boolean closeOpenMenuOverlay(boolean z) {
-        wsa wsaVar = this.simpleMenuOverlay;
-        if (wsaVar == null || !wsaVar.I) {
+        jta jtaVar = this.simpleMenuOverlay;
+        if (jtaVar == null || !jtaVar.I) {
             return false;
         }
         if (z) {
-            wsaVar.a(true);
+            jtaVar.a(true);
         }
         return true;
     }
 
     public boolean closeSheet() {
-        ArrayList<yg0> arrayList = this.sheetsStack;
+        ArrayList<dh0> arrayList = this.sheetsStack;
         if (arrayList == null) {
             return false;
         }
         for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (this.sheetsStack.get(size).s()) {
+            if (this.sheetsStack.get(size).t()) {
                 this.sheetsStack.get(size).p();
                 return true;
             }
@@ -231,14 +231,14 @@ public abstract class e {
     }
 
     public a createActionBar(Context context) {
-        zo5 zo5Var;
+        fp5 fp5Var;
         a aVar = new a(context, getResourceProvider());
-        jwb.h(lvb.s8, this.themedColors, aVar);
-        jwb.l(aVar, 3, lvb.t8, this.themedColors);
-        jwb.a(aVar, lvb.z8, this.themedColors, true);
-        jwb.l(aVar, 1, lvb.v8, this.themedColors);
-        jwb.b(aVar, lvb.y8, this.themedColors, true);
-        if (!this.inPreviewMode && !this.inBubbleMode && ((zo5Var = this.parentLayout) == null || !((ActionBarLayout) zo5Var).T0)) {
+        qwb.h(svb.s8, this.themedColors, aVar);
+        qwb.l(aVar, 3, svb.t8, this.themedColors);
+        qwb.a(aVar, svb.z8, this.themedColors, true);
+        qwb.l(aVar, 1, svb.v8, this.themedColors);
+        qwb.b(aVar, svb.y8, this.themedColors, true);
+        if (!this.inPreviewMode && !this.inBubbleMode && ((fp5Var = this.parentLayout) == null || !((ActionBarLayout) fp5Var).T0)) {
             return aVar;
         }
         aVar.setOccupyStatusBar(false);
@@ -250,46 +250,46 @@ public abstract class e {
             this.sheetsStack = new ArrayList<>();
         }
         if (!z) {
-            if ((getLastSheet() instanceof fx) && getLastSheet().s()) {
-                return ((fx) getLastSheet()).L;
+            if ((getLastSheet() instanceof kx) && getLastSheet().t()) {
+                return ((kx) getLastSheet()).L;
             }
-            zo5 zo5Var = this.parentLayout;
-            if ((zo5Var instanceof ActionBarLayout) && ((ActionBarLayout) zo5Var).v() != null && (((ActionBarLayout) this.parentLayout).v().getLastSheet() instanceof fx)) {
-                fx fxVar = (fx) ((ActionBarLayout) this.parentLayout).v().getLastSheet();
-                if (fxVar.s()) {
-                    return fxVar.L;
+            fp5 fp5Var = this.parentLayout;
+            if ((fp5Var instanceof ActionBarLayout) && ((ActionBarLayout) fp5Var).v() != null && (((ActionBarLayout) this.parentLayout).v().getLastSheet() instanceof kx)) {
+                kx kxVar = (kx) ((ActionBarLayout) this.parentLayout).v().getLastSheet();
+                if (kxVar.t()) {
+                    return kxVar.L;
                 }
             }
         }
         o oVar = new o(this);
-        fx fxVar2 = oVar.L;
-        addSheet(fxVar2);
-        ry0.a(fxVar2);
+        kx kxVar2 = oVar.L;
+        addSheet(kxVar2);
+        wy0.a(kxVar2);
         return oVar;
     }
 
-    public ujb createOverlayStoryViewer() {
+    public dkb createOverlayStoryViewer() {
         if (this.sheetsStack == null) {
             this.sheetsStack = new ArrayList<>();
         }
-        ujb ujbVar = new ujb(this);
-        zo5 zo5Var = this.parentLayout;
-        if (zo5Var != null && ((ActionBarLayout) zo5Var).b) {
-            ujbVar.r1 = true;
+        dkb dkbVar = new dkb(this);
+        fp5 fp5Var = this.parentLayout;
+        if (fp5Var != null && ((ActionBarLayout) fp5Var).b) {
+            dkbVar.r1 = true;
         }
-        this.sheetsStack.add(ujbVar);
+        this.sheetsStack.add(dkbVar);
         updateSheetsVisibility();
-        return ujbVar;
+        return dkbVar;
     }
 
-    public nsa createSimpleActionBar(Context context) {
-        zo5 zo5Var;
-        nsa nsaVar = new nsa(context, getResourceProvider());
-        if (!this.inPreviewMode && !this.inBubbleMode && ((zo5Var = this.parentLayout) == null || !((ActionBarLayout) zo5Var).T0)) {
-            return nsaVar;
+    public ata createSimpleActionBar(Context context) {
+        fp5 fp5Var;
+        ata ataVar = new ata(context, getResourceProvider());
+        if (!this.inPreviewMode && !this.inBubbleMode && ((fp5Var = this.parentLayout) == null || !((ActionBarLayout) fp5Var).T0)) {
+            return ataVar;
         }
-        nsaVar.setOccupyStatusBar(false);
-        return nsaVar;
+        ataVar.setOccupyStatusBar(false);
+        return ataVar;
     }
 
     public View createView(Context context) {
@@ -299,9 +299,9 @@ public abstract class e {
     public void detachSheets() {
         if (this.sheetsStack != null) {
             for (int i = 0; i < this.sheetsStack.size(); i++) {
-                yg0 yg0Var = this.sheetsStack.get(i);
-                if (yg0Var != null && yg0Var.w()) {
-                    pl.D2(yg0Var.d());
+                dh0 dh0Var = this.sheetsStack.get(i);
+                if (dh0Var != null && dh0Var.x()) {
+                    ul.D2(dh0Var.d());
                 }
             }
         }
@@ -316,7 +316,7 @@ public abstract class e {
             dialog.dismiss();
             this.visibleDialog = null;
         } catch (Exception e) {
-            ef4.g(e, true);
+            if4.g(e, true);
         }
     }
 
@@ -329,7 +329,7 @@ public abstract class e {
     }
 
     public void dumpCanvas() {
-        Typeface typeface = pl.a;
+        Typeface typeface = ul.a;
     }
 
     public boolean extendActionMode(Menu menu) {
@@ -337,21 +337,21 @@ public abstract class e {
     }
 
     public void finishFragment() {
-        ah0 ah0Var;
+        fh0 fh0Var;
         Dialog dialog = this.parentDialog;
         if (dialog != null) {
             dialog.dismiss();
-        } else if (!this.inPreviewMode || (ah0Var = this.previewDelegate) == null) {
+        } else if (!this.inPreviewMode || (fh0Var = this.previewDelegate) == null) {
             finishFragment(true);
         } else {
-            ((jk3) ((pl9) ah0Var).b).a();
+            ((pk3) ((am9) fh0Var).b).a();
         }
     }
 
     public void finishPreviewFragment() {
-        zo5 zo5Var = this.parentLayout;
-        if (zo5Var != null) {
-            ((ActionBarLayout) zo5Var).t();
+        fp5 fp5Var = this.parentLayout;
+        if (fp5Var != null) {
+            ((ActionBarLayout) fp5Var).t();
         }
     }
 
@@ -368,21 +368,21 @@ public abstract class e {
     }
 
     public o getArticleViewer() {
-        if ((getLastSheet() instanceof fx) && getLastSheet().s()) {
-            return ((fx) getLastSheet()).L;
+        if ((getLastSheet() instanceof kx) && getLastSheet().t()) {
+            return ((kx) getLastSheet()).L;
         }
-        zo5 zo5Var = this.parentLayout;
-        if (!(zo5Var instanceof ActionBarLayout) || ((ActionBarLayout) zo5Var).v() == null || !(((ActionBarLayout) this.parentLayout).v().getLastSheet() instanceof fx)) {
+        fp5 fp5Var = this.parentLayout;
+        if (!(fp5Var instanceof ActionBarLayout) || ((ActionBarLayout) fp5Var).v() == null || !(((ActionBarLayout) this.parentLayout).v().getLastSheet() instanceof kx)) {
             return null;
         }
-        fx fxVar = (fx) ((ActionBarLayout) this.parentLayout).v().getLastSheet();
-        if (fxVar.s()) {
-            return fxVar.L;
+        kx kxVar = (kx) ((ActionBarLayout) this.parentLayout).v().getLastSheet();
+        if (kxVar.t()) {
+            return kxVar.L;
         }
         return null;
     }
 
-    public uo5 getBackButtonState() {
+    public ap5 getBackButtonState() {
         a aVar = this.actionBar;
         if (aVar != null) {
             return aVar.getBackButtonState();
@@ -390,21 +390,21 @@ public abstract class e {
         return null;
     }
 
-    public dh0 getBaseSimpleGlass() {
-        dh0 dh0Var = this.simpleGlass;
-        if (dh0Var != null) {
-            return dh0Var;
+    public hh0 getBaseSimpleGlass() {
+        hh0 hh0Var = this.simpleGlass;
+        if (hh0Var != null) {
+            return hh0Var;
         }
-        dh0 dh0Var2 = new dh0(this.glassEngine, new h6(this, (byte) 4));
-        this.simpleGlass = dh0Var2;
-        return dh0Var2;
+        hh0 hh0Var2 = new hh0(this.glassEngine, new i6(this, (byte) 4));
+        this.simpleGlass = hh0Var2;
+        return hh0Var2;
     }
 
     public int getBottomInset() {
         return this.bottomInset;
     }
 
-    public q21 getBulletinDelegate() {
+    public v21 getBulletinDelegate() {
         return this.bulletinDelegate;
     }
 
@@ -420,8 +420,8 @@ public abstract class e {
         return ConnectionsManager.getInstance(getAccountInstance().a);
     }
 
-    public ix2 getContactsController() {
-        return ix2.r(getAccountInstance().a);
+    public nx2 getContactsController() {
+        return nx2.r(getAccountInstance().a);
     }
 
     public Context getContext() {
@@ -436,16 +436,16 @@ public abstract class e {
         return null;
     }
 
-    public os3 getDownloadController() {
-        return os3.q(getAccountInstance().a);
+    public ss3 getDownloadController() {
+        return ss3.q(getAccountInstance().a);
     }
 
-    public nv3 getEdgeToEdgeSupportMode() {
-        return isSupportEdgeToEdge() ? nv3.b : nv3.a;
+    public rv3 getEdgeToEdgeSupportMode() {
+        return isSupportEdgeToEdge() ? rv3.b : rv3.a;
     }
 
-    public ze4 getFileLoader() {
-        return ze4.H(getAccountInstance().a);
+    public df4 getFileLoader() {
+        return df4.H(getAccountInstance().a);
     }
 
     public boolean getFragmentBeginToShow() {
@@ -453,48 +453,52 @@ public abstract class e {
     }
 
     public e getFragmentForAlert(int i) {
-        zo5 zo5Var = this.parentLayout;
-        return (zo5Var == null || zo5Var.getFragmentStack().size() <= i + 1) ? this : (e) this.parentLayout.getFragmentStack().get((this.parentLayout.getFragmentStack().size() - 2) - i);
+        fp5 fp5Var = this.parentLayout;
+        return (fp5Var == null || fp5Var.getFragmentStack().size() <= i + 1) ? this : (e) this.parentLayout.getFragmentStack().get((this.parentLayout.getFragmentStack().size() - 2) - i);
     }
 
     public View getFragmentView() {
         return this.fragmentView;
     }
 
-    public gz4 getGiftAuctionsController() {
-        return gz4.c(getAccountInstance().a);
+    public mz4 getGiftAuctionsController() {
+        return mz4.c(getAccountInstance().a);
     }
 
     public boolean getInPassivePreviewMode() {
-        zo5 zo5Var = this.parentLayout;
-        if (zo5Var == null) {
+        fp5 fp5Var = this.parentLayout;
+        if (fp5Var == null) {
             return false;
         }
-        ActionBarLayout actionBarLayout = (ActionBarLayout) zo5Var;
+        ActionBarLayout actionBarLayout = (ActionBarLayout) fp5Var;
         return (actionBarLayout.h && actionBarLayout.K == null) || actionBarLayout.b0;
     }
 
-    public yg0 getLastSheet() {
-        ArrayList<yg0> arrayList = this.sheetsStack;
+    public dm0 getItemOptionsGlassColors() {
+        return null;
+    }
+
+    public dh0 getLastSheet() {
+        ArrayList<dh0> arrayList = this.sheetsStack;
         if (arrayList == null || arrayList.isEmpty()) {
             return null;
         }
         for (int size = this.sheetsStack.size() - 1; size >= 0; size--) {
-            if (this.sheetsStack.get(size).s()) {
+            if (this.sheetsStack.get(size).t()) {
                 return this.sheetsStack.get(size);
             }
         }
         return null;
     }
 
-    public ujb getLastStoryViewer() {
-        ArrayList<yg0> arrayList = this.sheetsStack;
+    public dkb getLastStoryViewer() {
+        ArrayList<dh0> arrayList = this.sheetsStack;
         if (arrayList == null || arrayList.isEmpty()) {
             return null;
         }
         for (int size = this.sheetsStack.size() - 1; size >= 0; size--) {
-            if ((this.sheetsStack.get(size) instanceof ujb) && this.sheetsStack.get(size).s()) {
-                return (ujb) this.sheetsStack.get(size);
+            if ((this.sheetsStack.get(size) instanceof dkb) && this.sheetsStack.get(size).t()) {
+                return (dkb) this.sheetsStack.get(size);
             }
         }
         return null;
@@ -512,91 +516,91 @@ public abstract class e {
         return null;
     }
 
-    public td9 getListViewForSimpleGlass() {
+    public ce9 getListViewForSimpleGlass() {
         return null;
     }
 
-    public uh6 getLocationController() {
-        return uh6.f(getAccountInstance().a);
+    public zh6 getLocationController() {
+        return zh6.f(getAccountInstance().a);
     }
 
     public MediaController getMediaController() {
         return MediaController.z();
     }
 
-    public sw6 getMediaDataController() {
-        return sw6.d0(getAccountInstance().a);
+    public yw6 getMediaDataController() {
+        return yw6.d0(getAccountInstance().a);
     }
 
-    public kh7 getMessagesController() {
-        return kh7.s1(getAccountInstance().a);
+    public qh7 getMessagesController() {
+        return qh7.s1(getAccountInstance().a);
     }
 
-    public ak7 getMessagesStorage() {
-        return ak7.a0(getAccountInstance().a);
+    public gk7 getMessagesStorage() {
+        return gk7.a0(getAccountInstance().a);
     }
 
     public int getNavigationBarColor() {
-        int v0 = lvb.v0(lvb.a7, getResourceProvider());
+        int w0 = svb.w0(svb.a7, getResourceProvider());
         if (this.sheetsStack != null) {
             for (int i = 0; i < this.sheetsStack.size(); i++) {
-                yg0 yg0Var = this.sheetsStack.get(i);
-                if (yg0Var.w()) {
-                    v0 = yg0Var.e(v0);
+                dh0 dh0Var = this.sheetsStack.get(i);
+                if (dh0Var.x()) {
+                    w0 = dh0Var.e(w0);
                 }
             }
         }
-        return v0;
+        return w0;
     }
 
-    public rt7 getNotificationCenter() {
-        return rt7.f(getAccountInstance().a);
+    public yt7 getNotificationCenter() {
+        return yt7.f(getAccountInstance().a);
     }
 
-    public qv7 getNotificationsController() {
-        return qv7.n(getAccountInstance().a);
+    public xv7 getNotificationsController() {
+        return xv7.n(getAccountInstance().a);
     }
 
     public SharedPreferences getNotificationsSettings() {
         return getAccountInstance().d();
     }
 
-    public ujb getOrCreateStoryViewer(int i) {
-        ArrayList<yg0> arrayList = this.sheetsStack;
+    public dkb getOrCreateStoryViewer(int i) {
+        ArrayList<dh0> arrayList = this.sheetsStack;
         if (arrayList == null) {
             arrayList = new ArrayList<>();
             this.sheetsStack = arrayList;
         }
-        ujb ujbVar = null;
-        ujb ujbVar2 = (arrayList.isEmpty() || !(a10.g(1, this.sheetsStack) instanceof ujb)) ? null : (ujb) a10.g(1, this.sheetsStack);
-        if (ujbVar2 == null || ujbVar2.h == i) {
-            ujbVar = ujbVar2;
+        dkb dkbVar = null;
+        dkb dkbVar2 = (arrayList.isEmpty() || !(f10.g(1, this.sheetsStack) instanceof dkb)) ? null : (dkb) f10.g(1, this.sheetsStack);
+        if (dkbVar2 == null || dkbVar2.h == i) {
+            dkbVar = dkbVar2;
         } else {
-            ujbVar2.o(true);
-            removeSheet(ujbVar2);
+            dkbVar2.o(true);
+            removeSheet(dkbVar2);
         }
-        if (ujbVar != null) {
-            return ujbVar;
+        if (dkbVar != null) {
+            return dkbVar;
         }
-        ujb ujbVar3 = new ujb(this);
-        zo5 zo5Var = this.parentLayout;
-        if (zo5Var != null && ((ActionBarLayout) zo5Var).b) {
-            ujbVar3.r1 = true;
+        dkb dkbVar3 = new dkb(this);
+        fp5 fp5Var = this.parentLayout;
+        if (fp5Var != null && ((ActionBarLayout) fp5Var).b) {
+            dkbVar3.r1 = true;
         }
-        this.sheetsStack.add(ujbVar3);
+        this.sheetsStack.add(dkbVar3);
         updateSheetsVisibility();
-        return ujbVar3;
+        return dkbVar3;
     }
 
     public Activity getParentActivity() {
-        zo5 zo5Var = this.parentLayout;
-        if (zo5Var != null) {
-            return zo5Var.getParentActivity();
+        fp5 fp5Var = this.parentLayout;
+        if (fp5Var != null) {
+            return fp5Var.getParentActivity();
         }
         return null;
     }
 
-    public zo5 getParentLayout() {
+    public fp5 getParentLayout() {
         return this.parentLayout;
     }
 
@@ -604,27 +608,27 @@ public abstract class e {
         return -1;
     }
 
-    public hvb getResourceProvider() {
+    public nvb getResourceProvider() {
         return this.resourceProvider;
     }
 
-    public g5a getScrollViewForSimpleGlass() {
+    public q5a getScrollViewForSimpleGlass() {
         return null;
     }
 
-    public p4a getSecretChatHelper() {
-        return p4a.i(getAccountInstance().a);
+    public z4a getSecretChatHelper() {
+        return z4a.i(getAccountInstance().a);
     }
 
-    public kea getSendMessagesHelper() {
-        return kea.B(getAccountInstance().a);
+    public vea getSendMessagesHelper() {
+        return vea.B(getAccountInstance().a);
     }
 
-    public nsa getSimpleActionBar() {
+    public ata getSimpleActionBar() {
         return this.simpleActionBar;
     }
 
-    public wsa getSimpleMenuOverlay() {
+    public jta getSimpleMenuOverlay() {
         ViewGroup viewGroup;
         e eVar = this.simpleMenuOverlayHost;
         if (eVar != null && eVar.fragmentView != null) {
@@ -634,45 +638,45 @@ public abstract class e {
         if (view instanceof FrameLayout) {
             viewGroup = (ViewGroup) view;
         } else {
-            nsa nsaVar = this.simpleActionBar;
-            if (nsaVar == null || !(nsaVar.getParent() instanceof FrameLayout)) {
+            ata ataVar = this.simpleActionBar;
+            if (ataVar == null || !(ataVar.getParent() instanceof FrameLayout)) {
                 return null;
             }
             viewGroup = (ViewGroup) this.simpleActionBar.getParent();
         }
-        wsa wsaVar = this.simpleMenuOverlay;
-        if (wsaVar == null || wsaVar.getParent() != viewGroup) {
-            wsa wsaVar2 = this.simpleMenuOverlay;
-            if (wsaVar2 != null) {
-                wsaVar2.a(false);
-                pl.D2(this.simpleMenuOverlay);
+        jta jtaVar = this.simpleMenuOverlay;
+        if (jtaVar == null || jtaVar.getParent() != viewGroup) {
+            jta jtaVar2 = this.simpleMenuOverlay;
+            if (jtaVar2 != null) {
+                jtaVar2.a(false);
+                ul.D2(this.simpleMenuOverlay);
             }
-            wsa wsaVar3 = new wsa(viewGroup.getContext());
-            this.simpleMenuOverlay = wsaVar3;
-            viewGroup.addView(wsaVar3, new FrameLayout.LayoutParams(-1, -1));
+            jta jtaVar3 = new jta(viewGroup.getContext());
+            this.simpleMenuOverlay = jtaVar3;
+            viewGroup.addView(jtaVar3, new FrameLayout.LayoutParams(-1, -1));
         }
         return this.simpleMenuOverlay;
     }
 
-    public ArrayList<lwb> getThemeDescriptions() {
+    public ArrayList<swb> getThemeDescriptions() {
         return new ArrayList<>();
     }
 
     public int getThemedColor(int i) {
-        return lvb.v0(i, getResourceProvider());
+        return svb.w0(i, getResourceProvider());
     }
 
     public Drawable getThemedDrawable(String str) {
-        return lvb.P0(str);
+        return svb.Q0(str);
     }
 
     public Paint getThemedPaint(String str) {
         Paint e = getResourceProvider() != null ? getResourceProvider().e(str) : null;
-        return e != null ? e : lvb.T0(str);
+        return e != null ? e : svb.U0(str);
     }
 
-    public nic getUserConfig() {
-        return nic.h(getAccountInstance().a);
+    public uic getUserConfig() {
+        return uic.h(getAccountInstance().a);
     }
 
     public Dialog getVisibleDialog() {
@@ -688,7 +692,7 @@ public abstract class e {
     }
 
     public boolean hasSheet() {
-        ArrayList<yg0> arrayList = this.sheetsStack;
+        ArrayList<dh0> arrayList = this.sheetsStack;
         return (arrayList == null || arrayList.isEmpty()) ? false : true;
     }
 
@@ -697,7 +701,7 @@ public abstract class e {
             return false;
         }
         for (int size = this.sheetsStack.size() - 1; size >= 0; size--) {
-            if (this.sheetsStack.get(size).s() && this.sheetsStack.get(size).h()) {
+            if (this.sheetsStack.get(size).t() && this.sheetsStack.get(size).i()) {
                 return true;
             }
         }
@@ -709,7 +713,7 @@ public abstract class e {
             return false;
         }
         for (int size = this.sheetsStack.size() - 1; size >= 0; size--) {
-            if (this.sheetsStack.get(size).s()) {
+            if (this.sheetsStack.get(size).t()) {
                 return true;
             }
         }
@@ -754,24 +758,24 @@ public abstract class e {
     }
 
     public boolean isLastFragment() {
-        zo5 zo5Var = this.parentLayout;
-        return zo5Var != null && zo5Var.getLastFragment() == this;
+        fp5 fp5Var = this.parentLayout;
+        return fp5Var != null && fp5Var.getLastFragment() == this;
     }
 
     public boolean isLightStatusBar() {
         if (getLastStoryViewer() != null && !getLastStoryViewer().H0) {
             return false;
         }
-        if (!hasForceLightStatusBar() || lvb.B0().o()) {
-            hvb resourceProvider = getResourceProvider();
-            int i = lvb.s8;
+        if (!hasForceLightStatusBar() || svb.C0().o()) {
+            nvb resourceProvider = getResourceProvider();
+            int i = svb.s8;
             a aVar = this.actionBar;
             if (aVar != null && aVar.C()) {
-                i = lvb.w8;
+                i = svb.w8;
             } else if (this.simpleActionBar != null) {
-                i = lvb.a7;
+                i = svb.a7;
             }
-            if (mo2.h(resourceProvider != null ? resourceProvider.g(i) : lvb.w0(null, i, true)) <= 0.699999988079071d) {
+            if (qo2.h(resourceProvider != null ? resourceProvider.g(i) : svb.x0(null, i, true)) <= 0.699999988079071d) {
                 return false;
             }
         }
@@ -789,8 +793,8 @@ public abstract class e {
     public boolean isStoryViewer(View view) {
         if (this.sheetsStack != null) {
             for (int i = 0; i < this.sheetsStack.size(); i++) {
-                yg0 yg0Var = this.sheetsStack.get(i);
-                if ((yg0Var instanceof ujb) && view == ((ujb) yg0Var).s) {
+                dh0 dh0Var = this.sheetsStack.get(i);
+                if ((dh0Var instanceof dkb) && view == ((dkb) dh0Var).s) {
                     return true;
                 }
             }
@@ -820,7 +824,7 @@ public abstract class e {
         float translationY = actionBarLayout.s.getTranslationY();
         float f2 = -f;
         if (f2 <= 0.0f) {
-            if (f2 < (-pl.M(60.0f))) {
+            if (f2 < (-ul.M(60.0f))) {
                 actionBarLayout.p();
             }
             if (translationY == f2) {
@@ -863,9 +867,9 @@ public abstract class e {
         if (((AccessibilityManager) org.telegram.messenger.a.b.getSystemService("accessibility")).isEnabled()) {
             a actionBar = getActionBar();
             if (actionBar == null) {
-                nsa nsaVar = this.simpleActionBar;
-                if (nsaVar != null) {
-                    title = nsaVar.getTitle();
+                ata ataVar = this.simpleActionBar;
+                if (ataVar != null) {
+                    title = ataVar.getTitle();
                 }
             } else {
                 title = actionBar.getTitle();
@@ -891,19 +895,19 @@ public abstract class e {
                 this.visibleDialog = null;
             }
         } catch (Exception e) {
-            ef4.g(e, true);
+            if4.g(e, true);
         }
         a aVar = this.actionBar;
         if (aVar != null) {
             aVar.E0 = false;
             aVar.W();
-            r6 r6Var = aVar.F;
-            if (r6Var != null) {
-                int childCount = r6Var.getChildCount();
+            s6 s6Var = aVar.F;
+            if (s6Var != null) {
+                int childCount = s6Var.getChildCount();
                 for (int i = 0; i < childCount; i++) {
-                    View childAt = r6Var.getChildAt(i);
-                    if (childAt instanceof s7) {
-                        ((s7) childAt).p();
+                    View childAt = s6Var.getChildAt(i);
+                    if (childAt instanceof t7) {
+                        ((t7) childAt).p();
                     }
                 }
             }
@@ -926,34 +930,34 @@ public abstract class e {
         if (aVar != null) {
             aVar.setEnabled(false);
         }
-        nsa nsaVar = this.simpleActionBar;
-        if (nsaVar != null) {
-            nsaVar.setEnabled(false);
+        ata ataVar = this.simpleActionBar;
+        if (ataVar != null) {
+            ataVar.setEnabled(false);
         }
-        if (hasForceLightStatusBar() && !pl.Q1() && getParentLayout().getLastFragment() == this && getParentActivity() != null && !this.finishing) {
-            pl.m3(getParentActivity(), lvb.w0(null, lvb.s8, false) == -1);
+        if (hasForceLightStatusBar() && !ul.Q1() && getParentLayout().getLastFragment() == this && getParentActivity() != null && !this.finishing) {
+            ul.m3(getParentActivity(), svb.x0(null, svb.s8, false) == -1);
         }
-        ArrayList<yg0> arrayList = this.sheetsStack;
+        ArrayList<dh0> arrayList = this.sheetsStack;
         if (arrayList != null) {
             for (int size = arrayList.size() - 1; size >= 0; size--) {
-                yg0 yg0Var = this.sheetsStack.get(size);
-                yg0Var.b(false);
-                yg0Var.a(true);
+                dh0 dh0Var = this.sheetsStack.get(size);
+                dh0Var.b(false);
+                dh0Var.a(true);
                 this.sheetsStack.remove(size);
             }
         }
     }
 
-    public tad onInsetsInternal(View view, tad tadVar) {
-        nu5 I0 = pl.I0(tadVar, false);
+    public zad onInsetsInternal(View view, zad zadVar) {
+        uu5 I0 = ul.I0(zadVar, false);
         this.mSystemInsets = I0;
         ViewGroup viewGroup = this.listViewForSimpleGlass;
         if (viewGroup != null) {
-            nsa nsaVar = this.simpleActionBar;
-            dh0.i(viewGroup, (nsaVar == null || !nsaVar.getOccupyStatusBar()) ? this.mSystemInsets.b : Math.max(this.mSystemInsets.b, pl.m), this.mSystemInsets.d, a.getCurrentActionBarHeight(), 0);
+            ata ataVar = this.simpleActionBar;
+            hh0.i(viewGroup, (ataVar == null || !ataVar.getOccupyStatusBar()) ? this.mSystemInsets.b : Math.max(this.mSystemInsets.b, ul.m), this.mSystemInsets.d, a.getCurrentActionBarHeight(), 0);
         }
         if (this.navigationBarFadeView != null) {
-            int i = this.mSystemInsets.d < pl.M(40.0f) ? 8 : 0;
+            int i = this.mSystemInsets.d < ul.M(40.0f) ? 8 : 0;
             this.navigationBarFadeView.getLayoutParams().height = this.mSystemInsets.d;
             this.navigationBarFadeView.setVisibility(i);
         }
@@ -963,7 +967,7 @@ public abstract class e {
         int i5 = I0.d;
         this.bottomInset = i5;
         onInsets(i2, i3, i4, i5);
-        return tad.b;
+        return zad.b;
     }
 
     public void onPause() {
@@ -971,20 +975,20 @@ public abstract class e {
         if (aVar != null) {
             aVar.E0 = false;
             aVar.W();
-            r6 r6Var = aVar.F;
-            if (r6Var != null) {
-                int childCount = r6Var.getChildCount();
+            s6 s6Var = aVar.F;
+            if (s6Var != null) {
+                int childCount = s6Var.getChildCount();
                 for (int i = 0; i < childCount; i++) {
-                    View childAt = r6Var.getChildAt(i);
-                    if (childAt instanceof s7) {
-                        ((s7) childAt).p();
+                    View childAt = s6Var.getChildAt(i);
+                    if (childAt instanceof t7) {
+                        ((t7) childAt).p();
                     }
                 }
             }
         }
-        wsa wsaVar = this.simpleMenuOverlay;
-        if (wsaVar != null) {
-            wsaVar.a(false);
+        jta jtaVar = this.simpleMenuOverlay;
+        if (jtaVar != null) {
+            jtaVar.a(false);
         }
         this.isPaused = true;
         try {
@@ -994,41 +998,41 @@ public abstract class e {
                 this.visibleDialog = null;
             }
         } catch (Exception e) {
-            ef4.g(e, true);
+            if4.g(e, true);
         }
         if (getLastStoryViewer() != null) {
-            ujb lastStoryViewer = getLastStoryViewer();
+            dkb lastStoryViewer = getLastStoryViewer();
             lastStoryViewer.s1 = true;
-            tjb tjbVar = lastStoryViewer.A0;
-            if (tjbVar != null) {
-                tjbVar.release(null);
+            ckb ckbVar = lastStoryViewer.A0;
+            if (ckbVar != null) {
+                ckbVar.release(null);
                 lastStoryViewer.A0 = null;
             }
-            if (!me6.a(lastStoryViewer.B0)) {
-                je6 je6Var = lastStoryViewer.E0;
-                if (je6Var != null) {
-                    je6Var.e(0L, null);
+            if (!re6.a(lastStoryViewer.B0)) {
+                oe6 oe6Var = lastStoryViewer.E0;
+                if (oe6Var != null) {
+                    oe6Var.e(0L, null);
                 }
-                ie6 ie6Var = lastStoryViewer.B0;
-                if (ie6Var != null) {
-                    if (ie6Var.n) {
-                        ie6Var.d();
+                ne6 ne6Var = lastStoryViewer.B0;
+                if (ne6Var != null) {
+                    if (ne6Var.n) {
+                        ne6Var.d();
                     } else {
-                        ie6Var.h();
+                        ne6Var.h();
                     }
                     lastStoryViewer.B0 = null;
                 }
             }
-            il9 il9Var = lastStoryViewer.u1;
-            if (il9Var != null) {
-                il9Var.b();
+            tl9 tl9Var = lastStoryViewer.u1;
+            if (tl9Var != null) {
+                tl9Var.b();
             }
             getLastStoryViewer().U();
         }
     }
 
     public void onRemoveFromParent() {
-        ArrayList<yg0> arrayList = this.sheetsStack;
+        ArrayList<dh0> arrayList = this.sheetsStack;
         if (arrayList == null || arrayList.isEmpty()) {
             return;
         }
@@ -1043,14 +1047,14 @@ public abstract class e {
             aVar.W();
         }
         if (getLastStoryViewer() != null) {
-            ujb lastStoryViewer = getLastStoryViewer();
+            dkb lastStoryViewer = getLastStoryViewer();
             lastStoryViewer.s1 = false;
-            if (!o.u().W && lastStoryViewer.x() != null) {
-                lastStoryViewer.x().e1(false);
+            if (!o.u().W && lastStoryViewer.w() != null) {
+                lastStoryViewer.w().W0(false);
             }
-            il9 il9Var = lastStoryViewer.u1;
-            if (il9Var != null) {
-                il9Var.a(false);
+            tl9 tl9Var = lastStoryViewer.u1;
+            if (tl9Var != null) {
+                tl9Var.a(false);
             }
             getLastStoryViewer().U();
         }
@@ -1073,12 +1077,12 @@ public abstract class e {
 
     public View performCreateView(Context context) {
         View createView = createView(context);
-        td9 listViewForSimpleGlass = getListViewForSimpleGlass();
-        g5a scrollViewForSimpleGlass = getScrollViewForSimpleGlass();
-        td9 td9Var = listViewForSimpleGlass != null ? listViewForSimpleGlass : scrollViewForSimpleGlass;
-        this.listViewForSimpleGlass = td9Var;
-        if (td9Var != null && (createView instanceof FrameLayout)) {
-            dh0 baseSimpleGlass = getBaseSimpleGlass();
+        ce9 listViewForSimpleGlass = getListViewForSimpleGlass();
+        q5a scrollViewForSimpleGlass = getScrollViewForSimpleGlass();
+        ce9 ce9Var = listViewForSimpleGlass != null ? listViewForSimpleGlass : scrollViewForSimpleGlass;
+        this.listViewForSimpleGlass = ce9Var;
+        if (ce9Var != null && (createView instanceof FrameLayout)) {
+            hh0 baseSimpleGlass = getBaseSimpleGlass();
             View view = this.simpleActionBar;
             if (view == null) {
                 view = this.actionBar;
@@ -1088,36 +1092,36 @@ public abstract class e {
                 baseSimpleGlass.j((FrameLayout) createView, listViewForSimpleGlass, view, this.resourceProvider);
             } else if (scrollViewForSimpleGlass != null) {
                 FrameLayout frameLayout = (FrameLayout) createView;
-                hvb hvbVar = this.resourceProvider;
+                nvb nvbVar = this.resourceProvider;
                 baseSimpleGlass.m = frameLayout;
                 baseSimpleGlass.n = scrollViewForSimpleGlass;
-                baseSimpleGlass.o = new ch0(scrollViewForSimpleGlass, frameLayout, b);
-                n25 n25Var = baseSimpleGlass.a;
-                n25Var.getClass();
-                scrollViewForSimpleGlass.M.add(new h25(n25Var, scrollViewForSimpleGlass));
-                i25 i25Var = new i25(n25Var);
+                baseSimpleGlass.o = new gh0(scrollViewForSimpleGlass, frameLayout, b);
+                t25 t25Var = baseSimpleGlass.a;
+                t25Var.getClass();
+                scrollViewForSimpleGlass.M.add(new n25(t25Var, scrollViewForSimpleGlass));
+                o25 o25Var = new o25(t25Var);
                 ArrayList arrayList = scrollViewForSimpleGlass.K;
                 if (arrayList == null) {
                     arrayList = new ArrayList();
                     scrollViewForSimpleGlass.K = arrayList;
                 }
-                if (!arrayList.contains(i25Var)) {
-                    scrollViewForSimpleGlass.K.add(i25Var);
+                if (!arrayList.contains(o25Var)) {
+                    scrollViewForSimpleGlass.K.add(o25Var);
                 }
                 scrollViewForSimpleGlass.setClipToPadding(false);
-                baseSimpleGlass.l(frameLayout, view, hvbVar);
+                baseSimpleGlass.l(frameLayout, view, nvbVar);
             }
             if (useFadeDrawableForActionBar() && view != null) {
                 view.setBackground(baseSimpleGlass.b(view));
             }
             ViewGroup viewGroup = this.listViewForSimpleGlass;
-            nsa nsaVar = this.simpleActionBar;
-            dh0.i(viewGroup, (nsaVar == null || !nsaVar.getOccupyStatusBar()) ? this.mSystemInsets.b : Math.max(this.mSystemInsets.b, pl.m), this.mSystemInsets.d, a.getCurrentActionBarHeight(), 0);
+            ata ataVar = this.simpleActionBar;
+            hh0.i(viewGroup, (ataVar == null || !ataVar.getOccupyStatusBar()) ? this.mSystemInsets.b : Math.max(this.mSystemInsets.b, ul.m), this.mSystemInsets.d, a.getCurrentActionBarHeight(), 0);
             if (drawEdgeNavigationBar()) {
                 View view2 = new View(context);
                 this.navigationBarFadeView = view2;
                 view2.setBackground(baseSimpleGlass.d(view2));
-                FrameLayout.LayoutParams e = j0f.e(-1, 0, 80);
+                FrameLayout.LayoutParams e = n0f.e(-1, 0, 80);
                 e.height = this.mSystemInsets.d;
                 ((FrameLayout) createView).addView(this.navigationBarFadeView, e);
             }
@@ -1127,17 +1131,17 @@ public abstract class e {
     }
 
     public boolean presentFragment(e eVar, boolean z, boolean z2) {
-        zo5 zo5Var;
-        if (allowPresentFragment() && (zo5Var = this.parentLayout) != null) {
-            ActionBarLayout actionBarLayout = (ActionBarLayout) zo5Var;
+        fp5 fp5Var;
+        if (allowPresentFragment() && (fp5Var = this.parentLayout) != null) {
+            ActionBarLayout actionBarLayout = (ActionBarLayout) fp5Var;
             actionBarLayout.getClass();
-            wo5 wo5Var = new wo5(eVar);
-            wo5Var.b = z;
-            wo5Var.c = z2;
-            wo5Var.d = true;
-            wo5Var.e = false;
-            wo5Var.f = null;
-            if (actionBarLayout.R(wo5Var)) {
+            cp5 cp5Var = new cp5(eVar);
+            cp5Var.b = z;
+            cp5Var.c = z2;
+            cp5Var.d = true;
+            cp5Var.e = false;
+            cp5Var.f = null;
+            if (actionBarLayout.R(cp5Var)) {
                 return true;
             }
         }
@@ -1145,49 +1149,49 @@ public abstract class e {
     }
 
     public boolean presentFragmentAsPreview(e eVar) {
-        zo5 zo5Var;
-        if (!allowPresentFragment() || (zo5Var = this.parentLayout) == null) {
+        fp5 fp5Var;
+        if (!allowPresentFragment() || (fp5Var = this.parentLayout) == null) {
             return false;
         }
-        ActionBarLayout actionBarLayout = (ActionBarLayout) zo5Var;
+        ActionBarLayout actionBarLayout = (ActionBarLayout) fp5Var;
         actionBarLayout.getClass();
-        wo5 wo5Var = new wo5(eVar);
-        wo5Var.e = true;
-        return actionBarLayout.R(wo5Var);
+        cp5 cp5Var = new cp5(eVar);
+        cp5Var.e = true;
+        return actionBarLayout.R(cp5Var);
     }
 
     public boolean presentFragmentAsPreviewWithMenu(e eVar, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        zo5 zo5Var;
-        if (!allowPresentFragment() || (zo5Var = this.parentLayout) == null) {
+        fp5 fp5Var;
+        if (!allowPresentFragment() || (fp5Var = this.parentLayout) == null) {
             return false;
         }
-        ActionBarLayout actionBarLayout = (ActionBarLayout) zo5Var;
+        ActionBarLayout actionBarLayout = (ActionBarLayout) fp5Var;
         actionBarLayout.getClass();
-        wo5 wo5Var = new wo5(eVar);
-        wo5Var.e = true;
-        wo5Var.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        return actionBarLayout.R(wo5Var);
+        cp5 cp5Var = new cp5(eVar);
+        cp5Var.e = true;
+        cp5Var.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        return actionBarLayout.R(cp5Var);
     }
 
     public void removeSelfFromStack(boolean z) {
-        zo5 zo5Var;
-        if (this.isFinished || (zo5Var = this.parentLayout) == null) {
+        fp5 fp5Var;
+        if (this.isFinished || (fp5Var = this.parentLayout) == null) {
             return;
         }
         Dialog dialog = this.parentDialog;
         if (dialog != null) {
             dialog.dismiss();
         } else {
-            ((ActionBarLayout) zo5Var).c0(this, z);
+            ((ActionBarLayout) fp5Var).c0(this, z);
         }
     }
 
-    public void removeSheet(yg0 yg0Var) {
-        ArrayList<yg0> arrayList = this.sheetsStack;
+    public void removeSheet(dh0 dh0Var) {
+        ArrayList<dh0> arrayList = this.sheetsStack;
         if (arrayList == null) {
             return;
         }
-        arrayList.remove(yg0Var);
+        arrayList.remove(dh0Var);
         updateSheetsVisibility();
     }
 
@@ -1200,29 +1204,29 @@ public abstract class e {
     }
 
     public void resumeDelayedFragmentAnimation() {
-        zo5 zo5Var = this.parentLayout;
-        if (zo5Var != null) {
-            ActionBarLayout actionBarLayout = (ActionBarLayout) zo5Var;
+        fp5 fp5Var = this.parentLayout;
+        if (fp5Var != null) {
+            ActionBarLayout actionBarLayout = (ActionBarLayout) fp5Var;
             actionBarLayout.Y0 = true;
             Runnable runnable = actionBarLayout.e;
             if (runnable == null || actionBarLayout.d != null) {
                 return;
             }
-            pl.r(runnable);
+            ul.r(runnable);
             actionBarLayout.e.run();
             actionBarLayout.e = null;
         }
     }
 
-    public void setBulletinDelegate(q21 q21Var) {
-        this.bulletinDelegate = q21Var;
+    public void setBulletinDelegate(v21 v21Var) {
+        this.bulletinDelegate = v21Var;
     }
 
     public void setCurrentAccount(int i) {
         if (this.fragmentView == null) {
             this.currentAccount = i;
         } else {
-            xob.c("trying to set current account when fragment UI already created");
+            fpb.c("trying to set current account when fragment UI already created");
         }
     }
 
@@ -1231,9 +1235,9 @@ public abstract class e {
     }
 
     public void setFragmentPanTranslationOffset(int i) {
-        zo5 zo5Var = this.parentLayout;
-        if (zo5Var != null) {
-            zo5Var.setFragmentPanTranslationOffset(i);
+        fp5 fp5Var = this.parentLayout;
+        if (fp5Var != null) {
+            fp5Var.setFragmentPanTranslationOffset(i);
         }
     }
 
@@ -1259,18 +1263,18 @@ public abstract class e {
         if (aVar != null) {
             aVar.setOccupyStatusBar(!z);
         }
-        nsa nsaVar = this.simpleActionBar;
-        if (nsaVar != null) {
-            nsaVar.setOccupyStatusBar(!this.inPreviewMode);
+        ata ataVar = this.simpleActionBar;
+        if (ataVar != null) {
+            ataVar.setOccupyStatusBar(!this.inPreviewMode);
         }
     }
 
     public void setKeyboardHeightFromParent(int i) {
         if (this.sheetsStack != null) {
             for (int i2 = 0; i2 < this.sheetsStack.size(); i2++) {
-                yg0 yg0Var = this.sheetsStack.get(i2);
-                if (yg0Var != null) {
-                    yg0Var.g(i);
+                dh0 dh0Var = this.sheetsStack.get(i2);
+                if (dh0Var != null) {
+                    dh0Var.g(i);
                 }
             }
         }
@@ -1289,10 +1293,10 @@ public abstract class e {
                 window.getNavigationBarColor();
             }
         }
-        pl.j3(parentActivity, pl.B(i) >= 0.721f);
-        zo5 zo5Var = this.parentLayout;
-        if (zo5Var != null) {
-            zo5Var.setNavigationBarColor(i);
+        ul.j3(parentActivity, ul.B(i) >= 0.721f);
+        fp5 fp5Var = this.parentLayout;
+        if (fp5Var != null) {
+            fp5Var.setNavigationBarColor(i);
         }
     }
 
@@ -1310,28 +1314,28 @@ public abstract class e {
 
     public void setParentGlass(RectF rectF, Runnable runnable) {
         if (this.simpleGlass != null) {
-            n25 n25Var = this.glassEngine;
-            RectF rectF2 = n25Var.e;
+            t25 t25Var = this.glassEngine;
+            RectF rectF2 = t25Var.e;
             if (rectF == null) {
                 if (!rectF2.isEmpty()) {
                     rectF2.setEmpty();
-                    n25Var.f = true;
+                    t25Var.f = true;
                 }
             } else if (!rectF2.equals(rectF)) {
                 rectF2.set(rectF);
-                n25Var.f = true;
+                t25Var.f = true;
             }
             this.simpleGlass.j = runnable;
         }
     }
 
-    public void setParentLayout(zo5 zo5Var) {
-        zo5 zo5Var2;
+    public void setParentLayout(fp5 fp5Var) {
+        fp5 fp5Var2;
         ViewGroup viewGroup;
-        if (this.parentLayout != zo5Var) {
-            this.parentLayout = zo5Var;
+        if (this.parentLayout != fp5Var) {
+            this.parentLayout = fp5Var;
             byte b = 0;
-            this.inBubbleMode = zo5Var != null && ((ActionBarLayout) zo5Var).f;
+            this.inBubbleMode = fp5Var != null && ((ActionBarLayout) fp5Var).f;
             View view = this.fragmentView;
             if (view != null) {
                 ViewGroup viewGroup2 = (ViewGroup) view.getParent();
@@ -1340,48 +1344,48 @@ public abstract class e {
                         onRemoveFromParent();
                         viewGroup2.removeViewInLayout(this.fragmentView);
                     } catch (Exception e) {
-                        ef4.g(e, true);
+                        if4.g(e, true);
                     }
                 }
-                zo5 zo5Var3 = this.parentLayout;
-                if (zo5Var3 != null && zo5Var3.getView().getContext() != this.fragmentView.getContext()) {
+                fp5 fp5Var3 = this.parentLayout;
+                if (fp5Var3 != null && fp5Var3.getView().getContext() != this.fragmentView.getContext()) {
                     this.fragmentView = null;
                     clearSheets();
                 }
             }
             if (this.actionBar != null) {
-                zo5 zo5Var4 = this.parentLayout;
-                boolean z = (zo5Var4 == null || zo5Var4.getView().getContext() == this.actionBar.getContext()) ? false : true;
+                fp5 fp5Var4 = this.parentLayout;
+                boolean z = (fp5Var4 == null || fp5Var4.getView().getContext() == this.actionBar.getContext()) ? false : true;
                 a aVar = this.actionBar;
                 if ((aVar.L || z) && (viewGroup = (ViewGroup) aVar.getParent()) != null) {
                     try {
                         viewGroup.removeViewInLayout(this.actionBar);
                     } catch (Exception e2) {
-                        ef4.g(e2, true);
+                        if4.g(e2, true);
                     }
                 }
                 if (z) {
                     this.actionBar = null;
                 }
             }
-            if (this.simpleActionBar != null && (zo5Var2 = this.parentLayout) != null && zo5Var2.getView().getContext() != this.simpleActionBar.getContext()) {
-                pl.D2(this.simpleActionBar);
+            if (this.simpleActionBar != null && (fp5Var2 = this.parentLayout) != null && fp5Var2.getView().getContext() != this.simpleActionBar.getContext()) {
+                ul.D2(this.simpleActionBar);
                 this.simpleActionBar = null;
             }
             if (this.parentLayout != null && useSimpleActionBar()) {
                 if (this.simpleActionBar == null) {
-                    nsa createSimpleActionBar = createSimpleActionBar(this.parentLayout.getView().getContext());
+                    ata createSimpleActionBar = createSimpleActionBar(this.parentLayout.getView().getContext());
                     this.simpleActionBar = createSimpleActionBar;
-                    createSimpleActionBar.setMenuOverlayProvider(new wg0(this, b));
+                    createSimpleActionBar.setMenuOverlayProvider(new bh0(this, b));
                     return;
                 }
                 return;
             }
-            zo5 zo5Var5 = this.parentLayout;
-            if (zo5Var5 == null || this.actionBar != null) {
+            fp5 fp5Var5 = this.parentLayout;
+            if (fp5Var5 == null || this.actionBar != null) {
                 return;
             }
-            a createActionBar = createActionBar(zo5Var5.getView().getContext());
+            a createActionBar = createActionBar(fp5Var5.getView().getContext());
             this.actionBar = createActionBar;
             if (createActionBar != null) {
                 createActionBar.u0 = this;
@@ -1400,16 +1404,16 @@ public abstract class e {
         }
     }
 
-    public void setPreviewDelegate(ah0 ah0Var) {
-        this.previewDelegate = ah0Var;
+    public void setPreviewDelegate(fh0 fh0Var) {
+        this.previewDelegate = fh0Var;
     }
 
     public void setRemovingFromStack(boolean z) {
         this.removingFromStack = z;
     }
 
-    public void setResourceProvider(hvb hvbVar) {
-        this.resourceProvider = hvbVar;
+    public void setResourceProvider(nvb nvbVar) {
+        this.resourceProvider = nvbVar;
     }
 
     public void setSimpleMenuOverlayHost(e eVar) {
@@ -1435,22 +1439,22 @@ public abstract class e {
         this.visibleDialog = dialog;
     }
 
-    public void setupBulletinGlass(u31 u31Var) {
-        y21 y21Var = u31Var.e;
-        if (this.simpleGlass == null || this.fragmentView == null || y21Var == null || !y21Var.canHaveGlassBackground()) {
+    public void setupBulletinGlass(z31 z31Var) {
+        d31 d31Var = z31Var.e;
+        if (this.simpleGlass == null || this.fragmentView == null || d31Var == null || !d31Var.canHaveGlassBackground()) {
             return;
         }
-        final hm0 c = this.simpleGlass.c.c(y21Var, null, false);
-        c.q(x1e.c(getResourceProvider()));
-        c.s(pl.M(u31Var.l ? 24.0f : 16.0f));
-        y21Var.setGlassBackground(c, new Runnable() { // from class: org.telegram.ui.ActionBar.c
+        final lm0 c = this.simpleGlass.c.c(d31Var, null, false);
+        c.q(c2e.c(getResourceProvider()));
+        c.s(ul.M(z31Var.l ? 24.0f : 16.0f));
+        d31Var.setGlassBackground(c, new Runnable() { // from class: org.telegram.ui.ActionBar.c
             @Override // java.lang.Runnable
             public final void run() {
-                n25 n25Var = e.this.glassEngine;
-                ArrayList arrayList = n25Var.c;
+                t25 t25Var = e.this.glassEngine;
+                ArrayList arrayList = t25Var.c;
                 for (int size = arrayList.size() - 1; size >= 0; size--) {
-                    if (((m25) arrayList.get(size)).b == c && ((m25) arrayList.remove(size)).i) {
-                        n25Var.f = true;
+                    if (((s25) arrayList.get(size)).b == c && ((s25) arrayList.remove(size)).i) {
+                        t25Var.f = true;
                     }
                 }
             }
@@ -1461,36 +1465,36 @@ public abstract class e {
         return false;
     }
 
-    public zo5[] showAsSheet(e eVar, zg0 zg0Var) {
+    public fp5[] showAsSheet(e eVar, eh0 eh0Var) {
         if (getParentActivity() == null) {
             return null;
         }
-        zo5[] zo5VarArr = {new to5(getParentActivity(), new m0(r7, (byte) 29))};
-        zo5VarArr[0].setIsSheet(true);
-        LaunchActivity.H1.Q.add(zo5VarArr[0]);
+        fp5[] fp5VarArr = {new zo5(getParentActivity(), new m0(r7, (byte) 28))};
+        fp5VarArr[0].setIsSheet(true);
+        LaunchActivity.H1.Q.add(fp5VarArr[0]);
         eVar.onTransitionAnimationStart(true, false);
-        d dVar = new d(getParentActivity(), eVar.getResourceProvider(), zg0Var, zo5VarArr, eVar, r7);
-        ly0[] ly0VarArr = {dVar};
-        if (zg0Var != null) {
+        d dVar = new d(getParentActivity(), eVar.getResourceProvider(), eh0Var, fp5VarArr, eVar, r7);
+        qy0[] qy0VarArr = {dVar};
+        if (eh0Var != null) {
             dVar.n0(false);
-            ly0VarArr[0].T0 = zg0Var.a;
+            qy0VarArr[0].T0 = eh0Var.a;
         }
-        ly0 ly0Var = ly0VarArr[0];
-        eVar.parentDialog = ly0Var;
-        ly0Var.Q0 = true;
-        ly0Var.show();
-        return zo5VarArr;
+        qy0 qy0Var = qy0VarArr[0];
+        eVar.parentDialog = qy0Var;
+        qy0Var.Q0 = true;
+        qy0Var.show();
+        return fp5VarArr;
     }
 
     public Dialog showDialog(Dialog dialog, boolean z, DialogInterface.OnDismissListener onDismissListener) {
-        zo5 zo5Var;
-        if (dialog != null && (zo5Var = this.parentLayout) != null && !((ActionBarLayout) zo5Var).z()) {
+        fp5 fp5Var;
+        if (dialog != null && (fp5Var = this.parentLayout) != null && !((ActionBarLayout) fp5Var).z()) {
             ActionBarLayout actionBarLayout = (ActionBarLayout) this.parentLayout;
             if (!actionBarLayout.R && (z || !actionBarLayout.h())) {
-                ArrayList<yg0> arrayList = this.sheetsStack;
+                ArrayList<dh0> arrayList = this.sheetsStack;
                 if (arrayList != null) {
                     for (int size = arrayList.size() - 1; size >= 0; size--) {
-                        if (this.sheetsStack.get(size).s() && this.sheetsStack.get(size).t(dialog)) {
+                        if (this.sheetsStack.get(size).t() && this.sheetsStack.get(size).u(dialog)) {
                             return dialog;
                         }
                     }
@@ -1502,16 +1506,16 @@ public abstract class e {
                         this.visibleDialog = null;
                     }
                 } catch (Exception e) {
-                    ef4.g(e, true);
+                    if4.g(e, true);
                 }
                 try {
                     this.visibleDialog = dialog;
                     dialog.setCanceledOnTouchOutside(true);
-                    this.visibleDialog.setOnDismissListener(new pf(this, onDismissListener, (byte) 2));
+                    this.visibleDialog.setOnDismissListener(new vf(this, onDismissListener, (byte) 2));
                     this.visibleDialog.show();
                     return this.visibleDialog;
                 } catch (Exception e2) {
-                    ef4.g(e2, true);
+                    if4.g(e2, true);
                 }
             }
         }
@@ -1521,8 +1525,8 @@ public abstract class e {
     public void startActivityForResult(Intent intent, int i) {
         ActionBarLayout actionBarLayout;
         Activity activity;
-        zo5 zo5Var = this.parentLayout;
-        if (zo5Var == null || (activity = (actionBarLayout = (ActionBarLayout) zo5Var).R0) == null) {
+        fp5 fp5Var = this.parentLayout;
+        if (fp5Var == null || (activity = (actionBarLayout = (ActionBarLayout) fp5Var).R0) == null) {
             return;
         }
         if (actionBarLayout.a0) {
@@ -1546,12 +1550,12 @@ public abstract class e {
     public void updateSheetsVisibility() {
         if (this.sheetsStack != null) {
             for (int i = 0; i < this.sheetsStack.size(); i++) {
-                yg0 yg0Var = this.sheetsStack.get(i);
+                dh0 dh0Var = this.sheetsStack.get(i);
                 boolean z = true;
                 if (i != this.sheetsStack.size() - 1 || !this.isFullyVisible) {
                     z = false;
                 }
-                yg0Var.b(z);
+                dh0Var.b(z);
             }
         }
     }
@@ -1624,28 +1628,28 @@ public abstract class e {
     }
 
     public boolean finishFragment(boolean z) {
-        zo5 zo5Var;
-        if (this.isFinished || (zo5Var = this.parentLayout) == null) {
+        fp5 fp5Var;
+        if (this.isFinished || (fp5Var = this.parentLayout) == null) {
             return false;
         }
         this.finishing = true;
-        ((ActionBarLayout) zo5Var).j(z, false);
+        ((ActionBarLayout) fp5Var).j(z, false);
         return true;
     }
 
     public boolean presentFragment(e eVar, boolean z) {
-        zo5 zo5Var;
-        return allowPresentFragment() && (zo5Var = this.parentLayout) != null && ((ActionBarLayout) zo5Var).T(eVar, z);
+        fp5 fp5Var;
+        return allowPresentFragment() && (fp5Var = this.parentLayout) != null && ((ActionBarLayout) fp5Var).T(eVar, z);
     }
 
     public boolean presentFragment(e eVar) {
-        zo5 zo5Var;
-        return allowPresentFragment() && (zo5Var = this.parentLayout) != null && ((ActionBarLayout) zo5Var).S(eVar);
+        fp5 fp5Var;
+        return allowPresentFragment() && (fp5Var = this.parentLayout) != null && ((ActionBarLayout) fp5Var).S(eVar);
     }
 
-    public boolean presentFragment(wo5 wo5Var) {
-        zo5 zo5Var;
-        return allowPresentFragment() && (zo5Var = this.parentLayout) != null && ((ActionBarLayout) zo5Var).R(wo5Var);
+    public boolean presentFragment(cp5 cp5Var) {
+        fp5 fp5Var;
+        return allowPresentFragment() && (fp5Var = this.parentLayout) != null && ((ActionBarLayout) fp5Var).R(cp5Var);
     }
 
     public void onSlideProgress(boolean z, float f) {
@@ -1663,26 +1667,26 @@ public abstract class e {
     public void onRequestPermissionsResultFragment(int i, String[] strArr, int[] iArr) {
     }
 
-    public ujb getOrCreateStoryViewer() {
-        ArrayList<yg0> arrayList = this.sheetsStack;
+    public dkb getOrCreateStoryViewer() {
+        ArrayList<dh0> arrayList = this.sheetsStack;
         if (arrayList == null) {
             arrayList = new ArrayList<>();
             this.sheetsStack = arrayList;
         }
-        ujb ujbVar = (arrayList.isEmpty() || !(a10.g(1, this.sheetsStack) instanceof ujb)) ? null : (ujb) a10.g(1, this.sheetsStack);
-        if (ujbVar == null) {
-            ujbVar = new ujb(this);
-            zo5 zo5Var = this.parentLayout;
-            if (zo5Var != null && ((ActionBarLayout) zo5Var).b) {
-                ujbVar.r1 = true;
+        dkb dkbVar = (arrayList.isEmpty() || !(f10.g(1, this.sheetsStack) instanceof dkb)) ? null : (dkb) f10.g(1, this.sheetsStack);
+        if (dkbVar == null) {
+            dkbVar = new dkb(this);
+            fp5 fp5Var = this.parentLayout;
+            if (fp5Var != null && ((ActionBarLayout) fp5Var).b) {
+                dkbVar.r1 = true;
             }
-            this.sheetsStack.add(ujbVar);
+            this.sheetsStack.add(dkbVar);
             updateSheetsVisibility();
         }
-        return ujbVar;
+        return dkbVar;
     }
 
-    public zo5[] showAsSheet(e eVar) {
+    public fp5[] showAsSheet(e eVar) {
         return showAsSheet(eVar, null);
     }
 

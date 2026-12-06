@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class CarText {
     private final List<SpanWrapper> mSpans;
@@ -16,7 +16,7 @@ public final class CarText {
     private final String mText;
     private final List<String> mTextVariants;
 
-    /* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+    /* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
     public static final class Builder {
         CharSequence mText;
         List<CharSequence> mTextVariants = new ArrayList();
@@ -49,8 +49,8 @@ public final class CarText {
             arrayList.add(charSequence.toString());
             arrayList2.add(getSpans(charSequence));
         }
-        this.mTextVariants = z4e.a(arrayList);
-        this.mSpansForVariants = z4e.a(arrayList2);
+        this.mTextVariants = e5e.a(arrayList);
+        this.mSpansForVariants = e5e.a(arrayList2);
     }
 
     public static CarText create(CharSequence charSequence) {
@@ -79,7 +79,7 @@ public final class CarText {
                 }
             }
         }
-        return z4e.a(arrayList);
+        return e5e.a(arrayList);
     }
 
     public static boolean isNullOrEmpty(CarText carText) {
@@ -139,7 +139,7 @@ public final class CarText {
         return this.mText;
     }
 
-    /* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+    /* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
     public static class SpanWrapper {
         private final CarSpan mCarSpan;
         private final int mEnd;
@@ -192,7 +192,7 @@ public final class CarText {
             sb.append(", ");
             sb.append(this.mEnd);
             sb.append(", flags: ");
-            return io9.k(sb, this.mFlags, "]");
+            return to9.l(sb, this.mFlags, "]");
         }
 
         public SpanWrapper() {

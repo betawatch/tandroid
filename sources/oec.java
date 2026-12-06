@@ -1,21 +1,54 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class oec extends efc {
-    public final /* synthetic */ TwoStepVerificationActivity l0;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class oec extends us2 {
+    public final vja d;
+    public final Matrix e;
+    public final Matrix f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oec(TwoStepVerificationActivity twoStepVerificationActivity, int i, TL_account.Password password) {
-        super(i, 4, password);
-        this.l0 = twoStepVerificationActivity;
+    public oec() {
+        super((byte) 2);
+        this.d = new vja(Shader.TileMode.CLAMP);
+        this.e = new Matrix();
+        this.f = new Matrix();
     }
 
-    @Override // efc
-    public final void G0() {
-        this.l0.O = true;
+    @Override // c4d
+    public final void B(Canvas canvas, q3d q3dVar) {
+        Bitmap bitmap = q3dVar.h;
+        Paint paint = (Paint) this.a;
+        paint.setAlpha(q3dVar.a);
+        canvas.save();
+        Matrix matrix = q3dVar.c;
+        canvas.concat(matrix);
+        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+        canvas.restore();
+        Bitmap d = q3dVar.d();
+        vja vjaVar = this.d;
+        vjaVar.c(d);
+        Matrix matrix2 = q3dVar.d;
+        Matrix matrix3 = this.f;
+        matrix2.invert(matrix3);
+        Matrix matrix4 = this.e;
+        matrix4.set(matrix);
+        matrix4.postConcat(matrix3);
+        BitmapShader bitmapShader = vjaVar.d;
+        bitmapShader.setLocalMatrix(matrix4);
+        Paint paint2 = (Paint) this.c;
+        paint2.setShader(bitmapShader);
+        Bitmap bitmap2 = q3dVar.k;
+        paint2.setAlpha(q3dVar.a);
+        canvas.save();
+        canvas.concat(matrix2);
+        canvas.drawBitmap(bitmap2, 0.0f, 0.0f, paint2);
+        canvas.restore();
     }
 }

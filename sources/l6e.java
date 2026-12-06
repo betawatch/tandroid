@@ -1,48 +1,55 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
 import android.os.IBinder;
 import android.os.IInterface;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class l6e implements ServiceConnection {
-    public final int a;
-    public final /* synthetic */ gh0 b;
-
-    public l6e(gh0 gh0Var, int i) {
-        this.b = gh0Var;
-        this.a = i;
+public final class l6e extends hcd {
+    public final nod Z() {
+        nod nodVar;
+        Parcel Q = Q(R(), 4);
+        IBinder readStrongBinder = Q.readStrongBinder();
+        if (readStrongBinder == null) {
+            nodVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.ICameraUpdateFactoryDelegate");
+            nodVar = queryLocalInterface instanceof nod ? (nod) queryLocalInterface : new nod(readStrongBinder, "com.google.android.gms.maps.internal.ICameraUpdateFactoryDelegate", (byte) 6);
+        }
+        Q.recycle();
+        return nodVar;
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        gh0 gh0Var = this.b;
-        if (iBinder == null) {
-            gh0Var.z();
-            return;
+    public final m9f a0(px7 px7Var) {
+        m9f m9fVar;
+        Parcel R = R();
+        wtd.c(R, px7Var);
+        R.writeInt(0);
+        Parcel Q = Q(R, 3);
+        IBinder readStrongBinder = Q.readStrongBinder();
+        if (readStrongBinder == null) {
+            m9fVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.IMapViewDelegate");
+            m9fVar = queryLocalInterface instanceof m9f ? (m9f) queryLocalInterface : new m9f(readStrongBinder, "com.google.android.gms.maps.internal.IMapViewDelegate", (byte) 6);
         }
-        synchronized (gh0Var.m) {
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IGmsServiceBroker");
-            gh0Var.n = (queryLocalInterface == null || !(queryLocalInterface instanceof eid)) ? new eid(iBinder) : (eid) queryLocalInterface;
-        }
-        gh0 gh0Var2 = this.b;
-        int i = this.a;
-        cje cjeVar = new cje(gh0Var2, 0, null);
-        qod qodVar = gh0Var2.k;
-        qodVar.sendMessage(qodVar.obtainMessage(7, i, -1, cjeVar));
+        Q.recycle();
+        return m9fVar;
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        gh0 gh0Var = this.b;
-        synchronized (gh0Var.m) {
-            gh0Var.n = null;
+    public final rue b0() {
+        rue ajeVar;
+        Parcel Q = Q(R(), 5);
+        IBinder readStrongBinder = Q.readStrongBinder();
+        int i = epe.b;
+        if (readStrongBinder == null) {
+            ajeVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IBitmapDescriptorFactoryDelegate");
+            ajeVar = queryLocalInterface instanceof rue ? (rue) queryLocalInterface : new aje(readStrongBinder, "com.google.android.gms.maps.model.internal.IBitmapDescriptorFactoryDelegate", (byte) 6);
         }
-        gh0 gh0Var2 = this.b;
-        int i = this.a;
-        qod qodVar = gh0Var2.k;
-        qodVar.sendMessage(qodVar.obtainMessage(6, i, 1));
+        Q.recycle();
+        return ajeVar;
     }
 }

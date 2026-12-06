@@ -1,27 +1,24 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class cha {
-    public static final cha a;
-    public static final cha b;
-    public static final /* synthetic */ cha[] c;
+public final class cha extends cz2 {
+    public /* synthetic */ Object a;
+    public final /* synthetic */ dha b;
+    public int c;
 
-    static {
-        cha chaVar = new cha("CRASHLYTICS", 0);
-        a = chaVar;
-        cha chaVar2 = new cha("PERFORMANCE", 1);
-        b = chaVar2;
-        c = new cha[]{chaVar, chaVar2, new cha("MATT_SAYS_HI", 2)};
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cha(dha dhaVar, cz2 cz2Var) {
+        super(cz2Var);
+        this.b = dhaVar;
     }
 
-    public static cha valueOf(String str) {
-        return (cha) Enum.valueOf(cha.class, str);
-    }
-
-    public static cha[] values() {
-        return (cha[]) c.clone();
+    @Override // tg0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= TLObject.FLAG_31;
+        return this.b.a(this);
     }
 }

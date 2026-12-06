@@ -1,48 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class wy {
-    public static final wy j = new wy(0, 0, 0, 0, 0, 0, 0, 0, false);
-    public final boolean a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 
-    public wy(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z) {
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.g = i6;
-        this.h = i7;
-        this.i = i8;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class wy extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b32 b;
+
+    public /* synthetic */ wy(b32 b32Var, byte b) {
+        this.a = b;
+        this.b = b32Var;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("SheetInsets{");
-        sb.append(this.b);
-        sb.append(",");
-        sb.append(this.c);
-        sb.append(",");
-        sb.append(this.d);
-        sb.append(",");
-        sb.append(this.e);
-        sb.append(" nav=");
-        sb.append(this.f);
-        sb.append(" ime=");
-        sb.append(this.g);
-        sb.append(" corners=");
-        sb.append(this.h);
-        sb.append(",");
-        sb.append(this.i);
-        return a10.k(sb, this.a ? "" : " none", "}");
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        b32 b32Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = b32Var.y;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    b32Var.y = null;
+                    b32Var.E = (byte) 0;
+                    break;
+                }
+                break;
+            case 1:
+            default:
+                super.onAnimationCancel(animator);
+                break;
+            case 2:
+                AnimatorSet animatorSet2 = b32Var.y;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    b32Var.y = null;
+                    b32Var.E = (byte) 0;
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        jxa jxaVar;
+        byte b = this.a;
+        b32 b32Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = b32Var.y;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    b32Var.y = null;
+                    b32Var.E = (byte) 0;
+                    ul.e3(new c1(this, (byte) 28));
+                }
+                yt7.e().k(yt7.m1, 512);
+                break;
+            case 1:
+                if (b32Var.A3 == animator) {
+                    b32Var.A3 = null;
+                    break;
+                }
+                break;
+            default:
+                AnimatorSet animatorSet2 = b32Var.y;
+                if (animatorSet2 != null && animatorSet2.equals(animator) && (jxaVar = b32Var.R3) != null && !jxaVar.f) {
+                    to1 to1Var = b32Var.T3;
+                    b32Var.T3 = null;
+                    if (to1Var != null) {
+                        to1Var.run();
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

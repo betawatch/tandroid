@@ -1,22 +1,30 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ni4 extends li4 {
-    public final /* synthetic */ oi4 F;
+public final /* synthetic */ class ni4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pi4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ni4(oi4 oi4Var, Context context, e eVar, int i, int i2) {
-        super(context, eVar, i, i2);
-        this.F = oi4Var;
+    public /* synthetic */ ni4(pi4 pi4Var, byte b) {
+        this.a = b;
+        this.b = pi4Var;
     }
 
-    @Override // li4
-    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        this.F.e.r0(tL_exportedChatlistInvite);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        pi4 pi4Var = this.b;
+        switch (b) {
+            case 0:
+                pi4Var.d();
+                break;
+            case 1:
+                pi4Var.a();
+                break;
+            default:
+                pi4Var.b(pi4Var.E);
+                break;
+        }
     }
 }

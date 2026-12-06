@@ -1,121 +1,116 @@
 // default package
 
+import android.graphics.Rect;
 import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tv8 implements fkc {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ nt7 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
+public final class tv8 {
+    public byte a;
+    public final z51 b;
+    public final zm e;
+    public Drawable i;
+    public Drawable j;
+    public d99 k;
+    public hsb l;
+    public lf6 r;
+    public boolean s;
+    public boolean t;
+    public int u;
+    public long w;
+    public short x;
+    public final /* synthetic */ wv8 y;
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+    public final RectF f = new RectF();
+    public final RectF g = new RectF();
+    public final Rect h = new Rect();
+    public float m = 1.0f;
+    public boolean n = false;
+    public boolean o = false;
+    public boolean p = false;
+    public final float q = 1.0f;
+    public short v = 0;
 
-    public /* synthetic */ tv8(g8a g8aVar, boolean z, LinkedHashSet linkedHashSet, String str, HashMap hashMap, ArrayList arrayList) {
-        this.d = g8aVar;
-        this.b = z;
-        this.e = linkedHashSet;
-        this.c = str;
-        this.f = hashMap;
-        this.g = arrayList;
+    public tv8(wv8 wv8Var, uv8 uv8Var) {
+        this.y = wv8Var;
+        this.b = new z51(wv8Var);
+        this.e = new zm(wv8Var, 0L, 250L, n63.f);
+        d(0, uv8Var.b, uv8Var.c);
+        c(fg6.M0(uv8Var.a, null));
     }
 
-    @Override // fkc
-    public final void a(Object obj) {
-        ArrayList<TLRPC.Document> arrayList;
-        ArrayList<TLRPC.Document> arrayList2;
-        byte b = this.a;
-        Object obj2 = this.c;
-        Object obj3 = this.g;
-        Object obj4 = this.f;
-        Object obj5 = this.e;
-        nt7 nt7Var = this.d;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = (ProfileActivity) nt7Var;
-                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj5;
-                TLRPC.User user = (TLRPC.User) obj4;
-                TLRPC.ChatParticipant chatParticipant = (TLRPC.ChatParticipant) obj3;
-                String str = (String) obj2;
-                Integer num = (Integer) obj;
-                RectF rectF = ProfileActivity.a7;
-                boolean z = this.b;
-                if (channelParticipant != null) {
-                    profileActivity.e3(num.intValue(), user, chatParticipant, channelParticipant.admin_rights, channelParticipant.banned_rights, channelParticipant.rank, z);
-                    break;
-                } else {
-                    profileActivity.e3(num.intValue(), user, chatParticipant, null, null, str, z);
-                    break;
-                }
-            case 1:
-                g8a g8aVar = (g8a) nt7Var;
-                LinkedHashSet linkedHashSet = (LinkedHashSet) obj5;
-                String str2 = (String) obj2;
-                HashMap hashMap = (HashMap) obj4;
-                ArrayList arrayList3 = (ArrayList) obj3;
-                Runnable runnable = (Runnable) obj;
-                int i = g8aVar.W;
-                if (this.b) {
-                    ArrayList t0 = sw6.d0(i).t0(5);
-                    for (int i2 = 0; i2 < t0.size(); i2++) {
-                        if (((TLRPC.TL_messages_stickerSet) t0.get(i2)).documents != null && (arrayList2 = ((TLRPC.TL_messages_stickerSet) t0.get(i2)).documents) != null) {
-                            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                                String V = e97.V(arrayList2.get(i3), null, null);
-                                long j = arrayList2.get(i3).id;
-                                if (V != null && !linkedHashSet.contains(Long.valueOf(j)) && str2.contains(V.toLowerCase())) {
-                                    linkedHashSet.add(Long.valueOf(j));
-                                }
-                            }
-                        }
-                    }
-                    ArrayList arrayList4 = sw6.d0(i).t0[1];
-                    for (int i4 = 0; i4 < arrayList4.size(); i4++) {
-                        if ((arrayList4.get(i4) instanceof TLRPC.TL_stickerSetFullCovered) && ((TLRPC.TL_stickerSetFullCovered) arrayList4.get(i4)).keywords != null && (arrayList = ((TLRPC.TL_stickerSetFullCovered) arrayList4.get(i4)).documents) != null) {
-                            for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                                String V2 = e97.V(arrayList.get(i5), null, null);
-                                long j2 = arrayList.get(i5).id;
-                                if (V2 != null && !linkedHashSet.contains(Long.valueOf(j2)) && str2.contains(V2)) {
-                                    linkedHashSet.add(Long.valueOf(j2));
-                                }
-                            }
-                        }
-                    }
-                    runnable.run();
-                    break;
-                } else {
-                    sw6.d0(i).X(g8a.c2, str2, false, new fh(g8aVar, linkedHashSet, hashMap, arrayList3, runnable), true, g8aVar.a0 == 3, false, false, 30);
-                    break;
-                }
-                break;
-            default:
-                ((kea) nt7Var).O((TLObject) obj, (ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj3, (wda) obj2, this.b);
-                break;
+    public final void a() {
+        float e = this.e.e(false, 1.0f);
+        if (e == 1.0f) {
+            this.n = false;
+            if (this.o) {
+                this.p = true;
+                return;
+            }
+            return;
+        }
+        RectF rectF = this.g;
+        float f = rectF.left;
+        RectF rectF2 = this.f;
+        float T1 = ul.T1(f, rectF2.left, e);
+        RectF rectF3 = this.d;
+        rectF3.left = T1;
+        rectF3.right = ul.T1(rectF.right, rectF2.right, e);
+    }
+
+    public final float b() {
+        boolean z = this.o;
+        zm zmVar = this.e;
+        if (z) {
+            return 1.0f - zmVar.e(false, 1.0f);
+        }
+        if (this.n) {
+            return zmVar.e(false, 1.0f);
+        }
+        return 1.0f;
+    }
+
+    public final void c(String str) {
+        hsb hsbVar = new hsb(str, 11.0f, ul.o());
+        hsbVar.l(3);
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
+        hsbVar.a();
+        this.l = hsbVar;
+    }
+
+    public final void d(int i, int i2, int i3) {
+        wv8 wv8Var = this.y;
+        if (i != 0) {
+            d99 d99Var = new d99(i, ul.M(56.0f), ul.M(56.0f), false, null);
+            d99Var.N(wv8Var);
+            d99Var.start();
+            this.k = d99Var;
+        } else {
+            this.k = null;
+        }
+        this.i = i2 != 0 ? wv8Var.getResources().getDrawable(i2).mutate() : null;
+        this.j = i3 != 0 ? wv8Var.getResources().getDrawable(i3).mutate() : null;
+        d99 d99Var2 = this.k;
+        Rect rect = this.h;
+        if (d99Var2 != null) {
+            d99Var2.setBounds(rect);
+        }
+        Drawable drawable = this.i;
+        if (drawable != null) {
+            drawable.setBounds(rect);
+        }
+        Drawable drawable2 = this.j;
+        if (drawable2 != null) {
+            drawable2.setBounds(rect);
         }
     }
 
-    public /* synthetic */ tv8(kea keaVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, wda wdaVar, boolean z) {
-        this.d = keaVar;
-        this.e = arrayList;
-        this.f = arrayList2;
-        this.g = arrayList3;
-        this.c = wdaVar;
-        this.b = z;
-    }
-
-    public /* synthetic */ tv8(ProfileActivity profileActivity, TLRPC.ChannelParticipant channelParticipant, TLRPC.User user, TLRPC.ChatParticipant chatParticipant, boolean z, String str) {
-        this.d = profileActivity;
-        this.e = channelParticipant;
-        this.f = user;
-        this.g = chatParticipant;
-        this.b = z;
-        this.c = str;
+    public tv8(wv8 wv8Var) {
+        this.y = wv8Var;
+        this.b = new z51(wv8Var);
+        this.e = new zm(wv8Var, 0L, 250L, n63.f);
     }
 }

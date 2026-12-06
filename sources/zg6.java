@@ -1,36 +1,48 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class zg6 extends bqa {
-    public final /* synthetic */ gh6 z2;
+public final class zg6 extends d6 {
+    public final /* synthetic */ lh6 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zg6(gh6 gh6Var, Context context, tpa tpaVar, gh6 gh6Var2, yg6 yg6Var, hvb hvbVar) {
-        super(context, 0L, tpaVar, 0, null, null, null, 8, 0, gh6Var2, yg6Var, 0, hvbVar, null);
-        this.z2 = gh6Var;
+    public zg6(lh6 lh6Var) {
+        this.a = lh6Var;
     }
 
-    @Override // bqa
-    public final boolean I() {
-        return true;
-    }
-
-    @Override // bqa
-    public final int M0() {
-        return 32;
-    }
-
-    @Override // bqa
-    public final int d1() {
-        return 3;
-    }
-
-    @Override // bqa
-    public final TL_stories.MediaArea getStoriesArea() {
-        return this.z2.T0;
+    @Override // d6
+    public final void b(int i) {
+        lh6 lh6Var = this.a;
+        if (i == -1) {
+            lh6Var.finishFragment();
+            return;
+        }
+        if (i != 1) {
+            if (i == 5) {
+                lh6Var.C0(false);
+                return;
+            }
+            if (i == 6) {
+                lh6Var.B0(null);
+                return;
+            }
+            if ((i == 2 || i == 3 || i == 4) && lh6Var.F != null) {
+                lh6Var.D0();
+                lh6Var.F.j(i != 3 ? i == 4 ? 2 : 0 : 1);
+                return;
+            }
+            return;
+        }
+        try {
+            TLRPC.GeoPoint geoPoint = lh6Var.J0.k.media.geo;
+            double d = geoPoint.lat;
+            double d2 = geoPoint._long;
+            lh6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
+        } catch (Exception e) {
+            if4.g(e, true);
+        }
     }
 }

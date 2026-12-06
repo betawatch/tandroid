@@ -1,25 +1,11 @@
 // default package
 
-import java.util.Set;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class scc implements rcc {
-    public final Set a;
-    public final rb0 b;
-    public final vcc c;
-
-    public scc(Set set, rb0 rb0Var, vcc vccVar) {
-        this.a = set;
-        this.b = rb0Var;
-        this.c = vccVar;
-    }
-
-    public final tcc a(String str, r54 r54Var, kac kacVar) {
-        Set set = this.a;
-        if (set.contains(r54Var)) {
-            return new tcc(this.b, str, r54Var, kacVar, this.c);
-        }
-        throw new IllegalArgumentException(String.format("%s is not supported byt this factory. Supported encodings are: %s.", r54Var, set));
-    }
+public final class scc {
+    public HashSet a;
+    public HashSet b;
+    public HashSet c;
 }

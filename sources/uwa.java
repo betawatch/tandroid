@@ -1,279 +1,117 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Stack;
-import org.telegram.messenger.Utilities;
+import java.util.Iterator;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class uwa {
-    public static uwa l;
-    public final wq3 a = new wq3("SpoilerEffectBitmapFactory", 3);
-    public final md[] b = new md[swa.C.length];
-    public final nm4[] c = new nm4[2];
-    public int d = 0;
-    public Bitmap e;
-    public Canvas f;
-    public Paint g;
-    public long h;
-    public ArrayList i;
-    public boolean j;
-    public final int k;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class uwa implements Iterator {
+    public String b;
+    public final CharSequence c;
+    public final gl1 d;
+    public final /* synthetic */ he9 h;
+    public int a = 2;
+    public int e = 0;
+    public int f = ConnectionsManager.DEFAULT_DATACENTER_ID;
 
-    public uwa() {
-        boolean z = false;
-        int M = pl.M(tla.o() == 2 ? 150.0f : 100.0f);
-        Point point = pl.q;
-        int min = (int) Math.min(Math.min(point.x, point.y) * 0.5f, M);
-        this.k = min < pl.M(80.0f) ? pl.M(80.0f) : min;
-        int i = 0;
-        while (true) {
-            md[] mdVarArr = this.b;
-            if (i >= mdVarArr.length) {
-                return;
-            }
-            md mdVar = new md((byte) 17, z);
-            mdVar.c = new float[64];
-            mdVar.b = 0;
-            mdVarArr[i] = mdVar;
-            i++;
-        }
+    public uwa(he9 he9Var, xp4 xp4Var, CharSequence charSequence) {
+        this.h = he9Var;
+        this.d = (gl1) xp4Var.b;
+        this.c = charSequence;
     }
 
-    public final void a(Canvas canvas) {
-        ArrayList arrayList;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        String str;
         int i;
-        int[] iArr;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        vbd vbdVar;
-        int i7;
-        int i8;
-        uwa uwaVar = this;
-        md[] mdVarArr = uwaVar.b;
-        int i9 = 0;
-        for (md mdVar : mdVarArr) {
-            mdVar.b = 0;
+        u4f.p(this.a != 4);
+        int F = er8.F(this.a);
+        if (F == 0) {
+            return true;
         }
-        int i10 = 0;
-        while (true) {
-            arrayList = uwaVar.i;
-            if (i10 >= 100) {
-                break;
-            }
-            swa swaVar = (swa) arrayList.get(i10);
-            float[][] fArr = swa.D;
-            int[] iArr2 = swaVar.f;
-            float[] fArr2 = swaVar.e;
-            int length = mdVarArr.length;
-            float[] fArr3 = swa.C;
-            if (length != fArr3.length) {
-                i = i10;
-                i2 = i9;
-            } else {
-                long currentTimeMillis = System.currentTimeMillis();
-                int min = (int) Math.min(currentTimeMillis - swaVar.j, 34L);
-                swaVar.j = currentTimeMillis;
-                ArrayList arrayList2 = swaVar.h;
-                Stack stack = swaVar.c;
-                int i11 = swaVar.d;
-                int length2 = fArr3.length;
-                Rect bounds = swaVar.getBounds();
-                float f = bounds.left;
-                float f2 = bounds.top;
-                float width = bounds.width();
-                float height = bounds.height();
-                RectF rectF = swaVar.z;
-                i = i10;
-                float f3 = rectF.left;
-                float f4 = rectF.top;
-                float f5 = rectF.right;
-                float f6 = rectF.bottom;
-                float f7 = min;
-                float f8 = f7 / 500.0f;
-                int size = arrayList2.size();
-                int i12 = 0;
-                while (i12 < size) {
-                    int i13 = size;
-                    owa owaVar = (owa) arrayList2.get(i12);
-                    float f9 = width;
-                    float[][] fArr4 = fArr;
-                    float min2 = Math.min(owaVar.g + f7, owaVar.f);
-                    owaVar.g = min2;
-                    float f10 = owaVar.a;
-                    float f11 = owaVar.b;
-                    boolean z = f10 < f3 || f10 > f5 || f11 < f4 || f11 > f6;
-                    if (min2 >= owaVar.f || z) {
-                        if (stack.size() < i11) {
-                            stack.push(owaVar);
-                        }
-                        int i14 = i13 - 1;
-                        if (i12 != i14) {
-                            arrayList2.set(i12, (owa) arrayList2.get(i14));
-                        }
-                        arrayList2.remove(i14);
-                        size = i13 - 1;
-                        i12--;
-                    } else {
-                        float f12 = owaVar.e * f8;
-                        owaVar.a = (owaVar.c * f12) + f10;
-                        owaVar.b = (owaVar.d * f12) + f11;
-                        size = i13;
-                    }
-                    i12++;
-                    width = f9;
-                    fArr = fArr4;
+        if (F != 2) {
+            this.a = 4;
+            int i2 = this.e;
+            while (true) {
+                int i3 = this.e;
+                if (i3 == -1) {
+                    this.a = 3;
+                    str = null;
+                    break;
                 }
-                float f13 = width;
-                float[][] fArr5 = fArr;
-                int size2 = arrayList2.size();
-                if (size2 < i11) {
-                    int i15 = i11 - size2;
-                    int i16 = 14;
-                    float f14 = -1.0f;
-                    Arrays.fill(fArr2, 0, Math.min(i15, 14), -1.0f);
-                    int i17 = 0;
-                    int i18 = 0;
-                    while (i17 < i15) {
-                        float f15 = fArr2[i18];
-                        if (f15 == f14) {
-                            f15 = Utilities.c.nextFloat();
-                            fArr2[i18] = f15;
-                        }
-                        int i19 = i18 + 1;
-                        if (i19 == i16) {
-                            i19 = 0;
-                        }
-                        owa owaVar2 = !stack.isEmpty() ? (owa) stack.pop() : new owa();
-                        int i20 = 0;
-                        while (true) {
-                            vbdVar = Utilities.c;
-                            i7 = i17;
-                            owaVar2.a = (vbdVar.nextFloat() * f13) + f;
-                            float nextFloat = (vbdVar.nextFloat() * height) + f2;
-                            owaVar2.b = nextFloat;
-                            int i21 = i20 + 1;
-                            i8 = i19;
-                            float f16 = owaVar2.a;
-                            if ((f16 < f3 || f16 > f5 || nextFloat < f4 || nextFloat > f6) && i21 < 4) {
-                                i19 = i8;
-                                i20 = i21;
-                                i17 = i7;
-                            }
-                        }
-                        double d = ((f15 * 3.141592653589793d) * 2.0d) - 3.141592653589793d;
-                        owaVar2.c = (float) Math.cos(d);
-                        owaVar2.d = (float) Math.sin(d);
-                        owaVar2.g = 0.0f;
-                        owaVar2.f = vbdVar.nextInt(2000) + 1000;
-                        owaVar2.e = (f15 * 6.0f) + 4.0f;
-                        owaVar2.h = vbdVar.nextInt(length2);
-                        arrayList2.add(owaVar2);
-                        i17 = i7 + 1;
-                        i18 = i8;
-                        iArr2 = iArr2;
-                        i16 = 14;
-                        f14 = -1.0f;
+                jl1 jl1Var = (jl1) this.h.b;
+                CharSequence charSequence = this.c;
+                int length = charSequence.length();
+                u4f.m(i3, length);
+                while (true) {
+                    if (i3 >= length) {
+                        i3 = -1;
+                        break;
                     }
-                    iArr = iArr2;
-                    size2 = arrayList2.size();
+                    if (jl1Var.b(charSequence.charAt(i3))) {
+                        break;
+                    }
+                    i3++;
+                }
+                if (i3 == -1) {
+                    i3 = charSequence.length();
+                    this.e = -1;
+                    i = -1;
                 } else {
-                    iArr = iArr2;
+                    i = i3 + 1;
+                    this.e = i;
                 }
-                for (int i22 = 0; i22 < length2; i22++) {
-                    iArr[i22] = 0;
-                }
-                int i23 = swaVar.x;
-                int i24 = 0;
-                while (i24 < size2) {
-                    owa owaVar3 = (owa) arrayList2.get(i24);
-                    float f17 = owaVar3.a;
-                    float f18 = owaVar3.b;
-                    int i25 = owaVar3.h;
-                    float[] fArr6 = fArr5[i25];
-                    int i26 = iArr[i25];
-                    int i27 = i26 + 1;
-                    if (i27 >= fArr6.length) {
-                        i3 = size2;
+                if (i == i2) {
+                    int i4 = i + 1;
+                    this.e = i4;
+                    if (i4 > charSequence.length()) {
+                        this.e = -1;
+                    }
+                } else {
+                    gl1 gl1Var = this.d;
+                    if (i2 < i3) {
+                        charSequence.charAt(i2);
+                        gl1Var.getClass();
+                        charSequence.charAt(i3 - 1);
+                        gl1Var.getClass();
+                    }
+                    int i5 = this.f;
+                    if (i5 == 1) {
+                        i3 = charSequence.length();
+                        this.e = -1;
+                        if (i3 > i2) {
+                            charSequence.charAt(i3 - 1);
+                            gl1Var.getClass();
+                        }
                     } else {
-                        fArr6[i26] = f17;
-                        fArr6[i27] = f18;
-                        int i28 = i26 + 2;
-                        float f19 = swaVar.b[i25];
-                        if (f17 < f19 && (i6 = i26 + 3) < fArr6.length) {
-                            fArr6[i28] = i23 + f17;
-                            fArr6[i6] = f18;
-                            i28 = i26 + 4;
-                        }
-                        float f20 = i23;
-                        float f21 = f20 - f19;
-                        if (f17 > f21) {
-                            int i29 = i28 + 1;
-                            i3 = size2;
-                            if (i29 < fArr6.length) {
-                                fArr6[i28] = f17 - f20;
-                                fArr6[i29] = f18;
-                                i28 += 2;
-                            }
-                        } else {
-                            i3 = size2;
-                        }
-                        if (f18 < f19 && (i5 = i28 + 1) < fArr6.length) {
-                            fArr6[i28] = f17;
-                            fArr6[i5] = f18 + f20;
-                            i28 += 2;
-                        }
-                        if (f18 > f21 && (i4 = i28 + 1) < fArr6.length) {
-                            fArr6[i28] = f17;
-                            fArr6[i4] = f18 - f20;
-                            i28 += 2;
-                        }
-                        iArr[i25] = i28;
+                        this.f = i5 - 1;
                     }
-                    i24++;
-                    size2 = i3;
-                }
-                for (int i30 = 0; i30 < length2; i30++) {
-                    md mdVar2 = mdVarArr[i30];
-                    float[] fArr7 = fArr5[i30];
-                    int i31 = iArr[i30];
-                    int i32 = mdVar2.b + i31;
-                    float[] fArr8 = (float[]) mdVar2.c;
-                    if (i32 > fArr8.length) {
-                        fArr8 = Arrays.copyOf((float[]) mdVar2.c, Math.max(i32, fArr8.length << 1));
-                        mdVar2.c = fArr8;
-                    }
-                    System.arraycopy(fArr7, 0, fArr8, mdVar2.b, i31);
-                    mdVar2.b += i31;
-                }
-                i2 = 0;
-            }
-            i10 = i + 1;
-            uwaVar = this;
-            i9 = i2;
-        }
-        swa swaVar2 = (swa) arrayList.get(i9);
-        swaVar2.getClass();
-        float[] fArr9 = swa.C;
-        if (mdVarArr.length == fArr9.length) {
-            for (int i33 = 0; i33 < fArr9.length; i33++) {
-                md mdVar3 = mdVarArr[i33];
-                Paint paint = swaVar2.a[i33];
-                int i34 = mdVar3.b;
-                if (i34 > 0) {
-                    canvas.drawPoints((float[]) mdVar3.c, 0, i34, paint);
+                    str = charSequence.subSequence(i2, i3).toString();
                 }
             }
+            this.b = str;
+            if (this.a != 3) {
+                this.a = 1;
+                return true;
+            }
         }
+        return false;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!hasNext()) {
+            ka5.n();
+            return null;
+        }
+        this.a = 2;
+        String str = this.b;
+        this.b = null;
+        return str;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException();
     }
 }

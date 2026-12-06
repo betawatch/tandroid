@@ -1,77 +1,58 @@
 // default package
 
-import java.util.ListIterator;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ajd extends khc implements ListIterator {
+public final class ajd extends c4 {
+    public static final Parcelable.Creator<ajd> CREATOR = new yhd(12);
+    public final int a;
     public final int b;
-    public int c;
-    public final qjd d;
+    public final long c;
+    public final long d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ajd(qjd qjdVar, int i) {
-        super((byte) 6);
-        int size = qjdVar.size();
-        rif.b(i, size);
-        this.b = size;
-        this.c = i;
-        this.d = qjdVar;
+    public ajd(int i, int i2, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            ea5.o();
-            return null;
+    public final boolean equals(Object obj) {
+        if (obj instanceof ajd) {
+            ajd ajdVar = (ajd) obj;
+            if (this.a == ajdVar.a && this.b == ajdVar.b && this.c == ajdVar.c && this.d == ajdVar.d) {
+                return true;
+            }
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
+        return false;
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
     }
 
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            ea5.o();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
+    public final String toString() {
+        StringBuilder o = gu2.o("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
+        o.append(this.d);
+        o.append(" system time ms: ");
+        o.append(this.c);
+        return o.toString();
     }
 
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        u6f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        u6f.q(parcel, 3, 8);
+        parcel.writeLong(this.c);
+        u6f.q(parcel, 4, 8);
+        parcel.writeLong(this.d);
+        u6f.s(parcel, r);
     }
 }

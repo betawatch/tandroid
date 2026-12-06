@@ -3,46 +3,44 @@
 import android.content.Context;
 import android.os.IBinder;
 import android.os.IInterface;
-import android.os.Parcel;
-import java.util.HashMap;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class sjd {
-    public static final ui6 a = new ui6("CastDynamiteModule", null);
+public final class sjd extends c45 {
+    public final Context F;
 
-    public static mkd a(Context context, me1 me1Var, qpd qpdVar, HashMap hashMap) {
-        mkd bkdVar;
-        okd b = b(context);
-        ix7 ix7Var = new ix7(context.getApplicationContext());
-        Parcel R = b.R();
-        itd.d(R, ix7Var);
-        itd.c(R, me1Var);
-        itd.d(R, qpdVar);
-        R.writeMap(hashMap);
-        Parcel T = b.T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = ikd.b;
-        if (readStrongBinder == null) {
-            bkdVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
-            bkdVar = queryLocalInterface instanceof mkd ? (mkd) queryLocalInterface : new bkd(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
-        }
-        T.recycle();
-        return bkdVar;
+    public sjd(ng4 ng4Var, j45 j45Var, k45 k45Var, Context context, Looper looper) {
+        super(45, ng4Var, j45Var, k45Var, context, looper);
+        this.F = context;
     }
 
-    public static okd b(Context context) {
-        try {
-            IBinder b = zu3.c(context, zu3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
-            if (b == null) {
-                return null;
-            }
-            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
-            return queryLocalInterface instanceof okd ? (okd) queryLocalInterface : new okd(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
-        } catch (wu3 e) {
-            throw new pl7(e);
+    @Override // kh0
+    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
+        return queryLocalInterface instanceof jpe ? (jpe) queryLocalInterface : new jpe(iBinder);
+    }
+
+    @Override // kh0
+    public final int i() {
+        return 12200000;
+    }
+
+    @Override // kh0
+    public final String l() {
+        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
+    }
+
+    @Override // kh0
+    public final String n() {
+        return "com.google.android.gms.safetynet.service.START";
+    }
+
+    @Override // kh0
+    public final boolean x() {
+        return true;
     }
 }

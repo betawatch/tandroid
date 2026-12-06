@@ -1,23 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class ar6 {
-    public static final ar6 i = new ar6(-9223372036854775807L, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, 0);
-    public final long a;
-    public final long b;
-    public final long c;
-    public long e;
-    public int f;
-    public boolean g;
-    public final vq d = new vq();
-    public long h = -9223372036854775807L;
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import android.os.Bundle;
+import android.os.Handler;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
 
-    public ar6(long j, long j2, long j3, long j4, int i2) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.e = j4;
-        this.f = i2;
-    }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public interface ar6 {
+    void a(int i, j63 j63Var, long j, int i2);
+
+    void b(int i, int i2, int i3, long j);
+
+    void c(int i);
+
+    void d();
+
+    void e(int i, long j);
+
+    int f();
+
+    void flush();
+
+    boolean g(pm4 pm4Var);
+
+    ByteBuffer getInputBuffer(int i);
+
+    ByteBuffer getOutputBuffer(int i);
+
+    MediaFormat getOutputFormat();
+
+    int h(MediaCodec.BufferInfo bufferInfo);
+
+    void i(dzb dzbVar);
+
+    void j(int i);
+
+    void k(Surface surface);
+
+    void l(ArrayList arrayList);
+
+    void m(rr6 rr6Var, Handler handler);
+
+    void n(ArrayList arrayList);
+
+    void release();
+
+    void setParameters(Bundle bundle);
 }

@@ -1,31 +1,61 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ia0 extends t13 {
-    public final List a;
+public final class ia0 extends u13 {
+    public final Double a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final long e;
+    public final long f;
 
-    public ia0(List list) {
-        this.a = list;
+    public ia0(Double d, int i, boolean z, int i2, long j, long j2) {
+        this.a = d;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
+        this.e = j;
+        this.f = j2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof t13)) {
-            return false;
+        if (obj instanceof u13) {
+            u13 u13Var = (u13) obj;
+            Double d = this.a;
+            if (d != null ? d.equals(((ia0) u13Var).a) : ((ia0) u13Var).a == null) {
+                ia0 ia0Var = (ia0) u13Var;
+                if (this.b == ia0Var.b && this.c == ia0Var.c && this.d == ia0Var.d && this.e == ia0Var.e && this.f == ia0Var.f) {
+                    return true;
+                }
+            }
         }
-        return this.a.equals(((ia0) ((t13) obj)).a);
+        return false;
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
+        Double d = this.a;
+        int hashCode = ((((((((d == null ? 0 : d.hashCode()) ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ (this.c ? 1231 : 1237)) * 1000003) ^ this.d) * 1000003;
+        long j = this.e;
+        long j2 = this.f;
+        return ((hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
     }
 
     public final String toString() {
-        return "RolloutsState{rolloutAssignments=" + this.a + "}";
+        StringBuilder sb = new StringBuilder("Device{batteryLevel=");
+        sb.append(this.a);
+        sb.append(", batteryVelocity=");
+        sb.append(this.b);
+        sb.append(", proximityOn=");
+        sb.append(this.c);
+        sb.append(", orientation=");
+        sb.append(this.d);
+        sb.append(", ramUsed=");
+        sb.append(this.e);
+        sb.append(", diskUsed=");
+        return ez6.p(sb, this.f, "}");
     }
 }

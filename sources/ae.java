@@ -1,50 +1,70 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.view.animation.Animation;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ae implements View.OnClickListener {
+public final class ae implements Animation.AnimationListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.User b;
-    public final /* synthetic */ e c;
-    public final /* synthetic */ AlertDialog$Builder d;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ ae(TLRPC.User user, e eVar, AlertDialog$Builder alertDialog$Builder, byte b) {
+    public /* synthetic */ ae(Object obj, byte b) {
         this.a = b;
-        this.b = user;
-        this.c = eVar;
-        this.d = alertDialog$Builder;
+        this.b = obj;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationEnd(Animation animation) {
         byte b = this.a;
-        AlertDialog$Builder alertDialog$Builder = this.d;
-        e eVar = this.c;
-        TLRPC.User user = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", user.id);
-                if (eVar.getMessagesController().C(bundle, eVar, null, null)) {
-                    eVar.presentFragment(new ProfileActivity(bundle, null));
-                }
-                alertDialog$Builder.a.M0.run();
+                ((ce) obj).w1.setAlpha(0.0f);
+                break;
+            case 1:
+                ((np4) obj).f.post(new sk4(this, (byte) 6));
                 break;
             default:
-                Bundle bundle2 = new Bundle();
-                bundle2.putLong("user_id", user.id);
-                if (eVar.getMessagesController().C(bundle2, eVar, null, null)) {
-                    eVar.presentFragment(new ProfileActivity(bundle2, null));
-                }
-                alertDialog$Builder.a.M0.run();
+                k07 k07Var = ((i07) obj).x;
+                k07Var.P = false;
+                k07Var.o();
                 break;
         }
+    }
+
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationRepeat(Animation animation) {
+        byte b = this.a;
+    }
+
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationStart(Animation animation) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                break;
+            case 1:
+                np4 np4Var = (np4) obj;
+                np4Var.i.setEnabled(false);
+                np4Var.g.setVisibility(0);
+                np4Var.h.setVisibility(0);
+                break;
+            default:
+                ((i07) obj).x.P = true;
+                break;
+        }
+    }
+
+    private final void a(Animation animation) {
+    }
+
+    private final void b(Animation animation) {
+    }
+
+    private final void c(Animation animation) {
+    }
+
+    private final void d(Animation animation) {
     }
 }

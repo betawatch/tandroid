@@ -1,35 +1,30 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ViewGroup;
+import android.graphics.PointF;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class y26 extends l18 {
-    private Path o3;
-    public final /* synthetic */ ri8 p3;
+public final class y26 extends mbb {
+    public final /* synthetic */ i36 A0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y26(ri8 ri8Var, Context context) {
-        super(context);
-        this.p3 = ri8Var;
-        this.o3 = new Path();
+    public y26(i36 i36Var, Context context, PointF pointF, float f, float f2, fua fuaVar, TLRPC.Document document, Object obj) {
+        super(context, pointF, f, f2, fuaVar, document, obj);
+        this.A0 = i36Var;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void draw(Canvas canvas) {
-        ViewGroup barView;
-        barView = this.p3.getBarView();
-        RectF rectF = pl.P;
-        rectF.set(pl.W1(r0.H1, barView.getLeft() - getLeft(), 0), pl.W1(r0.H1, barView.getTop() - getTop(), 0), pl.W1(r0.H1, barView.getRight() - getLeft(), getWidth()), pl.W1(r0.H1, barView.getBottom() - getTop(), getHeight()));
-        this.o3.rewind();
-        this.o3.addRoundRect(rectF, pl.M(32.0f), pl.M(32.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.o3);
-        super.draw(canvas);
-        canvas.restore();
+    @Override // mbb
+    public final void q(d99 d99Var) {
+        PhotoViewer photoViewer = ((zi8) this.A0).T1;
+        inc incVar = photoViewer.G2;
+        if (incVar == null) {
+            return;
+        }
+        long S = incVar.S();
+        long j = photoViewer.s8;
+        d99Var.Q(S - (j > 0 ? j / 1000 : 0L));
     }
 }

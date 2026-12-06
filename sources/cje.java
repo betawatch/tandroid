@@ -1,28 +1,16 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class cje extends lhd {
-    public final /* synthetic */ gh0 g;
+public final class cje {
+    public final Throwable a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cje(gh0 gh0Var, int i, Bundle bundle) {
-        super(gh0Var, i, bundle);
-        this.g = gh0Var;
+    static {
+        new cje(new j2("Failure occurred while trying to finish a future.", (byte) 3));
     }
 
-    @Override // lhd
-    public final boolean a() {
-        this.g.o.a(su2.f);
-        return true;
-    }
-
-    @Override // lhd
-    public final void b(su2 su2Var) {
-        gh0 gh0Var = this.g;
-        gh0Var.o.a(su2Var);
-        gh0Var.s(su2Var);
+    public cje(Throwable th) {
+        boolean z = bif.d;
+        this.a = th;
     }
 }

@@ -1,46 +1,23 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public enum m1c implements Parcelable {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7("present"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF17("supported"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF27("not-supported");
+public final class m1c extends vy5 {
+    public final StringBuilder e;
 
-    public static final Parcelable.Creator<m1c> CREATOR = new kmd((byte) 8);
-    public final String a;
-
-    m1c(String str) {
-        this.a = str;
+    public m1c() {
+        super(4, (byte) 2);
+        this.e = new StringBuilder();
     }
 
-    public static m1c a(String str) {
-        for (m1c m1cVar : values()) {
-            if (str.equals(m1cVar.a)) {
-                return m1cVar;
-            }
-        }
-        throw new n1c(wx6.o("TokenBindingStatus ", str, " not supported"));
+    @Override // vy5
+    public final vy5 s() {
+        vy5.t(this.e);
+        return this;
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
+    @Override // vy5
     public final String toString() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+        return "<!--" + this.e.toString() + "-->";
     }
 }

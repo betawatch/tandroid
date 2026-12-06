@@ -1,60 +1,55 @@
 // default package
 
-import android.view.ViewGroup;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class xna extends lp {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ ViewGroup e;
+public final class xna extends oe9 {
+    public final /* synthetic */ qna a;
+    public final /* synthetic */ oqa b;
 
-    public /* synthetic */ xna(ViewGroup viewGroup, Object obj, byte b) {
-        this.c = b;
-        this.e = viewGroup;
-        this.d = obj;
+    public xna(oqa oqaVar, qna qnaVar) {
+        this.b = oqaVar;
+        this.a = qnaVar;
     }
 
-    @Override // lp
-    public final int i(int i) {
-        int i2;
-        int i3;
-        byte b = this.c;
-        ViewGroup viewGroup = this.e;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                xoa xoaVar = (xoa) obj;
-                yd9 adapter = xoaVar.n.getAdapter();
-                bqa bqaVar = (bqa) viewGroup;
-                vpa vpaVar = bqaVar.L;
-                if (adapter == vpaVar) {
-                    if (vpaVar.d(i) == 2) {
-                        return xoaVar.r.J;
-                    }
-                    return 1;
-                }
-                if (bqaVar.D1(adapter) == -1) {
-                    return 1;
-                }
-                ((ypa) adapter).getClass();
-                return 1;
-            case 1:
-                dhc dhcVar = (dhc) obj;
-                ahc ahcVar = ((fhc) viewGroup).g3;
-                if (ahcVar == null) {
-                    return dhcVar.J;
-                }
-                rfc G = ahcVar.G(i);
-                return (G == null || (i2 = G.v) == -1) ? dhcVar.J : i2;
-            default:
-                dhc dhcVar2 = (dhc) obj;
-                ahc ahcVar2 = ((fhc) viewGroup).g3;
-                if (ahcVar2 == null) {
-                    return dhcVar2.J;
-                }
-                rfc G2 = ahcVar2.G(i);
-                return (G2 == null || (i3 = G2.v) == -1) ? dhcVar2.J : i3;
+    @Override // oe9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, bf9 bf9Var) {
+        qna qnaVar = this.a;
+        if (qnaVar.h.getAdapter() == this.b.R) {
+            int S = RecyclerView.S(view);
+            rect.left = 0;
+            rect.bottom = 0;
+            rna rnaVar = qnaVar.x;
+            rnaVar.z1();
+            if (S <= rnaVar.U) {
+                rect.top = 0;
+            } else {
+                rect.top = ul.M(2.0f);
+            }
+            rect.right = qnaVar.x.C1(S) ? 0 : ul.M(2.0f);
+            return;
         }
+        if (!(view instanceof sqa)) {
+            rect.left = 0;
+            rect.top = 0;
+            rect.bottom = 0;
+            rect.right = 0;
+            return;
+        }
+        sqa sqaVar = (sqa) view;
+        qnaVar.h.getClass();
+        int S2 = RecyclerView.S(sqaVar);
+        int i = qnaVar.x.J;
+        sqaVar.b0 = S2 < i;
+        int i2 = S2 % i;
+        sqaVar.W = i2 == 0;
+        sqaVar.a0 = i2 == i - 1;
+        rect.left = 0;
+        rect.top = 0;
+        rect.bottom = 0;
+        rect.right = 0;
     }
 }

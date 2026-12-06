@@ -1,46 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.os.UserManager;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class fid {
-    public static volatile UserManager a;
-    public static volatile boolean b;
+public final class fid extends c4 {
+    public static final Parcelable.Creator<fid> CREATOR = new pmd(16);
+    public final String a;
 
-    static {
-        b = !(Build.VERSION.SDK_INT >= 24);
+    public fid(String str) {
+        this.a = str;
     }
 
-    public static boolean a(Context context) {
-        if (Build.VERSION.SDK_INT < 24) {
-            return false;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        boolean z = b;
-        if (!z) {
-            UserManager userManager = a;
-            if (userManager == null) {
-                synchronized (fid.class) {
-                    userManager = a;
-                    if (userManager == null) {
-                        UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
-                        a = userManager2;
-                        if (userManager2 == null) {
-                            b = true;
-                            z = true;
-                        } else {
-                            userManager = userManager2;
-                        }
-                    }
-                }
-            }
-            z = userManager.isUserUnlocked();
-            b = z;
-            if (z) {
-                a = null;
-            }
+        if (obj instanceof fid) {
+            return we1.d(this.a, ((fid) obj).a);
         }
-        return !z;
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 2, this.a);
+        u6f.s(parcel, r);
     }
 }

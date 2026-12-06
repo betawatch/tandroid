@@ -1,32 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class y41 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f51 b;
-
-    public /* synthetic */ y41(f51 f51Var, byte b) {
-        this.a = b;
-        this.b = f51Var;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public class y41 extends Exception {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public y41(String str, x41 x41Var) {
+        super(r2.toString());
+        StringBuilder l = f10.l(str, ", frames: ");
+        l.append(x41Var.a());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        f51 f51Var = this.b;
-        switch (b) {
-            case 0:
-                f51Var.j0();
-                break;
-            case 1:
-                f51Var.n0();
-                break;
-            default:
-                y41 y41Var = f51Var.e;
-                pl.r(y41Var);
-                pl.f3(y41Var, 5000L);
-                break;
-        }
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public y41(String str, x41 x41Var, Exception exc) {
+        super(r2.toString(), exc);
+        StringBuilder l = f10.l(str, ", frames: ");
+        l.append(x41Var.a());
     }
 }

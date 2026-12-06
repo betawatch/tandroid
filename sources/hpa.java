@@ -1,60 +1,157 @@
 // default package
 
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class hpa extends ij8 {
-    public final /* synthetic */ ipa a;
+public final class hpa extends be9 {
+    public final Context c;
+    public final u2a e;
+    public gpa f;
+    public final TLRPC.Chat n;
+    public final /* synthetic */ oqa s;
+    public ArrayList d = new ArrayList();
+    public int h = 0;
+    public int r = 0;
 
-    public hpa(ipa ipaVar) {
-        this.a = ipaVar;
+    public hpa(oqa oqaVar, Context context) {
+        this.s = oqaVar;
+        this.c = context;
+        u2a u2aVar = new u2a(true);
+        this.e = u2aVar;
+        u2aVar.a = new fpa(this);
+        this.n = oqaVar.G1.f();
     }
 
-    @Override // ij8, oj8
-    public final boolean K() {
+    @Override // ie9
+    public final void A(ef9 ef9Var) {
+        View view = ef9Var.a;
+        if (view instanceof co6) {
+            ((co6) view).a();
+        }
+    }
+
+    @Override // be9
+    public final boolean D(ef9 ef9Var) {
         return true;
     }
 
-    @Override // ij8, oj8
-    public final pj8 M(e97 e97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ImageReceiver imageReceiver;
-        ld2 ld2Var;
-        e97 messageObject;
-        kpa kpaVar = this.a.c;
-        hna hnaVar = kpaVar.r;
-        if (hnaVar != null) {
-            int childCount = hnaVar.getChildCount();
-            for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt = kpaVar.r.getChildAt(i2);
-                if (!(childAt instanceof ld2) || e97Var == null || (messageObject = (ld2Var = (ld2) childAt).getMessageObject()) == null || messageObject.f1() != e97Var.f1()) {
-                    imageReceiver = null;
-                } else {
-                    ArrayList arrayList = messageObject.s0;
-                    imageReceiver = (arrayList == null || i < 0 || i >= arrayList.size()) ? ld2Var.V1(i) : ld2Var.V1(((Integer) messageObject.s0.get(i)).intValue());
-                }
-                if (imageReceiver != null) {
-                    int[] iArr = new int[2];
-                    childAt.getLocationInWindow(iArr);
-                    pj8 pj8Var = new pj8();
-                    pj8Var.b = iArr[0];
-                    pj8Var.c = childAt.getPaddingTop() + iArr[1];
-                    pj8Var.d = kpaVar.r;
-                    pj8Var.m = null;
-                    pj8Var.a = imageReceiver;
-                    if (z) {
-                        pj8Var.e = imageReceiver.p();
-                    }
-                    pj8Var.h = imageReceiver.z();
-                    pj8Var.j = 0;
-                    pj8Var.i = 0;
-                    return pj8Var;
+    public final TLObject E(int i) {
+        u2a u2aVar = this.e;
+        int size = u2aVar.g.size();
+        if (i < 0 || i >= size) {
+            return null;
+        }
+        return (TLObject) u2aVar.g.get(i);
+    }
+
+    public final void F(String str, boolean z) {
+        if (this.f != null) {
+            Utilities.g.a(this.f);
+            this.f = null;
+        }
+        this.d.clear();
+        this.e.f(null, null);
+        this.e.g(null, true, false, true, false, se2.T(this.n) ? this.n.id : 0L, false, 2, 0);
+        f();
+        byte b = 0;
+        int i = 0;
+        while (true) {
+            jpa[] jpaVarArr = this.s.n0;
+            if (i >= jpaVarArr.length) {
+                break;
+            }
+            if (jpaVarArr[i].F == 7 && !TextUtils.isEmpty(str)) {
+                this.s.n0[i].w.e(true, z);
+            }
+            i++;
+        }
+        if (TextUtils.isEmpty(str)) {
+            return;
+        }
+        ar3 ar3Var = Utilities.g;
+        gpa gpaVar = new gpa(this, str, b);
+        this.f = gpaVar;
+        ar3Var.c(gpaVar, 300L);
+    }
+
+    @Override // ie9
+    public final int b() {
+        return this.h;
+    }
+
+    @Override // ie9
+    public final int d(int i) {
+        return 22;
+    }
+
+    @Override // ie9
+    public final void f() {
+        int size = this.e.g.size();
+        this.h = size;
+        if (size > 0) {
+            oqa oqaVar = this.s;
+            if (oqaVar.Y0) {
+                jpa jpaVar = oqaVar.n0[0];
+                if (jpaVar.F == 7 && jpaVar.h.getAdapter() != this) {
+                    oqaVar.E1(false);
                 }
             }
         }
-        return null;
+        super.f();
+    }
+
+    @Override // ie9
+    public final void t(ef9 ef9Var, int i) {
+        TLRPC.User X1;
+        SpannableStringBuilder spannableStringBuilder;
+        oqa oqaVar = this.s;
+        e eVar = oqaVar.y1;
+        TLObject E = E(i);
+        if (E instanceof TLRPC.ChannelParticipant) {
+            X1 = eVar.getMessagesController().X1(Long.valueOf(k97.C1(((TLRPC.ChannelParticipant) E).peer)));
+        } else if (!(E instanceof TLRPC.ChatParticipant)) {
+            return;
+        } else {
+            X1 = eVar.getMessagesController().X1(Long.valueOf(((TLRPC.ChatParticipant) E).user_id));
+        }
+        ijc.p(X1);
+        u2a u2aVar = this.e;
+        u2aVar.g.size();
+        String str = u2aVar.n;
+        if (str != null) {
+            String r = ijc.r(X1);
+            spannableStringBuilder = new SpannableStringBuilder(r);
+            int A1 = ul.A1(r, str);
+            if (A1 != -1) {
+                spannableStringBuilder.setSpan(new lr4(svb.q6, oqaVar.I1), A1, str.length() + A1, 33);
+            }
+        } else {
+            spannableStringBuilder = null;
+        }
+        View view = ef9Var.a;
+        if (view instanceof co6) {
+            co6 co6Var = (co6) view;
+            co6Var.setTag(Integer.valueOf(i));
+            co6Var.c(X1, spannableStringBuilder, null, false);
+        }
+    }
+
+    @Override // ie9
+    public final ef9 x(ViewGroup viewGroup, int i) {
+        oqa oqaVar = this.s;
+        co6 co6Var = new co6(this.c, 9, 5, true, oqaVar.I1);
+        qwb.h(svb.d6, oqaVar.I1, co6Var);
+        co6Var.setDelegate(new fpa(this));
+        return new md9(co6Var);
     }
 }

@@ -1,61 +1,138 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public abstract class vd9 extends td9 {
-    public boolean f3;
+public final class vd9 extends ry4 {
+    public View a;
+    public final /* synthetic */ ty5 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // td9
-    public final void N0(Canvas canvas, RectF rectF, long j) {
-        super.N0(canvas, rectF, j);
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            if (childAt instanceof ud9) {
-                float x = childAt.getX();
-                float y = childAt.getY();
-                if (rectF.intersects(x, y, childAt.getWidth() + x, childAt.getHeight() + y)) {
-                    canvas.save();
-                    canvas.translate(x, y);
-                    eab eabVar = (eab) ((ud9) childAt);
-                    if (eabVar.M) {
-                        eabVar.b(canvas, this);
+    public vd9(ty5 ty5Var) {
+        this.b = ty5Var;
+    }
+
+    @Override // ry4
+    public final boolean a() {
+        return ((ce9) this.b.b).X0 != null;
+    }
+
+    public final void b(View view, MotionEvent motionEvent) {
+        ce9 ce9Var = (ce9) this.b.b;
+        if (view != null) {
+            if (ce9Var.U0 == null && ce9Var.V0 == null) {
+                return;
+            }
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            ce9Var.r1(view, x, y, true);
+            int i = ce9Var.N1;
+            if (ce9Var.Q1 && i != -1) {
+                try {
+                    view.playSoundEffect(0);
+                } catch (Exception unused) {
+                }
+                view.sendAccessibilityEvent(1);
+                qd9 qd9Var = ce9Var.U0;
+                if (qd9Var != null) {
+                    qd9Var.d(i, view);
+                } else {
+                    rd9 rd9Var = ce9Var.V0;
+                    if (rd9Var != null) {
+                        rd9Var.c(x - view.getX(), y - view.getY(), i, view);
                     }
-                    canvas.restore();
                 }
+            }
+            ud9 ud9Var = new ud9(this, view, i, x, y);
+            ce9Var.R1 = ud9Var;
+            ul.f3(ud9Var, ViewConfiguration.getPressedStateDuration());
+            iw4 iw4Var = ce9Var.d1;
+            if (iw4Var != null) {
+                ul.r(iw4Var);
+                ce9Var.d1 = null;
+                ce9Var.M1 = null;
+                ce9Var.O1 = false;
+                ce9Var.u1(view, motionEvent);
             }
         }
     }
 
-    @Override // td9, android.view.ViewGroup, android.view.View
-    public void dispatchDraw(Canvas canvas) {
-        this.f3 = false;
-        for (int i = 0; i < getChildCount(); i++) {
-            if (getChildAt(i) instanceof ud9) {
-                ud9 ud9Var = (ud9) getChildAt(i);
-                canvas.save();
-                canvas.translate(ud9Var.getX(), ud9Var.getY());
-                eab eabVar = (eab) ud9Var;
-                if (eabVar.M) {
-                    eabVar.b(canvas, this);
-                }
-                canvas.restore();
-            }
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+    public final boolean onDoubleTap(MotionEvent motionEvent) {
+        rd9 rd9Var;
+        ce9 ce9Var = (ce9) this.b.b;
+        View view = this.a;
+        if (view == null || (rd9Var = ce9Var.V0) == null || !rd9Var.o0(view)) {
+            return false;
         }
-        super.dispatchDraw(canvas);
+        ce9Var.V0.Q(this.a, motionEvent.getX(), motionEvent.getY());
+        this.a = null;
+        return true;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        if (this.f3) {
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final void onLongPress(MotionEvent motionEvent) {
+        int i;
+        ce9 ce9Var = (ce9) this.b.b;
+        View view = ce9Var.M1;
+        if (view == null || (i = ce9Var.N1) == -1) {
             return;
         }
-        super.invalidate();
-        this.f3 = true;
+        sd9 sd9Var = ce9Var.W0;
+        if (sd9Var != null) {
+            if (sd9Var.d(i, view)) {
+                try {
+                    view.performHapticFeedback(0);
+                } catch (Exception unused) {
+                }
+                view.sendAccessibilityEvent(2);
+                return;
+            }
+            return;
+        }
+        td9 td9Var = ce9Var.X0;
+        if (td9Var == null || !td9Var.c(motionEvent.getX() - ce9Var.M1.getX(), motionEvent.getY() - ce9Var.M1.getY(), i, view)) {
+            return;
+        }
+        try {
+            view.performHapticFeedback(0);
+        } catch (Exception unused2) {
+        }
+        view.sendAccessibilityEvent(2);
+        ce9Var.Y0 = true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+    public final boolean onSingleTapConfirmed(MotionEvent motionEvent) {
+        rd9 rd9Var;
+        View view = this.a;
+        if (view == null || (rd9Var = ((ce9) this.b.b).V0) == null || !rd9Var.o0(view)) {
+            return false;
+        }
+        b(this.a, motionEvent);
+        this.a = null;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        ce9 ce9Var = (ce9) this.b.b;
+        View view = ce9Var.M1;
+        if (view != null) {
+            rd9 rd9Var = ce9Var.V0;
+            if (rd9Var != null && rd9Var.o0(view)) {
+                this.a = ce9Var.M1;
+                return false;
+            }
+            b(ce9Var.M1, motionEvent);
+        }
+        return false;
     }
 }

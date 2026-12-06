@@ -1,28 +1,34 @@
 // default package
 
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Set;
+import android.content.Context;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class en7 {
-    public final HashMap a = new HashMap();
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class en7 extends z9a {
+    public final /* synthetic */ byte n;
 
-    public en7(Set set) {
-        HashMap hashMap = new HashMap();
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            dn7 dn7Var = (dn7) it.next();
-            dn7Var.getClass();
-            if (this.a.containsKey(nq5.class)) {
-                Integer num = (Integer) hashMap.get(nq5.class);
-                n4f.h(num);
-                if (num.intValue() <= 0) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ en7(Context context, nvb nvbVar, byte b) {
+        super(context, nvbVar);
+        this.n = b;
+    }
+
+    @Override // z9a
+    public final int getHeaderHeight() {
+        switch (this.n) {
+            case 0:
+                if (getResources().getConfiguration().orientation != 2) {
+                    break;
+                } else {
+                    break;
                 }
-            }
-            this.a.put(nq5.class, dn7Var.a);
-            hashMap.put(nq5.class, 0);
+            default:
+                if (getResources().getConfiguration().orientation != 2) {
+                    break;
+                } else {
+                    break;
+                }
         }
+        return ul.M(54.0f);
     }
 }

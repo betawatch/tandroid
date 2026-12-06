@@ -1,34 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class r97 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ aa7 b;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
 
-    public /* synthetic */ r97(aa7 aa7Var, byte b) {
-        this.a = b;
-        this.b = aa7Var;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class r97 extends tqc {
+    public final /* synthetic */ ma7 W;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r97(ma7 ma7Var, Context context, ia7 ia7Var) {
+        super(context, ia7Var);
+        this.W = ma7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        aa7 aa7Var = this.b;
-        switch (b) {
-            case 0:
-                boolean z = aa7Var.d0.d.r;
-                su suVar = aa7Var.f;
-                if (!z) {
-                    suVar.B0(suVar.computeVerticalScrollRange() - (suVar.computeVerticalScrollExtent() + suVar.computeVerticalScrollOffset()), rt7.Y3, pc2.V);
-                    break;
-                } else {
-                    suVar.B0(-suVar.computeVerticalScrollOffset(), rt7.Y3, pc2.V);
+    @Override // tqc, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int i = 0;
+        while (true) {
+            View[] viewArr = this.W.f.e;
+            if (i >= viewArr.length) {
+                z = false;
+                break;
+            }
+            View view = viewArr[i];
+            if (view != null) {
+                ga7 ga7Var = (ga7) view;
+                if (ga7Var.a == 0) {
+                    z = ga7Var.e.i;
                     break;
                 }
-            default:
-                aa7Var.g(true, false);
-                break;
+            }
+            i++;
+        }
+        if (z) {
+            return false;
+        }
+        return B(motionEvent);
+    }
+
+    @Override // tqc
+    public final void t() {
+        View view = this.e[0];
+        if (view instanceof ga7) {
+            ((ga7) view).e.U();
+        }
+    }
+
+    @Override // tqc
+    public final void w(boolean z) {
+        ma7 ma7Var = this.W;
+        ma7Var.e.setSelectedTab(ma7Var.f.getPositionAnimated());
+        View[] viewArr = this.e;
+        View view = viewArr[0];
+        if (view instanceof ga7) {
+            ((ga7) view).e.F();
+        }
+        View view2 = viewArr[1];
+        if (view2 instanceof ga7) {
+            ((ga7) view2).e.F();
         }
     }
 }

@@ -1,68 +1,67 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
 import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class bhb extends AnimatorListenerAdapter {
+public final /* synthetic */ class bhb implements mkc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ s9a c;
+    public final /* synthetic */ jhb b;
 
-    public /* synthetic */ bhb(s9a s9aVar, ArrayList arrayList, byte b) {
+    public /* synthetic */ bhb(jhb jhbVar, byte b) {
         this.a = b;
-        this.c = s9aVar;
-        this.b = arrayList;
+        this.b = jhbVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // mkc
+    public final void a(Object obj) {
         byte b = this.a;
-        s9a s9aVar = this.c;
-        ArrayList arrayList = this.b;
+        byte b2 = 1;
+        jhb jhbVar = this.b;
         switch (b) {
             case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    s9aVar.removeView((View) arrayList.get(i));
+                ohb ohbVar = jhbVar.a0;
+                ohbVar.i1 = (TLRPC.InputPeer) obj;
+                HashSet hashSet = ohbVar.q1;
+                hashSet.clear();
+                if (ohbVar.A1 && ohbVar.w1) {
+                    ohbVar.w1 = false;
                 }
-                s9aVar.getClass();
-                chb chbVar = (chb) s9aVar.n;
-                s9aVar.h.clear();
-                s9aVar.b = null;
-                s9aVar.c = false;
-                chbVar.b.setAllowDrawCursor(true);
-                rgb rgbVar = chbVar.h;
-                if (rgbVar != null) {
-                    rgbVar.run();
+                mkc mkcVar = ohbVar.M1;
+                if (mkcVar != null) {
+                    mkcVar.a(ohbVar.i1);
                 }
-                if (chbVar.M) {
-                    chbVar.fullScroll(rt7.N1);
-                    chbVar.M = false;
+                vhb vhbVar = ohbVar.N1;
+                if (vhbVar != null) {
+                    vhbVar.a(new HashSet(hashSet));
+                }
+                jhbVar.h(true);
+                break;
+            case 1:
+                ohb ohbVar2 = jhbVar.a0;
+                int i = ohb.T1;
+                ohbVar2.B0(new mhb(5, ohbVar2.a, (ArrayList) obj), new rc8(ohbVar2, b2), false);
+                break;
+            case 2:
+                ohb ohbVar3 = jhbVar.a0;
+                HashSet hashSet2 = ohbVar3.q1;
+                hashSet2.add(Integer.valueOf(((pdb) obj).a));
+                jhbVar.h(true);
+                vhb vhbVar2 = ohbVar3.N1;
+                if (vhbVar2 != null) {
+                    vhbVar2.a(new HashSet(hashSet2));
                     break;
                 }
                 break;
             default:
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    s9aVar.removeView((View) arrayList.get(i2));
+                String str = (String) obj;
+                if (str != null && str.isEmpty()) {
+                    str = null;
                 }
-                ArrayList arrayList2 = s9aVar.h;
-                chb chbVar2 = (chb) s9aVar.n;
-                arrayList2.clear();
-                s9aVar.b = null;
-                s9aVar.c = false;
-                chbVar2.b.setAllowDrawCursor(true);
-                rgb rgbVar2 = chbVar2.h;
-                if (rgbVar2 != null) {
-                    rgbVar2.run();
-                }
-                if (chbVar2.M) {
-                    chbVar2.fullScroll(rt7.N1);
-                    chbVar2.M = false;
-                    break;
-                }
+                jhbVar.J = str;
+                jhbVar.h(false);
                 break;
         }
     }

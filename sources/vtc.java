@@ -1,29 +1,30 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class vtc extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class vtc implements fkc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wtc b;
+    public final /* synthetic */ VoIPService b;
 
-    public /* synthetic */ vtc(wtc wtcVar, byte b) {
+    public /* synthetic */ vtc(VoIPService voIPService, byte b) {
         this.a = b;
-        this.b = wtcVar;
+        this.b = voIPService;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // fkc
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        wtc wtcVar = this.b;
+        VoIPService voIPService = this.b;
+        Boolean bool = (Boolean) obj;
+        Boolean bool2 = (Boolean) obj2;
         switch (b) {
             case 0:
-                wtcVar.b.setVisibility(8);
+                voIPService.lambda$switchToSpeaker$88(bool, bool2);
                 break;
             default:
-                wtcVar.c.setVisibility(8);
+                voIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$92(bool, bool2);
                 break;
         }
     }

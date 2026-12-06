@@ -1,36 +1,35 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class wo7 implements Iterable {
-    public final HashMap a = new HashMap();
-    public final ArrayList b = new ArrayList();
+public final class wo7 {
+    public final int a;
+    public final to7 b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final float i;
+    public final int j;
+    public final int k;
+    public final int l;
+    public final int m;
 
-    public wo7(HashMap hashMap) {
-        String str = (String) hashMap.get("cookie");
-        if (str != null) {
-            for (String str2 : str.split(";")) {
-                String[] split = str2.trim().split("=");
-                if (split.length == 2) {
-                    this.a.put(split[0], split[1]);
-                }
-            }
-        }
-    }
-
-    public final void h() {
-        Iterator it = this.b.iterator();
-        if (it.hasNext()) {
-            throw wx6.l(it);
-        }
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return this.a.keySet().iterator();
+    public wo7(int i, to7 to7Var, int i2, int i3, int i4, int i5, int i6, int i7, float f, int i8, int i9, int i10, int i11) {
+        this.a = i;
+        this.b = to7Var;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.i = f;
+        this.j = i8;
+        this.k = i9;
+        this.l = i10;
+        this.m = i11;
+        this.g = i6;
+        this.h = i7;
     }
 }

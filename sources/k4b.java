@@ -1,52 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class k4b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m4b b;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ k4b(m4b m4bVar, byte b) {
-        this.a = b;
-        this.b = m4bVar;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class k4b implements mkc {
+    public final /* synthetic */ x4b a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean[] d;
+    public final /* synthetic */ fkc e;
+    public final /* synthetic */ Context f;
+    public final /* synthetic */ nvb g;
+    public final /* synthetic */ TLRPC.ChatInvite h;
+    public final /* synthetic */ String i;
+
+    public /* synthetic */ k4b(x4b x4bVar, long j, int i, boolean[] zArr, fkc fkcVar, Context context, nvb nvbVar, TLRPC.ChatInvite chatInvite, String str) {
+        this.a = x4bVar;
+        this.b = j;
+        this.c = i;
+        this.d = zArr;
+        this.e = fkcVar;
+        this.f = context;
+        this.g = nvbVar;
+        this.h = chatInvite;
+        this.i = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        m4b m4bVar = this.b;
-        switch (b) {
-            case 0:
-                m4bVar.b();
-                break;
-            case 1:
-                m4bVar.a();
-                break;
-            default:
-                u31 u31Var = m4bVar.d;
-                o4b o4bVar = m4bVar.q;
-                k4b k4bVar = m4bVar.p;
-                e97 e97Var = m4bVar.b;
-                if (!m4bVar.l) {
-                    m4bVar.l = true;
-                    e97Var.f((int) m4bVar.k, m4bVar.c(), true);
-                    long j = o4bVar.g;
-                    int i = o4bVar.a;
-                    o4bVar.g = j + m4bVar.k;
-                    rt7.f(i).k(rt7.B3, new Object[0]);
-                    m4bVar.k = 0L;
-                    rt7.f(i).k(rt7.q1, Long.valueOf(e97.B0(e97Var.k)), Integer.valueOf(e97Var.f1()), e97Var.k.reactions);
-                }
-                if (!m4bVar.m) {
-                    m4bVar.m = true;
-                    m4bVar.f.b = 5000L;
-                    pl.r(k4bVar);
-                    pl.f3(k4bVar, 5000L);
-                    u31Var.k(true);
-                    u31Var.w = k4bVar;
-                }
-                m4bVar.e.b.setText(m4bVar.d());
-                break;
+    @Override // mkc
+    public final void a(Object obj) {
+        mkc mkcVar = (mkc) obj;
+        x4b x4bVar = this.a;
+        long j = x4bVar.f.amount;
+        long j2 = this.b;
+        boolean[] zArr = this.d;
+        fkc fkcVar = this.e;
+        TLRPC.ChatInvite chatInvite = this.h;
+        String str = this.i;
+        if (j >= j2) {
+            x4bVar.Z(str, chatInvite, new c3b(mkcVar, zArr, fkcVar));
+            return;
         }
+        boolean j5 = qh7.s1(this.c).j5();
+        Context context = this.f;
+        nvb nvbVar = this.g;
+        if (j5) {
+            boolean[] zArr2 = {false};
+            q6b q6bVar = new q6b(context, nvbVar, j2, 1, chatInvite.title, new lf7((Object) x4bVar, (Object) zArr2, (Object) str, (Object) chatInvite, (Object) zArr, (Object) fkcVar, (Object) mkcVar, (byte) 18), 0L);
+            q6bVar.setOnDismissListener(new qv0(x4bVar, mkcVar, zArr2, zArr, fkcVar, (byte) 2));
+            q6bVar.show();
+            return;
+        }
+        if (mkcVar != null) {
+            mkcVar.a(Boolean.FALSE);
+        }
+        if (!zArr[0]) {
+            fkcVar.a("cancelled", 0L);
+            zArr[0] = true;
+        }
+        x4b.d0(context, nvbVar);
     }
 }

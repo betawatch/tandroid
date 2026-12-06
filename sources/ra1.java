@@ -1,126 +1,142 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.ColorDrawable;
 import android.os.SystemClock;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ra1 extends FrameLayout {
-    public final ztc a;
-    public final ma1 b;
-    public final TextView c;
-    public final TextView d;
-    public final ImageView e;
-    public final pa1 f;
-    public TLRPC.User h;
-    public boolean n;
-    public long r;
+public final class ra1 extends View {
+    public final ImageReceiver a;
+    public final ImageReceiver b;
+    public final uc0 c;
+    public final kl0 d;
+    public final kl0 e;
+    public final Paint f;
+    public final Paint h;
+    public float n;
+    public float r;
+    public float s;
+    public boolean w;
+    public long x;
 
-    public ra1(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.n = false;
-        this.r = SystemClock.elapsedRealtime();
-        setBackgroundColor(-14999773);
-        ztc ztcVar = new ztc(launchActivity, false, true, false, false);
-        this.a = ztcVar;
-        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FIT;
-        ytc ytcVar = ztcVar.d;
-        ytcVar.setScalingType(scalingType);
-        ytcVar.setEnableHardwareScaler(true);
-        ytcVar.setRotateTextureWithScreen(true);
-        ztcVar.b0 = (byte) 1;
-        ytcVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
-        View view = ztcVar.h;
-        if (view != null) {
-            view.setVisibility(8);
-        }
-        addView(ztcVar, j0f.c(-1.0f, -1));
-        ma1 ma1Var = new ma1(launchActivity);
-        this.b = ma1Var;
-        addView(ma1Var, j0f.c(-1.0f, -1));
-        TextView textView = new TextView(launchActivity);
-        this.c = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 13.0f);
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(1);
-        textView.setShadowLayer(pl.M(2.0f), 0.0f, 0.0f, TLObject.FLAG_31);
-        addView(textView, j0f.d(-1, -2.0f, 81, 12.0f, 0.0f, 12.0f, 8.0f));
-        TextView textView2 = new TextView(launchActivity);
-        this.d = textView2;
-        textView2.setTextColor(-1275068417);
-        textView2.setTextSize(1, 11.0f);
-        textView2.setSingleLine();
-        textView2.setGravity(1);
-        textView2.setShadowLayer(pl.M(2.0f), 0.0f, 0.0f, TLObject.FLAG_31);
-        textView2.setVisibility(8);
-        addView(textView2, j0f.d(-1, -2.0f, 49, 32.0f, 8.0f, 32.0f, 0.0f));
-        pa1 pa1Var = new pa1(launchActivity);
-        this.f = pa1Var;
-        addView(pa1Var, j0f.c(-1.0f, -1));
-        pa1Var.a();
-        ImageView imageView = new ImageView(launchActivity);
-        this.e = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setColorFilter(-1);
-        imageView.setBackground(lvb.K(pl.M(28.0f), 1711276032));
-        addView(imageView, j0f.d(28, 28.0f, 51, 6.0f, 6.0f, 0.0f, 0.0f));
+    public ra1(Context context) {
+        super(context);
+        this.a = new ImageReceiver(this);
+        this.b = new ImageReceiver(this);
+        this.c = new uc0((nvb) null);
+        kl0 kl0Var = new kl0(9);
+        this.d = kl0Var;
+        kl0 kl0Var2 = new kl0(12);
+        this.e = kl0Var2;
+        Paint paint = new Paint(1);
+        this.f = paint;
+        Paint paint2 = new Paint();
+        this.h = paint2;
+        paint2.setColor(TLObject.FLAG_31);
+        paint.setColor(svb.x0(null, svb.fh, false));
+        kl0Var.a = 48.0f;
+        kl0Var.b = 58.999996f;
+        kl0Var2.a = 51.0f;
+        kl0Var2.b = 61.0f;
+        kl0Var.b();
+        kl0Var2.b();
     }
 
-    public static boolean a(VoIPService voIPService) {
-        return voIPService != null && voIPService.getRemoteVideoState() == 2;
-    }
-
-    public final void b() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance == null) {
-            return;
-        }
-        TLRPC.User user = sharedInstance.getUser();
-        TextView textView = this.c;
-        ma1 ma1Var = this.b;
-        if (user != null && user != this.h) {
-            this.h = user;
-            sharedInstance.getAccount();
-            ma1Var.a(user);
-            textView.setText(bjc.r(user));
-        }
-        boolean a = a(sharedInstance);
-        boolean z = true;
-        ztc ztcVar = this.a;
-        boolean z2 = a && !ztcVar.d.c.P && SystemClock.elapsedRealtime() - this.r < 1200;
-        if (!a || (!ztcVar.d.c.P && !z2)) {
-            z = false;
-        }
-        if (this.n != z) {
-            this.n = z;
-            ma1Var.setVisibility(z ? 8 : 0);
-            textView.setVisibility(z ? 8 : 0);
-        }
-        this.e.setImageResource(sharedInstance.isMicMute() ? R.drawable.msg_voice_muted : R.drawable.msg_voice_unmuted);
-        this.f.c();
-        int callState = sharedInstance.getCallState();
-        TextView textView2 = this.d;
-        if (callState == 5) {
-            textView2.setText(ag6.M0(2131742846, null));
-            textView2.setVisibility(0);
-        } else if (callState == 3) {
-            textView2.setVisibility(8);
+    public final void a(TLObject tLObject) {
+        sr5 sr5Var;
+        sr5 a;
+        uc0 uc0Var = this.c;
+        uc0Var.o(tLObject);
+        this.a.U(tLObject, uc0Var, null);
+        if (tLObject instanceof TLRPC.User) {
+            a = sr5.l(uic.t0, 1, (TLRPC.User) tLObject);
         } else {
-            textView2.setText(ag6.M0(2131743012, null));
-            textView2.setVisibility(0);
+            if (!(tLObject instanceof TLRPC.Chat)) {
+                sr5Var = null;
+                this.b.d0(sr5Var, "50_50_b", new ColorDrawable(svb.x0(null, svb.ih, false)), null, tLObject, 0);
+                invalidate();
+            }
+            a = sr5.a(1, (TLRPC.Chat) tLObject);
+        }
+        sr5Var = a;
+        this.b.d0(sr5Var, "50_50_b", new ColorDrawable(svb.x0(null, svb.ih, false)), null, tLObject, 0);
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.I();
+        this.b.I();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.K();
+        this.b.K();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int width = getWidth();
+        float f = width;
+        float height = getHeight();
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.i0(0.0f, 0.0f, f, height);
+        imageReceiver.h(canvas, null);
+        canvas.drawRect(0.0f, 0.0f, f, height, this.h);
+        long uptimeMillis = SystemClock.uptimeMillis();
+        long j = this.x;
+        long min = j == 0 ? 16L : Math.min(48L, uptimeMillis - j);
+        this.x = uptimeMillis;
+        float f2 = this.n;
+        float f3 = min;
+        this.n = (Math.min(1.0f, f3 / 120.0f) * (this.r - f2)) + f2;
+        float f4 = this.s;
+        this.s = (Math.min(1.0f, f3 / 200.0f) * ((this.w ? 1.0f : 0.0f) - f4)) + f4;
+        float min2 = Math.min(width, r7) * 0.42f;
+        float f5 = f / 2.0f;
+        float min3 = (height / 2.0f) - (Math.min(width, r7) * 0.04f);
+        if (this.s > 0.01f) {
+            float f6 = this.n;
+            kl0 kl0Var = this.e;
+            kl0Var.e(f6, 1.0f);
+            float f7 = this.n;
+            kl0 kl0Var2 = this.d;
+            kl0Var2.e(f7, 1.0f);
+            float f8 = (((this.n * 0.8f) + 1.0f) * min2) / 100.0f;
+            canvas.save();
+            canvas.translate(f5, min3);
+            canvas.scale(f8, f8);
+            int i = (int) (this.s * 76.0f);
+            Paint paint = this.f;
+            paint.setAlpha(i);
+            kl0Var.a(0.0f, 0.0f, canvas, paint);
+            paint.setAlpha((int) (this.s * 110.0f));
+            kl0Var2.a(0.0f, 0.0f, canvas, paint);
+            canvas.restore();
+        }
+        float f9 = (this.n * 0.2f * this.s) + 1.0f;
+        float f10 = min2 / 2.0f;
+        ImageReceiver imageReceiver2 = this.a;
+        imageReceiver2.q0((int) f10);
+        imageReceiver2.i0(f5 - f10, min3 - f10, min2, min2);
+        canvas.save();
+        canvas.scale(f9, f9, f5, min3);
+        imageReceiver2.h(canvas, null);
+        canvas.restore();
+        if (this.s > 0.01f || Math.abs(this.r - this.n) > 0.005f) {
+            invalidate();
+        } else {
+            this.x = 0L;
         }
     }
 }

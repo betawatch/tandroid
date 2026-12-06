@@ -1,36 +1,28 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class i4a implements Runnable {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class i4a extends ue9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p4a b;
-    public final /* synthetic */ TLRPC.EncryptedChat c;
+    public final /* synthetic */ el3 b;
 
-    public /* synthetic */ i4a(p4a p4aVar, TLRPC.EncryptedChat encryptedChat, byte b) {
+    public /* synthetic */ i4a(el3 el3Var, byte b) {
         this.a = b;
-        this.b = p4aVar;
-        this.c = encryptedChat;
+        this.b = el3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ue9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
         byte b = this.a;
-        TLRPC.EncryptedChat encryptedChat = this.c;
-        p4a p4aVar = this.b;
+        el3 el3Var = this.b;
         switch (b) {
             case 0:
-                p4aVar.getNotificationCenter().k(38, encryptedChat);
-                p4aVar.w(encryptedChat, null);
-                break;
-            case 1:
-                p4aVar.getNotificationCenter().k(38, encryptedChat);
-                p4aVar.w(encryptedChat, null);
+                el3Var.T();
                 break;
             default:
-                p4aVar.getNotificationCenter().k(38, encryptedChat);
+                el3Var.T();
                 break;
         }
     }

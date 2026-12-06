@@ -1,331 +1,442 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class qo6 {
-    public final oo3 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.Locale;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 
-    public qo6(dbd dbdVar, fbd fbdVar, yq8 yq8Var) {
-        this.a = new oo3((Object) dbdVar, (Object) fbdVar, (Object) yq8Var, (byte) 16);
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class qo6 extends FrameLayout {
+    public int E;
+    public float F;
+    public float G;
+    public boolean H;
+    public boolean I;
+    public boolean J;
+    public final n0c K;
+    public final /* synthetic */ to6 L;
+    public int a;
+    public final LinearLayout b;
+    public final TextView c;
+    public final TextView d;
+    public final LinearLayout e;
+    public final TextView f;
+    public final TextView h;
+    public TLRPC.TL_chatInviteExported n;
+    public int r;
+    public final Paint s;
+    public final Paint w;
+    public final RectF x;
+    public final ImageView y;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qo6(to6 to6Var, Context context) {
+        super(context);
+        this.L = to6Var;
+        this.s = new Paint(1);
+        Paint paint = new Paint(1);
+        this.w = paint;
+        this.x = new RectF();
+        this.F = 1.0f;
+        this.K = new n0c();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.b = linearLayout;
+        linearLayout.setOrientation(1);
+        addView(linearLayout, n0f.d(-1, -2.0f, 16, 64.0f, 0.0f, 30.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        int i = svb.G6;
+        qwb.X(textView, i, null);
+        textView.setLines(1);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        linearLayout.addView(textView, n0f.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 13.0f);
+        int i2 = svb.y6;
+        qwb.X(textView2, i2, null);
+        linearLayout.addView(textView2, n0f.k(0.0f, 4.33f, 0.0f, 0.0f, -1, -2));
+        ImageView imageView = new ImageView(context);
+        this.y = imageView;
+        imageView.setImageDrawable(context.getDrawable(R.drawable.ic_ab_other));
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        qwb.s(imageView, svb.Ji, null, PorterDuff.Mode.SRC_ATOP);
+        imageView.setOnClickListener(new bf5(this, (byte) 25));
+        int i3 = svb.i6;
+        kg0 f0 = svb.f0(svb.x0(null, i3, false), 1, -1);
+        mwb M = qwb.M(i3);
+        imageView.setBackground(f0);
+        qwb.j(imageView, f0, null, M, null);
+        addView(imageView, n0f.d(48, 48.0f, 21, 0.0f, 0.0f, 8.0f, 0.0f));
+        qwb.h(svb.d6, null, this);
+        setWillNotDraw(false);
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        this.e = linearLayout2;
+        linearLayout2.setOrientation(1);
+        TextView textView3 = new TextView(context);
+        this.f = textView3;
+        textView3.setTextSize(1, 16.0f);
+        qwb.X(textView3, i, null);
+        textView3.setLines(1);
+        textView3.setEllipsize(truncateAt);
+        textView3.setTypeface(ul.o());
+        textView3.setGravity(5);
+        linearLayout2.addView(textView3, n0f.r(-1, -2, 5));
+        TextView textView4 = new TextView(context);
+        this.h = textView4;
+        textView4.setTextSize(1, 13.0f);
+        qwb.X(textView4, i2, null);
+        textView4.setGravity(5);
+        linearLayout2.addView(textView4, n0f.t(-1, -2, 5, 0, 1, 0, 0));
+        addView(linearLayout2, n0f.d(-2, -2.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+        linearLayout2.setVisibility(8);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0109  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0112  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0116  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0127  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0139  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0142  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x014b  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0159  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0166  */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0182  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x0190  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x019a  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x01b2  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x01b9  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x01c0  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x01c8  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x01d5  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x01e1  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x01ed  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x01f5  */
+    public final int a(float f, int i) {
+        TLRPC.TL_chatInviteExported tL_chatInviteExported = this.n;
+        if (tL_chatInviteExported != null && tL_chatInviteExported.subscription_pricing != null) {
+            return svb.x0(null, svb.jk, false);
+        }
+        if (i == 3) {
+            return svb.x0(null, svb.ka, false);
+        }
+        if (i != 1) {
+            return i == 2 ? svb.x0(null, svb.oa, false) : i == 4 ? svb.x0(null, svb.V8, false) : svb.x0(null, svb.Di, false);
+        }
+        if (f > 0.5f) {
+            return qo2.f(1.0f - ((f - 0.5f) / 0.5f), svb.x0(null, svb.na, false), svb.x0(null, svb.oa, false));
+        }
+        return qo2.f(1.0f - (f / 0.5f), svb.x0(null, svb.oa, false), svb.x0(null, svb.ka, false));
+    }
+
+    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, int i) {
+        int i2;
+        String G;
+        int i3;
+        this.J = false;
+        TLRPC.TL_chatInviteExported tL_chatInviteExported2 = this.n;
+        if (tL_chatInviteExported2 == null || tL_chatInviteExported == null || !tL_chatInviteExported2.link.equals(tL_chatInviteExported.link)) {
+            this.a = -1;
+            this.F = 1.0f;
+        }
+        this.n = tL_chatInviteExported;
+        this.r = i;
+        if (tL_chatInviteExported == null) {
+            return;
+        }
+        int M = ul.M(30.0f);
+        TL_stars.TL_starsSubscriptionPricing tL_starsSubscriptionPricing = tL_chatInviteExported.subscription_pricing;
+        ImageView imageView = this.y;
+        LinearLayout linearLayout = this.e;
+        if (tL_starsSubscriptionPricing != null) {
+            linearLayout.setVisibility(0);
+            imageView.setVisibility(8);
+            SpannableStringBuilder b1 = c7b.b1(false, "⭐️ ".concat(fg6.E(tL_chatInviteExported.subscription_pricing.amount, ',')), 0.75f, null);
+            TextView textView = this.f;
+            textView.setText(b1);
+            int i4 = tL_chatInviteExported.subscription_pricing.period;
+            TextView textView2 = this.h;
+            if (i4 == 2592000) {
+                textView2.setText(fg6.M0(2131744655, null));
+            } else if (i4 == 300) {
+                textView2.setText("per 5 minutes");
+            } else if (i4 == 60) {
+                textView2.setText("each minute");
+            }
+            M = ul.M(28.0f) + ((int) Math.max(uk5.h(textView.getText(), textView.getPaint()), uk5.h(textView2.getText(), textView2.getPaint())));
+        } else {
+            linearLayout.setVisibility(8);
+            imageView.setVisibility(8);
+        }
+        ((ViewGroup.MarginLayoutParams) this.b.getLayoutParams()).rightMargin = M;
+        boolean isEmpty = TextUtils.isEmpty(tL_chatInviteExported.title);
+        to6 to6Var = this.L;
+        TextView textView3 = this.c;
+        if (!isEmpty) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(tL_chatInviteExported.title);
+            yx3.l(spannableStringBuilder, textView3.getPaint().getFontMetricsInt(), false);
+            textView3.setText(spannableStringBuilder);
+        } else if (tL_chatInviteExported.link.startsWith("https://t.me/+")) {
+            StringBuilder sb = new StringBuilder();
+            i2 = ((e) to6Var).currentAccount;
+            sb.append(qh7.s1(i2).P2);
+            sb.append("/");
+            sb.append(tL_chatInviteExported.link.substring(14));
+            textView3.setText(sb.toString());
+        } else {
+            boolean startsWith = tL_chatInviteExported.link.startsWith("https://t.me/joinchat/");
+            String str = tL_chatInviteExported.link;
+            if (startsWith) {
+                textView3.setText(str.substring(22));
+            } else {
+                boolean startsWith2 = str.startsWith("https://");
+                String str2 = tL_chatInviteExported.link;
+                if (startsWith2) {
+                    textView3.setText(str2.substring(8));
+                } else {
+                    textView3.setText(str2);
+                }
+            }
+        }
+        int i5 = tL_chatInviteExported.usage;
+        if (i5 == 0 && tL_chatInviteExported.usage_limit == 0 && tL_chatInviteExported.requested == 0) {
+            G = fg6.M0(tL_chatInviteExported.subscription_pricing != null ? 2131747864 : 2131747866, null);
+        } else {
+            int i6 = tL_chatInviteExported.usage_limit;
+            if (i6 > 0 && i5 == 0 && !tL_chatInviteExported.expired && !tL_chatInviteExported.revoked) {
+                G = fg6.G(i6, "CanJoin", new Object[0]);
+            } else if (i6 > 0 && tL_chatInviteExported.expired && tL_chatInviteExported.revoked) {
+                G = fg6.G(i5, "PeopleJoined", new Object[0]) + ", " + fg6.G(tL_chatInviteExported.usage_limit - tL_chatInviteExported.usage, "PeopleJoinedRemaining", new Object[0]);
+            } else {
+                G = i5 > 0 ? fg6.G(i5, "PeopleJoined", new Object[0]) : "";
+                if (tL_chatInviteExported.requested > 0) {
+                    if (tL_chatInviteExported.usage > 0) {
+                        G = G.concat(", ");
+                    }
+                    G = G.concat(fg6.G(tL_chatInviteExported.requested, "JoinRequests", new Object[0]));
+                }
+            }
+        }
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(G);
+        if (tL_chatInviteExported.permanent && !tL_chatInviteExported.revoked) {
+            ur3 ur3Var = new ur3();
+            ur3Var.b = ul.M(1.5f);
+            spannableStringBuilder2.append((CharSequence) "  .  ").setSpan(ur3Var, spannableStringBuilder2.length() - 3, spannableStringBuilder2.length() - 2, 0);
+            spannableStringBuilder2.append((CharSequence) fg6.M0(2131746996, null));
+        } else if (tL_chatInviteExported.expired || tL_chatInviteExported.revoked) {
+            if (tL_chatInviteExported.revoked && tL_chatInviteExported.usage == 0) {
+                String M0 = fg6.M0(tL_chatInviteExported.subscription_pricing != null ? 2131747864 : 2131747866, null);
+                spannableStringBuilder2.clear();
+                spannableStringBuilder2.append((CharSequence) M0);
+            }
+            ur3 ur3Var2 = new ur3();
+            ur3Var2.b = ul.M(1.5f);
+            spannableStringBuilder2.append((CharSequence) "  .  ").setSpan(ur3Var2, spannableStringBuilder2.length() - 3, spannableStringBuilder2.length() - 2, 0);
+            boolean z = tL_chatInviteExported.revoked;
+            if (z || (i3 = tL_chatInviteExported.usage_limit) <= 0 || tL_chatInviteExported.usage < i3) {
+                spannableStringBuilder2.append((CharSequence) fg6.M0(z ? 2131745687 : 2131750834, null));
+            } else {
+                spannableStringBuilder2.append((CharSequence) fg6.M0(2131748644, null));
+            }
+        } else if (tL_chatInviteExported.expire_date > 0) {
+            ur3 ur3Var3 = new ur3();
+            ur3Var3.b = ul.M(1.5f);
+            spannableStringBuilder2.append((CharSequence) "  .  ").setSpan(ur3Var3, spannableStringBuilder2.length() - 3, spannableStringBuilder2.length() - 2, 0);
+            long currentTimeMillis = (tL_chatInviteExported.expire_date * 1000) - ((to6Var.o0 * 1000) + System.currentTimeMillis());
+            if (currentTimeMillis < 0) {
+                currentTimeMillis = 0;
+            }
+            if (currentTimeMillis > 86400000) {
+                spannableStringBuilder2.append((CharSequence) fg6.G((int) (currentTimeMillis / 86400000), "DaysLeft", new Object[0]));
+            } else {
+                long j = currentTimeMillis / 1000;
+                int i7 = (int) (j % 60);
+                long j2 = j / 60;
+                Locale locale = Locale.ENGLISH;
+                spannableStringBuilder2.append((CharSequence) String.format(locale, "%02d", Integer.valueOf((int) (j2 / 60)))).append((CharSequence) String.format(locale, ":%02d", Integer.valueOf((int) (j2 % 60)))).append((CharSequence) String.format(locale, ":%02d", Integer.valueOf(i7)));
+                this.J = true;
+            }
+        }
+        if (tL_chatInviteExported.request_needed) {
+            ur3 ur3Var4 = new ur3();
+            ur3Var4.b = ul.M(1.5f);
+            spannableStringBuilder2.append((CharSequence) "  .  ").setSpan(ur3Var4, spannableStringBuilder2.length() - 3, spannableStringBuilder2.length() - 2, 0);
+            spannableStringBuilder2.append((CharSequence) fg6.M0(2131754194, null));
+        }
+        this.d.setText(spannableStringBuilder2);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x010b, code lost:
+    
+        if (r5.revoked == false) goto L60;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x01bf  */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x0229  */
+    /* JADX WARN: Removed duplicated region for block: B:69:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x01e0  */
+    @Override // android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static int a(oo3 oo3Var, Object obj, Object obj2) {
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
         int i;
-        int size;
-        int h;
-        fbd fbdVar;
-        int size2;
-        int h2;
-        dbd dbdVar = (dbd) oo3Var.b;
-        int i2 = vd4.c;
-        int i3 = 1;
-        int g = om2.g(1);
-        ebd ebdVar = hbd.d;
-        if (dbdVar == ebdVar) {
-            g <<= 1;
+        float f3;
+        float f4;
+        float f5;
+        TLRPC.TL_chatInviteExported tL_chatInviteExported;
+        boolean z;
+        int i2;
+        Canvas canvas2 = canvas;
+        if (this.n == null) {
+            return;
         }
-        switch (dbdVar.ordinal()) {
-            case 0:
-                ((Double) obj).getClass();
-                i = 8;
-                int i4 = i + g;
-                fbdVar = (fbd) oo3Var.c;
-                int g2 = om2.g(2);
-                if (fbdVar == ebdVar) {
-                    g2 <<= 1;
+        int M = ul.M(32.0f);
+        int measuredHeight = getMeasuredHeight() / 2;
+        TLRPC.TL_chatInviteExported tL_chatInviteExported2 = this.n;
+        boolean z2 = tL_chatInviteExported2.expired;
+        to6 to6Var = this.L;
+        if (z2 || tL_chatInviteExported2.revoked) {
+            f = 32.0f;
+            f2 = 1.0f;
+            i = tL_chatInviteExported2.revoked ? 4 : 3;
+            f3 = 0.0f;
+            f4 = 1.0f;
+        } else {
+            if (tL_chatInviteExported2.expire_date <= 0) {
+                f = 32.0f;
+                if (tL_chatInviteExported2.usage_limit > 0) {
+                    f4 = 1.0f;
+                    f2 = 1.0f;
+                } else {
+                    i = 0;
+                    f3 = 0.0f;
+                    f4 = 1.0f;
+                    f2 = 1.0f;
                 }
-                switch (fbdVar.ordinal()) {
-                    case 0:
-                        ((Double) obj2).getClass();
-                        i3 = 8;
-                        break;
-                    case 1:
-                        ((Float) obj2).getClass();
-                        i3 = 4;
-                        break;
-                    case 2:
-                        i3 = om2.i(((Long) obj2).longValue());
-                        break;
-                    case 3:
-                        i3 = om2.i(((Long) obj2).longValue());
-                        break;
-                    case 4:
-                        i3 = om2.i(((Integer) obj2).intValue());
-                        break;
-                    case 5:
-                        ((Long) obj2).getClass();
-                        i3 = 8;
-                        break;
-                    case 6:
-                        ((Integer) obj2).getClass();
-                        i3 = 4;
-                        break;
-                    case 7:
-                        ((Boolean) obj2).getClass();
-                        break;
-                    case 8:
-                        if (obj2 instanceof m61) {
-                            size2 = ((m61) obj2).size();
-                            h2 = om2.h(size2);
-                            i3 = h2 + size2;
-                            break;
-                        } else {
-                            i3 = om2.f((String) obj2);
-                        }
-                    case 9:
-                        i3 = ((by4) ((p3) obj2)).a(null);
-                        break;
-                    case 10:
-                        size2 = ((by4) ((p3) obj2)).a(null);
-                        h2 = om2.h(size2);
-                        i3 = h2 + size2;
-                        break;
-                    case 11:
-                        if (obj2 instanceof m61) {
-                            size2 = ((m61) obj2).size();
-                            h2 = om2.h(size2);
-                        } else {
-                            size2 = ((byte[]) obj2).length;
-                            h2 = om2.h(size2);
-                        }
-                        i3 = h2 + size2;
-                        break;
-                    case 12:
-                        i3 = om2.h(((Integer) obj2).intValue());
-                        break;
-                    case 13:
-                        i3 = om2.i(((Integer) obj2).intValue());
-                        break;
-                    case 14:
-                        ((Integer) obj2).getClass();
-                        i3 = 4;
-                        break;
-                    case 15:
-                        ((Long) obj2).getClass();
-                        i3 = 8;
-                        break;
-                    case 16:
-                        int intValue = ((Integer) obj2).intValue();
-                        i3 = om2.h((intValue << 1) ^ (intValue >> 31));
-                        break;
-                    case 17:
-                        long longValue = ((Long) obj2).longValue();
-                        i3 = om2.i((longValue << 1) ^ (longValue >> 63));
-                        break;
-                    default:
-                        ol4.i("There is no way to get here, but the compiler thinks otherwise.");
-                        break;
+            } else {
+                long currentTimeMillis = (to6Var.o0 * 1000) + System.currentTimeMillis();
+                TLRPC.TL_chatInviteExported tL_chatInviteExported3 = this.n;
+                f = 32.0f;
+                long j = tL_chatInviteExported3.expire_date * 1000;
+                int i3 = tL_chatInviteExported3.start_date;
+                if (i3 <= 0) {
+                    i3 = tL_chatInviteExported3.date;
                 }
-            case 1:
-                ((Float) obj).getClass();
-                i = 4;
-                int i42 = i + g;
-                fbdVar = (fbd) oo3Var.c;
-                int g22 = om2.g(2);
-                if (fbdVar == ebdVar) {
-                }
-                switch (fbdVar.ordinal()) {
-                }
-            case 2:
-                i = om2.i(((Long) obj).longValue());
-                int i422 = i + g;
-                fbdVar = (fbd) oo3Var.c;
-                int g222 = om2.g(2);
-                if (fbdVar == ebdVar) {
-                }
-                switch (fbdVar.ordinal()) {
-                }
-            case 3:
-                i = om2.i(((Long) obj).longValue());
-                int i4222 = i + g;
-                fbdVar = (fbd) oo3Var.c;
-                int g2222 = om2.g(2);
-                if (fbdVar == ebdVar) {
-                }
-                switch (fbdVar.ordinal()) {
-                }
-            case 4:
-                i = om2.i(((Integer) obj).intValue());
-                int i42222 = i + g;
-                fbdVar = (fbd) oo3Var.c;
-                int g22222 = om2.g(2);
-                if (fbdVar == ebdVar) {
-                }
-                switch (fbdVar.ordinal()) {
-                }
-            case 5:
-                ((Long) obj).getClass();
-                i = 8;
-                int i422222 = i + g;
-                fbdVar = (fbd) oo3Var.c;
-                int g222222 = om2.g(2);
-                if (fbdVar == ebdVar) {
-                }
-                switch (fbdVar.ordinal()) {
-                }
-            case 6:
-                ((Integer) obj).getClass();
-                i = 4;
-                int i4222222 = i + g;
-                fbdVar = (fbd) oo3Var.c;
-                int g2222222 = om2.g(2);
-                if (fbdVar == ebdVar) {
-                }
-                switch (fbdVar.ordinal()) {
-                }
-            case 7:
-                ((Boolean) obj).getClass();
+                f2 = 1.0f;
+                long j2 = i3 * 1000;
+                f4 = 1.0f - ((currentTimeMillis - j2) / (j - j2));
+                tL_chatInviteExported2 = tL_chatInviteExported3;
+            }
+            int i4 = tL_chatInviteExported2.usage_limit;
+            f3 = Math.min(f4, i4 > 0 ? (i4 - tL_chatInviteExported2.usage) / i4 : f2);
+            if (f3 <= 0.0f) {
+                this.n.expired = true;
+                ul.X3(to6Var.b);
+                i = 3;
+            } else {
                 i = 1;
-                int i42222222 = i + g;
-                fbdVar = (fbd) oo3Var.c;
-                int g22222222 = om2.g(2);
-                if (fbdVar == ebdVar) {
-                }
-                switch (fbdVar.ordinal()) {
-                }
-            case 8:
-                if (obj instanceof m61) {
-                    size = ((m61) obj).size();
-                    h = om2.h(size);
-                    i = size + h;
-                    int i422222222 = i + g;
-                    fbdVar = (fbd) oo3Var.c;
-                    int g222222222 = om2.g(2);
-                    if (fbdVar == ebdVar) {
-                    }
-                    switch (fbdVar.ordinal()) {
-                    }
-                } else {
-                    i = om2.f((String) obj);
-                    int i4222222222 = i + g;
-                    fbdVar = (fbd) oo3Var.c;
-                    int g2222222222 = om2.g(2);
-                    if (fbdVar == ebdVar) {
-                    }
-                    switch (fbdVar.ordinal()) {
-                    }
-                }
-            case 9:
-                i = ((by4) ((p3) obj)).a(null);
-                int i42222222222 = i + g;
-                fbdVar = (fbd) oo3Var.c;
-                int g22222222222 = om2.g(2);
-                if (fbdVar == ebdVar) {
-                }
-                switch (fbdVar.ordinal()) {
-                }
-            case 10:
-                size = ((by4) ((p3) obj)).a(null);
-                h = om2.h(size);
-                i = size + h;
-                int i422222222222 = i + g;
-                fbdVar = (fbd) oo3Var.c;
-                int g222222222222 = om2.g(2);
-                if (fbdVar == ebdVar) {
-                }
-                switch (fbdVar.ordinal()) {
-                }
-            case 11:
-                if (obj instanceof m61) {
-                    size = ((m61) obj).size();
-                    h = om2.h(size);
-                } else {
-                    size = ((byte[]) obj).length;
-                    h = om2.h(size);
-                }
-                i = size + h;
-                int i4222222222222 = i + g;
-                fbdVar = (fbd) oo3Var.c;
-                int g2222222222222 = om2.g(2);
-                if (fbdVar == ebdVar) {
-                }
-                switch (fbdVar.ordinal()) {
-                }
-            case 12:
-                i = om2.h(((Integer) obj).intValue());
-                int i42222222222222 = i + g;
-                fbdVar = (fbd) oo3Var.c;
-                int g22222222222222 = om2.g(2);
-                if (fbdVar == ebdVar) {
-                }
-                switch (fbdVar.ordinal()) {
-                }
-            case 13:
-                i = om2.i(((Integer) obj).intValue());
-                int i422222222222222 = i + g;
-                fbdVar = (fbd) oo3Var.c;
-                int g222222222222222 = om2.g(2);
-                if (fbdVar == ebdVar) {
-                }
-                switch (fbdVar.ordinal()) {
-                }
-            case 14:
-                ((Integer) obj).getClass();
-                i = 4;
-                int i4222222222222222 = i + g;
-                fbdVar = (fbd) oo3Var.c;
-                int g2222222222222222 = om2.g(2);
-                if (fbdVar == ebdVar) {
-                }
-                switch (fbdVar.ordinal()) {
-                }
-            case 15:
-                ((Long) obj).getClass();
-                i = 8;
-                int i42222222222222222 = i + g;
-                fbdVar = (fbd) oo3Var.c;
-                int g22222222222222222 = om2.g(2);
-                if (fbdVar == ebdVar) {
-                }
-                switch (fbdVar.ordinal()) {
-                }
-            case 16:
-                int intValue2 = ((Integer) obj).intValue();
-                i = om2.h((intValue2 << 1) ^ (intValue2 >> 31));
-                int i422222222222222222 = i + g;
-                fbdVar = (fbd) oo3Var.c;
-                int g222222222222222222 = om2.g(2);
-                if (fbdVar == ebdVar) {
-                }
-                switch (fbdVar.ordinal()) {
-                }
-            case 17:
-                long longValue2 = ((Long) obj).longValue();
-                i = om2.i((longValue2 << 1) ^ (longValue2 >> 63));
-                int i4222222222222222222 = i + g;
-                fbdVar = (fbd) oo3Var.c;
-                int g2222222222222222222 = om2.g(2);
-                if (fbdVar == ebdVar) {
-                }
-                switch (fbdVar.ordinal()) {
-                }
-            default:
-                ol4.i("There is no way to get here, but the compiler thinks otherwise.");
-                break;
+            }
         }
-        return 0;
+        int i5 = this.a;
+        if (i != i5 && i5 >= 0) {
+            this.E = i5;
+            this.F = 0.0f;
+            if ((i5 != 2 && i5 != 1) || i == 2 || i == 1) {
+                this.H = false;
+            } else {
+                this.H = true;
+            }
+        }
+        this.a = i;
+        float f6 = this.F;
+        if (f6 != f2) {
+            float f7 = f6 + 0.064f;
+            this.F = f7;
+            if (f7 >= f2) {
+                f5 = f2;
+                this.F = f5;
+                this.H = false;
+            } else {
+                f5 = f2;
+                invalidate();
+            }
+        } else {
+            f5 = f2;
+        }
+        int f8 = this.F != f5 ? qo2.f(this.F, a(f3, this.E), a(f3, i)) : a(f3, i);
+        Paint paint = this.s;
+        paint.setColor(f8);
+        canvas2.drawCircle(M, measuredHeight, ul.M(f) / 2.0f, paint);
+        if (!this.H) {
+            TLRPC.TL_chatInviteExported tL_chatInviteExported4 = this.n;
+            if (!tL_chatInviteExported4.expired) {
+                if (tL_chatInviteExported4.expire_date > 0) {
+                }
+            }
+            tL_chatInviteExported = this.n;
+            if (tL_chatInviteExported.subscription_pricing == null) {
+                to6Var.b0.setBounds(M - ul.M(12.0f), measuredHeight - ul.M(12.0f), ul.M(12.0f) + M, ul.M(12.0f) + measuredHeight);
+                to6Var.b0.draw(canvas2);
+            } else if (tL_chatInviteExported.revoked) {
+                to6Var.a0.setBounds(M - ul.M(12.0f), measuredHeight - ul.M(12.0f), ul.M(12.0f) + M, ul.M(12.0f) + measuredHeight);
+                to6Var.a0.draw(canvas2);
+            } else {
+                to6Var.Z.setBounds(M - ul.M(12.0f), measuredHeight - ul.M(12.0f), ul.M(12.0f) + M, ul.M(12.0f) + measuredHeight);
+                to6Var.Z.draw(canvas2);
+            }
+            if (this.I) {
+                return;
+            }
+            canvas2.drawLine(ul.M(70.0f), getMeasuredHeight() - 1, ul.M(23.0f) + getMeasuredWidth(), getMeasuredHeight(), svb.j0);
+            return;
+        }
+        f4 = this.G;
+        float f9 = f4;
+        Paint paint2 = this.w;
+        paint2.setColor(f8);
+        float M2 = M - ul.M(20.0f);
+        float M3 = measuredHeight - ul.M(20.0f);
+        float M4 = ul.M(20.0f) + M;
+        float M5 = ul.M(20.0f) + measuredHeight;
+        RectF rectF = this.x;
+        rectF.set(M2, M3, M4, M5);
+        if (this.F == 1.0f || (((i2 = this.E) == 2 || i2 == 1) && !this.H)) {
+            float f10 = (-f9) * 360.0f;
+            canvas.drawArc(rectF, -90.0f, f10, false, paint2);
+            this.K.a(f10, 1.0f, canvas, paint2, rectF);
+            canvas2 = canvas;
+        } else {
+            canvas2.save();
+            boolean z3 = this.H;
+            float f11 = this.F;
+            if (z3) {
+                f11 = 1.0f - f11;
+            }
+            float f12 = (float) ((0.3f * r10) + 0.7d);
+            canvas2.scale(f12, f12, rectF.centerX(), rectF.centerY());
+            float f13 = (-f9) * 360.0f;
+            canvas2.drawArc(rectF, -90.0f, f13, false, paint2);
+            this.K.a(f13, f11, canvas, paint2, rectF);
+            canvas.restore();
+            canvas2 = canvas;
+        }
+        z = ((e) to6Var).isPaused;
+        if (!z) {
+            invalidate();
+        }
+        this.G = f9;
+        tL_chatInviteExported = this.n;
+        if (tL_chatInviteExported.subscription_pricing == null) {
+        }
+        if (this.I) {
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(60.0f), TLObject.FLAG_30));
+        this.w.setStrokeWidth(ul.M(2.0f));
     }
 }

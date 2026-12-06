@@ -1,123 +1,63 @@
 // default package
 
-import android.graphics.drawable.BitmapDrawable;
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class qgb extends ka {
-    public byte c;
-    public BitmapDrawable d;
-    public CharSequence e;
-    public CharSequence f;
-    public TLRPC.User g;
-    public TLRPC.Chat h;
-    public byte i;
-    public int j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public int o;
-    public int p;
-    public byte q;
+public final class qgb extends kqc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ ohb c;
 
-    public qgb(int i, boolean z) {
-        super(i, z);
-        this.p = -1;
+    public /* synthetic */ qgb(ohb ohbVar, Context context, byte b) {
+        this.a = b;
+        this.c = ohbVar;
+        this.b = context;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static qgb b(String str, CharSequence charSequence, int i) {
-        qgb qgbVar = new qgb(9, false);
-        qgbVar.e = str;
-        qgbVar.f = charSequence;
-        qgbVar.q = i;
-        return qgbVar;
+    @Override // kqc
+    public final void b(View view, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                ((jhb) view).b(i2);
+                break;
+            default:
+                ((jhb) view).b(i2);
+                break;
+        }
     }
 
-    public static qgb c() {
-        return new qgb(0, false);
+    @Override // kqc
+    public final View d(int i) {
+        byte b = this.a;
+        Context context = this.b;
+        ohb ohbVar = this.c;
+        switch (b) {
+        }
+        return new jhb(ohbVar, context);
     }
 
-    public static qgb d() {
-        qgb qgbVar = new qgb(-1, false);
-        qgbVar.o = -1;
-        return qgbVar;
+    @Override // kqc
+    public final int e() {
+        switch (this.a) {
+            case 0:
+                return 2;
+            default:
+                return 1;
+        }
     }
 
-    public static qgb e() {
-        return new qgb(1, false);
-    }
-
-    public static qgb f() {
-        return new qgb(2, false);
-    }
-
-    public static qgb g(CharSequence charSequence) {
-        qgb qgbVar = new qgb(6, false);
-        qgbVar.e = charSequence;
-        return qgbVar;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static qgb h(int i, int i2, boolean z) {
-        qgb qgbVar = new qgb(3, false);
-        qgbVar.i = i;
-        qgbVar.k = z;
-        qgbVar.j = i2;
-        return qgbVar;
-    }
-
-    public static qgb i(TLRPC.User user, boolean z, boolean z2) {
-        qgb qgbVar = new qgb(3, true);
-        qgbVar.g = user;
-        qgbVar.k = z;
-        qgbVar.l = z2;
-        return qgbVar;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // kqc
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+                if (i == 0) {
+                    return 0;
+                }
+                return this.c.C1;
+            default:
+                return 5;
         }
-        if (obj == null || qgb.class != obj.getClass()) {
-            return false;
-        }
-        qgb qgbVar = (qgb) obj;
-        int i = this.a;
-        if (i != qgbVar.a) {
-            return false;
-        }
-        if (i == -1 && (this.o != qgbVar.o || this.p != qgbVar.p)) {
-            return false;
-        }
-        if (i == 3 && (this.g != qgbVar.g || this.h != qgbVar.h || this.i != qgbVar.i || this.j != qgbVar.j || this.k != qgbVar.k || this.m != qgbVar.m || this.n != qgbVar.n)) {
-            return false;
-        }
-        if (i == 0 && this.c != qgbVar.c) {
-            return false;
-        }
-        if (i == 2 && !TextUtils.equals(this.e, qgbVar.e)) {
-            return false;
-        }
-        if (this.a == 8 && !TextUtils.equals(this.e, qgbVar.e)) {
-            return false;
-        }
-        int i2 = this.a;
-        if ((i2 == 4 || i2 == 11) && !(TextUtils.equals(this.e, qgbVar.e) && TextUtils.equals(this.f, qgbVar.f))) {
-            return false;
-        }
-        if (this.a == 6 && (!TextUtils.equals(this.e, qgbVar.e) || this.c != qgbVar.c)) {
-            return false;
-        }
-        if (this.a == 7 && (this.c != qgbVar.c || !TextUtils.equals(this.e, qgbVar.e) || this.k != qgbVar.k)) {
-            return false;
-        }
-        if (this.a != 9 || (this.q == qgbVar.q && this.d == qgbVar.d && TextUtils.equals(this.e, qgbVar.e) && TextUtils.equals(this.f, qgbVar.f))) {
-            return this.a != 10 || this.q == qgbVar.q;
-        }
-        return false;
     }
 }

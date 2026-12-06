@@ -1,94 +1,122 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Color;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ho2 extends FrameLayout {
-    public final TextView a;
-    public final eo2 b;
-    public final EditTextBoldCursor c;
-    public byte d;
-    public boolean e;
-    public final /* synthetic */ ko2 f;
+public final class ho2 extends kqc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ho2(ko2 ko2Var, Context context) {
-        super(context);
-        this.f = ko2Var;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextColor(-1711276033);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(pl.o());
-        addView(textView, j0f.d(-2, -2.0f, 3, 8.0f, 0.0f, 8.0f, 0.0f));
-        eo2 eo2Var = new eo2(ko2Var, context);
-        this.b = eo2Var;
-        addView(eo2Var, j0f.d(-1, -1.0f, 3, 0.0f, 16.0f, 78.0f, 0.0f));
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        this.c = editTextBoldCursor;
-        editTextBoldCursor.setTextSize(1, 16.0f);
-        editTextBoldCursor.setBackground(lvb.b0(pl.M(10.0f), 436207615));
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setTextColor(-1);
-        editTextBoldCursor.setGravity(17);
-        editTextBoldCursor.setSingleLine();
-        editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setImeActionLabel(ag6.M0(2131751311, null), 6);
-        byte b = 2;
-        editTextBoldCursor.setInputType(2);
-        editTextBoldCursor.setTypeface(pl.o());
-        editTextBoldCursor.addTextChangedListener(new qz(this));
-        editTextBoldCursor.setOnFocusChangeListener(new st0(this, b));
-        editTextBoldCursor.setOnEditorActionListener(new uh(b));
-        addView(editTextBoldCursor, j0f.e(72, 36, 85));
+    public /* synthetic */ ho2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a(int i) {
-        this.d = i;
-        this.b.c = i;
-        TextView textView = this.a;
-        if (i == 0) {
-            textView.setText(ag6.M0(2131747338, null).toUpperCase());
-        } else if (i == 1) {
-            textView.setText(ag6.M0(2131747340, null).toUpperCase());
-        } else if (i == 2) {
-            textView.setText(ag6.M0(2131747341, null).toUpperCase());
+    @Override // kqc
+    public final void b(View view, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                ((qq2) view).getClass();
+                break;
+            case 2:
+                bb3 bb3Var = (bb3) view;
+                bb3Var.h3 = i;
+                bb3Var.o3.clear();
+                bb3Var.v3 = bb3Var.G1(6) + bb3Var.I1(6) <= 0;
+                bb3Var.J1();
+                bb3Var.K1(false);
+                bb3Var.z0(0);
+                break;
         }
-        b();
     }
 
-    public final void b() {
-        this.e = true;
-        eo2 eo2Var = this.b;
-        eo2Var.d = mo2.o(eo2Var.e.l1, rt7.d4);
-        eo2Var.a();
-        eo2Var.invalidate();
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        int selectionStart = editTextBoldCursor.getSelectionStart();
-        int selectionEnd = editTextBoldCursor.getSelectionEnd();
-        byte b = this.d;
-        ko2 ko2Var = this.f;
-        if (b == 0) {
-            editTextBoldCursor.setText(String.valueOf(Color.red(ko2Var.l1)));
-        } else if (b == 1) {
-            editTextBoldCursor.setText(String.valueOf(Color.green(ko2Var.l1)));
-        } else if (b == 2) {
-            editTextBoldCursor.setText(String.valueOf(Color.blue(ko2Var.l1)));
+    @Override // kqc
+    public final View d(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                mi2 mi2Var = (mi2) obj;
+                return i != 1 ? i != 2 ? (ko2) mi2Var.b : (no2) mi2Var.d : (jo2) mi2Var.c;
+            case 1:
+                sq2 sq2Var = (sq2) obj;
+                return i == 2 ? sq2Var.s1 : i == 0 ? sq2Var.q1 : sq2Var.r1;
+            case 2:
+                eb3 eb3Var = (eb3) obj;
+                bb3 bb3Var = new bb3(eb3Var, eb3Var.getParentActivity());
+                eb3Var.e.add(bb3Var);
+                return bb3Var;
+            case 3:
+                return (View) ((mp7) obj).i1.get(i);
+            default:
+                wa8 wa8Var = (wa8) obj;
+                if (i == 1) {
+                    return wa8Var.h;
+                }
+                if (i == 0) {
+                    return wa8Var.n;
+                }
+                return null;
         }
-        editTextBoldCursor.setSelection(selectionStart, selectionEnd);
-        this.e = false;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(52.0f), TLObject.FLAG_30));
+    @Override // kqc
+    public final int e() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return 3;
+            case 1:
+                return ((sq2) obj).D1 ? 1 : 3;
+            case 2:
+                return 4;
+            case 3:
+                return ((mp7) obj).i1.size();
+            default:
+                return 2;
+        }
+    }
+
+    @Override // kqc
+    public final CharSequence g(int i) {
+        switch (this.a) {
+            case 0:
+                return i != 1 ? i != 2 ? fg6.M0(2131747344, null).toUpperCase() : fg6.M0(2131747343, null).toUpperCase() : fg6.M0(2131747338, null).toUpperCase();
+            case 1:
+            default:
+                return super.g(i);
+            case 2:
+                return i != 0 ? i != 1 ? i != 2 ? i != 3 ? "" : fg6.M0(2131748039, null) : fg6.M0(2131748037, null) : fg6.M0(2131748040, null) : fg6.M0(2131748041, null);
+        }
+    }
+
+    @Override // kqc
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+                return i;
+            case 1:
+                if (((sq2) this.b).D1 || i == 2) {
+                    return 2;
+                }
+                return i == 0 ? 0 : 1;
+            case 2:
+            default:
+                return super.h(i);
+            case 3:
+            case 4:
+                return i;
+        }
+    }
+
+    private final void i(View view, int i, int i2) {
+    }
+
+    private final void j(View view, int i, int i2) {
+    }
+
+    private final void k(View view, int i, int i2) {
     }
 }

@@ -1,183 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class eb9 extends e implements nt7 {
-    public td9 a;
-    public ab9 b;
-    public boolean c;
-    public int d;
-    public int e;
-    public int f;
-    public ofa h;
-    public cb9 n;
+public final class eb9 extends ImageReceiver {
+    public final /* synthetic */ byte K1;
 
-    public eb9() {
-        super(null);
-        this.d = -1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ eb9(View view, byte b) {
+        super(view);
+        this.K1 = b;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setTitle(ag6.M0(2131746061, null));
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new ku8(this, (byte) 7));
-        FrameLayout frameLayout = new FrameLayout(context);
-        td9 td9Var = new td9(context, null);
-        this.a = td9Var;
-        td9Var.x1();
-        this.a.setSectionsDrawBackground(true);
-        ((yd3) this.a.getItemAnimator()).m = false;
-        this.a.setLayoutManager(new g96());
-        td9 td9Var2 = this.a;
-        ab9 ab9Var = new ab9(this, context);
-        this.b = ab9Var;
-        td9Var2.setAdapter(ab9Var);
-        this.a.setOnItemClickListener(new la9(this, (byte) 1));
-        frameLayout.addView(this.a, j0f.c(-1.0f, -1));
-        this.fragmentView = frameLayout;
-        this.b.f();
-        h0();
-        return frameLayout;
-    }
-
-    @Override // nt7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i2 == this.currentAccount) {
-            if (i == rt7.a5) {
-                this.b.f();
-            } else if (i == rt7.k5) {
-                h0();
-                this.b.f();
-            }
-        }
-    }
-
-    public final void g0(View view) {
-        int i;
-        int i2;
-        if (view instanceof vb0) {
-            vb0 vb0Var = (vb0) view;
-            if (vb0Var.n && !getUserConfig().p()) {
-                showDialog(new mr8((e) this, 4, true));
-                return;
-            } else {
-                sw6.d0(this.currentAccount).d2(vb0Var.f.reaction);
-                this.a.getAdapter().m(0, this.a.getAdapter().b());
-                return;
-            }
-        }
-        if (view instanceof db9) {
-            db9 db9Var = (db9) view;
-            if (this.n == null) {
-                w7a[] w7aVarArr = new w7a[1];
-                cm cmVar = db9Var.a;
-                if (cmVar != null) {
-                    cmVar.f();
-                    db9Var.b();
-                    Rect rect = pl.Q;
-                    rect.set(cmVar.getBounds());
-                    i2 = (-(db9Var.getHeight() - rect.centerY())) - pl.M(16.0f);
-                    float M = pl.M(324.0f);
-                    i = rect.centerX() - ((pl.q.x - pl.M(12.0f)) - ((int) Math.min(M, r4.x * 0.95f)));
-                } else {
-                    i = 0;
-                    i2 = 0;
+    @Override // org.telegram.messenger.ImageReceiver
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        switch (this.K1) {
+            case 0:
+                if (drawable instanceof d99) {
+                    ((d99) drawable).J(0, false, true);
                 }
-                bb9 bb9Var = new bb9(this, this, getParentActivity(), Integer.valueOf(i), db9Var, w7aVarArr);
-                String S = getMediaDataController().S();
-                if (S != null && S.startsWith("animated_")) {
-                    try {
-                        bb9Var.setSelected(Long.valueOf(Long.parseLong(S.substring(9))));
-                    } catch (Exception unused) {
-                    }
+                return super.h0(drawable, str, i, z, i2);
+            default:
+                boolean h0 = super.h0(drawable, str, i, z, i2);
+                if (h0 && (drawable instanceof d99)) {
+                    d99 d99Var = (d99) drawable;
+                    d99Var.J(0, false, true);
+                    d99Var.stop();
                 }
-                ArrayList arrayList = getMediaDataController().h;
-                ArrayList arrayList2 = new ArrayList(20);
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    nb9 nb9Var = new nb9();
-                    nb9Var.f = ((TLRPC.TL_availableReaction) arrayList.get(i3)).reaction;
-                    arrayList2.add(nb9Var);
-                }
-                bb9Var.setRecentReactions(arrayList2);
-                bb9Var.setSaveState(3);
-                bb9Var.y(cmVar, db9Var);
-                cb9 cb9Var = new cb9(this, bb9Var);
-                this.n = cb9Var;
-                w7aVarArr[0] = cb9Var;
-                cb9Var.showAsDropDown(db9Var, 0, i2, 53);
-                w7aVarArr[0].a();
-            }
+                return h0;
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final td9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        return m7f.a(new s10(this, (byte) 16), lvb.d6, lvb.G6, lvb.z6, lvb.i6, lvb.a7, lvb.B6, lvb.p7, lvb.f6, lvb.g6, lvb.O6, lvb.P6, lvb.Q6, lvb.R6);
-    }
-
-    public final void h0() {
-        this.f = 2;
-        this.c = true;
-        if (!nic.h(this.currentAccount).p()) {
-            this.e = -1;
-            this.d = this.f;
-        } else {
-            this.d = -1;
-            int i = this.f;
-            this.f = i + 1;
-            this.e = i;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        ofa ofaVar = this.h;
-        if (ofaVar != null) {
-            ofaVar.a();
-            this.h = null;
-        }
-        rt7 notificationCenter = getNotificationCenter();
-        notificationCenter.getClass();
-        ofa ofaVar2 = new ofa(notificationCenter, this);
-        ofaVar2.b(rt7.a5);
-        ofaVar2.b(rt7.k5);
-        this.h = ofaVar2;
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        ofa ofaVar = this.h;
-        if (ofaVar != null) {
-            ofaVar.a();
-            this.h = null;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

@@ -1,14 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public abstract class brd {
-    public static final ab4 a;
-    public static final ab4[] b;
+import java.util.AbstractMap;
 
-    static {
-        ab4 ab4Var = new ab4("moduleinstall", 7L);
-        a = ab4Var;
-        b = new ab4[]{ab4Var};
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class brd extends gnd {
+    public final /* synthetic */ hrd h;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public brd(hrd hrdVar) {
+        super((byte) 0);
+        this.h = hrdVar;
+    }
+
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        hrd hrdVar = this.h;
+        dgf.a(i, hrdVar.r ? 1 : 0);
+        Object[] objArr = hrdVar.n;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

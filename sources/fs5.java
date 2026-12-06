@@ -1,56 +1,40 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class fs5 implements gc6 {
-    public static final fs5 b = new fs5(null);
-    public static final q66 c = new q66(fs5.class, (byte) 0);
-    public final Object a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class fs5 extends qj8 {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ is5 b;
 
-    public fs5(Object obj) {
-        this.a = obj;
+    public fs5(is5 is5Var, ArrayList arrayList) {
+        this.b = is5Var;
+        this.a = arrayList;
     }
 
-    @Override // gc6
-    public final void b(Runnable runnable, Executor executor) {
-        try {
-            executor.execute(runnable);
-        } catch (Exception e) {
-            c.a().log(Level.SEVERE, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
+    @Override // qj8, wj8
+    public final void L(int i, lmc lmcVar, boolean z, int i2, int i3, boolean z2) {
+        this.b.s((ct6) this.a.get(0));
+    }
+
+    @Override // qj8, wj8
+    public final xj8 M(k97 k97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        hs5 hs5Var = this.b.b;
+        if (hs5Var == null) {
+            return null;
         }
+        return hs5Var.getCloseIntoObject();
     }
 
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
+    @Override // qj8, wj8
+    public final boolean T() {
         return false;
     }
 
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        timeUnit.getClass();
-        return this.a;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
+    @Override // qj8, wj8
+    public final boolean y() {
         return false;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return true;
-    }
-
-    public final String toString() {
-        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.a;
     }
 }

@@ -1,78 +1,60 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.Choreographer;
-import org.telegram.utils.twidget.z;
-import org.webrtc.RenderSynchronizer;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ku4 implements Choreographer.FrameCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class ku4 implements c6a {
+    public final SparseArray a;
+    public final SparseArray b;
+    public final long c;
+    public final long d;
+    public final int e;
 
-    public /* synthetic */ ku4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ku4(SparseArray sparseArray, SparseArray sparseArray2, long j, long j2, int i) {
+        this.a = sparseArray;
+        this.b = sparseArray2;
+        this.c = j;
+        this.d = j2;
+        this.e = i;
     }
 
-    @Override // android.view.Choreographer.FrameCallback
-    public final void doFrame(long j) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                nu4 nu4Var = (nu4) obj;
-                if (nu4Var.G.get()) {
-                    long j2 = nu4Var.b;
-                    if (j2 == 0) {
-                        nu4Var.b = j;
-                    } else {
-                        long j3 = j - j2;
-                        int i = nu4Var.a;
-                        if (j3 >= 1000000000) {
-                            nu4Var.c = i;
-                            nu4Var.f = nu4Var.e.getAndSet(0);
-                            nu4Var.a = 0;
-                            nu4Var.b = j;
-                        } else {
-                            nu4Var.a = i + 1;
-                        }
-                    }
-                    Choreographer.getInstance().postFrameCallback(nu4Var.d);
-                    break;
-                }
-                break;
-            case 1:
-                uo6 uo6Var = (uo6) obj;
-                uo6Var.j = false;
-                uo6Var.e();
-                break;
-            case 2:
-                ((Runnable) obj).run();
-                break;
-            case 3:
-                ((RenderSynchronizer) obj).onDisplayRefreshCycleBegin(j);
-                break;
-            default:
-                z zVar = (z) obj;
-                zVar.J = false;
-                long j4 = zVar.v;
-                if (!zVar.A && j4 != 0 && zVar.o.compareAndSet(false, true)) {
-                    boolean z = zVar.L && (zVar.r.getAndSet(false) || zVar.q.get());
-                    boolean z2 = zVar.L && zVar.p.getAndSet(false);
-                    if (z2) {
-                        zVar.c0 = j;
-                    }
-                    zVar.Z = SystemClock.uptimeMillis();
-                    if (!zVar.a0) {
-                        zVar.a0 = true;
-                        zVar.a.postDelayed(zVar.b0, 5000L);
-                    }
-                    zVar.c.j(j4, (j - zVar.m) / 1000000.0f, z2, z, zVar.n.getAndSet(false));
-                    break;
-                }
-                break;
+    @Override // c6a
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // c6a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // c6a
+    public final b6a f(long j) {
+        SparseArray sparseArray = this.a;
+        int i = this.e;
+        long[] jArr = (long[]) sparseArray.get(i);
+        SparseArray sparseArray2 = this.b;
+        long[] jArr2 = (long[]) sparseArray2.get(i);
+        if (jArr == null || jArr2 == null) {
+            jArr = (long[]) sparseArray.get(i);
+            jArr2 = (long[]) sparseArray2.get(i);
+            if (jArr == null || jArr2 == null) {
+                jArr = (long[]) sparseArray.valueAt(0);
+                jArr2 = (long[]) sparseArray2.valueAt(0);
+            }
         }
+        if (jArr.length == 0 || j < jArr[0]) {
+            e6a e6aVar = new e6a(0L, this.d);
+            return new b6a(e6aVar, e6aVar);
+        }
+        int f = dkc.f(jArr, j, true);
+        e6a e6aVar2 = new e6a(jArr[f], jArr2[f]);
+        return new b6a(e6aVar2, e6aVar2);
+    }
+
+    @Override // c6a
+    public final long h() {
+        return this.c;
     }
 }

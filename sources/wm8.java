@@ -1,28 +1,146 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.os.Bundle;
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class wm8 {
-    public static final String a;
-    public static final String b;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final Object a;
+    public final int b;
+    public final tx6 c;
+    public final Object d;
+    public final int e;
+    public final long f;
+    public final long g;
+    public final int h;
+    public final int i;
 
     static {
-        String str = wjc.a;
-        a = "0";
-        b = "1";
+        String str = dkc.a;
+        j = "0";
+        k = "1";
+        l = "2";
+        m = "3";
+        n = "4";
+        o = "5";
+        p = "6";
+    }
+
+    public wm8(Object obj, int i, tx6 tx6Var, Object obj2, int i2, long j2, long j3, int i3, int i4) {
+        u4f.f(i >= 0);
+        u4f.f(i2 >= 0);
+        this.a = obj;
+        this.b = i;
+        this.c = tx6Var;
+        this.d = obj2;
+        this.e = i2;
+        this.f = j2;
+        this.g = j3;
+        this.h = i3;
+        this.i = i4;
+    }
+
+    public final boolean a(wm8 wm8Var) {
+        return this.b == wm8Var.b && this.e == wm8Var.e && this.f == wm8Var.f && this.g == wm8Var.g && this.h == wm8Var.h && this.i == wm8Var.i && Objects.equals(this.c, wm8Var.c);
+    }
+
+    public final wm8 b(boolean z, boolean z2) {
+        long j2;
+        long j3;
+        int i;
+        int i2;
+        if (z && z2) {
+            return this;
+        }
+        int i3 = z2 ? this.b : 0;
+        tx6 tx6Var = z ? this.c : null;
+        int i4 = z2 ? this.e : 0;
+        if (z) {
+            long j4 = this.f;
+            long j5 = this.g;
+            i = this.h;
+            i2 = this.i;
+            j3 = j5;
+            j2 = j4;
+        } else {
+            j2 = 0;
+            j3 = 0;
+            i = -1;
+            i2 = -1;
+        }
+        return new wm8(this.a, i3, tx6Var, this.d, i4, j2, j3, i, i2);
+    }
+
+    public final Bundle c(int i) {
+        Bundle bundle = new Bundle();
+        int i2 = this.b;
+        if (i < 3 || i2 != 0) {
+            bundle.putInt(j, i2);
+        }
+        tx6 tx6Var = this.c;
+        if (tx6Var != null) {
+            bundle.putBundle(k, tx6Var.b(i, false));
+        }
+        int i3 = this.e;
+        if (i < 3 || i3 != 0) {
+            bundle.putInt(l, i3);
+        }
+        long j2 = this.f;
+        if (i < 3 || j2 != 0) {
+            bundle.putLong(m, j2);
+        }
+        long j3 = this.g;
+        if (i < 3 || j3 != 0) {
+            bundle.putLong(n, j3);
+        }
+        int i4 = this.h;
+        if (i4 != -1) {
+            bundle.putInt(o, i4);
+        }
+        int i5 = this.i;
+        if (i5 != -1) {
+            bundle.putInt(p, i5);
+        }
+        return bundle;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj instanceof wm8) {
-            throw null;
+        if (obj != null && wm8.class == obj.getClass()) {
+            wm8 wm8Var = (wm8) obj;
+            if (a(wm8Var) && Objects.equals(this.a, wm8Var.a) && Objects.equals(this.d, wm8Var.d)) {
+                return true;
+            }
         }
         return false;
     }
 
     public final int hashCode() {
-        throw null;
+        return Objects.hash(this.a, Integer.valueOf(this.b), this.c, this.d, Integer.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), Integer.valueOf(this.h), Integer.valueOf(this.i));
+    }
+
+    public final String toString() {
+        String str = "mediaItem=" + this.b + ", period=" + this.e + ", pos=" + this.f;
+        int i = this.h;
+        if (i == -1) {
+            return str;
+        }
+        StringBuilder l2 = f10.l(str, ", contentPos=");
+        l2.append(this.g);
+        l2.append(", adGroup=");
+        l2.append(i);
+        l2.append(", ad=");
+        l2.append(this.i);
+        return l2.toString();
     }
 }

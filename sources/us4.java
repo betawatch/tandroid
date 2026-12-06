@@ -1,68 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class us4 extends a30 {
-    public final /* synthetic */ byte E;
-    public final /* synthetic */ Context F;
-    public final /* synthetic */ FragmentContextView G;
+public final class us4 implements Runnable {
+    public final /* synthetic */ FragmentContextView a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ us4(FragmentContextView fragmentContextView, Context context, Context context2, byte b) {
-        super(context);
-        this.E = b;
-        this.G = fragmentContextView;
-        this.F = context2;
+    public us4(FragmentContextView fragmentContextView) {
+        this.a = fragmentContextView;
     }
 
-    @Override // a30
-    public final TextView a() {
-        byte b = this.E;
-        FragmentContextView fragmentContextView = this.G;
-        Context context = this.F;
-        switch (b) {
-            case 0:
-                TextView textView = new TextView(context);
-                textView.setMaxLines(1);
-                textView.setLines(1);
-                textView.setSingleLine(true);
-                textView.setEllipsize(TextUtils.TruncateAt.END);
-                textView.setTextSize(1, 15.0f);
-                textView.setGravity(19);
-                hvb hvbVar = fragmentContextView.q0;
-                int i = fragmentContextView.U;
-                if (i == 0 || i == 2) {
-                    textView.setGravity(19);
-                    textView.setTypeface(Typeface.DEFAULT);
-                    textView.setTextSize(1, 15.0f);
-                } else if (i == 4) {
-                    textView.setGravity(51);
-                    jwb.X(textView, lvb.t7, hvbVar);
-                    textView.setTypeface(pl.o());
-                    textView.setTextSize(1, 15.0f);
-                } else if (i == 1 || i == 3) {
-                    textView.setGravity(19);
-                    jwb.X(textView, lvb.A7, hvbVar);
-                    textView.setTypeface(pl.o());
-                    textView.setTextSize(1, 14.0f);
-                }
-                return textView;
-            default:
-                TextView textView2 = new TextView(context);
-                textView2.setMaxLines(1);
-                textView2.setLines(1);
-                textView2.setSingleLine(true);
-                textView2.setEllipsize(TextUtils.TruncateAt.END);
-                textView2.setGravity(3);
-                textView2.setTextSize(1, 13.0f);
-                jwb.X(textView2, lvb.x7, fragmentContextView.q0);
-                return textView2;
+    @Override // java.lang.Runnable
+    public final void run() {
+        FragmentContextView fragmentContextView = this.a;
+        e eVar = fragmentContextView.h;
+        if (fragmentContextView.g0 == null || !(eVar instanceof gw1)) {
+            fragmentContextView.l0 = false;
+            return;
         }
+        qe2 groupCall = fragmentContextView.n.getGroupCall();
+        if (groupCall == null || !groupCall.k()) {
+            fragmentContextView.h0 = false;
+            fragmentContextView.l0 = false;
+            return;
+        }
+        int currentTime = groupCall.b.schedule_date - eVar.getConnectionsManager().getCurrentTime();
+        String G = currentTime >= 86400 ? fg6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]) : ul.k0(currentTime);
+        zn znVar = fragmentContextView.j0;
+        if (!fragmentContextView.i0) {
+            G = fg6.M0(2131743034, null);
+        }
+        znVar.t(G, true, true);
+        ul.f3(fragmentContextView.m0, 1000L);
+        fragmentContextView.r.invalidate();
     }
 }

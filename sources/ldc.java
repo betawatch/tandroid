@@ -1,46 +1,50 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ldc implements xbb {
-    public final /* synthetic */ TLRPC.InputStickerSet a;
-    public final /* synthetic */ qdc b;
+public final class ldc extends ce9 {
+    public final /* synthetic */ sdc g3;
+    public final /* synthetic */ vdc h3;
 
-    public ldc(qdc qdcVar, TLRPC.InputStickerSet inputStickerSet) {
-        this.b = qdcVar;
-        this.a = inputStickerSet;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ldc(vdc vdcVar, Context context, sdc sdcVar) {
+        super(context, null);
+        this.h3 = vdcVar;
+        this.g3 = sdcVar;
     }
 
-    @Override // xbb
-    public final void a() {
-        qdc qdcVar = this.b;
-        yd9 adapter = qdcVar.n.getAdapter();
-        pdc pdcVar = qdcVar.s;
-        TLRPC.InputStickerSet inputStickerSet = this.a;
-        int i = 0;
-        if (adapter == pdcVar) {
-            while (i < pdcVar.e.size()) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) pdcVar.e.get(i);
-                if (stickerSetCovered.set.id == inputStickerSet.id) {
-                    pdcVar.F(stickerSetCovered, null);
-                    return;
-                }
-                i++;
-            }
+    @Override // ce9
+    public final boolean J0(float f) {
+        return f >= ((float) (ul.M(58.0f) + this.h3.F));
+    }
+
+    @Override // ce9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        this.h3.G = true;
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return super.onInterceptTouchEvent(motionEvent) || this.g3.d(this, motionEvent);
+    }
+
+    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.h3.M != null) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.h3.I) {
             return;
         }
-        gcb gcbVar = qdcVar.w;
-        ArrayList arrayList = gcbVar.F;
-        while (i < arrayList.size()) {
-            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
-            if (stickerSetCovered2.set.id == inputStickerSet.id) {
-                gcbVar.F(stickerSetCovered2, null);
-                return;
-            }
-            i++;
-        }
+        super.requestLayout();
     }
 }

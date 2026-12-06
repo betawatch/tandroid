@@ -1,87 +1,84 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public abstract class gfc {
-    public static final ct8 a;
-    public static final ct8 b;
+import android.app.Dialog;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-    static {
-        byte b2 = 19;
-        a = new ct8("UNDEFINED", b2);
-        b = new ct8("REUSABLE_CLAIMED", b2);
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gfc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lfc b;
+    public final /* synthetic */ TLRPC.TL_error c;
+
+    public /* synthetic */ gfc(lfc lfcVar, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = lfcVar;
+        this.c = tL_error;
     }
 
-    public static void a(int i, Object obj) {
-        if (obj == null || b(i, obj)) {
-            return;
-        }
-        ClassCastException classCastException = new ClassCastException(wx6.o(obj.getClass().getName(), " cannot be cast to ", io9.j(i, "kotlin.jvm.functions.Function")));
-        yv5.d(classCastException, gfc.class.getName());
-        throw classCastException;
-    }
-
-    public static boolean b(int i, Object obj) {
-        if (obj instanceof kv4) {
-            if ((obj instanceof tv4 ? ((tv4) obj).getArity() : obj instanceof tu4 ? 0 : obj instanceof vu4 ? 1 : obj instanceof jv4 ? 2 : obj instanceof lv4 ? 3 : -1) == i) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public static final void c(wy2 wy2Var, Object obj) {
-        if (!(wy2Var instanceof ar3)) {
-            wy2Var.resumeWith(obj);
-            return;
-        }
-        ar3 ar3Var = (ar3) wy2Var;
-        mz2 mz2Var = ar3Var.d;
-        xy2 xy2Var = ar3Var.e;
-        Throwable a2 = yk9.a(obj);
-        Object pr2Var = a2 == null ? obj : new pr2(a2, false);
-        if (mz2Var.d(xy2Var.getContext())) {
-            ar3Var.f = pr2Var;
-            ar3Var.c = 1;
-            mz2Var.c(xy2Var.getContext(), ar3Var);
-            return;
-        }
-        a74 a3 = qyb.a();
-        if (a3.c >= 4294967296L) {
-            ar3Var.f = pr2Var;
-            ar3Var.c = 1;
-            xs xsVar = a3.e;
-            if (xsVar == null) {
-                xsVar = new xs();
-                a3.e = xsVar;
-            }
-            xsVar.addLast(ar3Var);
-            return;
-        }
-        a3.g(true);
-        try {
-            mz5 mz5Var = (mz5) xy2Var.getContext().get(tj5.c);
-            if (mz5Var == null || mz5Var.isActive()) {
-                Object obj2 = ar3Var.h;
-                jz2 context = xy2Var.getContext();
-                Object c = mqd.c(context, obj2);
-                ngc c2 = c != mqd.a ? dme.c(xy2Var, context, c) : null;
-                try {
-                    xy2Var.resumeWith(obj);
-                } finally {
-                    if (c2 == null || c2.S()) {
-                        mqd.a(context, c);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.c;
+        lfc lfcVar = this.b;
+        switch (b) {
+            case 0:
+                lfcVar.B0();
+                if (tL_error != null) {
+                    if (!tL_error.text.startsWith("FLOOD_WAIT")) {
+                        lfcVar.L0(fg6.M0(2131743528, null), tL_error.text);
+                        break;
+                    } else {
+                        int intValue = Utilities.z(tL_error.text).intValue();
+                        lfcVar.L0(fg6.M0(2131743528, null), fg6.a0("FloodWaitTime", null, 2131750639, intValue < 60 ? fg6.G(intValue, "Seconds", new Object[0]) : fg6.G(intValue / 60, "Minutes", new Object[0])));
+                        break;
+                    }
+                } else {
+                    lfcVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(lfcVar.getParentActivity());
+                    alertDialog$Builder.j(fg6.M0(2131747506, null), new cfc(lfcVar, (byte) 3));
+                    String M0 = fg6.M0(2131747111, null);
+                    wd wdVar = alertDialog$Builder.a;
+                    wdVar.U = M0;
+                    wdVar.S = fg6.M0(2131743528, null);
+                    Dialog showDialog = lfcVar.showDialog(wdVar);
+                    if (showDialog != null) {
+                        showDialog.setCanceledOnTouchOutside(false);
+                        showDialog.setCancelable(false);
+                        break;
                     }
                 }
-            } else {
-                ar3Var.resumeWith(e6f.a(mz5Var.getCancellationException()));
-            }
-            while (a3.i()) {
-            }
-        } finally {
-            try {
-            } finally {
-            }
+                break;
+            case 1:
+                lfcVar.B0();
+                if (tL_error != null) {
+                    if (!tL_error.text.startsWith("CODE_INVALID")) {
+                        if (!tL_error.text.startsWith("FLOOD_WAIT")) {
+                            lfcVar.L0(fg6.M0(R.string.AppName, null), tL_error.text);
+                            break;
+                        } else {
+                            int intValue2 = Utilities.z(tL_error.text).intValue();
+                            lfcVar.L0(fg6.M0(R.string.AppName, null), fg6.a0("FloodWaitTime", null, 2131750639, intValue2 < 60 ? fg6.G(intValue2, "Seconds", new Object[0]) : fg6.G(intValue2 / 60, "Minutes", new Object[0])));
+                            break;
+                        }
+                    } else {
+                        lfcVar.D0();
+                        break;
+                    }
+                } else if (lfcVar.getParentActivity() != null) {
+                    lfcVar.l0(new bfc(lfcVar, (byte) 5));
+                    break;
+                }
+                break;
+            case 2:
+                lfcVar.w0(tL_error);
+                break;
+            default:
+                lfcVar.r0(tL_error);
+                break;
         }
     }
 }

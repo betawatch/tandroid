@@ -1,78 +1,93 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import java.util.Arrays;
-import java.util.Locale;
-import java.util.regex.Pattern;
+import android.window.BackEvent;
+import android.window.OnBackAnimationCallback;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class m66 extends c4 {
-    public static final Parcelable.Creator<m66> CREATOR = new kmd((byte) 26);
-    public final boolean a;
-    public final String b;
-    public final boolean c;
-    public final e53 d;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class m66 implements OnBackAnimationCallback {
+    public boolean b;
+    public boolean e;
+    public final /* synthetic */ LaunchActivity f;
+    public final io a = new io((int[]) null);
+    public boolean c = false;
+    public boolean d = false;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public m66() {
-        this(false, r1.toString(), false, null);
-        Locale locale = Locale.getDefault();
-        Pattern pattern = re1.a;
-        StringBuilder sb = new StringBuilder(20);
-        sb.append(locale.getLanguage());
-        String country = locale.getCountry();
-        if (!TextUtils.isEmpty(country)) {
-            sb.append('-');
-            sb.append(country);
+    public m66(LaunchActivity launchActivity) {
+        this.f = launchActivity;
+    }
+
+    public final void onBackCancelled() {
+        ActionBarLayout actionBarLayout;
+        this.c = false;
+        this.d = false;
+        if (this.b) {
+            this.a.e();
+            this.b = false;
         }
-        String variant = locale.getVariant();
-        if (!TextUtils.isEmpty(variant)) {
-            sb.append('-');
-            sb.append(variant);
+        if (ul.Q1() || (actionBarLayout = this.f.p0) == null || !actionBarLayout.j1) {
+            return;
+        }
+        actionBarLayout.j1 = false;
+        actionBarLayout.d(true);
+    }
+
+    public final void onBackInvoked() {
+        this.d = true;
+        if (this.b) {
+            this.a.e();
+            this.b = false;
+        }
+        boolean Q1 = ul.Q1();
+        LaunchActivity launchActivity = this.f;
+        if (Q1) {
+            launchActivity.onBackPressed();
+            return;
+        }
+        if (launchActivity.d0(true)) {
+            ActionBarLayout actionBarLayout = launchActivity.p0;
+            if (actionBarLayout == null) {
+                launchActivity.onBackPressed();
+            } else if (!actionBarLayout.j1) {
+                actionBarLayout.G();
+            } else {
+                actionBarLayout.j1 = false;
+                actionBarLayout.d(false);
+            }
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final void onBackProgressed(BackEvent backEvent) {
+        ActionBarLayout actionBarLayout;
+        ActionBarLayout actionBarLayout2;
+        if (this.c && this.d) {
+            return;
         }
-        if (!(obj instanceof m66)) {
-            return false;
+        float progress = backEvent.getProgress();
+        boolean z = this.e;
+        LaunchActivity launchActivity = this.f;
+        if (!z && progress > 0.015f) {
+            this.e = true;
+            if (!ul.Q1() && launchActivity.d0(false) && (actionBarLayout2 = launchActivity.p0) != null && actionBarLayout2.H(backEvent.getTouchX(), backEvent.getTouchY()) && !this.b) {
+                this.a.d();
+                this.b = true;
+            }
         }
-        m66 m66Var = (m66) obj;
-        return this.a == m66Var.a && re1.d(this.b, m66Var.b) && this.c == m66Var.c && re1.d(this.d, m66Var.d);
+        float max = Math.max(0.0f, progress - 0.015f) / 0.985f;
+        if (ul.Q1() || (actionBarLayout = launchActivity.p0) == null || !actionBarLayout.j1) {
+            return;
+        }
+        float interpolation = n63.l.getInterpolation(max) * ul.M(56.0f);
+        actionBarLayout.l1 = max > 0.0f;
+        actionBarLayout.s.setTranslationX(interpolation);
+        actionBarLayout.setInnerTranslationX(interpolation);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b, Boolean.valueOf(this.c), this.d});
-    }
-
-    public final String toString() {
-        return "LaunchOptions(relaunchIfRunning=" + this.a + ", language=" + this.b + ", androidReceiverCompatible: " + this.c + ")";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.q(parcel, 2, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        q6f.l(parcel, 3, this.b);
-        q6f.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        q6f.k(parcel, 5, this.d, i);
-        q6f.s(parcel, r);
-    }
-
-    public m66(boolean z, String str, boolean z2, e53 e53Var) {
-        this.a = z;
-        this.b = str;
-        this.c = z2;
-        this.d = e53Var;
+    public final void onBackStarted(BackEvent backEvent) {
+        this.c = true;
+        this.d = false;
+        this.e = false;
     }
 }

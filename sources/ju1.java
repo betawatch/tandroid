@@ -1,73 +1,49 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ju1 extends fo {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ iu1 c;
+public final class ju1 extends qj8 {
+    public final /* synthetic */ k97 a;
+    public final /* synthetic */ ct6 b;
+    public final /* synthetic */ ku1 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ju1(iu1 iu1Var, byte b) {
-        super("p2", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = iu1Var;
-                super("progress", (byte) 0);
-                break;
-            case 2:
-                this.c = iu1Var;
-                super("alpha", (byte) 0);
-                break;
-            default:
-                this.c = iu1Var;
-                break;
-        }
+    public ju1(ku1 ku1Var, k97 k97Var, ct6 ct6Var) {
+        this.c = ku1Var;
+        this.a = k97Var;
+        this.b = ct6Var;
     }
 
-    @Override // fo
-    public final void c(Object obj, float f) {
-        byte b = this.b;
-        iu1 iu1Var = this.c;
-        switch (b) {
-            case 0:
-                ((a97) obj).e = f;
-                View view = iu1Var.c.R.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                ((a97) obj).g = f;
-                View view2 = iu1Var.c.R.fragmentView;
-                if (view2 != null) {
-                    view2.invalidate();
-                    break;
-                }
-                break;
-            default:
-                ((a97) obj).f = f;
-                View view3 = iu1Var.c.R.fragmentView;
-                if (view3 != null) {
-                    view3.invalidate();
-                    break;
-                }
-                break;
+    @Override // qj8, wj8
+    public final void L(int i, lmc lmcVar, boolean z, int i2, int i3, boolean z2) {
+        pu1 pu1Var = this.c.a;
+        k97 k97Var = this.a;
+        k97Var.q = true;
+        ct6 ct6Var = this.b;
+        if (ct6Var.h != null || ct6Var.b) {
+            gw1 gw1Var = pu1Var.R;
+            iu1 iu1Var = new iu1(k97Var, (byte) 0);
+            fp5 parentLayout = gw1Var.getParentLayout();
+            int currentAccount = gw1Var.getCurrentAccount();
+            is5 is5Var = new is5(0, true, true);
+            is5Var.a = gw1Var;
+            is5Var.s(ct6Var);
+            is5Var.b = new sn(currentAccount, iu1Var, parentLayout, is5Var);
+            return;
         }
+        TLRPC.TL_photos_updateProfilePhoto tL_photos_updateProfilePhoto = new TLRPC.TL_photos_updateProfilePhoto();
+        TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
+        tL_photos_updateProfilePhoto.id = tL_inputPhoto;
+        TLRPC.Photo photo = k97Var.k.action.photo;
+        tL_inputPhoto.id = photo.id;
+        tL_inputPhoto.access_hash = photo.access_hash;
+        tL_inputPhoto.file_reference = photo.file_reference;
+        pu1Var.R.getConnectionsManager().sendRequest(tL_photos_updateProfilePhoto, new dm(this, k97Var, (byte) 17));
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.valueOf(((a97) obj).e);
-            case 1:
-                return Float.valueOf(((a97) obj).g);
-            default:
-                return Float.valueOf(((a97) obj).f);
-        }
+    @Override // qj8, wj8
+    public final xj8 M(k97 k97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.c.a.R.fb.M(this.a, fileLocation, i, z, false);
     }
 }

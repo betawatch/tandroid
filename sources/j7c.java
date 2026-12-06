@@ -1,109 +1,265 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class j7c extends la {
-    public final /* synthetic */ l7c d;
+public abstract class j7c extends vm0 {
+    public static final /* synthetic */ int p3 = 0;
+    public boolean l3;
+    public boolean m3;
+    public float n3;
+    public final /* synthetic */ l7c o3;
 
-    public j7c(l7c l7cVar) {
-        this.d = l7cVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j7c(l7c l7cVar, Context context) {
+        super(context, null);
+        this.o3 = l7cVar;
+        this.l3 = true;
+        this.g1 = true;
+        this.j3 = ul.M(200.0f);
     }
 
-    @Override // sd9
-    public final boolean D(ue9 ue9Var) {
-        int i = ue9Var.f;
-        return i == 1 || i == 2 || i == 4;
-    }
-
-    @Override // yd9
-    public final int b() {
-        return this.d.d.size();
-    }
-
-    @Override // yd9
-    public final int d(int i) {
-        return ((k7c) this.d.d.get(i)).a;
-    }
-
-    @Override // yd9
-    public final void t(ue9 ue9Var, int i) {
-        String M0;
-        l7c l7cVar = this.d;
-        ArrayList arrayList = l7cVar.d;
-        if (((k7c) arrayList.get(i)).a == 2) {
-            l5c l5cVar = (l5c) ue9Var.a;
-            long j = l7cVar.c;
-            TLRPC.TL_forumTopic tL_forumTopic = ((k7c) arrayList.get(i)).c;
-            bf0 bf0Var = l5cVar.b;
-            tr4.q(bf0Var, tL_forumTopic, false, false, null);
-            if (bf0Var != null && bf0Var.getImageReceiver() != null && (bf0Var.getImageReceiver().t() instanceof sr4)) {
-                ((sr4) bf0Var.getImageReceiver().t()).a(lvb.w0(null, lvb.c9, false));
+    public final void I1(boolean z, sh3 sh3Var) {
+        byte b;
+        l7c l7cVar = this.o3;
+        l7cVar.F = z;
+        if (z) {
+            l7cVar.G.g1(0, 0);
+            b = l7cVar.F ? (byte) 0 : (byte) 2;
+            l7cVar.E = b;
+            bk3 bk3Var = l7cVar.x;
+            if (bk3Var != null) {
+                bk3Var.X = b != 0;
             }
-            l5cVar.c.setText(tL_forumTopic.title);
-            TextView textView = l5cVar.d;
-            kh7 s1 = kh7.s1(nic.t0);
-            long j2 = tL_forumTopic.id;
-            if (s1.getMessagesController().p2(j, j2, null)) {
-                int i2 = s1.Z3.getInt("notifyuntil_" + qv7.p(j, j2, false), 0);
-                M0 = i2 >= s1.getConnectionsManager().getCurrentTime() ? ag6.a0("NotificationsMutedForHint", null, 2131747574, ag6.c0(i2)) : ag6.M0(2131747575, null);
-            } else {
-                M0 = ag6.M0(2131747530, null);
+            if (sh3Var != null) {
+                sh3Var.c0();
+                sh3Var.invalidate();
             }
-            textView.setText(M0);
-            l5cVar.a = i == arrayList.size() - 1 || ((k7c) arrayList.get(i + 1)).a == 2;
+        } else if (sh3Var != null) {
+            l7cVar.G.g1(1, 0);
+            b = l7cVar.F ? (byte) 0 : (byte) 2;
+            l7cVar.E = b;
+            bk3 bk3Var2 = l7cVar.x;
+            if (bk3Var2 != null) {
+                bk3Var2.X = b != 0;
+            }
+        }
+        c7c c7cVar = l7cVar.F0;
+        if (c7cVar != null) {
+            c7cVar.forceLayout();
         }
     }
 
-    @Override // yd9
-    public final ue9 x(ViewGroup viewGroup, int i) {
-        View view;
-        View view2 = null;
-        if (i == 1) {
-            dsb dsbVar = new dsb(viewGroup.getContext());
-            dsbVar.o(R.drawable.msg_contact_add, ag6.M0(2131747597, null), true);
-            dsbVar.g(lvb.v6, lvb.u6);
-            jwb.h(lvb.d6, null, dsbVar);
-            view = dsbVar;
-        } else if (i == 2) {
-            Context context = viewGroup.getContext();
-            l5c l5cVar = new l5c(context);
-            bf0 bf0Var = new bf0(context);
-            l5cVar.b = bf0Var;
-            l5cVar.addView(bf0Var, j0f.d(30, 30.0f, 16, 20.0f, 0.0f, 0.0f, 0.0f));
-            TextView textView = new TextView(context);
-            l5cVar.c = textView;
-            tg4.x(textView, lvb.G6, null, 1, 16.0f);
-            textView.setMaxLines(1);
-            l5cVar.addView(textView, j0f.d(-1, -2.0f, 0, 72.0f, 8.0f, 12.0f, 0.0f));
-            TextView textView2 = new TextView(context);
-            l5cVar.d = textView2;
-            jwb.X(textView2, lvb.y6, null);
-            textView2.setTextSize(1, 14.0f);
-            l5cVar.addView(textView2, j0f.d(-1, -2.0f, 0, 72.0f, 32.0f, 12.0f, 0.0f));
-            jwb.h(lvb.d6, null, l5cVar);
-            view = l5cVar;
-        } else {
-            if (i != 3) {
-                if (i == 4) {
-                    dsb dsbVar2 = new dsb(viewGroup.getContext());
-                    dsbVar2.k(ag6.M0(2131747589, null), false);
-                    dsbVar2.g(-1, lvb.p7);
-                    jwb.h(lvb.d6, null, dsbVar2);
-                    view = dsbVar2;
+    @Override // ce9
+    public final boolean K0(View view) {
+        return !(view instanceof vj5) || view.isClickable();
+    }
+
+    @Override // android.view.ViewGroup
+    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
+        super.addView(view, i, layoutParams);
+        view.setTranslationY(this.n3);
+        view.setTranslationX(0.0f);
+        view.setAlpha(1.0f);
+    }
+
+    @Override // vm0, ce9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        l7c l7cVar = this.o3;
+        if (l7cVar.d1 != null) {
+            canvas.save();
+            canvas.translate(l7cVar.d1.getLeft(), l7cVar.d1.getY());
+            l7cVar.d1.draw(canvas);
+            canvas.restore();
+        }
+        super.dispatchDraw(canvas);
+        if (getItemAnimator() != null) {
+            getItemAnimator().k();
+        }
+    }
+
+    @Override // vm0, ce9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (getItemAnimator() != null) {
+            getItemAnimator().k();
+        }
+        if (this.o3.d1 == view) {
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        l7c l7cVar = this.o3;
+        if (l7cVar.x != null && this.n3 != 0.0f) {
+            int paddingTop = getPaddingTop();
+            if (paddingTop != 0) {
+                canvas.save();
+                canvas.translate(0.0f, paddingTop);
+            }
+            l7cVar.x.c(canvas, true);
+            if (paddingTop != 0) {
+                canvas.restore();
+            }
+        }
+        super.onDraw(canvas);
+    }
+
+    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (!this.W1) {
+            HashSet hashSet = l7c.s1;
+            l7c l7cVar = this.o3;
+            if (l7cVar.getParentLayout() == null || !((ActionBarLayout) l7cVar.getParentLayout()).w()) {
+                if (motionEvent.getAction() == 0) {
+                    aVar = ((e) l7cVar).actionBar;
+                    aVar.getClass();
+                    ie9 adapter = getAdapter();
+                    if (l7cVar.c != adapter.b()) {
+                        this.m3 = true;
+                        adapter.f();
+                        this.m3 = false;
+                    }
                 }
-                return wx6.h(view2, view2, -1, -2);
+                return super.onInterceptTouchEvent(motionEvent);
             }
-            view = new mja(viewGroup.getContext(), (io9) null);
         }
-        view2 = view;
-        return wx6.h(view2, view2, -1, -2);
+        return false;
+    }
+
+    @Override // vm0, ce9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        a aVar;
+        if (this.l3) {
+            l7c l7cVar = this.o3;
+            if (l7cVar.getMessagesController().T1) {
+                if (l7cVar.y > 0) {
+                    this.m3 = true;
+                    l96 l96Var = (l96) getLayoutManager();
+                    aVar = ((e) l7cVar).actionBar;
+                    l96Var.g1(1, (int) aVar.getTranslationY());
+                    this.m3 = false;
+                }
+                this.l3 = false;
+            }
+        }
+        super.onMeasure(i, i2);
+    }
+
+    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        l96 l96Var;
+        int K0;
+        if (!this.W1) {
+            HashSet hashSet = l7c.s1;
+            l7c l7cVar = this.o3;
+            if (l7cVar.getParentLayout() == null || !((ActionBarLayout) l7cVar.getParentLayout()).w()) {
+                int action = motionEvent.getAction();
+                if (action == 0) {
+                    setOverScrollMode(0);
+                }
+                if (action == 1 || action == 3) {
+                    r6c r6cVar = l7cVar.P;
+                    if (r6cVar.E != 0 && l7cVar.Q.e && r6cVar.i(null, 4) != 0) {
+                        l7cVar.Q.getClass();
+                    }
+                }
+                boolean onTouchEvent = super.onTouchEvent(motionEvent);
+                if ((action == 1 || action == 3) && l7cVar.E == 2 && l7cVar.y > 0 && (K0 = (l96Var = (l96) getLayoutManager()).K0()) == 0) {
+                    int paddingTop = getPaddingTop();
+                    View m = l96Var.m(K0);
+                    int M = (int) (ul.M(fma.k1 ? 78.0f : 72.0f) * 0.85f);
+                    int measuredHeight = m.getMeasuredHeight() + (m.getTop() - paddingTop);
+                    long currentTimeMillis = System.currentTimeMillis() - l7cVar.Z;
+                    if (measuredHeight < M || currentTimeMillis < 200) {
+                        A0(0, measuredHeight, n63.h);
+                        l7cVar.E = (byte) 2;
+                    } else if (l7cVar.E != 1) {
+                        if (this.n3 == 0.0f) {
+                            A0(0, m.getTop() - paddingTop, n63.h);
+                        }
+                        if (!l7cVar.a0) {
+                            l7cVar.a0 = true;
+                            try {
+                                performHapticFeedback(3, 2);
+                            } catch (Exception unused) {
+                            }
+                            bk3 bk3Var = l7cVar.x;
+                            if (bk3Var != null) {
+                                bk3Var.a(true);
+                            }
+                        }
+                        ((sh3) m).i0();
+                        l7cVar.E = (byte) 1;
+                    }
+                    float f = this.n3;
+                    if (f != 0.0f) {
+                        ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                        ofFloat.addUpdateListener(new dxb(this, (byte) 8));
+                        ofFloat.setDuration(Math.max(100L, (long) to9.x(this.n3, ul.M(72.0f), 120.0f, 350.0f)));
+                        ofFloat.setInterpolator(n63.h);
+                        setScrollEnabled(false);
+                        ofFloat.addListener(new tcb(this, (byte) 11));
+                        ofFloat.start();
+                    }
+                }
+                return onTouchEvent;
+            }
+        }
+        return false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewManager
+    public final void removeView(View view) {
+        super.removeView(view);
+        view.setTranslationY(0.0f);
+        view.setTranslationX(0.0f);
+        view.setAlpha(1.0f);
+    }
+
+    @Override // vm0, ce9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.m3) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override // ce9, androidx.recyclerview.widget.RecyclerView
+    public final void setAdapter(ie9 ie9Var) {
+        super.setAdapter(ie9Var);
+        this.l3 = true;
+    }
+
+    public final void setViewsOffset(float f) {
+        View m;
+        this.n3 = f;
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            getChildAt(i).setTranslationY(f);
+        }
+        if (this.D1 != -1 && (m = getLayoutManager().m(this.D1)) != null) {
+            int left = m.getLeft();
+            int top = (int) (m.getTop() + f);
+            int right = m.getRight();
+            int bottom = (int) (m.getBottom() + f);
+            Rect rect = this.F1;
+            rect.set(left, top, right, bottom);
+            this.C1.setBounds(rect);
+        }
+        invalidate();
     }
 }

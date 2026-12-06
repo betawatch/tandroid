@@ -1,54 +1,120 @@
 // default package
 
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.content.res.XmlResourceParser;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.util.TypedValue;
-import org.xmlpull.v1.XmlPullParser;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class gaf {
-    public static xp a(TypedArray typedArray, XmlPullParser xmlPullParser, Resources.Theme theme, String str, int i) {
-        xp xpVar;
-        String attributeValue = xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
-        byte b = 3;
-        Object obj = null;
-        int i2 = 0;
-        if (attributeValue != null) {
-            TypedValue typedValue = new TypedValue();
-            typedArray.getValue(i, typedValue);
-            int i3 = typedValue.type;
-            if (i3 >= 28 && i3 <= 31) {
-                return new xp(obj, obj, typedValue.data, b);
+public final class gaf implements hha {
+    public Object a;
+
+    @Override // hha
+    public final void a(aga agaVar, int i) {
+        jl8 jl8Var = new jl8(9);
+        jl8Var.b = Integer.valueOf(i);
+        vn2 vn2Var = (vn2) this.a;
+        jl8Var.c = Boolean.valueOf(((ujd) vn2Var.c).c == 2);
+        vn2.L(vn2Var, new avf(jl8Var));
+        vn2Var.N();
+    }
+
+    @Override // hha
+    public final void b(aga agaVar) {
+        se1 se1Var = (se1) agaVar;
+        jl8 jl8Var = new jl8(2);
+        vn2 vn2Var = (vn2) this.a;
+        jl8Var.c = Boolean.valueOf(((ujd) vn2Var.c).c == 2);
+        vn2.L(vn2Var, new avf(jl8Var));
+        puf pufVar = (puf) vn2Var.e;
+        r4f.h(pufVar);
+        pufVar.a(se1Var);
+        se1Var.l = (hje) vn2Var.f;
+    }
+
+    @Override // hha
+    public final void d(aga agaVar, int i) {
+        jl8 jl8Var = new jl8(6);
+        jl8Var.b = Integer.valueOf(i);
+        avf avfVar = new avf(jl8Var);
+        vn2 vn2Var = (vn2) this.a;
+        vn2.L(vn2Var, avfVar);
+        puf pufVar = (puf) vn2Var.e;
+        r4f.h(pufVar);
+        pufVar.a((se1) agaVar);
+    }
+
+    @Override // hha
+    public final /* bridge */ /* synthetic */ void e(aga agaVar) {
+    }
+
+    @Override // hha
+    public final /* bridge */ /* synthetic */ void f(aga agaVar, boolean z) {
+        avf avfVar = new avf(new jl8(4));
+        vn2 vn2Var = (vn2) this.a;
+        vn2.L(vn2Var, avfVar);
+        puf pufVar = (puf) vn2Var.e;
+        r4f.h(pufVar);
+        pufVar.a((se1) agaVar);
+    }
+
+    @Override // hha
+    public final void g(aga agaVar, int i) {
+        jl8 jl8Var = new jl8(8);
+        jl8Var.b = Integer.valueOf(i);
+        avf avfVar = new avf(jl8Var);
+        vn2 vn2Var = (vn2) this.a;
+        vn2.L(vn2Var, avfVar);
+        vn2Var.N();
+    }
+
+    @Override // hha
+    public final void k(aga agaVar, int i) {
+        jl8 jl8Var = new jl8(5);
+        jl8Var.b = Integer.valueOf(i);
+        avf avfVar = new avf(jl8Var);
+        vn2 vn2Var = (vn2) this.a;
+        vn2.L(vn2Var, avfVar);
+        vn2Var.N();
+    }
+
+    @Override // hha
+    public final void l(aga agaVar, String str) {
+        avf avfVar = new avf(new jl8(7));
+        vn2 vn2Var = (vn2) this.a;
+        vn2.L(vn2Var, avfVar);
+        puf pufVar = (puf) vn2Var.e;
+        r4f.h(pufVar);
+        pufVar.a((se1) agaVar);
+        puf pufVar2 = (puf) vn2Var.e;
+        r4f.h(pufVar2);
+        String str2 = pufVar2.k;
+        if (str2 == null) {
+            pufVar2.k = str;
+        } else {
+            if (TextUtils.equals(str, str2)) {
+                return;
             }
-            try {
-                xpVar = xp.g(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
-            } catch (Exception e) {
-                Log.e("ComplexColorCompat", "Failed to inflate ComplexColor.", e);
-                xpVar = null;
-            }
-            if (xpVar != null) {
-                return xpVar;
-            }
+            pufVar2.b(4);
         }
-        return new xp(obj, obj, i2, b);
     }
 
-    public static String b(TypedArray typedArray, XmlResourceParser xmlResourceParser, String str, int i) {
-        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
-            return typedArray.getString(i);
+    @Override // hha
+    public final void m(aga agaVar, String str) {
+        avf avfVar = new avf(new jl8(4));
+        vn2 vn2Var = (vn2) this.a;
+        vn2.L(vn2Var, avfVar);
+        puf pufVar = (puf) vn2Var.e;
+        r4f.h(pufVar);
+        pufVar.a((se1) agaVar);
+        puf pufVar2 = (puf) vn2Var.e;
+        r4f.h(pufVar2);
+        String str2 = pufVar2.k;
+        if (str2 == null) {
+            pufVar2.k = str;
+        } else {
+            if (TextUtils.equals(str, str2)) {
+                return;
+            }
+            pufVar2.b(4);
         }
-        return null;
-    }
-
-    public static boolean c(XmlPullParser xmlPullParser, String str) {
-        return xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null;
-    }
-
-    public static TypedArray d(Resources resources, Resources.Theme theme, AttributeSet attributeSet, int[] iArr) {
-        return theme == null ? resources.obtainAttributes(attributeSet, iArr) : theme.obtainStyledAttributes(attributeSet, iArr, 0, 0);
     }
 }

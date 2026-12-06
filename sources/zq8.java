@@ -1,32 +1,7 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class zq8 extends zr {
-    public j2b e;
-    public Paint f;
-    public float h;
-
-    @Override // zr, android.view.View
-    public final void draw(Canvas canvas) {
-        int M = pl.M(10.0f);
-        j2b j2bVar = this.e;
-        j2bVar.c.set(pl.M(5.0f), pl.M(5.0f), getMeasuredWidth() - pl.M(5.0f), getMeasuredHeight() - pl.M(5.0f));
-        float f = -M;
-        j2bVar.a.set(f, f, getWidth() + M, getHeight() + M);
-        canvas.save();
-        float f2 = 1.0f - this.h;
-        canvas.scale(f2, f2, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        j2bVar.d(canvas);
-        canvas.restore();
-        invalidate();
-        RectF rectF = pl.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.drawRoundRect(rectF, pl.M(18.0f), pl.M(18.0f), this.f);
-        super.draw(canvas);
-    }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public abstract class zq8 {
+    public static final wo6 a = new wo6(nbd.c, nbd.e, fr8.n());
 }

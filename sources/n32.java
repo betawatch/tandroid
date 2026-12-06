@@ -1,56 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class n32 implements tu3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ Object c;
+public final /* synthetic */ class n32 implements td, u32, ly4 {
+    public final /* synthetic */ w32 a;
 
-    public /* synthetic */ n32(Object obj, float f, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = f;
+    public /* synthetic */ n32(w32 w32Var) {
+        this.a = w32Var;
     }
 
-    @Override // tu3
-    public final void a(axa axaVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        float f3 = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                q32 q32Var = (q32) obj;
-                q32Var.w = null;
-                if (!z) {
-                    q32Var.f = f3;
-                    q32Var.c();
-                    break;
-                } else {
-                    q32Var.h = f3;
-                    break;
-                }
-            case 1:
-                vx9 vx9Var = (vx9) obj;
-                wx9 wx9Var = vx9Var.P;
-                if (wx9Var.l0 == axaVar) {
-                    wx9Var.l0 = null;
-                    if (!z) {
-                        vx9Var.k(f3);
-                        break;
-                    }
-                }
-                break;
-            default:
-                bjb bjbVar = (bjb) obj;
-                if (!z) {
-                    bjbVar.N0.setTranslationY(f3);
-                    bjbVar.N0.L = false;
-                    bjbVar.p2 = null;
-                    bjbVar.q2 = null;
-                    break;
-                }
-                break;
+    @Override // u32
+    public final void e(boolean z) {
+        w32 w32Var = this.a;
+        if (w32Var.c0()) {
+            return;
         }
+        w32Var.U.d(0.0f);
+    }
+
+    @Override // ly4
+    public final Object l(Object obj) {
+        return Boolean.valueOf(this.a.d.y2.getKeyboardHeight() >= ul.M(20.0f));
+    }
+
+    @Override // td
+    public final void r(wd wdVar, int i) {
+        this.a.d.dismiss();
     }
 }

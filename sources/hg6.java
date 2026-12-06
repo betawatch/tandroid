@@ -1,97 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.util.SparseArray;
-import android.util.SparseIntArray;
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import org.telegram.tgnet.SerializedData;
+import android.os.Build;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class hg6 {
-    public static SparseIntArray b;
-    public static final hg6 c = new hg6();
-    public final SparseArray a;
+    public static final hg6 b = a(new Locale[0]);
+    public final jg6 a;
 
-    public hg6(gg6 gg6Var) {
-        SparseArray sparseArray = gg6Var.a;
-        this.a = sparseArray == null ? new SparseArray() : sparseArray;
+    public hg6(jg6 jg6Var) {
+        this.a = jg6Var;
     }
 
-    public static SparseArray c(Context context, String str, SparseArray sparseArray) {
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(context.getAssets().open(str));
-        try {
-            SerializedData serializedData = new SerializedData(bufferedInputStream);
-            int readInt32 = serializedData.readInt32(true);
-            int i = 0;
-            if (sparseArray == null) {
-                sparseArray = new SparseArray(readInt32);
-                while (i < readInt32) {
-                    sparseArray.append(serializedData.readInt32(true), serializedData.readString(true));
-                    i++;
-                }
-            } else {
-                while (i < readInt32) {
-                    sparseArray.put(serializedData.readInt32(true), serializedData.readString(true));
-                    i++;
-                }
-            }
-            bufferedInputStream.close();
-            return sparseArray;
-        } catch (Throwable th) {
-            try {
-                bufferedInputStream.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
-        }
+    public static hg6 a(Locale... localeArr) {
+        return Build.VERSION.SDK_INT >= 24 ? new hg6(new kg6(oi0.e(localeArr))) : new hg6(new ig6(localeArr));
     }
 
-    public final String a(String str) {
-        if (str == null) {
-            return null;
+    public static hg6 b(String str) {
+        if (str == null || str.isEmpty()) {
+            return b;
         }
-        return (String) this.a.get(str.hashCode());
+        String[] split = str.split(",", -1);
+        int length = split.length;
+        Locale[] localeArr = new Locale[length];
+        for (int i = 0; i < length; i++) {
+            String str2 = split[i];
+            int i2 = gg6.a;
+            localeArr[i] = Locale.forLanguageTag(str2);
+        }
+        return a(localeArr);
     }
 
-    public final String b(int i, Context context, String str) {
-        String a = str != null ? a(str) : null;
-        if (a != null || i == 0) {
-            return a;
+    public final boolean equals(Object obj) {
+        if (obj instanceof hg6) {
+            return this.a.equals(((hg6) obj).a);
         }
-        if (context != null && i != 0) {
-            SparseIntArray sparseIntArray = b;
-            if (sparseIntArray == null) {
-                try {
-                    BufferedInputStream bufferedInputStream = new BufferedInputStream(context.getResources().getAssets().open("string_resource_ids.bin"));
-                    try {
-                        SerializedData serializedData = new SerializedData(bufferedInputStream);
-                        int readInt32 = serializedData.readInt32(true);
-                        SparseIntArray sparseIntArray2 = new SparseIntArray(readInt32);
-                        for (int i2 = 0; i2 < readInt32; i2++) {
-                            sparseIntArray2.append(serializedData.readInt32(true), serializedData.readInt32(true));
-                        }
-                        bufferedInputStream.close();
-                        b = sparseIntArray2;
-                        sparseIntArray = sparseIntArray2;
-                    } finally {
-                    }
-                } catch (IOException e) {
-                    xob.d(e);
-                    return null;
-                }
-            }
-            int i3 = sparseIntArray.get(i);
-            if (i3 != 0) {
-                return (String) this.a.get(i3);
-            }
-        }
-        return null;
+        return false;
     }
 
-    public hg6() {
-        this.a = new SparseArray();
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

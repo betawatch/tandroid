@@ -1,129 +1,174 @@
 // default package
 
-import android.app.Activity;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.io.File;
-import org.telegram.messenger.ApplicationLoaderImpl;
-import org.telegram.messenger.a;
-import org.telegram.ui.Components.RadialProgress2;
-import org.telegram.ui.IUpdateLayout;
+import java.lang.reflect.Field;
+import java.nio.Buffer;
+import java.nio.ByteOrder;
+import java.security.AccessController;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class zhc extends IUpdateLayout {
-    public FrameLayout a;
-    public RadialProgress2 b;
-    public gi2 c;
-    public final Activity d;
-    public final ViewGroup e;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public abstract class zhc {
+    public static final Unsafe a;
+    public static final Class b;
+    public static final yhc c;
+    public static final boolean d;
+    public static final boolean e;
+    public static final long f;
+    public static final boolean g;
 
-    public zhc(Activity activity, ViewGroup viewGroup) {
-        super(activity, viewGroup);
-        this.d = activity;
-        this.e = viewGroup;
-    }
-
-    @Override // org.telegram.ui.IUpdateLayout
-    public final void createUpdateUI(int i) {
-        ViewGroup viewGroup = this.e;
-        if (viewGroup == null || this.a != null) {
-            return;
+    static {
+        Unsafe unsafe;
+        yhc yhcVar = null;
+        try {
+            unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 1));
+        } catch (Throwable unused) {
+            unsafe = null;
         }
-        Activity activity = this.d;
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.a = frameLayout;
-        frameLayout.setVisibility(4);
-        this.a.setTranslationY(pl.M(44.0f));
-        this.a.setBackground(lvb.f0(1090519039, 2, -1));
-        viewGroup.addView(this.a, j0f.e(-1, 44, 83));
-        this.a.setOnClickListener(new a3d(this, i, (byte) 1));
-        gi2 gi2Var = new gi2(this, activity);
-        this.c = gi2Var;
-        gi2Var.setTextSize(pl.M(15.0f));
-        this.c.setTypeface(pl.o());
-        this.c.setTextColor(-1);
-        this.c.setGravity(17);
-        this.a.addView(this.c, j0f.g());
-        this.c.c(ag6.M0(2131754214, null), false, true);
-        RadialProgress2 radialProgress2 = new RadialProgress2(this.c, null);
-        this.b = radialProgress2;
-        int i2 = lvb.Fi;
-        radialProgress2.setColors(-1, -1, lvb.w0(null, i2, false), lvb.w0(null, i2, false));
-        this.b.p(0, 0, pl.M(22.0f), pl.M(22.0f));
-        this.b.setCircleRadius(pl.M(11.0f));
-        this.b.setAsMini();
+        a = unsafe;
+        b = lk.a;
+        boolean d2 = d(Long.TYPE);
+        boolean d3 = d(Integer.TYPE);
+        if (unsafe != null) {
+            if (!lk.a()) {
+                yhcVar = new xhc(unsafe);
+            } else if (d2) {
+                yhcVar = new whc(unsafe, (byte) 1);
+            } else if (d3) {
+                yhcVar = new whc(unsafe, (byte) 0);
+            }
+        }
+        c = yhcVar;
+        d = yhcVar == null ? false : yhcVar.i();
+        e = yhcVar == null ? false : yhcVar.h();
+        f = a(byte[].class);
+        a(boolean[].class);
+        b(boolean[].class);
+        a(int[].class);
+        b(int[].class);
+        a(long[].class);
+        b(long[].class);
+        a(float[].class);
+        b(float[].class);
+        a(double[].class);
+        b(double[].class);
+        a(Object[].class);
+        b(Object[].class);
+        Field c2 = c();
+        if (c2 != null && yhcVar != null) {
+            yhcVar.a.objectFieldOffset(c2);
+        }
+        g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
     }
 
-    @Override // org.telegram.ui.IUpdateLayout
-    public final void updateAppUpdateViews(int i, boolean z) {
-        int i2;
-        if (this.e != null) {
-            ((ApplicationLoaderImpl) a.a).getClass();
-            ni0 e = ni0.e();
-            String str = e.a;
-            if (((str == null || (i2 = e.b) == 0) ? null : new ki0(str, i2, e.c)) == null) {
-                FrameLayout frameLayout = this.a;
-                if (frameLayout == null || frameLayout.getTag() == null) {
-                    return;
-                }
-                this.a.setTag(null);
-                FrameLayout frameLayout2 = this.a;
-                if (z) {
-                    frameLayout2.animate().translationY(pl.M(44.0f)).setInterpolator(j63.g).setListener(new kcb(this, (byte) 18)).setDuration(180L).start();
-                    return;
-                } else {
-                    frameLayout2.setTranslationY(pl.M(44.0f));
-                    this.a.setVisibility(4);
-                    return;
-                }
-            }
-            createUpdateUI(i);
-            File g = a.a.g();
-            if (g == null || !g.exists()) {
-                ((ApplicationLoaderImpl) a.a).getClass();
-                boolean z2 = ni0.e().j;
-                RadialProgress2 radialProgress2 = this.b;
-                if (z2) {
-                    radialProgress2.setIcon(3, true, z);
-                    RadialProgress2 radialProgress22 = this.b;
-                    ((ApplicationLoaderImpl) a.a).getClass();
-                    radialProgress22.o(true, ni0.e().k);
-                    ((ApplicationLoaderImpl) a.a).getClass();
-                    this.c.c(ag6.a0(null, null, 2131754211, Integer.valueOf((int) (ni0.e().k * 100.0f))), z, true);
-                } else {
-                    radialProgress2.setIcon(2, true, z);
-                    this.c.c(ag6.M0(2131754214, null), z, true);
-                }
-            } else {
-                this.b.setIcon(15, true, z);
-                this.c.c(ag6.M0(2131754210, null), z, true);
-            }
-            if (this.a.getTag() == null) {
-                this.a.setVisibility(0);
-                this.a.setTag(1);
-                FrameLayout frameLayout3 = this.a;
-                if (z) {
-                    frameLayout3.animate().translationY(0.0f).setInterpolator(j63.g).setListener(null).setDuration(180L).start();
-                } else {
-                    frameLayout3.setTranslationY(0.0f);
-                }
-            }
+    public static int a(Class cls) {
+        if (e) {
+            return c.a.arrayBaseOffset(cls);
+        }
+        return -1;
+    }
+
+    public static void b(Class cls) {
+        if (e) {
+            c.a.arrayIndexScale(cls);
         }
     }
 
-    @Override // org.telegram.ui.IUpdateLayout
-    public final void updateFileProgress(Object[] objArr) {
-        if (this.a == null || this.c == null) {
-            return;
+    public static Field c() {
+        Field field;
+        Field field2;
+        if (lk.a()) {
+            try {
+                field2 = Buffer.class.getDeclaredField("effectiveDirectAddress");
+            } catch (Throwable unused) {
+                field2 = null;
+            }
+            if (field2 != null) {
+                return field2;
+            }
         }
-        ((ApplicationLoaderImpl) a.a).getClass();
-        if (ni0.e().j) {
-            ((ApplicationLoaderImpl) a.a).getClass();
-            float f = ni0.e().k;
-            this.b.o(true, f);
-            this.c.setText(ag6.a0(null, null, 2131754211, Integer.valueOf((int) (f * 100.0f))));
-            this.a.invalidate();
+        try {
+            field = Buffer.class.getDeclaredField("address");
+        } catch (Throwable unused2) {
+            field = null;
         }
+        if (field == null || field.getType() != Long.TYPE) {
+            return null;
+        }
+        return field;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static boolean d(Class cls) {
+        if (!lk.a()) {
+            return false;
+        }
+        try {
+            Class cls2 = b;
+            Class cls3 = Boolean.TYPE;
+            cls2.getMethod("peekLong", cls, cls3);
+            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
+            Class cls4 = Integer.TYPE;
+            cls2.getMethod("pokeInt", cls, cls4, cls3);
+            cls2.getMethod("peekInt", cls, cls3);
+            cls2.getMethod("pokeByte", cls, Byte.TYPE);
+            cls2.getMethod("peekByte", cls);
+            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
+            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
+            return true;
+        } catch (Throwable unused) {
+            return false;
+        }
+    }
+
+    public static boolean e(long j, Object obj) {
+        return ((byte) ((f((-4) & j, obj) >>> ((int) (((~j) & 3) << 3))) & yt7.d4)) != 0;
+    }
+
+    public static int f(long j, Object obj) {
+        return c.a.getInt(obj, j);
+    }
+
+    public static long g(long j, Object obj) {
+        return c.a.getLong(obj, j);
+    }
+
+    public static Object h(long j, Object obj) {
+        return c.a.getObject(obj, j);
+    }
+
+    public static void i(Throwable th) {
+        Logger.getLogger(zhc.class.getName()).log(Level.WARNING, "platform method missing - proto runtime falling back to safer methods: " + th);
+    }
+
+    public static void j(byte[] bArr, long j, byte b2) {
+        c.e(f + j, bArr, b2);
+    }
+
+    public static void k(long j, Object obj, byte b2) {
+        long j2 = (-4) & j;
+        int f2 = f(j2, obj);
+        int i = ((~((int) j)) & 3) << 3;
+        m(j2, obj, (f2 & (~(yt7.d4 << i))) | ((b2 & 255) << i));
+    }
+
+    public static void l(long j, Object obj, byte b2) {
+        long j2 = (-4) & j;
+        int i = (((int) j) & 3) << 3;
+        m(j2, obj, (f(j2, obj) & (~(yt7.d4 << i))) | ((b2 & 255) << i));
+    }
+
+    public static void m(long j, Object obj, int i) {
+        c.a.putInt(obj, j, i);
+    }
+
+    public static void n(Object obj, long j, long j2) {
+        c.a.putLong(obj, j, j2);
+    }
+
+    public static void o(long j, Object obj, Object obj2) {
+        c.a.putObject(obj, j, obj2);
     }
 }

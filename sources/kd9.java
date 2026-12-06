@@ -1,13 +1,31 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public interface kd9 {
-    boolean f(float f, float f2, int i, View view);
+public abstract class kd9 extends be9 {
+    public boolean E(ce9 ce9Var) {
+        return true;
+    }
 
-    void k();
+    public String F(int i) {
+        return null;
+    }
 
-    void l(float f);
+    public void G(ce9 ce9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
+    }
+
+    public float H(ce9 ce9Var) {
+        return ce9Var.computeVerticalScrollOffset() / ((e() * ce9Var.getChildAt(0).getMeasuredHeight()) - ce9Var.getMeasuredHeight());
+    }
+
+    public void I() {
+    }
+
+    public void J(ce9 ce9Var) {
+    }
+
+    public void K() {
+    }
 }

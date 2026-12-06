@@ -1,123 +1,27 @@
 // default package
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import android.os.Handler;
 import android.os.HandlerThread;
-import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class iy extends MediaCodec.Callback {
-    public final HandlerThread b;
-    public Handler c;
-    public MediaFormat h;
-    public MediaFormat i;
-    public MediaCodec.CodecException j;
-    public MediaCodec.CryptoException k;
-    public long l;
-    public boolean m;
-    public IllegalStateException n;
-    public ap3 o;
-    public final Object a = new Object();
-    public final co d = new co((byte) 1);
-    public final co e = new co((byte) 1);
-    public final ArrayDeque f = new ArrayDeque();
-    public final ArrayDeque g = new ArrayDeque();
+public final /* synthetic */ class iy implements dnb {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
 
-    public iy(HandlerThread handlerThread) {
-        this.b = handlerThread;
+    public /* synthetic */ iy(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
-    public final void a() {
-        ArrayDeque arrayDeque = this.g;
-        if (!arrayDeque.isEmpty()) {
-            this.i = (MediaFormat) arrayDeque.getLast();
-        }
-        co coVar = this.d;
-        coVar.d = coVar.c;
-        co coVar2 = this.e;
-        coVar2.d = coVar2.c;
-        this.f.clear();
-        arrayDeque.clear();
-    }
-
-    public final void b() {
-        IllegalStateException illegalStateException = this.n;
-        if (illegalStateException != null) {
-            this.n = null;
-            throw illegalStateException;
-        }
-        MediaCodec.CodecException codecException = this.j;
-        if (codecException != null) {
-            this.j = null;
-            throw codecException;
-        }
-        MediaCodec.CryptoException cryptoException = this.k;
-        if (cryptoException == null) {
-            return;
-        }
-        this.k = null;
-        throw cryptoException;
-    }
-
-    public final void c(IllegalStateException illegalStateException) {
-        synchronized (this.a) {
-            this.n = illegalStateException;
-        }
-    }
-
-    @Override // android.media.MediaCodec.Callback
-    public final void onCryptoError(MediaCodec mediaCodec, MediaCodec.CryptoException cryptoException) {
-        synchronized (this.a) {
-            this.k = cryptoException;
-        }
-    }
-
-    @Override // android.media.MediaCodec.Callback
-    public final void onError(MediaCodec mediaCodec, MediaCodec.CodecException codecException) {
-        synchronized (this.a) {
-            this.j = codecException;
-        }
-    }
-
-    @Override // android.media.MediaCodec.Callback
-    public final void onInputBufferAvailable(MediaCodec mediaCodec, int i) {
-        x84 x84Var;
-        synchronized (this.a) {
-            this.d.a(i);
-            ap3 ap3Var = this.o;
-            if (ap3Var != null && (x84Var = ((br6) ap3Var.a).Y) != null) {
-                x84Var.a();
-            }
-        }
-    }
-
-    @Override // android.media.MediaCodec.Callback
-    public final void onOutputBufferAvailable(MediaCodec mediaCodec, int i, MediaCodec.BufferInfo bufferInfo) {
-        x84 x84Var;
-        synchronized (this.a) {
-            MediaFormat mediaFormat = this.i;
-            if (mediaFormat != null) {
-                this.e.a(-2);
-                this.g.add(mediaFormat);
-                this.i = null;
-            }
-            this.e.a(i);
-            this.f.add(bufferInfo);
-            ap3 ap3Var = this.o;
-            if (ap3Var != null && (x84Var = ((br6) ap3Var.a).Y) != null) {
-                x84Var.a();
-            }
-        }
-    }
-
-    @Override // android.media.MediaCodec.Callback
-    public final void onOutputFormatChanged(MediaCodec mediaCodec, MediaFormat mediaFormat) {
-        synchronized (this.a) {
-            this.e.a(-2);
-            this.g.add(mediaFormat);
-            this.i = null;
+    @Override // dnb
+    public final Object get() {
+        byte b = this.a;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                return new HandlerThread(ky.o(i, "ExoPlayer:MediaCodecAsyncAdapter:"));
+            default:
+                return new HandlerThread(ky.o(i, "ExoPlayer:MediaCodecQueueingThread:"));
         }
     }
 }

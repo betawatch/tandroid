@@ -1,55 +1,25 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.ui.Components.r;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vu5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class vu5 extends cz2 {
+    public Object a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ esf c;
+    public int d;
 
-    public /* synthetic */ vu5(r rVar, byte b) {
-        this.a = b;
-        this.b = rVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vu5(esf esfVar, cz2 cz2Var) {
+        super(cz2Var);
+        this.c = esfVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        xv9 xv9Var;
-        byte b = this.a;
-        r rVar = this.b;
-        switch (b) {
-            case 0:
-                xv9 xv9Var2 = rVar.S;
-                if (xv9Var2 != null && xv9Var2.a == 3) {
-                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
-                    long j = rVar.I0;
-                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
-                        rVar.B();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                int i = r.N0;
-                rVar.k();
-                break;
-            default:
-                int i2 = r.N0;
-                yv9 yv9Var = rVar.Q;
-                if (yv9Var != null && (xv9Var = rVar.S) != null) {
-                    if (xv9Var.a != 3) {
-                        if (xv9Var.e) {
-                            yv9Var.p();
-                            break;
-                        }
-                    } else {
-                        rVar.r();
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // tg0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.C(null, this);
     }
 }

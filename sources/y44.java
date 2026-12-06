@@ -1,40 +1,28 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class y44 implements jz2, Serializable {
-    public static final y44 a = new y44();
+public final class y44 implements qt5 {
+    public final boolean a;
 
-    @Override // jz2
-    public final hz2 get(iz2 iz2Var) {
-        iz2Var.getClass();
+    public y44(boolean z) {
+        this.a = z;
+    }
+
+    @Override // qt5
+    public final ft7 b() {
         return null;
     }
 
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override // jz2
-    public final jz2 minusKey(iz2 iz2Var) {
-        iz2Var.getClass();
-        return this;
-    }
-
-    @Override // jz2
-    public final jz2 plus(jz2 jz2Var) {
-        jz2Var.getClass();
-        return jz2Var;
+    @Override // qt5
+    public final boolean isActive() {
+        return this.a;
     }
 
     public final String toString() {
-        return "EmptyCoroutineContext";
-    }
-
-    @Override // jz2
-    public final Object fold(Object obj, jv4 jv4Var) {
-        return obj;
+        StringBuilder sb = new StringBuilder("Empty{");
+        sb.append(this.a ? "Active" : "New");
+        sb.append('}');
+        return sb.toString();
     }
 }

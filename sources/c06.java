@@ -1,55 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class c06 extends aw4 implements qv4 {
+    public static final c06 a = new c06(3, f06.class, "onAwaitInternalRegFunc", "onAwaitInternalRegFunc(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class c06 extends LinearLayout {
-    public boolean a;
-    public final /* synthetic */ i06 b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c06(i06 i06Var, Context context) {
-        super(context);
-        this.b = i06Var;
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        i06 i06Var = this.b;
-        ArrayList arrayList = i06Var.o1;
-        if (i06Var.r1 == 0) {
-            int size = View.MeasureSpec.getSize(i);
-            int M = pl.M(95.0f) * arrayList.size();
-            LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) i06Var.l1.getLayoutParams();
-            if (M > size) {
-                layoutParams.width = -1;
-                layoutParams.gravity = 51;
-                if (!this.a) {
-                    TLRPC.Peer peer = i06Var.s1;
-                    if (peer != null) {
-                        arrayList.remove(peer);
-                        arrayList.add(0, i06Var.s1);
-                    }
-                    this.a = true;
-                }
-            } else {
-                layoutParams.width = -2;
-                layoutParams.gravity = 49;
-                if (!this.a) {
-                    if (i06Var.s1 != null) {
-                        int max = arrayList.size() % 2 == 0 ? Math.max(0, (arrayList.size() / 2) - 1) : arrayList.size() / 2;
-                        arrayList.remove(i06Var.s1);
-                        arrayList.add(max, i06Var.s1);
-                    }
-                    this.a = true;
-                }
-            }
+    @Override // qv4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        Object v;
+        f06 f06Var = (f06) obj;
+        if (obj2 != null) {
+            throw new ClassCastException();
         }
-        super.onMeasure(i, i2);
+        int i = f06.c;
+        do {
+            v = f06Var.v();
+            if (!(v instanceof qt5)) {
+                throw null;
+            }
+        } while (f06Var.K(v) < 0);
+        xye.c(f06Var, true, new zz5(f06Var));
+        throw null;
     }
 }

@@ -1,35 +1,13 @@
 // default package
 
-import java.util.Set;
+import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class r7d {
-    public String a;
-    public String b;
-    public Set c;
-    public String d;
-    public String e;
-    public int f;
-    public boolean g;
-    public int h;
-    public boolean i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public float o;
-    public int p;
-    public boolean q;
+    public final WebViewProviderBoundaryInterface a;
 
-    public static int a(int i, int i2, String str, String str2) {
-        if (str.isEmpty() || i == -1) {
-            return i;
-        }
-        if (str.equals(str2)) {
-            return i + i2;
-        }
-        return -1;
+    public r7d(WebViewProviderBoundaryInterface webViewProviderBoundaryInterface) {
+        this.a = webViewProviderBoundaryInterface;
     }
 }

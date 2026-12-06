@@ -1,25 +1,25 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
+import android.app.Activity;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class np {
-    public int a;
-    public int b;
-    public byte c;
-    public int d;
-    public mp e;
-    public View f;
-    public View g;
-    public o67 h;
-    public vb6 i;
-    public vy2 j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public Bundle p;
+public abstract class np {
+    public static OnBackInvokedDispatcher a(Activity activity) {
+        return activity.getOnBackInvokedDispatcher();
+    }
+
+    public static OnBackInvokedCallback b(Object obj, tp tpVar) {
+        Objects.requireNonNull(tpVar);
+        mp mpVar = new mp(tpVar, (byte) 0);
+        pg.a(obj).registerOnBackInvokedCallback(1000000, mpVar);
+        return mpVar;
+    }
+
+    public static void c(Object obj, Object obj2) {
+        pg.a(obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
+    }
 }

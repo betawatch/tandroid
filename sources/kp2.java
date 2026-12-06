@@ -1,85 +1,76 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kp2 implements yjc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ op2 b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class kp2 extends FrameLayout implements kvb {
+    public final gf0 a;
+    public final nvb b;
+    public final TextView c;
+    public final TextView d;
 
-    public /* synthetic */ kp2(op2 op2Var, byte b) {
-        this.a = b;
-        this.b = op2Var;
+    public kp2(Context context, nvb nvbVar) {
+        super(context);
+        this.b = nvbVar;
+        gf0 gf0Var = new gf0(context);
+        this.a = gf0Var;
+        gf0Var.setRoundRadius(ul.M(20.0f));
+        addView(gf0Var, n0f.d(72, 72.0f, 49, 0.0f, 36.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTypeface(ul.o());
+        textView.setTextSize(1, 20.0f);
+        textView.setGravity(17);
+        addView(textView, n0f.d(-1, -2.0f, 49, 24.0f, 123.0f, 24.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(17);
+        textView2.setLineSpacing(ul.M(2.0f), 1.0f);
+        addView(textView2, n0f.d(-1, -2.0f, 49, 32.0f, 157.0f, 32.0f, 0.0f));
+        updateColors();
     }
 
-    @Override // yjc
-    public final void a(Object obj, Object obj2) {
-        ArrayList<TL_communities.CommunityPeer> arrayList;
-        TLRPC.ChatPhoto chatPhoto;
-        byte b = this.a;
-        int i = 0;
-        op2 op2Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error != null) {
-                    c41.b0(op2Var).g0(tL_error, false);
-                    break;
-                }
-                break;
-            default:
-                ArrayList arrayList2 = (ArrayList) obj;
-                arrayList2.add(rfc.l(rt7.V1, op2Var.s));
-                if (ne2.y(1, op2Var.J)) {
-                    TLRPC.Chat chat = op2Var.J;
-                    rfc c = rfc.c(rt7.W1, R.drawable.outline_profile_photo, ag6.M0((chat == null || (chatPhoto = chat.photo) == null || (chatPhoto instanceof TLRPC.TL_chatPhotoEmpty)) ? 2131751808 : 2131751809, null));
-                    c.r = true;
-                    arrayList2.add(c);
-                    arrayList2.add(rfc.F(2, pl.M(14.0f)));
-                    arrayList2.add(rfc.u(0, ag6.M0(2131751831, null)));
-                    arrayList2.add(rfc.j(7, op2Var.r));
-                    arrayList2.add(rfc.F(1, pl.M(14.0f)));
-                }
-                if (ne2.w(2, op2Var.J)) {
-                    arrayList2.add(rfc.u(3, ag6.M0(2131751829, null)));
-                    rfc z = rfc.z(rt7.f2, ag6.M0(2131751800, null), ag6.M0(2131751799, null));
-                    z.M(op2Var.n);
-                    arrayList2.add(z);
-                    rfc z2 = rfc.z(rt7.g2, ag6.M0(2131751798, null), ag6.M0(2131751797, null));
-                    z2.M(!op2Var.n);
-                    arrayList2.add(z2);
-                    arrayList2.add(rfc.F(4, pl.M(14.0f)));
-                }
-                if (ne2.N(op2Var.J)) {
-                    String M0 = ag6.M0(2131751922, null);
-                    TLRPC.ChatFull chatFull = op2Var.K;
-                    arrayList2.add(rfc.d(rt7.X1, R.drawable.msg_admins, M0, chatFull != null ? Integer.toString(chatFull.admins_count) : ""));
-                    String M02 = ag6.M0(2131751852, null);
-                    TLRPC.ChatFull chatFull2 = op2Var.K;
-                    arrayList2.add(rfc.d(rt7.Y1, R.drawable.community_requests_outline_24, M02, chatFull2 != null ? Integer.toString(chatFull2.requests_pending) : ""));
-                    String M03 = ag6.M0(2131751838, null);
-                    TLRPC.ChatFull chatFull3 = op2Var.K;
-                    arrayList2.add(rfc.d(rt7.Z1, R.drawable.msg_user_remove, M03, chatFull3 != null ? Integer.toString(chatFull3.kicked_count) : ""));
-                }
-                arrayList2.add(rfc.F(5, pl.M(14.0f)));
-                rfc c2 = rfc.c(rt7.b2, R.drawable.msg_groups_create, ag6.M0(2131751875, null));
-                c2.r = true;
-                arrayList2.add(c2);
-                TLRPC.ChatFull chatFull4 = op2Var.K;
-                if (chatFull4 != null && (arrayList = chatFull4.linked_peers) != null) {
-                    int size = arrayList.size();
-                    while (i < size) {
-                        TL_communities.CommunityPeer communityPeer = arrayList.get(i);
-                        i++;
-                        arrayList2.add(rfc.x(op2Var.getMessagesController().b2(uh3.n(communityPeer.peer))));
-                    }
-                    break;
-                }
-                break;
-        }
+    @Override // kvb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(svb.G6));
+        hashSet.add(Integer.valueOf(svb.z6));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Drawable drawable = svb.R0;
+        gf0 gf0Var = this.a;
+        it3.a(canvas, drawable, (gf0Var.getWidth() / 2.0f) + gf0Var.getLeft(), (gf0Var.getHeight() / 2.0f) + gf0Var.getTop(), gf0Var.getHeight());
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(218.0f), TLObject.FLAG_30));
+    }
+
+    public void setSubtitle(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        this.c.setText(charSequence);
+    }
+
+    @Override // kvb
+    public final void updateColors() {
+        int i = svb.G6;
+        nvb nvbVar = this.b;
+        this.c.setTextColor(svb.w0(i, nvbVar));
+        this.d.setTextColor(svb.w0(svb.z6, nvbVar));
     }
 }

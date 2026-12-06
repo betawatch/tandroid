@@ -1,24 +1,63 @@
 // default package
 
-import java.io.Serializable;
+import java.util.List;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public enum isf {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(tqf.class, tqf.c),
-    s(Integer.class, null),
-    w(Object.class, null);
+public final class isf extends d3 implements ListIterator {
+    public final /* synthetic */ m3 e;
 
-    public final Class a;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public isf(m3 m3Var, int i) {
+        super(m3Var, ((List) m3Var.c).listIterator(i), (char) 0);
+        this.e = m3Var;
+    }
 
-    isf(Class cls, Serializable serializable) {
-        this.a = cls;
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        m3 m3Var = this.e;
+        boolean isEmpty = m3Var.isEmpty();
+        b();
+        ((ListIterator) this.b).add(obj);
+        if (isEmpty) {
+            m3Var.k();
+        }
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        b();
+        return ((ListIterator) this.b).hasPrevious();
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        b();
+        return ((ListIterator) this.b).nextIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        b();
+        return ((ListIterator) this.b).previous();
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        b();
+        return ((ListIterator) this.b).previousIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        b();
+        ((ListIterator) this.b).set(obj);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public isf(m3 m3Var) {
+        super(m3Var, (char) 0);
+        this.e = m3Var;
     }
 }

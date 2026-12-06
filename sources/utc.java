@@ -1,40 +1,35 @@
 // default package
 
+import java.util.HashSet;
 import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final /* synthetic */ class utc implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ HashSet c;
+    public final /* synthetic */ String d;
 
-    public /* synthetic */ utc(VoIPService voIPService, byte b) {
+    public /* synthetic */ utc(VoIPService voIPService, HashSet hashSet, String str, byte b) {
         this.a = b;
         this.b = voIPService;
+        this.c = hashSet;
+        this.d = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
+        String str = this.d;
+        HashSet hashSet = this.c;
         VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                voIPService.destroyConverting();
-                break;
-            case 1:
-                voIPService.lambda$updateConnectionState$79();
-                break;
-            case 2:
-                voIPService.lambda$updateConnectionState$80();
-                break;
-            case 3:
-                voIPService.lambda$playConnectedSound$85();
-                break;
-            case 4:
-                voIPService.lambda$onConnectionStateChanged$114();
+                voIPService.lambda$startConferenceGroupCall$53(hashSet, str);
                 break;
             default:
-                voIPService.lambda$onConnectionStateChanged$115();
+                voIPService.lambda$startConferenceGroupCall$45(hashSet, str);
                 break;
         }
     }

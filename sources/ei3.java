@@ -1,57 +1,34 @@
 // default package
 
-import android.os.Bundle;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import android.content.Context;
+import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ei3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gk3 b;
+public final class ei3 extends FrameLayout {
+    public e a;
+    public FrameLayout b;
+    public FrameLayout c;
+    public ce9 d;
+    public j3a e;
+    public int f;
+    public final /* synthetic */ fi3 h;
 
-    public /* synthetic */ ei3(gk3 gk3Var, byte b) {
-        this.a = b;
-        this.b = gk3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ei3(fi3 fi3Var, Context context) {
+        super(context);
+        this.h = fi3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        int i2;
-        byte b = this.a;
-        gk3 gk3Var = this.b;
-        switch (b) {
-            case 0:
-                rl3 rl3Var = gk3Var.P0;
-                if (!rl3Var.M || !rl3Var.v3().H()) {
-                    rl3Var.R4(true, true);
-                    break;
-                } else {
-                    rl3Var.F0.h();
-                    break;
-                }
-                break;
-            case 1:
-                gk3Var.P0.F0.j(0L);
-                break;
-            case 2:
-                Bundle bundle = new Bundle();
-                rl3 rl3Var2 = gk3Var.P0;
-                i = ((e) rl3Var2).currentAccount;
-                bundle.putLong("dialog_id", nic.h(i).e());
-                bundle.putInt(TeXSymbolParser.TYPE_ATTR, 1);
-                bundle.putInt("start_from", 9);
-                rl3Var2.presentFragment(new pq6(bundle, null));
-                break;
-            default:
-                Bundle bundle2 = new Bundle();
-                rl3 rl3Var3 = gk3Var.P0;
-                i2 = ((e) rl3Var3).currentAccount;
-                bundle2.putLong("dialog_id", nic.h(i2).e());
-                bundle2.putInt(TeXSymbolParser.TYPE_ATTR, 1);
-                rl3Var3.presentFragment(new pq6(bundle2, null));
-                break;
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        ei3 ei3Var;
+        super.setTranslationX(f);
+        fi3 fi3Var = this.h;
+        ei3[] ei3VarArr = fi3Var.f;
+        if (fi3Var.n && (ei3Var = ei3VarArr[0]) == this) {
+            fi3Var.e.i(Math.abs(ei3Var.getTranslationX()) / ei3VarArr[0].getMeasuredWidth(), ei3VarArr[1].f);
         }
     }
 }

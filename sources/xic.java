@@ -1,54 +1,44 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseLongArray;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.text.Editable;
+import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class xic {
-    public static final xic[] f = new xic[4];
-    public final int a;
-    public final LongSparseLongArray b = new LongSparseLongArray();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final wic e = new wic(this);
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class xic extends hw3 {
+    public final /* synthetic */ byte F;
+    public final /* synthetic */ UserInfoActivity G;
 
-    public xic(int i) {
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xic(UserInfoActivity userInfoActivity, Context context, String str, int i, nvb nvbVar) {
+        super(context, str, true, false, i, nvbVar);
+        this.F = (byte) 2;
+        this.G = userInfoActivity;
     }
 
-    public final void a(td9 td9Var) {
-        TLRPC.UserStatus userStatus;
-        long currentTimeMillis = System.currentTimeMillis();
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        for (int i = 0; i < td9Var.getChildCount(); i++) {
-            View childAt = td9Var.getChildAt(i);
-            long dialogId = childAt instanceof mh3 ? ((mh3) childAt).getDialogId() : childAt instanceof kic ? ((kic) childAt).getDialogId() : 0L;
-            LongSparseLongArray longSparseLongArray = this.b;
-            int i2 = this.a;
-            if (dialogId > 0) {
-                TLRPC.User X1 = kh7.s1(i2).X1(Long.valueOf(dialogId));
-                if (X1 != null && !X1.bot && !X1.self && !X1.contact && (userStatus = X1.status) != null && !(userStatus instanceof TLRPC.TL_userStatusEmpty) && currentTimeMillis - longSparseLongArray.get(dialogId, 0L) > 3600000) {
-                    longSparseLongArray.put(dialogId, currentTimeMillis);
-                    arrayList.add(Long.valueOf(dialogId));
-                }
-            } else {
-                TLRPC.Chat M0 = kh7.s1(i2).M0(Long.valueOf(-dialogId));
-                if (ne2.T(M0) && !ne2.p0(M0) && currentTimeMillis - longSparseLongArray.get(dialogId, 0L) > 3600000) {
-                    longSparseLongArray.put(dialogId, currentTimeMillis);
-                    arrayList.add(Long.valueOf(dialogId));
-                }
-            }
+    @Override // hw3
+    public final void b(Editable editable) {
+        byte b = this.F;
+        UserInfoActivity userInfoActivity = this.G;
+        switch (b) {
+            case 0:
+                userInfoActivity.f0(true);
+                break;
+            case 1:
+                userInfoActivity.f0(true);
+                break;
+            default:
+                userInfoActivity.f0(true);
+                userInfoActivity.j0();
+                break;
         }
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        this.d.addAll(arrayList);
-        wic wicVar = this.e;
-        pl.r(wicVar);
-        pl.f3(wicVar, 300L);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ xic(UserInfoActivity userInfoActivity, Context context, String str, nvb nvbVar, byte b) {
+        super(context, str, false, false, -1, nvbVar);
+        this.F = b;
+        this.G = userInfoActivity;
     }
 }

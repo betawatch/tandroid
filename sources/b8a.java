@@ -1,305 +1,389 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
 import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.graphics.Paint;
+import android.text.SpannableString;
+import android.text.style.ForegroundColorSpan;
+import android.view.View;
+import android.view.ViewGroup;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class b8a extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
+public final class b8a extends be9 {
+    public int c;
+    public int d;
+    public int h;
+    public final /* synthetic */ r8a s;
+    public int e = -1;
+    public int f = -1;
+    public int n = 1;
+    public final ArrayList r = new ArrayList();
 
-    public /* synthetic */ b8a(byte b, Object obj, boolean z) {
-        this.a = b;
-        this.c = obj;
-        this.b = z;
+    public b8a(r8a r8aVar) {
+        this.s = r8aVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 1:
-                ((nia) obj).n = null;
-                break;
-            case 2:
-                ((bqa) obj).T1 = null;
-                break;
-            case 12:
-                efc efcVar = (efc) obj;
-                AnimatorSet animatorSet = efcVar.J;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    efcVar.J = null;
-                    break;
+    @Override // be9
+    public final boolean D(ef9 ef9Var) {
+        int i = ef9Var.f;
+        return i == 3 || i == 4;
+    }
+
+    public final void E(boolean z) {
+        r8a r8aVar = this.s;
+        int i = r8aVar.a0;
+        ArrayList arrayList = this.r;
+        new ArrayList(arrayList);
+        this.h = -1;
+        this.c = -1;
+        boolean z2 = false;
+        this.n = 0;
+        arrayList.clear();
+        ArrayList arrayList2 = r8aVar.C1;
+        byte b = 1;
+        if (arrayList2 != null) {
+            if (i == 4 && !arrayList2.isEmpty()) {
+                int i2 = this.n;
+                this.n = i2 + 1;
+                this.e = i2;
+                arrayList.add(1);
+            }
+            this.d = this.n;
+            for (int i3 = 0; i3 < r8aVar.C1.size(); i3++) {
+                this.n++;
+                arrayList.add(Integer.valueOf(Objects.hash(-4342, r8aVar.C1.get(i3))));
+            }
+        }
+        if (i == 14) {
+            ArrayList arrayList3 = r8aVar.D1;
+            if (arrayList3 != null && !arrayList3.isEmpty()) {
+                int i4 = this.n;
+                this.n = i4 + 1;
+                this.f = i4;
+                arrayList.add(2);
+                this.c = this.n;
+                for (int i5 = 0; i5 < r8aVar.D1.size(); i5++) {
+                    this.n++;
+                    arrayList.add(Integer.valueOf(Objects.hash(-7453, r8aVar.D1.get(i5))));
                 }
-                break;
-            case 13:
-                yhc yhcVar = (yhc) obj;
-                AnimatorSet animatorSet2 = yhcVar.j1;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    yhcVar.j1 = null;
-                    break;
+            }
+        } else {
+            ArrayList arrayList4 = r8aVar.E1;
+            if (arrayList4 != null) {
+                if (i == 4 && !arrayList4.isEmpty()) {
+                    int i6 = this.n;
+                    this.n = i6 + 1;
+                    this.f = i6;
+                    arrayList.add(2);
                 }
-                break;
-            case 14:
-                njc njcVar = (njc) obj;
-                AnimatorSet animatorSet3 = njcVar.o1;
-                if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    njcVar.o1 = null;
-                    break;
+                this.c = this.n;
+                for (int i7 = 0; i7 < r8aVar.E1.size(); i7++) {
+                    this.n++;
+                    arrayList.add(Integer.valueOf(Objects.hash(-7453, r8aVar.E1.get(i7))));
                 }
-                break;
-            case 16:
-                f3d f3dVar = (f3d) obj;
-                AnimatorSet animatorSet4 = f3dVar.f;
-                if (animatorSet4 != null && animatorSet4.equals(animator)) {
-                    f3dVar.f = null;
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
+            }
+        }
+        ArrayList arrayList5 = r8aVar.F1;
+        if (arrayList5 != null) {
+            int i8 = this.n;
+            this.h = i8;
+            this.n = arrayList5.size() + i8;
+        }
+        f();
+        if (r8aVar.A1 && this.n == 0) {
+            z2 = true;
+        }
+        if (r8aVar.I1 != z2) {
+            r8aVar.I1 = z2;
+            ValueAnimator valueAnimator = r8aVar.J1;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            r8aVar.J1 = ofFloat;
+            ofFloat.addUpdateListener(new w6a(r8aVar, z2, b));
+            r8aVar.J1.addListener(new k7a(r8aVar, z2, b));
+            r8aVar.J1.setInterpolator(n63.h);
+            r8aVar.J1.setDuration(100L);
+            r8aVar.J1.start();
+            if (z2) {
+                r8a.D(r8aVar.W, r8aVar.m0);
+            }
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        yf5 yf5Var;
-        Drawable[] drawableArr;
-        Drawable drawable;
-        float f;
-        byte b = this.a;
-        boolean z = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                c8a c8aVar = (c8a) obj;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = c8aVar.w;
-                float f2 = z ? 1.0f : 0.0f;
-                c8aVar.M = f2;
-                actionBarPopupWindow$ActionBarPopupWindowLayout.setBackScaleY(f2);
-                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(j63.g.getInterpolation(c8aVar.M));
-                int itemsCount = actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount();
-                for (int i = 0; i < itemsCount; i++) {
-                    float s = pl.s(c8aVar.M, i, itemsCount, 4.0f);
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.M.getChildAt(i).setTranslationY((1.0f - s) * pl.M(-12.0f));
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.M.getChildAt(i).setAlpha(s);
-                }
-                c8aVar.O = null;
-                break;
-            case 1:
-                nia niaVar = (nia) obj;
-                if (niaVar.n != null && (yf5Var = niaVar.r) != null) {
-                    if (!z) {
-                        yf5Var.setVisibility(4);
+    @Override // ie9
+    public final int b() {
+        return this.n;
+    }
+
+    @Override // ie9
+    public final int d(int i) {
+        int i2;
+        r8a r8aVar = this.s;
+        int i3 = r8aVar.a0;
+        if (i == this.e || i == this.f) {
+            return 6;
+        }
+        if (i3 == 14) {
+            ArrayList arrayList = r8aVar.D1;
+            if (arrayList != null && i >= (i2 = this.c) && i - i2 < arrayList.size()) {
+                return 4;
+            }
+        } else {
+            if (i > this.c && (i - r2) - 1 < r8aVar.E1.size()) {
+                return 5;
+            }
+        }
+        ArrayList arrayList2 = r8aVar.C1;
+        if (arrayList2 == null) {
+            return 3;
+        }
+        if (i > this.d && (i - r3) - 1 < arrayList2.size() && (i3 == 13 || ((wb9) r8aVar.C1.get((i - this.d) - 1)).g != 0)) {
+            return 3;
+        }
+        int i4 = i - this.h;
+        if (i4 < 0 || i4 >= r8aVar.F1.size()) {
+            return 4;
+        }
+        return !(r8aVar.F1.get(i - this.h) instanceof o8a) ? 3 : 6;
+    }
+
+    @Override // ie9
+    public final void t(ef9 ef9Var, int i) {
+        TLRPC.Document document;
+        Long l;
+        int i2;
+        boolean contains;
+        int cacheType;
+        int i3;
+        wb9 wb9Var;
+        int cacheType2;
+        int i4;
+        int indexOf;
+        r8a r8aVar = this.s;
+        HashSet hashSet = r8aVar.L;
+        int i5 = r8aVar.a0;
+        int i6 = r8aVar.W;
+        e7a e7aVar = r8aVar.j0;
+        int i7 = ef9Var.f;
+        View view = ef9Var.a;
+        if (i7 == 6) {
+            w7a w7aVar = (w7a) view;
+            ArrayList arrayList = r8aVar.F1;
+            if (arrayList != null && (i4 = i - this.h) >= 0 && i4 < arrayList.size()) {
+                TLRPC.Document document2 = (TLRPC.Document) r8aVar.F1.get(i - this.h);
+                if (document2 instanceof o8a) {
+                    CharSequence charSequence = ((o8a) document2).a;
+                    String str = r8aVar.B1;
+                    w7aVar.getClass();
+                    if (charSequence != null && str != null && (indexOf = charSequence.toString().toLowerCase().indexOf(str.toLowerCase())) >= 0) {
+                        SpannableString spannableString = new SpannableString(charSequence);
+                        spannableString.setSpan(new ForegroundColorSpan(svb.w0(svb.Mf, w7aVar.f.a1)), indexOf, str.length() + indexOf, 33);
+                        charSequence = spannableString;
                     }
-                    niaVar.n = null;
-                    break;
+                    w7aVar.a.setText(charSequence);
+                    w7aVar.b(false);
                 }
-                break;
-            case 2:
-                bqa bqaVar = (bqa) obj;
-                if (bqaVar.T1 != null) {
-                    bqaVar.T1 = null;
-                    if (!z) {
-                        bqaVar.E0.setVisibility(4);
-                        break;
+            } else if (i == this.e) {
+                w7aVar.a(fg6.M0(2131751154, null), false);
+            } else if (i5 == 14) {
+                w7aVar.a(fg6.M0(2131744475, null), false);
+            } else {
+                w7aVar.a(fg6.M0(2131754751, null), false);
+            }
+            w7aVar.c.setVisibility(8);
+            return;
+        }
+        if (i7 == 5) {
+            TLRPC.Document document3 = (TLRPC.Document) r8aVar.E1.get((i - this.c) - 1);
+            a8a a8aVar = (a8a) view;
+            a8aVar.a(e7aVar);
+            a8aVar.h.Z(sr5.b(document3), "100_100_firstframe", null, null, sr3.f(document3, svb.m6, 0.2f, null), 0L, "tgs", document3, 0);
+            a8aVar.R = true;
+            a8aVar.d = document3;
+            a8aVar.e = null;
+            return;
+        }
+        if (i7 != 4) {
+            if (i7 == 3) {
+                a8a a8aVar2 = (a8a) view;
+                a8aVar2.a = false;
+                a8aVar2.c = i;
+                a8aVar2.setPadding(ul.M(1.0f), ul.M(1.0f), ul.M(1.0f), ul.M(1.0f));
+                a8aVar2.setDrawable(null);
+                ArrayList arrayList2 = r8aVar.C1;
+                if (arrayList2 == null || i < 0 || i >= arrayList2.size()) {
+                    ArrayList arrayList3 = r8aVar.F1;
+                    if (arrayList3 != null && (i2 = i - this.h) >= 0 && i2 < arrayList3.size()) {
+                        document = (TLRPC.Document) r8aVar.F1.get(i - this.h);
+                        if (!(document instanceof o8a)) {
+                            l = null;
+                        }
                     }
-                }
-                break;
-            case 3:
-                fqa fqaVar = (fqa) obj;
-                ValueAnimator valueAnimator = fqaVar.B0;
-                if (valueAnimator != null && valueAnimator.equals(animator)) {
-                    fqaVar.C0 = z ? 1.0f : 0.0f;
-                    fqaVar.B0 = null;
-                    break;
-                }
-                break;
-            case 4:
-                ygb ygbVar = (ygb) obj;
-                if (z) {
-                    ygbVar.setVisibility(8);
-                }
-                ygbVar.c = null;
-                break;
-            case 5:
-                bjb bjbVar = (bjb) obj;
-                if (!z) {
-                    bjbVar.W0.setVisibility(8);
-                }
-                bjbVar.g2 = null;
-                break;
-            case 6:
-                ujb ujbVar = (ujb) obj;
-                ujbVar.J0.e();
-                ujbVar.f0 = z ? ujbVar.x.c : 0.0f;
-                wc8 currentPeerView = ujbVar.o0.getCurrentPeerView();
-                if (currentPeerView != null) {
-                    currentPeerView.invalidate();
-                }
-                ujbVar.w.invalidate();
-                ujbVar.v1 = null;
-                break;
-            case 7:
-                super.onAnimationEnd(animator);
-                nyb nybVar = (nyb) obj;
-                nybVar.N = z ? 1.0f : 0.0f;
-                nybVar.invalidate();
-                break;
-            case 8:
-                ((y0c) obj).E = z ? 1.0f : 0.0f;
-                break;
-            case 9:
-                x8c x8cVar = (x8c) obj;
-                long j = x8cVar.f;
-                if (x8cVar.e0 == animator) {
-                    x8cVar.V = z ? 1.0f : 0.0f;
-                    x8cVar.m();
-                    x8cVar.W = false;
-                    ImageView imageView = x8cVar.I;
-                    boolean z2 = x8cVar.T;
-                    int i2 = R.drawable.menu_sidebar_top;
-                    imageView.setImageResource(z2 ? R.drawable.menu_sidebar_top : R.drawable.menu_sidebar_bottom);
-                    ImageView imageView2 = x8cVar.H;
-                    if (!x8cVar.T) {
-                        i2 = R.drawable.menu_sidebar_left;
-                    }
-                    imageView2.setImageResource(i2);
-                    x8cVar.e0 = null;
-                    kh7.s1(x8cVar.e).a4.edit().putBoolean(wx6.n(j, "topicssidetabs"), x8cVar.U).putBoolean(wx6.n(j, "topicssidetabsb"), x8cVar.T).apply();
-                    Boolean bool = x8cVar.d0;
-                    if (bool != null && z != bool.booleanValue()) {
-                        boolean booleanValue = x8cVar.d0.booleanValue();
-                        x8cVar.d0 = null;
-                        x8cVar.a(booleanValue);
-                    }
-                    pl.e3(new pub(this, (byte) 11));
-                    break;
-                }
-                break;
-            case 10:
-                s8c s8cVar = (s8c) obj;
-                s8cVar.G = z ? 1.0f : 0.0f;
-                s8cVar.h();
-                break;
-            case 11:
-                w8c w8cVar = (w8c) obj;
-                w8cVar.V = z ? 1.0f : 0.0f;
-                w8cVar.h();
-                w8cVar.g();
-                break;
-            case 12:
-                efc efcVar = (efc) obj;
-                AnimatorSet animatorSet = efcVar.J;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (z) {
-                        efcVar.e.setVisibility(4);
-                        break;
-                    } else {
-                        efcVar.b.setVisibility(4);
-                        break;
-                    }
-                }
-                break;
-            case 13:
-                yhc yhcVar = (yhc) obj;
-                AnimatorSet animatorSet2 = yhcVar.j1;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    if (!z) {
-                        yhcVar.k1.setVisibility(4);
-                    }
-                    yhcVar.j1 = null;
-                    break;
-                }
-                break;
-            case 14:
-                njc njcVar = (njc) obj;
-                AnimatorSet animatorSet3 = njcVar.o1;
-                if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    if (!z) {
-                        njcVar.n1.setVisibility(4);
-                    }
-                    njcVar.o1 = null;
-                    break;
-                }
-                break;
-            case 15:
-                cuc cucVar = (cuc) obj;
-                cucVar.w = null;
-                if (z) {
-                    TextView[] textViewArr = cucVar.h;
-                    TextView textView = textViewArr[0];
-                    textViewArr[0] = textViewArr[1];
-                    textViewArr[1] = textView;
-                    textView.setVisibility(8);
-                }
-                if (!cucVar.H && (drawable = (drawableArr = cucVar.e)[1]) != null) {
-                    drawableArr[0] = drawable;
-                    drawableArr[1] = null;
-                }
-                cucVar.H = false;
-                if (!cucVar.P) {
-                    cucVar.n = cucVar.r;
-                }
-                cucVar.s = 0.0f;
-                cucVar.invalidate();
-                break;
-            case 16:
-                f3d f3dVar = (f3d) obj;
-                AnimatorSet animatorSet4 = f3dVar.f;
-                if (animatorSet4 != null && animatorSet4.equals(animator)) {
-                    f3dVar.f = null;
-                    if (!z) {
-                        f3dVar.setBackgroundColor(0);
-                        break;
-                    }
-                }
-                break;
-            case 17:
-                k5d k5dVar = (k5d) obj;
-                wt0 wt0Var = k5dVar.W;
-                if (!k5dVar.U) {
-                    wt0Var.setVisibility(8);
-                    wt0Var.setText("");
-                }
-                f = z ? 1.0f : 0.0f;
-                k5dVar.V = f;
-                wt0Var.setAlpha(f);
-                k5dVar.invalidate();
-                if (k5dVar.U) {
-                    wt0Var.requestFocus();
-                    pl.G3(wt0Var);
-                    break;
+                    document = null;
+                    l = null;
                 } else {
-                    wt0Var.clearFocus();
-                    pl.v1(wt0Var);
-                    break;
+                    wb9 wb9Var2 = (wb9) r8aVar.C1.get(i);
+                    a8aVar2.y = wb9Var2;
+                    long j = wb9Var2.g;
+                    if (j == 0) {
+                        boolean contains2 = r8aVar.K.contains(wb9Var2);
+                        a8aVar2.E = true;
+                        a8aVar2.setDrawable(yx3.g(wb9Var2.f));
+                        a8aVar2.d(contains2, false);
+                        return;
+                    }
+                    l = Long.valueOf(j);
+                    if (i5 == 14 && !uic.h(i6).p() && wb9Var2.b && wb9Var2.d) {
+                        a8aVar2.b();
+                        a8aVar2.K.setVisibility(0);
+                    } else {
+                        z7a z7aVar = a8aVar2.K;
+                        if (z7aVar != null) {
+                            z7aVar.setVisibility(4);
+                        }
+                    }
+                    document = null;
                 }
-            default:
-                ju juVar = (ju) obj;
-                wt0 wt0Var2 = juVar.c0;
-                if (!juVar.a0) {
-                    wt0Var2.setVisibility(8);
+                if (l == null && document == null) {
+                    contains = false;
+                } else {
+                    if (document != null) {
+                        a8aVar2.e = new um(document, (Paint.FontMetricsInt) null);
+                        a8aVar2.d = document;
+                        contains = hashSet.contains(Long.valueOf(document.id));
+                    } else {
+                        um umVar = new um(l.longValue(), (Paint.FontMetricsInt) null);
+                        a8aVar2.e = umVar;
+                        a8aVar2.d = umVar.document;
+                        contains = hashSet.contains(l);
+                    }
+                    jm jmVar = (jm) e7aVar.m3.get(a8aVar2.e.getDocumentId());
+                    if (jmVar == null) {
+                        cacheType = r8aVar.getCacheType();
+                        jmVar = jm.m(i6, a8aVar2.e.getDocumentId(), null, cacheType);
+                        e7aVar.m3.put(a8aVar2.e.getDocumentId(), jmVar);
+                    }
+                    a8aVar2.setDrawable(jmVar);
                 }
-                f = z ? 1.0f : 0.0f;
-                juVar.b0 = f;
-                wt0Var2.setAlpha(f);
-                juVar.j(juVar.b0);
-                juVar.S.setTranslationX(pl.M(56.0f) * juVar.b0);
-                juVar.P.setTranslationX(pl.M(112.0f) * juVar.b0);
-                juVar.invalidate();
-                break;
+                a8aVar2.d(contains, false);
+                return;
+            }
+            return;
         }
+        a8a a8aVar3 = (a8a) view;
+        a8aVar3.c = i;
+        ImageReceiver imageReceiver = a8aVar3.n;
+        ArrayList arrayList4 = r8aVar.C1;
+        if (arrayList4 == null || i < 0 || i >= arrayList4.size()) {
+            ArrayList arrayList5 = r8aVar.D1;
+            if (arrayList5 == null || i < (i3 = this.c) || i - i3 >= arrayList5.size()) {
+                return;
+            } else {
+                wb9Var = (wb9) r8aVar.D1.get(i - this.c);
+            }
+        } else {
+            wb9Var = (wb9) r8aVar.C1.get(i);
+        }
+        if (a8aVar3.h == null) {
+            ImageReceiver imageReceiver2 = new ImageReceiver(a8aVar3);
+            a8aVar3.h = imageReceiver2;
+            imageReceiver2.m0(7);
+            a8aVar3.h.I();
+        }
+        a8aVar3.h.p0(e7aVar);
+        a8aVar3.y = wb9Var;
+        a8aVar3.E = false;
+        a8aVar3.d(r8aVar.K.contains(wb9Var), false);
+        a8aVar3.b = false;
+        a8aVar3.invalidate();
+        if (i5 == 13) {
+            a8aVar3.setDrawable(yx3.g(wb9Var.f));
+        } else if (wb9Var.b || wb9Var.f == null) {
+            a8aVar3.s = false;
+            a8aVar3.e = new um(wb9Var.g, (Paint.FontMetricsInt) null);
+            a8aVar3.d = null;
+            a8aVar3.h.f();
+            imageReceiver.f();
+            jm jmVar2 = (jm) e7aVar.m3.get(a8aVar3.e.getDocumentId());
+            if (jmVar2 == null) {
+                cacheType2 = r8aVar.getCacheType();
+                jmVar2 = jm.m(i6, a8aVar3.e.getDocumentId(), null, cacheType2);
+                e7aVar.m3.put(a8aVar3.e.getDocumentId(), jmVar2);
+            }
+            a8aVar3.setDrawable(jmVar2);
+        } else {
+            a8aVar3.s = true;
+            TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) yw6.d0(i6).r.get(wb9Var.f);
+            if (tL_availableReaction != null) {
+                xnb f = sr3.f(tL_availableReaction.activate_animation, svb.m6, 0.2f, null);
+                boolean e = wc6.e(8200);
+                ImageReceiver imageReceiver3 = a8aVar3.h;
+                TLRPC.Document document4 = tL_availableReaction.select_animation;
+                if (e) {
+                    wb9 wb9Var3 = wb9Var;
+                    imageReceiver3.Y(sr5.b(document4), "60_60_pcache", sr5.b(tL_availableReaction.select_animation), "30_30_firstframe", null, null, f, 0L, "tgs", wb9Var3, 0);
+                    wb9Var = wb9Var3;
+                } else {
+                    imageReceiver3.Z(sr5.b(document4), "60_60_firstframe", null, null, f, 0L, "tgs", wb9Var, 0);
+                }
+                yw6.d0(i6);
+                yw6.o1(imageReceiver, sr5.b(tL_availableReaction.around_animation), sb9.a());
+            } else {
+                a8aVar3.h.f();
+                imageReceiver.f();
+            }
+            a8aVar3.e = null;
+            a8aVar3.d = null;
+            a8aVar3.setDrawable(null);
+            z7a z7aVar2 = a8aVar3.K;
+            if (z7aVar2 != null) {
+                z7aVar2.setVisibility(8);
+                a8aVar3.K.setImageReceiver(null);
+            }
+            if (tL_availableReaction == null && wb9Var.b) {
+                a8aVar3.setDrawable(yx3.g(wb9Var.f));
+            }
+        }
+        if (!uic.h(i6).p() && i5 == 14 && wb9Var.b && wb9Var.d) {
+            a8aVar3.b();
+            a8aVar3.K.setVisibility(0);
+            a8aVar3.setEmojicon(null);
+            return;
+        }
+        if (wb9Var.e) {
+            a8aVar3.setEmojicon(wb9Var.f);
+        } else {
+            a8aVar3.setEmojicon(null);
+        }
+        z7a z7aVar3 = a8aVar3.K;
+        if (z7aVar3 != null) {
+            z7aVar3.setVisibility(4);
+        }
+    }
+
+    @Override // ie9
+    public final ef9 x(ViewGroup viewGroup, int i) {
+        View a8aVar;
+        r8a r8aVar = this.s;
+        if (i == 6) {
+            a8aVar = new w7a(r8aVar, r8aVar.getContext(), r8aVar.a0 == 6);
+        } else if (i == 7) {
+            a8aVar = new m82(r8aVar.getContext(), (byte) 25);
+            a8aVar.setTag("searchbox");
+        } else {
+            a8aVar = new a8a(r8aVar, r8aVar.getContext());
+        }
+        if (r8aVar.g()) {
+            a8aVar.setScaleX(0.0f);
+            a8aVar.setScaleY(0.0f);
+        }
+        return new md9(a8aVar);
     }
 }

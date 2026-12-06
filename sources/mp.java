@@ -1,41 +1,65 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import androidx.appcompat.widget.ContentFrameLayout;
+import android.app.Activity;
+import android.graphics.drawable.Drawable;
+import android.window.OnBackInvokedCallback;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class mp extends ContentFrameLayout {
-    public final /* synthetic */ op r;
+public final /* synthetic */ class mp implements OnBackInvokedCallback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mp(op opVar, vy2 vy2Var) {
-        super(vy2Var);
-        this.r = opVar;
+    public /* synthetic */ mp(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        return this.r.i(keyEvent) || super.dispatchKeyEvent(keyEvent);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            int x = (int) motionEvent.getX();
-            int y = (int) motionEvent.getY();
-            if (x < -5 || y < -5 || x > getWidth() + 5 || y > getHeight() + 5) {
-                op opVar = this.r;
-                opVar.h(opVar.o(0), true);
-                return true;
-            }
+    public final void onBackInvoked() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((tp) obj).r();
+                break;
+            case 1:
+                ((yu4) obj).invoke();
+                break;
+            case 2:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                Activity activity = photoViewer.E;
+                if (!(activity instanceof LaunchActivity)) {
+                    if (photoViewer.V0()) {
+                        photoViewer.B(true, false);
+                        break;
+                    }
+                } else {
+                    ((LaunchActivity) activity).onBackPressed();
+                    break;
+                }
+                break;
+            case 3:
+                ((kjb) obj).L();
+                break;
+            case 4:
+                dkb dkbVar = (dkb) obj;
+                LaunchActivity launchActivity = LaunchActivity.H1;
+                if (launchActivity == null) {
+                    dkbVar.p();
+                    break;
+                } else {
+                    launchActivity.onBackPressed();
+                    break;
+                }
+            case 5:
+                ((Runnable) obj).run();
+                break;
+            default:
+                ((xrc) obj).run();
+                break;
         }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View
-    public final void setBackgroundResource(int i) {
-        setBackgroundDrawable(lzd.a(getContext(), i));
     }
 }

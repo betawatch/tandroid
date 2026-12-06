@@ -1,171 +1,121 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
 import android.view.View;
-import android.view.ViewTreeObserver;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import androidx.mediarouter.app.OverlayListView;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
+import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.gms.common.api.Scope;
+import j$.util.Objects;
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.util.Comparator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class bz6 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ jz6 b;
+public final class bz6 implements Comparator {
+    public static final bz6 b = new bz6(0);
+    public static final bz6 c = new bz6(1);
+    public static final bz6 d = new bz6(2);
+    public static final /* synthetic */ bz6 e = new bz6(3);
+    public static final /* synthetic */ bz6 f = new bz6(12);
+    public static final /* synthetic */ bz6 h = new bz6(13);
+    public final /* synthetic */ byte a;
 
-    public bz6(jz6 jz6Var, boolean z) {
-        this.b = jz6Var;
-        this.a = z;
+    public /* synthetic */ bz6(byte b2) {
+        this.a = b2;
     }
 
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    public final void onGlobalLayout() {
-        int i;
-        HashMap hashMap;
-        HashMap hashMap2;
-        Bitmap bitmap;
-        jz6 jz6Var = this.b;
-        jz6Var.K.getViewTreeObserver().removeGlobalOnLayoutListener(this);
-        if (jz6Var.w0) {
-            jz6Var.x0 = true;
-            return;
+    /* JADX WARN: Code restructure failed: missing block: B:44:0x00c6, code lost:
+    
+        if (r5 == null) goto L47;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:46:?, code lost:
+    
+        return -1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:48:?, code lost:
+    
+        return 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x00cf, code lost:
+    
+        if (r5 != false) goto L46;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.util.Comparator
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                return ((x07) obj).d.compareToIgnoreCase(((x07) obj2).d);
+            case 1:
+                return ((x07) obj).d.compareToIgnoreCase(((x07) obj2).d);
+            case 2:
+                return ((x07) obj).d.compareToIgnoreCase(((x07) obj2).d);
+            case 3:
+                ((ygd) obj2).getClass();
+                ((ygd) obj).getClass();
+                return 0;
+            case 4:
+                return ((un2) obj2).b() - ((un2) obj).b();
+            case 5:
+                sq3 sq3Var = (sq3) obj;
+                sq3 sq3Var2 = (sq3) obj2;
+                int i = sq3Var.a - sq3Var2.a;
+                return i == 0 ? sq3Var.b - sq3Var2.b : i;
+            case 6:
+                Runnable runnable = (Runnable) obj;
+                Runnable runnable2 = (Runnable) obj2;
+                return (runnable2 instanceof er3 ? ((er3) runnable2).a : 1) - (runnable instanceof er3 ? ((er3) runnable).a : 1);
+            case 7:
+                zx4 zx4Var = (zx4) obj;
+                zx4 zx4Var2 = (zx4) obj2;
+                RecyclerView recyclerView = zx4Var.d;
+                if ((recyclerView == null) == (zx4Var2.d == null)) {
+                    boolean z = zx4Var.a;
+                    if (z == zx4Var2.a) {
+                        int i2 = zx4Var2.b - zx4Var.b;
+                        if (i2 == 0 && (i2 = zx4Var.c - zx4Var2.c) == 0) {
+                            return 0;
+                        }
+                        return i2;
+                    }
+                }
+                break;
+            case 8:
+                return ((w7b) obj).d - ((w7b) obj2).d;
+            case 9:
+                InetAddress inetAddress = (InetAddress) obj;
+                if (inetAddress.getClass() != ((InetAddress) obj2).getClass()) {
+                    return inetAddress instanceof Inet6Address ? -1 : 1;
+                }
+                return 0;
+            case 10:
+                return ((ypc) obj).b - ((ypc) obj2).b;
+            case 11:
+                zpc zpcVar = (zpc) ((View) obj).getLayoutParams();
+                zpc zpcVar2 = (zpc) ((View) obj2).getLayoutParams();
+                boolean z2 = zpcVar.a;
+                return z2 != zpcVar2.a ? z2 ? 1 : -1 : zpcVar.e - zpcVar2.e;
+            case 12:
+                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
+            case 13:
+                eb4 eb4Var = (eb4) obj2;
+                eb4 eb4Var2 = (eb4) obj;
+                return !eb4Var2.a.equals(eb4Var.a) ? eb4Var2.a.compareTo(eb4Var.a) : Long.compare(eb4Var2.b(), eb4Var.b());
+            case 14:
+                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
+            default:
+                Map.Entry entry = (Map.Entry) obj;
+                Map.Entry entry2 = (Map.Entry) obj2;
+                Objects.requireNonNull(entry);
+                Objects.requireNonNull(entry2);
+                Comparable comparable = (Comparable) entry.getKey();
+                Comparable comparable2 = (Comparable) entry2.getKey();
+                comparable.getClass();
+                comparable2.getClass();
+                return comparable.compareTo(comparable2);
         }
-        r07 r07Var = jz6Var.r;
-        int i2 = jz6Var.R.getLayoutParams().height;
-        jz6.o(-1, jz6Var.R);
-        jz6Var.u(jz6Var.h());
-        View decorView = jz6Var.getWindow().getDecorView();
-        decorView.measure(View.MeasureSpec.makeMeasureSpec(jz6Var.getWindow().getAttributes().width, TLObject.FLAG_30), 0);
-        jz6.o(i2, jz6Var.R);
-        if (!(jz6Var.L.getDrawable() instanceof BitmapDrawable) || (bitmap = ((BitmapDrawable) jz6Var.L.getDrawable()).getBitmap()) == null) {
-            i = 0;
-        } else {
-            i = jz6Var.k(bitmap.getWidth(), bitmap.getHeight());
-            jz6Var.L.setScaleType(bitmap.getWidth() >= bitmap.getHeight() ? ImageView.ScaleType.FIT_XY : ImageView.ScaleType.FIT_CENTER);
-        }
-        int l = jz6Var.l(jz6Var.h());
-        int size = jz6Var.X.size();
-        int size2 = jz6Var.n() ? DesugarCollections.unmodifiableList(r07Var.v).size() * jz6Var.f0 : 0;
-        if (size > 0) {
-            size2 += jz6Var.h0;
-        }
-        int min = Math.min(size2, jz6Var.g0);
-        if (!jz6Var.v0) {
-            min = 0;
-        }
-        int max = Math.max(i, min) + l;
-        Rect rect = new Rect();
-        decorView.getWindowVisibleDisplayFrame(rect);
-        int height = rect.height() - (jz6Var.J.getMeasuredHeight() - jz6Var.K.getMeasuredHeight());
-        if (i <= 0 || max > height) {
-            if (jz6Var.R.getMeasuredHeight() + jz6Var.V.getLayoutParams().height >= jz6Var.K.getMeasuredHeight()) {
-                jz6Var.L.setVisibility(8);
-            }
-            max = min + l;
-            i = 0;
-        } else {
-            jz6Var.L.setVisibility(0);
-            jz6.o(i, jz6Var.L);
-        }
-        if (!jz6Var.h() || max > height) {
-            jz6Var.S.setVisibility(8);
-        } else {
-            jz6Var.S.setVisibility(0);
-        }
-        jz6Var.u(jz6Var.S.getVisibility() == 0);
-        int l2 = jz6Var.l(jz6Var.S.getVisibility() == 0);
-        int max2 = Math.max(i, min) + l2;
-        if (max2 > height) {
-            min -= max2 - height;
-        } else {
-            height = max2;
-        }
-        jz6Var.R.clearAnimation();
-        jz6Var.V.clearAnimation();
-        jz6Var.K.clearAnimation();
-        LinearLayout linearLayout = jz6Var.R;
-        boolean z = this.a;
-        if (z) {
-            jz6Var.f(l2, linearLayout);
-            jz6Var.f(min, jz6Var.V);
-            jz6Var.f(height, jz6Var.K);
-        } else {
-            jz6.o(l2, linearLayout);
-            jz6.o(min, jz6Var.V);
-            jz6.o(height, jz6Var.K);
-        }
-        jz6.o(rect.height(), jz6Var.I);
-        List unmodifiableList = DesugarCollections.unmodifiableList(r07Var.v);
-        boolean isEmpty = unmodifiableList.isEmpty();
-        ArrayList arrayList = jz6Var.X;
-        if (isEmpty) {
-            arrayList.clear();
-            jz6Var.W.notifyDataSetChanged();
-            return;
-        }
-        if (new HashSet(arrayList).equals(new HashSet(unmodifiableList))) {
-            jz6Var.W.notifyDataSetChanged();
-            return;
-        }
-        if (z) {
-            OverlayListView overlayListView = jz6Var.V;
-            iz6 iz6Var = jz6Var.W;
-            hashMap = new HashMap();
-            int firstVisiblePosition = overlayListView.getFirstVisiblePosition();
-            for (int i3 = 0; i3 < overlayListView.getChildCount(); i3++) {
-                Object item = iz6Var.getItem(firstVisiblePosition + i3);
-                View childAt = overlayListView.getChildAt(i3);
-                hashMap.put(item, new Rect(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom()));
-            }
-        } else {
-            hashMap = null;
-        }
-        if (z) {
-            Context context = jz6Var.s;
-            OverlayListView overlayListView2 = jz6Var.V;
-            iz6 iz6Var2 = jz6Var.W;
-            hashMap2 = new HashMap();
-            int firstVisiblePosition2 = overlayListView2.getFirstVisiblePosition();
-            for (int i4 = 0; i4 < overlayListView2.getChildCount(); i4++) {
-                Object item2 = iz6Var2.getItem(firstVisiblePosition2 + i4);
-                View childAt2 = overlayListView2.getChildAt(i4);
-                Bitmap createBitmap = Bitmap.createBitmap(childAt2.getWidth(), childAt2.getHeight(), Bitmap.Config.ARGB_8888);
-                childAt2.draw(new Canvas(createBitmap));
-                hashMap2.put(item2, new BitmapDrawable(context.getResources(), createBitmap));
-            }
-        } else {
-            hashMap2 = null;
-        }
-        ArrayList arrayList2 = jz6Var.X;
-        HashSet hashSet = new HashSet(unmodifiableList);
-        hashSet.removeAll(arrayList2);
-        jz6Var.Y = hashSet;
-        HashSet hashSet2 = new HashSet(jz6Var.X);
-        hashSet2.removeAll(unmodifiableList);
-        jz6Var.Z = hashSet2;
-        jz6Var.X.addAll(0, jz6Var.Y);
-        jz6Var.X.removeAll(jz6Var.Z);
-        jz6Var.W.notifyDataSetChanged();
-        if (z && jz6Var.v0) {
-            if (jz6Var.Z.size() + jz6Var.Y.size() > 0) {
-                jz6Var.V.setEnabled(false);
-                jz6Var.V.requestLayout();
-                jz6Var.w0 = true;
-                jz6Var.V.getViewTreeObserver().addOnGlobalLayoutListener(new dz6(jz6Var, hashMap, hashMap2));
-                return;
-            }
-        }
-        jz6Var.Y = null;
-        jz6Var.Z = null;
     }
 }

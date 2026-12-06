@@ -1,35 +1,49 @@
 // default package
 
-import org.telegram.messenger.PushListenerController;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class c59 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ long d;
+public final class c59 implements Parcelable {
 
-    public /* synthetic */ c59(String str, String str2, long j, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = str2;
-        this.d = j;
+    /* JADX INFO: Fake field, exist only in values array */
+    c59 EF5;
+    public static final /* synthetic */ c59[] a = {new c59("PUBLIC_KEY", 0)};
+    public static final Parcelable.Creator<c59> CREATOR = new pmd((byte) 1);
+
+    public static c59 a(String str) {
+        for (c59 c59Var : values()) {
+            c59Var.getClass();
+            if (str.equals("public-key")) {
+                return c59Var;
+            }
+        }
+        throw new b59(xg4.y("PublicKeyCredentialType ", str, " not supported"));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        String str = this.c;
-        String str2 = this.b;
-        switch (b) {
-            case 0:
-                PushListenerController.lambda$processRemoteMessage$6(str2, str, j);
-                break;
-            default:
-                PushListenerController.lambda$processRemoteMessage$7(str2, str, j);
-                break;
-        }
+    public static c59 valueOf(String str) {
+        return (c59) Enum.valueOf(c59.class, str);
+    }
+
+    public static c59[] values() {
+        return (c59[]) a.clone();
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "public-key";
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString("public-key");
     }
 }

@@ -1,27 +1,14 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class uo5 {
-    public static final uo5 a;
-    public static final uo5 b;
-    public static final /* synthetic */ uo5[] c;
+import android.os.IBinder;
 
-    static {
-        uo5 uo5Var = new uo5("BACK", 0);
-        a = uo5Var;
-        uo5 uo5Var2 = new uo5("MENU", 1);
-        b = uo5Var2;
-        c = new uo5[]{uo5Var, uo5Var2};
-    }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class uo5 implements wo5 {
+    public IBinder a;
 
-    public static uo5 valueOf(String str) {
-        return (uo5) Enum.valueOf(uo5.class, str);
-    }
-
-    public static uo5[] values() {
-        return (uo5[]) c.clone();
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

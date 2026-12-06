@@ -1,200 +1,214 @@
 // default package
 
-import android.content.Intent;
-import android.graphics.Bitmap;
-import android.os.Parcelable;
-import android.os.PersistableBundle;
-import android.text.TextUtils;
-import androidx.core.graphics.drawable.IconCompat;
-import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.UUID;
+import android.util.Log;
+import j$.util.Objects;
+import java.util.Map;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class hra implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ jk9 c;
-    public final /* synthetic */ ShortcutInfoCompatSaverImpl d;
+public final class hra {
+    public final gia a;
+    public final eha b;
+    public final dha c;
+    public final mzb d;
+    public final s93 e;
+    public final hv8 f;
+    public final oz2 g;
+    public tga h;
+    public boolean i;
+    public boolean j;
+    public String k;
 
-    public /* synthetic */ hra(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, ArrayList arrayList, jk9 jk9Var, byte b) {
-        this.a = b;
-        this.d = shortcutInfoCompatSaverImpl;
-        this.b = arrayList;
-        this.c = jk9Var;
+    public hra(gia giaVar, eha ehaVar, dha dhaVar, mzb mzbVar, s93 s93Var, hv8 hv8Var, oz2 oz2Var) {
+        giaVar.getClass();
+        ehaVar.getClass();
+        dhaVar.getClass();
+        mzbVar.getClass();
+        s93Var.getClass();
+        hv8Var.getClass();
+        oz2Var.getClass();
+        this.a = giaVar;
+        this.b = ehaVar;
+        this.c = dhaVar;
+        this.d = mzbVar;
+        this.e = s93Var;
+        this.f = hv8Var;
+        this.g = oz2Var;
+        this.k = "";
+        e3e.b(cne.a(oz2Var), new dra(this, null, (byte) 0));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0035, code lost:
+    public final void a() {
+        this.i = false;
+        if (this.h == null) {
+            Log.d("FirebaseSessions", "App backgrounded, but local SessionData not initialized");
+            return;
+        }
+        Log.d("FirebaseSessions", "App backgrounded on " + this.f.a());
+        e3e.b(cne.a(this.g), new dra(this, null, (byte) 1));
+    }
+
+    public final void b() {
+        byte b = 1;
+        this.i = true;
+        tga tgaVar = this.h;
+        if (tgaVar == null) {
+            this.j = true;
+            Log.d("FirebaseSessions", "App foregrounded, but local SessionData not initialized");
+            return;
+        }
+        bz2 bz2Var = null;
+        if (tgaVar == null) {
+            dw5.e("localSessionData");
+            throw null;
+        }
+        Log.d("FirebaseSessions", "App foregrounded on " + this.f.a());
+        if (d(tgaVar) || c(tgaVar)) {
+            e3e.b(cne.a(this.g), new km4(this, tgaVar, bz2Var, b));
+        }
+    }
+
+    public final boolean c(tga tgaVar) {
+        Map map = tgaVar.c;
+        boolean z = true;
+        hv8 hv8Var = this.f;
+        if (map == null) {
+            Log.d("FirebaseSessions", "No process data for " + hv8Var.a());
+            return true;
+        }
+        hv8Var.getClass();
+        fv8 fv8Var = (fv8) map.get(hv8Var.a());
+        if (fv8Var != null && fv8Var.a == hv8Var.c && dw5.a(fv8Var.b, (String) hv8Var.d.getValue())) {
+            z = false;
+        }
+        if (z) {
+            Log.d("FirebaseSessions", "Process " + hv8Var.a() + " is stale");
+        }
+        return z;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x004b, code lost:
     
-        if (r9 != 5) goto L21;
+        if (ju3.c(r8) == false) goto L17;
      */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x009c  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00a9  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x00b6  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00c2  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x0117 A[SYNTHETIC] */
-    @Override // java.lang.Runnable
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0037, code lost:
+    
+        if (ju3.c(r8) == false) goto L17;
+     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void run() {
-        String str;
-        String str2;
-        era eraVar;
-        jd8[] jd8VarArr;
-        PersistableBundle persistableBundle;
-        byte b = this.a;
-        jk9 jk9Var = this.c;
-        ArrayList arrayList = this.b;
-        ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl = this.d;
-        switch (b) {
-            case 0:
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    String str3 = (String) obj;
-                    shortcutInfoCompatSaverImpl.b.remove(str3);
-                    gc6 gc6Var = (gc6) shortcutInfoCompatSaverImpl.c.remove(str3);
-                    if (gc6Var != null) {
-                        gc6Var.cancel(false);
-                    }
-                }
-                shortcutInfoCompatSaverImpl.h(jk9Var);
-                break;
-            default:
-                int size2 = arrayList.size();
-                int i2 = 0;
-                while (i2 < size2) {
-                    Object obj2 = arrayList.get(i2);
-                    i2++;
-                    era eraVar2 = (era) obj2;
-                    Set set = eraVar2.j;
-                    if (set != null && !set.isEmpty()) {
-                        IconCompat iconCompat = eraVar2.h;
-                        if (iconCompat != null) {
-                            int i3 = iconCompat.i();
-                            if (i3 != 1) {
-                                if (i3 == 2) {
-                                    str = shortcutInfoCompatSaverImpl.a.getResources().getResourceName(iconCompat.g());
-                                    str2 = null;
-                                    eraVar = new era();
-                                    eraVar.a = eraVar2.a;
-                                    eraVar.b = eraVar2.b;
-                                    Intent[] intentArr = eraVar2.c;
-                                    eraVar.c = (Intent[]) Arrays.copyOf(intentArr, intentArr.length);
-                                    eraVar.d = eraVar2.d;
-                                    eraVar.e = eraVar2.e;
-                                    eraVar.f = eraVar2.f;
-                                    eraVar.g = eraVar2.g;
-                                    eraVar.h = eraVar2.h;
-                                    eraVar.k = eraVar2.k;
-                                    eraVar.l = eraVar2.l;
-                                    eraVar.m = eraVar2.m;
-                                    jd8VarArr = eraVar2.i;
-                                    if (jd8VarArr != null) {
-                                        eraVar.i = (jd8[]) Arrays.copyOf(jd8VarArr, jd8VarArr.length);
-                                    }
-                                    if (eraVar2.j != null) {
-                                        eraVar.j = new HashSet(eraVar2.j);
-                                    }
-                                    persistableBundle = eraVar2.n;
-                                    if (persistableBundle != null) {
-                                        eraVar.n = persistableBundle;
-                                    }
-                                    eraVar.h = null;
-                                    if (TextUtils.isEmpty(eraVar.e)) {
-                                        zf6.i("Shortcut must have a non-empty label");
-                                        break;
-                                    } else {
-                                        Intent[] intentArr2 = eraVar.c;
-                                        if (intentArr2 == null || intentArr2.length == 0) {
-                                            zf6.i("Shortcut must have an intent");
-                                            break;
-                                        } else {
-                                            kra kraVar = new kra(eraVar, str, str2);
-                                            Bitmap f = str2 != null ? eraVar2.h.f() : null;
-                                            String str4 = eraVar2.b;
-                                            shortcutInfoCompatSaverImpl.b.put(str4, kraVar);
-                                            if (f != null) {
-                                                syd sydVar = new syd((Object) shortcutInfoCompatSaverImpl, (Parcelable) f, (Object) str2, (byte) 11);
-                                                jk9 jk9Var2 = new jk9();
-                                                shortcutInfoCompatSaverImpl.e.submit(new yv4((Object) jk9Var2, (Object) sydVar, (byte) 14));
-                                                gc6 gc6Var2 = (gc6) shortcutInfoCompatSaverImpl.c.put(str4, jk9Var2);
-                                                if (gc6Var2 != null) {
-                                                    gc6Var2.cancel(false);
-                                                }
-                                                jk9Var2.b(new wz1(this, str4, jk9Var2, (byte) 3), shortcutInfoCompatSaverImpl.d);
-                                            }
-                                        }
-                                    }
-                                } else {
-                                    break;
-                                }
-                            }
-                            str2 = new File(shortcutInfoCompatSaverImpl.g, UUID.randomUUID().toString()).getAbsolutePath();
-                            str = null;
-                            eraVar = new era();
-                            eraVar.a = eraVar2.a;
-                            eraVar.b = eraVar2.b;
-                            Intent[] intentArr3 = eraVar2.c;
-                            eraVar.c = (Intent[]) Arrays.copyOf(intentArr3, intentArr3.length);
-                            eraVar.d = eraVar2.d;
-                            eraVar.e = eraVar2.e;
-                            eraVar.f = eraVar2.f;
-                            eraVar.g = eraVar2.g;
-                            eraVar.h = eraVar2.h;
-                            eraVar.k = eraVar2.k;
-                            eraVar.l = eraVar2.l;
-                            eraVar.m = eraVar2.m;
-                            jd8VarArr = eraVar2.i;
-                            if (jd8VarArr != null) {
-                            }
-                            if (eraVar2.j != null) {
-                            }
-                            persistableBundle = eraVar2.n;
-                            if (persistableBundle != null) {
-                            }
-                            eraVar.h = null;
-                            if (TextUtils.isEmpty(eraVar.e)) {
-                            }
-                        }
-                        str = null;
-                        str2 = null;
-                        eraVar = new era();
-                        eraVar.a = eraVar2.a;
-                        eraVar.b = eraVar2.b;
-                        Intent[] intentArr32 = eraVar2.c;
-                        eraVar.c = (Intent[]) Arrays.copyOf(intentArr32, intentArr32.length);
-                        eraVar.d = eraVar2.d;
-                        eraVar.e = eraVar2.e;
-                        eraVar.f = eraVar2.f;
-                        eraVar.g = eraVar2.g;
-                        eraVar.h = eraVar2.h;
-                        eraVar.k = eraVar2.k;
-                        eraVar.l = eraVar2.l;
-                        eraVar.m = eraVar2.m;
-                        jd8VarArr = eraVar2.i;
-                        if (jd8VarArr != null) {
-                        }
-                        if (eraVar2.j != null) {
-                        }
-                        persistableBundle = eraVar2.n;
-                        if (persistableBundle != null) {
-                        }
-                        eraVar.h = null;
-                        if (TextUtils.isEmpty(eraVar.e)) {
-                        }
-                    }
-                }
-                shortcutInfoCompatSaverImpl.h(jk9Var);
-                break;
+    public final boolean d(tga tgaVar) {
+        long c;
+        izb izbVar = tgaVar.b;
+        xga xgaVar = tgaVar.a;
+        if (izbVar == null) {
+            Log.d("FirebaseSessions", "Session " + xgaVar.a + " has not backgrounded yet");
+            return false;
         }
+        this.d.getClass();
+        izb a = mzb.a();
+        int i = ju3.d;
+        long d = gse.d(a.a - izbVar.a, nu3.c);
+        gia giaVar = this.a;
+        ju3 c2 = giaVar.a.c();
+        if (c2 != null) {
+            c = c2.a;
+            if (c > 0) {
+            }
+        }
+        ju3 c3 = giaVar.b.c();
+        if (c3 != null) {
+            c = c3.a;
+            if (c > 0) {
+            }
+        }
+        c = gse.c(30, nu3.e);
+        boolean z = ju3.b(d, c) > 0;
+        if (z) {
+            Log.d("FirebaseSessions", "Session " + xgaVar.a + " is expired");
+        }
+        return z;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0063  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x0032  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object e(String str, era eraVar, bz2 bz2Var) {
+        gra graVar;
+        int i;
+        String str2;
+        if (bz2Var instanceof gra) {
+            graVar = (gra) bz2Var;
+            int i2 = graVar.e;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                graVar.e = i2 - TLObject.FLAG_31;
+                Object obj = graVar.c;
+                xz2 xz2Var = xz2.a;
+                i = graVar.e;
+                if (i != 0) {
+                    i6f.b(obj);
+                    if (dw5.a(this.k, str)) {
+                        return chc.a;
+                    }
+                    this.k = str;
+                    sm4 sm4Var = sm4.a;
+                    graVar.a = str;
+                    graVar.b = eraVar;
+                    graVar.e = 1;
+                    obj = sm4Var.b(graVar);
+                    if (obj == xz2Var) {
+                        return xz2Var;
+                    }
+                } else {
+                    if (i != 1) {
+                        fpb.c("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    eraVar = graVar.b;
+                    str = graVar.a;
+                    i6f.b(obj);
+                }
+                for (v03 v03Var : ((Map) obj).values()) {
+                    oha ohaVar = new oha(str);
+                    v03Var.getClass();
+                    String str3 = "App Quality Sessions session changed: " + ohaVar;
+                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                        Log.d("FirebaseCrashlytics", str3, null);
+                    }
+                    f27 f27Var = v03Var.b;
+                    synchronized (f27Var) {
+                        if (!Objects.equals((String) f27Var.d, str)) {
+                            f27.d0((ng4) f27Var.b, (String) f27Var.c, str);
+                            f27Var.d = str;
+                        }
+                    }
+                    int ordinal = eraVar.ordinal();
+                    if (ordinal == 0) {
+                        str2 = "Notified " + nha.a + " of new session " + str;
+                    } else {
+                        if (ordinal != 1) {
+                            throw new ur2();
+                        }
+                        str2 = "Notified " + nha.a + " of new fallback session " + str;
+                    }
+                    Log.d("FirebaseSessions", str2);
+                }
+                return chc.a;
+            }
+        }
+        graVar = new gra(this, bz2Var);
+        Object obj2 = graVar.c;
+        xz2 xz2Var2 = xz2.a;
+        i = graVar.e;
+        if (i != 0) {
+        }
+        while (r5.hasNext()) {
+        }
+        return chc.a;
     }
 }

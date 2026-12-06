@@ -1,45 +1,40 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import java.io.Closeable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class r0a extends t0a {
-    public final /* synthetic */ TLRPC.User b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class r0a implements r76, Closeable {
+    public final String a;
+    public final q0a b;
+    public boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r0a(String str, TLRPC.User user) {
-        super(str);
-        this.b = user;
+    public r0a(String str, q0a q0aVar) {
+        this.a = str;
+        this.b = q0aVar;
     }
 
-    @Override // t0a
-    public final String b() {
-        return bjc.r(this.b);
-    }
-
-    @Override // t0a
-    public final void c(e eVar) {
-        TLRPC.User user = this.b;
-        if (user.id != nic.h(nic.t0).e()) {
-            eVar.presentFragment(ProfileActivity.Q2(user.id));
+    public final void a(gp gpVar, m76 m76Var) {
+        gpVar.getClass();
+        m76Var.getClass();
+        if (this.c) {
+            fpb.c("Already attached to lifecycleOwner");
             return;
         }
-        Bundle bundle = new Bundle();
-        bundle.putLong("user_id", user.id);
-        bundle.putBoolean("my_profile", true);
-        eVar.presentFragment(new ProfileActivity(bundle, null));
+        this.c = true;
+        m76Var.a(this);
+        gpVar.f(this.a, this.b.e);
     }
 
-    @Override // t0a
-    public final void d(ImageReceiver imageReceiver) {
-        pc0 pc0Var = new pc0((hvb) null);
-        TLRPC.User user = this.b;
-        pc0Var.q(user);
-        imageReceiver.U(user, pc0Var, null);
+    @Override // r76
+    public final void b(u76 u76Var, k76 k76Var) {
+        if (k76Var == k76.ON_DESTROY) {
+            this.c = false;
+            u76Var.m().b(this);
+        }
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

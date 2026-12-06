@@ -1,17 +1,13 @@
 // default package
 
-import android.view.ActionMode;
-import android.view.SearchEvent;
-import android.view.Window;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public abstract class s9d {
-    public static boolean a(Window.Callback callback, SearchEvent searchEvent) {
-        return callback.onSearchRequested(searchEvent);
-    }
-
-    public static ActionMode b(Window.Callback callback, ActionMode.Callback callback2, int i) {
-        return callback.onWindowStartingActionMode(callback2, i);
-    }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class s9d {
+    public float c;
+    public float a = Float.MAX_VALUE;
+    public float b = -3.4028235E38f;
+    public final StringBuilder d = new StringBuilder();
+    public final ArrayList e = new ArrayList();
 }

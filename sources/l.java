@@ -2,7 +2,7 @@
 
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class l implements Runnable {
     public final /* synthetic */ byte a;
@@ -19,37 +19,37 @@ public final /* synthetic */ class l implements Runnable {
         EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                pl.v1(editTextBoldCursor);
+                ul.v1(editTextBoldCursor);
                 break;
             case 1:
                 editTextBoldCursor.requestFocus();
-                pl.G3(editTextBoldCursor);
+                ul.G3(editTextBoldCursor);
                 break;
             case 2:
                 editTextBoldCursor.requestFocus();
-                pl.G3(editTextBoldCursor);
+                ul.G3(editTextBoldCursor);
                 break;
             case 3:
-                pl.G3(editTextBoldCursor);
+                ul.G3(editTextBoldCursor);
                 break;
             case 4:
-                pl.G3(editTextBoldCursor);
+                ul.G3(editTextBoldCursor);
                 break;
             case 5:
                 editTextBoldCursor.requestFocus();
-                pl.G3(editTextBoldCursor);
+                ul.G3(editTextBoldCursor);
                 break;
             case 6:
-                pl.G3(editTextBoldCursor);
+                ul.G3(editTextBoldCursor);
                 break;
             case 7:
                 editTextBoldCursor.requestFocus();
-                pl.G3(editTextBoldCursor);
+                ul.G3(editTextBoldCursor);
                 break;
             default:
                 editTextBoldCursor.requestFocus();
                 editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
-                pl.G3(editTextBoldCursor);
+                ul.G3(editTextBoldCursor);
                 break;
         }
     }

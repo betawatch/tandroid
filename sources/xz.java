@@ -1,32 +1,17 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xz implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ hvb c;
-    public final /* synthetic */ TL_stars.StarGift d;
+public final class xz {
+    public final long a;
+    public final boolean b;
+    public final TLRPC.TL_textWithEntities c;
 
-    public /* synthetic */ xz(Context context, hvb hvbVar, TL_stars.StarGift starGift, byte b) {
-        this.a = b;
-        this.b = context;
-        this.c = hvbVar;
-        this.d = starGift;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                e00.W0(this.c, this.b, this.d);
-                break;
-            default:
-                e00.W0(this.c, this.b, this.d);
-                break;
-        }
+    public xz(long j, boolean z, TLRPC.TL_textWithEntities tL_textWithEntities) {
+        this.a = j;
+        this.b = z;
+        this.c = tL_textWithEntities;
     }
 }

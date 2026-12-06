@@ -1,24 +1,119 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class g72 extends oc0 {
-    public final /* synthetic */ h72 F;
+public abstract class g72 extends qj8 {
+    public final /* synthetic */ ChatAttachAlertPhotoLayout a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g72(h72 h72Var, Context context) {
-        super(context);
-        this.F = h72Var;
+    public g72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
+        this.a = chatAttachAlertPhotoLayout;
     }
 
-    @Override // oc0, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.F.x;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(chatAttachAlertPhotoLayout.W0, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(chatAttachAlertPhotoLayout.W0, TLObject.FLAG_30));
+    @Override // qj8, wj8
+    public final int D(int i, lmc lmcVar) {
+        boolean z;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
+        x62 x62Var = chatAttachAlertPhotoLayout.K;
+        x62 x62Var2 = chatAttachAlertPhotoLayout.Q;
+        b32 b32Var = chatAttachAlertPhotoLayout.d;
+        if (b32Var.W2 < 0 || ChatAttachAlertPhotoLayout.L1.size() < b32Var.W2 || w(i)) {
+            boolean z2 = ChatAttachAlertPhotoLayout.J1;
+            ct6 t0 = chatAttachAlertPhotoLayout.t0(i);
+            if (t0 != null && !chatAttachAlertPhotoLayout.m0(t0)) {
+                if (ChatAttachAlertPhotoLayout.L1.size() + 1 <= chatAttachAlertPhotoLayout.y0()) {
+                    int e0 = chatAttachAlertPhotoLayout.e0(t0, -1);
+                    if (e0 == -1) {
+                        e0 = ChatAttachAlertPhotoLayout.M1.indexOf(Integer.valueOf(t0.C));
+                        z = true;
+                    } else {
+                        t0.s = null;
+                        z = false;
+                    }
+                    t0.s = lmcVar;
+                    int childCount = x62Var2.getChildCount();
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 >= childCount) {
+                            break;
+                        }
+                        View childAt = x62Var2.getChildAt(i2);
+                        if (!(childAt instanceof se8) || ((Integer) childAt.getTag()).intValue() != i) {
+                            i2++;
+                        } else if ((b32Var.k1 instanceof gw1) && b32Var.X2) {
+                            ((se8) childAt).c(e0, z, false);
+                        } else {
+                            ((se8) childAt).c(-1, z, false);
+                        }
+                    }
+                    int childCount2 = x62Var.getChildCount();
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= childCount2) {
+                            break;
+                        }
+                        View childAt2 = x62Var.getChildAt(i3);
+                        if (!(childAt2 instanceof se8) || ((Integer) childAt2.getTag()).intValue() != i) {
+                            i3++;
+                        } else if ((b32Var.k1 instanceof gw1) && b32Var.X2) {
+                            ((se8) childAt2).c(e0, z, false);
+                        } else {
+                            ((se8) childAt2).c(-1, z, false);
+                        }
+                    }
+                    b32Var.m1(z ? 1 : 2);
+                    return e0;
+                }
+            }
+        }
+        return -1;
+    }
+
+    @Override // qj8, wj8
+    public final int G() {
+        return ChatAttachAlertPhotoLayout.L1.size();
+    }
+
+    @Override // qj8, wj8
+    public final boolean O() {
+        b32 b32Var = this.a.d;
+        return b32Var != null && b32Var.o1;
+    }
+
+    @Override // qj8, wj8
+    public final int S(int i) {
+        boolean z = ChatAttachAlertPhotoLayout.J1;
+        ct6 t0 = this.a.t0(i);
+        if (t0 == null) {
+            return -1;
+        }
+        return ChatAttachAlertPhotoLayout.M1.indexOf(Integer.valueOf(t0.C));
+    }
+
+    @Override // qj8, wj8
+    public final ArrayList d() {
+        return ChatAttachAlertPhotoLayout.M1;
+    }
+
+    @Override // qj8, wj8
+    public final void m() {
+        boolean z = ChatAttachAlertPhotoLayout.J1;
+        this.a.O0();
+    }
+
+    @Override // qj8, wj8
+    public final HashMap u() {
+        return ChatAttachAlertPhotoLayout.L1;
+    }
+
+    @Override // qj8, wj8
+    public final boolean w(int i) {
+        boolean z = ChatAttachAlertPhotoLayout.J1;
+        ct6 t0 = this.a.t0(i);
+        return t0 != null && ChatAttachAlertPhotoLayout.L1.containsKey(Integer.valueOf(t0.C));
     }
 }

@@ -1,44 +1,57 @@
 // default package
 
-import android.app.RemoteInput;
-import android.os.Build;
-import android.os.Bundle;
-import java.util.HashSet;
-import java.util.Iterator;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ig9 {
-    public final String a;
-    public final Bundle b;
-    public final HashSet c;
+public final class ig9 extends ys5 {
+    public static final ig9 e = new ig9(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
 
-    public ig9(String str, Bundle bundle, HashSet hashSet) {
-        this.a = str;
-        this.b = bundle;
-        this.c = hashSet;
+    public ig9(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
-    public static RemoteInput[] a(ig9[] ig9VarArr) {
-        if (ig9VarArr == null) {
-            return null;
-        }
-        RemoteInput[] remoteInputArr = new RemoteInput[ig9VarArr.length];
-        for (int i = 0; i < ig9VarArr.length; i++) {
-            ig9 ig9Var = ig9VarArr[i];
-            ig9Var.getClass();
-            RemoteInput.Builder addExtras = new RemoteInput.Builder("extra_voice_reply").setLabel(ig9Var.a).setChoices(null).setAllowFreeFormInput(true).addExtras(ig9Var.b);
-            if (Build.VERSION.SDK_INT >= 26) {
-                Iterator it = ig9Var.c.iterator();
-                while (it.hasNext()) {
-                    h10.j(addExtras, (String) it.next());
-                }
-            }
-            if (Build.VERSION.SDK_INT >= 29) {
-                es.s(addExtras);
-            }
-            remoteInputArr[i] = addExtras.build();
-        }
-        return remoteInputArr;
+    @Override // java.util.List
+    public final Object get(int i) {
+        u4f.j(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override // ys5, ss5
+    public final int i(int i, Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i2 = this.d;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
+    }
+
+    @Override // ss5
+    public final Object[] j() {
+        return this.c;
+    }
+
+    @Override // ss5
+    public final int k() {
+        return this.d;
+    }
+
+    @Override // ss5
+    public final int l() {
+        return 0;
+    }
+
+    @Override // ss5
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
     }
 }

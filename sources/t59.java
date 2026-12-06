@@ -1,19 +1,26 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public final class t59 {
-    public final byte a;
-    public final String b;
-    public final ArrayList c;
+    public Bitmap a;
+    public int b;
+    public final Rect c = new Rect();
     public int d;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public t59(int i, String str, ArrayList arrayList) {
-        this.a = i;
-        this.b = str;
-        this.c = arrayList;
-    }
+    public int e;
+    public float f;
+    public boolean[] g;
+    public float[] h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public float[] m;
+    public float[] n;
+    public float[] o;
+    public boolean[] p;
+    public int[] q;
 }

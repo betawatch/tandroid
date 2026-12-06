@@ -1,23 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class tpe implements gx7 {
-    public static final tpe a = new tpe();
-    public static final ud4 b = new ud4("detectorOptions", a10.n(wub.r(jxd.class, new bwd(1))));
-    public static final ud4 c = new ud4("errorCodes", a10.n(wub.r(jxd.class, new bwd(2))));
-    public static final ud4 d = new ud4("totalInitializationMs", a10.n(wub.r(jxd.class, new bwd(3))));
-    public static final ud4 e = new ud4("loggingInitializationMs", a10.n(wub.r(jxd.class, new bwd(4))));
-    public static final ud4 f = new ud4("otherErrors", a10.n(wub.r(jxd.class, new bwd(5))));
+public enum tpe implements d1f {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4),
+    h(5),
+    n(6),
+    r(7),
+    s(8),
+    w(9),
+    x(10),
+    y(11),
+    E(12),
+    F(13);
 
-    @Override // p54
-    public final void a(Object obj, Object obj2) {
-        y9f y9fVar = (y9f) obj;
-        hx7 hx7Var = (hx7) obj2;
-        hx7Var.a(b, y9fVar.a);
-        hx7Var.a(c, y9fVar.b);
-        hx7Var.a(d, null);
-        hx7Var.a(e, null);
-        hx7Var.a(f, null);
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    tpe(int i) {
+        this.a = i;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "<" + tpe.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

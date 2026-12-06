@@ -1,448 +1,77 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.util.AttributeSet;
-import android.util.TypedValue;
-import android.view.ActionMode;
-import android.view.KeyCharacterMap;
-import android.view.KeyEvent;
-import android.view.LayoutInflater;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.MotionEvent;
-import android.view.SearchEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import android.view.accessibility.AccessibilityEvent;
 import android.widget.PopupWindow;
-import androidx.appcompat.widget.ActionBarContextView;
-import androidx.appcompat.widget.ViewStubCompat;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class jp implements Window.Callback {
-    public final Window.Callback a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public final /* synthetic */ op e;
+public final class jp extends brc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public jp(op opVar, Window.Callback callback) {
-        this.e = opVar;
-        if (callback != null) {
-            this.a = callback;
-        } else {
-            zf6.i("Window callback may not be null");
-            throw null;
-        }
+    public /* synthetic */ jp(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a(Window.Callback callback) {
-        try {
-            this.b = true;
-            callback.onContentChanged();
-        } finally {
-            this.b = false;
-        }
-    }
-
-    public final boolean b(int i, Menu menu) {
-        return this.a.onMenuOpened(i, menu);
-    }
-
-    public final void c(int i, Menu menu) {
-        this.a.onPanelClosed(i, menu);
-    }
-
-    public final void d(List list, Menu menu, int i) {
-        t9d.a(this.a, list, menu, i);
-    }
-
-    @Override // android.view.Window.Callback
-    public final boolean dispatchGenericMotionEvent(MotionEvent motionEvent) {
-        return this.a.dispatchGenericMotionEvent(motionEvent);
-    }
-
-    @Override // android.view.Window.Callback
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        boolean z = this.c;
-        Window.Callback callback = this.a;
-        return z ? callback.dispatchKeyEvent(keyEvent) : this.e.i(keyEvent) || callback.dispatchKeyEvent(keyEvent);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0038, code lost:
-    
-        if (r0 == false) goto L17;
-     */
-    @Override // android.view.Window.Callback
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
-        boolean z;
-        o67 o67Var;
-        if (!this.a.dispatchKeyShortcutEvent(keyEvent)) {
-            int keyCode = keyEvent.getKeyCode();
-            op opVar = this.e;
-            x9d p = opVar.p();
-            if (p != null) {
-                w9d w9dVar = p.i;
-                if (w9dVar == null || (o67Var = w9dVar.d) == null) {
-                    z = false;
-                } else {
-                    o67Var.setQwertyMode(KeyCharacterMap.load(keyEvent.getDeviceId()).getKeyboardType() != 1);
-                    z = o67Var.performShortcut(keyCode, keyEvent, 0);
+    @Override // brc, arc
+    public final void b() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((ip) obj).b.E.setVisibility(0);
+                break;
+            case 1:
+                tp tpVar = (tp) obj;
+                tpVar.E.setVisibility(0);
+                if (tpVar.E.getParent() instanceof View) {
+                    View view = (View) tpVar.E.getParent();
+                    WeakHashMap weakHashMap = gpc.a;
+                    woc.c(view);
+                    break;
                 }
-            }
-            np npVar = opVar.W;
-            if (npVar == null || !opVar.t(npVar, keyEvent.getKeyCode(), keyEvent)) {
-                if (opVar.W == null) {
-                    np o = opVar.o(0);
-                    opVar.u(o, keyEvent);
-                    boolean t = opVar.t(o, keyEvent.getKeyCode(), keyEvent);
-                    o.k = false;
-                    if (!t) {
-                    }
+                break;
+        }
+    }
+
+    @Override // arc
+    public final void c() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                tp tpVar = ((ip) obj).b;
+                tpVar.E.setAlpha(1.0f);
+                tpVar.H.d(null);
+                tpVar.H = null;
+                break;
+            case 1:
+                tp tpVar2 = (tp) obj;
+                tpVar2.E.setAlpha(1.0f);
+                tpVar2.H.d(null);
+                tpVar2.H = null;
+                break;
+            default:
+                tp tpVar3 = (tp) ((fj2) obj).c;
+                tpVar3.E.setVisibility(8);
+                PopupWindow popupWindow = tpVar3.F;
+                if (popupWindow != null) {
+                    popupWindow.dismiss();
+                } else if (tpVar3.E.getParent() instanceof View) {
+                    View view = (View) tpVar3.E.getParent();
+                    WeakHashMap weakHashMap = gpc.a;
+                    woc.c(view);
                 }
-                return false;
-            }
-            np npVar2 = opVar.W;
-            if (npVar2 != null) {
-                npVar2.l = true;
-                return true;
-            }
+                tpVar3.E.e();
+                tpVar3.H.d(null);
+                tpVar3.H = null;
+                ViewGroup viewGroup = tpVar3.K;
+                WeakHashMap weakHashMap2 = gpc.a;
+                woc.c(viewGroup);
+                break;
         }
-        return true;
-    }
-
-    @Override // android.view.Window.Callback
-    public final boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        return this.a.dispatchPopulateAccessibilityEvent(accessibilityEvent);
-    }
-
-    @Override // android.view.Window.Callback
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return this.a.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.Window.Callback
-    public final boolean dispatchTrackballEvent(MotionEvent motionEvent) {
-        return this.a.dispatchTrackballEvent(motionEvent);
-    }
-
-    @Override // android.view.Window.Callback
-    public final void onActionModeFinished(ActionMode actionMode) {
-        this.a.onActionModeFinished(actionMode);
-    }
-
-    @Override // android.view.Window.Callback
-    public final void onActionModeStarted(ActionMode actionMode) {
-        this.a.onActionModeStarted(actionMode);
-    }
-
-    @Override // android.view.Window.Callback
-    public final void onAttachedToWindow() {
-        this.a.onAttachedToWindow();
-    }
-
-    @Override // android.view.Window.Callback
-    public final void onContentChanged() {
-        if (this.b) {
-            this.a.onContentChanged();
-        }
-    }
-
-    @Override // android.view.Window.Callback
-    public final boolean onCreatePanelMenu(int i, Menu menu) {
-        if (i != 0 || (menu instanceof o67)) {
-            return this.a.onCreatePanelMenu(i, menu);
-        }
-        return false;
-    }
-
-    @Override // android.view.Window.Callback
-    public final View onCreatePanelView(int i) {
-        return this.a.onCreatePanelView(i);
-    }
-
-    @Override // android.view.Window.Callback
-    public final void onDetachedFromWindow() {
-        this.a.onDetachedFromWindow();
-    }
-
-    @Override // android.view.Window.Callback
-    public final boolean onMenuItemSelected(int i, MenuItem menuItem) {
-        return this.a.onMenuItemSelected(i, menuItem);
-    }
-
-    @Override // android.view.Window.Callback
-    public final boolean onMenuOpened(int i, Menu menu) {
-        x9d p;
-        b(i, menu);
-        if (i == 108 && (p = this.e.p()) != null) {
-            ArrayList arrayList = p.m;
-            if (true != p.l) {
-                p.l = true;
-                if (arrayList.size() > 0) {
-                    arrayList.get(0).getClass();
-                    ucc.d();
-                    return false;
-                }
-            }
-        }
-        return true;
-    }
-
-    @Override // android.view.Window.Callback
-    public final void onPanelClosed(int i, Menu menu) {
-        if (this.d) {
-            this.a.onPanelClosed(i, menu);
-            return;
-        }
-        c(i, menu);
-        op opVar = this.e;
-        if (i != 108) {
-            if (i == 0) {
-                np o = opVar.o(i);
-                if (o.m) {
-                    opVar.h(o, false);
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        x9d p = opVar.p();
-        if (p != null) {
-            ArrayList arrayList = p.m;
-            if (p.l) {
-                p.l = false;
-                if (arrayList.size() > 0) {
-                    arrayList.get(0).getClass();
-                    ucc.d();
-                }
-            }
-        }
-    }
-
-    @Override // android.view.Window.Callback
-    public final void onPointerCaptureChanged(boolean z) {
-        u9d.a(this.a, z);
-    }
-
-    @Override // android.view.Window.Callback
-    public final boolean onPreparePanel(int i, View view, Menu menu) {
-        o67 o67Var = menu instanceof o67 ? (o67) menu : null;
-        if (i == 0 && o67Var == null) {
-            return false;
-        }
-        if (o67Var != null) {
-            o67Var.x = true;
-        }
-        boolean onPreparePanel = this.a.onPreparePanel(i, view, menu);
-        if (o67Var != null) {
-            o67Var.x = false;
-        }
-        return onPreparePanel;
-    }
-
-    @Override // android.view.Window.Callback
-    public final void onProvideKeyboardShortcuts(List list, Menu menu, int i) {
-        o67 o67Var = this.e.o(0).h;
-        if (o67Var != null) {
-            d(list, o67Var, i);
-        } else {
-            d(list, menu, i);
-        }
-    }
-
-    @Override // android.view.Window.Callback
-    public final boolean onSearchRequested(SearchEvent searchEvent) {
-        return s9d.a(this.a, searchEvent);
-    }
-
-    @Override // android.view.Window.Callback
-    public final void onWindowAttributesChanged(WindowManager.LayoutParams layoutParams) {
-        this.a.onWindowAttributesChanged(layoutParams);
-    }
-
-    @Override // android.view.Window.Callback
-    public final void onWindowFocusChanged(boolean z) {
-        this.a.onWindowFocusChanged(z);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:60:0x0190  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x01cb  */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x01a8  */
-    @Override // android.view.Window.Callback
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final ActionMode onWindowStartingActionMode(ActionMode.Callback callback, int i) {
-        boolean z;
-        ViewGroup viewGroup;
-        op opVar = this.e;
-        Context context = opVar.e;
-        if (!opVar.I || i != 0) {
-            return s9d.b(this.a, callback, i);
-        }
-        ofa ofaVar = new ofa();
-        ofaVar.b = context;
-        ofaVar.a = callback;
-        ofaVar.c = new ArrayList();
-        boolean z2 = false;
-        ofaVar.d = new xsa(0);
-        g9 g9Var = opVar.y;
-        if (g9Var != null) {
-            g9Var.b();
-        }
-        aj2 aj2Var = new aj2(opVar, ofaVar, z2, (byte) 5);
-        x9d p = opVar.p();
-        byte b = 1;
-        if (p != null) {
-            w9d w9dVar = p.i;
-            if (w9dVar != null) {
-                w9dVar.b();
-            }
-            p.c.setHideOnContentScrollEnabled(false);
-            p.f.e();
-            w9d w9dVar2 = new w9d(p, p.f.getContext(), aj2Var);
-            o67 o67Var = w9dVar2.d;
-            o67Var.w();
-            try {
-                if (((ofa) w9dVar2.e.b).C(w9dVar2, o67Var)) {
-                    p.i = w9dVar2;
-                    w9dVar2.h();
-                    p.f.c(w9dVar2);
-                    p.a(true);
-                } else {
-                    w9dVar2 = null;
-                }
-                opVar.y = w9dVar2;
-            } finally {
-                o67Var.v();
-            }
-        }
-        if (opVar.y == null) {
-            qqc qqcVar = opVar.H;
-            if (qqcVar != null) {
-                qqcVar.b();
-            }
-            g9 g9Var2 = opVar.y;
-            if (g9Var2 != null) {
-                g9Var2.b();
-            }
-            if (opVar.E == null) {
-                if (opVar.S) {
-                    TypedValue typedValue = new TypedValue();
-                    Resources.Theme theme = context.getTheme();
-                    theme.resolveAttribute(R.attr.actionBarTheme, typedValue, true);
-                    if (typedValue.resourceId != 0) {
-                        Resources.Theme newTheme = context.getResources().newTheme();
-                        newTheme.setTo(theme);
-                        newTheme.applyStyle(typedValue.resourceId, true);
-                        vy2 vy2Var = new vy2(context, 0);
-                        vy2Var.getTheme().setTo(newTheme);
-                        context = vy2Var;
-                    }
-                    opVar.E = new ActionBarContextView(context);
-                    PopupWindow popupWindow = new PopupWindow(context, (AttributeSet) null, R.attr.actionModePopupWindowStyle);
-                    opVar.F = popupWindow;
-                    popupWindow.setWindowLayoutType(2);
-                    opVar.F.setContentView(opVar.E);
-                    opVar.F.setWidth(-1);
-                    context.getTheme().resolveAttribute(R.attr.actionBarSize, typedValue, true);
-                    opVar.E.setContentHeight(TypedValue.complexToDimensionPixelSize(typedValue.data, context.getResources().getDisplayMetrics()));
-                    opVar.F.setHeight(-2);
-                    opVar.G = new dp(opVar, b);
-                } else {
-                    ViewStubCompat viewStubCompat = (ViewStubCompat) opVar.K.findViewById(R.id.action_mode_bar_stub);
-                    if (viewStubCompat != null) {
-                        viewStubCompat.setLayoutInflater(LayoutInflater.from(opVar.m()));
-                        opVar.E = (ActionBarContextView) viewStubCompat.a();
-                    }
-                }
-            }
-            if (opVar.E != null) {
-                qqc qqcVar2 = opVar.H;
-                if (qqcVar2 != null) {
-                    qqcVar2.b();
-                }
-                opVar.E.e();
-                Context context2 = opVar.E.getContext();
-                ActionBarContextView actionBarContextView = opVar.E;
-                yxa yxaVar = new yxa();
-                yxaVar.c = context2;
-                yxaVar.d = actionBarContextView;
-                yxaVar.e = aj2Var;
-                o67 o67Var2 = new o67(actionBarContextView.getContext());
-                o67Var2.l = true;
-                yxaVar.n = o67Var2;
-                o67Var2.e = yxaVar;
-                if (ofaVar.C(yxaVar, o67Var2)) {
-                    yxaVar.h();
-                    opVar.E.c(yxaVar);
-                    opVar.y = yxaVar;
-                    if (opVar.J && (viewGroup = opVar.K) != null) {
-                        WeakHashMap weakHashMap = zoc.a;
-                        if (viewGroup.isLaidOut()) {
-                            z = true;
-                            ActionBarContextView actionBarContextView2 = opVar.E;
-                            if (z) {
-                                actionBarContextView2.setAlpha(1.0f);
-                                opVar.E.setVisibility(0);
-                                if (opVar.E.getParent() instanceof View) {
-                                    View view = (View) opVar.E.getParent();
-                                    WeakHashMap weakHashMap2 = zoc.a;
-                                    poc.c(view);
-                                }
-                            } else {
-                                actionBarContextView2.setAlpha(0.0f);
-                                qqc a = zoc.a(opVar.E);
-                                a.a(1.0f);
-                                opVar.H = a;
-                                a.d(new ep(opVar, b));
-                            }
-                            if (opVar.F != null) {
-                                opVar.f.getDecorView().post(opVar.G);
-                            }
-                        }
-                    }
-                    z = false;
-                    ActionBarContextView actionBarContextView22 = opVar.E;
-                    if (z) {
-                    }
-                    if (opVar.F != null) {
-                    }
-                } else {
-                    opVar.y = null;
-                }
-            }
-            opVar.w();
-            opVar.y = opVar.y;
-        }
-        opVar.w();
-        g9 g9Var3 = opVar.y;
-        if (g9Var3 != null) {
-            return ofaVar.r(g9Var3);
-        }
-        return null;
-    }
-
-    @Override // android.view.Window.Callback
-    public final boolean onSearchRequested() {
-        return this.a.onSearchRequested();
-    }
-
-    @Override // android.view.Window.Callback
-    public final ActionMode onWindowStartingActionMode(ActionMode.Callback callback) {
-        return null;
     }
 }

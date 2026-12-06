@@ -1,24 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class m80 implements gx7 {
+public final class m80 implements nx7 {
     public static final m80 a = new m80();
-    public static final ud4 b = ud4.c("rolloutId");
-    public static final ud4 c = ud4.c("parameterKey");
-    public static final ud4 d = ud4.c("parameterValue");
-    public static final ud4 e = ud4.c("variantId");
-    public static final ud4 f = ud4.c("templateVersion");
 
-    @Override // p54
+    static {
+        yd4.c("messagingClientEventExtension");
+    }
+
+    @Override // t54
     public final void a(Object obj, Object obj2) {
-        pt9 pt9Var = (pt9) obj;
-        hx7 hx7Var = (hx7) obj2;
-        hx7Var.a(b, ((ib0) pt9Var).b);
-        ib0 ib0Var = (ib0) pt9Var;
-        hx7Var.a(c, ib0Var.c);
-        hx7Var.a(d, ib0Var.d);
-        hx7Var.a(e, ib0Var.e);
-        hx7Var.g(f, ib0Var.f);
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

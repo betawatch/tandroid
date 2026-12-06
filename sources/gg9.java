@@ -1,21 +1,16 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class gg9 implements Executor {
-    public final /* synthetic */ ExecutorService a;
-    public final /* synthetic */ ea5 b;
+public final class gg9 extends c4 {
+    public static final Parcelable.Creator<gg9> CREATOR = new a27((byte) 16);
 
-    public gg9(ExecutorService executorService, ea5 ea5Var) {
-        this.a = executorService;
-        this.b = ea5Var;
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        u6f.s(parcel, u6f.r(parcel, 20293));
     }
 }

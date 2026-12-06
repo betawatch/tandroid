@@ -1,39 +1,22 @@
 // default package
 
-import android.view.View;
-import android.view.WindowInsets;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public class oad extends nad {
-    public static final tad r;
-
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        r = tad.h(null, windowInsets);
+public final class oad extends nad {
+    public oad() {
     }
 
-    public oad(tad tadVar, WindowInsets windowInsets) {
-        super(tadVar, windowInsets);
+    @Override // nad, pad
+    public void c(int i, uu5 uu5Var) {
+        this.c.setInsets(yad.a(i), uu5Var.d());
     }
 
-    @Override // kad, qad
-    public nu5 f(int i) {
-        return nu5.c(this.c.getInsets(rad.a(i)));
+    @Override // nad, pad
+    public void i(int i, boolean z) {
+        this.c.setVisible(yad.a(i), z);
     }
 
-    @Override // kad, qad
-    public nu5 g(int i) {
-        return nu5.c(this.c.getInsetsIgnoringVisibility(rad.a(i)));
-    }
-
-    @Override // kad, qad
-    public boolean p(int i) {
-        return this.c.isVisible(rad.a(i));
-    }
-
-    @Override // kad, qad
-    public final void d(View view) {
+    public oad(zad zadVar) {
+        super(zadVar);
     }
 }

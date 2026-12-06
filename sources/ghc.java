@@ -1,23 +1,26 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.logging.Logger;
+import android.graphics.Canvas;
+import android.graphics.drawable.ColorDrawable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class ghc extends rg0 {
-    public ByteBuffer d;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class ghc extends ColorDrawable {
+    public final int a;
+    public final nvb b;
 
-    static {
-        Logger.getLogger(ghc.class.getName());
+    public ghc(int i, nvb nvbVar) {
+        super(svb.w0(i, nvbVar));
+        this.a = i;
+        this.b = nvbVar;
     }
 
-    @Override // rg0
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
-    }
-
-    public final String toString() {
-        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
+    @Override // android.graphics.drawable.ColorDrawable, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int w0 = svb.w0(this.a, this.b);
+        if (getColor() != w0) {
+            setColor(w0);
+        }
+        super.draw(canvas);
     }
 }

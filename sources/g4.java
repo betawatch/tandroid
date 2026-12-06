@@ -2,22 +2,22 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class g4 implements fx3 {
+public final class g4 implements jx3 {
     public final /* synthetic */ byte a;
-    public final af1 b;
-    public final l48 c;
+    public final ef1 b;
+    public final r48 c;
     public final String d;
     public final int e;
     public final String f;
     public String g;
-    public j9c h;
+    public p9c h;
     public byte i;
     public int j;
     public boolean k;
     public long l;
-    public mr4 m;
+    public or4 m;
     public int n;
     public long o;
 
@@ -25,9 +25,9 @@ public final class g4 implements fx3 {
         this.a = b;
         switch (b) {
             case 1:
-                af1 af1Var = new af1(16, new byte[16]);
-                this.b = af1Var;
-                this.c = new l48(af1Var.b);
+                ef1 ef1Var = new ef1(16, new byte[16]);
+                this.b = ef1Var;
+                this.c = new r48(ef1Var.b);
                 this.i = (byte) 0;
                 this.j = 0;
                 this.k = false;
@@ -37,9 +37,9 @@ public final class g4 implements fx3 {
                 this.f = str2;
                 break;
             default:
-                af1 af1Var2 = new af1(128, new byte[128]);
-                this.b = af1Var2;
-                this.c = new l48(af1Var2.b);
+                ef1 ef1Var2 = new ef1(128, new byte[128]);
+                this.b = ef1Var2;
+                this.c = new r48(ef1Var2.b);
                 this.i = (byte) 0;
                 this.o = -9223372036854775807L;
                 this.d = str;
@@ -54,11 +54,11 @@ public final class g4 implements fx3 {
     /* JADX WARN: Removed duplicated region for block: B:153:0x0381  */
     /* JADX WARN: Removed duplicated region for block: B:158:0x03a7  */
     /* JADX WARN: Removed duplicated region for block: B:210:0x03d8  */
-    @Override // fx3
+    @Override // jx3
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void b(l48 l48Var) {
+    public final void b(r48 r48Var) {
         int i;
         int i2;
         int i3;
@@ -78,286 +78,286 @@ public final class g4 implements fx3 {
         int i16;
         int i17;
         long j;
-        l48 l48Var2 = l48Var;
+        r48 r48Var2 = r48Var;
         byte b = this.a;
         int i18 = this.e;
         String str2 = this.d;
         String str3 = this.f;
-        af1 af1Var = this.b;
+        ef1 ef1Var = this.b;
         long j2 = -9223372036854775807L;
         byte b2 = 0;
         byte b3 = 1;
         int i19 = 2;
-        l48 l48Var3 = this.c;
+        r48 r48Var3 = this.c;
         int i20 = 16;
         switch (b) {
             case 0:
                 this.h.getClass();
-                while (l48Var2.a() > 0) {
+                while (r48Var2.a() > 0) {
                     int i21 = this.i;
                     if (i21 == 0) {
                         while (true) {
-                            if (l48Var.a() <= 0) {
-                                l48Var2 = l48Var;
+                            if (r48Var.a() <= 0) {
+                                r48Var2 = r48Var;
                                 b2 = 0;
                                 b3 = 1;
                                 i19 = 2;
                             } else if (this.k) {
-                                int A = l48Var.A();
+                                int A = r48Var.A();
                                 if (A == 119) {
                                     this.k = false;
                                     b3 = 1;
                                     this.i = (byte) 1;
-                                    byte[] bArr = l48Var3.a;
+                                    byte[] bArr = r48Var3.a;
                                     bArr[0] = 11;
                                     bArr[1] = 119;
                                     this.j = 2;
-                                    l48Var2 = l48Var;
+                                    r48Var2 = r48Var;
                                     i19 = 2;
                                     b2 = 0;
                                 } else {
                                     this.k = A == 11;
                                 }
                             } else {
-                                this.k = l48Var.A() == 11;
+                                this.k = r48Var.A() == 11;
                             }
                         }
                     } else if (i21 == b3) {
-                        byte[] bArr2 = l48Var3.a;
-                        int min = Math.min(l48Var2.a(), 128 - this.j);
-                        l48Var2.k(this.j, min, bArr2);
+                        byte[] bArr2 = r48Var3.a;
+                        int min = Math.min(r48Var2.a(), 128 - this.j);
+                        r48Var2.k(this.j, min, bArr2);
                         int i22 = this.j + min;
                         this.j = i22;
                         if (i22 == 128) {
-                            af1Var.l(b2);
-                            int[] iArr = uf3.e;
-                            int[] iArr2 = uf3.c;
-                            int i23 = (af1Var.c << 3) + af1Var.d;
-                            af1Var.n(40);
-                            byte b4 = af1Var.f(5) > 10 ? b3 : (byte) 0;
-                            af1Var.l(i23);
+                            ef1Var.l(b2);
+                            int[] iArr = ag3.e;
+                            int[] iArr2 = ag3.c;
+                            int i23 = (ef1Var.c << 3) + ef1Var.d;
+                            ef1Var.n(40);
+                            byte b4 = ef1Var.f(5) > 10 ? b3 : (byte) 0;
+                            ef1Var.l(i23);
                             if (b4 != 0) {
-                                af1Var.n(i20);
-                                int f = af1Var.f(i19);
+                                ef1Var.n(i20);
+                                int f = ef1Var.f(i19);
                                 int i24 = f != 0 ? f != b3 ? f != i19 ? -1 : i19 : b3 : 0;
-                                af1Var.n(3);
-                                i4 = (af1Var.f(11) + b3) << b3;
-                                int f2 = af1Var.f(i19);
+                                ef1Var.n(3);
+                                i4 = (ef1Var.f(11) + b3) << b3;
+                                int f2 = ef1Var.f(i19);
                                 if (f2 == 3) {
-                                    i6 = uf3.d[af1Var.f(i19)];
+                                    i6 = ag3.d[ef1Var.f(i19)];
                                     i7 = 3;
                                     i8 = 6;
                                 } else {
-                                    int f3 = af1Var.f(i19);
-                                    int i25 = uf3.b[f3];
+                                    int f3 = ef1Var.f(i19);
+                                    int i25 = ag3.b[f3];
                                     i6 = iArr2[f2];
                                     i7 = f3;
                                     i8 = i25;
                                 }
                                 i3 = i8 << 8;
                                 int i26 = (i4 * i6) / (i8 << 5);
-                                int f4 = af1Var.f(3);
-                                boolean e = af1Var.e();
+                                int f4 = ef1Var.f(3);
+                                boolean e = ef1Var.e();
                                 i2 = iArr[f4] + (e ? 1 : 0);
-                                af1Var.n(10);
-                                if (af1Var.e()) {
-                                    af1Var.n(8);
+                                ef1Var.n(10);
+                                if (ef1Var.e()) {
+                                    ef1Var.n(8);
                                 }
                                 if (f4 == 0) {
-                                    af1Var.n(5);
-                                    if (af1Var.e()) {
-                                        af1Var.n(8);
+                                    ef1Var.n(5);
+                                    if (ef1Var.e()) {
+                                        ef1Var.n(8);
                                     }
                                 }
-                                if (i24 == 1 && af1Var.e()) {
-                                    af1Var.n(16);
+                                if (i24 == 1 && ef1Var.e()) {
+                                    ef1Var.n(16);
                                 }
-                                if (af1Var.e()) {
+                                if (ef1Var.e()) {
                                     if (f4 > 2) {
-                                        af1Var.n(2);
+                                        ef1Var.n(2);
                                     }
                                     if ((f4 & 1) == 0 || f4 <= 2) {
                                         i13 = 6;
                                     } else {
                                         i13 = 6;
-                                        af1Var.n(6);
+                                        ef1Var.n(6);
                                     }
                                     if ((f4 & 4) != 0) {
-                                        af1Var.n(i13);
+                                        ef1Var.n(i13);
                                     }
-                                    if (e && af1Var.e()) {
-                                        af1Var.n(5);
+                                    if (e && ef1Var.e()) {
+                                        ef1Var.n(5);
                                     }
                                     if (i24 == 0) {
-                                        if (af1Var.e()) {
+                                        if (ef1Var.e()) {
                                             i14 = 6;
-                                            af1Var.n(6);
+                                            ef1Var.n(6);
                                         } else {
                                             i14 = 6;
                                         }
-                                        if (f4 == 0 && af1Var.e()) {
-                                            af1Var.n(i14);
+                                        if (f4 == 0 && ef1Var.e()) {
+                                            ef1Var.n(i14);
                                         }
-                                        if (af1Var.e()) {
-                                            af1Var.n(i14);
+                                        if (ef1Var.e()) {
+                                            ef1Var.n(i14);
                                         }
-                                        int f5 = af1Var.f(2);
+                                        int f5 = ef1Var.f(2);
                                         if (f5 == 1) {
-                                            af1Var.n(5);
+                                            ef1Var.n(5);
                                         } else if (f5 == 2) {
-                                            af1Var.n(12);
+                                            ef1Var.n(12);
                                         } else if (f5 == 3) {
-                                            int f6 = af1Var.f(5);
-                                            if (af1Var.e()) {
-                                                af1Var.n(5);
-                                                if (af1Var.e()) {
+                                            int f6 = ef1Var.f(5);
+                                            if (ef1Var.e()) {
+                                                ef1Var.n(5);
+                                                if (ef1Var.e()) {
                                                     i16 = 4;
-                                                    af1Var.n(4);
+                                                    ef1Var.n(4);
                                                 } else {
                                                     i16 = 4;
                                                 }
-                                                if (af1Var.e()) {
-                                                    af1Var.n(i16);
+                                                if (ef1Var.e()) {
+                                                    ef1Var.n(i16);
                                                 }
-                                                if (af1Var.e()) {
-                                                    af1Var.n(i16);
+                                                if (ef1Var.e()) {
+                                                    ef1Var.n(i16);
                                                 }
-                                                if (af1Var.e()) {
-                                                    af1Var.n(i16);
+                                                if (ef1Var.e()) {
+                                                    ef1Var.n(i16);
                                                 }
-                                                if (af1Var.e()) {
-                                                    af1Var.n(i16);
+                                                if (ef1Var.e()) {
+                                                    ef1Var.n(i16);
                                                 }
-                                                if (af1Var.e()) {
-                                                    af1Var.n(i16);
+                                                if (ef1Var.e()) {
+                                                    ef1Var.n(i16);
                                                 }
-                                                if (af1Var.e()) {
-                                                    af1Var.n(i16);
+                                                if (ef1Var.e()) {
+                                                    ef1Var.n(i16);
                                                 }
-                                                if (af1Var.e()) {
-                                                    if (af1Var.e()) {
-                                                        af1Var.n(i16);
+                                                if (ef1Var.e()) {
+                                                    if (ef1Var.e()) {
+                                                        ef1Var.n(i16);
                                                     }
-                                                    if (af1Var.e()) {
-                                                        af1Var.n(i16);
+                                                    if (ef1Var.e()) {
+                                                        ef1Var.n(i16);
                                                     }
                                                 }
                                             }
-                                            if (af1Var.e()) {
-                                                af1Var.n(5);
-                                                if (af1Var.e()) {
-                                                    af1Var.n(7);
-                                                    if (af1Var.e()) {
-                                                        af1Var.n(8);
+                                            if (ef1Var.e()) {
+                                                ef1Var.n(5);
+                                                if (ef1Var.e()) {
+                                                    ef1Var.n(7);
+                                                    if (ef1Var.e()) {
+                                                        ef1Var.n(8);
                                                     }
                                                 }
                                             }
                                             i15 = 2;
-                                            af1Var.n((f6 + 2) << 3);
-                                            af1Var.c();
+                                            ef1Var.n((f6 + 2) << 3);
+                                            ef1Var.c();
                                             if (f4 < i15) {
-                                                if (af1Var.e()) {
-                                                    af1Var.n(14);
+                                                if (ef1Var.e()) {
+                                                    ef1Var.n(14);
                                                 }
-                                                if (f4 == 0 && af1Var.e()) {
-                                                    af1Var.n(14);
+                                                if (f4 == 0 && ef1Var.e()) {
+                                                    ef1Var.n(14);
                                                 }
                                             }
-                                            if (af1Var.e()) {
+                                            if (ef1Var.e()) {
                                                 i9 = i7;
                                                 if (i9 == 0) {
-                                                    af1Var.n(5);
+                                                    ef1Var.n(5);
                                                 } else {
                                                     int i27 = 0;
                                                     while (i27 < i8) {
-                                                        if (af1Var.e()) {
+                                                        if (ef1Var.e()) {
                                                             i17 = i27;
-                                                            af1Var.n(5);
+                                                            ef1Var.n(5);
                                                         } else {
                                                             i17 = i27;
                                                         }
                                                         i27 = i17 + 1;
                                                     }
                                                 }
-                                                if (af1Var.e()) {
+                                                if (ef1Var.e()) {
                                                     i10 = 3;
                                                 } else {
-                                                    af1Var.n(5);
+                                                    ef1Var.n(5);
                                                     if (f4 == 2) {
-                                                        af1Var.n(4);
+                                                        ef1Var.n(4);
                                                     }
                                                     if (f4 >= 6) {
-                                                        af1Var.n(2);
+                                                        ef1Var.n(2);
                                                     }
-                                                    if (af1Var.e()) {
+                                                    if (ef1Var.e()) {
                                                         i12 = 8;
-                                                        af1Var.n(8);
+                                                        ef1Var.n(8);
                                                     } else {
                                                         i12 = 8;
                                                     }
-                                                    if (f4 == 0 && af1Var.e()) {
-                                                        af1Var.n(i12);
+                                                    if (f4 == 0 && ef1Var.e()) {
+                                                        ef1Var.n(i12);
                                                     }
                                                     i10 = 3;
                                                     if (f2 < 3) {
-                                                        af1Var.m();
+                                                        ef1Var.m();
                                                     }
                                                 }
                                                 if (i24 == 0 && i9 != i10) {
-                                                    af1Var.m();
+                                                    ef1Var.m();
                                                 }
-                                                if (i24 == 2 || !(i9 == i10 || af1Var.e())) {
+                                                if (i24 == 2 || !(i9 == i10 || ef1Var.e())) {
                                                     i11 = 6;
                                                 } else {
                                                     i11 = 6;
-                                                    af1Var.n(6);
+                                                    ef1Var.n(6);
                                                 }
-                                                str = (!af1Var.e() && af1Var.f(i11) == 1 && af1Var.f(8) == 1) ? "audio/eac3-joc" : "audio/eac3";
+                                                str = (!ef1Var.e() && ef1Var.f(i11) == 1 && ef1Var.f(8) == 1) ? "audio/eac3-joc" : "audio/eac3";
                                                 i5 = i26;
                                             }
                                         }
                                         i15 = 2;
                                         if (f4 < i15) {
                                         }
-                                        if (af1Var.e()) {
+                                        if (ef1Var.e()) {
                                         }
                                     }
                                 }
                                 i9 = i7;
-                                if (af1Var.e()) {
+                                if (ef1Var.e()) {
                                 }
                                 if (i24 == 0) {
-                                    af1Var.m();
+                                    ef1Var.m();
                                 }
                                 if (i24 == 2) {
                                 }
                                 i11 = 6;
-                                if (!af1Var.e()) {
+                                if (!ef1Var.e()) {
                                 }
                                 i5 = i26;
                             } else {
-                                af1Var.n(32);
-                                int f7 = af1Var.f(2);
+                                ef1Var.n(32);
+                                int f7 = ef1Var.f(2);
                                 String str4 = f7 == 3 ? null : "audio/ac3";
-                                int f8 = af1Var.f(6);
-                                int i28 = uf3.f[f8 / 2] * 1000;
-                                int a = uf3.a(f7, f8);
-                                af1Var.n(8);
-                                int f9 = af1Var.f(3);
+                                int f8 = ef1Var.f(6);
+                                int i28 = ag3.f[f8 / 2] * 1000;
+                                int a = ag3.a(f7, f8);
+                                ef1Var.n(8);
+                                int f9 = ef1Var.f(3);
                                 if ((f9 & 1) == 0 || f9 == 1) {
                                     i = 2;
                                 } else {
                                     i = 2;
-                                    af1Var.n(2);
+                                    ef1Var.n(2);
                                 }
                                 if ((f9 & 4) != 0) {
-                                    af1Var.n(i);
+                                    ef1Var.n(i);
                                 }
                                 if (f9 == i) {
-                                    af1Var.n(i);
+                                    ef1Var.n(i);
                                 }
                                 int i29 = f7 < 3 ? iArr2[f7] : -1;
-                                i2 = iArr[f9] + (af1Var.e() ? 1 : 0);
+                                i2 = iArr[f9] + (ef1Var.e() ? 1 : 0);
                                 i3 = 1536;
                                 i4 = a;
                                 i5 = i28;
@@ -365,43 +365,43 @@ public final class g4 implements fx3 {
                                 i6 = i29;
                             }
                             int i30 = i3;
-                            mr4 mr4Var = this.m;
-                            if (mr4Var == null || i2 != mr4Var.N || i6 != mr4Var.P || !Objects.equals(str, mr4Var.t)) {
-                                lr4 lr4Var = new lr4();
-                                lr4Var.a = this.g;
-                                lr4Var.r = uk7.n(str3);
-                                lr4Var.s = uk7.n(str);
-                                lr4Var.M = i2;
-                                lr4Var.O = i6;
-                                lr4Var.d = str2;
-                                lr4Var.f = i18;
-                                lr4Var.j = i5;
+                            or4 or4Var = this.m;
+                            if (or4Var == null || i2 != or4Var.N || i6 != or4Var.P || !Objects.equals(str, or4Var.t)) {
+                                nr4 nr4Var = new nr4();
+                                nr4Var.a = this.g;
+                                nr4Var.r = al7.n(str3);
+                                nr4Var.s = al7.n(str);
+                                nr4Var.M = i2;
+                                nr4Var.O = i6;
+                                nr4Var.d = str2;
+                                nr4Var.f = i18;
+                                nr4Var.j = i5;
                                 if ("audio/ac3".equals(str)) {
-                                    lr4Var.i = i5;
+                                    nr4Var.i = i5;
                                 }
-                                mr4 mr4Var2 = new mr4(lr4Var);
-                                this.m = mr4Var2;
-                                this.h.g(mr4Var2);
+                                or4 or4Var2 = new or4(nr4Var);
+                                this.m = or4Var2;
+                                this.h.g(or4Var2);
                             }
                             this.n = i4;
                             this.l = (i30 * 1000000) / this.m.P;
-                            l48Var3.N(0);
-                            this.h.e(128, l48Var3);
+                            r48Var3.N(0);
+                            this.h.e(128, r48Var3);
                             this.i = (byte) 2;
-                            l48Var2 = l48Var;
+                            r48Var2 = r48Var;
                             i19 = 2;
                             b2 = 0;
                             b3 = 1;
                         } else {
-                            l48Var2 = l48Var;
+                            r48Var2 = r48Var;
                         }
                     } else if (i21 == i19) {
-                        int min2 = Math.min(l48Var2.a(), this.n - this.j);
-                        this.h.e(min2, l48Var2);
+                        int min2 = Math.min(r48Var2.a(), this.n - this.j);
+                        this.h.e(min2, r48Var2);
                         int i31 = this.j + min2;
                         this.j = i31;
                         if (i31 == this.n) {
-                            q4f.p(this.o != -9223372036854775807L ? b3 : b2);
+                            u4f.p(this.o != -9223372036854775807L ? b3 : b2);
                             this.h.a(this.o, 1, this.n, 0, null);
                             this.o += this.l;
                             this.i = b2;
@@ -412,64 +412,64 @@ public final class g4 implements fx3 {
                 break;
             default:
                 this.h.getClass();
-                while (l48Var2.a() > 0) {
+                while (r48Var2.a() > 0) {
                     byte b5 = this.i;
                     if (b5 == 0) {
                         j = j2;
-                        while (l48Var2.a() > 0) {
+                        while (r48Var2.a() > 0) {
                             if (this.k) {
-                                int A2 = l48Var2.A();
+                                int A2 = r48Var2.A();
                                 this.k = A2 == 172;
                                 if (A2 == 64 || A2 == 65) {
                                     Object[] objArr = A2 == 65;
                                     this.i = (byte) 1;
-                                    byte[] bArr3 = l48Var3.a;
+                                    byte[] bArr3 = r48Var3.a;
                                     bArr3[0] = -84;
                                     bArr3[1] = (byte) (objArr == true ? 65 : 64);
                                     this.j = 2;
                                 }
                             } else {
-                                this.k = l48Var2.A() == 172;
+                                this.k = r48Var2.A() == 172;
                             }
                         }
                     } else if (b5 == 1) {
                         j = j2;
-                        byte[] bArr4 = l48Var3.a;
-                        int min3 = Math.min(l48Var2.a(), 16 - this.j);
-                        l48Var2.k(this.j, min3, bArr4);
+                        byte[] bArr4 = r48Var3.a;
+                        int min3 = Math.min(r48Var2.a(), 16 - this.j);
+                        r48Var2.k(this.j, min3, bArr4);
                         int i32 = this.j + min3;
                         this.j = i32;
                         if (i32 == 16) {
-                            af1Var.l(0);
-                            j4 e2 = cp7.e(af1Var);
+                            ef1Var.l(0);
+                            j4 e2 = ip7.e(ef1Var);
                             char c = e2.a;
-                            mr4 mr4Var3 = this.m;
-                            if (mr4Var3 == null || 2 != mr4Var3.N || c != mr4Var3.P || !"audio/ac4".equals(mr4Var3.t)) {
-                                lr4 lr4Var2 = new lr4();
-                                lr4Var2.a = this.g;
-                                lr4Var2.r = uk7.n(str3);
-                                lr4Var2.s = uk7.n("audio/ac4");
-                                lr4Var2.M = 2;
-                                lr4Var2.O = c;
-                                lr4Var2.d = str2;
-                                lr4Var2.f = i18;
-                                mr4 mr4Var4 = new mr4(lr4Var2);
-                                this.m = mr4Var4;
-                                this.h.g(mr4Var4);
+                            or4 or4Var3 = this.m;
+                            if (or4Var3 == null || 2 != or4Var3.N || c != or4Var3.P || !"audio/ac4".equals(or4Var3.t)) {
+                                nr4 nr4Var2 = new nr4();
+                                nr4Var2.a = this.g;
+                                nr4Var2.r = al7.n(str3);
+                                nr4Var2.s = al7.n("audio/ac4");
+                                nr4Var2.M = 2;
+                                nr4Var2.O = c;
+                                nr4Var2.d = str2;
+                                nr4Var2.f = i18;
+                                or4 or4Var4 = new or4(nr4Var2);
+                                this.m = or4Var4;
+                                this.h.g(or4Var4);
                             }
                             this.n = e2.b;
                             this.l = (e2.c * 1000000) / this.m.P;
-                            l48Var3.N(0);
-                            this.h.e(16, l48Var3);
+                            r48Var3.N(0);
+                            this.h.e(16, r48Var3);
                             this.i = (byte) 2;
                         }
                     } else if (b5 == 2) {
-                        int min4 = Math.min(l48Var2.a(), this.n - this.j);
-                        this.h.e(min4, l48Var2);
+                        int min4 = Math.min(r48Var2.a(), this.n - this.j);
+                        this.h.e(min4, r48Var2);
                         int i33 = this.j + min4;
                         this.j = i33;
                         if (i33 == this.n) {
-                            q4f.p(this.o != j2);
+                            u4f.p(this.o != j2);
                             j = j2;
                             this.h.a(this.o, 1, this.n, 0, null);
                             this.o += this.l;
@@ -482,7 +482,7 @@ public final class g4 implements fx3 {
         }
     }
 
-    @Override // fx3
+    @Override // jx3
     public final void d() {
         switch (this.a) {
             case 0:
@@ -500,17 +500,17 @@ public final class g4 implements fx3 {
         }
     }
 
-    @Override // fx3
+    @Override // jx3
     public final void e() {
         byte b = this.a;
     }
 
-    @Override // fx3
+    @Override // jx3
     public final void f() {
         byte b = this.a;
     }
 
-    @Override // fx3
+    @Override // jx3
     public final void g(int i, long j) {
         switch (this.a) {
             case 0:
@@ -522,22 +522,22 @@ public final class g4 implements fx3 {
         }
     }
 
-    @Override // fx3
-    public final void h(ga4 ga4Var, ydc ydcVar) {
+    @Override // jx3
+    public final void h(ka4 ka4Var, eec eecVar) {
         switch (this.a) {
             case 0:
-                ydcVar.a();
-                ydcVar.b();
-                this.g = ydcVar.e;
-                ydcVar.b();
-                this.h = ga4Var.e0(ydcVar.d, 1);
+                eecVar.a();
+                eecVar.b();
+                this.g = eecVar.e;
+                eecVar.b();
+                this.h = ka4Var.a0(eecVar.d, 1);
                 break;
             default:
-                ydcVar.a();
-                ydcVar.b();
-                this.g = ydcVar.e;
-                ydcVar.b();
-                this.h = ga4Var.e0(ydcVar.d, 1);
+                eecVar.a();
+                eecVar.b();
+                this.g = eecVar.e;
+                eecVar.b();
+                this.h = ka4Var.a0(eecVar.d, 1);
                 break;
         }
     }

@@ -1,280 +1,163 @@
 // default package
 
-import android.text.TextUtils;
-import java.lang.Character;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_feed;
+import android.app.NotificationChannel;
+import android.graphics.Bitmap;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.graphics.fonts.Font;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.PeerConnectionFactory;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ts7 {
-    public final int a;
-    public final mq7 b;
-    public final HashMap c = new HashMap();
-    public final HashMap d = new HashMap();
-    public final HashSet e = new HashSet();
-    public final HashSet f = new HashSet();
-    public final ArrayList g = new ArrayList();
-    public final HashSet h = new HashSet();
-    public final ArrayList i = new ArrayList();
-    public ob7 j;
-    public int k;
-    public boolean l;
+public final /* synthetic */ class ts7 implements td, wf3, ota, pta, g28, xr5, sw7, qm0, by7, NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ byte a;
 
-    public ts7(int i, mq7 mq7Var) {
-        this.a = i;
-        this.b = mq7Var;
-        rs7.b(i).c(null);
+    public /* synthetic */ ts7(byte b) {
+        this.a = b;
     }
 
-    public static String a(TLRPC.Message message, String str) {
-        return g(message) + "_" + message.edit_date + ">" + str;
+    public static /* bridge */ /* synthetic */ NotificationChannel b(Object obj) {
+        return (NotificationChannel) obj;
     }
 
-    public static boolean d(TLRPC.Message message) {
-        return (message == null || message.id <= 0 || TextUtils.isEmpty(message.message)) ? false : true;
+    public static /* bridge */ /* synthetic */ Font f(Object obj) {
+        return (Font) obj;
     }
 
-    public static boolean f(int i) {
-        return es7.e(i).d && nic.h(i).p();
-    }
-
-    public static String g(TLRPC.Message message) {
-        return e97.B0(message) + "_" + message.id;
-    }
-
-    public static String i(String str) {
-        if (str == null) {
-            return "";
+    @Override // g28
+    public final Typeface a() {
+        switch (this.a) {
+            case 16:
+                return ul.p1("fonts/rmedium.ttf");
+            case 17:
+                return ul.p1("fonts/rmediumitalic.ttf");
+            case 18:
+                return Typeface.create("serif", 1);
+            case 19:
+                return ul.p1("fonts/rcondensedbold.ttf");
+            case 20:
+                return ul.p1("fonts/rmono.ttf");
+            default:
+                return ul.p1("fonts/mw_bold.ttf");
         }
-        String lowerCase = str.toLowerCase();
-        int indexOf = lowerCase.indexOf(45);
-        if (indexOf < 0) {
-            indexOf = lowerCase.indexOf(95);
-        }
-        return indexOf > 0 ? lowerCase.substring(0, indexOf) : lowerCase;
     }
 
-    public static String l(int i) {
-        String str = es7.e(i).e;
-        if (!TextUtils.isEmpty(str)) {
-            return i(str);
+    @Override // pta
+    public final void c(Object obj, float f) {
+        x08 x08Var = (x08) obj;
+        switch (this.a) {
+            case 10:
+                x08Var.f = f;
+                if (!x08Var.E || x08Var.G) {
+                    x08Var.c.setStrokeWidth(ul.T1(x08Var.w, x08Var.x, f));
+                    x08Var.f();
+                }
+                x08Var.invalidate();
+                break;
+            case 11:
+            default:
+                x08Var.s = f;
+                x08Var.f();
+                break;
+            case 12:
+                x08Var.n = f;
+                if (!x08Var.E || x08Var.G) {
+                    x08Var.f();
+                }
+                x08Var.invalidate();
+                break;
         }
-        String j = ncc.j();
-        return j == null ? "en" : i(j);
     }
 
-    public final void b(TLRPC.Message message, Runnable runnable) {
-        String g = g(message);
-        HashMap hashMap = this.c;
-        if (hashMap.containsKey(g)) {
-            runnable.run();
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Long lambda$getNativePeerConnectionFactory$13;
+        lambda$getNativePeerConnectionFactory$13 = PeerConnectionFactory.lambda$getNativePeerConnectionFactory$13(j);
+        return lambda$getNativePeerConnectionFactory$13;
+    }
+
+    @Override // sw7
+    public final String d(int i) {
+        return i == 0 ? fg6.M0(2131753784, null) : i == 1 ? fg6.a0("AutoLockInTime", null, 2131753783, fg6.G(1, "Minutes", new Object[0])) : i == 2 ? fg6.a0("AutoLockInTime", null, 2131753783, fg6.G(5, "Minutes", new Object[0])) : i == 3 ? fg6.a0("AutoLockInTime", null, 2131753783, fg6.G(1, "Hours", new Object[0])) : i == 4 ? fg6.a0("AutoLockInTime", null, 2131753783, fg6.G(5, "Hours", new Object[0])) : "";
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        switch (this.a) {
+            case 27:
+                PeerConnection.lambda$dispose$48(j);
+                break;
+            default:
+                PeerConnectionFactory.lambda$dispose$12(j);
+                break;
+        }
+    }
+
+    @Override // ota
+    public final float get(Object obj) {
+        x08 x08Var = (x08) obj;
+        switch (this.a) {
+            case 9:
+                return x08Var.f;
+            case 10:
+            default:
+                return x08Var.s;
+            case 11:
+                return x08Var.n;
+        }
+    }
+
+    @Override // qm0
+    public final int l(nvb nvbVar, boolean z) {
+        Bitmap bitmap = h69.a;
+        return (((int) ez6.d(xpd.b[3], 255.0f, 100.0f, 0.5f)) << 24) | 16777215;
+    }
+
+    @Override // td
+    public final void r(wd wdVar, int i) {
+        switch (this.a) {
+            case 6:
+                wdVar.dismiss();
+                break;
+            default:
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(new wyc());
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // by7
+    public final zad w0(View view, zad zadVar) {
+        return zad.b;
+    }
+
+    @Override // xr5
+    public final void y(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        d99 y;
+        if (!z || z2 || (y = imageReceiver.y()) == null) {
             return;
         }
-        HashMap hashMap2 = this.d;
-        ArrayList arrayList = (ArrayList) hashMap2.get(g);
-        if (arrayList != null) {
-            arrayList.add(runnable);
-            return;
-        }
-        String str = message.originalLanguage;
-        if (str != null) {
-            hashMap.put(g, i(str));
-            runnable.run();
-            return;
-        }
-        jv0 jv0Var = new jv0((Object) this, (Object) message, (Object) l(this.a), (Object) g, (byte) 13);
-        ArrayList arrayList2 = new ArrayList();
-        arrayList2.add(runnable);
-        hashMap2.put(g, arrayList2);
-        try {
-            a0f.b(message.message, new ns7(jv0Var), new ns7(jv0Var), false);
-        } catch (Exception unused) {
-            jv0Var.a("");
-        }
+        y.start();
     }
 
-    public final void c() {
-        ts7 ts7Var = this;
-        ts7Var.j = null;
-        int i = 0;
-        ts7Var.k = 0;
-        int i2 = ts7Var.a;
-        String l = l(i2);
-        ArrayList arrayList = ts7Var.i;
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        arrayList.clear();
-        ArrayList arrayList3 = new ArrayList();
-        ArrayList arrayList4 = new ArrayList();
-        int size = arrayList2.size();
-        int i3 = 0;
-        int i4 = 0;
-        while (i4 < size) {
-            Object obj = arrayList2.get(i4);
-            i4++;
-            TLRPC.Message message = (TLRPC.Message) obj;
-            String str = message.message;
-            int length = str == null ? 0 : str.length();
-            if (!arrayList4.isEmpty() && (arrayList4.size() >= 20 || i3 + length > 32000)) {
-                arrayList3.add(arrayList4);
-                arrayList4 = new ArrayList();
-                i3 = 0;
-            }
-            arrayList4.add(message);
-            i3 += length;
-        }
-        if (!arrayList4.isEmpty()) {
-            arrayList3.add(arrayList4);
-        }
-        int size2 = arrayList3.size();
-        int i5 = 0;
-        while (i5 < size2) {
-            int i6 = i5 + 1;
-            ArrayList arrayList5 = (ArrayList) arrayList3.get(i5);
-            ps7 ps7Var = new ps7(l, arrayList5);
-            TL_feed.TL_feed_translatePosts tL_feed_translatePosts = new TL_feed.TL_feed_translatePosts();
-            int size3 = arrayList5.size();
-            int i7 = i;
-            while (i7 < size3) {
-                Object obj2 = arrayList5.get(i7);
-                i7++;
-                TLRPC.Message message2 = (TLRPC.Message) obj2;
-                ts7Var.e.add(a(message2, l));
-                TL_feed.TL_inputFeedPost tL_inputFeedPost = new TL_feed.TL_inputFeedPost();
-                tL_inputFeedPost.peer = kh7.s1(i2).j1(e97.B0(message2));
-                tL_inputFeedPost.msg_id = message2.id;
-                tL_feed_translatePosts.posts.add(tL_inputFeedPost);
-                i2 = i2;
-            }
-            tL_feed_translatePosts.to_lang = l;
-            ts7Var.g.add(ps7Var);
-            ps7Var.d = ConnectionsManager.getInstance(i2).sendRequest(tL_feed_translatePosts, new zu0((Object) ts7Var, (Object) ps7Var, (Object) arrayList5, l, (byte) 12));
-            i = 0;
-            ts7Var = this;
-            i5 = i6;
-        }
+    @Override // wf3
+    public final void g(v39 v39Var) {
     }
 
-    public final boolean e(TLRPC.Message message, String str) {
-        if (message.translatedText == null || !str.equals(message.translatedToLanguage) || TextUtils.isEmpty(message.translatedText.text)) {
-            rs7 b = rs7.b(this.a);
-            ss7 ss7Var = (ss7) b.b.get(a(message, str));
-            if (ss7Var == null) {
-                return false;
-            }
-            message.translatedText = ss7Var.b;
-            message.translatedToLanguage = str;
-            if (!TextUtils.isEmpty(ss7Var.a)) {
-                String g = g(message);
-                HashMap hashMap = this.c;
-                if (hashMap.get(g) == null) {
-                    hashMap.put(g(message), ss7Var.a);
-                }
-            }
-        }
-        return true;
+    @Override // xr5
+    public final void t(ImageReceiver imageReceiver) {
     }
 
-    public final void h(TLRPC.Message message, String str, String str2, String str3) {
-        String i = i(str3);
-        int i2 = 0;
-        if (i.isEmpty() || "und".equals(i)) {
-            String str4 = message.message;
-            int i3 = 0;
-            int i4 = 0;
-            for (int i5 = 0; i5 < str4.length(); i5++) {
-                char charAt = str4.charAt(i5);
-                if (Character.isLetter(charAt)) {
-                    if (Character.UnicodeScript.of(charAt) == Character.UnicodeScript.LATIN) {
-                        i4++;
-                    } else {
-                        i3++;
-                    }
-                }
-            }
-            boolean z = ("ru".equals(str) || "uk".equals(str) || "ar".equals(str) || "fa".equals(str) || "zh".equals(str) || "ja".equals(str) || "ko".equals(str)) ? false : true;
-            int i6 = i4 + i3;
-            if (i6 >= 8 && (!z ? i4 > i6 * 0.5f : i3 > i6 * 0.5f)) {
-                String str5 = message.message;
-                int i7 = 0;
-                int i8 = 0;
-                int i9 = 0;
-                for (int i10 = 0; i10 < str5.length(); i10++) {
-                    char charAt2 = str5.charAt(i10);
-                    if (Character.isLetter(charAt2)) {
-                        Character.UnicodeScript of = Character.UnicodeScript.of(charAt2);
-                        if (of == Character.UnicodeScript.CYRILLIC) {
-                            i7++;
-                        } else if (of == Character.UnicodeScript.ARABIC) {
-                            i8++;
-                        } else if (of == Character.UnicodeScript.HAN) {
-                            i9++;
-                        }
-                    }
-                }
-                int max = Math.max(i7, Math.max(i8, i9));
-                i = max == 0 ? "?" : max == i7 ? "ru" : max == i8 ? "ar" : "zh";
-            }
-        }
-        this.c.put(str2, i);
-        ArrayList arrayList = (ArrayList) this.d.remove(str2);
-        if (arrayList != null) {
-            int size = arrayList.size();
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                ((Runnable) obj).run();
-            }
-        }
-    }
-
-    public final String j(TLRPC.Message message) {
-        String str;
-        if (message != null) {
-            String str2 = (String) this.c.get(g(message));
-            if (TextUtils.isEmpty(str2) && (str = message.originalLanguage) != null) {
-                str2 = i(str);
-            }
-            if (!TextUtils.isEmpty(str2)) {
-                return str2;
-            }
-        }
-        return null;
-    }
-
-    public final int k(TLRPC.Message message) {
-        HashSet f;
-        if (!d(message)) {
-            return 0;
-        }
-        int i = this.a;
-        if (!f(i)) {
-            return 0;
-        }
-        String l = l(i);
-        String g = g(message);
-        boolean e = e(message, l);
-        HashMap hashMap = this.c;
-        String str = (String) hashMap.get(g);
-        if (!TextUtils.isEmpty(str) && (f = es7.f(i)) != null && f.contains(str)) {
-            return 0;
-        }
-        if (e) {
-            return this.h.contains(g) ? 3 : 2;
-        }
-        String str2 = (String) hashMap.get(g);
-        return (str2 == null || !m(str2, l) || this.f.contains(a(message, l)) || this.l) ? 0 : 1;
-    }
-
-    public final boolean m(String str, String str2) {
-        if (str == null || str.isEmpty() || "und".equals(str) || str.equals(str2)) {
-            return false;
-        }
-        HashSet f = es7.f(this.a);
-        return f == null || !f.contains(str);
+    @Override // xr5
+    public final void D(int i, Drawable drawable) {
     }
 }

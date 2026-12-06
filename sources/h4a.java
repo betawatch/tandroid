@@ -1,58 +1,24 @@
 // default package
 
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class h4a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p4a b;
-    public final /* synthetic */ long c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class h4a extends nj5 {
+    public final /* synthetic */ el3 f0;
 
-    public /* synthetic */ h4a(p4a p4aVar, long j, byte b) {
-        this.a = b;
-        this.b = p4aVar;
-        this.c = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h4a(el3 el3Var, ce9 ce9Var, Activity activity, int i) {
+        super(ce9Var, activity, i);
+        this.f0 = el3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 2;
-        long j = this.c;
-        byte b3 = 1;
-        p4a p4aVar = this.b;
-        switch (b) {
-            case 0:
-                lm6 lm6Var = p4aVar.getMessagesController().T;
-                long j2 = this.c;
-                TLRPC.Dialog dialog = (TLRPC.Dialog) lm6Var.f(j2);
-                if (dialog != null) {
-                    dialog.unread_count = 0;
-                    p4aVar.getMessagesController().U.l(dialog.id);
-                }
-                p4aVar.getMessagesStorage().a.b(new h4a(p4aVar, j2, b3));
-                ak7 messagesStorage = p4aVar.getMessagesStorage();
-                messagesStorage.a.b(new bi7(messagesStorage, 1, j2, (byte) 0));
-                p4aVar.getNotificationCenter().k(3, new Object[0]);
-                p4aVar.getNotificationCenter().k(44, Long.valueOf(j2), Boolean.FALSE, null);
-                break;
-            case 1:
-                pl.e3(new h4a(p4aVar, j, b2));
-                break;
-            case 2:
-                qv7 notificationsController = p4aVar.getNotificationsController();
-                long j3 = this.c;
-                notificationsController.L(null, j3, 0, ConnectionsManager.DEFAULT_DATACENTER_ID, false);
-                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
-                longSparseIntArray.put(j3, 0);
-                p4aVar.getNotificationsController().J(longSparseIntArray);
-                break;
-            default:
-                p4aVar.getMessagesController().V(0, j, false);
-                break;
-        }
+    @Override // hhc
+    public final void O(boolean z) {
+        super.O(z);
+        d4a d4aVar = this.f0.v0;
+        d4aVar.e(false, z);
+        d4aVar.d.setText(fg6.M0(2131747846, null));
+        d4aVar.e.setVisibility(8);
     }
 }

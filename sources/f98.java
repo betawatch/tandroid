@@ -1,67 +1,63 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class f98 extends FrameLayout {
-    public final Paint a;
-    public float b;
-    public axa c;
-    public final /* synthetic */ p d;
+public final class f98 implements o98 {
+    public final /* synthetic */ Runnable a;
+    public final /* synthetic */ p b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f98(p pVar, Context context) {
-        super(context);
-        this.d = pVar;
-        this.a = new Paint(1);
-        setWillNotDraw(false);
+    public f98(p pVar, Runnable runnable) {
+        this.b = pVar;
+        this.a = runnable;
     }
 
-    public final void a(boolean z, boolean z2) {
-        axa axaVar = this.c;
-        if (axaVar != null) {
-            axaVar.d();
-        }
-        float f = z ? 1.0f : 0.0f;
-        if (!z2) {
-            this.b = f;
-            TextView textView = this.d.V;
-            if (textView != null) {
-                textView.setAlpha((f * 0.2f) + 0.8f);
+    @Override // o98
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        String str3;
+        p pVar = this.b;
+        pVar.z0 = tL_paymentSavedCredentialsCard;
+        pVar.x0 = str;
+        pVar.V0 = z;
+        pVar.y0 = str2;
+        pVar.K0 = tL_inputPaymentCredentialsGooglePay;
+        vsb[] vsbVarArr = pVar.Z;
+        vsb vsbVar = vsbVarArr[0];
+        if (vsbVar != null) {
+            vsbVar.setVisibility(0);
+            vsb vsbVar2 = vsbVarArr[0];
+            String str4 = pVar.y0;
+            if (str4 == null || str4.length() <= 1) {
+                str3 = pVar.y0;
+            } else {
+                str3 = pVar.y0.substring(0, 1).toUpperCase() + pVar.y0.substring(1);
             }
-            invalidate();
-            return;
+            vsbVar2.b(R.drawable.msg_payment_card, str3, fg6.M0(2131747089, null), true);
+            vsb vsbVar3 = vsbVarArr[1];
+            if (vsbVar3 != null) {
+                vsbVar3.setVisibility(0);
+            }
         }
-        float f2 = this.b;
-        if (f2 == f) {
-            return;
+        Runnable runnable = this.a;
+        if (runnable != null) {
+            runnable.run();
         }
-        axa axaVar2 = new axa(new zn4(f2 * 100.0f));
-        bxa bxaVar = new bxa(f * 100.0f);
-        bxaVar.b(z ? 500.0f : 650.0f);
-        bxaVar.a(1.0f);
-        axaVar2.m = bxaVar;
-        this.c = axaVar2;
-        axaVar2.b(new g20(this, (byte) 10));
-        this.c.a(new gx0(this, (byte) 7));
-        this.c.h();
+        return false;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int i = lvb.O6;
-        p pVar = this.d;
-        canvas.drawColor(pVar.getThemedColor(i));
-        int themedColor = pVar.getThemedColor(lvb.Vi);
-        Paint paint = this.a;
-        paint.setColor(themedColor);
-        canvas.drawCircle(ag6.a0 ? getWidth() - pl.M(28.0f) : pl.M(28.0f), -pl.M(28.0f), Math.max(getWidth(), getHeight()) * this.b, paint);
+    @Override // o98
+    public final void a(TL_account.Password password) {
+    }
+
+    @Override // o98
+    public final void b() {
+    }
+
+    @Override // o98
+    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
     }
 }

@@ -1,73 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class j36 extends FrameLayout {
-    public final RadioButton a;
-    public final TextView b;
-    public final TextView c;
-    public boolean d;
-    public xf6 e;
-    public final byte f;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class j36 {
+    public static final String c;
+    public static final String d;
+    public final String a;
+    public final String b;
 
-    public j36(Context context) {
-        super(context);
-        this.f = (byte) 62;
-        if (lvb.j0 == null) {
-            lvb.Q(context);
+    static {
+        String str = dkc.a;
+        c = "0";
+        d = "1";
+    }
+
+    public j36(String str, String str2) {
+        this.a = dkc.U(str);
+        this.b = str2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        setWillNotDraw(false);
-        RadioButton radioButton = new RadioButton(context);
-        this.a = radioButton;
-        radioButton.setSize(pl.M(20.0f));
-        jwb.O(radioButton, lvb.D5, lvb.E5, null);
-        boolean z = ag6.a0;
-        addView(radioButton, j0f.d(22, 22.0f, (z ? 5 : 3) | 16, z ? 0 : 20, 0.0f, z ? 20 : 0, 0.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        jwb.X(textView, lvb.j5, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setGravity((ag6.a0 ? 5 : 3) | 16);
-        boolean z2 = ag6.a0;
-        addView(textView, j0f.d(-1, -1.0f, (z2 ? 5 : 3) | 48, z2 ? 23.0f : 62.0f, 0.0f, z2 ? 62.0f : 23.0f, 17.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        jwb.X(textView2, lvb.r5, null);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        textView2.setGravity((ag6.a0 ? 5 : 3) | 16);
-        boolean z3 = ag6.a0;
-        addView(textView2, j0f.d(-1, -1.0f, (z3 ? 5 : 3) | 48, z3 ? 23.0f : 62.0f, 20.0f, z3 ? 62.0f : 23.0f, 0.0f));
-    }
-
-    public xf6 getCurrentLocale() {
-        return this.e;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            boolean z = ag6.a0;
-            byte b = this.f;
-            canvas.drawLine(z ? 0.0f : pl.M(b - 3), getMeasuredHeight() - 1, getMeasuredWidth() - (ag6.a0 ? pl.M(b - 3) : 0), getMeasuredHeight() - 1, lvb.j0);
+        if (obj != null && j36.class == obj.getClass()) {
+            j36 j36Var = (j36) obj;
+            if (Objects.equals(this.a, j36Var.a) && Objects.equals(this.b, j36Var.b)) {
+                return true;
+            }
         }
+        return false;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(60.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
+    public final int hashCode() {
+        int hashCode = this.b.hashCode() * 31;
+        String str = this.a;
+        return hashCode + (str != null ? str.hashCode() : 0);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("{ lang=");
+        sb.append(this.a);
+        sb.append(", '");
+        return f10.k(sb, this.b, "' }");
     }
 }

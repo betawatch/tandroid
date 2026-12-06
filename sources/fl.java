@@ -1,35 +1,47 @@
 // default package
 
-import android.view.animation.Interpolator;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class fl implements Interpolator {
-    public final /* synthetic */ double a;
-    public final /* synthetic */ double b;
-    public final /* synthetic */ double c;
-    public final /* synthetic */ double d;
+public final class fl extends CharacterStyle {
+    public final /* synthetic */ byte a;
+    public int b;
 
-    public fl(double d, double d2, double d3, double d4) {
-        this.a = d;
-        this.b = d2;
-        this.c = d3;
-        this.d = d4;
+    public fl() {
+        this.a = (byte) 2;
+        this.b = 0;
     }
 
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f) {
-        double exp;
-        double d = this.a;
-        double d2 = this.d;
-        double d3 = this.b;
-        if (d < 1.0d) {
-            double exp2 = Math.exp((-f) * d * d3);
-            double d4 = this.c * f;
-            exp = ((Math.sin(d4) * d2) + (Math.cos(d4) * 1.0d)) * exp2;
-        } else {
-            exp = Math.exp((-f) * d3) * ((d2 * f) + 1.0d);
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                textPaint.setUnderlineText(false);
+                textPaint.setTypeface(ul.o());
+                textPaint.setColor(this.b);
+                break;
+            case 1:
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(this.b);
+                break;
+            case 2:
+                textPaint.setAlpha((int) ((this.b / 255.0f) * textPaint.getAlpha()));
+                break;
+            default:
+                textPaint.setColor(svb.r1(textPaint.getAlpha() / 255.0f, this.b));
+                break;
         }
-        return (float) (1.0d - exp);
+    }
+
+    public /* synthetic */ fl(int i, byte b) {
+        this.a = b;
+        this.b = i;
+    }
+
+    public /* synthetic */ fl(byte b, int i, boolean z) {
+        this.a = b;
+        this.b = i;
     }
 }

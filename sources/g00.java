@@ -1,48 +1,10 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class g00 extends FrameLayout {
-    public final RectF a;
-    public final RectF b;
-    public final /* synthetic */ m00 c;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g00(m00 m00Var, Context context) {
-        super(context);
-        this.c = m00Var;
-        this.a = new RectF();
-        this.b = new RectF();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        m00 m00Var = this.c;
-        h00 h00Var = m00Var.R1;
-        FrameLayout frameLayout = h00Var.b;
-        RectF rectF = this.a;
-        if (pqc.c(frameLayout, this, rectF)) {
-            TextView textView = m00Var.S1;
-            RectF rectF2 = this.b;
-            if (pqc.c(textView, this, rectF2)) {
-                float M = rectF2.right - pl.M(32.0f);
-                float centerY = rectF2.centerY() - pl.M(16.0f);
-                if (rectF.isEmpty()) {
-                    return;
-                }
-                canvas.save();
-                canvas.translate(M, centerY);
-                canvas.scale(pl.M(32.0f) / rectF.width(), pl.M(32.0f) / rectF.height());
-                h00Var.b.draw(canvas);
-                canvas.restore();
-            }
-        }
+public final class g00 extends eca {
+    @Override // eca
+    public final h41 U0() {
+        return new h41(this.c, this.H0);
     }
 }

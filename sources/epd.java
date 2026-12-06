@@ -1,61 +1,61 @@
 // default package
 
-import java.util.Iterator;
+import android.os.Parcel;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class epd implements Iterator {
-    public final /* synthetic */ byte a;
-    public Iterator b;
+public final /* synthetic */ class epd implements rg9 {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ fsd b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ vg9 d;
 
-    public epd(Iterator it, byte b) {
-        this.a = b;
+    public /* synthetic */ epd(fsd fsdVar, vg9 vg9Var, String str) {
+        this.b = fsdVar;
+        this.d = vg9Var;
+        this.c = str;
+    }
+
+    @Override // rg9
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        vg9 vg9Var = this.d;
+        String str = this.c;
+        fsd fsdVar = this.b;
+        ouf oufVar = (ouf) obj;
+        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
         switch (b) {
-            case 1:
-                it.getClass();
-                this.b = it;
-                break;
-            default:
-                it.getClass();
-                this.b = it;
-                break;
-        }
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        switch (this.a) {
-        }
-        return this.b.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        switch (this.a) {
-        }
-        return (String) this.b.next();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        switch (this.a) {
             case 0:
-                this.b.remove();
-                return;
-            case 1:
-                this.b.remove();
-                return;
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
+                r4f.j("Not active connection", fsdVar.G != 1);
+                if (vg9Var != null) {
+                    ckd ckdVar = (ckd) oufVar.k();
+                    Parcel R = ckdVar.R();
+                    R.writeString(str);
+                    ckdVar.W(R, 12);
+                }
+                taskCompletionSource.setResult(null);
+                break;
             default:
-                throw new UnsupportedOperationException();
+                r4f.j("Not active connection", fsdVar.G != 1);
+                ckd ckdVar2 = (ckd) oufVar.k();
+                Parcel R2 = ckdVar2.R();
+                R2.writeString(str);
+                ckdVar2.W(R2, 12);
+                if (vg9Var != null) {
+                    ckd ckdVar3 = (ckd) oufVar.k();
+                    Parcel R3 = ckdVar3.R();
+                    R3.writeString(str);
+                    ckdVar3.W(R3, 11);
+                }
+                taskCompletionSource.setResult(null);
+                break;
         }
     }
 
-    public epd(auf aufVar) {
-        this.a = (byte) 4;
-        this.b = aufVar.a.iterator();
+    public /* synthetic */ epd(fsd fsdVar, String str, vg9 vg9Var) {
+        this.b = fsdVar;
+        this.c = str;
+        this.d = vg9Var;
     }
 }

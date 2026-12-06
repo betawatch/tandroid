@@ -1,35 +1,41 @@
 // default package
 
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ig7 extends a81 {
-    public final /* synthetic */ kh7 e;
+public final /* synthetic */ class ig7 implements mkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qh7 b;
 
-    public ig7(kh7 kh7Var) {
-        this.e = kh7Var;
+    public /* synthetic */ ig7(qh7 qh7Var, byte b) {
+        this.a = b;
+        this.b = qh7Var;
     }
 
-    @Override // a81
-    public final void e(int i, Object obj, yjc yjcVar) {
-        this.e.getMessagesStorage().a.b(new gg7(i, (f) yjcVar, (byte) 0));
-    }
-
-    @Override // a81
-    public final void f(int i, Object obj, long j, z71 z71Var) {
-        TLRPC.TL_help_getAppConfig tL_help_getAppConfig = new TLRPC.TL_help_getAppConfig();
-        tL_help_getAppConfig.hash = (int) j;
-        this.e.getConnectionsManager().sendRequest(tL_help_getAppConfig, new hg7(z71Var, (byte) 0));
-    }
-
-    @Override // a81
-    public final void g(int i, Object obj, Object obj2) {
-        ak7.a0(i).a.b(new en3(i, (TLRPC.TL_help_appConfig) obj2, (byte) 26));
-    }
-
-    @Override // a81
-    public final boolean j(Object obj) {
-        return false;
+    @Override // mkc
+    public final void a(Object obj) {
+        byte b = this.a;
+        qh7 qh7Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.messages_AvailableEffects messages_availableeffects = (TLRPC.messages_AvailableEffects) obj;
+                if (qh7Var.b5 != messages_availableeffects) {
+                    qh7Var.b5 = messages_availableeffects;
+                    if (messages_availableeffects != null) {
+                        jm.g(qh7Var.currentAccount).f(qh7Var.b5.documents);
+                    }
+                    qh7Var.getNotificationCenter().k(yt7.x3, new Object[0]);
+                }
+                qh7Var.a5 = false;
+                break;
+            case 1:
+                ul.e3(new od7(qh7Var, (TLRPC.TL_help_appConfig) obj, (byte) 2));
+                break;
+            default:
+                ul.e3(new id7(qh7Var, (TL_account.TL_webBrowserSettings) obj, (byte) 0));
+                break;
+        }
     }
 }

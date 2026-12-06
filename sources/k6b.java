@@ -3,80 +3,50 @@
 import android.content.Context;
 import android.graphics.Canvas;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class k6b extends LinearLayout {
-    public final int a;
-    public final hvb b;
-    public final bf0 c;
-    public final gta d;
-    public final TextView e;
-    public final TextView f;
-    public final TextView h;
-    public final TextView n;
-    public boolean r;
-    public boolean s;
+public final class k6b extends FrameLayout {
+    public final ao a;
+    public final ImageView b;
+    public int c;
+    public boolean d;
 
-    public k6b(int i, hvb hvbVar, Context context) {
+    public k6b(Context context) {
         super(context);
-        this.a = i;
-        this.b = hvbVar;
-        setOrientation(0);
-        bf0 bf0Var = new bf0(context);
-        this.c = bf0Var;
-        bf0Var.setRoundRadius(pl.M(46.0f));
-        addView(bf0Var, j0f.q(46, 46, 0.0f, 19, 13, 0, 13, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, j0f.q(-1, -2, 1.0f, 16, 0, 0, 0, 0));
-        gta gtaVar = new gta(context);
-        this.d = gtaVar;
-        int i2 = lvb.G6;
-        jwb.W(gtaVar, i2, hvbVar);
-        gtaVar.setTextSize(16);
-        gtaVar.setTypeface(pl.o());
-        rt7.i(gtaVar);
-        linearLayout.addView(gtaVar, j0f.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2));
-        TextView textView = new TextView(context);
-        this.e = textView;
-        jwb.X(textView, i2, hvbVar);
-        textView.setTextSize(1, 13.0f);
-        textView.setVisibility(8);
-        TextView m = xq8.m(linearLayout, textView, j0f.k(0.0f, 0.0f, 0.0f, 1.0f, -1, -2), context);
-        this.f = m;
-        int i3 = lvb.z6;
-        jwb.X(m, i3, hvbVar);
-        m.setTextSize(1, 14.0f);
-        linearLayout.addView(m, j0f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        linearLayout2.setOrientation(1);
-        addView(linearLayout2, j0f.q(-2, -2, 0.0f, 16, 0, 0, 18, 0));
-        TextView textView2 = new TextView(context);
-        this.h = textView2;
-        tg4.x(textView2, i2, hvbVar, 1, 16.0f);
-        textView2.setGravity(5);
-        TextView m2 = xq8.m(linearLayout2, textView2, j0f.t(-1, -2, 5, 0, 0, 0, 1), context);
-        this.n = m2;
-        jwb.X(m2, i3, hvbVar);
-        m2.setTextSize(1, 13.0f);
-        m2.setGravity(5);
-        linearLayout2.addView(m2, j0f.t(-1, -2, 5, 0, 0, 0, 0));
+        ao aoVar = new ao(context, false, false, false);
+        this.a = aoVar;
+        aoVar.getDrawable().r(true, true);
+        aoVar.setTextSize(ul.M(15.0f));
+        addView(aoVar, n0f.i(-1.0f, -1.0f, 8388627, 22.0f, 0.0f, 58.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.arrow_more);
+        addView(imageView, n0f.i(24.0f, 24.0f, 8388629, 0.0f, 0.0f, 17.0f, 0.0f));
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    }
+
+    @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        if (this.s) {
-            canvas.drawRect(pl.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), lvb.j0);
+        if (this.d) {
+            canvas.drawRect(fg6.a0 ? 0.0f : ul.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (fg6.a0 ? ul.M(22.0f) : 0), getMeasuredHeight(), svb.j0);
         }
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(this.r ? 68.0f : 58.0f), TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ul.M(48.0f), TLObject.FLAG_30));
     }
 }

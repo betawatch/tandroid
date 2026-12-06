@@ -1,78 +1,126 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.NinePatchDrawable;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class em0 extends u1e {
-    public NinePatchDrawable d;
-    public long e;
-    public final /* synthetic */ hm0 g;
-    public final amb a = new amb();
-    public final Paint b = new Paint(1);
-    public final Rect c = new Rect();
-    public final Bitmap[] f = new Bitmap[1];
+public class em0 implements dm0 {
+    public final nvb a;
+    public final int b;
+    public final float c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
 
-    public em0(hm0 hm0Var) {
-        this.g = hm0Var;
+    public em0(nvb nvbVar, int i, float f) {
+        this.n = -1;
+        this.r = qwb.b;
+        this.a = nvbVar;
+        this.b = i;
+        this.c = f;
+        d();
     }
 
-    @Override // u1e
-    public final void b(Canvas canvas, f35 f35Var) {
-        f35 w = hm0.w(f35Var);
-        hm0 hm0Var = this.g;
-        c(canvas, mo2.k(hm0Var.y, (Color.alpha(hm0Var.y) == 255 || !(w instanceof h35)) ? 0 : ((h35) w).b));
+    @Override // dm0
+    public int D0() {
+        a();
+        if (!b() || Color.alpha(svb.w0(this.n, this.a)) == 0) {
+            return this.h;
+        }
+        return 0;
     }
 
-    public final void c(Canvas canvas, int i) {
-        hm0 hm0Var = this.g;
-        gm0 gm0Var = hm0Var.S;
-        if (Color.alpha(i) == 0 && Color.alpha(hm0Var.x) == 0) {
-            return;
+    @Override // dm0
+    public int D1() {
+        a();
+        return b() ? svb.w0(svb.xa, this.a) : this.e;
+    }
+
+    @Override // dm0
+    public final float E0() {
+        if (b()) {
+            return ul.O(1.0f);
         }
-        if (gm0Var.e()) {
-            float f = hm0Var.c / 255.0f;
-            int p1 = lvb.p1(f, i);
-            Paint paint = this.b;
-            paint.setColor(p1);
-            int p12 = lvb.p1(f * hm0Var.X, hm0Var.x);
-            if (Color.alpha(p12) != 0) {
-                paint.setShadowLayer(hm0Var.V, 0.0f, hm0Var.W, p12);
-            } else {
-                paint.clearShadowLayer();
-            }
-            canvas.drawPath(gm0Var.k, paint);
-            return;
+        return -1.0f;
+    }
+
+    @Override // dm0
+    public final float G0() {
+        if (b()) {
+            return ul.O(2.25f);
         }
-        amb ambVar = this.a;
-        ambVar.a = 0L;
-        ambVar.b = false;
-        ambVar.a(i);
-        ambVar.a(hm0Var.x);
-        for (float f2 : gm0Var.b) {
-            ambVar.c(f2);
+        return -1.0f;
+    }
+
+    @Override // dm0
+    public int U() {
+        a();
+        if (!b() || Color.alpha(svb.w0(this.n, this.a)) == 0) {
+            return this.f;
         }
-        ambVar.c(hm0Var.V);
-        ambVar.c(0.0f);
-        ambVar.c(hm0Var.W);
-        long j = ambVar.b ? -1L : ambVar.a;
-        NinePatchDrawable ninePatchDrawable = this.d;
-        Rect rect = this.c;
-        if (ninePatchDrawable == null || this.e != j) {
-            this.e = j;
-            NinePatchDrawable b = a3f.b(this.f, i, gm0Var.b, hm0Var.V, hm0Var.x, hm0Var.W, Color.alpha(i) == 255 ? i : 1);
-            this.d = b;
-            b.getPadding(rect);
+        return 0;
+    }
+
+    public final void a() {
+        if (this.r != qwb.b) {
+            d();
         }
-        NinePatchDrawable ninePatchDrawable2 = this.d;
-        Rect rect2 = gm0Var.m;
-        ninePatchDrawable2.setBounds(rect2.left - rect.left, rect2.top - rect.top, rect2.right + rect.right, rect2.bottom + rect.bottom);
-        ninePatchDrawable2.setAlpha(hm0Var.c);
-        ninePatchDrawable2.draw(canvas);
+    }
+
+    @Override // dm0
+    public int a2() {
+        a();
+        return this.d;
+    }
+
+    public final boolean b() {
+        return this.n >= 0 && svb.i1(this.a);
+    }
+
+    public boolean c() {
+        return ul.B(svb.w0(this.b, this.a)) < 0.721f;
+    }
+
+    public final void d() {
+        this.r = qwb.b;
+        this.d = svb.r1(this.c, svb.w0(this.b, this.a));
+        if (c()) {
+            this.f = 687865855;
+            this.h = 352321535;
+            this.e = 0;
+        } else {
+            this.f = -1;
+            this.h = -1;
+            this.e = TLObject.FLAG_29;
+        }
+    }
+
+    @Override // dm0
+    public final float q1() {
+        return ul.O(0.6f);
+    }
+
+    @Override // dm0
+    public final int r1() {
+        if (b()) {
+            return svb.w0(svb.ya, this.a);
+        }
+        return 0;
+    }
+
+    @Override // dm0
+    public final int s0() {
+        if (b()) {
+            return svb.w0(this.n, this.a);
+        }
+        return 0;
+    }
+
+    public em0(int i, nvb nvbVar) {
+        this(nvbVar, i, wc6.e(262144) ? 0.85f : 0.76f);
     }
 }

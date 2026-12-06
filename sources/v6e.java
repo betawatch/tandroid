@@ -1,11 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class v6e {
-    public static mr2 a() {
-        mr2 mr2Var = new mr2(true);
-        mr2Var.y(null);
-        return mr2Var;
+public final class v6e extends c4 {
+    public static final Parcelable.Creator<v6e> CREATOR = new u2e((byte) 12);
+    public final int a;
+    public final boolean b;
+
+    public v6e(int i, boolean z) {
+        this.a = i;
+        this.b = z;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u6f.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        u6f.s(parcel, r);
     }
 }

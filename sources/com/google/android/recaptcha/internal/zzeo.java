@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-final class zzeo extends hnb implements jv4 {
+final class zzeo extends pnb implements ov4 {
     int zza;
     final /* synthetic */ zzeq zzb;
     final /* synthetic */ long zzc;
@@ -12,23 +12,23 @@ final class zzeo extends hnb implements jv4 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzeo(zzeq zzeqVar, long j, RecaptchaAction recaptchaAction, wy2 wy2Var) {
-        super(2, wy2Var);
+    public zzeo(zzeq zzeqVar, long j, RecaptchaAction recaptchaAction, bz2 bz2Var) {
+        super(2, bz2Var);
         this.zzb = zzeqVar;
         this.zzc = j;
         this.zzd = recaptchaAction;
     }
 
-    @Override // og0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        zzeo zzeoVar = new zzeo(this.zzb, this.zzc, this.zzd, wy2Var);
+    @Override // tg0
+    public final bz2 create(Object obj, bz2 bz2Var) {
+        zzeo zzeoVar = new zzeo(this.zzb, this.zzc, this.zzd, bz2Var);
         zzeoVar.zze = obj;
         return zzeoVar;
     }
 
-    @Override // jv4
+    @Override // ov4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzeo) create((zzgr) obj, (wy2) obj2)).invokeSuspend(vgc.a);
+        return ((zzeo) create((zzgr) obj, (bz2) obj2)).invokeSuspend(chc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:17:0x004e, code lost:
@@ -43,7 +43,7 @@ final class zzeo extends hnb implements jv4 {
     
         if (r10 != r2) goto L13;
      */
-    @Override // og0
+    @Override // tg0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -52,10 +52,10 @@ final class zzeo extends hnb implements jv4 {
         zzdw zzdwVar;
         zzeo zzeoVar;
         int i = this.zza;
-        sz2 sz2Var = sz2.a;
+        xz2 xz2Var = xz2.a;
         try {
             if (i == 0) {
-                e6f.b(obj);
+                i6f.b(obj);
                 zzgrVar = (zzgr) this.zze;
                 zzeq zzeqVar = this.zzb;
                 long j = this.zzc;
@@ -69,7 +69,7 @@ final class zzeo extends hnb implements jv4 {
                 obj = zzdwVar.zza(zzb, recaptchaAction, j, zzeoVar);
             } else {
                 if (i != 1) {
-                    e6f.b(obj);
+                    i6f.b(obj);
                     String str = (String) obj;
                     if (str.length() != 0) {
                         return str;
@@ -77,7 +77,7 @@ final class zzeo extends hnb implements jv4 {
                     throw new zzcg(zzce.zzb, zzcd.zzaW, null, null, 12, null);
                 }
                 zzgrVar = (zzgr) this.zze;
-                e6f.b(obj);
+                i6f.b(obj);
                 zzeoVar = this;
             }
             zzeoVar.zze = null;

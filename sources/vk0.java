@@ -1,71 +1,105 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Point;
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import org.telegram.tgnet.TLObject;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class vk0 extends ata {
-    public final Context r;
-    public final int s;
+public final class vk0 implements Cloneable {
+    public int a;
+    public int b;
+    public int c;
+    public int[] d;
 
-    public vk0(Context context) {
-        super(new rb3[1], new tk0[1]);
-        this.r = context;
-        this.s = -1;
-    }
-
-    @Override // ata
-    public final tb3 g() {
-        return new tk0(this);
-    }
-
-    @Override // mb3
-    public final String getName() {
-        return "BitmapFactoryImageDecoder";
-    }
-
-    @Override // ata
-    public final pb3 i(rb3 rb3Var, tb3 tb3Var, boolean z) {
-        tk0 tk0Var = (tk0) tb3Var;
-        ByteBuffer byteBuffer = rb3Var.c;
-        byteBuffer.getClass();
-        q4f.p(byteBuffer.hasArray());
-        q4f.f(byteBuffer.arrayOffset() == 0);
-        try {
-            int i = this.s;
-            if (i == -1) {
-                Context context = this.r;
-                if (context != null) {
-                    Point y = wjc.y(context);
-                    int i2 = y.x;
-                    int i3 = y.y;
-                    mr4 mr4Var = rb3Var.a;
-                    if (mr4Var != null) {
-                        int i4 = mr4Var.V;
-                        if (i4 != -1) {
-                            i2 *= i4;
-                        }
-                        int i5 = mr4Var.W;
-                        if (i5 != -1) {
-                            i3 *= i5;
-                        }
-                    }
-                    i = (Math.max(i2, i3) << 1) - 1;
-                } else {
-                    i = TLObject.FLAG_12;
-                }
-            }
-            tk0Var.a = vy.h(byteBuffer.remaining(), i, byteBuffer.array());
-            tk0Var.timeUs = rb3Var.e;
-            return null;
-        } catch (o48 e) {
-            return new hq5("Could not decode image data with BitmapFactory.", e);
-        } catch (IOException e2) {
-            return new hq5(e2);
+    public vk0(int i, int i2) {
+        if (i < 1 || i2 < 1) {
+            eg6.i("Both dimensions must be greater than 0");
+            throw null;
         }
+        this.a = i;
+        this.b = i2;
+        int i3 = (i + 31) / 32;
+        this.c = i3;
+        this.d = new int[i3 * i2];
+    }
+
+    public final void a(int i, int i2) {
+        int i3 = (i / 32) + (i2 * this.c);
+        int[] iArr = this.d;
+        iArr[i3] = iArr[i3] ^ (1 << (i & 31));
+    }
+
+    public final boolean b(int i, int i2) {
+        return ((this.d[(i / 32) + (i2 * this.c)] >>> (i & 31)) & 1) != 0;
+    }
+
+    public final void c(int i, int i2) {
+        int i3 = (i / 32) + (i2 * this.c);
+        int[] iArr = this.d;
+        iArr[i3] = iArr[i3] | (1 << (i & 31));
+    }
+
+    public final Object clone() {
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.c;
+        int[] iArr = (int[]) this.d.clone();
+        vk0 vk0Var = new vk0();
+        vk0Var.a = i;
+        vk0Var.b = i2;
+        vk0Var.c = i3;
+        vk0Var.d = iArr;
+        return vk0Var;
+    }
+
+    public final void d(int i, int i2, int i3, int i4) {
+        if (i2 < 0 || i < 0) {
+            eg6.i("Left and top must be nonnegative");
+            return;
+        }
+        if (i4 < 1 || i3 < 1) {
+            eg6.i("Height and width must be at least 1");
+            return;
+        }
+        int i5 = i3 + i;
+        int i6 = i4 + i2;
+        if (i6 > this.b || i5 > this.a) {
+            eg6.i("The region must fit inside the matrix");
+            return;
+        }
+        while (i2 < i6) {
+            int i7 = this.c * i2;
+            for (int i8 = i; i8 < i5; i8++) {
+                int[] iArr = this.d;
+                int i9 = (i8 / 32) + i7;
+                iArr[i9] = iArr[i9] | (1 << (i8 & 31));
+            }
+            i2++;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof vk0)) {
+            return false;
+        }
+        vk0 vk0Var = (vk0) obj;
+        return this.a == vk0Var.a && this.b == vk0Var.b && this.c == vk0Var.c && Arrays.equals(this.d, vk0Var.d);
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        return Arrays.hashCode(this.d) + (((((((i * 31) + i) * 31) + this.b) * 31) + this.c) * 31);
+    }
+
+    public final String toString() {
+        int i = this.b;
+        int i2 = this.a;
+        StringBuilder sb = new StringBuilder((i2 + 1) * i);
+        for (int i3 = 0; i3 < i; i3++) {
+            for (int i4 = 0; i4 < i2; i4++) {
+                sb.append(b(i4, i3) ? "X " : "  ");
+            }
+            sb.append("\n");
+        }
+        return sb.toString();
     }
 }

@@ -1,82 +1,45 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class tr1 implements de2 {
-    public final /* synthetic */ bw1 a;
+public final /* synthetic */ class tr1 implements zj7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
 
-    public tr1(bw1 bw1Var) {
-        this.a = bw1Var;
+    public /* synthetic */ tr1(byte b, Object obj, boolean z) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
     }
 
-    @Override // de2
-    public final void dismiss() {
-        this.a.j0.U(null, null);
-    }
-
-    @Override // de2
-    public final void j() {
-        bw1 bw1Var = this.a;
-        bw1Var.Hc(true);
-        c41.A(bw1Var, bw1Var.getMessagesController().p2(bw1Var.l6, bw1Var.c(), null), bw1Var.Da).j();
-    }
-
-    @Override // de2
-    public final void o() {
-        bw1 bw1Var = this.a;
-        if (bw1Var.l6 == 0 || bw1Var.g4 == 3) {
-            return;
+    @Override // zj7
+    public final void a(int i) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                gw1 gw1Var = ((vr1) obj).b;
+                if (i > 0 && gw1Var.getParentActivity() != null) {
+                    h41.b0(gw1Var).m(this.b ? g41.H : g41.J, i, 0, 0, gw1Var.Da).j();
+                    break;
+                }
+                break;
+            default:
+                ur1 ur1Var = (ur1) obj;
+                gw1 gw1Var2 = ur1Var.b.b;
+                if (i < 50) {
+                    gw1Var2.Ha(gw1Var2.s4, true);
+                    break;
+                } else {
+                    TLRPC.Chat chat = gw1Var2.e;
+                    TLRPC.User user = gw1Var2.f;
+                    boolean z = this.b;
+                    xj.r(gw1Var2, true, chat, user, false, false, false, z, new gf1(ur1Var, z));
+                    break;
+                }
         }
-        if (bw1Var.f != null) {
-            bw1Var.getMessagesController().j4(bw1Var.f, true, false);
-        }
-        Bundle bundle = new Bundle();
-        bundle.putLong("dialog_id", bw1Var.l6);
-        if (bw1Var.c() != 0) {
-            bundle.putLong("topic_id", bw1Var.c());
-        }
-        bw1Var.presentFragment(new r19(bundle, bw1Var.Da));
-    }
-
-    @Override // de2
-    public final void p() {
-        int i;
-        bw1 bw1Var = this.a;
-        i = ((e) bw1Var).currentAccount;
-        SharedPreferences sharedPreferences = kh7.s1(i).Z3;
-        boolean z = sharedPreferences.getBoolean("sound_enabled_" + qv7.p(bw1Var.l6, bw1Var.c(), false), true);
-        boolean z2 = !z;
-        sharedPreferences.edit().putBoolean("sound_enabled_" + qv7.p(bw1Var.l6, bw1Var.c(), false), z2).apply();
-        if (c41.a(bw1Var)) {
-            c41.S(z ? 1 : 0, bw1Var.getResourceProvider(), bw1Var).j();
-        }
-        bw1Var.zd(false);
-    }
-
-    @Override // de2
-    public final void r(int i) {
-        bw1 bw1Var = this.a;
-        if (i != 0) {
-            bw1Var.getNotificationsController().H(bw1Var.l6, i, bw1Var.c());
-            if (c41.a(bw1Var)) {
-                c41.z(bw1Var, 5, i, bw1Var.getResourceProvider()).j();
-                return;
-            }
-            return;
-        }
-        if (bw1Var.getMessagesController().p2(bw1Var.l6, bw1Var.c(), null)) {
-            bw1Var.Hc(true);
-        }
-        if (c41.a(bw1Var)) {
-            c41.z(bw1Var, 4, i, bw1Var.getResourceProvider()).j();
-        }
-    }
-
-    @Override // de2
-    public final void h() {
     }
 }

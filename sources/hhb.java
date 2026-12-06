@@ -1,162 +1,76 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public abstract class hhb extends View {
-    public static final /* synthetic */ int a = 0;
+public final class hhb extends LinearLayout {
+    public float a;
+    public float b;
+    public ValueAnimator c;
+    public ValueAnimator d;
+    public final Paint e;
+    public final zm f;
+    public final /* synthetic */ jhb h;
 
-    public static void a(int i, lfb lfbVar) {
-        dhb dhbVar;
-        if (lfbVar != null) {
-            try {
-                String string = kh7.s1(i).a4.getString("story_privacy2", null);
-                if (string == null) {
-                    dhbVar = new dhb();
-                } else {
-                    SerializedData serializedData = new SerializedData(Utilities.v(string));
-                    dhbVar = b(serializedData);
-                    serializedData.cleanup();
-                    if (dhbVar.f.isEmpty() && dhbVar.b.isEmpty()) {
-                        dhbVar = new dhb();
-                    } else {
-                        HashSet hashSet = new HashSet();
-                        hashSet.addAll(dhbVar.c);
-                        Iterator it = dhbVar.d.values().iterator();
-                        while (it.hasNext()) {
-                            hashSet.addAll((ArrayList) it.next());
-                        }
-                        if (!hashSet.isEmpty()) {
-                            ak7 a0 = ak7.a0(i);
-                            a0.a.b(new a69((Object) a0, (Object) hashSet, i, (byte) 21));
-                        }
-                    }
-                }
-            } catch (Exception e) {
-                ef4.g(e, true);
-                dhbVar = new dhb();
-            }
-            lfbVar.E0 = dhbVar;
-            lfbVar.F0.clear();
-            lfbVar.F0.addAll(lfbVar.E0.b);
-            if (nic.h(i).p()) {
-                lfbVar.I0 = kh7.s1(i).a4.getInt("story_period", 86400);
-            } else {
-                lfbVar.I0 = 86400;
-            }
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hhb(jhb jhbVar, Context context) {
+        super(context);
+        this.h = jhbVar;
+        this.e = new Paint(1);
+        this.f = new zm(this);
     }
 
-    public static dhb b(SerializedData serializedData) {
-        boolean z = true;
-        int readInt32 = serializedData.readInt32(true);
-        if (serializedData.readInt32(true) != 481674261) {
-            ol4.i("wrong Vector magic in TL_StoryPrivacy");
-            return null;
+    public final void a(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.c;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        int readInt322 = serializedData.readInt32(true);
-        ArrayList arrayList = new ArrayList(readInt322);
-        for (int i = 0; i < readInt322; i++) {
-            arrayList.add(TLRPC.InputUser.TLdeserialize(serializedData, serializedData.readInt32(true), true));
+        if (!z2) {
+            setVisibility(z ? 8 : 0);
+            float measuredHeight = z ? getMeasuredHeight() : 0.0f;
+            this.b = measuredHeight;
+            super.setTranslationY(measuredHeight + this.a);
+            return;
         }
-        if (serializedData.readInt32(true) != 481674261) {
-            ol4.i("wrong Vector magic in TL_StoryPrivacy (2)");
-            return null;
-        }
-        int readInt323 = serializedData.readInt32(true);
-        ArrayList arrayList2 = new ArrayList(readInt323);
-        for (int i2 = 0; i2 < readInt323; i2++) {
-            arrayList2.add(Long.valueOf(serializedData.readInt64(true)));
-        }
-        if (serializedData.readInt32(true) != 481674261) {
-            ol4.i("wrong Vector magic in TL_StoryPrivacy (3)");
-            return null;
-        }
-        int readInt324 = serializedData.readInt32(true);
-        HashMap hashMap = new HashMap();
-        int i3 = 0;
-        while (i3 < readInt324) {
-            long readInt64 = serializedData.readInt64(z);
-            if (serializedData.readInt32(z) != 481674261) {
-                ol4.i("wrong Vector magic in TL_StoryPrivacy (4)");
-                return null;
-            }
-            int readInt325 = serializedData.readInt32(z);
-            ArrayList arrayList3 = new ArrayList(readInt325);
-            int i4 = 0;
-            while (i4 < readInt325) {
-                arrayList3.add(Long.valueOf(serializedData.readInt64(z)));
-                i4++;
-                z = true;
-            }
-            hashMap.put(Long.valueOf(readInt64), arrayList3);
-            i3++;
-            z = true;
-        }
-        HashSet hashSet = new HashSet();
-        hashSet.addAll(arrayList2);
-        Iterator it = hashMap.values().iterator();
-        while (it.hasNext()) {
-            hashSet.addAll((ArrayList) it.next());
-        }
-        dhb dhbVar = new dhb(readInt32, arrayList, 0);
-        ArrayList arrayList4 = dhbVar.c;
-        arrayList4.clear();
-        arrayList4.addAll(arrayList2);
-        HashMap hashMap2 = dhbVar.d;
-        hashMap2.clear();
-        hashMap2.putAll(hashMap);
-        return dhbVar;
+        setVisibility(0);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.b, z ? getMeasuredHeight() : 0.0f);
+        this.c = ofFloat;
+        ofFloat.addUpdateListener(new ghb(this, (byte) 0));
+        this.c.addListener(new m8a((byte) 4, this, z));
+        this.c.setDuration(320L);
+        this.c.setInterpolator(n63.h);
+        this.c.start();
     }
 
-    public static void c(SerializedData serializedData, dhb dhbVar) {
-        int i = dhbVar.a;
-        HashMap hashMap = dhbVar.d;
-        ArrayList arrayList = dhbVar.c;
-        serializedData.writeInt32(i);
-        serializedData.writeInt32(Vector.constructor);
-        ArrayList arrayList2 = dhbVar.e;
-        serializedData.writeInt32(arrayList2.size());
-        int size = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            ((TLRPC.InputUser) obj).serializeToStream(serializedData);
-        }
-        serializedData.writeInt32(Vector.constructor);
-        serializedData.writeInt32(arrayList.size());
-        int size2 = arrayList.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj2 = arrayList.get(i3);
-            i3++;
-            serializedData.writeInt64(((Long) obj2).longValue());
-        }
-        serializedData.writeInt32(Vector.constructor);
-        serializedData.writeInt32(hashMap.size());
-        for (Map.Entry entry : hashMap.entrySet()) {
-            serializedData.writeInt64(((Long) entry.getKey()).longValue());
-            serializedData.writeInt32(Vector.constructor);
-            serializedData.writeInt32(((ArrayList) entry.getValue()).size());
-            ArrayList arrayList3 = (ArrayList) entry.getValue();
-            int size3 = arrayList3.size();
-            int i4 = 0;
-            while (i4 < size3) {
-                Object obj3 = arrayList3.get(i4);
-                i4++;
-                serializedData.writeInt64(((Long) obj3).longValue());
-            }
-        }
+    public final /* synthetic */ void b(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        this.b = floatValue;
+        super.setTranslationY(floatValue + this.a);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int i = svb.a7;
+        jhb jhbVar = this.h;
+        ohb ohbVar = jhbVar.a0;
+        int i2 = ohb.T1;
+        int w0 = svb.w0(i, ohbVar.H0);
+        Paint paint = this.e;
+        paint.setColor(w0);
+        paint.setAlpha((int) (this.f.e(false, jhbVar.f.canScrollVertically(1) ? 1.0f : 0.0f) * 255.0f));
+        canvas.drawRect(0.0f, 0.0f, getWidth(), 1.0f, paint);
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        float f2 = this.b;
+        this.a = f;
+        super.setTranslationY(f2 + f);
     }
 }

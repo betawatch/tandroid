@@ -1,48 +1,95 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
+import android.view.WindowManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.a;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qt implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ nt7 c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ o b;
 
-    public /* synthetic */ qt(nt7 nt7Var, Object obj, float f, byte b) {
+    public /* synthetic */ qt(o oVar, byte b) {
         this.a = b;
-        this.c = nt7Var;
-        this.d = obj;
-        this.b = f;
+        this.b = oVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        float f = this.b;
-        Object obj = this.d;
-        nt7 nt7Var = this.c;
+        byte b2 = 10;
+        o oVar = this.b;
         switch (b) {
             case 0:
-                o oVar = (o) nt7Var;
-                ny5 ny5Var = (ny5) obj;
-                oVar.i0.N.c(true, 0.0f);
-                ny5Var.p = new vt(oVar, f, (byte) 0);
-                ny5Var.c0();
+                float currentProgress = 0.7f - oVar.i0.e0.getCurrentProgress();
+                if (currentProgress > 0.0f) {
+                    float f = currentProgress < 0.25f ? 0.01f : 0.02f;
+                    b96 b96Var = oVar.i0.e0;
+                    b96Var.a(true, b96Var.getCurrentProgress() + f);
+                    ul.f3(oVar.k0, 100L);
+                    break;
+                }
+                break;
+            case 1:
+                ul.e3(new qt(oVar, b2));
+                break;
+            case 2:
+                oVar.L.a(true);
+                break;
+            case 3:
+                oVar.L.a(true);
+                break;
+            case 4:
+                ul.e3(new qt(oVar, b2));
+                break;
+            case 5:
+                oVar.a0();
+                break;
+            case 6:
+                a aVar = oVar.h0;
+                if (aVar != null) {
+                    aVar.setLayerType(0, null);
+                    oVar.a0 = (byte) 0;
+                    oVar.K();
+                    break;
+                }
+                break;
+            case 7:
+                oVar.f0();
+                break;
+            case 8:
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    eh0 eh0Var = new eh0();
+                    eh0Var.a = true;
+                    S.showAsSheet(new w5d(new nt(oVar, (byte) 3)), eh0Var);
+                    break;
+                }
+                break;
+            case 9:
+                a aVar2 = oVar.h0;
+                if (aVar2 != null && oVar.g0 != null) {
+                    aVar2.setLayerType(0, null);
+                    oVar.a0 = (byte) 0;
+                    ul.v1(oVar.M.getCurrentFocus());
+                    break;
+                }
+                break;
+            case 10:
+                oVar.d0();
                 break;
             default:
-                MediaController mediaController = (MediaController) nt7Var;
-                e97 e97Var = (e97) obj;
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                if (mediaController.j0 != null && mediaController.v0 != null && !mediaController.h0) {
-                    if (mediaController.K(e97Var)) {
-                        mediaController.k0(mediaController.v0, f);
+                try {
+                    if (oVar.g0.getParent() != null) {
+                        ((WindowManager) oVar.M.getSystemService("window")).removeView(oVar.g0);
+                        break;
                     }
-                    mediaController.j0.g0();
-                    break;
+                } catch (Exception e) {
+                    if4.g(e, true);
+                    return;
                 }
                 break;
         }

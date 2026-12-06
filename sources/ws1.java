@@ -1,32 +1,69 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.content.Context;
+import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ws1 extends qk8 {
-    @Override // qk8
-    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
-        if (f > 0.0f) {
-            ViewGroup viewGroup = this.e;
-            if (viewGroup instanceof ld2) {
-                ld2 ld2Var = (ld2) viewGroup;
-                int max = (int) Math.max(f4, f3);
-                int min = (int) Math.min(f5, ld2Var.getMeasuredHeight() + f3);
-                RectF rectF = pl.P;
-                rectF.set(f2, max, ld2Var.getMeasuredWidth() + f2, min);
-                canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
-                canvas.translate(f2, f3 + ld2Var.getPaddingTop());
-                ld2Var.cc = true;
-                ld2Var.j1(canvas);
-                if (ld2Var.J3() && ld2Var.getCurrentMessagesGroup() == null) {
-                    ld2Var.A1(1.0f, canvas, false);
+public final class ws1 extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gw1 b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ws1(gw1 gw1Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = gw1Var;
+    }
+
+    @Override // android.view.ViewGroup
+    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 1:
+                gw1 gw1Var = this.b;
+                if (view == gw1Var.j3) {
+                    ImageView imageView = gw1Var.h3;
+                    int i5 = (imageView == null || imageView.getVisibility() == 8) ? 18 : 66;
+                    ImageView imageView2 = gw1Var.i3;
+                    if (imageView2 != null && imageView2.getVisibility() != 8) {
+                        i5 += 48;
+                    }
+                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = ul.M(i5);
                 }
-                ld2Var.cc = false;
-                canvas.restore();
-            }
+                super.measureChildWithMargins(view, i, i2, i3, i4);
+                break;
+            default:
+                super.measureChildWithMargins(view, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.a) {
+            case 2:
+                super.setTranslationY(f);
+                this.b.m1.invalidate();
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 0:
+                super.setVisibility(i);
+                this.b.Gd.s(2, i == 0, getMeasuredWidth() > 0);
+                break;
+            default:
+                super.setVisibility(i);
+                break;
         }
     }
 }

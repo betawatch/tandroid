@@ -1,15 +1,20 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.tgnet.TLObject;
+import android.webkit.JavascriptInterface;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public abstract class qx3 extends Drawable {
-    public boolean a = false;
-    public int b = TLObject.FLAG_28;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class qx3 {
+    public final /* synthetic */ rx3 a;
 
-    public abstract boolean a();
+    public qx3(rx3 rx3Var) {
+        this.a = rx3Var;
+    }
 
-    public abstract void b();
+    @JavascriptInterface
+    public void postEvent(String str, String str2) {
+        if ("loaded".equals(str)) {
+            ul.e3(new hf3(this, (byte) 28));
+        }
+    }
 }

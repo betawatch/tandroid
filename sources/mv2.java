@@ -1,34 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mv2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yv2 b;
+import android.content.ContentResolver;
+import android.net.Uri;
+import android.util.Log;
+import java.util.HashMap;
 
-    public /* synthetic */ mv2(yv2 yv2Var, byte b) {
-        this.a = b;
-        this.b = yv2Var;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class mv2 implements lld {
+    public String a;
+
+    public /* synthetic */ mv2(String str) {
+        this.a = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        yv2 yv2Var = this.b;
-        switch (b) {
-            case 0:
-                yv2Var.e0();
-                break;
-            case 1:
-                if (yv2Var.K) {
-                    yv2Var.d.d.requestFocus();
-                    pl.G3(yv2Var.d.d);
-                    break;
-                }
-                break;
-            default:
-                yv2Var.presentFragment(bw1.ga(yv2Var.I), true);
-                break;
+    public static mv2 a(r48 r48Var) {
+        String str;
+        r48Var.O(2);
+        int A = r48Var.A();
+        int i = A >> 1;
+        int A2 = ((A & 1) << 5) | ((r48Var.A() >> 3) & 31);
+        if (i == 4 || i == 5 || i == 7 || i == 8) {
+            str = "dvhe";
+        } else if (i == 9) {
+            str = "dvav";
+        } else {
+            if (i != 10) {
+                return null;
+            }
+            str = "dav1";
         }
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(i < 10 ? ".0" : ".");
+        sb.append(i);
+        sb.append(A2 < 10 ? ".0" : ".");
+        sb.append(A2);
+        return new mv2(sb.toString());
+    }
+
+    @Override // lld
+    public final Object zzp() {
+        Object obj;
+        boolean z;
+        String str = this.a;
+        ContentResolver contentResolver = ljd.g.getContentResolver();
+        Uri uri = tuf.a;
+        synchronized (tuf.class) {
+            tuf.c(contentResolver);
+            obj = tuf.k;
+        }
+        HashMap hashMap = tuf.g;
+        Boolean bool = Boolean.FALSE;
+        Boolean bool2 = (Boolean) tuf.a(hashMap, str, bool);
+        if (bool2 != null) {
+            z = bool2.booleanValue();
+        } else {
+            String b = tuf.b(contentResolver, str);
+            boolean z2 = false;
+            if (b != null && !b.equals("")) {
+                if (tuf.c.matcher(b).matches()) {
+                    bool = Boolean.TRUE;
+                    z2 = true;
+                } else if (!tuf.d.matcher(b).matches()) {
+                    Log.w("Gservices", f10.j("attempt to read gservices key ", str, " (value \"", b, "\") as boolean"));
+                }
+                tuf.e(obj, hashMap, str, bool);
+                z = z2;
+            }
+            bool = bool2;
+            tuf.e(obj, hashMap, str, bool);
+            z = z2;
+        }
+        return Boolean.valueOf(z);
     }
 }

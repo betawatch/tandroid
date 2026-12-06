@@ -1,19 +1,160 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class hvd implements gx7 {
-    public static final hvd a = new hvd();
+import j$.util.Map;
+import java.io.Serializable;
+import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
-    static {
-        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)), 3)));
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public abstract class hvd implements Map, Serializable, j$.util.Map {
+    public static final Map.Entry[] b = new Map.Entry[0];
+    public transient qvd a;
+
+    @Override // java.util.Map
+    /* renamed from: b, reason: merged with bridge method [inline-methods] */
+    public final qvd entrySet() {
+        qvd qvdVar = this.a;
+        if (qvdVar == null) {
+            rwd rwdVar = (rwd) this;
+            qvdVar = rwdVar.isEmpty() ? yyd.G : new jwd(rwdVar);
+            this.a = qvdVar;
+        }
+        return qvdVar;
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.util.Map
+    public final void clear() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$compute(this, obj, biFunction);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
+        return Map.-CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final boolean containsKey(Object obj) {
+        return get(obj) != null;
+    }
+
+    @Override // java.util.Map
+    public final boolean containsValue(Object obj) {
+        return ((rwd) this).d.contains(obj);
+    }
+
+    @Override // java.util.Map
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        throw null;
+        if (obj instanceof java.util.Map) {
+            return ((rwd) this).entrySet().equals(((java.util.Map) obj).entrySet());
+        }
+        return false;
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
+        Map.-CC.$default$forEach(this, biConsumer);
+    }
+
+    @Override // java.util.Map
+    public abstract Object get(Object obj);
+
+    @Override // java.util.Map, j$.util.Map
+    public final Object getOrDefault(Object obj, Object obj2) {
+        Object obj3 = get(obj);
+        return obj3 != null ? obj3 : obj2;
+    }
+
+    @Override // java.util.Map
+    public final int hashCode() {
+        return mef.a(entrySet());
+    }
+
+    @Override // java.util.Map
+    public final boolean isEmpty() {
+        return ((rwd) this).size() == 0;
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Map
+    public final void putAll(java.util.Map map) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object putIfAbsent(Object obj, Object obj2) {
+        return Map.-CC.$default$putIfAbsent(this, obj, obj2);
+    }
+
+    @Override // java.util.Map
+    public final Object remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object replace(Object obj, Object obj2) {
+        return Map.-CC.$default$replace(this, obj, obj2);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
+        Map.-CC.$default$replaceAll(this, biFunction);
+    }
+
+    public final String toString() {
+        rwd rwdVar = (rwd) this;
+        int size = rwdVar.size();
+        if (size < 0) {
+            eg6.i(to9.k(size, "size cannot be negative but was: "));
+            return null;
+        }
+        StringBuilder sb = new StringBuilder((int) Math.min(size << 3, 1073741824L));
+        sb.append('{');
+        boolean z = true;
+        for (Map.Entry entry : rwdVar.entrySet()) {
+            if (!z) {
+                sb.append(", ");
+            }
+            sb.append(entry.getKey());
+            sb.append('=');
+            sb.append(entry.getValue());
+            z = false;
+        }
+        sb.append('}');
+        return sb.toString();
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ boolean replace(Object obj, Object obj2, Object obj3) {
+        return Map.-CC.$default$replace(this, obj, obj2, obj3);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ boolean remove(Object obj, Object obj2) {
+        return Map.-CC.$default$remove(this, obj, obj2);
     }
 }

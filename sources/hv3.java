@@ -1,11 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public abstract class hv3 {
-    public static final j63 a = new j63(0.39d, 0.575d, 0.565d, 1.0d);
-    public static final j63 b = new j63(0.445d, 0.05d, 0.55d, 0.95d);
-    public static final j63 c = new j63(0.55d, 0.085d, 0.68d, 0.53d);
-    public static final j63 d = new j63(0.25d, 0.46d, 0.45d, 0.94d);
-    public static final j63 e = new j63(0.455d, 0.03d, 0.515d, 0.955d);
+import android.graphics.SurfaceTexture;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.os.Handler;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class hv3 implements SurfaceTexture.OnFrameAvailableListener, Runnable {
+    public static final int[] h = {12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12327, 12344, 12339, 4, 12344};
+    public final Handler a;
+    public final int[] b = new int[1];
+    public EGLDisplay c;
+    public EGLContext d;
+    public EGLSurface e;
+    public SurfaceTexture f;
+
+    public hv3(Handler handler) {
+        this.a = handler;
+    }
+
+    @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
+    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
+        this.a.post(this);
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        SurfaceTexture surfaceTexture = this.f;
+        if (surfaceTexture != null) {
+            try {
+                surfaceTexture.updateTexImage();
+            } catch (RuntimeException unused) {
+            }
+        }
+    }
 }

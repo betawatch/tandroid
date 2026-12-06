@@ -1,67 +1,111 @@
 // default package
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.HashMap;
-import java.util.List;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class ae3 implements m76 {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class ae3 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final Object b;
-    public final Object c;
+    public final /* synthetic */ ef9 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ View d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ ViewPropertyAnimator f;
+    public final /* synthetic */ rta h;
 
-    public ae3(Object obj) {
-        this.a = (byte) 2;
-        this.b = obj;
-        ck2 ck2Var = ck2.c;
-        Class<?> cls = obj.getClass();
-        ak2 ak2Var = (ak2) ck2Var.a.get(cls);
-        this.c = ak2Var == null ? ck2Var.a(cls, null) : ak2Var;
+    public /* synthetic */ ae3(rta rtaVar, ef9 ef9Var, int i, View view, int i2, ViewPropertyAnimator viewPropertyAnimator, byte b) {
+        this.a = b;
+        this.h = rtaVar;
+        this.b = ef9Var;
+        this.c = i;
+        this.d = view;
+        this.e = i2;
+        this.f = viewPropertyAnimator;
     }
 
-    @Override // m76
-    public final void b(p76 p76Var, f76 f76Var) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
         byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
+        int i = this.e;
+        int i2 = this.c;
+        View view = this.d;
         switch (b) {
             case 0:
-                mz3 mz3Var = (mz3) obj;
-                int i = zd3.a[f76Var.ordinal()];
-                if (i == 3) {
-                    (Build.VERSION.SDK_INT >= 28 ? it2.a(Looper.getMainLooper()) : new Handler(Looper.getMainLooper())).postDelayed(new fw((byte) 7), 500L);
-                    mz3Var.a.b(mz3Var);
-                } else if (i == 7) {
-                    zf6.i("ON_ANY must not been send by anybody");
-                    break;
+                if (i2 != 0) {
+                    view.setTranslationX(0.0f);
                 }
-                m76 m76Var = (m76) obj2;
-                if (m76Var != null) {
-                    m76Var.b(p76Var, f76Var);
-                    break;
-                }
-                break;
-            case 1:
-                if (f76Var == f76.ON_START) {
-                    ((h76) obj).b(this);
-                    ((bp) obj2).g();
+                if (i != 0) {
+                    view.setTranslationY(0.0f);
                     break;
                 }
                 break;
             default:
-                HashMap hashMap = ((ak2) obj2).a;
-                ak2.a((List) hashMap.get(f76Var), p76Var, f76Var, obj);
-                ak2.a((List) hashMap.get(f76.ON_ANY), p76Var, f76Var, obj);
+                if (i2 != 0) {
+                    view.setTranslationX(0.0f);
+                }
+                if (i != 0) {
+                    view.setTranslationY(0.0f);
+                }
+                View view2 = this.b.a;
+                if (!(view2 instanceof sh3)) {
+                    if (view2 instanceof hm3) {
+                        ((hm3) view2).a = false;
+                        break;
+                    }
+                } else {
+                    ((sh3) view2).setMoving(false);
+                    break;
+                }
                 break;
         }
     }
 
-    public /* synthetic */ ae3(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ef9 ef9Var = this.b;
+        rta rtaVar = this.h;
+        ViewPropertyAnimator viewPropertyAnimator = this.f;
+        switch (b) {
+            case 0:
+                viewPropertyAnimator.setListener(null);
+                ee3 ee3Var = (ee3) rtaVar;
+                ee3Var.P(ef9Var);
+                ee3Var.v(ef9Var);
+                ee3Var.z.remove(ef9Var);
+                ee3Var.G();
+                ee3Var.z(ef9Var);
+                break;
+            default:
+                viewPropertyAnimator.setListener(null);
+                wj3 wj3Var = (wj3) rtaVar;
+                wj3Var.v(ef9Var);
+                wj3Var.w.remove(ef9Var);
+                wj3Var.A();
+                View view = ef9Var.a;
+                if (view instanceof sh3) {
+                    ((sh3) view).setMoving(false);
+                } else if (view instanceof hm3) {
+                    ((hm3) view).a = false;
+                }
+                View view2 = this.d;
+                view2.setTranslationX(0.0f);
+                view2.setTranslationY(0.0f);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+    }
+
+    private final void a(Animator animator) {
+    }
+
+    private final void b(Animator animator) {
     }
 }

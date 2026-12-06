@@ -1,28 +1,43 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.util.Log;
+
 /* loaded from: classes.dex */
 public final class vk2 {
-    public static final vk2 a;
-    public static final /* synthetic */ vk2[] b;
+    public static final so j = new so("ClearcutLogger.API", new aw5(10), new qo());
+    public final Context a;
+    public final String b;
+    public final int c;
+    public final String d;
+    public final int e;
+    public final jke f;
+    public final wd4 g;
+    public final fje h;
+    public final rkf i;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    vk2 EF0;
-
-    static {
-        vk2 vk2Var = new vk2("UNKNOWN", 0);
-        vk2 vk2Var2 = new vk2("ANDROID_FIREBASE", 1);
-        a = vk2Var2;
-        b = new vk2[]{vk2Var, vk2Var2};
-    }
-
-    public static vk2 valueOf(String str) {
-        return (vk2) Enum.valueOf(vk2.class, str);
-    }
-
-    public static vk2[] values() {
-        return (vk2[]) b.clone();
+    public vk2(Context context) {
+        wd4 wd4Var = new wd4(context, j, null, new grf((byte) 13));
+        fje fjeVar = fje.a;
+        rkf rkfVar = new rkf(context);
+        this.e = -1;
+        jke jkeVar = jke.b;
+        this.f = jkeVar;
+        this.a = context;
+        this.b = context.getPackageName();
+        int i = 0;
+        try {
+            i = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.wtf("ClearcutLogger", "This can't happen.", e);
+        }
+        this.c = i;
+        this.e = -1;
+        this.d = "VISION";
+        this.g = wd4Var;
+        this.h = fjeVar;
+        this.f = jkeVar;
+        this.i = rkfVar;
     }
 }

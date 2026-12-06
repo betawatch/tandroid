@@ -1,86 +1,17 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
 import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class kd5 extends Drawable {
-    public long b;
-    public boolean d;
-    public final View e;
-    public final Paint a = new Paint(1);
-    public float c = 1.0f;
-
-    public kd5(View view) {
-        this.e = view;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int M;
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        View view = this.e;
-        if (view instanceof gta) {
-            M = pl.M(1.0f) + centerY;
-            centerX -= pl.M(3.0f);
+public final class kd5 extends cg5 {
+    @Override // cg5, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (ul.Q1()) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(ul.M(420.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
         } else {
-            M = pl.M(2.0f) + centerY;
+            super.onMeasure(i, i2);
         }
-        Paint paint = this.a;
-        paint.setColor(-1147527);
-        paint.setAlpha((int) (this.c * 255.0f));
-        canvas.drawCircle(centerX, M, pl.M(4.0f), paint);
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.b;
-        if (j > 17) {
-            j = 17;
-        }
-        this.b = elapsedRealtime;
-        boolean z = this.d;
-        if (!z) {
-            float f = (j / 2000.0f) + this.c;
-            this.c = f;
-            if (f >= 1.0f) {
-                this.c = 1.0f;
-                this.d = true;
-            }
-        } else if (z) {
-            float f2 = this.c - (j / 2000.0f);
-            this.c = f2;
-            if (f2 < 0.5f) {
-                this.c = 0.5f;
-                this.d = false;
-            }
-        }
-        view.invalidate();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return pl.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return pl.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

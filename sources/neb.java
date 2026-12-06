@@ -1,43 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class neb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oeb b;
+import android.content.Context;
+import android.view.View;
 
-    public /* synthetic */ neb(oeb oebVar, byte b) {
-        this.a = b;
-        this.b = oebVar;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class neb extends dd8 {
+    public final /* synthetic */ oeb F3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public neb(oeb oebVar, Context context, dkb dkbVar, bd8 bd8Var, b83 b83Var) {
+        super(context, dkbVar, bd8Var, b83Var);
+        this.F3 = oebVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        oeb oebVar = this.b;
-        switch (b) {
-            case 0:
-                peb pebVar = oebVar.v;
-                pebVar.s = 0;
-                pebVar.requestLayout();
-                qeb qebVar = pebVar.L;
-                qebVar.L(qebVar.getWidth(), qebVar.getHeight());
-                qebVar.requestLayout();
-                break;
-            case 1:
-                peb pebVar2 = oebVar.v;
-                pebVar2.s = 0;
-                pebVar2.requestLayout();
-                qeb qebVar2 = pebVar2.L;
-                qebVar2.L(qebVar2.getWidth(), qebVar2.getHeight());
-                qebVar2.requestLayout();
-                break;
-            case 2:
-                oebVar.v.post(new neb(oebVar, (byte) 3));
-                break;
-            default:
-                oebVar.v.y = true;
-                break;
+    @Override // android.view.View
+    public final void invalidate() {
+        if (bn5.c) {
+            bn5.b.add(this);
+        } else {
+            super.invalidate();
+        }
+    }
+
+    @Override // dd8
+    public final boolean w0() {
+        return getParent() != null && ((Integer) ((View) getParent()).getTag()).intValue() == this.F3.f.getCurrentItem();
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (bn5.c) {
+            bn5.b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
         }
     }
 }

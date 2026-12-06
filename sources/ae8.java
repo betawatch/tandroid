@@ -1,49 +1,22 @@
 // default package
 
-import android.view.KeyEvent;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ae8 implements fx4, l8, pj {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ee8 b;
+public final class ae8 extends a {
+    public final /* synthetic */ ge8 I1;
 
-    public /* synthetic */ ae8(ee8 ee8Var, byte b) {
-        this.a = b;
-        this.b = ee8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ae8(ge8 ge8Var, Activity activity) {
+        super(activity, null);
+        this.I1 = ge8Var;
     }
 
-    @Override // fx4
-    public final boolean c(ws6 ws6Var) {
-        byte b = this.a;
-        ee8 ee8Var = this.b;
-        switch (b) {
-        }
-        return ee8Var.b.containsValue(ws6Var);
-    }
-
-    @Override // l8
-    public final void m(KeyEvent keyEvent) {
-        ee8 ee8Var;
-        n8 n8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (n8Var = (ee8Var = this.b).L) != null && n8Var.isShowing()) {
-            ee8Var.L.d(true);
-        }
-    }
-
-    @Override // pj
-    public final void y(int i, int i2, boolean z) {
-        byte b = this.a;
-        ee8 ee8Var = this.b;
-        switch (b) {
-            case 3:
-                ee8Var.a0(ee8Var.b, ee8Var.c, z, i);
-                ee8Var.finishFragment();
-                break;
-            default:
-                ee8Var.a0(ee8Var.b, ee8Var.c, z, i);
-                ee8Var.finishFragment();
-                break;
-        }
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        this.I1.b.invalidate();
     }
 }

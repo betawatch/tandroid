@@ -1,8 +1,46 @@
 // default package
 
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public interface xnf extends IInterface {
+public final class xnf extends xrf {
+    private static final xnf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private fsf zzg;
+    private fsf zzh;
+    private int zzi;
+
+    static {
+        xnf xnfVar = new xnf();
+        zzb = xnfVar;
+        xrf.e(xnf.class, xnfVar);
+    }
+
+    public xnf() {
+        ttf ttfVar = ttf.d;
+        this.zzg = ttfVar;
+        this.zzh = ttfVar;
+    }
+
+    @Override // xrf
+    public final Object h(int i, xrf xrfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new utf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003\u001b\u0004\u001b\u0005᠌\u0002", new Object[]{"zzd", "zze", ll2.y, "zzf", zj5.y, "zzg", kjf.class, "zzh", kjf.class, "zzi", ll2.r});
+        }
+        if (i2 == 3) {
+            return new xnf();
+        }
+        if (i2 == 4) {
+            return new ylf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
+    }
 }

@@ -1,13 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class izb {
+    public static final hzb Companion = new hzb();
     public final long a;
     public final long b;
+    public final long c;
 
-    public izb(long j, long j2) {
+    public /* synthetic */ izb(int i, long j, long j2, long j3) {
+        if (1 != (i & 1)) {
+            p4f.a(i, 1, gzb.a.d());
+            throw null;
+        }
         this.a = j;
-        this.b = j2;
+        this.b = (i & 2) == 0 ? j * 1000 : j2;
+        if ((i & 4) == 0) {
+            this.c = j / 1000;
+        } else {
+            this.c = j3;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return (obj instanceof izb) && this.a == ((izb) obj).a;
+    }
+
+    public final int hashCode() {
+        long j = this.a;
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public final String toString() {
+        return "Time(ms=" + this.a + ')';
+    }
+
+    public izb(long j) {
+        this.a = j;
+        this.b = j * 1000;
+        this.c = j / 1000;
     }
 }

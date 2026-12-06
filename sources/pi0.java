@@ -1,65 +1,57 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.TextView;
+import android.util.Log;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class pi0 extends View {
-    public Bitmap a;
-    public Bitmap b;
-    public Paint c;
-    public byte d;
-    public int e;
-    public oi0 f;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class pi0 {
+    public int a;
+    public String b;
+    public String c;
 
-    public int getRating() {
-        return this.e;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.c;
-        int i = 0;
-        while (i < this.d) {
-            paint.setColor(lvb.w0(null, i < this.e ? lvb.m5 : lvb.t5, false));
-            canvas.drawBitmap(i < this.e ? this.a : this.b, pl.M(48.0f) * i, 0.0f, paint);
+    public pi0(String str, String... strArr) {
+        String sb;
+        if (strArr.length == 0) {
+            sb = "";
+        } else {
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append('[');
+            for (String str2 : strArr) {
+                if (sb2.length() > 1) {
+                    sb2.append(",");
+                }
+                sb2.append(str2);
+            }
+            sb2.append("] ");
+            sb = sb2.toString();
+        }
+        this.c = sb;
+        this.b = str;
+        int i = 2;
+        r4f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
+        while (i <= 7 && !Log.isLoggable(this.b, i)) {
             i++;
         }
+        this.a = i;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        byte b = this.d;
-        setMeasuredDimension(io9.y(16.0f, b - 1, pl.M(32.0f) * b), pl.M(32.0f));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i;
-        float M = pl.M(-8.0f);
-        for (int i2 = 0; i2 < this.d; i2++) {
-            if (motionEvent.getX() > M && motionEvent.getX() < pl.M(48.0f) + M && this.e != (i = i2 + 1)) {
-                this.e = i;
-                oi0 oi0Var = this.f;
-                if (oi0Var != null) {
-                    View view = ((cn0) oi0Var).a;
-                    view.setEnabled(i > 0);
-                    ((TextView) view).setText(ag6.M0(i < 4 ? 2131747928 : 2131745312, null).toUpperCase());
-                }
-                invalidate();
-                return true;
-            }
-            M += pl.M(48.0f);
+    public final void a(String str, Object... objArr) {
+        if (this.a <= 3) {
+            Log.d(this.b, b(str, objArr));
         }
-        return true;
     }
 
-    public void setOnRatingChangeListener(oi0 oi0Var) {
-        this.f = oi0Var;
+    public final String b(String str, Object... objArr) {
+        if (objArr.length > 0) {
+            str = String.format(Locale.US, str, objArr);
+        }
+        return this.c.concat(str);
+    }
+
+    public pi0(String str, int i, String str2) {
+        this.b = str;
+        this.a = i;
+        this.c = str2;
     }
 }

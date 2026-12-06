@@ -1,35 +1,15 @@
 // default package
 
-import android.view.View;
+import java.io.File;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v70 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ up8 b;
+public final class v70 extends z61 {
+    public final long e;
 
-    public /* synthetic */ v70(up8 up8Var, byte b) {
-        this.a = b;
-        this.b = up8Var;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        up8 up8Var = this.b;
-        switch (b) {
-            case 0:
-                up8Var.b(true);
-                break;
-            case 1:
-                up8Var.b(true);
-                break;
-            case 2:
-                up8Var.b(true);
-                break;
-            default:
-                up8Var.b(true);
-                break;
-        }
+    public v70(File file) {
+        super(file);
+        this.e = Utilities.getLastUsageFileTime(file.getAbsolutePath());
     }
 }

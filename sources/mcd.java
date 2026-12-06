@@ -1,94 +1,73 @@
 // default package
 
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.os.Build;
+import android.util.Base64;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.Set;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class mcd extends hcd implements Set, j$.util.Set {
-    public static final Object[] w;
-    public static final mcd x;
-    public transient lcd n;
-    public final transient Object[] r;
-    public final transient Object[] s;
+public abstract class mcd {
+    public static final tdd a = new tdd("PhoneskyVerificationUtils");
 
-    static {
-        Object[] objArr = new Object[0];
-        w = objArr;
-        x = new mcd(objArr, objArr);
+    public static int a(Context context) {
+        try {
+            PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.android.vending", 64);
+            ApplicationInfo applicationInfo = packageInfo.applicationInfo;
+            if (applicationInfo != null && applicationInfo.enabled && b(packageInfo.signatures)) {
+                return packageInfo.versionCode;
+            }
+            return 0;
+        } catch (PackageManager.NameNotFoundException unused) {
+            return 0;
+        }
     }
 
-    public mcd(Object[] objArr, Object[] objArr2) {
-        super((byte) 0);
-        this.r = objArr;
-        this.s = objArr2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj == null) {
+    public static boolean b(Signature[] signatureArr) {
+        String str;
+        tdd tddVar = a;
+        if (signatureArr == null || (signatureArr.length) == 0) {
+            tddVar.c("Play Store package is not signed -- possibly self-built package. Could not verify.", new Object[0]);
             return false;
         }
-        int length = this.s.length;
-        return false;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
+        ArrayList arrayList = new ArrayList();
+        for (Signature signature : signatureArr) {
+            byte[] byteArray = signature.toByteArray();
             try {
-                if (set.size() == 0) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
+                MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+                messageDigest.update(byteArray);
+                str = Base64.encodeToString(messageDigest.digest(), 11);
+            } catch (NoSuchAlgorithmException unused) {
+                str = "";
+            }
+            arrayList.add(str);
+            if ("8P1sW0EPJcslw7UzRsiXL64w-O50Ed-RBICtay1g24M".equals(str)) {
+                return true;
+            }
+            String str2 = Build.TAGS;
+            if ((str2.contains("dev-keys") || str2.contains("test-keys")) && "GXWy8XF3vIml3_MfnmSmyuKBpT3B0dWbHRR_4cgq-gA".equals(str)) {
+                return true;
             }
         }
-        return false;
-    }
-
-    @Override // hcd
-    public final int h(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override // hcd
-    public final int i() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        lcd lcdVar = this.n;
-        if (lcdVar == null) {
-            icd icdVar = kcd.n;
-            lcdVar = lcd.s;
-            this.n = lcdVar;
+        StringBuilder sb = new StringBuilder();
+        Iterator it = arrayList.iterator();
+        if (it.hasNext()) {
+            while (true) {
+                sb.append((CharSequence) it.next());
+                if (!it.hasNext()) {
+                    break;
+                }
+                sb.append((CharSequence) ", ");
+            }
         }
-        return lcdVar.listIterator(0);
-    }
-
-    @Override // hcd
-    public final int j() {
-        return 0;
-    }
-
-    @Override // hcd
-    public final Object[] k() {
-        return this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return 0;
+        tddVar.c(xg4.y("Play Store package certs are not valid. Found these sha256 certs: [", sb.toString(), "]."), new Object[0]);
+        return false;
     }
 }

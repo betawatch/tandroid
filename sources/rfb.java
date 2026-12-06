@@ -1,46 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class rfb extends FrameLayout {
-    private final Path a;
-    public final RectF b;
-    public final /* synthetic */ ufb c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class rfb implements sfb, w3d {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ File b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rfb(ufb ufbVar, Context context) {
-        super(context);
-        this.c = ufbVar;
-        this.a = new Path();
-        this.b = new RectF();
+    public /* synthetic */ rfb(File file, byte b) {
+        this.a = b;
+        this.b = file;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.rewind();
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        this.a.addRoundRect(rectF, pl.M(10.0f), pl.M(10.0f), Path.Direction.CW);
-        sfb sfbVar = this.c.f;
-        if (sfbVar != null) {
-            sfbVar.setMaxWidth(getMeasuredWidth() - pl.M(32.0f));
+    @Override // w3d
+    public final InputStream a() {
+        byte b = this.a;
+        File file = this.b;
+        switch (b) {
+            case 3:
+                if (file.exists()) {
+                    break;
+                }
+                break;
+            case 4:
+                if (file.exists()) {
+                    break;
+                }
+                break;
         }
+        return new FileInputStream(file);
+    }
+
+    @Override // sfb
+    public final Bitmap g(BitmapFactory.Options options) {
+        byte b = this.a;
+        File file = this.b;
+        switch (b) {
+        }
+        return BitmapFactory.decodeFile(file.getPath(), options);
     }
 }

@@ -1,36 +1,47 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final /* synthetic */ class sd7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kh7 b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ qh7 b;
+    public final /* synthetic */ s64 c;
 
-    public /* synthetic */ sd7(kh7 kh7Var, TLRPC.TL_error tL_error, long j, byte b) {
+    public /* synthetic */ sd7(qh7 qh7Var, s64 s64Var, byte b) {
         this.a = b;
-        this.b = kh7Var;
-        this.c = tL_error;
-        this.d = j;
+        this.b = qh7Var;
+        this.c = s64Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        long j = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        kh7 kh7Var = this.b;
+        s64 s64Var = this.c;
+        qh7 qh7Var = this.b;
         switch (b) {
             case 0:
-                kh7Var.D(j, tL_error.text);
-                rt7.f(kh7Var.currentAccount).k(rt7.J5, Long.valueOf(j));
+                qm6 qm6Var = s64Var.c;
+                int m = qm6Var.m();
+                for (int i = 0; i < m; i++) {
+                    qh7Var.getNotificationCenter().k(52, Long.valueOf(qm6Var.j(i)), qm6Var.n(i), Boolean.FALSE);
+                }
+                break;
+            case 1:
+                qm6 qm6Var2 = s64Var.c;
+                int m2 = qm6Var2.m();
+                for (int i2 = 0; i2 < m2; i2++) {
+                    qh7Var.getNotificationCenter().k(52, Long.valueOf(qm6Var2.j(i2)), qm6Var2.n(i2), Boolean.FALSE);
+                }
                 break;
             default:
-                kh7Var.D(j, tL_error.text);
-                kh7Var.n1.remove(Long.valueOf(j));
+                qm6 qm6Var3 = s64Var.c;
+                if (!qm6Var3.i()) {
+                    int m3 = qm6Var3.m();
+                    for (int i3 = 0; i3 < m3; i3++) {
+                        qh7Var.getNotificationCenter().k(1, Long.valueOf(qm6Var3.j(i3)), qm6Var3.n(i3), Boolean.FALSE, 0);
+                    }
+                    break;
+                }
                 break;
         }
     }

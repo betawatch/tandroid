@@ -1,158 +1,153 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadialProgressView;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class f54 extends FrameLayout {
-    public final hvb a;
-    public final TextView b;
-    public final RadialProgressView c;
-    public final x89 d;
-    public boolean e;
-    public int f;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class f54 implements List, Serializable, RandomAccess {
+    public static final f54 a = new f54();
 
-    public f54(Context context, hvb hvbVar) {
-        super(context);
-        this.a = hvbVar;
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        addView(radialProgressView, j0f.c(-2.0f, -2));
-        this.c = radialProgressView;
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setPadding(pl.M(20.0f), 0, pl.M(20.0f), 0);
-        linearLayout.setGravity(1);
-        linearLayout.setClipChildren(false);
-        linearLayout.setClipToPadding(false);
-        linearLayout.setOrientation(1);
-        x89 x89Var = new x89(context);
-        this.d = x89Var;
-        x89Var.setScaleType(ImageView.ScaleType.FIT_XY);
-        x89Var.setImportantForAccessibility(2);
-        x89Var.setVisibility(8);
-        linearLayout.addView(x89Var, j0f.t(rt7.f2, rt7.f2, 17, 0, 0, 0, 20));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 20.0f);
-        jwb.X(textView, lvb.c7, hvbVar);
-        io9.p(textView, 1, null, 2131747845);
-        linearLayout.addView(textView, j0f.r(-2, -2, 17));
-        addView(linearLayout, j0f.c(-2.0f, -2));
-        pl.V3(textView, false, 2.0f, true, false);
-        pl.V3(radialProgressView, false, 1.0f, true, false);
-        setOnTouchListener(new d12((byte) 9));
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ void add(int i, Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public final void a(int i, int i2, int i3) {
-        int i4 = i != 0 ? 0 : 8;
-        x89 x89Var = this.d;
-        x89Var.setVisibility(i4);
-        if (i != 0) {
-            x89Var.f(i, i2, i3, null);
-            x89Var.d();
-        }
+    @Override // java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public final void b() {
-        pl.V3(this.b, false, 0.9f, true, true);
-        pl.V3(this.c, true, 1.0f, true, true);
+    @Override // java.util.List, java.util.Collection
+    public final void clear() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public final void c() {
-        pl.V3(this.b, true, 0.9f, true, true);
-        pl.V3(this.c, false, 1.0f, true, true);
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
+    @Override // java.util.List, java.util.Collection
+    public final /* bridge */ boolean contains(Object obj) {
         return false;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int measuredHeight;
-        int paddingTop;
-        this.e = true;
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        int childCount = getChildCount();
-        for (int i7 = 0; i7 < childCount; i7++) {
-            View childAt = getChildAt(i7);
-            if (childAt.getVisibility() != 8) {
-                int measuredWidth = (i5 - childAt.getMeasuredWidth()) / 2;
-                int i8 = this.f;
-                if (i8 == 2) {
-                    measuredHeight = (pl.M(100.0f) - childAt.getMeasuredHeight()) / 2;
-                    paddingTop = getPaddingTop();
-                } else if (i8 == 1) {
-                    measuredHeight = ((i6 / 2) - childAt.getMeasuredHeight()) / 2;
-                    paddingTop = getPaddingTop();
-                } else {
-                    measuredHeight = (i6 - childAt.getMeasuredHeight()) / 2;
-                    paddingTop = getPaddingTop();
-                }
-                int i9 = paddingTop + measuredHeight;
-                childAt.layout(measuredWidth, i9, childAt.getMeasuredWidth() + measuredWidth, childAt.getMeasuredHeight() + i9);
-            }
-        }
-        this.e = false;
+    @Override // java.util.List, java.util.Collection
+    public final boolean containsAll(Collection collection) {
+        collection.getClass();
+        return collection.isEmpty();
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.e) {
-            return;
-        }
-        super.requestLayout();
+    @Override // java.util.List, java.util.Collection
+    public final boolean equals(Object obj) {
+        return (obj instanceof List) && ((List) obj).isEmpty();
     }
 
-    public void setProgressBarColor(int i) {
-        RadialProgressView radialProgressView = this.c;
-        if (xq8.A(radialProgressView)) {
-            radialProgressView.setProgressColor(i);
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        throw new IndexOutOfBoundsException("Empty list doesn't contain element at index " + i + '.');
     }
 
-    public void setShowAtCenter(boolean z) {
-        this.f = z ? 1 : 0;
+    @Override // java.util.List, java.util.Collection
+    public final int hashCode() {
+        return 1;
     }
 
-    public void setShowAtTop(boolean z) {
-        this.f = z ? 2 : 0;
+    @Override // java.util.List
+    public final /* bridge */ int indexOf(Object obj) {
+        return -1;
     }
 
-    public void setText(String str) {
-        this.b.setText(str);
+    @Override // java.util.List, java.util.Collection
+    public final boolean isEmpty() {
+        return true;
     }
 
-    public void setTextColor(int i) {
-        TextView textView = this.b;
-        jwb.q(textView);
-        textView.setTextColor(i);
+    @Override // java.util.List, java.util.Collection, java.lang.Iterable
+    public final Iterator iterator() {
+        return e54.a;
     }
 
-    public void setTextSize(int i) {
-        this.b.setTextSize(1, i);
+    @Override // java.util.List
+    public final /* bridge */ int lastIndexOf(Object obj) {
+        return -1;
     }
 
-    public void setTopImage(int i) {
-        TextView textView = this.b;
+    @Override // java.util.List
+    public final ListIterator listIterator(int i) {
         if (i == 0) {
-            textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, (Drawable) null, (Drawable) null);
-            return;
+            return e54.a;
         }
-        Drawable mutate = getContext().getResources().getDrawable(i).mutate();
-        if (mutate != null) {
-            jwb.x(this, mutate, lvb.c7, this.a, PorterDuff.Mode.MULTIPLY);
+        du3.g(to9.k(i, "Index: "));
+        return null;
+    }
+
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object remove(int i) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final boolean retainAll(Collection collection) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object set(int i, Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final int size() {
+        return 0;
+    }
+
+    @Override // java.util.List
+    public final List subList(int i, int i2) {
+        if (i == 0 && i2 == 0) {
+            return this;
         }
-        textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, mutate, (Drawable) null, (Drawable) null);
-        textView.setCompoundDrawablePadding(pl.M(1.0f));
+        du3.g(f10.h(i, i2, "fromIndex: ", ", toIndex: "));
+        return null;
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final Object[] toArray(Object[] objArr) {
+        objArr.getClass();
+        return pb3.c(this, objArr);
+    }
+
+    public final String toString() {
+        return "[]";
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final /* bridge */ /* synthetic */ boolean add(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final Object[] toArray() {
+        return pb3.b(this);
+    }
+
+    @Override // java.util.List
+    public final ListIterator listIterator() {
+        return e54.a;
     }
 }

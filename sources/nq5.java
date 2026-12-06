@@ -1,34 +1,40 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class nq5 {
-    public static final nq5 b;
-    public final float a;
+public final class nq5 extends pn6 {
+    public final /* synthetic */ byte g;
+    public final String h;
+    public final String i;
 
-    static {
-        zn4 zn4Var = new zn4();
-        zn4Var.a = 0.5f;
-        b = new nq5(zn4Var);
+    public /* synthetic */ nq5(String str, String str2, byte b) {
+        this.g = b;
+        this.h = str;
+        this.i = str2;
     }
 
-    public nq5(zn4 zn4Var) {
-        this.a = zn4Var.a;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // pn6
+    public final void a(vyd vydVar) {
+        switch (this.g) {
+            case 0:
+                vydVar.i(this);
+                break;
+            default:
+                vydVar.s(this);
+                break;
         }
-        if (obj instanceof nq5) {
-            return nq5.class.equals(nq5.class) && Float.compare(this.a, ((nq5) obj).a) == 0 && k3f.a(null, null);
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{nq5.class, Float.valueOf(this.a), null});
+    @Override // pn6
+    public final String f() {
+        byte b = this.g;
+        String str = this.i;
+        String str2 = this.h;
+        switch (b) {
+            case 0:
+                return "destination=" + str2 + ", title=" + str;
+            default:
+                return "destination=" + str2 + ", title=" + str;
+        }
     }
 }

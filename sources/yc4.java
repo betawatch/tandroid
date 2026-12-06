@@ -1,330 +1,254 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
+import android.os.SystemClock;
 import android.text.TextUtils;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public abstract class yc4 extends FrameLayout implements evb {
-    public int E;
-    public final hvb a;
-    public int b;
-    public final gr7 c;
-    public final FrameLayout d;
-    public final tj2 e;
-    public final yi7 f;
-    public final int h;
-    public float n;
-    public float r;
-    public float s;
-    public boolean w;
-    public boolean x;
-    public boolean y;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class yc4 extends xfc {
+    static {
+        xfc.h(new yc4());
+    }
 
-    public yc4(Context context, gr7 gr7Var, hvb hvbVar, yi7 yi7Var) {
-        super(context);
-        int i;
-        this.E = -1;
-        this.c = gr7Var;
-        this.f = yi7Var;
-        this.h = ViewConfiguration.get(context).getScaledTouchSlop();
-        addView(gr7Var, j0f.c(-1.0f, -1));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.d = frameLayout;
-        int M = pl.M(20.0f);
-        int i2 = lvb.d6;
-        ShapeDrawable b0 = lvb.b0(M, lvb.v0(i2, hvbVar));
-        fwb M2 = jwb.M(i2);
-        frameLayout.setBackground(b0);
-        jwb.j(frameLayout, b0, M2, null, hvbVar);
-        frameLayout.setElevation(pl.M(4.0f));
-        addView(frameLayout, j0f.e(40, 40, 49));
-        tj2 tj2Var = new tj2(context);
-        this.e = tj2Var;
-        float f = tj2Var.c.getDisplayMetrics().density;
-        float f2 = 2.5f * f;
-        rj2 rj2Var = tj2Var.a;
-        rj2Var.h = f2;
-        rj2Var.b.setStrokeWidth(f2);
-        rj2Var.q = 7.5f * f;
-        rj2Var.a(0);
-        rj2Var.r = (int) (10.0f * f);
-        rj2Var.s = (int) (5.0f * f);
-        tj2Var.invalidateSelf();
-        float M3 = pl.M(2.25f);
-        rj2Var.h = M3;
-        rj2Var.b.setStrokeWidth(M3);
-        tj2Var.invalidateSelf();
-        this.a = hvbVar;
-        int v0 = lvb.v0(lvb.Fi, hvbVar);
-        this.b = v0;
-        rj2Var.i = new int[]{v0};
-        rj2Var.a(0);
-        rj2Var.a(0);
-        tj2Var.invalidateSelf();
-        ImageView imageView = new ImageView(context);
-        imageView.setImageDrawable(tj2Var);
-        frameLayout.addView(imageView, j0f.e(32, 32, 17));
-        frameLayout.setImportantForAccessibility(2);
-        String M0 = ag6.M0(2131746014, null);
-        y54 y54Var = new y54((zq7) this, yi7Var, (byte) 1);
-        ArrayList f3 = zoc.f(gr7Var);
-        int i3 = 0;
-        while (true) {
-            if (i3 >= f3.size()) {
-                int i4 = -1;
-                int i5 = 0;
-                while (true) {
-                    int[] iArr = zoc.d;
-                    if (i5 >= 32 || i4 != -1) {
-                        break;
-                    }
-                    int i6 = iArr[i5];
-                    boolean z = true;
-                    for (int i7 = 0; i7 < f3.size(); i7++) {
-                        z &= ((s4) f3.get(i7)).a() != i6;
-                    }
-                    if (z) {
-                        i4 = i6;
-                    }
-                    i5++;
+    public static yfc i(zc4 zc4Var) {
+        yfc L = yfc.L(yc4.class);
+        L.H = zc4Var;
+        StringBuilder sb = new StringBuilder(zc4Var.b);
+        sb.append('|');
+        sb.append(zc4Var.d);
+        sb.append('|');
+        sb.append((CharSequence) zc4Var.c);
+        sb.append("|null|");
+        sb.append(zc4Var.g);
+        sb.append('|');
+        sb.append(zc4Var.h != null);
+        ArrayList arrayList = zc4Var.i;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            xc4 xc4Var = (xc4) obj;
+            sb.append('|');
+            sb.append(xc4Var.a);
+            sb.append(zc4Var.j.contains(xc4Var.a) ? '+' : '-');
+        }
+        ArrayList arrayList2 = zc4Var.l;
+        int size2 = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj2 = arrayList2.get(i2);
+            i2++;
+            sb.append('|');
+            sb.append((CharSequence) ((vc4) obj2).a);
+            sb.append(true);
+        }
+        sb.append('|');
+        sb.append(zc4Var.m != null);
+        L.I = sb.toString();
+        return L;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r13v0, types: [java.util.ArrayList] */
+    /* JADX WARN: Type inference failed for: r3v0, types: [byte] */
+    /* JADX WARN: Type inference failed for: r3v1, types: [int] */
+    /* JADX WARN: Type inference failed for: r3v5, types: [int] */
+    @Override // xfc
+    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
+        Boolean bool;
+        bd4 bd4Var = (bd4) view;
+        zc4 zc4Var = (zc4) yfcVar.H;
+        View view2 = bd4.P;
+        zc4 zc4Var2 = bd4Var.L;
+        ?? r3 = 0;
+        byte b = 1;
+        boolean z2 = zc4Var2 != null && zc4Var2.a.equals(zc4Var.a);
+        boolean z3 = z2 && !TextUtils.equals(bd4Var.M, zc4Var.b);
+        if (!z2 || (zc4Var.m == null && (bd4Var.G < 1.0f || bd4Var.J != null))) {
+            ValueAnimator valueAnimator = bd4Var.J;
+            if (valueAnimator != null) {
+                valueAnimator.removeAllListeners();
+                bd4Var.J.cancel();
+                bd4Var.J = null;
+            }
+            if (bd4Var.G < 1.0f) {
+                bd4Var.G = 1.0f;
+                for (int i = 0; i < bd4Var.getChildCount(); i++) {
+                    bd4Var.getChildAt(i).setAlpha(1.0f);
                 }
-                i = i4;
+                bd4Var.requestLayout();
+            }
+            ValueAnimator valueAnimator2 = bd4Var.K;
+            if (valueAnimator2 != null) {
+                valueAnimator2.end();
+            }
+            for (int i2 = 0; i2 < bd4Var.getChildCount(); i2++) {
+                bd4Var.getChildAt(i2).setAlpha(1.0f);
+                bd4Var.getChildAt(i2).setTranslationY(0.0f);
+            }
+        }
+        bd4Var.L = zc4Var;
+        if (z3) {
+            bd4Var.M = zc4Var.b;
+            dy3 dy3Var = new dy3(bd4Var, (byte) 15);
+            if (!bd4Var.isAttachedToWindow() || bd4Var.getHeight() == 0) {
+                ValueAnimator valueAnimator3 = bd4Var.K;
+                if (valueAnimator3 != null) {
+                    valueAnimator3.cancel();
+                }
+                dy3Var.run();
             } else {
-                if (TextUtils.equals(M0, ((AccessibilityNodeInfo.AccessibilityAction) ((s4) f3.get(i3)).a).getLabel())) {
-                    i = ((s4) f3.get(i3)).a();
-                    break;
+                ValueAnimator valueAnimator4 = bd4Var.K;
+                if (valueAnimator4 != null) {
+                    valueAnimator4.removeAllListeners();
+                    bd4Var.K.cancel();
                 }
-                i3++;
+                int height = bd4Var.getHeight();
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
+                bd4Var.K = ofFloat;
+                ofFloat.addUpdateListener(new dc4(bd4Var, b));
+                ofFloat.addListener(new uc4(bd4Var, height, dy3Var, r3));
+                ofFloat.setDuration(130L);
+                ofFloat.setInterpolator(n63.g);
+                ofFloat.start();
             }
-        }
-        if (i != -1) {
-            s4 s4Var = new s4(null, i, M0, y54Var, null);
-            View.AccessibilityDelegate e = zoc.e(gr7Var);
-            r4 r4Var = e != null ? e instanceof q4 ? ((q4) e).a : new r4(e) : null;
-            zoc.l(gr7Var, r4Var == null ? new r4() : r4Var);
-            int a = s4Var.a();
-            ArrayList f4 = zoc.f(gr7Var);
-            int i8 = 0;
-            while (true) {
-                if (i8 >= f4.size()) {
-                    break;
-                }
-                if (((s4) f4.get(i8)).a() == a) {
-                    f4.remove(i8);
-                    break;
-                }
-                i8++;
-            }
-            zoc.f(gr7Var).add(s4Var);
-            zoc.h(0, gr7Var);
-        }
-        b();
-    }
-
-    public final void a(boolean z) {
-        this.w = false;
-        this.x = false;
-        this.E = -1;
-        getParent().requestDisallowInterceptTouchEvent(false);
-        if (!z) {
-            setRefreshing(false);
+        } else if (!z2 || bd4Var.M == null) {
+            bd4Var.M = zc4Var.b;
+            bd4Var.a(zc4Var);
         } else {
-            setRefreshing(true);
-            this.f.run();
-        }
-    }
-
-    public final void b() {
-        FrameLayout frameLayout = this.d;
-        frameLayout.setVisibility(4);
-        frameLayout.setTranslationY(-pl.M(48.0f));
-        frameLayout.setAlpha(0.0f);
-        this.e.stop();
-        this.s = 0.0f;
-        this.c.setTranslationY(0.0f);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (this.y) {
-            tj2 tj2Var = this.e;
-            if (tj2Var.d.isRunning()) {
-                return;
-            }
-            tj2Var.start();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        this.e.stop();
-        this.d.animate().cancel();
-        this.c.animate().cancel();
-        this.w = false;
-        this.x = false;
-        this.E = -1;
-        if (!this.y) {
-            b();
-        }
-        super.onDetachedFromWindow();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:7:0x0011, code lost:
-    
-        if (r0 != 3) goto L35;
-     */
-    @Override // android.view.ViewGroup
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        gr7 gr7Var = this.c;
-        if (actionMasked != 0) {
-            if (actionMasked != 1) {
-                if (actionMasked == 2) {
-                    int findPointerIndex = motionEvent.findPointerIndex(this.E);
-                    if (this.w && findPointerIndex >= 0) {
-                        float x = motionEvent.getX(findPointerIndex) - this.n;
-                        float y = motionEvent.getY(findPointerIndex) - this.r;
-                        float abs = Math.abs(x);
-                        float f = this.h;
-                        if ((abs > f && Math.abs(x) > Math.abs(y)) || y < (-r6)) {
-                            this.w = false;
-                        } else if (y > f && y > Math.abs(x) && !gr7Var.canScrollVertically(-1)) {
-                            this.x = true;
-                            getParent().requestDisallowInterceptTouchEvent(true);
-                            return true;
+            TextView textView = bd4Var.c;
+            ArrayList arrayList = bd4Var.e;
+            ArrayList arrayList2 = zc4Var.i;
+            ArrayList arrayList3 = zc4Var.l;
+            int size = arrayList2.size();
+            ?? r13 = bd4Var.d;
+            int i3 = 0;
+            boolean z4 = size == r13.size() && arrayList3.size() == arrayList.size();
+            while (true) {
+                if (!z4) {
+                    HashSet hashSet = new HashSet();
+                    int size2 = r13.size();
+                    int i4 = 0;
+                    while (i4 < size2) {
+                        Object obj = r13.get(i4);
+                        i4++;
+                        wc4 wc4Var = (wc4) obj;
+                        if (wc4Var.getTag() instanceof String) {
+                            hashSet.add((String) wc4Var.getTag());
                         }
                     }
+                    int height2 = bd4Var.getHeight();
+                    bd4Var.a(zc4Var);
+                    if (bd4Var.isAttachedToWindow() && height2 > 0 && bd4Var.J == null) {
+                        int size3 = r13.size();
+                        while (r3 < size3) {
+                            Object obj2 = r13.get(r3);
+                            r3++;
+                            wc4 wc4Var2 = (wc4) obj2;
+                            if (!hashSet.contains(wc4Var2.getTag())) {
+                                wc4Var2.setAlpha(0.0f);
+                            }
+                        }
+                        ValueAnimator valueAnimator5 = bd4Var.K;
+                        if (valueAnimator5 != null) {
+                            valueAnimator5.cancel();
+                        }
+                        bd4Var.H = height2;
+                        bd4Var.I = 0.0f;
+                        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+                        bd4Var.K = ofFloat2;
+                        ofFloat2.addUpdateListener(new zk(bd4Var, hashSet, (byte) 16));
+                        ofFloat2.addListener(new ji2(bd4Var, (byte) 25));
+                        ofFloat2.setDuration(320L);
+                        ofFloat2.setInterpolator(n63.h);
+                        ofFloat2.start();
+                    }
+                } else if (i3 < r13.size()) {
+                    boolean z5 = TextUtils.equals((String) ((wc4) r13.get(i3)).getTag(), ((xc4) arrayList2.get(i3)).a) && TextUtils.equals(((wc4) r13.get(i3)).getText().toString(), ((xc4) arrayList2.get(i3)).b.toString());
+                    i3++;
+                    z4 = z5;
+                } else {
+                    if (!TextUtils.equals(textView.getText(), zc4Var.c)) {
+                        String str = zc4Var.c;
+                        textView.animate().cancel();
+                        textView.animate().alpha(0.0f).setDuration(125L).withEndAction(new h24(bd4Var, str, (byte) 14)).start();
+                    }
+                    View view3 = bd4Var.h;
+                    if ((view3 instanceof nc4) && (bool = zc4Var.f) != null) {
+                        nc4 nc4Var = (nc4) view3;
+                        boolean booleanValue = bool.booleanValue();
+                        if (booleanValue != nc4Var.a) {
+                            long uptimeMillis = SystemClock.uptimeMillis();
+                            if (nc4Var.isAttachedToWindow()) {
+                                nc4Var.b = nc4Var.a;
+                                nc4Var.c = nc4Var.s;
+                                nc4Var.d = uptimeMillis;
+                            } else {
+                                nc4Var.d = -1L;
+                            }
+                            nc4Var.a = booleanValue;
+                            nc4Var.s = uptimeMillis;
+                            nc4Var.invalidate();
+                        }
+                    }
+                    bd4Var.setSubtitle(null);
+                    bd4Var.setClose(zc4Var.h);
+                    for (int i5 = 0; i5 < r13.size(); i5++) {
+                        ((wc4) r13.get(i5)).a(zc4Var.j.contains(((xc4) arrayList2.get(i5)).a), true);
+                    }
+                    for (int i6 = 0; i6 < arrayList.size(); i6++) {
+                        ad4 ad4Var = (ad4) arrayList.get(i6);
+                        vc4 vc4Var = (vc4) arrayList3.get(i6);
+                        if (!TextUtils.equals(ad4Var.getText(), vc4Var.a)) {
+                            ad4Var.setText(vc4Var.a);
+                        }
+                        ad4Var.setEnabled(true);
+                    }
                 }
             }
-            this.w = false;
-            this.E = -1;
-        } else {
-            this.E = motionEvent.getPointerId(0);
-            this.n = motionEvent.getX();
-            this.r = motionEvent.getY();
-            this.w = (this.y || gr7Var.canScrollVertically(-1)) ? false : true;
-            this.x = false;
         }
-        return this.x;
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.x) {
-            return super.onTouchEvent(motionEvent);
-        }
-        int findPointerIndex = motionEvent.findPointerIndex(this.E);
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 1) {
-            a(this.s >= ((float) pl.M(72.0f)));
-            return true;
-        }
-        if (actionMasked != 2) {
-            if (actionMasked != 3 && actionMasked != 5 && actionMasked != 6) {
-                return true;
-            }
-            a(false);
-            return true;
-        }
-        if (findPointerIndex < 0) {
-            a(false);
-            return true;
-        }
-        this.s = Math.min(pl.M(112.0f), Math.max(0.0f, ((motionEvent.getY(findPointerIndex) - this.r) - this.h) * 0.5f));
-        FrameLayout frameLayout = this.d;
-        frameLayout.animate().cancel();
-        frameLayout.setVisibility(0);
-        frameLayout.setAlpha(Math.min(1.0f, this.s / pl.M(48.0f)));
-        frameLayout.setTranslationY((this.s - pl.M(40.0f)) / 2.0f);
-        gr7 gr7Var = this.c;
-        gr7Var.animate().cancel();
-        gr7Var.setTranslationY(this.s);
-        float max = (Math.max(Math.min(1.0f, this.s / pl.M(72.0f)) - 0.4f, 0.0f) * 5.0f) / 3.0f;
-        tj2 tj2Var = this.e;
-        rj2 rj2Var = tj2Var.a;
-        rj2 rj2Var2 = tj2Var.a;
-        if (!rj2Var.n) {
-            rj2Var.n = true;
-        }
-        tj2Var.invalidateSelf();
-        if (max != rj2Var2.p) {
-            rj2Var2.p = max;
-        }
-        tj2Var.invalidateSelf();
-        rj2Var2.e = 0.0f;
-        rj2Var2.f = 0.8f * max;
-        tj2Var.invalidateSelf();
-        rj2Var2.g = cq1.h(max, 0.4f, -0.25f, 0.5f, Math.max(0.0f, this.s - pl.M(72.0f)) / pl.M(80.0f));
-        tj2Var.invalidateSelf();
-        return true;
-    }
-
-    public void setIndicatorTop(int i) {
-        FrameLayout frameLayout = this.d;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) frameLayout.getLayoutParams();
-        if (layoutParams.topMargin == i) {
+        Runnable runnable = zc4Var.m;
+        if (runnable == null || bd4Var.J != null) {
             return;
         }
-        layoutParams.topMargin = i;
-        frameLayout.requestLayout();
-    }
-
-    public void setRefreshing(boolean z) {
-        boolean z2 = this.y;
-        this.y = z;
-        FrameLayout frameLayout = this.d;
-        frameLayout.animate().cancel();
-        gr7 gr7Var = this.c;
-        gr7Var.animate().cancel();
-        if (!z) {
-            gr7Var.animate().translationY(0.0f).setDuration(180L).start();
-            frameLayout.animate().translationY(-pl.M(20.0f)).alpha(0.0f).setDuration(180L).withEndAction(new zx3((Object) this, (byte) 16)).start();
+        if (!bd4Var.isAttachedToWindow() || bd4Var.getHeight() == 0) {
+            runnable.run();
             return;
         }
-        frameLayout.setVisibility(0);
-        if (!z2) {
-            this.e.start();
-        }
-        frameLayout.animate().translationY(pl.M(16.0f)).alpha(1.0f).setDuration(180L).start();
-        gr7Var.animate().translationY(pl.M(72.0f)).setDuration(180L).start();
+        h24 h24Var = new h24(new boolean[1], runnable, (byte) 15);
+        ValueAnimator ofFloat3 = ValueAnimator.ofFloat(1.0f, 0.0f);
+        bd4Var.J = ofFloat3;
+        ofFloat3.addUpdateListener(new zk(bd4Var, h24Var, (byte) 17));
+        bd4Var.J.addListener(new ji2(h24Var, (byte) 23));
+        bd4Var.J.setDuration(380L);
+        bd4Var.J.setInterpolator(n63.h);
+        bd4Var.J.start();
     }
 
-    @Override // evb
-    public final void updateColors() {
-        tj2 tj2Var = this.e;
-        if (tj2Var != null) {
-            try {
-                int v0 = lvb.v0(lvb.Fi, this.a);
-                if (v0 != this.b) {
-                    this.b = v0;
-                    int[] iArr = {v0};
-                    rj2 rj2Var = tj2Var.a;
-                    rj2Var.i = iArr;
-                    rj2Var.a(0);
-                    rj2Var.a(0);
-                    tj2Var.invalidateSelf();
-                }
-            } catch (Exception e) {
-                ef4.g(e, true);
-            }
-        }
+    @Override // xfc
+    public final boolean c(yfc yfcVar, yfc yfcVar2) {
+        return TextUtils.equals((String) yfcVar.I, (String) yfcVar2.I);
     }
 
-    @Override // evb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // xfc
+    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        return new bd4(i, nvbVar, context);
+    }
+
+    @Override // xfc
+    public final boolean e(yfc yfcVar, yfc yfcVar2) {
+        return ((zc4) yfcVar.H).a.equals(((zc4) yfcVar2.H).a);
+    }
+
+    @Override // xfc
+    public final boolean f() {
+        return false;
     }
 }

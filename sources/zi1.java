@@ -1,284 +1,279 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.graphics.Color;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import java.io.File;
+import java.io.FileInputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.Cells.f;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zi1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.PhotoSize b;
-    public final /* synthetic */ TLRPC.InputFile c;
-    public final /* synthetic */ TLRPC.InputFile d;
-    public final /* synthetic */ TLRPC.VideoSize e;
-    public final /* synthetic */ TLRPC.PhotoSize f;
-    public final /* synthetic */ double h;
-    public final /* synthetic */ String n;
-    public final /* synthetic */ as5 r;
+public final class zi1 extends be9 {
+    public final /* synthetic */ int c;
+    public final /* synthetic */ nvb d;
+    public final /* synthetic */ bj1 e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ zi1(e eVar, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.VideoSize videoSize, String str, double d, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, byte b) {
-        this.a = b;
-        this.r = (as5) eVar;
-        this.c = inputFile;
-        this.d = inputFile2;
-        this.e = videoSize;
-        this.n = str;
-        this.h = d;
-        this.b = photoSize;
-        this.f = photoSize2;
+    public zi1(bj1 bj1Var, int i, nvb nvbVar) {
+        this.e = bj1Var;
+        this.c = i;
+        this.d = nvbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        double d = this.h;
-        String str = this.n;
-        TLRPC.VideoSize videoSize = this.e;
-        TLRPC.InputFile inputFile = this.d;
-        TLRPC.InputFile inputFile2 = this.c;
-        byte b2 = 0;
-        TLRPC.PhotoSize photoSize = this.f;
-        TLRPC.PhotoSize photoSize2 = this.b;
-        byte b3 = 1;
-        as5 as5Var = this.r;
-        switch (b) {
-            case 0:
-                hj1 hj1Var = (hj1) as5Var;
-                if (inputFile2 != null || inputFile != null) {
-                    hj1Var.n0 = inputFile2;
-                    hj1Var.o0 = inputFile;
-                    hj1Var.p0 = videoSize;
-                    hj1Var.q0 = str;
-                    hj1Var.r0 = d;
-                    if (hj1Var.s0) {
-                        qd qdVar = hj1Var.w0;
-                        if (qdVar != null) {
-                            try {
-                                qdVar.dismiss();
-                                hj1Var.w0 = null;
-                            } catch (Exception e) {
-                                ef4.g(e, true);
-                            }
-                        }
-                        hj1Var.m0(false);
-                        hj1Var.t0 = false;
-                        hj1Var.a.performClick();
-                    }
-                    hj1Var.j0(false, true);
-                    hj1Var.n.setImageDrawable(null);
-                    break;
-                } else {
-                    TLRPC.FileLocation fileLocation = photoSize2.location;
-                    hj1Var.E = fileLocation;
-                    hj1Var.F = photoSize.location;
-                    hj1Var.f.n(lr5.e(fileLocation), "50_50", hj1Var.w, null);
-                    hj1Var.j0(true, false);
-                    break;
-                }
-            case 1:
-                ua2 ua2Var = (ua2) as5Var;
-                TLRPC.FileLocation fileLocation2 = photoSize2.location;
-                ua2Var.v0 = fileLocation2;
-                TLRPC.InputFile inputFile3 = this.c;
-                TLRPC.InputFile inputFile4 = this.d;
-                TLRPC.VideoSize videoSize2 = this.e;
-                if (inputFile3 != null || inputFile4 != null || videoSize2 != null) {
-                    long j = ua2Var.C0;
-                    double d2 = this.h;
-                    if (j != 0) {
-                        TLRPC.User user = ua2Var.D0;
-                        if (user != null) {
-                            user.photo = new TLRPC.TL_userProfilePhoto();
-                            TLRPC.UserProfilePhoto userProfilePhoto = ua2Var.D0.photo;
-                            userProfilePhoto.photo_id = inputFile3 != null ? inputFile3.id : inputFile4 != null ? inputFile4.id : 0L;
-                            userProfilePhoto.photo_big = photoSize.location;
-                            userProfilePhoto.photo_small = photoSize2.location;
-                            ua2Var.getMessagesController().j4(ua2Var.D0, true, false);
-                        }
-                        TLRPC.TL_photos_uploadProfilePhoto tL_photos_uploadProfilePhoto = new TLRPC.TL_photos_uploadProfilePhoto();
-                        if (inputFile3 != null) {
-                            tL_photos_uploadProfilePhoto.file = inputFile3;
-                            tL_photos_uploadProfilePhoto.flags |= 1;
-                        }
-                        if (inputFile4 != null) {
-                            tL_photos_uploadProfilePhoto.video = inputFile4;
-                            int i = tL_photos_uploadProfilePhoto.flags;
-                            tL_photos_uploadProfilePhoto.video_start_ts = d2;
-                            tL_photos_uploadProfilePhoto.flags = i | 6;
-                        }
-                        if (videoSize2 != null) {
-                            tL_photos_uploadProfilePhoto.video_emoji_markup = videoSize2;
-                            tL_photos_uploadProfilePhoto.flags |= 16;
-                        }
-                        tL_photos_uploadProfilePhoto.bot = ua2Var.getMessagesController().q1(ua2Var.D0);
-                        tL_photos_uploadProfilePhoto.flags |= 32;
-                        ua2Var.getConnectionsManager().sendRequest(tL_photos_uploadProfilePhoto, new na2(ua2Var, b3));
-                    } else {
-                        ua2Var.getMessagesController().z(ua2Var.w0, null, inputFile3, inputFile4, videoSize2, d2, this.n, photoSize2.location, photoSize.location, null);
-                    }
-                    if (ua2Var.N0) {
+    @Override // be9
+    public final boolean D(ef9 ef9Var) {
+        return true;
+    }
+
+    @Override // ie9
+    public final int b() {
+        return this.e.c.size();
+    }
+
+    /* JADX WARN: Can't wrap try/catch for region: R(10:(2:48|49)|(15:51|52|53|(1:57)|58|(1:62)|63|(1:67)|68|69|(1:71)|72|(1:74)|75|(1:77))|82|68|69|(0)|72|(0)|75|(0)) */
+    /* JADX WARN: Removed duplicated region for block: B:149:0x02c8  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x0166 A[Catch: Exception -> 0x0170, all -> 0x0247, TRY_LEAVE, TryCatch #0 {Exception -> 0x0170, blocks: (B:69:0x015a, B:71:0x0166), top: B:68:0x015a }] */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x017c A[Catch: all -> 0x0247, TryCatch #4 {all -> 0x0247, blocks: (B:25:0x006e, B:27:0x007b, B:29:0x009e, B:31:0x00aa, B:34:0x00ae, B:36:0x00b1, B:40:0x00bd, B:38:0x00c1, B:42:0x00c6, B:49:0x00d2, B:53:0x00e2, B:55:0x00fa, B:57:0x0104, B:58:0x0113, B:60:0x011b, B:62:0x0125, B:63:0x0135, B:65:0x013d, B:67:0x0147, B:69:0x015a, B:71:0x0166, B:72:0x0170, B:74:0x017c, B:75:0x0186, B:77:0x018a, B:45:0x0223, B:47:0x022c, B:85:0x0194, B:130:0x019e, B:133:0x023a, B:87:0x01a5, B:89:0x01ae, B:91:0x01bb, B:93:0x01bf, B:95:0x01c3, B:97:0x01c7, B:99:0x01cb, B:101:0x01cf, B:103:0x01db, B:107:0x01e4, B:108:0x01fa, B:110:0x01fe, B:111:0x0201, B:113:0x0205, B:114:0x0208, B:116:0x020c, B:117:0x020f, B:119:0x0213, B:120:0x0216, B:122:0x021a, B:123:0x021d, B:125:0x0221, B:127:0x01e9, B:128:0x01f2), top: B:24:0x006e, inners: #3 }] */
+    /* JADX WARN: Removed duplicated region for block: B:77:0x018a A[Catch: all -> 0x0247, TryCatch #4 {all -> 0x0247, blocks: (B:25:0x006e, B:27:0x007b, B:29:0x009e, B:31:0x00aa, B:34:0x00ae, B:36:0x00b1, B:40:0x00bd, B:38:0x00c1, B:42:0x00c6, B:49:0x00d2, B:53:0x00e2, B:55:0x00fa, B:57:0x0104, B:58:0x0113, B:60:0x011b, B:62:0x0125, B:63:0x0135, B:65:0x013d, B:67:0x0147, B:69:0x015a, B:71:0x0166, B:72:0x0170, B:74:0x017c, B:75:0x0186, B:77:0x018a, B:45:0x0223, B:47:0x022c, B:85:0x0194, B:130:0x019e, B:133:0x023a, B:87:0x01a5, B:89:0x01ae, B:91:0x01bb, B:93:0x01bf, B:95:0x01c3, B:97:0x01c7, B:99:0x01cb, B:101:0x01cf, B:103:0x01db, B:107:0x01e4, B:108:0x01fa, B:110:0x01fe, B:111:0x0201, B:113:0x0205, B:114:0x0208, B:116:0x020c, B:117:0x020f, B:119:0x0213, B:120:0x0216, B:122:0x021a, B:123:0x021d, B:125:0x0221, B:127:0x01e9, B:128:0x01f2), top: B:24:0x006e, inners: #3 }] */
+    @Override // ie9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(ef9 ef9Var, int i) {
+        boolean z;
+        FileInputStream fileInputStream;
+        boolean z2;
+        int d;
+        int intValue;
+        String queryParameter;
+        String queryParameter2;
+        String queryParameter3;
+        String[] split;
+        uyb uybVar = (uyb) ef9Var.a;
+        bj1 bj1Var = this.e;
+        ArrayList arrayList = bj1Var.c;
+        rvb i2 = ((ig2) arrayList.get(i)).a.i(((ig2) arrayList.get(i)).c);
+        if (i2 != null && i2.b != null && !i2.U && new File(i2.b).exists()) {
+            HashMap hashMap = bj1Var.y;
+            if (i2.b != null) {
+                try {
+                    FileInputStream fileInputStream2 = new FileInputStream(new File(i2.b));
+                    int i3 = 0;
+                    boolean z3 = false;
+                    while (true) {
                         try {
-                            qd qdVar2 = ua2Var.b;
-                            if (qdVar2 != null && qdVar2.isShowing()) {
-                                ua2Var.b.dismiss();
-                                ua2Var.b = null;
+                            int read = fileInputStream2.read(f.r3);
+                            if (read == -1) {
+                                fileInputStream = fileInputStream2;
+                                break;
                             }
-                        } catch (Exception e2) {
-                            ef4.g(e2, true);
+                            int i4 = i3;
+                            int i5 = 0;
+                            int i6 = 0;
+                            while (true) {
+                                if (i5 >= read) {
+                                    fileInputStream = fileInputStream2;
+                                    break;
+                                }
+                                byte[] bArr = f.r3;
+                                if (bArr[i5] == 10) {
+                                    int i7 = i5 - i6;
+                                    int i8 = i7 + 1;
+                                    fileInputStream = fileInputStream2;
+                                    try {
+                                        String str = new String(bArr, i6, i7, "UTF-8");
+                                        if (str.startsWith("WLS=")) {
+                                            String substring = str.substring(4);
+                                            Uri parse = Uri.parse(substring);
+                                            i2.e = parse.getQueryParameter("slug");
+                                            i2.c = p3d.d(substring).getAbsolutePath();
+                                            String queryParameter4 = parse.getQueryParameter("mode");
+                                            if (queryParameter4 != null && (split = queryParameter4.toLowerCase().split(" ")) != null && split.length > 0) {
+                                                int i9 = 0;
+                                                while (true) {
+                                                    if (i9 >= split.length) {
+                                                        break;
+                                                    }
+                                                    String[] strArr = split;
+                                                    if ("blur".equals(strArr[i9])) {
+                                                        i2.h = true;
+                                                        break;
+                                                    } else {
+                                                        i9++;
+                                                        split = strArr;
+                                                    }
+                                                }
+                                            }
+                                            if (TextUtils.isEmpty(parse.getQueryParameter("pattern"))) {
+                                                z2 = z3;
+                                            } else {
+                                                try {
+                                                    queryParameter3 = parse.getQueryParameter("bg_color");
+                                                } catch (Exception unused) {
+                                                }
+                                                if (!TextUtils.isEmpty(queryParameter3)) {
+                                                    z2 = z3;
+                                                    try {
+                                                        i2.r = Integer.parseInt(queryParameter3.substring(0, 6), 16) | (-16777216);
+                                                        if (queryParameter3.length() >= 13 && ul.S1(queryParameter3.charAt(6))) {
+                                                            i2.s = Integer.parseInt(queryParameter3.substring(7, 13), 16) | (-16777216);
+                                                        }
+                                                        if (queryParameter3.length() >= 20 && ul.S1(queryParameter3.charAt(13))) {
+                                                            i2.w = Integer.parseInt(queryParameter3.substring(14, 20), 16) | (-16777216);
+                                                        }
+                                                        if (queryParameter3.length() == 27 && ul.S1(queryParameter3.charAt(20))) {
+                                                            i2.x = Integer.parseInt(queryParameter3.substring(21), 16) | (-16777216);
+                                                        }
+                                                    } catch (Exception unused2) {
+                                                    }
+                                                    queryParameter2 = parse.getQueryParameter("rotation");
+                                                    if (!TextUtils.isEmpty(queryParameter2)) {
+                                                        i2.y = Utilities.z(queryParameter2).intValue();
+                                                    }
+                                                    queryParameter = parse.getQueryParameter("intensity");
+                                                    if (!TextUtils.isEmpty(queryParameter)) {
+                                                        i2.E = Utilities.z(queryParameter).intValue();
+                                                    }
+                                                    if (i2.E == 0) {
+                                                        i2.E = 50;
+                                                    }
+                                                }
+                                                z2 = z3;
+                                                queryParameter2 = parse.getQueryParameter("rotation");
+                                                if (!TextUtils.isEmpty(queryParameter2)) {
+                                                }
+                                                queryParameter = parse.getQueryParameter("intensity");
+                                                if (!TextUtils.isEmpty(queryParameter)) {
+                                                }
+                                                if (i2.E == 0) {
+                                                }
+                                            }
+                                        } else {
+                                            z2 = z3;
+                                            if (str.startsWith("WPS")) {
+                                                i2.Q = i4 + i8;
+                                                z3 = true;
+                                                break;
+                                            }
+                                            int indexOf = str.indexOf(61);
+                                            if (indexOf != -1 && ((d = x8f.d(str.substring(0, indexOf))) == svb.ra || d == svb.rb || d == svb.Ee || d == svb.Fe || d == svb.Ge || d == svb.He)) {
+                                                String substring2 = str.substring(indexOf + 1);
+                                                if (substring2.length() <= 0 || substring2.charAt(0) != '#') {
+                                                    intValue = Utilities.z(substring2).intValue();
+                                                } else {
+                                                    try {
+                                                        intValue = Color.parseColor(substring2);
+                                                    } catch (Exception unused3) {
+                                                        intValue = Utilities.z(substring2).intValue();
+                                                    }
+                                                }
+                                                if (d == svb.ra) {
+                                                    i2.R = intValue;
+                                                } else if (d == svb.rb) {
+                                                    i2.S = intValue;
+                                                } else if (d == svb.Ee) {
+                                                    i2.M = intValue;
+                                                } else if (d == svb.Fe) {
+                                                    i2.N = intValue;
+                                                } else if (d == svb.Ge) {
+                                                    i2.O = intValue;
+                                                } else if (d == svb.He) {
+                                                    i2.P = intValue;
+                                                }
+                                            }
+                                        }
+                                        i6 += i8;
+                                        i4 += i8;
+                                    } catch (Throwable th) {
+                                        th = th;
+                                        Throwable th2 = th;
+                                        try {
+                                            fileInputStream.close();
+                                            throw th2;
+                                        } catch (Throwable th3) {
+                                            th2.addSuppressed(th3);
+                                            throw th2;
+                                        }
+                                    }
+                                } else {
+                                    fileInputStream = fileInputStream2;
+                                    z2 = z3;
+                                }
+                                i5++;
+                                fileInputStream2 = fileInputStream;
+                                z3 = z2;
+                            }
+                            if (z3 || i3 == i4) {
+                                break;
+                            }
+                            fileInputStream.getChannel().position(i4);
+                            i3 = i4;
+                            fileInputStream2 = fileInputStream;
+                        } catch (Throwable th4) {
+                            th = th4;
+                            fileInputStream = fileInputStream2;
                         }
-                        ua2Var.O0 = false;
-                        ua2Var.a.performClick();
                     }
-                    ua2Var.s0(false, true);
-                    break;
-                } else {
-                    kc0 kc0Var = ua2Var.e;
-                    lr5 e3 = lr5.e(fileLocation2);
-                    pc0 pc0Var = ua2Var.r;
-                    Object obj = ua2Var.D0;
-                    if (obj == null) {
-                        obj = ua2Var.x0;
-                    }
-                    kc0Var.n(e3, "50_50", pc0Var, obj);
-                    ua2Var.c0.o(R.drawable.msg_addphoto, ag6.M0(2131752170, "ChatSetNewPhoto"), true);
-                    if (ua2Var.S0 == null) {
-                        ua2Var.S0 = new u89(R.raw.camera_outline, pl.M(50.0f), pl.M(50.0f), false, null);
-                    }
-                    ua2Var.c0.e.setTranslationX(-pl.M(8.0f));
-                    ua2Var.c0.e.setAnimation(ua2Var.S0);
-                    ua2Var.s0(true, false);
-                    break;
+                    fileInputStream.close();
+                } catch (Throwable th5) {
+                    if4.g(th5, true);
                 }
-                break;
-            case 2:
-                op2 op2Var = (op2) as5Var;
-                TLRPC.FileLocation fileLocation3 = photoSize2.location;
-                op2Var.H = fileLocation3;
-                TLRPC.InputFile inputFile5 = this.c;
-                TLRPC.InputFile inputFile6 = this.d;
-                TLRPC.VideoSize videoSize3 = this.e;
-                if (inputFile5 == null && inputFile6 == null && videoSize3 == null) {
-                    op2Var.x.n(lr5.e(fileLocation3), "50_50", op2Var.F, op2Var.J);
-                    op2Var.f0(true, false);
-                } else {
-                    op2Var.getMessagesController().z(op2Var.c, null, inputFile5, inputFile6, videoSize3, this.h, this.n, photoSize2.location, photoSize.location, null);
-                    op2Var.f0(false, true);
+                if (i2.c == null || i2.f || new File(i2.c).exists()) {
+                    z = true;
+                    i2.U = true;
+                    ig2 ig2Var = (ig2) arrayList.get(i);
+                    uybVar.setEnabled(z);
+                    qwb.h(svb.i5, null, uybVar);
+                    uybVar.g(ig2Var, 0L, false);
+                    uybVar.h(ig2Var.d, false);
+                    uybVar.setFallbackWallpaper(ig2Var.a.b ? null : bj1Var.w);
                 }
-                op2Var.e.g3.O(true);
-                break;
-            case 3:
-                yc5 yc5Var = (yc5) as5Var;
-                long j2 = yc5Var.e;
-                nd5 nd5Var = yc5Var.f;
-                k5 k5Var = nd5Var.j1;
-                TLRPC.InputFile inputFile7 = this.c;
-                TLRPC.InputFile inputFile8 = this.d;
-                TLRPC.VideoSize videoSize4 = this.e;
-                if (inputFile7 != null || inputFile8 != null || videoSize4 != null) {
-                    double d3 = this.h;
-                    String str2 = this.n;
-                    if (j2 <= 0) {
-                        kh7.s1(k5Var.a).z(-j2, null, inputFile7, inputFile8, videoSize4, d3, str2, photoSize2.location, photoSize.location, new xc5(yc5Var, b2));
-                        break;
-                    } else {
-                        TLRPC.TL_photos_uploadProfilePhoto tL_photos_uploadProfilePhoto2 = new TLRPC.TL_photos_uploadProfilePhoto();
-                        if (inputFile7 != null) {
-                            tL_photos_uploadProfilePhoto2.file = inputFile7;
-                            tL_photos_uploadProfilePhoto2.flags |= 1;
-                        }
-                        if (inputFile8 != null) {
-                            tL_photos_uploadProfilePhoto2.video = inputFile8;
-                            int i2 = tL_photos_uploadProfilePhoto2.flags;
-                            tL_photos_uploadProfilePhoto2.video_start_ts = d3;
-                            tL_photos_uploadProfilePhoto2.flags = i2 | 6;
-                        }
-                        if (videoSize4 != null) {
-                            tL_photos_uploadProfilePhoto2.video_emoji_markup = videoSize4;
-                            tL_photos_uploadProfilePhoto2.flags |= 16;
-                        }
-                        ConnectionsManager.getInstance(k5Var.a).sendRequest(tL_photos_uploadProfilePhoto2, new ry3(yc5Var, str2, (byte) 9));
-                        break;
-                    }
-                } else {
-                    yc5Var.c = photoSize2.location;
-                    TLRPC.FileLocation fileLocation4 = photoSize.location;
-                    yc5Var.b = fileLocation4;
-                    lr5 e4 = lr5.e(fileLocation4);
-                    yc5Var.d = e4;
-                    nd5Var.h1.A(e4, lr5.e(yc5Var.c));
-                    pl.X3(nd5Var.F1);
-                    break;
+                if (!hashMap.containsKey(i2)) {
+                    hashMap.put(i2, i2.e);
+                    TL_account.getWallPaper getwallpaper = new TL_account.getWallPaper();
+                    TLRPC.TL_inputWallPaperSlug tL_inputWallPaperSlug = new TLRPC.TL_inputWallPaperSlug();
+                    tL_inputWallPaperSlug.slug = i2.e;
+                    getwallpaper.wallpaper = tL_inputWallPaperSlug;
+                    ConnectionsManager.getInstance(i2.F).sendRequest(getwallpaper, new dm(bj1Var, i2, (byte) 11));
                 }
-            case 4:
-                ah5 ah5Var = (ah5) as5Var;
-                if (inputFile2 != null || inputFile != null || videoSize != null) {
-                    ah5Var.G = inputFile2;
-                    ah5Var.H = inputFile;
-                    ah5Var.I = videoSize;
-                    ah5Var.J = str;
-                    ah5Var.K = d;
-                    if (ah5Var.M) {
-                        ah5Var.getMessagesController().S(ah5Var.c.getText().toString(), ah5Var.L, null, ah5Var.Q, ah5Var.T, ah5Var.V, ah5Var.U, ah5Var.X, ah5Var);
-                    }
-                    ah5Var.e0(false, true);
-                    ah5Var.f.setImageDrawable(null);
-                    break;
-                } else {
-                    TLRPC.FileLocation fileLocation5 = photoSize2.location;
-                    ah5Var.E = fileLocation5;
-                    ah5Var.F = photoSize.location;
-                    ah5Var.d.n(lr5.e(fileLocation5), "50_50", ah5Var.r, null);
-                    ah5Var.e0(true, false);
-                    break;
-                }
-            case 5:
-                RectF rectF = ProfileActivity.a7;
-                ((ProfileActivity) as5Var).C2(this.c, this.d, this.e, this.h, this.n, this.b, this.f);
-                break;
-            default:
-                ((nia) as5Var).f0(this.c, this.d, this.e, this.h, this.n, this.b, this.f);
-                break;
+            }
         }
+        z = true;
+        ig2 ig2Var2 = (ig2) arrayList.get(i);
+        uybVar.setEnabled(z);
+        qwb.h(svb.i5, null, uybVar);
+        uybVar.g(ig2Var2, 0L, false);
+        uybVar.h(ig2Var2.d, false);
+        uybVar.setFallbackWallpaper(ig2Var2.a.b ? null : bj1Var.w);
     }
 
-    public /* synthetic */ zi1(op2 op2Var, TLRPC.PhotoSize photoSize, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.VideoSize videoSize, double d, String str, TLRPC.PhotoSize photoSize2) {
-        this.a = (byte) 2;
-        this.r = op2Var;
-        this.b = photoSize;
-        this.c = inputFile;
-        this.d = inputFile2;
-        this.e = videoSize;
-        this.h = d;
-        this.n = str;
-        this.f = photoSize2;
+    @Override // ie9
+    public final ef9 x(ViewGroup viewGroup, int i) {
+        Context context = viewGroup.getContext();
+        return new md9(new yi1(this.c, 3, this.d, context));
     }
 
-    public /* synthetic */ zi1(as5 as5Var, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.VideoSize videoSize, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, byte b) {
-        this.a = b;
-        this.r = as5Var;
-        this.c = inputFile;
-        this.d = inputFile2;
-        this.e = videoSize;
-        this.h = d;
-        this.n = str;
-        this.b = photoSize;
-        this.f = photoSize2;
-    }
-
-    public /* synthetic */ zi1(ua2 ua2Var, TLRPC.PhotoSize photoSize, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.VideoSize videoSize, TLRPC.PhotoSize photoSize2, double d, String str) {
-        this.a = (byte) 1;
-        this.r = ua2Var;
-        this.b = photoSize;
-        this.c = inputFile;
-        this.d = inputFile2;
-        this.e = videoSize;
-        this.f = photoSize2;
-        this.h = d;
-        this.n = str;
+    @Override // ie9
+    public final void y(ef9 ef9Var) {
+        bj1 bj1Var = this.e;
+        ArrayList arrayList = bj1Var.c;
+        int b = ef9Var.b();
+        View view = ef9Var.a;
+        if (b < 0 || b >= arrayList.size()) {
+            return;
+        }
+        ig2 ig2Var = (ig2) arrayList.get(b);
+        uyb uybVar = (uyb) view;
+        uybVar.h(ig2Var.d, false);
+        uybVar.setFallbackWallpaper(ig2Var.a.b ? null : bj1Var.w);
     }
 }

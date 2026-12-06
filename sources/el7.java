@@ -1,70 +1,54 @@
 // default package
 
-import android.util.Pair;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.UnsupportedEncodingException;
+import java.security.SecureRandom;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class el7 implements x5a {
-    public final long[] a;
-    public final long[] b;
-    public final long c;
+public abstract class el7 {
+    public static final SecureRandom a = new SecureRandom();
 
-    public el7(long j, long[] jArr, long[] jArr2) {
-        this.a = jArr;
-        this.b = jArr2;
-        this.c = j == -9223372036854775807L ? wjc.T(jArr2[jArr2.length - 1]) : j;
-    }
-
-    public static Pair i(long j, long[] jArr, long[] jArr2) {
-        int f = wjc.f(jArr, j, true);
-        long j2 = jArr[f];
-        long j3 = jArr2[f];
-        int i = f + 1;
-        if (i == jArr.length) {
-            return Pair.create(Long.valueOf(j2), Long.valueOf(j3));
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
         }
-        return Pair.create(Long.valueOf(j), Long.valueOf(((long) ((jArr[i] == j2 ? 0.0d : (j - j2) / (r6 - j2)) * (jArr2[i] - j3))) + j3));
+        try {
+            return str.getBytes("UTF-8");
+        } catch (UnsupportedEncodingException unused) {
+            return null;
+        }
     }
 
-    @Override // x5a
-    public final long a() {
-        return -1L;
-    }
-
-    @Override // x5a
-    public final long b() {
-        return 0L;
-    }
-
-    @Override // s5a
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // s5a
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // s5a
-    public final r5a e(long j) {
-        Pair i = i(wjc.i0(wjc.j(j, 0L, this.c)), this.b, this.a);
-        u5a u5aVar = new u5a(wjc.T(((Long) i.first).longValue()), ((Long) i.second).longValue());
-        return new r5a(u5aVar, u5aVar);
-    }
-
-    @Override // x5a
-    public final long f(long j) {
-        return wjc.T(((Long) i(j, this.a, this.b).second).longValue());
-    }
-
-    @Override // x5a
-    public final int g() {
-        return -2147483647;
-    }
-
-    @Override // s5a
-    public final long h() {
-        return this.c;
+    public static String b(InputStream inputStream) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        while (true) {
+            int read = inputStream.read();
+            if (read == -1) {
+                if (byteArrayOutputStream.size() == 0) {
+                    return null;
+                }
+            } else {
+                if (read == 10) {
+                    break;
+                }
+                if (read != 13) {
+                    byteArrayOutputStream.write(read);
+                } else {
+                    int read2 = inputStream.read();
+                    if (read2 == -1) {
+                        byteArrayOutputStream.write(read);
+                        break;
+                    }
+                    if (read2 == 10) {
+                        break;
+                    }
+                    byteArrayOutputStream.write(read);
+                    byteArrayOutputStream.write(read2);
+                }
+            }
+        }
+        return byteArrayOutputStream.toString("UTF-8");
     }
 }

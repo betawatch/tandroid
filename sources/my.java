@@ -1,90 +1,179 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.media.MediaCodec;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.HandlerThread;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class my {
-    public final Drawable a;
-    public final int b;
-    public final Paint c = new Paint();
-    public final Paint d = new Paint(1);
-    public final RectF e = new RectF();
-    private final Path f = new Path();
-    public final float[] g = new float[8];
-    public float h = Float.NaN;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class my implements cr6 {
+    public static final ArrayDeque h = new ArrayDeque();
+    public static final Object n = new Object();
+    public final MediaCodec a;
+    public final HandlerThread b;
+    public d1 c;
+    public final AtomicReference d;
+    public final ot2 e;
+    public boolean f;
 
-    public my(int i, Drawable drawable) {
-        this.a = drawable;
-        this.b = i;
+    public my(MediaCodec mediaCodec, HandlerThread handlerThread) {
+        ot2 ot2Var = new ot2();
+        this.a = mediaCodec;
+        this.b = handlerThread;
+        this.e = ot2Var;
+        this.d = new AtomicReference();
     }
 
-    public final void a(Canvas canvas, yy yyVar) {
-        float M = pl.M(12.0f) * yyVar.v;
-        float M2 = pl.M(45.0f) + yyVar.e;
-        if (M < 1.0f) {
-            canvas.clipRect(yyVar.h, yyVar.u, yyVar.i, M2);
+    public static ly d() {
+        ArrayDeque arrayDeque = h;
+        synchronized (arrayDeque) {
+            if (arrayDeque.isEmpty()) {
+                return new ly();
+            }
+            return (ly) arrayDeque.removeFirst();
+        }
+    }
+
+    public static void e(ly lyVar) {
+        ArrayDeque arrayDeque = h;
+        synchronized (arrayDeque) {
+            arrayDeque.add(lyVar);
+        }
+    }
+
+    @Override // cr6
+    public final void a(int i, j63 j63Var, long j, int i2) {
+        c();
+        ly d = d();
+        d.a = i;
+        d.b = 0;
+        d.d = j;
+        d.e = i2;
+        MediaCodec.CryptoInfo cryptoInfo = d.c;
+        cryptoInfo.numSubSamples = j63Var.f;
+        int[] iArr = j63Var.d;
+        int[] iArr2 = cryptoInfo.numBytesOfClearData;
+        if (iArr != null) {
+            if (iArr2 == null || iArr2.length < iArr.length) {
+                iArr2 = Arrays.copyOf(iArr, iArr.length);
+            } else {
+                System.arraycopy(iArr, 0, iArr2, 0, iArr.length);
+            }
+        }
+        cryptoInfo.numBytesOfClearData = iArr2;
+        int[] iArr3 = j63Var.e;
+        int[] iArr4 = cryptoInfo.numBytesOfEncryptedData;
+        if (iArr3 != null) {
+            if (iArr4 == null || iArr4.length < iArr3.length) {
+                iArr4 = Arrays.copyOf(iArr3, iArr3.length);
+            } else {
+                System.arraycopy(iArr3, 0, iArr4, 0, iArr3.length);
+            }
+        }
+        cryptoInfo.numBytesOfEncryptedData = iArr4;
+        byte[] bArr = j63Var.b;
+        byte[] bArr2 = cryptoInfo.key;
+        if (bArr != null) {
+            if (bArr2 == null || bArr2.length < bArr.length) {
+                bArr2 = Arrays.copyOf(bArr, bArr.length);
+            } else {
+                System.arraycopy(bArr, 0, bArr2, 0, bArr.length);
+            }
+        }
+        bArr2.getClass();
+        cryptoInfo.key = bArr2;
+        byte[] bArr3 = j63Var.a;
+        byte[] bArr4 = cryptoInfo.iv;
+        if (bArr3 != null) {
+            if (bArr4 == null || bArr4.length < bArr3.length) {
+                bArr4 = Arrays.copyOf(bArr3, bArr3.length);
+            } else {
+                System.arraycopy(bArr3, 0, bArr4, 0, bArr3.length);
+            }
+        }
+        bArr4.getClass();
+        cryptoInfo.iv = bArr4;
+        cryptoInfo.mode = j63Var.c;
+        if (Build.VERSION.SDK_INT >= 24) {
+            cryptoInfo.setPattern(new MediaCodec.CryptoInfo.Pattern(j63Var.g, j63Var.h));
+        }
+        d1 d1Var = this.c;
+        String str = dkc.a;
+        d1Var.obtainMessage(2, d).sendToTarget();
+    }
+
+    @Override // cr6
+    public final void b(int i, int i2, int i3, long j) {
+        c();
+        ly d = d();
+        d.a = i;
+        d.b = i2;
+        d.d = j;
+        d.e = i3;
+        d1 d1Var = this.c;
+        String str = dkc.a;
+        d1Var.obtainMessage(1, d).sendToTarget();
+    }
+
+    @Override // cr6
+    public final void c() {
+        RuntimeException runtimeException = (RuntimeException) this.d.getAndSet(null);
+        if (runtimeException != null) {
+            throw runtimeException;
+        }
+    }
+
+    @Override // cr6
+    public final void flush() {
+        if (this.f) {
+            try {
+                d1 d1Var = this.c;
+                d1Var.getClass();
+                d1Var.removeCallbacksAndMessages(null);
+                ot2 ot2Var = this.e;
+                synchronized (ot2Var) {
+                    ot2Var.b = false;
+                }
+                d1 d1Var2 = this.c;
+                d1Var2.getClass();
+                d1Var2.obtainMessage(3).sendToTarget();
+                ot2Var.a();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                dma.k(e);
+            }
+        }
+    }
+
+    @Override // cr6
+    public final void setParameters(Bundle bundle) {
+        c();
+        d1 d1Var = this.c;
+        String str = dkc.a;
+        d1Var.obtainMessage(4, bundle).sendToTarget();
+    }
+
+    @Override // cr6
+    public final void shutdown() {
+        if (this.f) {
+            flush();
+            this.b.quit();
+        }
+        this.f = false;
+    }
+
+    @Override // cr6
+    public final void start() {
+        if (this.f) {
             return;
         }
-        float f = this.h;
-        float f2 = yyVar.u;
-        if (f != f2 || this.i != M || this.j != yyVar.h || this.k != yyVar.i || this.l != M2) {
-            this.h = f2;
-            this.i = M;
-            this.j = yyVar.h;
-            this.k = yyVar.i;
-            this.l = M2;
-            this.f.rewind();
-            float f3 = yyVar.h;
-            float f4 = yyVar.u;
-            float f5 = yyVar.i;
-            RectF rectF = this.e;
-            rectF.set(f3, f4, f5, M2);
-            float[] fArr = this.g;
-            fArr[3] = M;
-            fArr[2] = M;
-            fArr[1] = M;
-            fArr[0] = M;
-            this.f.addRoundRect(rectF, fArr, Path.Direction.CW);
-        }
-        canvas.clipPath(this.f);
-    }
-
-    public final void b(Canvas canvas, yy yyVar, int i, int i2) {
-        Drawable drawable = this.a;
-        drawable.setAlpha(rt7.d4);
-        int i3 = this.b;
-        drawable.setBounds(0, i2 - i3, i, io9.v(45.0f, yyVar.e, i3));
-        drawable.draw(canvas);
-        if (yyVar.v < 1.0f) {
-            int i4 = yyVar.w;
-            Paint paint = this.c;
-            paint.setColor(i4);
-            paint.setAlpha((int) ((1.0f - yyVar.v) * Color.alpha(yyVar.w)));
-            int M = pl.M(24.0f);
-            float f = i2;
-            float f2 = i2 + M;
-            canvas.drawRect(yyVar.h, f, r10 + M, f2, paint);
-            canvas.drawRect(r8 - M, f, yyVar.i, f2, paint);
-        }
-    }
-
-    public final void c(Canvas canvas, yy yyVar, int i, int i2, float f, float f2, float f3, float f4) {
-        if (f3 <= f || f4 <= f2) {
-            return;
-        }
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        b(canvas, yyVar, i, i2);
-        canvas.restore();
+        HandlerThread handlerThread = this.b;
+        handlerThread.start();
+        this.c = new d1(this, handlerThread.getLooper(), (byte) 1);
+        this.f = true;
     }
 }

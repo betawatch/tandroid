@@ -1,335 +1,406 @@
 // default package
 
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.Shader;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.animation.AnimationUtils;
-import j$.util.function.Consumer$-CC;
-import java.util.function.Consumer;
-import org.telegram.messenger.Utilities;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f69 implements Consumer {
-    public final /* synthetic */ l69 a;
-    public final /* synthetic */ r59 b;
-    public final /* synthetic */ v59 c;
+public abstract class f69 extends FrameLayout implements ut7 {
+    public static final long[] L = {5449505950283078474L, 5420315771991497307L, 5373141891321699086L, 5373026167722876724L, 5435957248314579621L, 5440354006335495210L, 5436040291507247633L, 5445284980978621387L, 5442983582882601962L, 5409008750893734809L, 5371017798065592581L, 5472030678633684592L, 5467583879948803288L, 5471952986970267163L, 5415696465945173620L, 5397915559037785261L, 5283020991981693429L, 5283051451889756068L, 5282816560128336499L, 5465449362807070392L, 5470012829983580233L};
+    public static final PorterDuffColorFilter M = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
+    public TLRPC.TL_messages_stickerSet E;
+    public boolean F;
+    public boolean G;
+    public final HashSet H;
+    public final HashSet I;
+    public ArrayList J;
+    public boolean K;
+    public final int a;
+    public final r69 b;
+    public final a69 c;
+    public final ba5 d;
+    public final y59 e;
+    public final v07 f;
+    public final e69 h;
+    public final ArrayList n;
+    public int r;
+    public int s;
+    public boolean w;
+    public final boolean x;
+    public int y;
 
-    public /* synthetic */ f69(l69 l69Var, r59 r59Var, v59 v59Var) {
-        this.a = l69Var;
-        this.b = r59Var;
-        this.c = v59Var;
+    public f69(Activity activity, int i, r69 r69Var) {
+        super(activity);
+        s69 s69Var = (s69) this;
+        y59 y59Var = new y59(s69Var);
+        this.e = y59Var;
+        this.n = new ArrayList();
+        this.r = 7;
+        this.y = -1711276033;
+        this.H = new HashSet();
+        this.I = new HashSet();
+        this.a = i;
+        this.b = r69Var;
+        this.x = uic.h(i).p();
+        a69 a69Var = new a69(activity, null);
+        this.c = a69Var;
+        ba5 ba5Var = new ba5(this.r);
+        this.d = ba5Var;
+        ba5Var.O = new gs1(s69Var, (byte) 13);
+        a69Var.setLayoutManager(ba5Var);
+        v07 v07Var = new v07(a69Var, ba5Var);
+        this.f = v07Var;
+        v07Var.r = new jy3(s69Var, (byte) 2);
+        a69Var.setAdapter(y59Var);
+        a69Var.setSelectorDrawableColor(0);
+        a69Var.setOnItemClickListener(new hk4(r69Var, (byte) 28));
+        a69Var.setItemAnimator(null);
+        a69Var.setOverScrollMode(2);
+        a69Var.setVerticalScrollBarEnabled(false);
+        a69Var.setClipToPadding(false);
+        a69Var.j(new wr7(s69Var, (byte) 9));
+        addView(a69Var, n0f.c(-1.0f, -1));
+        e69 e69Var = new e69(s69Var, activity);
+        this.h = e69Var;
+        addView(e69Var, n0f.e(-1, 36, 48));
+        e();
     }
 
-    @Override // java.util.function.Consumer
-    /* renamed from: accept */
-    public final void x(Object obj) {
-        int[] iArr;
-        float f;
-        float max;
-        RectF rectF;
-        float f2;
-        float f3;
-        float f4;
-        Paint paint;
-        int[] iArr2;
-        Paint paint2;
-        Canvas canvas;
-        float f5;
-        Canvas canvas2;
-        float f6;
-        float f7;
-        float f8;
-        r59 r59Var;
-        Canvas canvas3 = (Canvas) obj;
-        l69 l69Var = this.a;
-        float[] fArr = l69Var.T;
-        int[] iArr3 = l69Var.V;
-        int[] iArr4 = l69Var.U;
-        RectF rectF2 = l69Var.S;
-        RectF rectF3 = l69Var.i0;
-        Paint paint3 = l69Var.P;
-        Paint paint4 = l69Var.K;
-        int[] iArr5 = l69Var.N;
-        Paint paint5 = l69Var.h0;
-        int[] iArr6 = l69Var.M;
-        Paint paint6 = l69Var.R;
-        Matrix matrix = l69Var.Q;
-        r59 r59Var2 = this.b;
-        if (r59Var2.isVerticalScrollBarEnabled()) {
-            r59Var2.setVerticalScrollBarEnabled(false);
+    public static void b(Canvas canvas, Drawable drawable) {
+        boolean d = d(drawable);
+        if (d) {
+            drawable.setColorFilter(M);
         }
-        if (l69Var.f0) {
-            iArr = iArr3;
-        } else {
-            iArr = iArr3;
-            j69 j69Var = l69Var.h;
-            if (j69Var != null) {
-                l69Var.f0 = true;
-                l69.a0(j69Var);
-            }
+        drawable.draw(canvas);
+        if (d) {
+            drawable.setColorFilter(null);
         }
-        if (l69Var.h == null || Float.isNaN(l69Var.L)) {
-            return;
-        }
-        z69 z69Var = l69Var.d;
-        float l = z69Var != null ? z69Var.h1 < 0.5f ? (-Utilities.l((AnimationUtils.currentAnimationTimeMillis() - z69Var.e6) / 150.0f)) - 1.0E-4f : !z69Var.f6 ? 0.0f : Utilities.l((AnimationUtils.currentAnimationTimeMillis() - z69Var.d6) / 470.0f) : 1.0f;
-        z69 z69Var2 = l69Var.d;
-        boolean z = z69Var2 != null && z69Var2.h1 > 0.5f;
-        float l2 = z69Var2 != null ? Utilities.l(z69Var2.g1) : 1.0f;
-        float f9 = 1.0f - l2;
-        boolean z2 = z;
-        float g = cq1.g(f9, f9, f9, 1.0f);
-        float V0 = z2 ? l69Var.d.V0() : -1.0f;
-        if (V0 >= 0.0f) {
-            float f10 = 1.0f - V0;
-            max = ((1.0f - ((f10 * f10) * f10)) * 0.25f) + 0.75f;
-            f = V0;
-        } else if (l2 >= 0.999f) {
-            f = V0;
-            max = 1.0f;
-        } else {
-            f = V0;
-            max = Math.max(r59Var2.getScaleX(), (0.25f * g) + 0.75f);
-        }
-        if (z2) {
-            rectF = rectF2;
-            f2 = 1.0f;
-            f3 = Math.min(1.0f, l2 / 0.55f);
-        } else {
-            rectF = rectF2;
-            f2 = 1.0f;
-            f3 = 1.0f;
-        }
-        if (V0 < 0.0f || f >= f2) {
-            f4 = f2;
-        } else {
-            f4 = f2;
-            l69Var.d.invalidate();
-        }
-        if (max < f4) {
-            r59Var2.postInvalidateOnAnimation();
-        }
-        if (r59Var2.getScaleX() != max) {
-            View view = r59Var2;
-            float f11 = 0.0f;
-            while (true) {
-                paint = paint5;
-                if (view == null || view == l69Var.h || !(view.getParent() instanceof View)) {
-                    break;
-                }
-                f11 += view.getTop();
-                view = (View) view.getParent();
-                paint5 = paint;
-            }
-            float height = Float.isNaN(l69Var.L) ? r59Var2.getHeight() : Math.max(0.0f, Math.min(r59Var2.getHeight(), l69Var.L - f11));
-            r59Var2.setPivotX(r59Var2.getWidth() / 2.0f);
-            r59Var2.setPivotY(height);
-            r59Var2.setScaleX(max);
-            r59Var2.setScaleY(max);
-        } else {
-            paint = paint5;
-        }
-        if (r59Var2.getAlpha() != f3) {
-            r59Var2.setAlpha(f3);
-        }
-        r59Var2.getLocationOnScreen(iArr6);
-        l69Var.h.getLocationOnScreen(iArr5);
-        float f12 = iArr6[1] - iArr5[1];
-        float scaleY = r59Var2.getScaleY() > 0.01f ? r59Var2.getScaleY() : 1.0f;
-        float width = r59Var2.getWidth();
-        if (l69Var.W == null) {
-            LinearGradient j0 = l69.j0(false);
-            l69Var.W = j0;
-            paint4.setShader(j0);
-            iArr2 = iArr5;
-            PorterDuff.Mode mode = PorterDuff.Mode.DST_IN;
-            paint4.setXfermode(new PorterDuffXfermode(mode));
-            LinearGradient j02 = l69.j0(true);
-            l69Var.O = j02;
-            paint3.setShader(j02);
-            paint3.setXfermode(new PorterDuffXfermode(mode));
-            paint6.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        } else {
-            iArr2 = iArr5;
-        }
-        v59 v59Var = this.c;
-        v59Var.getLocationOnScreen(iArr6);
-        float f13 = iArr6[1] - iArr2[1];
-        float f14 = (f13 - f12) / scaleY;
-        float M = ((pl.M(12.0f) + v59Var.getHeight()) / scaleY) + f14;
-        r04 r04Var = l69Var.y;
-        if (r04Var != null) {
-            float height2 = (f13 + v59Var.getHeight()) - l69Var.d0;
-            paint2 = paint3;
-            if (r04Var.L != height2) {
-                r04Var.L = height2;
-                r04Var.invalidate();
-            }
-        } else {
-            paint2 = paint3;
-        }
-        v59Var.getLocationOnScreen(l69Var.j0);
-        r59Var2.getLocationOnScreen(l69Var.k0);
-        float scaleX = (r0[0] - r4[0]) / r59Var2.getScaleX();
-        float f15 = scaleY;
-        rectF3.set((l69Var.b0 / scaleY) + scaleX, (l69Var.c0 / scaleY) + f14, ((v59Var.getWidth() - l69Var.b0) / scaleY) + scaleX, ((v59Var.getHeight() - l69Var.d0) / f15) + f14);
-        paint6.setAlpha(rt7.d4);
-        canvas3.drawRoundRect(rectF3, rectF3.height() / 2.0f, rectF3.height() / 2.0f, paint6);
-        matrix.setScale(1.0f, M - f14);
-        matrix.postTranslate(0.0f, f14);
-        l69Var.O.setLocalMatrix(matrix);
-        Canvas canvas4 = canvas3;
-        canvas4.drawRect(0.0f, Math.min(f14, (-f12) / f15), width, M, paint2);
-        float M2 = pl.M(10.0f);
-        float f16 = ((l69Var.L - f12) - M2) / f15;
-        float f17 = M2 / f15;
-        matrix.setScale(1.0f, f17);
-        matrix.postTranslate(0.0f, f16);
-        l69Var.W.setLocalMatrix(matrix);
-        canvas4.drawRect(0.0f, f16, width, Math.max(f17 + f16, pl.M(200.0f) + r59Var2.getHeight()), paint4);
-        boolean z3 = l < 1.0f && !z2;
-        float f18 = z2 ? l2 : l;
-        z69 z69Var3 = l69Var.d;
-        float f19 = 90.0f;
-        if (z69Var3 != null) {
-            l69Var.e0 = l69Var.r - (z69Var3.H0() - pl.M(8.0f));
-            float translationY = v59Var.getTranslationY();
-            float f20 = l69Var.e0;
-            if (translationY != f20) {
-                v59Var.setTranslationY(f20);
-                v59Var.invalidate();
-            }
-            if (f18 >= 1.0f) {
-                f7 = 1.0f;
-                f8 = 1.0f;
-            } else if (f18 >= 0.0f) {
-                float max2 = Math.max(0.0f, Math.min(1.0f, f18));
-                float f21 = 1.0f - max2;
-                f7 = Math.min(1.0f, max2 / 0.35f);
-                f8 = ((1.0f - ((f21 * f21) * f21)) * 0.15f) + 0.85f;
-            } else {
-                float max3 = Math.max(0.0f, Math.min(1.0f, ((-f18) * 150.0f) / 90.0f));
-                f8 = cq1.g(max3, 0.15f, max3, 1.0f);
-                f7 = 1.0f - max3;
-            }
-            if (v59Var.getScaleX() != f8) {
-                v59Var.setPivotX(v59Var.getWidth() / 2.0f);
-                v59Var.setPivotY(v59Var.getHeight() / 2.0f);
-                v59Var.setScaleX(f8);
-                v59Var.setScaleY(f8);
-                v59Var.invalidate();
-            }
-            if (v59Var.getAlpha() != f7) {
-                v59Var.setAlpha(f7);
-            }
-            if ((f8 != 1.0f || f7 != 1.0f) && (r59Var = l69Var.a0) != null) {
-                r59Var.postInvalidateOnAnimation();
-            }
-        }
-        float max4 = Math.max(0.0f, -f12);
-        float f22 = l69Var.L - f12;
-        int i = 0;
-        float f23 = 0.0f;
-        while (true) {
-            float f24 = f19;
-            if (i >= r59Var2.getChildCount()) {
-                break;
-            }
-            View childAt = r59Var2.getChildAt(i);
-            if (childAt instanceof q59) {
-                q59 q59Var = (q59) childAt;
-                if (f23 == 0.0f) {
-                    f23 = childAt.getHeight();
-                }
-                if (!z3 || f23 <= 0.0f) {
-                    canvas2 = canvas4;
-                    f6 = 1.0f;
-                } else {
-                    float B = zt2.B(f22, max4, f23, 1.0f);
-                    float height3 = (childAt.getHeight() / 2.0f) + childAt.getTop();
-                    if (l >= 0.0f) {
-                        canvas2 = canvas4;
-                        f6 = (z69.S(Math.max(0.0f, Math.min(1.0f, ((l * 470.0f) - (Math.max(0.0f, ((f22 - height3) / f23) - 0.5f) * Math.min(45.0f, 250.0f / B))) / 220.0f)), 1.2f) * 0.5f) + 0.5f;
-                    } else {
-                        canvas2 = canvas4;
-                        float max5 = Math.max(0.0f, Math.min(1.0f, (((-l) * 150.0f) - (Math.max(0.0f, ((height3 - max4) / f23) - 0.5f) * Math.min(25.0f, 60.0f / Math.max(1.0f, B - 1.0f)))) / f24));
-                        f6 = cq1.g(max5, 0.4f, max5, 1.0f);
+    }
+
+    public static boolean d(Drawable drawable) {
+        return (drawable instanceof jm) && k97.C4(((jm) drawable).e);
+    }
+
+    public final ArrayList a() {
+        if (this.J == null) {
+            this.J = new ArrayList();
+            for (String str : qh7.s1(this.a).a4.getString("qrAppliedEmoji", "").split(",")) {
+                try {
+                    if (!str.isEmpty()) {
+                        this.J.add(Long.valueOf(Long.parseLong(str)));
                     }
+                } catch (NumberFormatException unused) {
                 }
-                if (q59Var.r != f6) {
-                    q59Var.r = f6;
-                    q59Var.invalidate();
-                }
-            } else {
-                canvas2 = canvas4;
             }
-            i++;
-            f19 = f24;
-            canvas4 = canvas2;
         }
-        Canvas canvas5 = canvas4;
-        if (!z3 || f23 <= 0.0f) {
-            canvas = canvas5;
-            f5 = 1.0f;
-        } else {
-            float B2 = zt2.B(f22, max4, f23, 1.0f);
-            if (l69Var.g0 == null) {
-                l69Var.g0 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, 0, -16777216, Shader.TileMode.CLAMP);
+        return this.J;
+    }
+
+    public final int c() {
+        int S;
+        a69 a69Var = this.c;
+        int paddingTop = a69Var.getPaddingTop();
+        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        int i2 = -1;
+        for (int i3 = 0; i3 < a69Var.getChildCount(); i3++) {
+            View childAt = a69Var.getChildAt(i3);
+            this.d.getClass();
+            int y = pe9.y(childAt);
+            if (y >= paddingTop && y < i && (S = RecyclerView.S(childAt)) != -1) {
+                i2 = S;
+                i = y;
             }
-            if (l >= 0.0f) {
-                float max6 = f22 - (Math.max(-1.0f, ((l * 470.0f) - 38.5f) / Math.min(45.0f, 250.0f / B2)) * f23);
-                f5 = 1.0f;
-                matrix.setScale(1.0f, f23);
-                matrix.postTranslate(0.0f, max6 - (f23 / 2.0f));
-            } else {
-                f5 = 1.0f;
-                float max7 = (Math.max(-1.0f, (((-l) * 150.0f) - 76.5f) / Math.min(25.0f, 60.0f / Math.max(1.0f, B2 - 1.0f))) * f23) + max4;
-                matrix.setScale(1.0f, f23);
-                matrix.postTranslate(0.0f, max7 - (f23 / 2.0f));
-            }
-            l69Var.g0.setLocalMatrix(matrix);
-            Paint paint7 = paint;
-            paint7.setShader(l69Var.g0);
-            if (paint7.getXfermode() == null) {
-                paint7.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-            }
-            canvas = canvas5;
-            canvas.drawRect(0.0f, 0.0f, width, r59Var2.getHeight(), paint7);
-            r59Var2.invalidate();
         }
-        r04 r04Var2 = l69Var.y;
-        if (r04Var2 != null) {
-            RectF rectF4 = r04Var2.G;
-            if (r04Var2.y <= 0.003f || rectF4.isEmpty()) {
+        if (i2 != -1) {
+            return i2;
+        }
+        return 0;
+    }
+
+    @Override // ut7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == yt7.z0 && objArr.length > 0) {
+            Object obj = objArr[0];
+            if ((obj instanceof Integer) && ((Integer) obj).intValue() != 5) {
                 return;
             }
-            RectF rectF5 = rectF;
-            rectF5.set(rectF4);
-            fArr[0] = rectF4.height() / 2.0f;
-            fArr[1] = r04Var2.E;
-            l69Var.y.getLocationOnScreen(iArr4);
-            int[] iArr7 = iArr;
-            r59Var2.getLocationOnScreen(iArr7);
-            float scaleX2 = r59Var2.getScaleX() > 0.01f ? r59Var2.getScaleX() : f5;
-            float scaleY2 = r59Var2.getScaleY() > 0.01f ? r59Var2.getScaleY() : f5;
-            float f25 = iArr4[0] - iArr7[0];
-            float f26 = iArr4[1] - iArr7[1];
-            rectF5.set((rectF5.left + f25) / scaleX2, (rectF5.top + f26) / scaleY2, (rectF5.right + f25) / scaleX2, (rectF5.bottom + f26) / scaleY2);
-            fArr[0] = fArr[0] / scaleY2;
-            paint6.setAlpha((int) (fArr[1] * 255.0f));
-            float f27 = fArr[0];
-            canvas.drawRoundRect(rectF5, f27, f27, paint6);
+        }
+        e();
+    }
+
+    public final void e() {
+        String str;
+        String str2;
+        long j;
+        long j2;
+        ArrayList<TLRPC.TL_stickerPack> arrayList;
+        ArrayList<Long> arrayList2;
+        ArrayList<TLRPC.Document> arrayList3;
+        int i;
+        ArrayList arrayList4;
+        int i2;
+        TLRPC.Document document;
+        ArrayList<TLRPC.Document> arrayList5;
+        int i3 = this.a;
+        yw6 d0 = yw6.d0(i3);
+        ArrayList<c69> arrayList6 = this.n;
+        arrayList6.clear();
+        ArrayList arrayList7 = new ArrayList();
+        ArrayList t0 = d0.t0(5);
+        int size = t0.size();
+        int i4 = 0;
+        while (true) {
+            str = "application/x-tgsticker";
+            if (i4 >= size) {
+                break;
+            }
+            Object obj = t0.get(i4);
+            i4++;
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
+            if (tL_messages_stickerSet != null && tL_messages_stickerSet.set != null && tL_messages_stickerSet.documents != null) {
+                ArrayList arrayList8 = new ArrayList();
+                ArrayList<TLRPC.Document> arrayList9 = tL_messages_stickerSet.documents;
+                int size2 = arrayList9.size();
+                int i5 = 0;
+                while (i5 < size2) {
+                    TLRPC.Document document2 = arrayList9.get(i5);
+                    i5++;
+                    TLRPC.Document document3 = document2;
+                    if (document3 != null && "application/x-tgsticker".equals(document3.mime_type)) {
+                        arrayList8.add(document3);
+                    }
+                }
+                if (!arrayList8.isEmpty()) {
+                    arrayList7.add(new c69(2, tL_messages_stickerSet.set.title, arrayList8));
+                }
+            }
+        }
+        if (this.E == null && !this.F) {
+            this.F = true;
+            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
+            tL_inputStickerSetShortName.short_name = "RestrictedEmoji";
+            TLRPC.TL_messages_stickerSet m0 = yw6.d0(i3).m0(tL_inputStickerSetShortName, null, false, true, new cn7(this, (byte) 20));
+            if (m0 != null && (arrayList5 = m0.documents) != null && !arrayList5.isEmpty()) {
+                this.E = m0;
+            }
+        }
+        ArrayList arrayList10 = new ArrayList(21);
+        HashSet hashSet = this.I;
+        hashSet.clear();
+        if (this.E != null || this.G) {
+            HashMap hashMap = new HashMap();
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = this.E;
+            if (tL_messages_stickerSet2 != null && (arrayList3 = tL_messages_stickerSet2.documents) != null) {
+                int size3 = arrayList3.size();
+                int i6 = 0;
+                while (i6 < size3) {
+                    TLRPC.Document document4 = arrayList3.get(i6);
+                    i6++;
+                    TLRPC.Document document5 = document4;
+                    String str3 = str;
+                    if (document5 != null) {
+                        hashMap.put(Long.valueOf(document5.id), document5);
+                    }
+                    str = str3;
+                }
+            }
+            str2 = str;
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = this.E;
+            if (tL_messages_stickerSet3 != null && (arrayList = tL_messages_stickerSet3.packs) != null) {
+                int size4 = arrayList.size();
+                int i7 = 0;
+                while (i7 < size4) {
+                    TLRPC.TL_stickerPack tL_stickerPack = arrayList.get(i7);
+                    i7++;
+                    TLRPC.TL_stickerPack tL_stickerPack2 = tL_stickerPack;
+                    if (tL_stickerPack2 != null) {
+                        j = 0;
+                        String str4 = tL_stickerPack2.emoticon;
+                        if (str4 != null && str4.replace("️", "").equals("❄") && (arrayList2 = tL_stickerPack2.documents) != null && !arrayList2.isEmpty()) {
+                            j2 = tL_stickerPack2.documents.get(0).longValue();
+                            break;
+                        }
+                    }
+                }
+            }
+            j = 0;
+            j2 = 0;
+            int i8 = 0;
+            while (i8 < 21) {
+                long j3 = (i8 == 4 && j2 != j && hashMap.containsKey(Long.valueOf(j2))) ? j2 : L[i8];
+                TLRPC.Document document6 = (TLRPC.Document) hashMap.get(Long.valueOf(j3));
+                if (document6 == null) {
+                    document6 = jm.e(i3, j3);
+                }
+                if (document6 != null) {
+                    arrayList10.add(document6);
+                    hashSet.add(Long.valueOf(document6.id));
+                } else if (this.H.add(Long.valueOf(j3))) {
+                    jm.g(i3).b(j3, new a97(this, (byte) 1));
+                }
+                i8++;
+            }
+        } else {
+            for (int i9 = 0; i9 < 21; i9++) {
+                arrayList10.add(new TLRPC.TL_documentEmpty());
+            }
+            str2 = "application/x-tgsticker";
+        }
+        if (!arrayList10.isEmpty()) {
+            arrayList6.add(new c69(0, fg6.M0(2131746172, null), arrayList10));
+        }
+        ArrayList arrayList11 = new ArrayList();
+        HashSet hashSet2 = new HashSet();
+        int i10 = this.r * 3;
+        ArrayList a = a();
+        int i11 = 0;
+        while (i11 < a.size() && arrayList11.size() < i10) {
+            long longValue = ((Long) a.get(i11)).longValue();
+            int size5 = arrayList10.size();
+            int i12 = 0;
+            while (true) {
+                if (i12 >= size5) {
+                    arrayList4 = a;
+                    i2 = i11;
+                    document = null;
+                    break;
+                }
+                Object obj2 = arrayList10.get(i12);
+                i12++;
+                document = (TLRPC.Document) obj2;
+                arrayList4 = a;
+                i2 = i11;
+                if (document.id == longValue) {
+                    break;
+                }
+                a = arrayList4;
+                i11 = i2;
+            }
+            if (document == null) {
+                document = jm.e(i3, longValue);
+            }
+            if (document != null && str2.equals(document.mime_type) && hashSet2.add(Long.valueOf(document.id))) {
+                arrayList11.add(document);
+            }
+            i11 = i2 + 1;
+            a = arrayList4;
+        }
+        int i13 = 0;
+        while (true) {
+            ArrayList arrayList12 = yx3.i;
+            if (i13 >= arrayList12.size() || arrayList11.size() >= i10) {
+                break;
+            }
+            String str5 = (String) arrayList12.get(i13);
+            if (str5 != null && str5.startsWith("animated_")) {
+                try {
+                    TLRPC.Document e = jm.e(i3, Long.parseLong(str5.substring(9)));
+                    if ((e != null && str2.equals(e.mime_type)) && hashSet2.add(Long.valueOf(e.id))) {
+                        arrayList11.add(e);
+                    }
+                } catch (NumberFormatException unused) {
+                }
+            }
+            i13++;
+        }
+        if (arrayList11.isEmpty()) {
+            i = 1;
+        } else {
+            i = 1;
+            arrayList6.add(new c69(1, fg6.M0(2131746036, null), arrayList11));
+        }
+        arrayList6.addAll(arrayList7);
+        int size6 = arrayList6.size();
+        int i14 = 0;
+        int i15 = 0;
+        while (i14 < size6) {
+            c69 c69Var = arrayList6.get(i14);
+            i14++;
+            c69 c69Var2 = c69Var;
+            c69Var2.d = i15;
+            i15 += c69Var2.c.size() + (c69Var2.b != null ? i : 0);
+        }
+        this.s = i15;
+        this.e.f();
+        e69 e69Var = this.h;
+        e69Var.setSections(arrayList6);
+        e69Var.a(f(c()), false);
+    }
+
+    public final int f(int i) {
+        ArrayList arrayList = this.n;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (((c69) arrayList.get(size)).d <= i) {
+                return size;
+            }
+        }
+        return 0;
+    }
+
+    public a69 getGrid() {
+        return this.c;
+    }
+
+    public e69 getTabs() {
+        return this.h;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int i = this.a;
+        yt7.f(i).b(this, yt7.z0);
+        yt7.f(i).b(this, yt7.D0);
+        e();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = this.a;
+        yt7.f(i).n(this, yt7.z0);
+        yt7.f(i).n(this, yt7.D0);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a69 a69Var = this.c;
+        int max = Math.max(5, ((i - a69Var.getPaddingLeft()) - a69Var.getPaddingRight()) / ul.M(46.0f));
+        if (max != this.r) {
+            this.r = max;
+            this.d.x1(max);
+            post(new v59(this));
         }
     }
 
-    public final /* synthetic */ Consumer andThen(Consumer consumer) {
-        return Consumer$-CC.$default$andThen(this, consumer);
+    public void setHeaderColor(int i) {
+        if (this.y == i) {
+            return;
+        }
+        this.y = i;
+        int i2 = 0;
+        while (true) {
+            a69 a69Var = this.c;
+            if (i2 >= a69Var.getChildCount()) {
+                return;
+            }
+            View childAt = a69Var.getChildAt(i2);
+            if (childAt instanceof b69) {
+                ((b69) childAt).a.setTextColor(i);
+            }
+            i2++;
+        }
     }
 }

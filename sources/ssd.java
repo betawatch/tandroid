@@ -1,16 +1,39 @@
 // default package
 
-/* loaded from: classes.dex */
-public abstract class ssd {
-    public static final jsd a = new jsd();
-    public static final jsd b;
+import java.io.Serializable;
+import java.util.Comparator;
 
-    static {
-        jsd jsdVar = null;
-        try {
-            jsdVar = (jsd) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class ssd extends oyd implements Serializable {
+    public final Comparator a;
+
+    public ssd(Comparator comparator) {
+        comparator.getClass();
+        this.a = comparator;
+    }
+
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
+    }
+
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        b = jsdVar;
+        if (obj instanceof ssd) {
+            return this.a.equals(((ssd) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

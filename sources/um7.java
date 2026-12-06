@@ -1,98 +1,48 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class um7 implements pk7 {
+    public final long a;
+    public final long b;
+    public final long c;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class um7 extends Drawable {
-    public tm7 a;
-    public final Paint b;
-    public int c;
-    public int d;
-    public final long e;
-    public int f;
-
-    public um7() {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = rt7.d4;
-        this.d = rt7.d4;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(pl.M(1.0f));
-        this.e = System.currentTimeMillis();
+    public um7(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
     }
 
-    public final void a(int i) {
-        if (i != this.f) {
-            int alpha = Color.alpha(i);
-            this.d = alpha;
-            this.b.setColor(mo2.o(i, (int) ((alpha / 255.0f) * this.c)));
+    @Override // pk7
+    public final or4 a() {
+        return null;
+    }
+
+    @Override // pk7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.f = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int min = Math.min(bounds.width(), bounds.height());
-        float centerX = bounds.centerX();
-        float centerY = bounds.centerY();
-        float M = (min >> 1) - pl.M(0.5f);
-        Paint paint = this.b;
-        canvas.drawCircle(centerX, centerY, M, paint);
-        long currentTimeMillis = System.currentTimeMillis();
-        canvas.save();
-        long j = this.e;
-        canvas.rotate((((currentTimeMillis - j) % 1500.0f) * 360.0f) / 1500.0f, bounds.centerX(), bounds.centerY());
-        canvas.drawLine(bounds.centerX(), bounds.centerY(), bounds.centerX(), bounds.centerY() - pl.M(3.0f), paint);
-        canvas.restore();
-        canvas.save();
-        canvas.rotate((((currentTimeMillis - j) % 4500.0f) * 360.0f) / 4500.0f, bounds.centerX(), bounds.centerY());
-        canvas.drawLine(bounds.centerX(), bounds.centerY(), pl.M(2.3f) + bounds.centerX(), bounds.centerY(), paint);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final Drawable.ConstantState getConstantState() {
-        tm7 tm7Var = this.a;
-        if (tm7Var != null) {
-            return tm7Var;
+        if (!(obj instanceof um7)) {
+            return false;
         }
-        tm7 tm7Var2 = new tm7();
-        this.a = tm7Var2;
-        return tm7Var2;
+        um7 um7Var = (um7) obj;
+        return this.a == um7Var.a && this.b == um7Var.b && this.c == um7Var.c;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return pl.M(12.0f);
+    public final int hashCode() {
+        return l1f.b(this.c) + ((l1f.b(this.b) + ((l1f.b(this.a) + 527) * 31)) * 31);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return pl.M(12.0f);
+    public final String toString() {
+        return "Mp4Timestamp: creation time=" + this.a + ", modification time=" + this.b + ", timescale=" + this.c;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            this.b.setAlpha((int) ((this.d / 255.0f) * i));
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // pk7
+    public final void b(zx6 zx6Var) {
     }
 }

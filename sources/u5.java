@@ -3,11 +3,12 @@
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Rect;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class u5 extends r6 {
+public final class u5 extends s6 {
     public final /* synthetic */ a h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -18,36 +19,15 @@ public final class u5 extends r6 {
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
         a aVar = this.h;
         Paint paint = aVar.N0;
+        Rect rect = aVar.O0;
         if (aVar.M0 && this.a && aVar.x != 0) {
-            aVar.O0.set(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            rect.set(0, 0, getMeasuredWidth(), getMeasuredHeight());
             paint.setColor(aVar.x);
-            canvas2 = canvas;
-            aVar.L0.I(canvas2, 0.0f, aVar.O0, paint, true);
-        } else {
-            canvas2 = canvas;
+            aVar.L0.h(canvas, 0.0f, rect, paint);
         }
-        super.dispatchDraw(canvas2);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        bua buaVar = this.h.L0;
-        if (buaVar != null) {
-            buaVar.R.add(this);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        bua buaVar = this.h.L0;
-        if (buaVar != null) {
-            buaVar.R.remove(this);
-        }
+        super.dispatchDraw(canvas);
     }
 
     @Override // android.view.View

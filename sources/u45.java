@@ -1,11 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class u45 extends Exception {
-    public final int a;
+import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.LatLngBounds;
 
-    public u45(int i) {
-        this.a = i;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class u45 implements do5 {
+    public LatLngBounds a;
+
+    public final jo5 a() {
+        LatLngBounds latLngBounds = this.a;
+        LatLng latLng = latLngBounds.a;
+        double d = latLng.a;
+        LatLng latLng2 = latLngBounds.b;
+        double d2 = (d + latLng2.a) / 2.0d;
+        double d3 = latLng2.b;
+        double d4 = latLng.b;
+        if (d4 > d3) {
+            d3 += 360.0d;
+        }
+        LatLng latLng3 = new LatLng(d2, (d3 + d4) / 2.0d);
+        return new jo5(latLng3.a, latLng3.b);
     }
 }

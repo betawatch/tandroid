@@ -1,43 +1,37 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class goa implements xla {
-    public final /* synthetic */ bqa a;
+public final class goa extends cma {
+    public final /* synthetic */ oqa m0;
 
-    public goa(bqa bqaVar) {
-        this.a = bqaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public goa(oqa oqaVar, Context context, nvb nvbVar) {
+        super(0, nvbVar, context);
+        this.m0 = oqaVar;
     }
 
-    @Override // xla
-    public final void a(TLRPC.WebPage webPage, e97 e97Var) {
-        bqa bqaVar = this.a;
-        nx3.D0(bqaVar.y1, e97Var, bqaVar.u1, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
-    }
-
-    @Override // xla
-    public final boolean b() {
-        return !this.a.F1;
-    }
-
-    @Override // xla
-    public final void c(String str, boolean z) {
-        bqa bqaVar = this.a;
-        e eVar = bqaVar.y1;
-        if (!z) {
-            bqaVar.c1(str);
-            return;
+    @Override // cma
+    public final boolean d(k97 k97Var) {
+        long playlistTopicId;
+        oqa oqaVar = this.m0;
+        dqa[] dqaVarArr = oqaVar.w1;
+        if (k97.R4(k97Var.k) || k97Var.h4()) {
+            boolean V = MediaController.z().V(k97Var);
+            MediaController.z().u0(V ? dqaVarArr[4].a : null, false);
+            return V;
         }
-        ly0 i = xq8.i(eVar.getParentActivity(), false, 1, null);
-        i.O = str;
-        i.P = false;
-        CharSequence[] charSequenceArr = {ag6.M0(2131747491, "Open"), ag6.M0(2131751724, "Copy")};
-        wh whVar = new wh((Object) this, (Object) str, (byte) 13);
-        i.L = charSequenceArr;
-        i.K = whVar;
-        eVar.showDialog(i);
+        if (!k97Var.J3()) {
+            return false;
+        }
+        MediaController z = MediaController.z();
+        ArrayList arrayList = dqaVarArr[4].a;
+        long j = oqaVar.f1;
+        playlistTopicId = oqaVar.getPlaylistTopicId();
+        return z.q0(arrayList, k97Var, j, true, null, playlistTopicId);
     }
 }

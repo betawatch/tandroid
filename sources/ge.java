@@ -1,78 +1,50 @@
 // default package
 
-import j$.time.LocalDate;
-import j$.time.ZoneOffset;
+import android.os.Bundle;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ge implements lw7, ed9, kc6, kv2 {
+public final /* synthetic */ class ge implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+    public final /* synthetic */ TLRPC.User b;
+    public final /* synthetic */ e c;
+    public final /* synthetic */ AlertDialog$Builder d;
 
-    public /* synthetic */ ge(int i, byte b) {
+    public /* synthetic */ ge(TLRPC.User user, e eVar, AlertDialog$Builder alertDialog$Builder, byte b) {
         this.a = b;
-        this.b = i;
+        this.b = user;
+        this.c = eVar;
+        this.d = alertDialog$Builder;
     }
 
-    @Override // kv2
-    public final void accept(Object obj) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        int i = this.b;
-        bn8 bn8Var = (bn8) obj;
-        switch (b) {
-            case 6:
-                bn8Var.e0(i);
-                break;
-            case 7:
-                bn8Var.K(i);
-                break;
-            case 8:
-                bn8Var.n0(i);
-                break;
-            default:
-                bn8Var.I0(i);
-                break;
-        }
-    }
-
-    @Override // lw7
-    public final String c(int i) {
-        byte b = this.a;
-        int i2 = this.b;
+        AlertDialog$Builder alertDialog$Builder = this.d;
+        e eVar = this.c;
+        TLRPC.User user = this.b;
         switch (b) {
             case 0:
-                return i == i2 ? "—" : String.format("%02d", Integer.valueOf(i));
-            default:
-                if (i == 0) {
-                    return ag6.M0(2131748274, null);
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", user.id);
+                if (eVar.getMessagesController().C(bundle, eVar, null, null)) {
+                    eVar.presentFragment(new ProfileActivity(bundle, null));
                 }
-                LocalDate plusDays = LocalDate.now().plusDays(i);
-                int year = plusDays.getYear();
-                long epochMilli = plusDays.atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli();
-                if (year != i2) {
-                    return ag6.D0().x0().format(epochMilli);
-                }
-                return ag6.D0().z0().format(epochMilli) + ", " + ag6.D0().v0().format(epochMilli);
-        }
-    }
-
-    @Override // kc6
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        int i = this.b;
-        om8 om8Var = (om8) obj;
-        switch (b) {
-            case 3:
-                om8Var.g(i);
+                alertDialog$Builder.a.J0.run();
                 break;
             default:
-                om8Var.e(i);
+                Bundle bundle2 = new Bundle();
+                bundle2.putLong("user_id", user.id);
+                if (eVar.getMessagesController().C(bundle2, eVar, null, null)) {
+                    eVar.presentFragment(new ProfileActivity(bundle2, null));
+                }
+                alertDialog$Builder.a.J0.run();
                 break;
         }
-    }
-
-    @Override // ed9
-    public final int run() {
-        return this.b;
     }
 }

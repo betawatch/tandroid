@@ -1,22 +1,27 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import android.content.Context;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public abstract class j9b extends Drawable {
-    public final void a() {
-        yi2 d = yi2.d();
-        yi2.c();
-        d.d.add(this);
+public final class j9b extends v8b {
+    public dq1 E;
+    public final int w;
+    public final int x;
+    public int y;
+
+    public j9b(Context context, int i, int i2, rg0 rg0Var, int i3) {
+        super(context, i2, rg0Var, null);
+        this.w = i;
+        this.x = i3;
     }
 
-    public abstract void c(boolean z);
-
-    public abstract void d();
-
-    public abstract void e();
-
-    public void b(int i) {
+    @Override // v8b
+    public final void b(x8b x8bVar) {
+        int i;
+        if (x8bVar == null || (i = this.y) < 0) {
+            return;
+        }
+        x8bVar.a(this.w, this.x, i, this.E);
     }
 }

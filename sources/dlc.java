@@ -1,48 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import org.telegram.tgnet.OutputSerializedData;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class dlc extends clc {
-    public z78[] a;
-    public String b;
-    public int c;
+public final /* synthetic */ class dlc implements mkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ OutputSerializedData b;
 
-    public dlc(dlc dlcVar) {
-        this.a = null;
-        this.c = 0;
-        this.b = dlcVar.b;
-        this.a = y3f.e(dlcVar.a);
+    public /* synthetic */ dlc(OutputSerializedData outputSerializedData, byte b) {
+        this.a = b;
+        this.b = outputSerializedData;
     }
 
-    public z78[] getPathData() {
-        return this.a;
-    }
-
-    public String getPathName() {
-        return this.b;
-    }
-
-    public void setPathData(z78[] z78VarArr) {
-        if (!y3f.a(this.a, z78VarArr)) {
-            this.a = y3f.e(z78VarArr);
-            return;
+    @Override // mkc
+    public final void a(Object obj) {
+        byte b = this.a;
+        OutputSerializedData outputSerializedData = this.b;
+        switch (b) {
+            case 0:
+                outputSerializedData.writeInt64(((Long) obj).longValue());
+                break;
+            case 1:
+                outputSerializedData.writeInt32(((Integer) obj).intValue());
+                break;
+            case 2:
+                outputSerializedData.writeByteArray((byte[]) obj);
+                break;
+            default:
+                outputSerializedData.writeString((String) obj);
+                break;
         }
-        z78[] z78VarArr2 = this.a;
-        for (int i = 0; i < z78VarArr.length; i++) {
-            z78VarArr2[i].a = z78VarArr[i].a;
-            int i2 = 0;
-            while (true) {
-                float[] fArr = z78VarArr[i].b;
-                if (i2 < fArr.length) {
-                    z78VarArr2[i].b[i2] = fArr[i2];
-                    i2++;
-                }
-            }
-        }
-    }
-
-    public dlc() {
-        this.a = null;
-        this.c = 0;
     }
 }

@@ -1,77 +1,39 @@
 // default package
 
 import android.view.View;
-import android.view.Window;
-import org.telegram.tgnet.TLObject;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public class uad extends rbf {
-    public final Window a;
-    public final vp8 b;
+public class uad extends tad {
+    public static final zad r;
 
-    public uad(Window window, vp8 vp8Var) {
-        this.a = window;
-        this.b = vp8Var;
+    static {
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        r = zad.h(null, windowInsets);
     }
 
-    @Override // rbf
-    public final void a() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i == 1) {
-                    f(4);
-                } else if (i == 2) {
-                    f(2);
-                } else if (i == 8) {
-                    ((mc9) this.b.b).l();
-                }
-            }
-        }
+    public uad(zad zadVar, WindowInsets windowInsets) {
+        super(zadVar, windowInsets);
     }
 
-    @Override // rbf
-    public final void c(boolean z) {
-        if (!z) {
-            g(TLObject.FLAG_13);
-            return;
-        }
-        Window window = this.a;
-        window.clearFlags(67108864);
-        window.addFlags(TLObject.FLAG_31);
-        f(TLObject.FLAG_13);
+    @Override // qad, wad
+    public uu5 f(int i) {
+        return uu5.c(this.c.getInsets(xad.a(i)));
     }
 
-    @Override // rbf
-    public final void d() {
-        this.a.getDecorView().setTag(356039078, 2);
-        g(2048);
-        f(TLObject.FLAG_12);
+    @Override // qad, wad
+    public uu5 g(int i) {
+        return uu5.c(this.c.getInsetsIgnoringVisibility(xad.a(i)));
     }
 
-    @Override // rbf
-    public final void e() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i == 1) {
-                    g(4);
-                    this.a.clearFlags(1024);
-                } else if (i == 2) {
-                    g(2);
-                } else if (i == 8) {
-                    ((mc9) this.b.b).p();
-                }
-            }
-        }
+    @Override // qad, wad
+    public boolean p(int i) {
+        return this.c.isVisible(xad.a(i));
     }
 
-    public final void f(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void g(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
+    @Override // qad, wad
+    public final void d(View view) {
     }
 }

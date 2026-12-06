@@ -1,108 +1,93 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class r6b extends dqc {
-    public final Context a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final hvb e;
-    public final long f;
-    public wd9 g;
-    public n25 h;
-    public final ArrayList i = new ArrayList();
+public final class r6b extends rz0 implements ut7 {
+    public final FrameLayout O1;
+    public hhc P1;
+    public boolean Q1;
 
-    public r6b(Context context, int i, boolean z, long j, int i2, hvb hvbVar) {
-        this.a = context;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.e = hvbVar;
-        this.f = j;
-        i();
-    }
-
-    @Override // dqc
-    public final void b(View view, int i, int i2) {
-        wd9 wd9Var = this.g;
-        if (wd9Var != null) {
-            wd9Var.K(view);
+    public r6b(Context context, nvb nvbVar) {
+        super(context, null, false, false, nvbVar);
+        ce9 ce9Var = this.j1;
+        int i = this.s0;
+        ce9Var.setPadding(i, 0, i, 0);
+        this.j1.setOnItemClickListener(new ua9(this, (byte) 14));
+        ee3 ee3Var = new ee3();
+        ee3Var.m = false;
+        ee3Var.C = false;
+        ee3Var.o(n63.h);
+        ee3Var.n(350L);
+        this.j1.setItemAnimator(ee3Var);
+        int i2 = svb.d6;
+        p0(i2);
+        H(i2);
+        this.k1.setTitle(fg6.M0(2131744750, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.O1 = frameLayout;
+        db6 db6Var = new db6(context, nvbVar);
+        frameLayout.setPadding(0, ul.M(11.0f), 0, ul.M(11.0f));
+        db6Var.setTextSize(1, 12.0f);
+        qwb.X(db6Var, svb.B6, nvbVar);
+        qwb.G(db6Var, svb.Xc, nvbVar);
+        db6Var.setText(ul.P2(fg6.M0(2131744566, null), -1, 0, new kna((Object) this, (byte) 24), null));
+        db6Var.setGravity(17);
+        db6Var.setMaxWidth(uk5.a(db6Var.getText(), db6Var.getPaint()));
+        frameLayout.addView(db6Var, n0f.e(-2, -1, 17));
+        qwb.h(svb.h5, nvbVar, frameLayout);
+        this.b.addView(new xm4(getContext()), n0f.c(-1.0f, -1));
+        hhc hhcVar = this.P1;
+        if (hhcVar != null) {
+            hhcVar.O(false);
         }
     }
 
-    @Override // dqc
-    public final View d(int i) {
-        q6b q6bVar = new q6b(this.a, this.c, this.f, i, this.b, this.d, this.e);
-        if (this.g != null) {
-            q6bVar.setClipChildren(false);
-            q6bVar.setClipToPadding(false);
-            fhc fhcVar = q6bVar.a;
-            fhcVar.setClipToPadding(false);
-            fhcVar.y1(pl.M(12.0f), pl.M(16.0f), false);
-            fhcVar.g3.r = false;
-            fhcVar.setCaptureSectionsDecoratorAllowed(true);
-            fhcVar.setOverScrollMode(0);
-            n25 n25Var = this.h;
-            if (n25Var != null) {
-                n25Var.b(fhcVar);
+    @Override // rz0
+    public final be9 B0(ce9 ce9Var) {
+        hhc hhcVar = new hhc(this.j1, getContext(), this.a, 0, true, new hp8(this, (byte) 29), this.H0);
+        this.P1 = hhcVar;
+        hhcVar.r = false;
+        return hhcVar;
+    }
+
+    @Override // qy0
+    public final void E() {
+        super.E();
+        yt7.f(this.a).n(this, yt7.y3);
+        yt7.f(this.a).n(this, yt7.B3);
+    }
+
+    @Override // rz0
+    public final CharSequence E0() {
+        return fg6.M0(2131744750, null);
+    }
+
+    @Override // ut7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        hhc hhcVar;
+        if ((i == yt7.y3 || i == yt7.B3) && (hhcVar = this.P1) != null) {
+            hhcVar.O(true);
+        }
+    }
+
+    @Override // qy0, android.app.Dialog
+    public final void show() {
+        ts1 ts1Var;
+        long j = x4b.v(this.a, false).m().amount;
+        e Q = LaunchActivity.Q();
+        if (Q instanceof gw1) {
+            gw1 gw1Var = (gw1) Q;
+            if (gw1Var.X7() && (ts1Var = gw1Var.a0) != null) {
+                ts1Var.V();
             }
         }
-        return q6bVar;
-    }
-
-    @Override // dqc
-    public final int e() {
-        return this.i.size();
-    }
-
-    @Override // dqc
-    public final CharSequence g(int i) {
-        int h = h(i);
-        return h != 0 ? h != 1 ? h != 2 ? "" : ag6.M0(2131744516, null) : ag6.M0(2131744517, null) : ag6.M0(2131744518, null);
-    }
-
-    @Override // dqc
-    public final int h(int i) {
-        if (i < 0) {
-            return 0;
-        }
-        ArrayList arrayList = this.i;
-        if (i < arrayList.size()) {
-            return ((rfc) arrayList.get(i)).A;
-        }
-        return 0;
-    }
-
-    public final void i() {
-        ArrayList arrayList = this.i;
-        arrayList.clear();
-        long j = this.f;
-        int i = this.b;
-        if (j == 0) {
-            o4b v = o4b.v(i, this.c);
-            arrayList.add(rfc.E(0));
-            if (v.K(1)) {
-                arrayList.add(rfc.E(1));
-            }
-            if (v.K(2)) {
-                arrayList.add(rfc.E(2));
-                return;
-            }
-            return;
-        }
-        ju0 g = ju0.g(i);
-        arrayList.add(rfc.E(0));
-        if (!g.k(j).a[1].isEmpty()) {
-            arrayList.add(rfc.E(1));
-        }
-        if (g.k(j).a[2].isEmpty()) {
-            return;
-        }
-        arrayList.add(rfc.E(2));
+        super.show();
+        yt7.f(this.a).b(this, yt7.y3);
+        yt7.f(this.a).b(this, yt7.B3);
     }
 }

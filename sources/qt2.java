@@ -1,63 +1,32 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.voip.ConferenceCall;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class qt2 extends ut2 {
-    public final boolean d;
-    public final int e;
-    public volatile boolean f;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class qt2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ConferenceCall b;
 
-    public qt2(int i, String str, boolean z) {
-        super(str);
-        this.d = z;
-        this.e = i;
-        this.f = z;
+    public /* synthetic */ qt2(ConferenceCall conferenceCall, byte b) {
+        this.a = b;
+        this.b = conferenceCall;
     }
 
-    @Override // ut2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        boolean z;
-        if (!(jSONValue instanceof TLRPC.TL_jsonBool) || (z = ((TLRPC.TL_jsonBool) jSONValue).value) == this.f) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
+            case 0:
+                conferenceCall.lambda$checkParticipants$1();
+                break;
+            case 1:
+                conferenceCall.lambda$checkEmojiHash$0();
+                break;
+            default:
+                conferenceCall.poll();
+                break;
         }
-        this.f = z;
-        editor.putBoolean(e(), z);
-        return true;
-    }
-
-    @Override // ut2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e != 2) {
-            return false;
-        }
-        boolean z = this.f;
-        boolean z2 = this.d;
-        if (z == z2) {
-            return false;
-        }
-        this.f = z2;
-        editor.remove(e());
-        return true;
-    }
-
-    @Override // ut2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            this.f = sharedPreferences.getBoolean(e(), this.d);
-        } catch (ClassCastException e) {
-            ef4.g(e, true);
-            this.f = this.d;
-        }
-    }
-
-    public final boolean f() {
-        return this.f;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.f;
     }
 }

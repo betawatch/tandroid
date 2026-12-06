@@ -10,17 +10,17 @@ import android.os.SystemClock;
 import android.util.Log;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public class FirebaseInitProvider extends ContentProvider {
-    public static final lb0 a = new lb0(System.currentTimeMillis(), SystemClock.elapsedRealtime(), SystemClock.uptimeMillis());
+    public static final qb0 a = new qb0(System.currentTimeMillis(), SystemClock.elapsedRealtime(), SystemClock.uptimeMillis());
     public static final AtomicBoolean b = new AtomicBoolean(false);
 
     @Override // android.content.ContentProvider
     public final void attachInfo(Context context, ProviderInfo providerInfo) {
-        n4f.i(providerInfo, "FirebaseInitProvider ProviderInfo cannot be null.");
+        r4f.i(providerInfo, "FirebaseInitProvider ProviderInfo cannot be null.");
         if ("com.google.firebase.firebaseinitprovider".equals(providerInfo.authority)) {
-            xob.c("Incorrect provider authority in manifest. Most likely due to a missing applicationId variable in application's build.gradle.");
+            fpb.c("Incorrect provider authority in manifest. Most likely due to a missing applicationId variable in application's build.gradle.");
         } else {
             super.attachInfo(context, providerInfo);
         }
@@ -46,7 +46,7 @@ public class FirebaseInitProvider extends ContentProvider {
         AtomicBoolean atomicBoolean = b;
         try {
             atomicBoolean.set(true);
-            if (ml4.f(getContext()) == null) {
+            if (ol4.f(getContext()) == null) {
                 Log.i("FirebaseInitProvider", "FirebaseApp initialization unsuccessful");
             } else {
                 Log.i("FirebaseInitProvider", "FirebaseApp initialization successful");

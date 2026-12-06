@@ -1,32 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class it7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rt7 b;
+public final class it7 extends bc9 {
+    public static final it7 c;
 
-    public /* synthetic */ it7(rt7 rt7Var, byte b) {
-        this.a = b;
-        this.b = rt7Var;
+    static {
+        it7 it7Var = new it7();
+        c = it7Var;
+        it7Var.setStackTrace(bc9.b);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        rt7 rt7Var = this.b;
-        switch (b) {
-            case 0:
-            case 2:
-                rt7Var.c();
-                break;
-            case 1:
-                rt7Var.getClass();
-                rt7Var.i = new it7(rt7Var, (byte) 2);
-                break;
-            default:
-                rt7Var.o();
-                break;
-        }
+    public static it7 a() {
+        return bc9.a ? new it7() : c;
     }
 }

@@ -1,100 +1,72 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class tt9 extends j9b {
-    public float d;
-    public final Paint f;
-    public boolean a = false;
-    public long b = 0;
-    public boolean c = false;
-    public int e = 1;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class tt9 implements Iterator {
+    public byte a;
+    public Object b;
+    public int c;
+    public int d;
+    public final /* synthetic */ ut9 e;
 
-    public tt9(boolean z) {
-        if (z) {
-            this.f = new Paint(1);
+    public tt9(ut9 ut9Var) {
+        this.e = ut9Var;
+        this.c = ut9Var.d;
+        this.d = ut9Var.c;
+    }
+
+    public final boolean a() {
+        this.a = (byte) 3;
+        int i = this.c;
+        if (i == 0) {
+            this.a = (byte) 2;
+            return false;
         }
+        ut9 ut9Var = this.e;
+        Object[] objArr = ut9Var.a;
+        int i2 = this.d;
+        this.b = objArr[i2];
+        this.a = (byte) 1;
+        this.d = (i2 + 1) % ut9Var.b;
+        this.c = i - 1;
+        return true;
     }
 
-    @Override // j9b
-    public final void b(int i) {
-        Paint paint = this.f;
-        if (paint != null) {
-            paint.setColor(i);
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        byte b = this.a;
+        if (b == 0) {
+            return a();
         }
-    }
-
-    @Override // j9b
-    public final void c(boolean z) {
-        this.a = z;
-    }
-
-    @Override // j9b
-    public final void d() {
-        this.b = System.currentTimeMillis();
-        this.c = true;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Paint paint = this.f;
-        if (paint == null) {
-            paint = lvb.c2;
+        if (b == 1) {
+            return true;
         }
-        paint.setAlpha(((int) (this.d * 200.0f)) + 55);
-        canvas.drawCircle(pl.M(6.0f), pl.M(this.a ? 8.0f : 9.0f), pl.M(4.0f), paint);
-        if (this.c) {
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.b;
-            this.b = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
-            }
-            float f = this.d;
-            int i = this.e;
-            float f2 = ((i * j) / 400.0f) + f;
-            this.d = f2;
-            if (i > 0 && f2 >= 1.0f) {
-                this.e = -1;
-                this.d = 1.0f;
-            } else if (i < 0 && f2 <= 0.0f) {
-                this.e = 1;
-                this.d = 0.0f;
-            }
-            a();
+        if (b == 2) {
+            return false;
         }
+        eg6.i("hasNext called when the iterator is in the FAILED state.");
+        return false;
     }
 
-    @Override // j9b
-    public final void e() {
-        this.c = false;
+    @Override // java.util.Iterator
+    public final Object next() {
+        byte b = this.a;
+        if (b == 1) {
+            this.a = (byte) 0;
+            return this.b;
+        }
+        if (b == 2 || !a()) {
+            ka5.n();
+            return null;
+        }
+        this.a = (byte) 0;
+        return this.b;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return pl.M(10.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return pl.M(12.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

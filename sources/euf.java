@@ -1,14 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class euf {
-    /* JADX WARN: Multi-variable type inference failed */
-    public static /* synthetic */ void a(int i, int i2) {
-        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
+public final class euf {
+    public static final euf e = new euf(new int[0], new Object[0], false);
+    public final int[] a;
+    public final Object[] b;
+    public int c = -1;
+    public boolean d;
+
+    public euf(int[] iArr, Object[] objArr, boolean z) {
+        this.a = iArr;
+        this.b = objArr;
+        this.d = z;
     }
 
-    public static /* synthetic */ void b(long j) {
-        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || !(obj instanceof euf)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return 506991;
     }
 }

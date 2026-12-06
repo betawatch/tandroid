@@ -1,15 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class fu4 {
-    public final long a;
-    public final boolean b;
-    public final int c;
+    public int a;
+    public ks4 b;
+    public boolean c = false;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public l76 h;
+    public l76 i;
 
-    public fu4(int i, long j, boolean z) {
-        this.a = j;
-        this.b = z;
-        this.c = i;
+    public fu4(int i, ks4 ks4Var) {
+        this.a = i;
+        this.b = ks4Var;
+        l76 l76Var = l76.e;
+        this.h = l76Var;
+        this.i = l76Var;
+    }
+
+    public fu4(int i, ks4 ks4Var, int i2) {
+        this.a = i;
+        this.b = ks4Var;
+        l76 l76Var = l76.e;
+        this.h = l76Var;
+        this.i = l76Var;
     }
 }

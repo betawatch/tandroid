@@ -1,75 +1,53 @@
 // default package
 
-import android.os.CountDownTimer;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.Date;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class vb9 extends CountDownTimer {
-    public final /* synthetic */ ac9 a;
+public final class vb9 extends ub9 {
+    public final /* synthetic */ xb9 g0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vb9(ac9 ac9Var) {
-        super(Long.MAX_VALUE, 1000L);
-        this.a = ac9Var;
+    public vb9(xb9 xb9Var, ub9 ub9Var, TLRPC.ReactionCount reactionCount, boolean z) {
+        super(ub9Var, xb9Var.l, xb9Var.w, reactionCount, z, xb9Var.y);
+        this.g0 = xb9Var;
     }
 
-    @Override // android.os.CountDownTimer
-    public final void onTick(long j) {
-        ac9 ac9Var = this.a;
-        td9 td9Var = ac9Var.j1;
-        ArrayList arrayList = ac9Var.P1;
-        ArrayList arrayList2 = new ArrayList(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            TL_stories.TL_myBoost tL_myBoost = (TL_stories.TL_myBoost) obj;
-            if (tL_myBoost.cooldown_until_date > 0) {
-                arrayList2.add(tL_myBoost);
-            }
-            if (tL_myBoost.cooldown_until_date * 1000 < System.currentTimeMillis()) {
-                tL_myBoost.cooldown_until_date = 0;
-            }
-        }
-        if (arrayList2.isEmpty()) {
-            return;
-        }
-        for (int i2 = 0; i2 < td9Var.getChildCount(); i2++) {
-            View childAt = td9Var.getChildAt(i2);
-            if (childAt instanceof w9a) {
-                w9a w9aVar = (w9a) childAt;
-                if (arrayList2.contains(w9aVar.getBoost())) {
-                    gta gtaVar = w9aVar.e;
-                    dg0 dg0Var = w9aVar.d;
-                    int i3 = w9aVar.K.cooldown_until_date;
-                    if (i3 > 0) {
-                        w9aVar.setSubtitle(ag6.a0(null, null, 2131753579, w9a.f((i3 * 1000) - System.currentTimeMillis())));
-                        dg0Var.setAlpha(0.65f);
-                        gtaVar.setAlpha(0.65f);
-                        w9aVar.i(false, 0.3f);
-                    } else {
-                        w9aVar.setSubtitle(ag6.a0(null, null, 2131753646, ag6.D0().n0().format(new Date(w9aVar.K.expires * 1000))));
-                        if (dg0Var.getAlpha() < 1.0f) {
-                            dg0Var.animate().alpha(1.0f).start();
-                            gtaVar.animate().alpha(1.0f).start();
-                            w9aVar.i(true, 1.0f);
-                        } else {
-                            dg0Var.setAlpha(1.0f);
-                            gtaVar.setAlpha(1.0f);
-                            w9aVar.i(false, 1.0f);
-                        }
-                    }
-                }
-            }
-        }
+    @Override // ub9
+    public final float j() {
+        return this.g0.a;
     }
 
-    @Override // android.os.CountDownTimer
-    public final void onFinish() {
+    @Override // ub9
+    public final ImageReceiver k() {
+        return (ImageReceiver) this.g0.E.get(this.r);
+    }
+
+    @Override // ub9
+    public final boolean l() {
+        return this.g0.x.P3();
+    }
+
+    @Override // ub9
+    public final boolean m() {
+        xb9 xb9Var = this.g0;
+        int f1 = xb9Var.x.f1();
+        long d1 = xb9Var.x.d1();
+        sb9 sb9Var = sb9.B;
+        if (sb9Var == null) {
+            return false;
+        }
+        int i = sb9Var.a;
+        if (i != 2 && i != 0) {
+            return false;
+        }
+        long j = sb9Var.o;
+        return ((j != 0 && d1 == j) || f1 == sb9Var.n) && sb9Var.p.equals(this.r);
+    }
+
+    @Override // ub9
+    public final void n() {
+        this.g0.E.remove(this.r);
     }
 }

@@ -1,27 +1,13 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public interface fja {
+    Object a(bz2 bz2Var);
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class fja extends e {
-    @Override // org.telegram.ui.ActionBar.e
-    public final Context getContext() {
-        return pl.X(LaunchActivity.H1);
-    }
+    Boolean b();
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final int getCurrentAccount() {
-        return this.currentAccount;
-    }
+    ju3 c();
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final Activity getParentActivity() {
-        Activity X = pl.X(a.b);
-        return X == null ? LaunchActivity.H1 : X;
-    }
+    Double d();
 }

@@ -1,42 +1,110 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class sr3 implements k39 {
-    public static final Object c = new Object();
-    public volatile k39 a;
-    public volatile Object b;
+import android.graphics.Paint;
+import android.graphics.Path;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-    public static k39 a(k39 k39Var) {
-        if (k39Var instanceof sr3) {
-            return k39Var;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public abstract class sr3 {
+    public static xnb a(int i) {
+        try {
+            xnb xnbVar = new xnb();
+            qnb qnbVar = new qnb(256.0f, 256.0f, 204.8f);
+            xnbVar.a.add(qnbVar);
+            xnbVar.b.put(qnbVar, new Paint(1));
+            xnbVar.e = 512;
+            xnbVar.f = 512;
+            xnbVar.e(i, null, 0.65f, false);
+            return xnbVar;
+        } catch (Exception e) {
+            if4.g(e, true);
+            return null;
         }
-        sr3 sr3Var = new sr3();
-        sr3Var.b = c;
-        sr3Var.a = k39Var;
-        return sr3Var;
     }
 
-    @Override // l39
-    public final Object get() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 != obj3) {
-            return obj2;
+    public static xnb b(int i) {
+        Path path = new Path();
+        path.addRect(0.0f, 0.0f, 512.0f, 512.0f, Path.Direction.CW);
+        path.close();
+        xnb xnbVar = new xnb();
+        xnbVar.a.add(path);
+        xnbVar.b.put(path, new Paint(1));
+        xnbVar.e = 512;
+        xnbVar.f = 512;
+        xnbVar.e(i, null, 1.0f, false);
+        return xnbVar;
+    }
+
+    public static xnb c(float f, int i) {
+        xnb g = ynb.g(R.raw.map_placeholder, -65536);
+        if (g != null) {
+            g.e(i, null, f, false);
         }
-        synchronized (this) {
-            obj = this.b;
-            if (obj == obj3) {
-                obj = this.a.get();
-                Object obj4 = this.b;
-                if (obj4 != obj3 && obj4 != obj) {
-                    throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                }
-                this.b = obj;
-                this.a = null;
+        return g;
+    }
+
+    public static xnb d(ArrayList arrayList, int i, float f, boolean z) {
+        int size = arrayList.size();
+        int i2 = 512;
+        int i3 = 512;
+        TLRPC.TL_photoPathSize tL_photoPathSize = null;
+        for (int i4 = 0; i4 < size; i4++) {
+            TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) arrayList.get(i4);
+            if (photoSize instanceof TLRPC.TL_photoPathSize) {
+                tL_photoPathSize = (TLRPC.TL_photoPathSize) photoSize;
+            } else if ((photoSize instanceof TLRPC.TL_photoSize) && z) {
+                i2 = photoSize.w;
+                i3 = photoSize.h;
             }
         }
-        return obj;
+        if (tL_photoPathSize == null || i2 == 0 || i3 == 0) {
+            return null;
+        }
+        xnb i5 = ynb.i(i2, i3, tL_photoPathSize.svgPath);
+        if (i5 != null) {
+            i5.e(i, null, f, false);
+        }
+        return i5;
+    }
+
+    public static xnb e(TLRPC.Document document, int i, float f) {
+        return f(document, i, f, null);
+    }
+
+    public static xnb f(TLRPC.Document document, int i, float f, nvb nvbVar) {
+        int i2;
+        int i3;
+        if (document == null) {
+            return null;
+        }
+        int size = document.thumbs.size();
+        for (int i4 = 0; i4 < size; i4++) {
+            TLRPC.PhotoSize photoSize = document.thumbs.get(i4);
+            if (photoSize instanceof TLRPC.TL_photoPathSize) {
+                int size2 = document.attributes.size();
+                for (int i5 = 0; i5 < size2; i5++) {
+                    TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i5);
+                    if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                        i2 = documentAttribute.w;
+                        i3 = documentAttribute.h;
+                        break;
+                    }
+                }
+                i2 = 512;
+                i3 = 512;
+                if (i2 == 0 || i3 == 0) {
+                    return null;
+                }
+                xnb i6 = ynb.i((int) (i2 * 1.0f), (int) (i3 * 1.0f), ((TLRPC.TL_photoPathSize) photoSize).svgPath);
+                if (i6 != null) {
+                    i6.e(i, nvbVar, f, false);
+                }
+                return i6;
+            }
+        }
+        return null;
     }
 }

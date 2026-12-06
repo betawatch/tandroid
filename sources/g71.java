@@ -1,31 +1,28 @@
 // default package
 
-import org.telegram.messenger.Utilities;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class g71 extends ma {
+    public final y61 c;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class g71 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y71 b;
-    public final /* synthetic */ p c;
-    public final /* synthetic */ o71 d;
-
-    public /* synthetic */ g71(y71 y71Var, p pVar, o71 o71Var, byte b) {
-        this.a = b;
-        this.b = y71Var;
-        this.c = pVar;
-        this.d = o71Var;
+    public g71(int i, y61 y61Var) {
+        super(i, false);
+        this.c = y61Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                Utilities.e.b(new g71(this.b, this.c, this.d, (byte) 1));
-                break;
-            default:
-                this.b.g0(this.c, this.d);
-                break;
+    public final boolean equals(Object obj) {
+        y61 y61Var;
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || g71.class != obj.getClass()) {
+            return false;
+        }
+        g71 g71Var = (g71) obj;
+        if (this.a != g71Var.a) {
+            return false;
+        }
+        y61 y61Var2 = this.c;
+        return y61Var2 == null || (y61Var = g71Var.c) == null || y61Var2.a == y61Var.a;
     }
 }

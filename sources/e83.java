@@ -1,66 +1,27 @@
 // default package
 
-import java.io.IOException;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class e83 implements we6 {
-    public final /* synthetic */ h83 a;
+public final class e83 {
+    public final or4 a;
+    public final ys5 b;
+    public final q6a c;
+    public final String d;
+    public final ArrayList e;
+    public final ArrayList f;
+    public final ArrayList g;
+    public final ArrayList h;
 
-    public /* synthetic */ e83(h83 h83Var) {
-        this.a = h83Var;
-    }
-
-    public final void a() {
-        long j;
-        h83 h83Var = this.a;
-        synchronized (fqd.b) {
-            j = fqd.c ? fqd.d : -9223372036854775807L;
-        }
-        h83Var.N = j;
-        h83Var.z(true);
-    }
-
-    @Override // we6
-    public final xe6 d2(ze6 ze6Var, long j, long j2, IOException iOException, int i) {
-        q48 q48Var = (q48) ze6Var;
-        h83 h83Var = this.a;
-        xp xpVar = h83Var.r;
-        te6 te6Var = new te6(q48Var.a, q48Var.b, j);
-        h9b h9bVar = q48Var.d;
-        te6Var.d = h9bVar.c;
-        te6Var.e = h9bVar.d;
-        te6Var.f = j2;
-        te6Var.g = h9bVar.b;
-        xpVar.t(new ue6(te6Var), q48Var.c, iOException, true);
-        h83Var.n.getClass();
-        h83Var.y(iOException);
-        return z17.y;
-    }
-
-    @Override // we6
-    public final void f0(ze6 ze6Var, long j, long j2) {
-        q48 q48Var = (q48) ze6Var;
-        h83 h83Var = this.a;
-        te6 te6Var = new te6(q48Var.a, q48Var.b, j);
-        h9b h9bVar = q48Var.d;
-        te6Var.d = h9bVar.c;
-        te6Var.e = h9bVar.d;
-        te6Var.f = j2;
-        te6Var.g = h9bVar.b;
-        ue6 ue6Var = new ue6(te6Var);
-        h83Var.n.getClass();
-        h83Var.r.q(ue6Var, q48Var.c);
-        h83Var.N = ((Long) q48Var.f).longValue() - j;
-        h83Var.z(true);
-    }
-
-    @Override // we6
-    public final void v(ze6 ze6Var, long j, long j2, boolean z) {
-        this.a.x((q48) ze6Var, j, j2);
-    }
-
-    @Override // we6
-    public final void S0(ze6 ze6Var, long j, long j2, int i) {
+    public e83(or4 or4Var, ArrayList arrayList, q6a q6aVar, String str, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5) {
+        this.a = or4Var;
+        this.b = ys5.q(arrayList);
+        this.c = q6aVar;
+        this.d = str;
+        this.e = arrayList2;
+        this.f = arrayList3;
+        this.g = arrayList4;
+        this.h = arrayList5;
     }
 }

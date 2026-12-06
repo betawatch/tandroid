@@ -1,14 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public enum j2c extends f4c {
+public enum j2c extends m4c {
     public j2c() {
-        super("ScriptDataDoubleEscapeStart", 27);
+        super("ScriptDataEscapeStartDash", 20);
     }
 
-    @Override // f4c
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        f4c.a(p1cVar, jl1Var, f4c.S, f4c.L);
+    @Override // m4c
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        if (!pl1Var.m('-')) {
+            w1cVar.c = m4c.f;
+        } else {
+            w1cVar.f('-');
+            w1cVar.a(m4c.N);
+        }
     }
 }

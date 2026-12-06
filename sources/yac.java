@@ -1,80 +1,106 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.net.Uri;
+import android.util.Log;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URI;
+import org.json.JSONArray;
+import org.json.JSONTokener;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class yac extends vn {
-    public final Paint s;
-    public final va6 w;
-    public final /* synthetic */ abc x;
+public final class yac extends Thread {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ fkc d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yac(abc abcVar, Context context) {
-        super(context, false, false, false);
-        this.x = abcVar;
-        this.s = new Paint(1);
-        this.w = new va6();
+    public yac(String str, String str2, String str3, fkc fkcVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = fkcVar;
     }
 
-    @Override // vn, android.view.View
-    public final void onDraw(Canvas canvas) {
-        RectF rectF;
-        if (ag6.a0) {
-            rectF = pl.P;
-            rectF.set(getWidth() - d(), (getHeight() - pl.M(18.0f)) / 2.0f, getWidth(), (pl.M(18.0f) + getHeight()) / 2.0f);
-        } else {
-            rectF = pl.P;
-            rectF.set(0.0f, (getHeight() - pl.M(18.0f)) / 2.0f, d(), (pl.M(18.0f) + getHeight()) / 2.0f);
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        HttpURLConnection httpURLConnection;
+        String str;
+        fkc fkcVar = this.d;
+        String str2 = this.c;
+        boolean z = false;
+        try {
+            httpURLConnection = (HttpURLConnection) new URI(("https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + Uri.encode(this.a) + "&tl=" + Uri.encode(this.b) + "&dt=t&ie=UTF-8&oe=UTF-8&otf=1&ssel=0&tsel=0&kc=7&dt=at&dt=bd&dt=ex&dt=ld&dt=md&dt=qca&dt=rw&dt=rm&dt=ss&q=") + str2).toURL().openConnection();
+        } catch (Exception e) {
+            e = e;
+            httpURLConnection = null;
         }
-        dbc dbcVar = this.x.n;
-        int i = lvb.Gj;
-        String[] strArr = dbc.N1;
-        int p1 = lvb.p1(0.1175f, lvb.v0(i, dbcVar.H0));
-        Paint paint = this.s;
-        paint.setColor(p1);
-        canvas.drawRoundRect(rectF, pl.M(4.0f), pl.M(4.0f), paint);
-        if (this.w.g(canvas)) {
-            invalidate();
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        RectF rectF;
-        dbc dbcVar = this.x.n;
-        int action = motionEvent.getAction();
-        va6 va6Var = this.w;
-        if (action != 0) {
-            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                if (motionEvent.getAction() == 1) {
-                    performClick();
+        try {
+            httpURLConnection.setRequestMethod("GET");
+            httpURLConnection.setRequestProperty("User-Agent", jbc.N1[(int) Math.round(Math.random() * 5.0d)]);
+            httpURLConnection.setRequestProperty("Content-Type", "application/json");
+            StringBuilder sb = new StringBuilder();
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream(), sl1.a));
+            while (true) {
+                try {
+                    int read = bufferedReader.read();
+                    if (read == -1) {
+                        break;
+                    } else {
+                        sb.append((char) read);
+                    }
+                } finally {
                 }
-                va6Var.e(true);
-                invalidate();
             }
-            return super.onTouchEvent(motionEvent);
+            bufferedReader.close();
+            JSONArray jSONArray = new JSONArray(new JSONTokener(sb.toString()));
+            JSONArray jSONArray2 = jSONArray.getJSONArray(0);
+            try {
+                str = jSONArray.getString(2);
+            } catch (Exception unused) {
+                str = null;
+            }
+            if (str != null && str.contains("-")) {
+                str.substring(0, str.indexOf("-"));
+            }
+            String str3 = "";
+            for (int i = 0; i < jSONArray2.length(); i++) {
+                String string = jSONArray2.getJSONArray(i).getString(0);
+                if (string != null && !string.equals("null")) {
+                    str3 = str3 + string;
+                }
+            }
+            if (str2.length() > 0 && str2.charAt(0) == '\n') {
+                str3 = "\n" + str3;
+            }
+            ul.e3(new xac(fkcVar, str3, (byte) 0));
+        } catch (Exception e2) {
+            e = e2;
+            try {
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append("failed to translate a text ");
+                sb2.append(httpURLConnection != null ? Integer.valueOf(httpURLConnection.getResponseCode()) : null);
+                sb2.append(" ");
+                sb2.append(httpURLConnection != null ? httpURLConnection.getResponseMessage() : null);
+                Log.e("translate", sb2.toString());
+            } catch (IOException e3) {
+                e3.printStackTrace();
+            }
+            e.printStackTrace();
+            if (httpURLConnection != null) {
+                try {
+                    if (httpURLConnection.getResponseCode() == 429) {
+                        z = true;
+                    }
+                } catch (Exception unused2) {
+                    ul.e3(new f65(fkcVar, (byte) 7));
+                    return;
+                }
+            }
+            ul.e3(new ga8((byte) 20, (Object) fkcVar, z));
         }
-        String[] strArr = dbc.N1;
-        za6 za6Var = new za6(null, dbcVar.H0, motionEvent.getX(), motionEvent.getY(), 0);
-        za6Var.d(lvb.p1(0.1175f, lvb.v0(lvb.Gj, dbcVar.H0)));
-        oa6 b = za6Var.b();
-        if (ag6.a0) {
-            rectF = pl.P;
-            rectF.set(getWidth() - d(), (getHeight() - pl.M(18.0f)) / 2.0f, getWidth(), (pl.M(18.0f) + getHeight()) / 2.0f);
-        } else {
-            rectF = pl.P;
-            rectF.set(0.0f, (getHeight() - pl.M(18.0f)) / 2.0f, d(), (pl.M(18.0f) + getHeight()) / 2.0f);
-        }
-        b.addRect(rectF, Path.Direction.CW);
-        va6Var.a(za6Var, null);
-        invalidate();
-        return true;
     }
 }

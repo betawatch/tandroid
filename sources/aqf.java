@@ -1,60 +1,39 @@
 // default package
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.locks.LockSupport;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class aqf extends rof implements RunnableFuture {
-    public volatile udc n;
+public final class aqf extends c4 {
+    public static final Parcelable.Creator<aqf> CREATOR = new fdf((byte) 25);
+    public final ArrayList a;
 
-    public aqf(Callable callable) {
-        this.n = new udc(this, callable);
+    public aqf(ArrayList arrayList) {
+        r4f.h(arrayList);
+        this.a = arrayList;
     }
 
-    @Override // rof
-    public final String a() {
-        udc udcVar = this.n;
-        return udcVar != null ? wx6.o("task=[", udcVar.toString(), "]") : super.a();
-    }
-
-    @Override // rof
-    public final void d() {
-        udc udcVar;
-        Object obj = this.a;
-        if ((obj instanceof jof) && ((jof) obj).a && (udcVar = this.n) != null) {
-            fw fwVar = udc.h;
-            fw fwVar2 = udc.f;
-            Runnable runnable = (Runnable) udcVar.get();
-            if (runnable instanceof Thread) {
-                fpf fpfVar = new fpf(udcVar);
-                fpfVar.setExclusiveOwnerThread(Thread.currentThread());
-                if (udcVar.compareAndSet(runnable, fpfVar)) {
-                    try {
-                        Thread thread = (Thread) runnable;
-                        thread.interrupt();
-                        if (((Runnable) udcVar.getAndSet(fwVar2)) == fwVar) {
-                            LockSupport.unpark(thread);
-                        }
-                    } catch (Throwable th) {
-                        if (((Runnable) udcVar.getAndSet(fwVar2)) == fwVar) {
-                            LockSupport.unpark((Thread) runnable);
-                        }
-                        throw th;
-                    }
-                }
-            }
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof aqf)) {
+            return false;
         }
-        this.n = null;
+        ArrayList arrayList = ((aqf) obj).a;
+        ArrayList arrayList2 = this.a;
+        return arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
     }
 
-    @Override // java.util.concurrent.RunnableFuture, java.lang.Runnable
-    public final void run() {
-        udc udcVar = this.n;
-        if (udcVar != null) {
-            udcVar.run();
-        }
-        this.n = null;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{new HashSet(this.a)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.p(parcel, 1, this.a);
+        u6f.s(parcel, r);
     }
 }

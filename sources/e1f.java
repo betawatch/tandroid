@@ -1,46 +1,23 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class e1f {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
-
-    static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length < 0) {
-                throw d2f.b();
-            }
-            if (length > Integer.MAX_VALUE) {
-                throw d2f.a();
-            }
-        } catch (d2f e) {
-            throw new IllegalArgumentException(e);
-        }
+    public static ArrayList a(Object... objArr) {
+        int length = objArr.length;
+        z4e.b(length, "arraySize");
+        ArrayList arrayList = new ArrayList(oye.d(length + 5 + (length / 10)));
+        Collections.addAll(arrayList, objArr);
+        return arrayList;
     }
 
-    public static int a(long j) {
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public static l0f b(Object obj, Object obj2) {
-        l0f l0fVar = (l0f) ((nqe) obj);
-        h0f h0fVar = (h0f) l0fVar.d(5);
-        h0fVar.a(l0fVar);
-        nqe nqeVar = (nqe) obj2;
-        if (h0fVar.a.getClass().isInstance(nqeVar)) {
-            h0fVar.a((l0f) nqeVar);
-            return h0fVar.e();
-        }
-        zf6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
+    public static AbstractList b(List list, kv4 kv4Var) {
+        return list instanceof RandomAccess ? new uc6(list, kv4Var) : new vc6(list, kv4Var);
     }
 }

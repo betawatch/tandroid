@@ -1,29 +1,30 @@
 // default package
 
-import android.opengl.EGL14;
-import android.opengl.EGLSurface;
-import android.view.Surface;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class ozc {
-    public final pzc a;
-    public final Surface b;
-    public volatile boolean d;
-    public volatile nzc e;
-    public int f;
-    public int g;
-    public boolean i;
-    public boolean j;
-    public volatile boolean c = true;
-    public EGLSurface h = EGL14.EGL_NO_SURFACE;
-    public int k = -1;
-    public float l = -1.0f;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class ozc extends FrameLayout {
+    public final /* synthetic */ rzc a;
 
-    public ozc(pzc pzcVar, Surface surface, int i) {
-        this.a = pzcVar;
-        this.b = surface;
-        this.g = i;
-        this.f = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ozc(rzc rzcVar, Context context) {
+        super(context);
+        this.a = rzcVar;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(-getLeft(), -getTop());
+        g2d g2dVar = this.a.j;
+        g2dVar.c(canvas);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        if (g2dVar.d()) {
+            postInvalidateOnAnimation();
+        }
     }
 }

@@ -1,70 +1,49 @@
 // default package
 
-import android.view.animation.DecelerateInterpolator;
-import android.view.inputmethod.InputMethodManager;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class oy implements n39 {
+    public final byte a;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class oy implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xy b;
-
-    public /* synthetic */ oy(xy xyVar, byte b) {
-        this.a = b;
-        this.b = xyVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public oy(int i) {
+        this.a = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xy xyVar = this.b;
-        switch (b) {
-            case 0:
-                xyVar.b.invalidate();
-                f22 f22Var = xyVar.d;
-                if (f22Var != null) {
-                    f22Var.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                xyVar.q();
-                break;
-            case 2:
-                xyVar.U = false;
-                if (!xyVar.N) {
-                    xyVar.q();
-                    break;
-                }
-                break;
-            case 3:
-                if (!xyVar.N) {
-                    if (xyVar.b0 >= 0 && xyVar.T.g > 0) {
-                        xyVar.t();
-                        break;
-                    } else {
-                        xyVar.f();
-                        break;
-                    }
-                }
-                break;
-            default:
-                DecelerateInterpolator decelerateInterpolator = xy.q0;
-                uy uyVar = xyVar.b;
-                if (xyVar.b0 >= 0 && uyVar.getWindowToken() != null) {
-                    try {
-                        InputMethodManager inputMethodManager = (InputMethodManager) uyVar.getContext().getSystemService("input_method");
-                        if (inputMethodManager != null && !inputMethodManager.hideSoftInputFromWindow(uyVar.getWindowToken(), 0, new sy(xyVar, xyVar.c0)) && !xyVar.d0) {
-                            oy oyVar = xyVar.e0;
-                            pl.r(oyVar);
-                            pl.f3(oyVar, 2500L);
-                            break;
-                        }
-                    } catch (Exception e) {
-                        ef4.g(e, true);
-                    }
-                }
-                break;
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return n39.class;
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof n39)) {
+            return false;
+        }
+        n39 n39Var = (n39) obj;
+        return this.a == n39Var.tag() && m39.a.equals(n39Var.intEncoding());
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (m39.a.hashCode() ^ 2041407134);
+    }
+
+    @Override // n39
+    public final m39 intEncoding() {
+        return m39.a;
+    }
+
+    @Override // n39
+    public final int tag() {
+        return this.a;
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + m39.a + ')';
     }
 }

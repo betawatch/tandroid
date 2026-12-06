@@ -1,23 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.media.MediaRouter;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public interface e17 {
-    void a(int i, bga bgaVar);
+public final class e17 extends MediaRouter.VolumeCallback {
+    public final d17 a;
 
-    void b(int i);
+    public e17(d17 d17Var) {
+        this.a = d17Var;
+    }
 
-    void c(int i, int i2, int i3);
+    @Override // android.media.MediaRouter.VolumeCallback
+    public final void onVolumeSetRequest(MediaRouter.RouteInfo routeInfo, int i) {
+        this.a.a(routeInfo, i);
+    }
 
-    void d(int i, b76 b76Var);
-
-    void e();
-
-    void f(int i, mm8 mm8Var);
-
-    void g(int i, aha ahaVar);
-
-    void h(int i, xm8 xm8Var, mm8 mm8Var, boolean z, boolean z2);
-
-    void i(int i, xga xgaVar, boolean z, boolean z2, int i2);
+    @Override // android.media.MediaRouter.VolumeCallback
+    public final void onVolumeUpdateRequest(MediaRouter.RouteInfo routeInfo, int i) {
+        this.a.b(routeInfo, i);
+    }
 }

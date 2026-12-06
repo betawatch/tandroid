@@ -1,36 +1,33 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
 import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ew2 extends c2a {
-    public final /* synthetic */ ContactsActivity L;
+public final /* synthetic */ class ew2 implements zj7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ContactsActivity b;
 
-    public ew2(ContactsActivity contactsActivity, Context context, lm6 lm6Var, boolean z, boolean z2, boolean z3) {
-        this.L = contactsActivity;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.I = new ArrayList();
-        this.c = context;
-        this.h = lm6Var;
-        this.r = z;
-        this.s = z2;
-        this.y = 0L;
-        this.w = z3;
-        this.x = true;
-        j2a j2aVar = new j2a(true);
-        this.f = j2aVar;
-        j2aVar.a = new a2a(this);
+    public /* synthetic */ ew2(ContactsActivity contactsActivity, byte b) {
+        this.a = b;
+        this.b = contactsActivity;
     }
 
-    @Override // c2a
-    public final void F() {
-        if (this.E || this.f.e() || b() != 0) {
-            return;
+    @Override // zj7
+    public final void a(int i) {
+        byte b = this.a;
+        ContactsActivity contactsActivity = this.b;
+        switch (b) {
+            case 0:
+                contactsActivity.Y = i != 0;
+                if (i != 0) {
+                    contactsActivity.b0(false);
+                    break;
+                }
+                break;
+            default:
+                contactsActivity.i0(i);
+                break;
         }
-        this.L.c.e(false, true);
     }
 }

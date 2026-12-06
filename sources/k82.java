@@ -1,58 +1,43 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.text.style.ImageSpan;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class k82 implements TextWatcher {
-    public final /* synthetic */ j82 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ q30 c;
+public final class k82 extends m96 {
+    public final /* synthetic */ d42 r;
 
-    public k82(q30 q30Var, j82 j82Var, int i) {
-        this.c = q30Var;
-        this.a = j82Var;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k82(d42 d42Var, Context context) {
+        super(context);
+        this.r = d42Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        o82 o82Var = (o82) this.c.e;
-        j82 j82Var = this.a;
-        if (j82Var.getTag() != null) {
-            return;
+    @Override // m96
+    public final int k(int i, View view) {
+        int i2;
+        t82 t82Var = (t82) this.r.V;
+        if (t82Var.h1) {
+            i = -1;
         }
-        int i = this.b;
-        int i2 = i == 11 ? o82Var.z0 : o82Var.y0;
-        ue9 L = o82Var.L.L(i2);
-        if (L != null && o82Var.O != null) {
-            for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                editable.removeSpan(imageSpan);
-            }
-            ux3.l(editable, j82Var.getEditField().getPaint().getFontMetricsInt(), false);
-            o82Var.O.setDirection(1);
-            o82Var.O.setDelegate(j82Var);
-            o82Var.O.setTranslationY(L.a.getY());
-            o82Var.O.e();
+        int k = super.k(i, view);
+        if (t82Var.h1) {
+            k += ul.M(160.0f);
         }
-        if (i == 11) {
-            o82Var.d0 = editable;
-        } else {
-            o82Var.c0 = editable;
+        if (!t82Var.h1) {
+            k = to9.f(7.0f, t82Var.d1 - t82Var.d.T.c, k);
         }
-        if (L != null) {
-            o82Var.w0(i2, L.a);
+        if (t82Var.h1 && k == 0 && (i2 = t82Var.i1) >= 0) {
+            t82Var.y0(i2);
+            t82Var.i1 = -1;
         }
-        o82Var.h0();
+        t82Var.h1 = false;
+        return k;
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // m96
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

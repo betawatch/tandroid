@@ -1,12 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.concurrent.Executor;
+
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class eyd {
-    public static final byte a(char c) {
-        if (c < '~') {
-            return yk1.b[c];
-        }
-        return (byte) 0;
+public final class eyd implements Executor {
+    public static final eyd a;
+    public static final /* synthetic */ eyd[] b;
+
+    static {
+        eyd eydVar = new eyd("INSTANCE", 0);
+        a = eydVar;
+        b = new eyd[]{eydVar};
+    }
+
+    public static eyd[] values() {
+        return (eyd[]) b.clone();
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        runnable.run();
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "MoreExecutors.directExecutor()";
     }
 }

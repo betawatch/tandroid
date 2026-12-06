@@ -1,41 +1,38 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
-import org.telegram.ui.UserInfoActivity;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class oic implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ UserInfoActivity b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class oic extends gq5 {
+    public final String b;
+    public final String c;
 
-    public /* synthetic */ oic(UserInfoActivity userInfoActivity, byte b) {
-        this.a = b;
-        this.b = userInfoActivity;
+    public oic(String str, String str2, String str3) {
+        super(str);
+        this.b = str2;
+        this.c = str3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        UserInfoActivity userInfoActivity = this.b;
-        switch (b) {
-            case 0:
-                userInfoActivity.presentFragment(new PrivacyControlActivity(9, true));
-                break;
-            case 1:
-                wa waVar = userInfoActivity.y;
-                if (waVar != null) {
-                    waVar.g3.O(true);
-                    break;
-                }
-                break;
-            case 2:
-                userInfoActivity.presentFragment(new PrivacyControlActivity(11, false));
-                break;
-            default:
-                userInfoActivity.presentFragment(new PremiumPreviewFragment(0, "add_account"));
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || oic.class != obj.getClass()) {
+            return false;
+        }
+        oic oicVar = (oic) obj;
+        return this.a.equals(oicVar.a) && Objects.equals(this.b, oicVar.b) && this.c.equals(oicVar.c);
+    }
+
+    public final int hashCode() {
+        int i = gu2.i(527, 31, this.a);
+        String str = this.b;
+        return this.c.hashCode() + ((i + (str != null ? str.hashCode() : 0)) * 31);
+    }
+
+    @Override // gq5
+    public final String toString() {
+        return this.a + ": url=" + this.c;
     }
 }

@@ -1,19 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class e2b {
-    public final float a;
-    public final asb b;
-    public final asb c;
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-    public e2b(float f, String str, CharSequence charSequence) {
-        this.b = new asb(str, 12.0f, null);
-        this.c = new asb(charSequence, 12.0f, pl.o());
-        this.a = (a() / 2.0f) + f;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class e2b implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i2b b;
+
+    public /* synthetic */ e2b(i2b i2bVar, byte b) {
+        this.a = b;
+        this.b = i2bVar;
     }
 
-    public final float a() {
-        return Math.max(this.b.h(), this.c.h());
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        View.OnClickListener onClickListener;
+        byte b = this.a;
+        i2b i2bVar = this.b;
+        switch (b) {
+            case 0:
+                CharSequence text = i2bVar.w.getText();
+                if (text instanceof Spanned) {
+                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
+                    if (clickableSpanArr.length > 0) {
+                        clickableSpanArr[0].onClick(view);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (i2bVar.P.getVisibility() == 0 && (onClickListener = i2bVar.a0) != null) {
+                    onClickListener.onClick(view);
+                    break;
+                }
+                break;
+        }
     }
 }

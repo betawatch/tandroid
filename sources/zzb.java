@@ -1,14 +1,66 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+import android.graphics.RectF;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class zzb extends CancellationException {
-    public final transient a0c a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class zzb {
+    public int a;
+    public boolean b;
+    public c0c c;
+    public String d;
+    public long e;
+    public long f;
+    public float g;
+    public float h;
+    public float i;
+    public final RectF j = new RectF();
+    public final zm k;
+    public final /* synthetic */ e0c l;
 
-    public zzb(String str, a0c a0cVar) {
-        super(str);
-        this.a = a0cVar;
+    public zzb(e0c e0cVar) {
+        this.l = e0cVar;
+        this.k = new zm(360L, e0cVar, n63.h);
+    }
+
+    public final void a(boolean z) {
+        e0c e0cVar = this.l;
+        if (e0cVar.getMeasuredWidth() > 0) {
+            c0c c0cVar = this.c;
+            if (c0cVar != null) {
+                if (!z) {
+                    return;
+                }
+                c0cVar.a();
+                this.c = null;
+            }
+            Long l = null;
+            boolean z2 = this.b;
+            String str = this.d;
+            int i = e0cVar.w1;
+            int i2 = e0cVar.z1;
+            int i3 = (i - i2) - i2;
+            int M = ul.M(38.0f);
+            long j = this.e;
+            if (j > 2) {
+                l = Long.valueOf(j);
+            }
+            this.c = new c0c(e0cVar, z2, str, i3, M, l, e0cVar.getMaxScrollDuration(), e0cVar.a1, e0cVar.b1, new wub(this, (byte) 5));
+        }
+    }
+
+    public final void b() {
+        e0c e0cVar = this.l;
+        ArrayList arrayList = e0cVar.r;
+        int i = this.a;
+        if (i < 0 || i >= arrayList.size()) {
+            return;
+        }
+        xzb xzbVar = (xzb) arrayList.get(this.a);
+        if (e0cVar.getMeasuredWidth() <= 0 || xzbVar != null) {
+            return;
+        }
+        arrayList.set(this.a, new xzb(e0cVar, this.d, (e0cVar.getMeasuredWidth() - e0cVar.getPaddingLeft()) - e0cVar.getPaddingRight()));
     }
 }

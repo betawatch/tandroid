@@ -1,158 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.Components.FragmentContextView;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class x02 extends xm {
-    public hm0 s;
-    private final Path w;
-    public final RectF x;
-    public FragmentContextView y;
-
-    public x02(Context context) {
-        super(context);
-        this.w = new Path();
-        this.x = new RectF();
-        setOrientation(1);
-        hm0 hm0Var = this.s;
-        if (hm0Var != null) {
-            hm0Var.updateColors();
-        }
-        lvb.w0(null, lvb.d6, false);
-        invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        FragmentContextView fragmentContextView;
-        int currentStyle;
-        FragmentContextView fragmentContextView2;
-        Canvas canvas2 = canvas;
-        if (getMetadata().c.a == 0.0f) {
-            return;
-        }
-        hm0 hm0Var = this.s;
-        if (hm0Var != null) {
-            hm0Var.draw(canvas2);
-        }
-        FragmentContextView fragmentContextView3 = this.y;
-        kb6 kb6Var = this.c;
-        if (fragmentContextView3 == null || !((currentStyle = fragmentContextView3.getCurrentStyle()) == 3 || currentStyle == 1)) {
-            z = false;
-        } else {
-            int entriesCount = getEntriesCount();
-            boolean z2 = false;
-            for (int i = 0; i < entriesCount; i++) {
-                hb6 i2 = kb6Var.i(i);
-                float paddingTop = getPaddingTop() + i2.b().top;
-                View view = ((wm) i2.a).a;
-                float c = i2.c();
-                if (c > 0.0f && ((fragmentContextView2 = this.y) == view || fragmentContextView2.getParent() == view)) {
-                    dc1 capsuleBlobDrawable = this.y.getCapsuleBlobDrawable();
-                    int M = pl.M(1.0f) + ((int) capsuleBlobDrawable.d());
-                    int i3 = -M;
-                    capsuleBlobDrawable.setBounds(getPaddingLeft() - M, i3, (getMeasuredWidth() - getPaddingRight()) + M, pl.M(36.0f) + (M << 1) + i3);
-                    capsuleBlobDrawable.setAlpha((int) (c * 255.0f));
-                    canvas2.save();
-                    canvas2.translate(0.0f, paddingTop);
-                    capsuleBlobDrawable.draw(canvas2);
-                    canvas2.restore();
-                    z2 = true;
-                }
-            }
-            z = z2;
-        }
-        canvas2.save();
-        canvas2.clipPath(this.w);
-        int entriesCount2 = getEntriesCount();
-        int i4 = 0;
-        while (i4 < entriesCount2) {
-            hb6 i5 = kb6Var.i(i4);
-            float paddingTop2 = getPaddingTop() + i5.b().top;
-            View view2 = ((wm) i5.a).a;
-            float min = Math.min(1.0f, i5.c.a) * i5.c();
-            if (min > 0.0f && (!z || (fragmentContextView = this.y) == null || (fragmentContextView != view2 && fragmentContextView.getParent() != view2))) {
-                int alpha = lvb.j0.getAlpha();
-                lvb.j0.setAlpha((int) (alpha * min));
-                float f = 1.0f - min;
-                canvas2.drawLine(getPaddingLeft() + (pl.M(16.0f) * f), paddingTop2, getWidth() - ((pl.M(16.0f) * f) + getPaddingRight()), paddingTop2, lvb.j0);
-                lvb.j0.setAlpha(alpha);
-            }
-            i4++;
-            canvas2 = canvas;
-        }
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        hm0 hm0Var;
-        if (super.dispatchTouchEvent(motionEvent)) {
-            return true;
-        }
-        return motionEvent.getAction() == 0 && (hm0Var = this.s) != null && hm0Var.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
-    }
-
-    @Override // xm
-    public final void e() {
-        k();
-        invalidate();
-    }
-
-    public final void k() {
-        float f = getMetadata().g.a;
-        float f2 = getMetadata().c.a;
-        RectF rectF = this.x;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getPaddingTop() + f);
-        float min = Math.min(pl.M(18.0f), Math.min(rectF.width(), rectF.height()) / 2.0f);
-        this.w.rewind();
-        this.w.addRoundRect(rectF, min, min, Path.Direction.CW);
-        hm0 hm0Var = this.s;
-        if (hm0Var != null) {
-            hm0Var.setAlpha((int) (f2 * 255.0f));
-            this.s.setBounds(getPaddingLeft() - pl.M(7.0f), 0, pl.M(7.0f) + (getMeasuredWidth() - getPaddingRight()), getPaddingBottom() + getPaddingTop() + ((int) f));
-            this.s.s(Math.min(pl.M(18.0f), f / 2.0f));
-        }
-    }
-
-    @Override // xm, android.widget.LinearLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
-    }
-
-    public void setBlurredBackground(hm0 hm0Var) {
-        this.s = hm0Var;
-    }
-
-    public void setCallFragmentContextView(FragmentContextView fragmentContextView) {
-        this.y = fragmentContextView;
-        fragmentContextView.getCapsuleBlobDrawable().setCallback(this);
-    }
-
-    @Override // android.view.View
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        super.setPadding(i, i2, i3, i4);
-        k();
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (super.verifyDrawable(drawable)) {
-            return true;
-        }
-        FragmentContextView fragmentContextView = this.y;
-        return fragmentContextView != null && fragmentContextView.getCapsuleBlobDrawable() == drawable;
-    }
+public final class x02 {
+    public long c;
+    public long d;
+    public int e;
+    public float[] i;
+    public final RectF a = new RectF();
+    public final RectF b = new RectF();
+    public int f = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int g = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int h = -1;
+    public final HashMap j = new HashMap();
 }

@@ -1,23 +1,66 @@
 // default package
 
-import android.content.Context;
+import android.view.ViewGroup;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class i86 extends dr8 {
-    public final /* synthetic */ u86 S;
+public final /* synthetic */ class i86 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z86 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i86(u86 u86Var, Context context, hvb hvbVar) {
-        super(hvbVar, context, true);
-        this.S = u86Var;
+    public /* synthetic */ i86(z86 z86Var, byte b) {
+        this.a = b;
+        this.b = z86Var;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        if (this.S.W1) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        z86 z86Var = this.b;
+        switch (b) {
+            case 0:
+                if (LaunchActivity.Q() != null) {
+                    eh0 eh0Var = new eh0();
+                    eh0Var.a = true;
+                    z86Var.B2.showAsSheet(new PremiumPreviewFragment(0, "noncontacts"), eh0Var);
+                    break;
+                }
+                break;
+            case 1:
+                z86Var.o2.h(z86Var.S1, false);
+                z86Var.f1();
+                break;
+            case 2:
+                HashSet hashSet = z86Var.p2;
+                h41 Y = h41.Y();
+                if (Y != null) {
+                    f10.v(hashSet.size() == 1 ? fg6.a0(null, null, 2131748890, nx2.p((TLRPC.User) hashSet.iterator().next())) : fg6.G(hashSet.size(), "InviteLinkSent", Integer.valueOf(hashSet.size())), Y, R.raw.voip_invite, 36);
+                    break;
+                }
+                break;
+            case 3:
+                g61 g61Var = z86Var.J2;
+                TLRPC.ChatFull N0 = qh7.s1(z86Var.a).N0(-z86Var.R1);
+                g61Var.c(Math.max(N0.boosts_unrestrict - N0.boosts_applied, 0), false);
+                break;
+            default:
+                if (se2.N(z86Var.Z0())) {
+                    if (z86Var.v2.getParent() != null) {
+                        ((ViewGroup) z86Var.v2.getParent()).removeView(z86Var.v2);
+                    }
+                    vb vbVar = z86Var.C2;
+                    if (vbVar != null && vbVar.getParent() != null) {
+                        ((ViewGroup) z86Var.C2.getParent()).removeView(z86Var.C2);
+                    }
+                    z86Var.j1.setPadding(0, 0, 0, 0);
+                    break;
+                }
+                break;
         }
-        super.invalidate();
     }
 }

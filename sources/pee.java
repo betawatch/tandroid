@@ -1,81 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class pee extends l0f {
-    private static final pee zzi;
-    private static volatile a9f zzj;
+public final class pee extends p0f {
+    private static final pee zzj;
+    private static volatile f9f zzk;
     private int zzc;
-    private int zzd;
-    private long zze;
-    private long zzf;
-    private long zzg;
-    private long zzh;
+    private float zzd;
+    private float zze;
+    private float zzf;
+    private float zzg;
+    private float zzh;
+    private float zzi;
 
     static {
         pee peeVar = new pee();
-        zzi = peeVar;
-        l0f.g(pee.class, peeVar);
+        zzj = peeVar;
+        p0f.g(pee.class, peeVar);
     }
 
-    public static oee j() {
-        return (oee) ((h0f) zzi.d(5));
-    }
-
-    /* JADX WARN: Type inference failed for: r2v12, types: [a9f, java.lang.Object] */
-    @Override // l0f
+    /* JADX WARN: Type inference failed for: r2v12, types: [f9f, java.lang.Object] */
+    @Override // p0f
     public final Object d(int i) {
-        a9f a9fVar;
-        switch (jfe.a[i - 1]) {
+        f9f f9fVar;
+        switch (ofe.a[i - 1]) {
             case 1:
                 return new pee();
             case 2:
-                return new oee(zzi);
+                return new cee(zzj);
             case 3:
-                return new p9f(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004ဂ\u0004\u0005ဂ\u0003", new Object[]{"zzc", "zzd", zfe.g, "zze", "zzf", "zzh", "zzg"});
+                return new u9f(zzj, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001ခ\u0000\u0002ခ\u0001\u0003ခ\u0002\u0004ခ\u0003\u0005ခ\u0004\u0006ခ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
             case 4:
-                return zzi;
+                return zzj;
             case 5:
-                a9f a9fVar2 = zzj;
-                if (a9fVar2 != null) {
-                    return a9fVar2;
+                f9f f9fVar2 = zzk;
+                if (f9fVar2 != null) {
+                    return f9fVar2;
                 }
                 synchronized (pee.class) {
-                    a9f a9fVar3 = zzj;
-                    a9fVar = a9fVar3;
-                    if (a9fVar3 == null) {
-                        ?? g0fVar = new g0f();
-                        zzj = g0fVar;
-                        a9fVar = g0fVar;
+                    f9f f9fVar3 = zzk;
+                    f9fVar = f9fVar3;
+                    if (f9fVar3 == null) {
+                        ?? k0fVar = new k0f();
+                        zzk = k0fVar;
+                        f9fVar = k0fVar;
                     }
                 }
-                return a9fVar;
+                return f9fVar;
             case 6:
                 return (byte) 1;
             default:
-                b8d.b();
+                i8d.b();
             case 7:
                 return null;
         }
-    }
-
-    public final void k(long j) {
-        this.zzc |= 2;
-        this.zze = j;
-    }
-
-    public final void l(long j) {
-        this.zzc |= 4;
-        this.zzf = j;
-    }
-
-    public final void m(long j) {
-        this.zzc |= 8;
-        this.zzg = j;
-    }
-
-    public final void n(long j) {
-        this.zzc |= 16;
-        this.zzh = j;
     }
 }

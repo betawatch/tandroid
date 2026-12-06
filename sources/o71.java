@@ -1,41 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class o71 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ fu c;
-    public final /* synthetic */ long[] d;
-    public final /* synthetic */ p71 e;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class o71 extends ee3 {
+    public final /* synthetic */ d81 F;
 
-    public /* synthetic */ o71(boolean[] zArr, fu fuVar, long[] jArr, p71 p71Var, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = fuVar;
-        this.d = jArr;
-        this.e = p71Var;
+    public o71(d81 d81Var) {
+        this.F = d81Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                pl.e3(new o71(this.b, this.c, this.d, this.e, (byte) 1));
-                break;
-            default:
-                this.b[0] = true;
-                this.c.f(1.0f);
-                long[] jArr = this.d;
-                long j = jArr[0];
-                p71 p71Var = this.e;
-                if (j <= 0) {
-                    p71Var.dismiss();
-                    break;
-                } else {
-                    pl.f3(new ts0(p71Var, (byte) 15), Math.max(0L, 1000 - (System.currentTimeMillis() - jArr[0])));
-                    break;
-                }
-        }
+    @Override // ee3
+    public final void P(ef9 ef9Var) {
+        this.F.b.invalidate();
     }
 }

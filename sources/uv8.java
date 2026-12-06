@@ -1,84 +1,38 @@
 // default package
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Intent;
-import android.graphics.RectF;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uv8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
-    public final /* synthetic */ TLRPC.User c;
+public enum uv8 {
+    d(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "MESSAGE"),
+    e(R.drawable.filled_profile_mute_24, R.drawable.outline_profile_mute_24, "NOTIFICATION_MUTE"),
+    f(R.drawable.filled_profile_unmute_24, R.drawable.outline_profile_unmute_24, "NOTIFICATION_UNMUTE"),
+    h(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "DISCUSS"),
+    n(R.drawable.gift, R.drawable.input_gift_s, "GIFT"),
+    r(R.drawable.action_share, R.drawable.msg_share, "SHARE"),
+    s(R.drawable.filled_profile_call_24, R.drawable.outline_profile_call_24, "CALL"),
+    w(R.drawable.filled_profile_video_24, R.drawable.outline_profile_video_24, "VIDEO"),
+    x(R.drawable.filled_profile_member_24, R.drawable.outline_profile_member_24, "JOIN"),
+    y(R.drawable.report, R.drawable.msg_report, "REPORT"),
+    E(R.drawable.leave, R.drawable.leave, "LEAVE"),
+    F(R.drawable.live_stream, R.drawable.live_stream, "VOICE_CHAT"),
+    G(R.drawable.live_stream, R.drawable.live_stream, "STREAM"),
+    H(R.drawable.filled_profile_story, R.drawable.outline_profile_story, "STORY"),
+    I(R.drawable.filled_profile_stop_24, R.drawable.outline_profile_stop_24, "STOP"),
+    J(R.drawable.filled_profile_photo, R.drawable.outline_profile_photo, "SET_PHOTO"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF16(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_USERNAME"),
+    K(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_INFO"),
+    L(R.drawable.filled_profile_settings, R.drawable.outline_profile_settings, "SETTINGS");
 
-    public /* synthetic */ uv8(ProfileActivity profileActivity, TLRPC.User user, byte b) {
-        this.a = b;
-        this.b = profileActivity;
-        this.c = user;
-    }
+    public final int a;
+    public final int b;
+    public final int c;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ProfileActivity profileActivity = this.b;
-                TLRPC.User user = this.c;
-                RectF rectF = ProfileActivity.a7;
-                profileActivity.presentFragment(bw1.ga(user.id));
-                break;
-            case 1:
-                ProfileActivity profileActivity2 = this.b;
-                TLRPC.User user2 = this.c;
-                RectF rectF2 = ProfileActivity.a7;
-                if (profileActivity2.getParentActivity() != null) {
-                    TLRPC.UserFull userFull = profileActivity2.w2;
-                    psc.m(user2, false, userFull != null && userFull.video_calls_available, profileActivity2.getParentActivity(), profileActivity2.w2, profileActivity2.getAccountInstance());
-                    break;
-                }
-                break;
-            case 2:
-                ProfileActivity profileActivity3 = this.b;
-                TLRPC.User user3 = this.c;
-                RectF rectF3 = ProfileActivity.a7;
-                if (profileActivity3.getParentActivity() != null) {
-                    TLRPC.UserFull userFull2 = profileActivity3.w2;
-                    psc.m(user3, true, userFull2 != null && userFull2.video_calls_available, profileActivity3.getParentActivity(), profileActivity3.w2, profileActivity3.getAccountInstance());
-                    break;
-                }
-                break;
-            case 3:
-                ProfileActivity profileActivity4 = this.b;
-                TLRPC.User user4 = this.c;
-                RectF rectF4 = ProfileActivity.a7;
-                try {
-                    Intent intent = new Intent("android.intent.action.DIAL", Uri.parse("tel:+" + user4.phone));
-                    intent.addFlags(TLObject.FLAG_28);
-                    profileActivity4.getParentActivity().startActivityForResult(intent, 500);
-                    break;
-                } catch (Exception e) {
-                    ef4.g(e, true);
-                    return;
-                }
-            default:
-                ProfileActivity profileActivity5 = this.b;
-                TLRPC.User user5 = this.c;
-                RectF rectF5 = ProfileActivity.a7;
-                try {
-                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", "+" + user5.phone));
-                    if (pl.E3()) {
-                        c41.b0(profileActivity5).i(ag6.M0(2131746969, null)).j();
-                        break;
-                    }
-                } catch (Exception e2) {
-                    ef4.g(e2, true);
-                }
-                break;
-        }
+    uv8(int i, int i2, String str) {
+        this.a = r2;
+        this.b = i;
+        this.c = i2;
     }
 }

@@ -1,34 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xwa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ywa b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ zwa b;
 
-    public /* synthetic */ xwa(ywa ywaVar, int i, byte b) {
+    public /* synthetic */ xwa(zwa zwaVar, byte b) {
         this.a = b;
-        this.b = ywaVar;
-        this.c = i;
+        this.b = zwaVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        byte b2 = 1;
-        int i = this.c;
-        ywa ywaVar = this.b;
+        zwa zwaVar = this.b;
         switch (b) {
             case 0:
-                ywaVar.post(new xwa(ywaVar, i, b2));
+                if (zwaVar.j.isEmpty()) {
+                    zwaVar.i = true;
+                    zwa.n = null;
+                    ywa ywaVar = zwaVar.f;
+                    if (ywaVar != null) {
+                        ywaVar.a = false;
+                        zwaVar.f = null;
+                    }
+                    zwaVar.d.removeView(zwaVar.e);
+                    if (zwaVar.d.getParent() instanceof ViewGroup) {
+                        ((ViewGroup) zwaVar.d.getParent()).removeView(zwaVar.d);
+                        break;
+                    }
+                }
                 break;
             default:
-                if (i == ywaVar.h) {
-                    ywaVar.f = false;
-                    ywaVar.d = true;
-                    ywaVar.b();
-                    break;
+                ArrayList arrayList = zwaVar.j;
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ((View) arrayList.get(i)).invalidate();
                 }
                 break;
         }

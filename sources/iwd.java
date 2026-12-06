@@ -1,23 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class iwd implements Runnable {
-    public final r1e a;
-    public final xzd b;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 
-    public iwd(r1e r1eVar, xzd xzdVar) {
-        this.a = r1eVar;
-        this.b = xzdVar;
+/* loaded from: classes.dex */
+public abstract class iwd {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
+
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length < 0) {
+                throw new zxd("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+            }
+            if ((0 - 0) + length > Integer.MAX_VALUE) {
+                throw zxd.a();
+            }
+        } catch (zxd e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        if (this.a.a == this) {
-            xzd xzdVar = this.b;
-            if (zwd.h.f(this.a, this, r1e.h(xzdVar))) {
-                r1e.j(this.a);
-            }
+    public static zvd a(Object obj, Object obj2) {
+        zvd zvdVar = (zvd) ((mmd) obj);
+        xvd xvdVar = (xvd) zvdVar.a(5);
+        xvdVar.a(zvdVar);
+        mmd mmdVar = (mmd) obj2;
+        if (xvdVar.a.getClass().isInstance(mmdVar)) {
+            xvdVar.a((zvd) mmdVar);
+            return xvdVar.c();
         }
+        eg6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
+    }
+
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

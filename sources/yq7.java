@@ -1,29 +1,36 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_feed;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class yq7 extends kj4 {
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        return super.onInterceptTouchEvent(motionEvent);
+public final /* synthetic */ class yq7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rr7 b;
+    public final /* synthetic */ nr7 c;
+
+    public /* synthetic */ yq7(rr7 rr7Var, nr7 nr7Var, byte b) {
+        this.a = b;
+        this.b = rr7Var;
+        this.c = nr7Var;
     }
 
-    @Override // kj4, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int paddingRight = getPaddingRight() + getPaddingLeft() + (pl.M(11.5f) << 1);
-        int i3 = 0;
-        int i4 = 0;
-        while (i3 < getTabsCount()) {
-            i4 = io9.v(24.0f, ((i3 < 0 || i3 >= getTabsCount()) ? null : (gj4) this.h.get(i3)).a(false), i4);
-            i3++;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        nr7 nr7Var = this.c;
+        rr7 rr7Var = this.b;
+        switch (b) {
+            case 0:
+                rr7Var.r1(nr7Var);
+                break;
+            default:
+                rr7Var.getClass();
+                nr7Var.I = null;
+                TL_feed.TL_feed_readFeed tL_feed_readFeed = new TL_feed.TL_feed_readFeed();
+                tL_feed_readFeed.max_position = nr7Var.H;
+                rr7Var.getConnectionsManager().sendRequest(tL_feed_readFeed, new uq7(rr7Var, (byte) 1));
+                break;
         }
-        int round = getTabsCount() > 0 ? Math.round((i4 * 0.25f) / getTabsCount()) : 0;
-        setExtraTabWidth(round);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * round) + i4 + paddingRight, TLObject.FLAG_30), i2);
     }
 }

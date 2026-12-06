@@ -1,71 +1,54 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stats;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public final class i9b {
-    public final cm a;
-    public qo2 b;
+    public TL_stats.PostInteractionCounters a;
+    public k97 b;
 
-    public i9b(int i, View view) {
-        this.a = new cm(pl.M(i), view);
-    }
-
-    public final cm a(TLObject tLObject, int i, boolean z) {
-        return tLObject instanceof TLRPC.User ? b((TLRPC.User) tLObject, null, i, z) : tLObject instanceof TLRPC.Chat ? b(null, (TLRPC.Chat) tLObject, i, z) : b(null, null, i, z);
-    }
-
-    public final cm b(TLRPC.User user, TLRPC.Chat chat, int i, boolean z) {
-        cm cmVar = this.a;
-        if (chat != null) {
-            if (chat.verified) {
-                qo2 qo2Var = this.b;
-                if (qo2Var == null) {
-                    qo2Var = new qo2(lvb.e1, lvb.i1);
-                }
-                this.b = qo2Var;
-                cmVar.g(qo2Var, z);
-                cmVar.k(null);
-                return cmVar;
-            }
-            if (uh3.f(chat.emoji_status) != 0) {
-                cmVar.j(uh3.f(chat.emoji_status), z);
-                cmVar.k(Integer.valueOf(i));
-                return cmVar;
-            }
+    public final int a() {
+        TL_stats.PostInteractionCounters postInteractionCounters = this.a;
+        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersMessage) {
+            return ((TL_stats.TL_postInteractionCountersMessage) postInteractionCounters).forwards;
         }
-        if (user != null) {
-            if (user.verified) {
-                qo2 qo2Var2 = this.b;
-                if (qo2Var2 == null) {
-                    qo2Var2 = new qo2(lvb.e1, lvb.i1);
-                }
-                this.b = qo2Var2;
-                cmVar.g(qo2Var2, z);
-                cmVar.k(null);
-                return cmVar;
-            }
-            if (uh3.f(user.emoji_status) != 0) {
-                cmVar.j(uh3.f(user.emoji_status), z);
-                cmVar.k(Integer.valueOf(i));
-                return cmVar;
-            }
-            if (user.premium) {
-                cmVar.g(qr8.d().e, z);
-                cmVar.k(Integer.valueOf(i));
-                return cmVar;
-            }
+        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersStory) {
+            return ((TL_stats.TL_postInteractionCountersStory) postInteractionCounters).forwards;
         }
-        cmVar.g(null, z);
-        cmVar.k(null);
-        return cmVar;
+        return 0;
     }
 
-    public i9b(FrameLayout frameLayout) {
-        this(18, frameLayout);
+    public final int b() {
+        TL_stats.PostInteractionCounters postInteractionCounters = this.a;
+        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersMessage) {
+            return ((TL_stats.TL_postInteractionCountersMessage) postInteractionCounters).msg_id;
+        }
+        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersStory) {
+            return ((TL_stats.TL_postInteractionCountersStory) postInteractionCounters).story_id;
+        }
+        return 0;
+    }
+
+    public final int c() {
+        TL_stats.PostInteractionCounters postInteractionCounters = this.a;
+        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersMessage) {
+            return ((TL_stats.TL_postInteractionCountersMessage) postInteractionCounters).reactions;
+        }
+        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersStory) {
+            return ((TL_stats.TL_postInteractionCountersStory) postInteractionCounters).reactions;
+        }
+        return 0;
+    }
+
+    public final int d() {
+        TL_stats.PostInteractionCounters postInteractionCounters = this.a;
+        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersMessage) {
+            return ((TL_stats.TL_postInteractionCountersMessage) postInteractionCounters).views;
+        }
+        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersStory) {
+            return ((TL_stats.TL_postInteractionCountersStory) postInteractionCounters).views;
+        }
+        return 0;
     }
 }

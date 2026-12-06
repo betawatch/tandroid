@@ -1,59 +1,177 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class jd6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kb8 b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class jd6 extends Drawable {
+    public static final float[][] h = {new float[]{7.0f, 9.5f, 10.25f}, new float[]{12.0f, 17.0f, 10.25f}, new float[]{7.0f, 13.0f, 13.75f}, new float[]{15.5f, 17.0f, 13.75f}};
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
+    public float d;
+    public boolean e;
+    public ValueAnimator f;
+    public int g;
 
-    public /* synthetic */ jd6(kb8 kb8Var, byte b) {
-        this.a = b;
-        this.b = kb8Var;
+    public jd6(boolean z) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.c = new RectF();
+        this.g = yt7.d4;
+        this.e = z;
+        this.d = z ? 1.0f : 0.0f;
+        paint.setColor(-1);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint2.setStyle(style);
+        paint2.setStrokeCap(cap);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        kb8 kb8Var = this.b;
-        switch (b) {
-            case 0:
-                kb8Var.a();
-                break;
-            case 1:
-                if (kb8Var.P != null && !kb8Var.V) {
-                    pl.r(kb8Var.W);
-                    kb8Var.V = true;
-                    TL_phone.getGroupCallStars getgroupcallstars = new TL_phone.getGroupCallStars();
-                    getgroupcallstars.call = kb8Var.P;
-                    ConnectionsManager.getInstance(kb8Var.O).sendRequestTyped(getgroupcallstars, new qc((byte) 0), new gg2(kb8Var, getgroupcallstars, (byte) 27));
-                    break;
-                }
-                break;
-            case 2:
-                pl.r(kb8Var.e0);
-                u31 u31Var = kb8Var.a0;
-                if (u31Var != null) {
-                    u31Var.b();
-                    kb8Var.a0 = null;
-                }
-                long j = kb8Var.S;
-                if (j <= 0) {
-                    kb8Var.i();
-                    break;
-                } else {
-                    kb8Var.S = 0L;
-                    kb8Var.T = true;
-                    kb8Var.n(new TLRPC.TL_textWithEntities(), j);
-                    break;
-                }
-            default:
-                kb8Var.e.O(true);
-                kb8Var.n.O(true);
-                break;
+    public final void a(boolean z, boolean z2) {
+        if (this.e == z) {
+            if (this.f != null) {
+                return;
+            }
+            if (this.d == (z ? 1.0f : 0.0f)) {
+                return;
+            }
         }
+        this.e = z;
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.f = null;
+        }
+        if (!z2) {
+            this.d = z ? 1.0f : 0.0f;
+            invalidateSelf();
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f);
+        this.f = ofFloat;
+        ofFloat.setDuration(z ? 420L : 340L);
+        this.f.setInterpolator(n63.h);
+        this.f.addUpdateListener(new dc4(this, (byte) 26));
+        this.f.start();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:19:0x00c4  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x00c6  */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        float f;
+        Paint paint;
+        Rect bounds = getBounds();
+        float min = Math.min(bounds.width(), bounds.height()) / 24.0f;
+        float M = ul.M(1.33f);
+        Paint paint2 = this.a;
+        paint2.setStrokeWidth(M);
+        paint2.setAlpha(this.g);
+        Paint paint3 = this.b;
+        paint3.setStrokeWidth(1.5f * M);
+        Canvas canvas3 = canvas;
+        int saveLayerAlpha = canvas3.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, yt7.d4);
+        float f2 = 12.0f * min;
+        canvas3.translate(bounds.centerX() - f2, bounds.centerY() - f2);
+        boolean z = this.e;
+        float f3 = this.d;
+        if (!z) {
+            f3 = 1.0f - f3;
+        }
+        float sin = 1.0f - ((((float) Math.sin(f3 * 3.141592653589793d)) * 0.1f) * ((f3 >= 1.0f || f3 <= 0.0f) ? 0.0f : 1.0f));
+        canvas3.save();
+        canvas3.scale(sin, sin, f2, f2);
+        float f4 = 3.5f * min;
+        RectF rectF = this.c;
+        rectF.set(f4, 5.5f * min, 20.5f * min, 18.5f * min);
+        canvas3.drawRoundRect(rectF, f4, f4, paint2);
+        int i = 0;
+        while (i < 4) {
+            float[] fArr = h[i];
+            if (this.e) {
+                float f5 = this.d;
+                if (f5 < 1.0f) {
+                    f = Math.max(0.0f, Math.min(1.0f, (f5 - (i * 0.12f)) / 0.5f));
+                    if (f > 0.0f) {
+                        paint = paint2;
+                    } else {
+                        float f6 = fArr[0];
+                        float A = xg4.A(fArr[1], f6, f, f6);
+                        float f7 = fArr[2] * min;
+                        paint = paint2;
+                        canvas3.drawLine(f6 * min, f7, A * min, f7, paint);
+                    }
+                    i++;
+                    canvas3 = canvas;
+                    paint2 = paint;
+                }
+            }
+            f = 1.0f;
+            if (f > 0.0f) {
+            }
+            i++;
+            canvas3 = canvas;
+            paint2 = paint;
+        }
+        Paint paint4 = paint2;
+        canvas.restore();
+        float f8 = 1.0f - this.d;
+        if (f8 > 0.0f) {
+            float f9 = min * 3.75f;
+            float x = f10.x(min, 16.5f, f8, f9);
+            float f10 = M * 0.8f;
+            canvas.drawLine(f9 + f10, f9 - f10, x + f10, x - f10, paint3);
+            canvas.drawLine(f9, f9, x, x, paint4);
+            canvas2 = canvas;
+        } else {
+            canvas2 = canvas;
+        }
+        canvas2.restoreToCount(saveLayerAlpha);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return ul.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return ul.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.g = i;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        invalidateSelf();
     }
 }

@@ -1,7 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public interface lj0 {
-    long d(long j);
+public final class lj0 extends TLObject {
+    public int a;
+    public long b;
+    public TLRPC.InputStorePaymentPurpose c;
+
+    public static lj0 a(int i, SerializedData serializedData) {
+        return (lj0) TLObject.TLdeserialize(lj0.class, i != 495638674 ? null : new lj0(), serializedData, i, true);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt32(z);
+        this.b = inputSerializedData.readInt64(z);
+        if ((this.a & 1) != 0) {
+            this.c = TLRPC.InputStorePaymentPurpose.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(495638674);
+        outputSerializedData.writeInt32(this.a);
+        outputSerializedData.writeInt64(this.b);
+        if ((this.a & 1) != 0) {
+            this.c.serializeToStream(outputSerializedData);
+        }
+    }
 }

@@ -1,57 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class cz5 extends y1 {
-    public final bz5 a = new bz5();
-    public final StringBuilder b = new StringBuilder();
-    public final int c;
+public final class cz5 implements Iterator {
+    public static final cz5 a;
+    public static final /* synthetic */ cz5[] b;
 
-    public cz5(int i) {
-        this.c = i;
+    static {
+        cz5 cz5Var = new cz5("INSTANCE", 0);
+        a = cz5Var;
+        b = new cz5[]{cz5Var};
     }
 
-    @Override // y1
-    public final void a(CharSequence charSequence) {
-        StringBuilder sb = this.b;
-        sb.append(charSequence);
-        sb.append('\n');
+    public static cz5 valueOf(String str) {
+        return (cz5) Enum.valueOf(cz5.class, str);
     }
 
-    @Override // y1
-    public final void d() {
-        this.a.g = this.b.toString();
+    public static cz5[] values() {
+        return (cz5[]) b.clone();
     }
 
-    @Override // y1
-    public final fl0 e() {
-        return this.a;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return false;
     }
 
-    @Override // y1
-    public final hm2 h(pr3 pr3Var) {
-        int i;
-        int i2 = pr3Var.e;
-        String str = pr3Var.a;
-        int length = str.length();
-        if (pr3Var.g < 4) {
-            int i3 = i2;
-            while (true) {
-                if (i3 >= length) {
-                    i = length - i2;
-                    break;
-                }
-                if ('$' != str.charAt(i3)) {
-                    i = i3 - i2;
-                    break;
-                }
-                i3++;
-            }
-            int i4 = this.c;
-            if (i == i4 && v3f.b(' ', str, i2 + i4, length) == length) {
-                return new hm2(-1, -1, true);
-            }
-        }
-        return hm2.a(pr3Var.b);
+    @Override // java.util.Iterator
+    public final Object next() {
+        throw new NoSuchElementException();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        u4f.o("no calls to next() since the last call to remove()", false);
     }
 }

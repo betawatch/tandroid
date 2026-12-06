@@ -1,27 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class eq4 implements pp4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ef9 b;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ eq4(ef9 ef9Var, byte b) {
-        this.a = b;
-        this.b = ef9Var;
+/* loaded from: classes.dex */
+public final class eq4 extends cz2 {
+    public /* synthetic */ Object a;
+    public int b;
+    public final /* synthetic */ e27 c;
+    public bq4 d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eq4(e27 e27Var, bz2 bz2Var) {
+        super(bz2Var);
+        this.c = e27Var;
     }
 
-    @Override // pp4
-    public final Object c(Object obj, wy2 wy2Var) {
-        byte b = this.a;
-        ef9 ef9Var = this.b;
-        switch (b) {
-            case 0:
-                ef9Var.a = obj;
-                throw new j1(this);
-            default:
-                ef9Var.a = obj;
-                throw new j1(this);
-        }
+    @Override // tg0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= TLObject.FLAG_31;
+        return this.c.j(null, this);
     }
 }

@@ -1,80 +1,156 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
+import android.graphics.Typeface;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class aa8 implements fkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ba8 b;
+public class aa8 extends View {
+    public final Paint E;
+    public boolean F;
+    public boolean G;
+    public int a;
+    public final nvb b;
+    public float c;
+    public boolean d;
+    public int e;
+    public int f;
+    public final yl h;
+    public final yl n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public RadialGradient y;
 
-    public /* synthetic */ aa8(ba8 ba8Var, byte b) {
-        this.a = b;
-        this.b = ba8Var;
+    public aa8(Context context, nvb nvbVar) {
+        super(context);
+        this.c = 0.0f;
+        n63 n63Var = n63.h;
+        this.h = new yl(this, 350L, n63Var);
+        this.n = new yl(this, 350L, n63Var);
+        this.E = new Paint(1);
+        this.b = nvbVar;
+        this.a = svb.w0(svb.s8, nvbVar);
+        b(-1, -1, false);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0077, code lost:
-    
-        if (r4.b.contains(java.lang.Long.valueOf(r9.id)) == false) goto L28;
-     */
-    @Override // fkc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Object obj) {
-        int i;
-        na8 na8Var;
-        ia8 ia8Var;
-        byte b = this.a;
-        ba8 ba8Var = this.b;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                ia8 ia8Var2 = ba8Var.e;
-                TL_stars.StarGift starGift = num.intValue() == 0 ? null : (TL_stars.StarGift) ia8Var2.N.get(num);
-                ia8Var2.L = starGift;
-                pa8 pa8Var = ia8Var2.q0;
-                vj9 vj9Var = ia8Var2.K;
-                if (starGift != null) {
-                    if (vj9Var != null) {
-                        break;
-                    }
-                    i = ((e) pa8Var).currentAccount;
-                    vj9 vj9Var2 = new vj9(i, ia8Var2.L.id, new aa8(ba8Var, (byte) 2));
-                    vj9Var2.x = true;
-                    ia8Var2.K = vj9Var2;
-                    vj9Var2.o(false);
-                } else if (vj9Var != null) {
-                    vj9Var.i();
-                    ia8Var2.K = null;
-                }
-                ia8Var2.e();
-                (pa8Var.J.getCurrentPosition() == 1 ? pa8Var.n : pa8Var.h).d();
-                break;
-            case 1:
-                ia8 ia8Var3 = ba8Var.e;
-                ia8Var3.h = ((Integer) obj).intValue();
-                ia8Var3.r = null;
-                ia8Var3.s = null;
-                ia8Var3.J = null;
-                ia8Var3.j(true);
-                ia8Var3.i();
-                ia8Var3.f(true);
-                ha8 ha8Var = ia8Var3.E;
-                if (ha8Var != null) {
-                    ha8Var.invalidate();
-                }
-                pa8 pa8Var2 = ia8Var3.q0;
-                ia8 ia8Var4 = pa8Var2.n;
-                if (ia8Var4 != null && (na8Var = ia8Var4.a) != null && (ia8Var = pa8Var2.h) != null) {
-                    na8Var.a(ia8Var.h);
-                    break;
-                }
-                break;
-            default:
-                ba8Var.e.d();
-                break;
+    public final void b(int i, int i2, boolean z) {
+        hh7 hh7Var;
+        gh7 gh7Var = null;
+        if (i2 >= 0 && i >= 0 && (hh7Var = qh7.s1(i).I3) != null) {
+            gh7Var = hh7Var.d(i2);
         }
+        c(gh7Var, z);
+    }
+
+    public final void c(gh7 gh7Var, boolean z) {
+        this.d = false;
+        nvb nvbVar = this.b;
+        if (gh7Var == null) {
+            this.d = true;
+            int w0 = svb.w0(svb.s8, nvbVar);
+            this.f = w0;
+            this.e = w0;
+        } else {
+            boolean b = nvbVar != null ? nvbVar.b() : svb.I.o();
+            this.e = gh7Var.c(b);
+            this.f = gh7Var.d(b);
+        }
+        if (!z) {
+            this.h.a(this.e, true);
+            this.n.a(this.f, true);
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        int w0;
+        boolean z = this.d;
+        yl ylVar = this.n;
+        yl ylVar2 = this.h;
+        if (z && (this.e != (w0 = svb.w0(svb.s8, this.b)) || this.f != w0)) {
+            this.f = w0;
+            this.e = w0;
+            ylVar2.a(w0, true);
+            ylVar.a(w0, true);
+        }
+        int a = ylVar2.a(this.e, false);
+        int a2 = ylVar.a(this.f, false);
+        RadialGradient radialGradient = this.y;
+        Paint paint = this.E;
+        if (radialGradient == null || this.r != a || this.s != a2 || this.w != getWidth() || this.x != getHeight()) {
+            this.w = getWidth();
+            this.x = getHeight();
+            float f = this.w;
+            float f2 = f / 2.0f;
+            float f3 = this.x;
+            float f4 = f3 * 0.4f;
+            Typeface typeface = ul.a;
+            float f5 = f - 0.0f;
+            float f6 = f3 - 0.0f;
+            float sqrt = ((float) Math.sqrt((f6 * f6) + (f5 * f5))) * 0.75f;
+            this.s = a2;
+            this.r = a;
+            RadialGradient radialGradient2 = new RadialGradient(f2, f4, sqrt, new int[]{a2, a}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+            this.y = radialGradient2;
+            paint.setShader(radialGradient2);
+            a();
+        }
+        if (this.c >= 1.0f || this.F) {
+            canvas2 = canvas;
+        } else {
+            canvas2 = canvas;
+            canvas2.drawColor(this.a);
+        }
+        paint.setAlpha(this.F ? yt7.d4 : (int) (this.c * 255.0f));
+        canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+    }
+
+    public int getActionBarButtonColor() {
+        int i = svb.v8;
+        nvb nvbVar = this.b;
+        return qo2.f(this.c, svb.w0(i, nvbVar), this.d ? svb.w0(i, nvbVar) : -1);
+    }
+
+    public int getColor() {
+        return qo2.f(this.c, svb.w0(svb.s8, this.b), qo2.f(0.75f, this.h.c, this.n.c));
+    }
+
+    public int getTabsViewBackgroundColor() {
+        int i = svb.s8;
+        nvb nvbVar = this.b;
+        int w0 = ul.B(svb.w0(i, nvbVar)) > 0.721f ? svb.w0(svb.v8, nvbVar) : svb.a(0.08f, -0.08f, svb.w0(i, nvbVar));
+        yl ylVar = this.h;
+        int i2 = ylVar.c;
+        yl ylVar2 = this.n;
+        return qo2.f(this.c, w0, ul.B(qo2.f(0.75f, i2, ylVar2.c)) > 0.721f ? svb.w0(svb.v6, nvbVar) : svb.a(0.08f, -0.08f, qo2.f(0.75f, ylVar.c, ylVar2.c)));
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (!this.G) {
+            i2 = er8.B(230.0f, ul.m, TLObject.FLAG_30);
+        }
+        super.onMeasure(i, i2);
+    }
+
+    public void setProgressToGradient(float f) {
+        if (Math.abs(this.c - f) > 0.001f) {
+            this.c = f;
+            a();
+            invalidate();
+        }
+    }
+
+    public void a() {
     }
 }

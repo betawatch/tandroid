@@ -1,94 +1,51 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class end extends AbstractList implements lxd {
-    public boolean a = true;
+public final class end extends gnd {
+    public final transient int h;
+    public final transient int n;
+    public final /* synthetic */ gnd r;
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean add(Object obj) {
-        h();
-        return super.add(obj);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public end(gnd gndVar, int i, int i2) {
+        super((byte) 0);
+        this.r = gndVar;
+        this.h = i;
+        this.n = i2;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public boolean addAll(int i, Collection collection) {
-        h();
-        return super.addAll(i, collection);
+    @Override // java.util.List
+    public final Object get(int i) {
+        dgf.a(i, this.n);
+        return this.r.get(i + this.h);
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public void clear() {
-        h();
-        super.clear();
+    @Override // dmd
+    public final int i() {
+        return this.r.j() + this.h + this.n;
     }
 
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof List)) {
-            return false;
-        }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
-        }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
-            }
-        }
-        return true;
+    @Override // dmd
+    public final int j() {
+        return this.r.j() + this.h;
     }
 
-    public final void h() {
-        if (this.a) {
-            return;
-        }
-        b8d.b();
+    @Override // dmd
+    public final Object[] k() {
+        return this.r.k();
     }
 
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
+    @Override // gnd, java.util.List
+    /* renamed from: l */
+    public final gnd subList(int i, int i2) {
+        dgf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean remove(Object obj) {
-        h();
-        return super.remove(obj);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean removeAll(Collection collection) {
-        h();
-        return super.removeAll(collection);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean retainAll(Collection collection) {
-        h();
-        return super.retainAll(collection);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean addAll(Collection collection) {
-        h();
-        return super.addAll(collection);
+    public final int size() {
+        return this.n;
     }
 }

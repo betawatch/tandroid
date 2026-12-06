@@ -1,24 +1,32 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class uha extends xy2 {
-    public /* synthetic */ Object a;
-    public final /* synthetic */ vha b;
-    public int c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uha implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SessionsActivity b;
+    public final /* synthetic */ boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uha(vha vhaVar, xy2 xy2Var) {
-        super(xy2Var);
-        this.b = vhaVar;
+    public /* synthetic */ uha(SessionsActivity sessionsActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
+        this.c = z;
     }
 
-    @Override // og0
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= TLObject.FLAG_31;
-        return this.b.b(this);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                sessionsActivity.p0(z);
+                break;
+            default:
+                sessionsActivity.p0(z);
+                break;
+        }
     }
 }

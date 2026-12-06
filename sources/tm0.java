@@ -1,122 +1,74 @@
 // default package
 
-import android.graphics.Paint;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
+import android.graphics.Color;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class tm0 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class tm0 extends rm0 {
+    public final /* synthetic */ nvb s;
 
-    public /* synthetic */ tm0(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tm0(nvb nvbVar, nvb nvbVar2) {
+        super(nvbVar);
+        this.s = nvbVar2;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                rm0 rm0Var = (rm0) obj;
-                if (rm0Var != null) {
-                    rm0Var.d.add((vm0) obj2);
-                    break;
-                }
-                break;
-            case 1:
-                asb asbVar = (asb) obj2;
-                asbVar.k = pm.update(asbVar.l, (View) obj, asbVar.k, asbVar.b);
-                break;
-            default:
-                twc twcVar = (twc) obj2;
-                swc swcVar = twcVar.m;
-                if (swcVar != null) {
-                    swcVar.setPaused(!twcVar.n);
-                }
-                twcVar.a.isAttachedToWindow();
-                int i = twcVar.v0;
-                if (-1 != i) {
-                    if (i >= 0) {
-                        rt7.f(i).n(twcVar.x0, 70);
-                    }
-                    twcVar.v0 = -1;
-                    break;
-                }
-                break;
+    @Override // rm0, dm0
+    public final int D0() {
+        int a = a(this.d);
+        nvb nvbVar = this.s;
+        if (!svb.i1(nvbVar) || Color.alpha(svb.w0(svb.wa, nvbVar)) == 0) {
+            return a;
         }
+        return 0;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                vm0 vm0Var = (vm0) obj2;
-                rm0 rm0Var = (rm0) obj;
-                if (rm0Var != null) {
-                    ArrayList arrayList = rm0Var.d;
-                    arrayList.remove(vm0Var);
-                    if (rm0Var.e.isEmpty() && arrayList.isEmpty()) {
-                        rm0Var.n.a();
-                    }
-                }
-                vm0Var.n = null;
-                Paint paint = vm0Var.h;
-                vm0Var.o = null;
-                paint.setShader(null);
-                break;
-            case 1:
-                pm.release((View) obj, ((asb) obj2).k);
-                break;
-            default:
-                twc twcVar = (twc) obj2;
-                em1 em1Var = twcVar.a;
-                twcVar.f();
-                twcVar.M = false;
-                twcVar.N = 0L;
-                twcVar.k();
-                axa axaVar = twcVar.Z;
-                if (axaVar != null) {
-                    axaVar.d();
-                    twcVar.Z = null;
-                }
-                twcVar.a0 = 1.0f;
-                em1Var.invalidate();
-                if (em1Var.getParent() instanceof View) {
-                    ((View) em1Var.getParent()).invalidate();
-                }
-                twcVar.l();
-                ezc ezcVar = twcVar.k;
-                WeakHashMap weakHashMap = ezcVar.e;
-                weakHashMap.remove((em1) obj);
-                if (weakHashMap.isEmpty()) {
-                    ezcVar.a();
-                }
-                em1Var.isAttachedToWindow();
-                int i = twcVar.v0;
-                if (-1 != i) {
-                    if (i >= 0) {
-                        rt7.f(i).n(twcVar.x0, 70);
-                    }
-                    twcVar.v0 = -1;
-                }
-                swc swcVar = twcVar.m;
-                if (swcVar != null) {
-                    swcVar.setPaused(true);
-                }
-                twcVar.l.stop();
-                twcVar.H = false;
-                break;
+    @Override // rm0, dm0
+    public final int D1() {
+        nvb nvbVar = this.s;
+        return svb.i1(nvbVar) ? svb.w0(svb.xa, nvbVar) : a(this.b);
+    }
+
+    @Override // rm0, dm0
+    public final int U() {
+        int a = a(this.c);
+        nvb nvbVar = this.s;
+        if (!svb.i1(nvbVar) || Color.alpha(svb.w0(svb.wa, nvbVar)) == 0) {
+            return a;
         }
+        return 0;
+    }
+
+    @Override // rm0, om0
+    public final float h1() {
+        return svb.i1(this.s) ? ul.O(2.25f) : this.n;
+    }
+
+    @Override // rm0, dm0
+    public final float q1() {
+        return ul.O(0.6f);
+    }
+
+    @Override // rm0, dm0
+    public final int r1() {
+        nvb nvbVar = this.s;
+        if (svb.i1(nvbVar)) {
+            return svb.w0(svb.ya, nvbVar);
+        }
+        return 0;
+    }
+
+    @Override // rm0, dm0
+    public final int s0() {
+        nvb nvbVar = this.s;
+        if (svb.i1(nvbVar)) {
+            return svb.w0(svb.wa, nvbVar);
+        }
+        return 0;
+    }
+
+    @Override // rm0, om0
+    public final float u0() {
+        return svb.i1(this.s) ? ul.O(1.0f) : this.r;
     }
 }

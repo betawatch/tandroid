@@ -1,158 +1,166 @@
 // default package
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
+import android.os.Bundle;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class qjd extends hcd implements List, RandomAccess, j$.util.List {
-    public static final ajd n = new ajd(bld.w, 0);
+public abstract class qjd extends gcd {
+    public final /* synthetic */ byte b;
 
-    @Override // java.util.List
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
-        int i;
-        if (obj == this) {
-            return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qjd(byte b) {
+        super("com.google.android.gms.cast.internal.IBundleCallback", (byte) 4);
+        this.b = b;
+        switch (b) {
+            case 1:
+                super("com.google.android.gms.cast.internal.ICastDeviceControllerListener", (byte) 4);
+                break;
+            default:
+                break;
         }
-        if (obj instanceof List) {
-            List list = (List) obj;
-            int size = size();
-            if (size == list.size()) {
-                if (list instanceof RandomAccess) {
-                    for (0; i < size; i + 1) {
-                        Object obj2 = get(i);
-                        Object obj3 = list.get(i);
-                        i = (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) ? i + 1 : 0;
-                    }
-                    return true;
+    }
+
+    public abstract void T(os osVar, String str, String str2, boolean z);
+
+    public abstract void U(Bundle bundle);
+
+    public abstract void V(int i);
+
+    public abstract void W(int i);
+
+    public abstract void X(int i);
+
+    public abstract void Y(fid fidVar);
+
+    public abstract void Z(int i);
+
+    public void a0(String str, byte[] bArr) {
+        fsd.H.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
+    }
+
+    public abstract void c0(rid ridVar);
+
+    @Override // gcd
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        switch (this.b) {
+            case 0:
+                if (i == 1) {
+                    Bundle bundle = (Bundle) ntd.a(parcel, Bundle.CREATOR);
+                    ntd.b(parcel);
+                    U(bundle);
+                    break;
                 }
-                ajd listIterator = listIterator(0);
-                Iterator it = list.iterator();
-                while (true) {
-                    if (listIterator.hasNext()) {
-                        if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
-                            break;
-                        }
-                    } else if (!it.hasNext()) {
-                        return true;
-                    }
+                break;
+            default:
+                switch (i) {
+                    case 1:
+                        int readInt = parcel.readInt();
+                        ntd.b(parcel);
+                        d0(readInt);
+                        break;
+                    case 2:
+                        os osVar = (os) ntd.a(parcel, os.CREATOR);
+                        String readString = parcel.readString();
+                        String readString2 = parcel.readString();
+                        boolean z = parcel.readInt() != 0;
+                        ntd.b(parcel);
+                        T(osVar, readString, readString2, z);
+                        break;
+                    case 3:
+                        int readInt2 = parcel.readInt();
+                        ntd.b(parcel);
+                        V(readInt2);
+                        break;
+                    case 4:
+                        parcel.readString();
+                        parcel.readDouble();
+                        int i2 = ntd.a;
+                        parcel.readInt();
+                        ntd.b(parcel);
+                        g0();
+                        break;
+                    case 5:
+                        String readString3 = parcel.readString();
+                        String readString4 = parcel.readString();
+                        ntd.b(parcel);
+                        i0(readString3, readString4);
+                        break;
+                    case 6:
+                        String readString5 = parcel.readString();
+                        byte[] createByteArray = parcel.createByteArray();
+                        ntd.b(parcel);
+                        a0(readString5, createByteArray);
+                        break;
+                    case 7:
+                        int readInt3 = parcel.readInt();
+                        ntd.b(parcel);
+                        X(readInt3);
+                        break;
+                    case 8:
+                        int readInt4 = parcel.readInt();
+                        ntd.b(parcel);
+                        Z(readInt4);
+                        break;
+                    case 9:
+                        int readInt5 = parcel.readInt();
+                        ntd.b(parcel);
+                        W(readInt5);
+                        break;
+                    case 10:
+                        parcel.readString();
+                        long readLong = parcel.readLong();
+                        int readInt6 = parcel.readInt();
+                        ntd.b(parcel);
+                        f0(readInt6, readLong);
+                        break;
+                    case 11:
+                        parcel.readString();
+                        long readLong2 = parcel.readLong();
+                        ntd.b(parcel);
+                        e0(readLong2);
+                        break;
+                    case 12:
+                        fid fidVar = (fid) ntd.a(parcel, fid.CREATOR);
+                        ntd.b(parcel);
+                        Y(fidVar);
+                        break;
+                    case 13:
+                        rid ridVar = (rid) ntd.a(parcel, rid.CREATOR);
+                        ntd.b(parcel);
+                        c0(ridVar);
+                        break;
+                    case 14:
+                        int readInt7 = parcel.readInt();
+                        ntd.b(parcel);
+                        b0(readInt7);
+                        break;
+                    case 15:
+                        int readInt8 = parcel.readInt();
+                        ntd.b(parcel);
+                        h0(readInt8);
+                        break;
                 }
-            }
+                break;
         }
-        return false;
+        return true;
     }
 
-    @Override // java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
+    public abstract void d0(int i);
+
+    public abstract void e0(long j);
+
+    public abstract void f0(int i, long j);
+
+    public void g0() {
+        fsd.H.b("Deprecated callback: \"onStatusReceived\"", new Object[0]);
     }
 
-    @Override // java.util.List
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
+    public abstract void i0(String str, String str2);
+
+    public void b0(int i) {
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final /* synthetic */ Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.List
-    public final /* synthetic */ ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // hcd
-    public int p(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override // java.util.List
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void replaceAll(UnaryOperator unaryOperator) {
-        List.-CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override // java.util.List
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void sort(Comparator comparator) {
-        List.-CC.$default$sort(this, comparator);
-    }
-
-    @Override // java.util.List
-    /* renamed from: y */
-    public qjd subList(int i, int i2) {
-        rif.c(i, i2, size());
-        int i3 = i2 - i;
-        return i3 == size() ? this : i3 == 0 ? bld.w : new ijd(this, i, i3);
-    }
-
-    @Override // java.util.List
-    /* renamed from: z, reason: merged with bridge method [inline-methods] */
-    public final ajd listIterator(int i) {
-        rif.b(i, size());
-        return isEmpty() ? n : new ajd(this, i);
+    public void h0(int i) {
     }
 }

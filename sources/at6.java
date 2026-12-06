@@ -1,68 +1,81 @@
 // default package
 
-import java.util.HashMap;
+import android.util.Pair;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class at6 extends ps6 {
-    public String B;
-    public String C;
-    public String D;
-    public int E;
-    public int F;
-    public int G;
-    public boolean H;
-    public CharSequence I;
-    public TLRPC.Document J;
-    public TLRPC.Photo K;
-    public TLRPC.PhotoSize L;
-    public TLRPC.PhotoSize M;
-    public TLRPC.BotInlineResult N;
-    public HashMap O;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class at6 {
+    public final int a;
+    public TLRPC.TL_inputDocument b;
+    public long c = -9223372036854775807L;
+    public final ArrayList d = new ArrayList();
+    public final pa6 e = new pa6(this, (byte) 18);
 
-    @Override // ps6
-    public final String a() {
-        if (this.L != null) {
-            ze4.H(nic.t0);
-            return ze4.L(this.L, null, true, true).getAbsolutePath();
-        }
-        if (this.J == null) {
-            return kr5.w(this.C).getAbsolutePath();
-        }
-        ze4.H(nic.t0);
-        return ze4.L(this.J, null, true, true).getAbsolutePath();
+    public at6(int i) {
+        this.a = i;
     }
 
-    /* renamed from: f, reason: merged with bridge method [inline-methods] */
-    public final at6 clone() {
-        at6 at6Var = new at6();
-        at6Var.B = this.B;
-        at6Var.C = this.C;
-        at6Var.D = this.D;
-        at6Var.E = this.E;
-        at6Var.F = this.F;
-        at6Var.G = this.G;
-        at6Var.H = this.H;
-        at6Var.I = this.I;
-        at6Var.J = this.J;
-        at6Var.K = this.K;
-        at6Var.L = this.L;
-        at6Var.M = this.M;
-        at6Var.N = this.N;
-        at6Var.O = this.O;
-        return at6Var;
+    public final void a() {
+        if (this.b == null) {
+            return;
+        }
+        d();
+        this.b = null;
     }
 
-    public final String g() {
-        if (this.L != null) {
-            ze4.H(nic.t0);
-            return ze4.L(this.L, null, true, true).getAbsolutePath();
+    public final long b() {
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        long j = 0;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Pair pair = (Pair) obj;
+            j += ((Long) pair.second).longValue() - ((Long) pair.first).longValue();
         }
-        if (this.J == null) {
-            return this.C;
+        return j;
+    }
+
+    public final void c(long j, long j2) {
+        ArrayList arrayList;
+        int i = 0;
+        while (true) {
+            arrayList = this.d;
+            if (i >= arrayList.size() || ((Long) ((Pair) arrayList.get(i)).first).longValue() > j) {
+                break;
+            } else {
+                i++;
+            }
         }
-        ze4.H(nic.t0);
-        return ze4.L(this.J, null, true, true).getAbsolutePath();
+        arrayList.add(i, new Pair(Long.valueOf(j), Long.valueOf(j2)));
+        int max = Math.max(0, i - 1);
+        while (max < arrayList.size() - 1) {
+            Pair pair = (Pair) arrayList.get(max);
+            int i2 = max + 1;
+            Pair pair2 = (Pair) arrayList.get(i2);
+            if (((Long) pair.second).longValue() >= ((Long) pair2.first).longValue()) {
+                arrayList.set(max, new Pair((Long) pair.first, Long.valueOf(Math.max(((Long) pair.second).longValue(), ((Long) pair2.second).longValue()))));
+                arrayList.remove(i2);
+            } else {
+                max = i2;
+            }
+        }
+    }
+
+    public final void d() {
+        ul.r(this.e);
+        if (this.b == null || b() < 3000) {
+            return;
+        }
+        TLRPC.TL_messages_reportMusicListen tL_messages_reportMusicListen = new TLRPC.TL_messages_reportMusicListen();
+        tL_messages_reportMusicListen.id = this.b;
+        tL_messages_reportMusicListen.listened_duration = (int) Math.round(b() / 1000.0d);
+        ConnectionsManager.getInstance(this.a).sendRequest(tL_messages_reportMusicListen, null);
+        this.c = -9223372036854775807L;
+        this.d.clear();
     }
 }

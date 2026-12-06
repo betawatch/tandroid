@@ -1,67 +1,336 @@
 // default package
 
-import android.app.Application;
-import java.lang.reflect.InvocationTargetException;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.os.Build;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.SparseArray;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewParent;
+import android.view.WindowInsets;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityManager;
+import java.lang.ref.WeakReference;
+import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class gpc extends tj5 {
-    public static gpc H;
-    public static final gl2 I = new gl2(29);
-    public final Application G;
+public abstract class gpc {
+    public static WeakHashMap a = null;
+    public static Field b = null;
+    public static boolean c = false;
+    public static final int[] d = {R.id.accessibility_custom_action_0, R.id.accessibility_custom_action_1, R.id.accessibility_custom_action_2, R.id.accessibility_custom_action_3, R.id.accessibility_custom_action_4, R.id.accessibility_custom_action_5, R.id.accessibility_custom_action_6, R.id.accessibility_custom_action_7, R.id.accessibility_custom_action_8, R.id.accessibility_custom_action_9, R.id.accessibility_custom_action_10, R.id.accessibility_custom_action_11, R.id.accessibility_custom_action_12, R.id.accessibility_custom_action_13, R.id.accessibility_custom_action_14, R.id.accessibility_custom_action_15, R.id.accessibility_custom_action_16, R.id.accessibility_custom_action_17, R.id.accessibility_custom_action_18, R.id.accessibility_custom_action_19, R.id.accessibility_custom_action_20, R.id.accessibility_custom_action_21, R.id.accessibility_custom_action_22, R.id.accessibility_custom_action_23, R.id.accessibility_custom_action_24, R.id.accessibility_custom_action_25, R.id.accessibility_custom_action_26, R.id.accessibility_custom_action_27, R.id.accessibility_custom_action_28, R.id.accessibility_custom_action_29, R.id.accessibility_custom_action_30, R.id.accessibility_custom_action_31};
+    public static final toc e = new toc();
+    public static final voc f = new voc();
 
-    public gpc(Application application) {
-        super((byte) 29);
-        this.G = application;
+    public static xqc a(View view) {
+        WeakHashMap weakHashMap = a;
+        if (weakHashMap == null) {
+            weakHashMap = new WeakHashMap();
+            a = weakHashMap;
+        }
+        xqc xqcVar = (xqc) weakHashMap.get(view);
+        if (xqcVar != null) {
+            return xqcVar;
+        }
+        xqc xqcVar2 = new xqc(view);
+        a.put(view, xqcVar2);
+        return xqcVar2;
     }
 
-    @Override // tj5, hpc
-    public final epc c(Class cls, b43 b43Var) {
-        b43Var.getClass();
-        if (this.G != null) {
-            return j(cls);
+    public static zad b(View view, zad zadVar) {
+        WindowInsets g = zadVar.g();
+        if (g != null) {
+            WindowInsets a2 = Build.VERSION.SDK_INT >= 30 ? dpc.a(view, g) : woc.a(view, g);
+            if (!a2.equals(g)) {
+                return zad.h(view, a2);
+            }
         }
-        Application application = (Application) b43Var.b(I);
-        if (application != null) {
-            return k(cls, application);
-        }
-        if (!ql.class.isAssignableFrom(cls)) {
-            return eze.a(cls);
-        }
-        zf6.i("CreationExtras must have an application by `APPLICATION_KEY`");
-        return null;
+        return zadVar;
     }
 
-    @Override // tj5
-    public final epc j(Class cls) {
-        Application application = this.G;
-        if (application != null) {
-            return k(cls, application);
+    public static boolean c(View view, KeyEvent keyEvent) {
+        if (Build.VERSION.SDK_INT >= 28) {
+            return false;
         }
-        ucc.f("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
-        return null;
+        ArrayList arrayList = fpc.d;
+        fpc fpcVar = (fpc) view.getTag(R.id.tag_unhandled_key_event_manager);
+        if (fpcVar == null) {
+            fpcVar = new fpc();
+            fpcVar.a = null;
+            fpcVar.b = null;
+            fpcVar.c = null;
+            view.setTag(R.id.tag_unhandled_key_event_manager, fpcVar);
+        }
+        if (keyEvent.getAction() == 0) {
+            WeakHashMap weakHashMap = fpcVar.a;
+            if (weakHashMap != null) {
+                weakHashMap.clear();
+            }
+            ArrayList arrayList2 = fpc.d;
+            if (!arrayList2.isEmpty()) {
+                synchronized (arrayList2) {
+                    if (fpcVar.a == null) {
+                        fpcVar.a = new WeakHashMap();
+                    }
+                    for (int size = arrayList2.size() - 1; size >= 0; size--) {
+                        ArrayList arrayList3 = fpc.d;
+                        View view2 = (View) ((WeakReference) arrayList3.get(size)).get();
+                        if (view2 == null) {
+                            arrayList3.remove(size);
+                        } else {
+                            fpcVar.a.put(view2, Boolean.TRUE);
+                            for (ViewParent parent = view2.getParent(); parent instanceof View; parent = parent.getParent()) {
+                                fpcVar.a.put((View) parent, Boolean.TRUE);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        View a2 = fpcVar.a(view);
+        if (keyEvent.getAction() == 0) {
+            int keyCode = keyEvent.getKeyCode();
+            if (a2 != null && !KeyEvent.isModifierKey(keyCode)) {
+                SparseArray sparseArray = fpcVar.b;
+                if (sparseArray == null) {
+                    sparseArray = new SparseArray();
+                    fpcVar.b = sparseArray;
+                }
+                sparseArray.put(keyCode, new WeakReference(a2));
+            }
+        }
+        return a2 != null;
     }
 
-    public final epc k(Class cls, Application application) {
-        if (!ql.class.isAssignableFrom(cls)) {
-            return eze.a(cls);
+    public static boolean d(View view, KeyEvent keyEvent) {
+        ArrayList arrayList;
+        int size;
+        int indexOfKey;
+        if (Build.VERSION.SDK_INT < 28) {
+            ArrayList arrayList2 = fpc.d;
+            fpc fpcVar = (fpc) view.getTag(R.id.tag_unhandled_key_event_manager);
+            WeakReference weakReference = null;
+            if (fpcVar == null) {
+                fpcVar = new fpc();
+                fpcVar.a = null;
+                fpcVar.b = null;
+                fpcVar.c = null;
+                view.setTag(R.id.tag_unhandled_key_event_manager, fpcVar);
+            }
+            WeakReference weakReference2 = fpcVar.c;
+            if (weakReference2 == null || weakReference2.get() != keyEvent) {
+                fpcVar.c = new WeakReference(keyEvent);
+                SparseArray sparseArray = fpcVar.b;
+                if (sparseArray == null) {
+                    sparseArray = new SparseArray();
+                    fpcVar.b = sparseArray;
+                }
+                if (keyEvent.getAction() == 1 && (indexOfKey = sparseArray.indexOfKey(keyEvent.getKeyCode())) >= 0) {
+                    weakReference = (WeakReference) sparseArray.valueAt(indexOfKey);
+                    sparseArray.removeAt(indexOfKey);
+                }
+                if (weakReference == null) {
+                    weakReference = (WeakReference) sparseArray.get(keyEvent.getKeyCode());
+                }
+                if (weakReference != null) {
+                    View view2 = (View) weakReference.get();
+                    if (view2 == null || !view2.isAttachedToWindow() || (arrayList = (ArrayList) view2.getTag(R.id.tag_unhandled_key_listeners)) == null || (size = arrayList.size() - 1) < 0) {
+                        return true;
+                    }
+                    arrayList.get(size).getClass();
+                    lec.d();
+                    return false;
+                }
+            }
+        }
+        return false;
+    }
+
+    public static View.AccessibilityDelegate e(View view) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return cpc.a(view);
+        }
+        if (c) {
+            return null;
+        }
+        if (b == null) {
+            try {
+                Field declaredField = View.class.getDeclaredField("mAccessibilityDelegate");
+                b = declaredField;
+                declaredField.setAccessible(true);
+            } catch (Throwable unused) {
+                c = true;
+                return null;
+            }
         }
         try {
-            epc epcVar = (epc) cls.getConstructor(Application.class).newInstance(application);
-            epcVar.getClass();
-            return epcVar;
-        } catch (IllegalAccessException e) {
-            zv9.c("Cannot create an instance of ", cls, e);
+            Object obj = b.get(view);
+            if (obj instanceof View.AccessibilityDelegate) {
+                return (View.AccessibilityDelegate) obj;
+            }
             return null;
-        } catch (InstantiationException e2) {
-            zv9.c("Cannot create an instance of ", cls, e2);
+        } catch (Throwable unused2) {
+            c = true;
             return null;
-        } catch (NoSuchMethodException e3) {
-            zv9.c("Cannot create an instance of ", cls, e3);
+        }
+    }
+
+    public static ArrayList f(mr7 mr7Var) {
+        ArrayList arrayList = (ArrayList) mr7Var.getTag(R.id.tag_accessibility_actions);
+        if (arrayList != null) {
+            return arrayList;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        mr7Var.setTag(R.id.tag_accessibility_actions, arrayList2);
+        return arrayList2;
+    }
+
+    public static String[] g(zp zpVar) {
+        return Build.VERSION.SDK_INT >= 31 ? epc.a(zpVar) : (String[]) zpVar.getTag(R.id.tag_on_receive_content_mime_types);
+    }
+
+    public static void h(int i, View view) {
+        Object tag;
+        AccessibilityManager accessibilityManager = (AccessibilityManager) view.getContext().getSystemService("accessibility");
+        if (accessibilityManager.isEnabled()) {
+            int i2 = Build.VERSION.SDK_INT;
+            CharSequence charSequence = null;
+            if (i2 >= 28) {
+                tag = bpc.a(view);
+            } else {
+                tag = view.getTag(R.id.tag_accessibility_pane_title);
+                if (!CharSequence.class.isInstance(tag)) {
+                    tag = null;
+                }
+            }
+            boolean z = ((CharSequence) tag) != null && view.isShown() && view.getWindowVisibility() == 0;
+            if (view.getAccessibilityLiveRegion() != 0 || z) {
+                AccessibilityEvent obtain = AccessibilityEvent.obtain();
+                obtain.setEventType(z ? 32 : 2048);
+                obtain.setContentChangeTypes(i);
+                if (z) {
+                    List<CharSequence> text = obtain.getText();
+                    if (i2 >= 28) {
+                        charSequence = bpc.a(view);
+                    } else {
+                        Object tag2 = view.getTag(R.id.tag_accessibility_pane_title);
+                        if (CharSequence.class.isInstance(tag2)) {
+                            charSequence = tag2;
+                        }
+                    }
+                    text.add(charSequence);
+                    if (view.getImportantForAccessibility() == 0) {
+                        view.setImportantForAccessibility(1);
+                    }
+                }
+                view.sendAccessibilityEventUnchecked(obtain);
+                return;
+            }
+            if (i != 32) {
+                if (view.getParent() != null) {
+                    try {
+                        view.getParent().notifySubtreeAccessibilityStateChanged(view, view, i);
+                        return;
+                    } catch (AbstractMethodError e2) {
+                        Log.e("ViewCompat", view.getParent().getClass().getSimpleName().concat(" does not fully implement ViewParent"), e2);
+                        return;
+                    }
+                }
+                return;
+            }
+            AccessibilityEvent obtain2 = AccessibilityEvent.obtain();
+            view.onInitializeAccessibilityEvent(obtain2);
+            obtain2.setEventType(32);
+            obtain2.setContentChangeTypes(i);
+            obtain2.setSource(view);
+            view.onPopulateAccessibilityEvent(obtain2);
+            List<CharSequence> text2 = obtain2.getText();
+            if (i2 >= 28) {
+                charSequence = bpc.a(view);
+            } else {
+                Object tag3 = view.getTag(R.id.tag_accessibility_pane_title);
+                if (CharSequence.class.isInstance(tag3)) {
+                    charSequence = tag3;
+                }
+            }
+            text2.add(charSequence);
+            accessibilityManager.sendAccessibilityEvent(obtain2);
+        }
+    }
+
+    public static zad i(View view, zad zadVar) {
+        WindowInsets g = zadVar.g();
+        if (g != null) {
+            WindowInsets b2 = woc.b(view, g);
+            if (!b2.equals(g)) {
+                return zad.h(view, b2);
+            }
+        }
+        return zadVar;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static dy2 j(View view, dy2 dy2Var) {
+        if (Log.isLoggable("ViewCompat", 3)) {
+            Log.d("ViewCompat", "performReceiveContent: " + dy2Var + ", view=" + view.getClass().getSimpleName() + "[" + view.getId() + "]");
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            return epc.b(view, dy2Var);
+        }
+        nub nubVar = (nub) view.getTag(R.id.tag_on_receive_content_listener);
+        ty7 ty7Var = e;
+        if (nubVar == null) {
+            if (view instanceof ty7) {
+                ty7Var = (ty7) view;
+            }
+            return ty7Var.a(dy2Var);
+        }
+        dy2 a2 = nub.a(view, dy2Var);
+        if (a2 == null) {
             return null;
-        } catch (InvocationTargetException e4) {
-            zv9.c("Cannot create an instance of ", cls, e4);
-            return null;
+        }
+        if (view instanceof ty7) {
+            ty7Var = (ty7) view;
+        }
+        return ty7Var.a(a2);
+    }
+
+    public static void k(View view, Context context, int[] iArr, AttributeSet attributeSet, TypedArray typedArray, int i) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            cpc.b(view, context, iArr, attributeSet, typedArray, i, 0);
+        }
+    }
+
+    public static void l(View view, r4 r4Var) {
+        if (r4Var == null && (e(view) instanceof q4)) {
+            r4Var = new r4();
+        }
+        if (view.getImportantForAccessibility() == 0) {
+            view.setImportantForAccessibility(1);
+        }
+        view.setAccessibilityDelegate(r4Var == null ? null : r4Var.b);
+    }
+
+    public static void m(View view, CharSequence charSequence) {
+        new uoc(R.id.tag_accessibility_pane_title, CharSequence.class, 8, 28, (byte) 1).a(view, charSequence);
+        voc vocVar = f;
+        if (charSequence == null) {
+            vocVar.a.remove(view);
+            view.removeOnAttachStateChangeListener(vocVar);
+            view.getViewTreeObserver().removeOnGlobalLayoutListener(vocVar);
+        } else {
+            vocVar.a.put(view, Boolean.valueOf(view.isShown() && view.getWindowVisibility() == 0));
+            view.addOnAttachStateChangeListener(vocVar);
+            if (view.isAttachedToWindow()) {
+                view.getViewTreeObserver().addOnGlobalLayoutListener(vocVar);
+            }
         }
     }
 }

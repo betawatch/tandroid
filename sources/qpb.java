@@ -1,30 +1,25 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class qpb {
-    public static final qpb a;
-    public static final qpb b;
-    public static final qpb c;
-    public static final /* synthetic */ qpb[] d;
+public abstract class qpb {
+    public int a;
+    public ByteBuffer b;
+    public int c;
+    public int d;
 
-    static {
-        qpb qpbVar = new qpb("LEFT", 0);
-        a = qpbVar;
-        qpb qpbVar2 = new qpb("CENTER", 1);
-        b = qpbVar2;
-        qpb qpbVar3 = new qpb("RIGHT", 2);
-        c = qpbVar3;
-        d = new qpb[]{qpbVar, qpbVar2, qpbVar3};
+    public qpb() {
+        if (rif.F == null) {
+            rif.F = new rif((byte) 28);
+        }
     }
 
-    public static qpb valueOf(String str) {
-        return (qpb) Enum.valueOf(qpb.class, str);
-    }
-
-    public static qpb[] values() {
-        return (qpb[]) d.clone();
+    public final int a(int i) {
+        if (i < this.d) {
+            return this.b.getShort(this.c + i);
+        }
+        return 0;
     }
 }

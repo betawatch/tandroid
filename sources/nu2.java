@@ -1,66 +1,50 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.TimeUnit;
+import java.util.function.LongSupplier;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class nu2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g27 b;
-    public final /* synthetic */ f17 c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class nu2 extends vt2 {
+    public int d;
+    public xr e;
+    public TimeUnit f;
 
-    public /* synthetic */ nu2(g27 g27Var, f17 f17Var, byte b) {
-        this.a = b;
-        this.b = g27Var;
-        this.c = f17Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r4v1, types: [mu2] */
+    /* JADX WARN: Type inference failed for: r5v0, types: [nu2, vt2] */
+    public final ou2 u(ju2 ju2Var) {
+        if (this.e == null) {
+            long j = this.d;
+            r(j >= 0 && j <= Long.MAX_VALUE, Long.valueOf(j));
+        }
+        if (this.f == null) {
+            throw new IllegalStateException("ConfigTime " + s() + " without a unit");
+        }
+        String s = s();
+        xr xrVar = this.e;
+        if (xrVar == null) {
+            final long j2 = this.d;
+            xrVar = new LongSupplier(j2) { // from class: mu2
+                public final /* synthetic */ int a;
+
+                {
+                    this.a = (int) j2;
+                }
+
+                @Override // java.util.function.LongSupplier
+                public final long getAsLong() {
+                    return this.a;
+                }
+            };
+        }
+        ou2 ou2Var = new ou2(s, xrVar, this.f, this.a);
+        q(ju2Var, ou2Var);
+        return ou2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        f17 f17Var = this.c;
-        g27 g27Var = this.b;
-        switch (b) {
-            case 0:
-                if (!g27Var.i()) {
-                    if (g27Var.x) {
-                        if (!g27.j(f17Var)) {
-                            if (g27Var.h(f17Var)) {
-                                g27Var.x = false;
-                            }
-                        }
-                    }
-                    g27Var.e.getClass();
-                    break;
-                }
-                break;
-            case 1:
-                g27Var.g.S(f17Var, TLObject.FLAG_31, 1, a47.X(new m37((byte) 7)));
-                break;
-            case 2:
-                g27Var.g.S(f17Var, TLObject.FLAG_31, 9, a47.X(new m37((byte) 12)));
-                break;
-            case 3:
-                g27Var.g.S(f17Var, TLObject.FLAG_31, 7, a47.X(new m37((byte) 9)));
-                break;
-            case 4:
-                g27Var.g.S(f17Var, TLObject.FLAG_31, 12, a47.X(new m37((byte) 11)));
-                break;
-            case 5:
-                g27Var.g.S(f17Var, TLObject.FLAG_31, 11, a47.X(new m37((byte) 8)));
-                break;
-            case 6:
-                g27Var.g.S(f17Var, TLObject.FLAG_31, 3, a47.X(new m37((byte) 13)));
-                break;
-            case 7:
-                g27Var.g.S(f17Var, TLObject.FLAG_31, 1, a47.X(new m37((byte) 7)));
-                break;
-            case 8:
-                g27Var.g.Q(f17Var, TLObject.FLAG_31);
-                break;
-            default:
-                g27Var.g.Q(f17Var, TLObject.FLAG_31);
-                break;
-        }
+    public final void v(long j) {
+        this.d = (int) j;
+        this.e = null;
     }
 }

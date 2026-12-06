@@ -1,25 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.AbstractCollection;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public enum r5f implements xwd {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF23(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF31(3);
-
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    r5f(int i) {
-        this.a = i;
-    }
-
-    @Override // xwd
-    public final int zza() {
-        return this.a;
-    }
+public final class r5f {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public Boolean f;
+    public Boolean g;
+    public Boolean h;
+    public Integer i;
+    public Integer j;
+    public AbstractCollection k;
 }

@@ -1,151 +1,83 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import org.telegram.tgnet.SerializedData;
+import org.json.JSONObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cv0 implements yjc {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class cv0 implements fkc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pw0 b;
-    public final /* synthetic */ nw0 c;
-    public final /* synthetic */ String d;
+    public final /* synthetic */ uw0 b;
+    public final /* synthetic */ sw0 c;
 
-    public /* synthetic */ cv0(pw0 pw0Var, nw0 nw0Var, String str, byte b) {
+    public /* synthetic */ cv0(uw0 uw0Var, sw0 sw0Var, byte b) {
         this.a = b;
-        this.b = pw0Var;
-        this.c = nw0Var;
-        this.d = str;
+        this.b = uw0Var;
+        this.c = sw0Var;
     }
 
-    @Override // yjc
+    @Override // fkc
     public final void a(Object obj, Object obj2) {
-        int i;
-        cn7 cn7Var;
+        yv0 yv0Var;
         byte b = this.a;
-        String str = this.d;
-        nw0 nw0Var = this.c;
-        pw0 pw0Var = this.b;
+        sw0 sw0Var = this.c;
+        uw0 uw0Var = this.b;
         switch (b) {
             case 0:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer = (TL_keyboard.TL_buttonTypeRequestPeer) nob.a((TL_keyboard.KeyboardButton) obj, TL_keyboard.TL_buttonTypeRequestPeer.class);
-                pw0 pw0Var2 = this.b;
-                nw0 nw0Var2 = this.c;
-                String str2 = this.d;
-                if (tL_buttonTypeRequestPeer == null) {
-                    hvb hvbVar = pw0Var2.e;
-                    if (tL_error == null) {
-                        new c41(pw0Var2, hvbVar).f0("UNKNOWN_BUTTON", false);
-                        pw0Var2.u(nw0Var2, "requested_chat_failed", pw0.x(str2, "req_id"));
-                        break;
-                    } else {
-                        new c41(pw0Var2, hvbVar).g0(tL_error, false);
-                        pw0Var2.u(nw0Var2, "requested_chat_failed", pw0.x(str2, "req_id"));
-                        break;
-                    }
+                String str = (String) obj2;
+                uw0Var.u(sw0Var, "emoji_status_access_requested", uw0.x(str, "status"));
+                if (((Boolean) obj).booleanValue() && "allowed".equalsIgnoreCase(str) && (yv0Var = uw0Var.c) != null) {
+                    yv0Var.a();
+                    break;
+                }
+                break;
+            case 1:
+                Boolean bool = (Boolean) obj;
+                Boolean bool2 = (Boolean) obj2;
+                if (uw0Var.c != null && bool.booleanValue()) {
+                    uw0Var.c.w(bool2.booleanValue());
+                }
+                uw0Var.l0.i(new dv0(uw0Var, sw0Var, (byte) 1));
+                break;
+            case 2:
+                if (((Boolean) obj).booleanValue()) {
+                    xp0 xp0Var = uw0Var.k0;
+                    xp0Var.e = true;
+                    xp0Var.i();
+                }
+                uw0Var.s(sw0Var);
+                break;
+            case 3:
+                Boolean bool3 = (Boolean) obj;
+                String str2 = (String) obj2;
+                if (bool3.booleanValue()) {
+                    uw0Var.k0.e = true;
+                }
+                try {
+                    JSONObject jSONObject = new JSONObject();
+                    jSONObject.put("status", bool3.booleanValue() ? "authorized" : "failed");
+                    jSONObject.put("token", str2);
+                    uw0Var.u(sw0Var, "biometry_auth_requested", jSONObject);
+                    break;
+                } catch (Exception e) {
+                    if4.g(e, true);
+                    return;
+                }
+            default:
+                String str3 = (String) obj;
+                TLRPC.Document document = (TLRPC.Document) obj2;
+                if (str3 != null) {
+                    uw0Var.u(sw0Var, "emoji_status_failed", uw0.x(str3, "error"));
+                    break;
                 } else {
-                    TLRPC.RequestPeerType requestPeerType = tL_buttonTypeRequestPeer.peer_type;
-                    if (!(requestPeerType instanceof TLRPC.TL_requestPeerTypeCreateBot)) {
-                        if ((requestPeerType instanceof TLRPC.TL_requestPeerTypeUser) && (i = tL_buttonTypeRequestPeer.max_quantity) > 1) {
-                            TLRPC.TL_requestPeerTypeUser tL_requestPeerTypeUser = (TLRPC.TL_requestPeerTypeUser) requestPeerType;
-                            boolean[] zArr = new boolean[1];
-                            Boolean bool = tL_requestPeerTypeUser.bot;
-                            Boolean bool2 = tL_requestPeerTypeUser.premium;
-                            kv0 kv0Var = new kv0(pw0Var2, zArr, str2, tL_buttonTypeRequestPeer, nw0Var2);
-                            cn7 cn7Var2 = cn7.l2;
-                            e Q = LaunchActivity.Q();
-                            if (Q == null) {
-                                cn7Var = null;
-                            } else {
-                                cn7Var = cn7.l2;
-                                if (cn7Var == null) {
-                                    cn7 cn7Var3 = new cn7(Q, i, bool, bool2, kv0Var);
-                                    cn7Var3.show();
-                                    cn7.l2 = cn7Var3;
-                                    cn7Var = cn7Var3;
-                                }
-                            }
-                            if (cn7Var != null) {
-                                cn7Var.setOnDismissListener(new lv0(pw0Var2, zArr, nw0Var2, str2));
-                                break;
-                            }
-                        } else {
-                            Bundle j = tg4.j(15, "onlySelect", "dialogsType", true);
-                            j.putLong("requestPeerBotId", pw0Var2.V.id);
-                            try {
-                                SerializedData serializedData = new SerializedData(tL_buttonTypeRequestPeer.peer_type.getObjectSize());
-                                tL_buttonTypeRequestPeer.peer_type.serializeToStream(serializedData);
-                                j.putByteArray("requestPeerType", serializedData.toByteArray());
-                                serializedData.cleanup();
-                            } catch (Exception e) {
-                                ef4.g(e, true);
-                            }
-                            boolean[] zArr2 = new boolean[1];
-                            rv0 rv0Var = new rv0(pw0Var2, j, zArr2, nw0Var2);
-                            rv0Var.E2 = new kv0(pw0Var2, zArr2, str2, tL_buttonTypeRequestPeer, nw0Var2);
-                            e S = LaunchActivity.S();
-                            if (S != null) {
-                                zg0 zg0Var = new zg0();
-                                zg0Var.a = true;
-                                S.showAsSheet(rv0Var, zg0Var);
-                                break;
-                            }
-                        }
-                    } else {
-                        Context context = pw0Var2.getContext();
-                        int i2 = pw0Var2.N;
-                        TLRPC.User user = pw0Var2.V;
-                        jv0 jv0Var = new jv0((Object) pw0Var2, (Object) nw0Var2, (Object) str2, (Object) tL_buttonTypeRequestPeer, (byte) 0);
-                        hvb hvbVar2 = pw0Var2.e;
-                        p23.e(context, i2, user, (TLRPC.TL_requestPeerTypeCreateBot) requestPeerType, false, jv0Var, hvbVar2, new c41(pw0Var2, hvbVar2));
+                    uw0Var.u(sw0Var, "emoji_status_set", null);
+                    yv0 yv0Var2 = uw0Var.c;
+                    if (yv0Var2 != null) {
+                        yv0Var2.d(document);
                         break;
                     }
                 }
                 break;
-            case 1:
-                TLRPC.Updates updates = (TLRPC.Updates) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (updates == null) {
-                    hvb hvbVar3 = pw0Var.e;
-                    if (tL_error2 == null) {
-                        new c41(pw0Var, hvbVar3).f0("UNKNOWN_BUTTON", false);
-                        pw0Var.u(nw0Var, "requested_chat_failed", pw0.x(str, "req_id"));
-                        break;
-                    } else {
-                        new c41(pw0Var, hvbVar3).g0(tL_error2, false);
-                        pw0Var.u(nw0Var, "requested_chat_failed", pw0.x(str, "req_id"));
-                        break;
-                    }
-                } else {
-                    kh7.s1(pw0Var.N).Z3(updates, false);
-                    pw0Var.u(nw0Var, "requested_chat_sent", pw0.x(str, "req_id"));
-                    break;
-                }
-            default:
-                TLRPC.Updates updates2 = (TLRPC.Updates) obj;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                if (updates2 == null) {
-                    hvb hvbVar4 = pw0Var.e;
-                    if (tL_error3 == null) {
-                        new c41(pw0Var, hvbVar4).f0("UNKNOWN_BUTTON", false);
-                        pw0Var.u(nw0Var, "requested_chat_failed", pw0.x(str, "req_id"));
-                        break;
-                    } else {
-                        new c41(pw0Var, hvbVar4).g0(tL_error3, false);
-                        pw0Var.u(nw0Var, "requested_chat_failed", pw0.x(str, "req_id"));
-                        break;
-                    }
-                } else {
-                    kh7.s1(pw0Var.N).Z3(updates2, false);
-                    pw0Var.u(nw0Var, "requested_chat_sent", pw0.x(str, "req_id"));
-                    break;
-                }
         }
     }
 }

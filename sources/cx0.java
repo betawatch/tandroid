@@ -1,31 +1,41 @@
 // default package
 
-import android.view.View;
-import android.view.WindowInsets;
-import org.telegram.ui.SecretMediaViewer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cx0 implements View.OnApplyWindowInsetsListener {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class cx0 implements mkc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ ay0 b;
 
-    public /* synthetic */ cx0(Object obj, byte b) {
+    public /* synthetic */ cx0(ay0 ay0Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = ay0Var;
     }
 
-    @Override // android.view.View.OnApplyWindowInsetsListener
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+    @Override // mkc
+    public final void a(Object obj) {
         byte b = this.a;
-        Object obj = this.b;
+        ay0 ay0Var = this.b;
         switch (b) {
             case 0:
-                return ((vx0) obj).r(view, windowInsets);
-            case 1:
-                return ((ly0) obj).S(windowInsets);
+                Boolean bool = (Boolean) obj;
+                sx0 sx0Var = ay0Var.E;
+                if (sx0Var != null) {
+                    if (!bool.booleanValue()) {
+                        sx0Var.Q = System.currentTimeMillis();
+                        sx0Var.v("secondary_button_pressed", null);
+                        break;
+                    } else {
+                        sx0Var.Q = System.currentTimeMillis();
+                        sx0Var.v("main_button_pressed", null);
+                        break;
+                    }
+                }
+                break;
             default:
-                return ((SecretMediaViewer) obj).f(windowInsets);
+                ul.e3(new c40(ay0Var, (TLRPC.UserFull) obj, (byte) 20));
+                break;
         }
     }
 }

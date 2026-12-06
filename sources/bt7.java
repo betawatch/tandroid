@@ -1,17 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class bt7 extends sb9 {
-    public static final bt7 c;
+public final class bt7 extends RuntimeException {
+    public Throwable a;
 
-    static {
-        bt7 bt7Var = new bt7();
-        c = bt7Var;
-        bt7Var.setStackTrace(sb9.b);
-    }
-
-    public static bt7 a() {
-        return sb9.a ? new bt7() : c;
+    @Override // java.lang.Throwable
+    public final Throwable getCause() {
+        return this.a;
     }
 }

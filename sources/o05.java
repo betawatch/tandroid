@@ -1,30 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class o05 extends qfc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class o05 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z05 b;
 
-    static {
-        qfc.h(new o05());
+    public /* synthetic */ o05(z05 z05Var, byte b) {
+        this.a = b;
+        this.b = z05Var;
     }
 
-    @Override // qfc
-    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
-        w9a w9aVar = (w9a) view;
-        w9aVar.setUser((TLRPC.User) rfcVar.H);
-        w9aVar.c(rfcVar.e, false);
-        w9aVar.setDivider(z);
-    }
-
-    @Override // qfc
-    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
-        w9a w9aVar = new w9a(context, false, true, hvbVar, false);
-        w9aVar.setCellBackgroundVisible(false);
-        return w9aVar;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        z05 z05Var = this.b;
+        switch (b) {
+            case 0:
+                String str = z05Var.g2;
+                if (!TextUtils.isEmpty(str)) {
+                    TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
+                    tL_contacts_search.q = str;
+                    tL_contacts_search.limit = 50;
+                    z05Var.h2 = ConnectionsManager.getInstance(z05Var.a).sendRequest(tL_contacts_search, new vy3(z05Var, str, (byte) 8));
+                    break;
+                }
+                break;
+            case 1:
+                z05Var.dismiss();
+                break;
+            case 2:
+                z05Var.e2.O(false);
+                break;
+            default:
+                e eVar = z05Var.n1;
+                if (eVar != null) {
+                    eh0 eh0Var = new eh0();
+                    eh0Var.a = true;
+                    eVar.showAsSheet(new PrivacyControlActivity(11, false), eh0Var);
+                    break;
+                }
+                break;
+        }
     }
 }

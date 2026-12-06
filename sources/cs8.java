@@ -1,38 +1,32 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class cs8 extends g8a {
-    public final /* synthetic */ xe7 f2;
-    public final /* synthetic */ w7a[] g2;
-    public final /* synthetic */ PremiumPreviewFragment h2;
+public final /* synthetic */ class cs8 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gs8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cs8(PremiumPreviewFragment premiumPreviewFragment, PremiumPreviewFragment premiumPreviewFragment2, Activity activity, Integer num, int i, hvb hvbVar, int i2, xe7 xe7Var, w7a[] w7aVarArr) {
-        super(premiumPreviewFragment2, activity, true, num, i, true, hvbVar, i2);
-        this.h2 = premiumPreviewFragment;
-        this.f2 = xe7Var;
-        this.g2 = w7aVarArr;
+    public /* synthetic */ cs8(gs8 gs8Var, byte b) {
+        this.a = b;
+        this.b = gs8Var;
     }
 
-    @Override // g8a
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
-    }
-
-    @Override // g8a
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        this.f2.a(l, num);
-        w7a w7aVar = this.g2[0];
-        if (w7aVar != null) {
-            this.h2.v0 = null;
-            w7aVar.dismiss();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        gs8 gs8Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gs8Var.E2.getLayoutParams().height = ul.W1(floatValue, gs8Var.F2[0].getHeight(), gs8Var.F2[1].getHeight());
+                gs8Var.E2.requestLayout();
+                break;
+            default:
+                gs8Var.x2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gs8Var.c.invalidate();
+                break;
         }
     }
 }

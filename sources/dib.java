@@ -1,47 +1,33 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class dib extends AnimatorListenerAdapter {
+public final /* synthetic */ class dib implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bjb b;
+    public final /* synthetic */ kjb b;
 
-    public /* synthetic */ dib(bjb bjbVar, byte b) {
+    public /* synthetic */ dib(kjb kjbVar, byte b) {
         this.a = b;
-        this.b = bjbVar;
+        this.b = kjbVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        bjb bjbVar = this.b;
+        kjb kjbVar = this.b;
         switch (b) {
             case 0:
-                bjbVar.k2 = null;
-                bjbVar.r.setTranslationY(0.0f);
-                bjbVar.r.b(0.0f);
-                break;
-            case 1:
-                bjbVar.n.removeView(bjbVar.N0);
-                bjbVar.N0 = null;
-                bjbVar.o2 = null;
-                bjbVar.q2 = null;
-                bjbVar.d1.M.b(bjbVar.g0 != 1);
+                kjbVar.Y0.x(3, false);
+                kjbVar.r0 = null;
                 break;
             default:
-                lib libVar = bjbVar.E2;
-                if (libVar != null) {
-                    if (libVar.getParent() != null) {
-                        ((ViewGroup) bjbVar.E2.getParent()).removeView(bjbVar.E2);
-                    }
-                    bjbVar.E2 = null;
+                zib zibVar = kjbVar.Y0;
+                if (zibVar != null) {
+                    zibVar.x(4, false);
+                    break;
                 }
-                bjbVar.G2 = null;
-                super.onAnimationEnd(animator);
                 break;
         }
     }

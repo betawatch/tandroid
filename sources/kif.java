@@ -1,37 +1,96 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class kif extends rrf {
-    private static final kif zzb;
-    private int zzd;
-    private String zze = "";
-    private long zzf;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Build;
+import android.os.IBinder;
+import android.os.StrictMode;
+import java.util.HashMap;
+import java.util.Iterator;
 
-    static {
-        kif kifVar = new kif();
-        zzb = kifVar;
-        rrf.e(kif.class, kifVar);
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class kif implements ServiceConnection {
+    public final HashMap a = new HashMap();
+    public byte b = 2;
+    public boolean c;
+    public IBinder d;
+    public final agf e;
+    public ComponentName f;
+    public final /* synthetic */ mmf h;
+
+    public kif(mmf mmfVar, agf agfVar) {
+        this.h = mmfVar;
+        this.e = agfVar;
     }
 
-    @Override // rrf
-    public final Object h(int i, rrf rrfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public final wu2 a(String str) {
+        try {
+            Intent a = ekd.a(this.h.b, this.e);
+            this.b = (byte) 3;
+            StrictMode.VmPolicy vmPolicy = StrictMode.getVmPolicy();
+            if (Build.VERSION.SDK_INT >= 31) {
+                StrictMode.setVmPolicy(lud.a(new StrictMode.VmPolicy.Builder(vmPolicy)).build());
+            }
+            try {
+                mmf mmfVar = this.h;
+                zu2 zu2Var = mmfVar.d;
+                Context context = mmfVar.b;
+                agf agfVar = this.e;
+                boolean c = zu2Var.c(context, str, a, this, 4225);
+                this.c = c;
+                if (c) {
+                    mmfVar.c.sendMessageDelayed(mmfVar.c.obtainMessage(1, agfVar), mmfVar.f);
+                    return wu2.f;
+                }
+                this.b = (byte) 2;
+                try {
+                    mmfVar.d.b(mmfVar.b, this);
+                } catch (IllegalArgumentException unused) {
+                }
+                return new wu2(16, null, null);
+            } finally {
+                StrictMode.setVmPolicy(vmPolicy);
+            }
+        } catch (tjd e) {
+            return e.a;
         }
-        if (i2 == 2) {
-            return new otf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onBindingDied(ComponentName componentName) {
+        onServiceDisconnected(componentName);
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        mmf mmfVar = this.h;
+        synchronized (mmfVar.a) {
+            mmfVar.c.removeMessages(1, this.e);
+            this.d = iBinder;
+            this.f = componentName;
+            Iterator it = this.a.values().iterator();
+            while (it.hasNext()) {
+                ((ServiceConnection) it.next()).onServiceConnected(componentName, iBinder);
+            }
+            this.b = (byte) 1;
         }
-        if (i2 == 3) {
-            return new kif();
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        mmf mmfVar = this.h;
+        synchronized (mmfVar.a) {
+            mmfVar.c.removeMessages(1, this.e);
+            this.d = null;
+            this.f = componentName;
+            Iterator it = this.a.values().iterator();
+            while (it.hasNext()) {
+                ((ServiceConnection) it.next()).onServiceDisconnected(componentName);
+            }
+            this.b = (byte) 2;
         }
-        if (i2 == 4) {
-            return new rle(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

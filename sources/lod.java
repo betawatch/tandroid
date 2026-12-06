@@ -1,80 +1,92 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class lod extends c4 {
-    public static final Parcelable.Creator<lod> CREATOR = new tsf(13);
-    public int a;
-    public final boolean b;
-    public final String c;
-    public final String d;
-    public final byte[] e;
-    public final boolean f;
+public enum lod {
+    b(-999),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF18(-3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27(-2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF36(-1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF44(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF52(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF60(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF70(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF83(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF96(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF109(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF122(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF133(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF148(11),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF163(12);
 
-    public lod() {
-        this.a = 0;
-        this.b = true;
-        this.c = null;
-        this.d = null;
-        this.e = null;
-        this.f = false;
-    }
+    public static final uvd c;
+    public final int a;
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("MetadataImpl { { eventStatus: '");
-        sb.append(this.a);
-        sb.append("' } { uploadable: '");
-        sb.append(this.b);
-        sb.append("' } ");
-        String str = this.c;
-        if (str != null) {
-            xq8.z("{ completionToken: '", str, "' } ", sb);
-        }
-        String str2 = this.d;
-        if (str2 != null) {
-            xq8.z("{ accountName: '", str2, "' } ", sb);
-        }
-        byte[] bArr = this.e;
-        if (bArr != null) {
-            sb.append("{ ssbContext: [ ");
-            for (byte b : bArr) {
-                sb.append("0x");
-                sb.append(Integer.toHexString(b));
-                sb.append(" ");
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v4, types: [int] */
+    /* JADX WARN: Type inference failed for: r2v8 */
+    /* JADX WARN: Type inference failed for: r2v9 */
+    static {
+        boolean z = false;
+        cq cqVar = new cq((byte) 19, z);
+        cqVar.c = new Object[8];
+        cqVar.b = 0;
+        lod[] values = values();
+        int length = values.length;
+        for (?? r2 = z; r2 < length; r2++) {
+            lod lodVar = values[r2];
+            Integer valueOf = Integer.valueOf(lodVar.a);
+            int i = cqVar.b + 1;
+            Object[] objArr = (Object[]) cqVar.c;
+            int length2 = objArr.length;
+            int i2 = i << 1;
+            if (i2 > length2) {
+                if (i2 > length2) {
+                    length2 = length2 + (length2 >> 1) + 1;
+                    length2 = length2 < i2 ? Integer.highestOneBit(i2 - 1) << 1 : length2;
+                    if (length2 < 0) {
+                        length2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                    }
+                }
+                objArr = Arrays.copyOf(objArr, length2);
+                cqVar.c = objArr;
             }
-            sb.append("] } ");
+            int i3 = cqVar.b;
+            int i4 = i3 << 1;
+            objArr[i4] = valueOf;
+            objArr[i4 + 1] = lodVar;
+            cqVar.b = i3 + 1;
         }
-        sb.append("{ contextOnly: '");
-        sb.append(this.f);
-        sb.append("' } }");
-        return sb.toString();
+        nsd nsdVar = (nsd) cqVar.d;
+        if (nsdVar != null) {
+            throw nsdVar.a();
+        }
+        uvd c2 = uvd.c(cqVar.b, (Object[]) cqVar.c, cqVar);
+        nsd nsdVar2 = (nsd) cqVar.d;
+        if (nsdVar2 != null) {
+            throw nsdVar2.a();
+        }
+        c = c2;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        int i2 = this.a;
-        q6f.q(parcel, 1, 4);
-        parcel.writeInt(i2);
-        q6f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        q6f.l(parcel, 3, this.c);
-        q6f.l(parcel, 4, this.d);
-        q6f.c(parcel, 5, this.e);
-        q6f.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        q6f.s(parcel, r);
-    }
-
-    public lod(int i, boolean z, String str, String str2, byte[] bArr, boolean z2) {
+    lod(int i) {
         this.a = i;
-        this.b = z;
-        this.c = str;
-        this.d = str2;
-        this.e = bArr;
-        this.f = z2;
     }
 }

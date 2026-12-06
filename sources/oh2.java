@@ -1,63 +1,21 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oh2 implements vn6, i2a {
-    public final /* synthetic */ qh2 a;
+public final class oh2 extends z15 {
+    public final /* synthetic */ wh2 i1;
 
-    public /* synthetic */ oh2(qh2 qh2Var) {
-        this.a = qh2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oh2(wh2 wh2Var, Activity activity, wh2 wh2Var2) {
+        super(activity, wh2Var2);
+        this.i1 = wh2Var;
     }
 
-    @Override // i2a
-    public final boolean D1(int i) {
-        return true;
-    }
-
-    @Override // i2a
-    public final lm6 E0() {
-        return null;
-    }
-
-    @Override // i2a
-    public final lm6 c1() {
-        return null;
-    }
-
-    @Override // vn6
-    public final boolean d(wn6 wn6Var, boolean z) {
-        int intValue = ((Integer) wn6Var.getTag()).intValue();
-        qh2 qh2Var = this.a;
-        TLObject E = qh2Var.E(intValue);
-        if (!(E instanceof TLRPC.ChannelParticipant)) {
-            return false;
-        }
-        return qh2Var.E.i0((TLRPC.ChannelParticipant) E, !z, wn6Var);
-    }
-
-    @Override // i2a
-    public final void o(int i) {
-        qh2 qh2Var = this.a;
-        rh2 rh2Var = qh2Var.E;
-        if (qh2Var.h.e()) {
-            return;
-        }
-        int i2 = qh2Var.r;
-        qh2Var.f();
-        if (qh2Var.r > i2) {
-            rh2Var.C0(i2);
-        }
-        if (qh2Var.s || qh2Var.r != 0 || i == 0) {
-            return;
-        }
-        rh2Var.b.e(false, true);
-    }
-
-    @Override // i2a
-    public final void Y1(ArrayList arrayList) {
+    @Override // z15
+    public final void z0() {
+        wh2 wh2Var = this.i1;
+        wh2Var.getMessagesController().Q(wh2Var.getParentActivity(), wh2Var.n, wh2Var, new gf1(this, (byte) 26));
     }
 }

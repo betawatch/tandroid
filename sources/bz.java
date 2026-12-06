@@ -1,44 +1,48 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class bz {
+    public static final bz j = new bz(0, 0, 0, 0, 0, 0, 0, 0, false);
+    public final boolean a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public enum bz implements Parcelable {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7("platform"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF17("cross-platform");
-
-    public static final Parcelable.Creator<bz> CREATOR = new ydd((byte) 26);
-    public final String a;
-
-    bz(String str) {
-        this.a = str;
+    public bz(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z) {
+        this.a = z;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.h = i7;
+        this.i = i8;
     }
 
-    public static bz a(String str) {
-        for (bz bzVar : values()) {
-            if (str.equals(bzVar.a)) {
-                return bzVar;
-            }
-        }
-        throw new az(wx6.o("Attachment ", str, " not supported"));
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
     public final String toString() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+        StringBuilder sb = new StringBuilder("SheetInsets{");
+        sb.append(this.b);
+        sb.append(",");
+        sb.append(this.c);
+        sb.append(",");
+        sb.append(this.d);
+        sb.append(",");
+        sb.append(this.e);
+        sb.append(" nav=");
+        sb.append(this.f);
+        sb.append(" ime=");
+        sb.append(this.g);
+        sb.append(" corners=");
+        sb.append(this.h);
+        sb.append(",");
+        sb.append(this.i);
+        return f10.k(sb, this.a ? "" : " none", "}");
     }
 }

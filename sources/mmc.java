@@ -1,30 +1,38 @@
 // default package
 
-import android.hardware.display.DisplayManager;
-import android.view.Choreographer;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class mmc implements DisplayManager.DisplayListener {
-    public final Choreographer a;
-    public final DisplayManager b;
-    public volatile long c = -9223372036854775807L;
-    public volatile long d = -9223372036854775807L;
+public final /* synthetic */ class mmc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoEncodingService b;
 
-    public mmc(Choreographer choreographer, DisplayManager displayManager) {
-        this.a = choreographer;
-        this.b = displayManager;
+    public /* synthetic */ mmc(VideoEncodingService videoEncodingService, byte b) {
+        this.a = b;
+        this.b = videoEncodingService;
     }
 
-    public abstract void a();
-
-    public abstract void b();
-
-    @Override // android.hardware.display.DisplayManager.DisplayListener
-    public final void onDisplayAdded(int i) {
-    }
-
-    @Override // android.hardware.display.DisplayManager.DisplayListener
-    public final void onDisplayRemoved(int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        VideoEncodingService videoEncodingService = this.b;
+        switch (b) {
+            case 0:
+                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
+                videoEncodingService.b();
+                break;
+            default:
+                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
+                ht6 ht6Var = MediaController.z().b0;
+                if (ht6Var == null) {
+                    videoEncodingService.stopSelf();
+                    break;
+                } else {
+                    videoEncodingService.a(ht6Var);
+                    break;
+                }
+        }
     }
 }

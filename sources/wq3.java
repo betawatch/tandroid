@@ -1,137 +1,50 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.os.Process;
-import android.os.SystemClock;
-import java.util.concurrent.CountDownLatch;
+import java.io.EOFException;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public class wq3 extends Thread {
-    private static final int THREAD_PRIORITY_DEFAULT = -1000;
-    private static int indexPointer;
-    public final int index;
-    private long lastTaskTime;
-    private int threadPriority;
-    private volatile Handler handler = null;
-    private CountDownLatch syncLatch = new CountDownLatch(1);
+public final class wq3 implements p9c {
+    public final byte[] a = new byte[TLObject.FLAG_12];
 
-    public wq3(String str, boolean z) {
-        int i = indexPointer;
-        indexPointer = i + 1;
-        this.index = i;
-        this.threadPriority = THREAD_PRIORITY_DEFAULT;
-        setName(str);
+    @Override // p9c
+    public final void b(r48 r48Var, int i, int i2) {
+        r48Var.O(i);
+    }
+
+    @Override // p9c
+    public final int c(d93 d93Var, int i, boolean z) {
+        byte[] bArr = this.a;
+        int read = d93Var.read(bArr, 0, Math.min(bArr.length, i));
+        if (read != -1) {
+            return read;
+        }
         if (z) {
-            start();
+            return -1;
         }
+        throw new EOFException();
     }
 
-    public void cancelRunnable(Runnable runnable) {
-        try {
-            this.syncLatch.await();
-            this.handler.removeCallbacks(runnable);
-        } catch (Exception e) {
-            ef4.g(e, false);
-        }
+    @Override // p9c
+    public final /* synthetic */ void e(int i, r48 r48Var) {
+        pvb.b(this, r48Var, i);
     }
 
-    public void cancelRunnables(Runnable[] runnableArr) {
-        try {
-            this.syncLatch.await();
-            for (Runnable runnable : runnableArr) {
-                this.handler.removeCallbacks(runnable);
-            }
-        } catch (Exception e) {
-            ef4.g(e, false);
-        }
+    @Override // p9c
+    public final int f(d93 d93Var, int i, boolean z) {
+        return c(d93Var, i, z);
     }
 
-    public void cleanupQueue() {
-        try {
-            this.syncLatch.await();
-            this.handler.removeCallbacksAndMessages(null);
-        } catch (Exception e) {
-            ef4.g(e, false);
-        }
+    @Override // p9c
+    public final void d(long j) {
     }
 
-    public Handler getHandler() {
-        return this.handler;
+    @Override // p9c
+    public final void g(or4 or4Var) {
     }
 
-    public long getLastTaskTime() {
-        return this.lastTaskTime;
-    }
-
-    public boolean isReady() {
-        return this.syncLatch.getCount() == 0;
-    }
-
-    public boolean postRunnable(Runnable runnable, long j) {
-        try {
-            this.syncLatch.await();
-        } catch (Exception e) {
-            ef4.g(e, false);
-        }
-        Handler handler = this.handler;
-        return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
-    }
-
-    public boolean postToFrontRunnable(Runnable runnable) {
-        try {
-            this.syncLatch.await();
-        } catch (Exception e) {
-            ef4.g(e, false);
-        }
-        return this.handler.postAtFrontOfQueue(runnable);
-    }
-
-    public void recycle() {
-        this.handler.getLooper().quit();
-    }
-
-    @Override // java.lang.Thread, java.lang.Runnable
-    public void run() {
-        Looper.prepare();
-        this.handler = new Handler(Looper.myLooper(), new sq3(this, (byte) 0));
-        this.syncLatch.countDown();
-        int i = this.threadPriority;
-        if (i != THREAD_PRIORITY_DEFAULT) {
-            Process.setThreadPriority(i);
-        }
-        Looper.loop();
-    }
-
-    public void sendMessage(Message message, int i) {
-        try {
-            this.syncLatch.await();
-            Handler handler = this.handler;
-            if (i <= 0) {
-                handler.sendMessage(message);
-            } else {
-                handler.sendMessageDelayed(message, i);
-            }
-        } catch (Exception unused) {
-        }
-    }
-
-    public void handleMessage(Message message) {
-    }
-
-    public boolean postRunnable(Runnable runnable) {
-        this.lastTaskTime = SystemClock.elapsedRealtime();
-        return postRunnable(runnable, 0L);
-    }
-
-    public wq3(String str, int i) {
-        int i2 = indexPointer;
-        indexPointer = i2 + 1;
-        this.index = i2;
-        this.threadPriority = i;
-        setName(str);
-        start();
+    @Override // p9c
+    public final void a(long j, int i, int i2, int i3, o9c o9cVar) {
     }
 }

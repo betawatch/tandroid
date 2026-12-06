@@ -1,194 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableString;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Wallet.c;
+import java.util.Comparator;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class hj9 extends FrameLayout implements nt7, ksa {
-    public final int a;
-    public final LinearLayout b;
-    public final vn c;
-    public final vn d;
-    public final no2[] e;
-    public final no2[] f;
-    public SpannableString h;
-    public fkc n;
-    public long r;
-    public long s;
-    public long w;
-    public boolean x;
+public final /* synthetic */ class hj9 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pk9 b;
 
-    public hj9(int i, hvb hvbVar, Context context) {
-        super(context);
-        this.e = new no2[1];
-        this.f = new no2[1];
-        this.r = -1L;
-        this.a = i;
-        int M = pl.M(6.0f);
-        setPadding(M, M, M, M);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.b = linearLayout;
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(21);
-        linearLayout.setPadding(pl.M(13.0f), 0, pl.M(14.0f), 0);
-        addView(linearLayout, j0f.c(-1.0f, -2));
-        vn a = a(context, hvbVar);
-        this.c = a;
-        linearLayout.addView(a, j0f.r(-2, 18, 5));
-        vn a2 = a(context, hvbVar);
-        this.d = a2;
-        linearLayout.addView(a2, j0f.r(-2, 18, 5));
-        c(false);
+    public /* synthetic */ hj9(pk9 pk9Var, byte b) {
+        this.a = b;
+        this.b = pk9Var;
     }
 
-    public static vn a(Context context, hvb hvbVar) {
-        vn vnVar = new vn(context, false, true, false);
-        vnVar.n = true;
-        vnVar.setTypeface(pl.o());
-        vnVar.setTextSize(pl.M(14.0f));
-        vnVar.setGravity(5);
-        jwb.U(vnVar, lvb.G6, hvbVar);
-        return vnVar;
-    }
-
-    public final void b(ny5 ny5Var, fkc fkcVar, Runnable runnable) {
-        long j = this.s + this.w;
-        ho0 ho0Var = new ho0(fkcVar, (byte) 12);
-        hi9 hi9Var = new hi9(this, fkcVar, (byte) 1);
-        if (this.r <= 0 || j <= 0) {
-            if (j > 0) {
-                hi9Var.run();
-                return;
-            } else {
-                ho0Var.run();
-                return;
-            }
-        }
-        String M0 = ag6.M0(2131750240, null);
-        String E = ag6.E(this.r, ' ');
-        int i = lvb.F8;
-        int i2 = lvb.E8;
-        ny5Var.a(R.drawable.settings_stars, null, M0, E, i, i2, ho0Var);
-        ny5Var.a(R.drawable.menu_gram_24, null, ag6.M0(2131750241, null), wj.j(j, xj.b).o(2).d(), i, i2, hi9Var);
-        runnable.run();
-    }
-
-    public final void c(boolean z) {
-        o4b o4bVar;
-        wj wjVar;
-        boolean z2;
-        boolean z3;
-        int i = this.a;
-        o4b v = o4b.v(i, false);
-        o4b v2 = o4b.v(i, true);
-        long j = v.m().amount;
-        wj p = v2.p();
-        if (s55.c(i)) {
-            o4bVar = v2;
-            wjVar = wj.j(Math.max(0L, c.D(i).A()) + p.b, xj.b);
-        } else {
-            o4bVar = v2;
-            wjVar = p;
-        }
-        boolean z4 = v.e;
-        vn vnVar = this.d;
-        vn vnVar2 = this.c;
-        if (z4 && o4bVar.e) {
-            this.s = Math.max(0L, p.b);
-            this.w = s55.c(i) ? Math.max(0L, c.D(i).A()) : 0L;
-            vnVar2.c(t6b.b1(false, "⭐️".concat(ag6.E(j, ' ')), 0.7f, this.e), z, true);
-            if (wjVar.l()) {
-                vnVar.setVisibility(8);
-            } else {
-                vnVar.setVisibility(0);
-                String concat = "⭐️".concat(wjVar.o(2).d());
-                no2[] no2VarArr = this.f;
-                vnVar.c(t6b.b1(true, concat, 0.7f, no2VarArr), z, true);
-                no2 no2Var = no2VarArr[0];
-                if (no2Var != null) {
-                    no2Var.a(lvb.Zl);
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        pk9 pk9Var = this.b;
+        switch (b) {
+            case 0:
+                gk9 gk9Var = pk9Var.e;
+                Integer num = (Integer) gk9Var.o.get(Integer.valueOf(((TL_stars.starGiftAttributeBackdrop) obj).backdrop_id));
+                Integer num2 = (Integer) gk9Var.o.get(Integer.valueOf(((TL_stars.starGiftAttributeBackdrop) obj2).backdrop_id));
+                if (num == null) {
+                    return 1;
                 }
-            }
-            this.r = j;
-            return;
+                if (num2 != null) {
+                    return num2.intValue() - num.intValue();
+                }
+                return -1;
+            case 1:
+                gk9 gk9Var2 = pk9Var.e;
+                Integer num3 = (Integer) gk9Var2.n.get(Long.valueOf(((TL_stars.starGiftAttributeModel) obj).document.id));
+                Integer num4 = (Integer) gk9Var2.n.get(Long.valueOf(((TL_stars.starGiftAttributeModel) obj2).document.id));
+                if (num3 == null) {
+                    return 1;
+                }
+                if (num4 != null) {
+                    return num4.intValue() - num3.intValue();
+                }
+                return -1;
+            default:
+                gk9 gk9Var3 = pk9Var.e;
+                Integer num5 = (Integer) gk9Var3.p.get(Long.valueOf(((TL_stars.starGiftAttributePattern) obj).document.id));
+                Integer num6 = (Integer) gk9Var3.p.get(Long.valueOf(((TL_stars.starGiftAttributePattern) obj2).document.id));
+                if (num5 == null) {
+                    return 1;
+                }
+                if (num6 != null) {
+                    return num6.intValue() - num5.intValue();
+                }
+                return -1;
         }
-        if (this.h == null) {
-            SpannableString spannableString = new SpannableString("x");
-            this.h = spannableString;
-            z2 = false;
-            z3 = true;
-            spannableString.setSpan(new jf6(pl.M(48.0f), vnVar2), 0, 1, 33);
-        } else {
-            z2 = false;
-            z3 = true;
-        }
-        vnVar2.c(this.h, z2, z3);
-        vnVar.setVisibility(8);
-        this.r = -1L;
-        this.w = 0L;
-        this.s = 0L;
-    }
-
-    @Override // nt7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == rt7.B3 || i == rt7.e4) {
-            c(true);
-        }
-    }
-
-    public View getContent() {
-        return this.b;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        c(false);
-        int i = this.a;
-        rt7.f(i).a(this, rt7.B3);
-        rt7.f(i).a(this, rt7.e4);
-        if (s55.c(i) && c.D(i).y() == null) {
-            c.D(i).M();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = this.a;
-        rt7.f(i).n(this, rt7.B3);
-        rt7.f(i).n(this, rt7.e4);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        fkc fkcVar = this.n;
-        if (fkcVar == null || i == i3) {
-            return;
-        }
-        fkcVar.a(Integer.valueOf(i));
-    }
-
-    public void setOnWidthChanged(fkc fkcVar) {
-        this.n = fkcVar;
-    }
-
-    public void setSearchCloseMorph(float f) {
-        this.b.setAlpha(1.0f - Utilities.l(2.0f * f));
-        boolean z = f > 0.0f;
-        if (this.x == z || getBackground() == null) {
-            return;
-        }
-        this.x = z;
-        getBackground().setAlpha(z ? 0 : rt7.d4);
-        invalidate();
     }
 }

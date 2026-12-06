@@ -1,45 +1,44 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b69 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ fkc c;
-    public final /* synthetic */ e d;
+public final class b69 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final /* synthetic */ s69 c;
 
-    public /* synthetic */ b69(String str, fkc fkcVar, e eVar) {
-        this.b = str;
-        this.c = fkcVar;
-        this.d = eVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.d;
-        fkc fkcVar = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                d69.p(eVar, 0, new b69(str, fkcVar, eVar));
-                break;
-            default:
-                if (str == null) {
-                    c41.b0(eVar).N(ag6.M0(2131745533, null), ag6.M0(2131751062, null)).j();
-                    break;
-                } else {
-                    fkcVar.a(str);
-                    break;
-                }
-        }
-    }
-
-    public /* synthetic */ b69(e eVar, String str, fkc fkcVar) {
-        this.d = eVar;
-        this.b = str;
-        this.c = fkcVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b69(s69 s69Var, Context context) {
+        super(context);
+        this.c = s69Var;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(s69Var.y);
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(ul.o());
+        textView.setSingleLine();
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity(16);
+        addView(textView, n0f.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextColor(-1);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setTypeface(ul.o());
+        textView2.setGravity(17);
+        textView2.setPadding(ul.M(10.0f), 0, ul.M(10.0f), 0);
+        textView2.setText(fg6.M0(2131743473, null));
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        gradientDrawable.setColor(620756991);
+        gradientDrawable.setCornerRadius(ul.M(13.0f));
+        textView2.setBackground(gradientDrawable);
+        textView2.setOnClickListener(new gu8(this, (byte) 6));
+        addView(textView2, n0f.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
     }
 }

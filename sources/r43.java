@@ -1,42 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class r43 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u43 b;
-    public final /* synthetic */ Throwable c;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
 
-    public /* synthetic */ r43(u43 u43Var, Throwable th, byte b) {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class r43 implements yu4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ r43(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = u43Var;
-        this.c = th;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // yu4
+    public final Object invoke() {
+        String[] names;
         byte b = this.a;
-        Throwable th = this.c;
-        u43 u43Var = this.b;
+        chc chcVar = chc.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                f43 f43Var = u43Var.f;
-                if (f43Var != null) {
-                    f43Var.a(new p33(new i1((byte) 26), th.getMessage()));
-                    return;
-                } else {
-                    yv5.e("callback");
-                    throw null;
-                }
+                ((av4) obj2).invoke(((of9) obj).a);
+                return chcVar;
+            case 1:
+                ((av4) obj2).invoke(((of9) obj).a);
+                return chcVar;
             default:
-                f43 f43Var2 = u43Var.f;
-                if (f43Var2 != null) {
-                    f43Var2.a(new r23(th.getMessage(), (byte) 2));
-                    return;
-                } else {
-                    yv5.e("callback");
-                    throw null;
+                tfa tfaVar = (tfa) obj2;
+                LinkedHashMap linkedHashMap = new LinkedHashMap();
+                rnd.a((b16) obj, tfaVar);
+                int f = tfaVar.f();
+                for (int i = 0; i < f; i++) {
+                    List h = tfaVar.h(i);
+                    ArrayList arrayList = new ArrayList();
+                    for (Object obj3 : h) {
+                        if (obj3 instanceof k16) {
+                            arrayList.add(obj3);
+                        }
+                    }
+                    k16 k16Var = (k16) (arrayList.size() == 1 ? arrayList.get(0) : null);
+                    if (k16Var != null && (names = k16Var.names()) != null) {
+                        for (String str : names) {
+                            String str2 = dw5.a(tfaVar.e(), vfa.c) ? "enum value" : "property";
+                            if (linkedHashMap.containsKey(str)) {
+                                throw new j16("The suggested name '" + str + "' for " + str2 + ' ' + tfaVar.g(i) + " is already one of the names for " + str2 + ' ' + tfaVar.g(((Number) lp6.a(linkedHashMap, str)).intValue()) + " in " + tfaVar);
+                            }
+                            linkedHashMap.put(str, Integer.valueOf(i));
+                        }
+                    }
                 }
+                return linkedHashMap.isEmpty() ? g54.a : linkedHashMap;
         }
     }
 }

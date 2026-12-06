@@ -1,69 +1,46 @@
 // default package
 
-import java.io.InputStream;
-import java.io.RandomAccessFile;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class f79 extends InputStream {
-    public int a;
-    public int b;
-    public final /* synthetic */ h79 c;
-
-    public f79(h79 h79Var, e79 e79Var) {
-        this.c = h79Var;
-        this.a = h79Var.d(e79Var.b + 4);
-        this.b = e79Var.c;
-    }
-
-    @Override // java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        if (bArr == null) {
-            b8d.i("buffer");
-            return 0;
-        }
-        if ((i | i2) < 0 || i2 > bArr.length - i) {
-            throw new ArrayIndexOutOfBoundsException();
-        }
-        int i3 = this.b;
-        if (i3 <= 0) {
-            return -1;
-        }
-        if (i2 > i3) {
-            i2 = i3;
-        }
-        int i4 = this.a;
-        h79 h79Var = this.c;
-        int d = h79Var.d(i4);
-        int i5 = d + i2;
-        int i6 = h79Var.b;
-        RandomAccessFile randomAccessFile = h79Var.a;
-        if (i5 <= i6) {
-            randomAccessFile.seek(d);
-            randomAccessFile.readFully(bArr, i, i2);
-        } else {
-            int i7 = i6 - d;
-            randomAccessFile.seek(d);
-            randomAccessFile.readFully(bArr, i, i7);
-            randomAccessFile.seek(16L);
-            randomAccessFile.readFully(bArr, i + i7, i2 - i7);
-        }
-        this.a = h79Var.d(this.a + i2);
-        this.b -= i2;
-        return i2;
-    }
-
-    @Override // java.io.InputStream
-    public final int read() {
-        h79 h79Var = this.c;
-        RandomAccessFile randomAccessFile = h79Var.a;
-        if (this.b == 0) {
-            return -1;
-        }
-        randomAccessFile.seek(this.a);
-        int read = randomAccessFile.read();
-        this.a = h79Var.d(this.a + 1);
-        this.b--;
-        return read;
-    }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class f79 {
+    public TLRPC.Document A;
+    public TL_stars.TL_starGiftUnique B;
+    public long C;
+    public Bitmap D;
+    public long E;
+    public g69 F;
+    public boolean G;
+    public byte a;
+    public Drawable[] b;
+    public jm c;
+    public jm d;
+    public Bitmap e;
+    public Bitmap f;
+    public long g;
+    public boolean h;
+    public int j;
+    public Bitmap k;
+    public Bitmap l;
+    public Bitmap m;
+    public Bitmap n;
+    public int o;
+    public int p;
+    public int r;
+    public PorterDuffColorFilter u;
+    public long[] w;
+    public boolean[] x;
+    public long[] y;
+    public TLRPC.Document z;
+    public final Paint i = new Paint(2);
+    public int q = -1;
+    public int s = -1;
+    public int t = -1;
+    public final Paint v = new Paint(2);
 }

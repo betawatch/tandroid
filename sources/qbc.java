@@ -1,41 +1,16 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.ScrollView;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class qbc extends ScrollView {
-    public Drawable a;
-    public um b;
-    public boolean c;
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float e = this.b.e(false, canScrollVertically(-1) ? 1.0f : 0.0f) * 0.5f;
-        if (e > 0.0f) {
-            Drawable drawable = this.a;
-            if (drawable == null) {
-                drawable = getContext().getResources().getDrawable(R.drawable.header_shadow);
-                this.a = drawable;
-            }
-            drawable.setBounds(0, getScrollY(), getWidth(), this.a.getIntrinsicHeight() + getScrollY());
-            this.a.setAlpha((int) (e * 255.0f));
-            this.a.draw(canvas);
-        }
-    }
-
-    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
-        super.onNestedScroll(view, i, i2, i3, i4);
-        boolean canScrollVertically = canScrollVertically(-1);
-        if (this.c != canScrollVertically) {
-            invalidate();
-            this.c = canScrollVertically;
-        }
+public final class qbc extends hxa {
+    @Override // hxa, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(getPaddingLeft(), getPaddingTop());
+        lxa.a(canvas, getLayout());
+        canvas.restore();
     }
 }

@@ -1,88 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.Iterator;
+import java.util.Map;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class odf {
-    public static final ydf a;
-
-    static {
-        a = (gdf.e && gdf.d && !gre.a()) ? new ydf((byte) 1) : new ydf((byte) 0);
-    }
-
-    public static int a(String str) {
-        int length = str.length();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < length && str.charAt(i2) < 128) {
-            i2++;
-        }
-        int i3 = length;
-        while (true) {
-            if (i2 >= length) {
-                break;
-            }
-            char charAt = str.charAt(i2);
-            if (charAt < 2048) {
-                i3 += (127 - charAt) >>> 31;
-                i2++;
-            } else {
-                int length2 = str.length();
-                while (i2 < length2) {
-                    char charAt2 = str.charAt(i2);
-                    if (charAt2 < 2048) {
-                        i += (127 - charAt2) >>> 31;
-                    } else {
-                        i += 2;
-                        if (55296 <= charAt2 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i2) < 65536) {
-                                throw new wdf(i2, length2);
-                            }
-                            i2++;
-                        }
-                    }
-                    i2++;
-                }
-                i3 += i;
+    public static final void a(StringBuilder sb, Iterator it, npd npdVar) {
+        if (it.hasNext()) {
+            Map.Entry entry = (Map.Entry) it.next();
+            sb.append(npd.a(entry.getKey()));
+            sb.append(" : ");
+            sb.append(npd.a(entry.getValue()));
+            while (it.hasNext()) {
+                sb.append(",\n  ");
+                Map.Entry entry2 = (Map.Entry) it.next();
+                sb.append(npd.a(entry2.getKey()));
+                sb.append(" : ");
+                sb.append(npd.a(entry2.getValue()));
             }
         }
-        if (i3 >= length) {
-            return i3;
-        }
-        StringBuilder sb = new StringBuilder(54);
-        sb.append("UTF-8 length does not fit in int: ");
-        sb.append(i3 + 4294967296L);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static int b(int i, int i2, byte[] bArr) {
-        int i3;
-        int i4 = bArr[i - 1];
-        int i5 = i2 - i;
-        if (i5 == 0) {
-            if (i4 > -12) {
-                return -1;
-            }
-            return i4;
-        }
-        if (i5 == 1) {
-            int i6 = bArr[i];
-            if (i4 > -12 || i6 > -65) {
-                return -1;
-            }
-            i3 = i6 << 8;
-        } else {
-            if (i5 != 2) {
-                ea5.h();
-                return 0;
-            }
-            int i7 = bArr[i];
-            int i8 = bArr[i + 1];
-            if (i4 > -12 || i7 > -65 || i8 > -65) {
-                return -1;
-            }
-            i4 ^= i7 << 8;
-            i3 = i8 << 16;
-        }
-        return i4 ^ i3;
     }
 }

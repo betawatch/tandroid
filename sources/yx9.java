@@ -1,48 +1,59 @@
 // default package
 
-import android.os.SystemClock;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+import android.view.TextureView;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class yx9 implements VideoSink {
-    public volatile xk8 a;
-    public volatile ytc b;
-    public volatile int c;
-    public volatile int d;
-    public volatile long e;
-    public final ax9 f = new ax9(this, 1);
-    public final /* synthetic */ by9 h;
+public final class yx9 implements TextureView.SurfaceTextureListener {
+    public final /* synthetic */ hy9 a;
 
-    public yx9(by9 by9Var) {
-        this.h = by9Var;
+    public yx9(hy9 hy9Var) {
+        this.a = hy9Var;
     }
 
-    public final boolean a(long j) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        return this.e < j ? elapsedRealtime - j < 700 : elapsedRealtime - this.e < 5000;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        Surface surface = new Surface(surfaceTexture);
+        hy9 hy9Var = this.a;
+        hy9Var.r0 = surface;
+        hy9Var.v();
     }
 
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = elapsedRealtime - this.e > 5000;
-        this.e = elapsedRealtime;
-        int rotatedWidth = videoFrame.getRotatedWidth();
-        int rotatedHeight = videoFrame.getRotatedHeight();
-        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
-            this.c = rotatedWidth;
-            this.d = rotatedHeight;
-            pl.e3(this.f);
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        hy9 hy9Var = this.a;
+        Surface surface = hy9Var.r0;
+        hy9Var.r0 = null;
+        se6 se6Var = new se6(surface, surfaceTexture, (byte) 3);
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (!hy9Var.s0 || sharedInstance == null) {
+            hy9Var.s0 = false;
+            se6Var.run();
+        } else {
+            hy9Var.s0 = false;
+            sharedInstance.setRtmpStreamVideoOutput(null, se6Var);
         }
-        xk8 xk8Var = this.a;
-        ytc ytcVar = this.b;
-        if (xk8Var != null) {
-            xk8Var.onFrame(videoFrame);
+        return false;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        hy9 hy9Var = this.a;
+        if (hy9Var.u0) {
+            return;
         }
-        if (ytcVar != null) {
-            ytcVar.onFrame(videoFrame);
-        }
+        hy9Var.u0 = true;
+        ul.r(hy9Var.M0);
+        hy9Var.w.setVisibility(8);
+        hy9Var.x.setVisibility(8);
+        hy9Var.p();
+        hy9Var.j();
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

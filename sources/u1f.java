@@ -1,43 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class u1f {
-    public static Integer a(String str) {
-        if (str == null) {
-            return null;
-        }
-        switch (str.hashCode()) {
-            case -1118317585:
-                return str.equals("REPEAT_ALL_AND_SHUFFLE") ? 3 : null;
-            case -962896020:
-                return str.equals("REPEAT_SINGLE") ? 2 : null;
-            case 1645938909:
-                return str.equals("REPEAT_ALL") ? 1 : null;
-            case 1645952171:
-                return str.equals("REPEAT_OFF") ? 0 : null;
-            default:
-                return null;
-        }
+public final class u1f implements nx7 {
+    public static final u1f a = new u1f();
+
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)));
     }
 
-    public static String b(Integer num) {
-        if (num == null) {
-            return null;
+    @Override // t54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int intValue = num.intValue();
-        if (intValue == 0) {
-            return "REPEAT_OFF";
-        }
-        if (intValue == 1) {
-            return "REPEAT_ALL";
-        }
-        if (intValue == 2) {
-            return "REPEAT_SINGLE";
-        }
-        if (intValue != 3) {
-            return null;
-        }
-        return "REPEAT_ALL_AND_SHUFFLE";
+        throw null;
     }
 }

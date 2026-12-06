@@ -1,92 +1,22 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import java.util.Iterator;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public abstract class f6 extends FrameLayout implements lh9 {
-    public final hvb a;
-    public final bl4 b;
-    public final mh9 c;
+public final class f6 extends TextView implements ah3 {
+    public final /* synthetic */ g6 a;
 
-    public f6(Context context, hvb hvbVar, bl4 bl4Var) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f6(g6 g6Var, Context context) {
         super(context);
-        this.c = new mh9(this, j63.h, 350L);
-        this.a = hvbVar;
-        this.b = bl4Var;
+        this.a = g6Var;
     }
 
-    public final void a(CharSequence charSequence, boolean z) {
-        boolean z2;
-        CharSequence charSequence2;
-        boolean isEmpty = TextUtils.isEmpty(charSequence);
-        mh9 mh9Var = this.c;
-        if (isEmpty) {
-            mh9Var.a.m(null, true);
-            return;
-        }
-        int indexOf = TextUtils.indexOf(charSequence, "...");
-        bl4 bl4Var = this.b;
-        if (indexOf >= 0) {
-            SpannableString valueOf = SpannableString.valueOf(charSequence);
-            bl4Var.M(valueOf, indexOf);
-            z2 = true;
-            charSequence2 = valueOf;
-        } else {
-            z2 = false;
-            charSequence2 = charSequence;
-        }
-        e6 e6Var = new e6(this, getContext());
-        int i = lvb.Xl;
-        hvb hvbVar = this.a;
-        jwb.X(e6Var, i, hvbVar);
-        jwb.G(e6Var, i, hvbVar);
-        e6Var.setTextSize(1, 14.0f);
-        e6Var.setAlpha(0.0f);
-        e6Var.setText(charSequence2);
-        if (z2) {
-            bl4Var.c(e6Var);
-        }
-        addView(e6Var, j0f.c(-2.0f, -2));
-        mh9Var.h(e6Var, true);
-    }
-
-    public final void b() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            hb6 hb6Var = (hb6) it.next();
-            e6 e6Var = (e6) hb6Var.a;
-            int i = lvb.Xl;
-            hvb hvbVar = this.a;
-            e6Var.setTextColor(lvb.v0(i, hvbVar));
-            ((e6) hb6Var.a).setLinkTextColor(lvb.v0(i, hvbVar));
-        }
-    }
-
-    public void e(mh9 mh9Var) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            hb6 hb6Var = (hb6) it.next();
-            float c = hb6Var.c();
-            Object obj = hb6Var.a;
-            float T1 = pl.T1(0.85f, 1.0f, c);
-            e6 e6Var = (e6) obj;
-            e6Var.setAlpha(c);
-            e6Var.setScaleX(T1);
-            e6Var.setScaleY(T1);
-            e6Var.setTranslationY(pl.W1(c, pl.M(!hb6Var.h ? 9.0f : -9.0f), 0));
-        }
-    }
-
-    public float getTotalVisibility() {
-        return this.c.a.d.c.a;
-    }
-
-    @Override // lh9
-    public final void d() {
+    @Override // ah3
+    public final void a() {
+        ul.D2(this);
+        this.a.b.F(this);
     }
 }

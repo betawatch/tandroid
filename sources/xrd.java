@@ -1,7 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.ListIterator;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class xrd {
-    public static final ab4[] a = {new ab4("app_client", 4), new ab4("carrier_auth", 1), new ab4("wear3_oem_companion", 1), new ab4("wear_consent", 2), new ab4("wear_consent_recordoptin", 1), new ab4("wear_consent_supervised", 1), new ab4("wear_fast_pair_account_key_sync", 1), new ab4("wear_get_related_configs", 1), new ab4("wear_get_node_id", 1), new ab4("wear_retry_connection", 1), new ab4("wear_set_cloud_sync_setting_by_node", 1), new ab4("wear_update_config", 1), new ab4("wear_update_connection_retry_strategy", 1), new ab4("wearable_services", 1)};
+public final class xrd extends rhc implements ListIterator {
+    public final int b;
+    public int c;
+    public final jsd d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xrd(jsd jsdVar, int i) {
+        super((byte) 9);
+        int size = jsdVar.size();
+        pdf.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = jsdVar;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            ka5.n();
+            return null;
+        }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            ka5.n();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
+    }
 }

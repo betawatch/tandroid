@@ -1,83 +1,90 @@
 // default package
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class zj2 implements xj2, k16, i16 {
-    public static final Map b;
-    public final Class a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class zj2 implements aqc {
+    public final /* synthetic */ byte a;
+    public int b;
+    public final /* synthetic */ View c;
 
-    static {
-        int i = 0;
-        List b2 = kn2.b(tu4.class, vu4.class, jv4.class, lv4.class, mv4.class, nv4.class, ov4.class, pv4.class, qv4.class, rv4.class, uu4.class, wu4.class, xu4.class, yu4.class, zu4.class, av4.class, bv4.class, cv4.class, dv4.class, ev4.class, gv4.class, hv4.class, iv4.class);
-        ArrayList arrayList = new ArrayList(ln2.c(b2, 10));
-        for (Object obj : b2) {
-            int i2 = i + 1;
-            if (i < 0) {
-                throw new ArithmeticException("Index overflow has happened.");
+    public /* synthetic */ zj2(View view, byte b) {
+        this.a = b;
+        this.c = view;
+    }
+
+    @Override // aqc
+    public final void a(int i) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                xy8 xy8Var = (xy8) this.c;
+                ProfileActivity profileActivity = xy8Var.n;
+                int k = profileActivity.o0.E0.k(i);
+                xy8Var.a(this.b != k);
+                this.b = k;
+                if (profileActivity.r0 != null) {
+                    if (!profileActivity.T0.y()) {
+                        xy8Var.c();
+                        break;
+                    } else {
+                        ul.f3(new dk8(xy8Var, (byte) 19), 500L);
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // aqc
+    public final void b(float f, int i, int i2) {
+        t25 t25Var;
+        byte b = this.a;
+        View view = this.c;
+        switch (b) {
+            case 0:
+                if (i == ((g09) view).getCurrentItem() && f == 0.0f && this.b == 1) {
+                    d();
+                    break;
+                }
+                break;
+            default:
+                t25Var = ((e) ((xy8) view).n).glassEngine;
+                t25Var.g();
+                break;
+        }
+    }
+
+    @Override // aqc
+    public final void c(int i) {
+        switch (this.a) {
+            case 0:
+                if (i == 0) {
+                    d();
+                }
+                this.b = i;
+                break;
+        }
+    }
+
+    public final void d() {
+        g09 g09Var = (g09) this.c;
+        if (g09Var.x0 != null) {
+            int currentItem = g09Var.getCurrentItem();
+            int k = g09Var.x0.k(currentItem) + g09Var.x0.j();
+            if (currentItem != k) {
+                g09Var.x(k, false);
             }
-            arrayList.add(new y38((Class) obj, Integer.valueOf(i)));
-            i = i2;
         }
-        b = fp6.e(arrayList);
     }
 
-    public zj2(Class cls) {
-        cls.getClass();
-        this.a = cls;
+    private final void e(int i) {
     }
 
-    @Override // xj2
-    public final Class a() {
-        return this.a;
-    }
-
-    public final String b() {
-        String b2;
-        Class cls = this.a;
-        cls.getClass();
-        String str = null;
-        if (cls.isAnonymousClass()) {
-            return null;
-        }
-        if (!cls.isLocalClass()) {
-            if (!cls.isArray()) {
-                String b3 = i4e.b(cls.getName());
-                return b3 == null ? cls.getSimpleName() : b3;
-            }
-            Class<?> componentType = cls.getComponentType();
-            if (componentType.isPrimitive() && (b2 = i4e.b(componentType.getName())) != null) {
-                str = b2.concat("Array");
-            }
-            return str == null ? "Array" : str;
-        }
-        String simpleName = cls.getSimpleName();
-        Method enclosingMethod = cls.getEnclosingMethod();
-        if (enclosingMethod != null) {
-            return nkb.j(simpleName, enclosingMethod.getName() + '$', simpleName);
-        }
-        Constructor<?> enclosingConstructor = cls.getEnclosingConstructor();
-        if (enclosingConstructor == null) {
-            int g = nkb.g(simpleName, '$', 0, 6);
-            return g == -1 ? simpleName : simpleName.substring(g + 1, simpleName.length());
-        }
-        return nkb.j(simpleName, enclosingConstructor.getName() + '$', simpleName);
-    }
-
-    public final boolean equals(Object obj) {
-        return (obj instanceof zj2) && aze.a(this).equals(aze.a((zj2) obj));
-    }
-
-    public final int hashCode() {
-        return aze.a(this).hashCode();
-    }
-
-    public final String toString() {
-        return this.a + " (Kotlin reflection is not available)";
+    private final void f(int i) {
     }
 }

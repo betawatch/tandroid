@@ -1,167 +1,185 @@
 // default package
 
-import android.util.LongSparseArray;
-import java.nio.ByteBuffer;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.view.KeyEvent;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.SubMenu;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class s77 implements rz9 {
-    public final r29 a;
-    public final r29 b;
-    public final nm4 c = new nm4((byte) 3, false);
-    public final rb3 d = new rb3(1, 0);
-    public final LongSparseArray e = new LongSparseArray();
-    public final int f;
-    public byte[] h;
-    public long n;
-    public boolean r;
-    public boolean s;
+public final class s77 extends qp implements Menu {
+    public final u67 c;
 
-    public s77(r29 r29Var, r29 r29Var2, mr4 mr4Var) {
-        this.a = r29Var;
-        this.b = r29Var2;
-        int i = mr4Var.v;
-        this.f = i != -1 ? i + 2 : 18;
-        this.n = -9223372036854775807L;
-    }
-
-    @Override // rz9
-    public final int a() {
-        return this.a.a();
-    }
-
-    @Override // rz9
-    public final void g() {
-        this.a.g();
-        if (this.r) {
-            return;
+    public s77(Context context, u67 u67Var) {
+        super(context);
+        if (u67Var != null) {
+            this.c = u67Var;
+        } else {
+            eg6.i("Wrapped Object can not be null.");
+            throw null;
         }
-        this.b.g();
     }
 
-    @Override // rz9
-    public final boolean i() {
-        return this.a.i();
+    @Override // android.view.Menu
+    public final MenuItem add(CharSequence charSequence) {
+        return f(this.c.a(0, 0, 0, charSequence));
     }
 
-    @Override // rz9
-    public final int m(long j) {
-        return this.a.m(j);
-    }
-
-    @Override // rz9
-    public final int p(nm4 nm4Var, rb3 rb3Var, int i) {
-        byte[] bArr;
-        boolean z;
-        int i2;
-        int i3;
-        int p = this.a.p(nm4Var, rb3Var, i);
-        if (p == -4 && !rb3Var.isEndOfStream() && (i & 4) == 0) {
-            boolean z2 = true;
-            if ((i & 1) == 0 && !this.r) {
-                long j = rb3Var.e;
-                boolean z3 = this.s;
-                byte[] bArr2 = null;
-                LongSparseArray longSparseArray = this.e;
-                if (!z3) {
-                    while (true) {
-                        rb3 rb3Var2 = this.d;
-                        rb3Var2.clear();
-                        r29 r29Var = this.b;
-                        nm4 nm4Var2 = this.c;
-                        int p2 = r29Var.p(nm4Var2, rb3Var2, 0);
-                        if (p2 == -3) {
-                            break;
-                        }
-                        if (p2 != -5) {
-                            if (rb3Var2.isEndOfStream()) {
-                                this.s = z2;
-                                break;
-                            }
-                            long j2 = rb3Var2.e;
-                            long j3 = this.n;
-                            if (j3 != -9223372036854775807L && j2 < j3) {
-                                this.r = z2;
-                                longSparseArray.clear();
-                                this.h = bArr2;
-                            }
-                            this.n = j2;
-                            ByteBuffer byteBuffer = rb3Var2.c;
-                            if (this.r || byteBuffer == null) {
-                                z = z2;
-                            } else {
-                                rb3Var2.c();
-                                mr4 mr4Var = (mr4) nm4Var2.c;
-                                if (mr4Var != null) {
-                                    List list = mr4Var.w;
-                                    z = z2;
-                                    i2 = 0;
-                                    for (int i4 = 0; i4 < list.size(); i4++) {
-                                        i2 += ((byte[]) list.get(i4)).length;
-                                    }
-                                } else {
-                                    z = z2;
-                                    i2 = 0;
-                                }
-                                byte[] bArr3 = new byte[byteBuffer.remaining() + i2];
-                                if (mr4Var != null) {
-                                    List list2 = mr4Var.w;
-                                    i3 = 0;
-                                    for (int i5 = 0; i5 < list2.size(); i5++) {
-                                        byte[] bArr4 = (byte[]) list2.get(i5);
-                                        System.arraycopy(bArr4, 0, bArr3, i3, bArr4.length);
-                                        i3 += bArr4.length;
-                                    }
-                                } else {
-                                    i3 = 0;
-                                }
-                                byteBuffer.get(bArr3, i3, byteBuffer.remaining());
-                                longSparseArray.put(j2, bArr3);
-                                while (longSparseArray.size() > this.f) {
-                                    longSparseArray.removeAt(0);
-                                }
-                            }
-                            if (j2 > j) {
-                                break;
-                            }
-                            z2 = z;
-                            bArr2 = null;
-                        }
-                    }
-                }
-                long j4 = rb3Var.e;
-                int size = longSparseArray.size() - 1;
-                while (true) {
-                    if (size < 0) {
-                        bArr = null;
-                        break;
-                    }
-                    if (longSparseArray.keyAt(size) <= j4) {
-                        bArr = (byte[]) longSparseArray.valueAt(size);
-                        break;
-                    }
-                    size--;
-                }
-                if (bArr != null) {
-                    this.h = bArr;
-                }
-                byte[] bArr5 = this.h;
-                if (bArr5 != null) {
-                    int length = bArr5.length;
-                    ByteBuffer byteBuffer2 = rb3Var.f;
-                    if (byteBuffer2 == null || byteBuffer2.capacity() < length) {
-                        rb3Var.f = ByteBuffer.allocate(length);
-                    } else {
-                        rb3Var.f.clear();
-                    }
-                    rb3Var.f.put(bArr5);
-                    rb3Var.addFlag(TLObject.FLAG_28);
-                    return p;
-                }
+    @Override // android.view.Menu
+    public final int addIntentOptions(int i, int i2, int i3, ComponentName componentName, Intent[] intentArr, Intent intent, int i4, MenuItem[] menuItemArr) {
+        MenuItem[] menuItemArr2 = menuItemArr != null ? new MenuItem[menuItemArr.length] : null;
+        int addIntentOptions = this.c.addIntentOptions(i, i2, i3, componentName, intentArr, intent, i4, menuItemArr2);
+        if (menuItemArr2 != null) {
+            int length = menuItemArr2.length;
+            for (int i5 = 0; i5 < length; i5++) {
+                menuItemArr[i5] = f(menuItemArr2[i5]);
             }
         }
-        return p;
+        return addIntentOptions;
+    }
+
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(CharSequence charSequence) {
+        return this.c.addSubMenu(0, 0, 0, charSequence);
+    }
+
+    @Override // android.view.Menu
+    public final void clear() {
+        kta ktaVar = (kta) this.b;
+        if (ktaVar != null) {
+            ktaVar.clear();
+        }
+        this.c.clear();
+    }
+
+    @Override // android.view.Menu
+    public final void close() {
+        this.c.close();
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem findItem(int i) {
+        return f(this.c.findItem(i));
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem getItem(int i) {
+        return f(this.c.getItem(i));
+    }
+
+    @Override // android.view.Menu
+    public final boolean hasVisibleItems() {
+        return this.c.hasVisibleItems();
+    }
+
+    @Override // android.view.Menu
+    public final boolean isShortcutKey(int i, KeyEvent keyEvent) {
+        return this.c.isShortcutKey(i, keyEvent);
+    }
+
+    @Override // android.view.Menu
+    public final boolean performIdentifierAction(int i, int i2) {
+        return this.c.performIdentifierAction(i, i2);
+    }
+
+    @Override // android.view.Menu
+    public final boolean performShortcut(int i, KeyEvent keyEvent, int i2) {
+        return this.c.performShortcut(i, keyEvent, i2);
+    }
+
+    @Override // android.view.Menu
+    public final void removeGroup(int i) {
+        if (((kta) this.b) != null) {
+            int i2 = 0;
+            while (true) {
+                kta ktaVar = (kta) this.b;
+                if (i2 >= ktaVar.c) {
+                    break;
+                }
+                if (((lnb) ktaVar.f(i2)).getGroupId() == i) {
+                    ((kta) this.b).g(i2);
+                    i2--;
+                }
+                i2++;
+            }
+        }
+        this.c.removeGroup(i);
+    }
+
+    @Override // android.view.Menu
+    public final void removeItem(int i) {
+        if (((kta) this.b) != null) {
+            int i2 = 0;
+            while (true) {
+                kta ktaVar = (kta) this.b;
+                if (i2 >= ktaVar.c) {
+                    break;
+                }
+                if (((lnb) ktaVar.f(i2)).getItemId() == i) {
+                    ((kta) this.b).g(i2);
+                    break;
+                }
+                i2++;
+            }
+        }
+        this.c.removeItem(i);
+    }
+
+    @Override // android.view.Menu
+    public final void setGroupCheckable(int i, boolean z, boolean z2) {
+        this.c.setGroupCheckable(i, z, z2);
+    }
+
+    @Override // android.view.Menu
+    public final void setGroupEnabled(int i, boolean z) {
+        this.c.setGroupEnabled(i, z);
+    }
+
+    @Override // android.view.Menu
+    public final void setGroupVisible(int i, boolean z) {
+        this.c.setGroupVisible(i, z);
+    }
+
+    @Override // android.view.Menu
+    public final void setQwertyMode(boolean z) {
+        this.c.setQwertyMode(z);
+    }
+
+    @Override // android.view.Menu
+    public final int size() {
+        return this.c.f.size();
+    }
+
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(int i) {
+        return this.c.addSubMenu(i);
+    }
+
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(int i, int i2, int i3, CharSequence charSequence) {
+        return this.c.addSubMenu(i, i2, i3, charSequence);
+    }
+
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(int i, int i2, int i3, int i4) {
+        return this.c.addSubMenu(i, i2, i3, i4);
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem add(int i) {
+        return f(this.c.add(i));
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem add(int i, int i2, int i3, CharSequence charSequence) {
+        return f(this.c.a(i, i2, i3, charSequence));
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem add(int i, int i2, int i3, int i4) {
+        return f(this.c.add(i, i2, i3, i4));
     }
 }

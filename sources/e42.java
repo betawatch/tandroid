@@ -1,41 +1,41 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e42 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f42 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ int d;
+public final class e42 {
+    public final int a;
+    public final long b;
 
-    public /* synthetic */ e42(f42 f42Var, String str, int i, byte b) {
-        this.a = b;
-        this.b = f42Var;
-        this.c = str;
-        this.d = i;
+    public e42(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                f42 f42Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                f42Var.getClass();
-                pl.e3(new e42(f42Var, str, i, (byte) 1));
-                break;
-            default:
-                f42 f42Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                f42Var2.getClass();
-                int i3 = nic.t0;
-                Utilities.g.b(new h01(f42Var2, str2, new ArrayList(ix2.r(i3).Z.values()), new ArrayList(ix2.r(i3).f0), i3, i2));
-                break;
+    public static e42 a(Object obj) {
+        if (obj instanceof kx2) {
+            return new e42(2, ((kx2) obj).a);
         }
+        if (obj instanceof TLRPC.User) {
+            return new e42(1, ((TLRPC.User) obj).id);
+        }
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || e42.class != obj.getClass()) {
+            return false;
+        }
+        e42 e42Var = (e42) obj;
+        return this.b == e42Var.b && this.a == e42Var.a;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(er8.b(this.a), Long.valueOf(this.b));
     }
 }

@@ -1,63 +1,17 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.PasscodeActivity;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class x48 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PasscodeActivity b;
+public final class x48 extends lg0 {
+    public static final /* synthetic */ int w = 0;
+    public byte s;
 
-    public /* synthetic */ x48(PasscodeActivity passcodeActivity, byte b) {
-        this.a = b;
-        this.b = passcodeActivity;
+    @Override // lg0
+    public final boolean b() {
+        return true;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-        PasscodeActivity passcodeActivity = this.b;
-        switch (b) {
-            case 0:
-                s48 s48Var = passcodeActivity.T;
-                if (passcodeActivity.S) {
-                    passcodeActivity.n.removeCallbacks(s48Var);
-                    s48Var.run();
-                    break;
-                }
-                break;
-            default:
-                s48 s48Var2 = passcodeActivity.T;
-                if (passcodeActivity.S) {
-                    passcodeActivity.n.removeCallbacks(s48Var2);
-                    s48Var2.run();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(Editable editable) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public int getSelectedType() {
+        return this.s;
     }
 }

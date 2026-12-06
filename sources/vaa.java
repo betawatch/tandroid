@@ -1,15 +1,30 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class vaa extends raa {
-    public final /* synthetic */ waa d0;
+public final class vaa {
+    public final byte a;
+    public final TL_stories.StoryView b;
+    public final TL_stories.StoryReaction c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vaa(waa waaVar, ujb ujbVar, Context context, faa faaVar, pw9 pw9Var) {
-        super(ujbVar, context, faaVar, pw9Var);
-        this.d0 = waaVar;
+    public vaa(TL_stories.StoryView storyView) {
+        this.a = (byte) 1;
+        this.b = storyView;
+        this.c = null;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public vaa(int i) {
+        this.a = i;
+        this.b = null;
+        this.c = null;
+    }
+
+    public vaa(TL_stories.StoryReaction storyReaction) {
+        this.a = (byte) 1;
+        this.b = null;
+        this.c = storyReaction;
     }
 }

@@ -1,67 +1,152 @@
 // default package
 
-import java.math.RoundingMode;
+import android.net.Uri;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class jj2 {
-    public final sd0 a;
-    public final j9c b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final boolean f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public long m;
-    public long[] n;
-    public int[] o;
+    public final String a;
+    public final ay6 b;
+    public final Uri c;
+    public final String d;
+    public final int e;
+    public final int f;
 
-    public jj2(int i, sd0 sd0Var, j9c j9cVar, boolean z) {
-        int i2 = sd0Var.d;
-        this.a = sd0Var;
-        this.f = z;
-        int a = sd0Var.a();
-        boolean z2 = true;
-        if (a != 1 && a != 2) {
-            z2 = false;
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0056  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x006d  */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0076  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x007d  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x0099  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x00bf  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x00d2  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x00c7  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public jj2(ij2 ij2Var) {
+        String str;
+        int i;
+        ay6 ay6Var;
+        Bundle bundle;
+        StringBuilder sb;
+        StringBuilder sb2;
+        String str2;
+        String str3;
+        int i2;
+        str = (String) ij2Var.c;
+        this.a = str;
+        str.getClass();
+        i = 3;
+        switch (str) {
+            case "image/jpeg":
+            case "image/png":
+                i = 4;
+                ay6Var = (ay6) ij2Var.h;
+                ay6Var = ay6Var == null ? new ay6(i) : ay6Var;
+                bundle = ay6Var.b;
+                sb = new StringBuilder();
+                sb2 = new StringBuilder();
+                str2 = (String) ij2Var.e;
+                if (str2 != null) {
+                    sb.append(str2);
+                }
+                str3 = (String) ij2Var.f;
+                if (str3 != null) {
+                    sb2.append(str3);
+                }
+                i2 = ij2Var.a;
+                if (i2 != 0 && ij2Var.b != 0) {
+                    ay6.c(2, "com.google.android.gms.cast.metadata.WIDTH");
+                    bundle.putInt("com.google.android.gms.cast.metadata.WIDTH", i2);
+                    int i3 = ij2Var.b;
+                    ay6.c(2, "com.google.android.gms.cast.metadata.HEIGHT");
+                    bundle.putInt("com.google.android.gms.cast.metadata.HEIGHT", i3);
+                    if (sb2.length() > 0) {
+                        sb2.append(' ');
+                    }
+                    sb2.append("(");
+                    sb2.append(ij2Var.a);
+                    sb2.append("x");
+                    sb2.append(ij2Var.b);
+                    sb2.append(")");
+                }
+                if (sb.length() > 0) {
+                    ay6Var.b("com.google.android.gms.cast.metadata.TITLE", sb.toString());
+                } else {
+                    ay6Var.b("com.google.android.gms.cast.metadata.TITLE", "No Title");
+                }
+                if (sb2.length() > 0) {
+                    ay6Var.b("com.google.android.gms.cast.metadata.SUBTITLE", sb2.toString());
+                    break;
+                }
+                break;
+            case "application/x-mpegURL":
+            case "video/mp4":
+                i = 1;
+                ay6Var = (ay6) ij2Var.h;
+                if (ay6Var == null) {
+                }
+                bundle = ay6Var.b;
+                sb = new StringBuilder();
+                sb2 = new StringBuilder();
+                str2 = (String) ij2Var.e;
+                if (str2 != null) {
+                }
+                str3 = (String) ij2Var.f;
+                if (str3 != null) {
+                }
+                i2 = ij2Var.a;
+                if (i2 != 0) {
+                    ay6.c(2, "com.google.android.gms.cast.metadata.WIDTH");
+                    bundle.putInt("com.google.android.gms.cast.metadata.WIDTH", i2);
+                    int i32 = ij2Var.b;
+                    ay6.c(2, "com.google.android.gms.cast.metadata.HEIGHT");
+                    bundle.putInt("com.google.android.gms.cast.metadata.HEIGHT", i32);
+                    if (sb2.length() > 0) {
+                    }
+                    sb2.append("(");
+                    sb2.append(ij2Var.a);
+                    sb2.append("x");
+                    sb2.append(ij2Var.b);
+                    sb2.append(")");
+                    break;
+                }
+                if (sb.length() > 0) {
+                }
+                if (sb2.length() > 0) {
+                }
+                break;
+            default:
+                if (!str.startsWith("audio/")) {
+                    ay6Var = null;
+                    break;
+                }
+                ay6Var = (ay6) ij2Var.h;
+                if (ay6Var == null) {
+                }
+                bundle = ay6Var.b;
+                sb = new StringBuilder();
+                sb2 = new StringBuilder();
+                str2 = (String) ij2Var.e;
+                if (str2 != null) {
+                }
+                str3 = (String) ij2Var.f;
+                if (str3 != null) {
+                }
+                i2 = ij2Var.a;
+                if (i2 != 0) {
+                }
+                if (sb.length() > 0) {
+                }
+                if (sb2.length() > 0) {
+                }
+                break;
         }
-        q4f.f(z2);
-        int i3 = (((i % 10) + 48) << 8) | ((i / 10) + 48);
-        this.c = (a == 2 ? 1667497984 : 1651965952) | i3;
-        long j = sd0Var.b * 1000000;
-        long j2 = sd0Var.c;
-        String str = wjc.a;
-        this.e = wjc.b0(i2, j, j2, RoundingMode.DOWN);
-        this.b = j9cVar;
-        this.d = a == 2 ? i3 | 1650720768 : -1;
-        this.m = -1L;
-        this.n = new long[512];
-        this.o = new int[512];
-        this.g = i2;
-    }
-
-    public final u5a a(int i) {
-        return new u5a((this.e / this.g) * this.o[i], this.n[i]);
-    }
-
-    public final r5a b(long j) {
-        if (this.l == 0) {
-            u5a u5aVar = new u5a(0L, this.m);
-            return new r5a(u5aVar, u5aVar);
-        }
-        int i = (int) (j / (this.e / this.g));
-        int e = wjc.e(this.o, i, true, true);
-        if (this.o[e] == i) {
-            u5a a = a(e);
-            return new r5a(a, a);
-        }
-        u5a a2 = a(e);
-        int i2 = e + 1;
-        return i2 < this.n.length ? new r5a(a2, a(i2)) : new r5a(a2, a2);
+        this.b = ay6Var;
+        this.c = (Uri) ij2Var.g;
+        this.d = (String) ij2Var.d;
+        this.e = ij2Var.a;
+        this.f = ij2Var.b;
     }
 }

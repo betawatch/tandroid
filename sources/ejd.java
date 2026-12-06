@@ -1,55 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import java.io.IOException;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ejd implements Continuation, ic6, ks2, lue {
-    public static final /* synthetic */ ejd b = new ejd(0);
-    public final /* synthetic */ byte a;
+public final class ejd extends c4 {
+    public static final Parcelable.Creator<ejd> CREATOR = new yhd((byte) 14);
+    public final boolean a;
 
-    public /* synthetic */ ejd(byte b2) {
-        this.a = b2;
+    public ejd(boolean z) {
+        this.a = z;
     }
 
-    @Override // ks2
-    public final Object X(rn2 rn2Var) {
-        switch (this.a) {
-            case 2:
-                synchronized (vqf.class) {
-                    vqf.a(new gpf());
-                }
-                return new aje();
-            default:
-                return new hqa((Context) rn2Var.a(Context.class));
-        }
+    public final boolean equals(Object obj) {
+        return (obj instanceof ejd) && this.a == ((ejd) obj).a;
     }
 
-    @Override // lue
-    public final byte[] a(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
-    @Override // ic6
-    public final void d(Object obj) {
-        ((k45) obj).getClass();
-    }
-
-    @Override // com.google.android.gms.tasks.Continuation
-    public final /* synthetic */ Object then(Task task) {
-        if (task.isSuccessful()) {
-            return (Bundle) task.getResult();
-        }
-        if (Log.isLoggable("Rpc", 3)) {
-            Log.d("Rpc", "Error making request: ".concat(String.valueOf(task.getException())));
-        }
-        throw new IOException("SERVICE_NOT_AVAILABLE", task.getException());
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        u6f.s(parcel, r);
     }
 }

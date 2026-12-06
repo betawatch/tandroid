@@ -1,24 +1,20 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class qia extends xy2 {
-    public /* synthetic */ Object a;
-    public final /* synthetic */ ria b;
-    public int c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class qia extends gz8 {
+    public final /* synthetic */ yia H;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qia(ria riaVar, xy2 xy2Var) {
-        super(xy2Var);
-        this.b = riaVar;
+    public qia(yia yiaVar, yia yiaVar2, Context context) {
+        super(yiaVar2, context);
+        this.H = yiaVar;
     }
 
-    @Override // og0
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= TLObject.FLAG_31;
-        return this.b.c(null, this);
+    @Override // ie9
+    public final void f() {
+        this.H.c.h3.O(true);
     }
 }

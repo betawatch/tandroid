@@ -6,7 +6,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public class MediaIntentReceiver extends BroadcastReceiver {
     public static final String ACTION_DISCONNECT = "com.google.android.gms.cast.framework.action.DISCONNECT";
@@ -18,26 +18,26 @@ public class MediaIntentReceiver extends BroadcastReceiver {
     public static final String ACTION_TOGGLE_PLAYBACK = "com.google.android.gms.cast.framework.action.TOGGLE_PLAYBACK";
     public static final String EXTRA_SKIP_STEP_MS = "googlecast-extra_skip_step_ms";
     private static final String TAG = "MediaIntentReceiver";
-    private static final ui6 log = new ui6(TAG, null);
+    private static final zi6 log = new zi6(TAG, null);
 
-    private static kg9 getRemoteMediaClient(ne1 ne1Var) {
-        if (ne1Var == null || !ne1Var.b()) {
+    private static vg9 getRemoteMediaClient(se1 se1Var) {
+        if (se1Var == null || !se1Var.b()) {
             return null;
         }
-        n4f.e("Must be called from the main thread.");
-        return ne1Var.j;
+        r4f.e("Must be called from the main thread.");
+        return se1Var.j;
     }
 
-    private void seek(ne1 ne1Var, long j) {
-        kg9 remoteMediaClient;
-        if (j == 0 || (remoteMediaClient = getRemoteMediaClient(ne1Var)) == null || remoteMediaClient.j() || remoteMediaClient.n()) {
+    private void seek(se1 se1Var, long j) {
+        vg9 remoteMediaClient;
+        if (j == 0 || (remoteMediaClient = getRemoteMediaClient(se1Var)) == null || remoteMediaClient.j() || remoteMediaClient.n()) {
             return;
         }
-        remoteMediaClient.q(new a17(remoteMediaClient.a() + j));
+        remoteMediaClient.q(new g17(remoteMediaClient.a() + j));
     }
 
-    private void togglePlayback(ne1 ne1Var) {
-        kg9 remoteMediaClient = getRemoteMediaClient(ne1Var);
+    private void togglePlayback(se1 se1Var) {
+        vg9 remoteMediaClient = getRemoteMediaClient(se1Var);
         if (remoteMediaClient == null) {
             return;
         }
@@ -49,11 +49,11 @@ public class MediaIntentReceiver extends BroadcastReceiver {
      */
     @Override // android.content.BroadcastReceiver
     public void onReceive(Context context, Intent intent) {
-        vga b;
-        pfa d;
+        gha b;
+        aga d;
         String action = intent.getAction();
         log.b("onReceive action: %s", action);
-        if (action == null || (d = (b = je1.c(context).b()).d()) == null) {
+        if (action == null || (d = (b = oe1.c(context).b()).d()) == null) {
             return;
         }
         switch (action.hashCode()) {
@@ -109,58 +109,58 @@ public class MediaIntentReceiver extends BroadcastReceiver {
         onReceiveOtherAction(context, action, intent);
     }
 
-    public void onReceiveActionForward(pfa pfaVar, long j) {
-        if (pfaVar instanceof ne1) {
-            seek((ne1) pfaVar, j);
+    public void onReceiveActionForward(aga agaVar, long j) {
+        if (agaVar instanceof se1) {
+            seek((se1) agaVar, j);
         }
     }
 
-    public void onReceiveActionMediaButton(pfa pfaVar, Intent intent) {
-        if ((pfaVar instanceof ne1) && intent.hasExtra("android.intent.extra.KEY_EVENT")) {
+    public void onReceiveActionMediaButton(aga agaVar, Intent intent) {
+        if ((agaVar instanceof se1) && intent.hasExtra("android.intent.extra.KEY_EVENT")) {
             Bundle extras = intent.getExtras();
-            n4f.h(extras);
+            r4f.h(extras);
             KeyEvent keyEvent = (KeyEvent) extras.get("android.intent.extra.KEY_EVENT");
             if (keyEvent != null && keyEvent.getAction() == 0 && keyEvent.getKeyCode() == 85) {
-                togglePlayback((ne1) pfaVar);
+                togglePlayback((se1) agaVar);
             }
         }
     }
 
-    public void onReceiveActionRewind(pfa pfaVar, long j) {
-        if (pfaVar instanceof ne1) {
-            seek((ne1) pfaVar, -j);
+    public void onReceiveActionRewind(aga agaVar, long j) {
+        if (agaVar instanceof se1) {
+            seek((se1) agaVar, -j);
         }
     }
 
-    public void onReceiveActionSkipNext(pfa pfaVar) {
-        kg9 remoteMediaClient;
-        if (!(pfaVar instanceof ne1) || (remoteMediaClient = getRemoteMediaClient((ne1) pfaVar)) == null || remoteMediaClient.n()) {
+    public void onReceiveActionSkipNext(aga agaVar) {
+        vg9 remoteMediaClient;
+        if (!(agaVar instanceof se1) || (remoteMediaClient = getRemoteMediaClient((se1) agaVar)) == null || remoteMediaClient.n()) {
             return;
         }
-        n4f.e("Must be called from the main thread.");
+        r4f.e("Must be called from the main thread.");
         if (remoteMediaClient.w()) {
-            kg9.x(new wid(remoteMediaClient, (byte) 2));
+            vg9.x(new cjd(remoteMediaClient, (byte) 2));
         } else {
-            kg9.t();
+            vg9.t();
         }
     }
 
-    public void onReceiveActionSkipPrev(pfa pfaVar) {
-        kg9 remoteMediaClient;
-        if (!(pfaVar instanceof ne1) || (remoteMediaClient = getRemoteMediaClient((ne1) pfaVar)) == null || remoteMediaClient.n()) {
+    public void onReceiveActionSkipPrev(aga agaVar) {
+        vg9 remoteMediaClient;
+        if (!(agaVar instanceof se1) || (remoteMediaClient = getRemoteMediaClient((se1) agaVar)) == null || remoteMediaClient.n()) {
             return;
         }
-        n4f.e("Must be called from the main thread.");
+        r4f.e("Must be called from the main thread.");
         if (remoteMediaClient.w()) {
-            kg9.x(new wid(remoteMediaClient, (byte) 1));
+            vg9.x(new cjd(remoteMediaClient, (byte) 1));
         } else {
-            kg9.t();
+            vg9.t();
         }
     }
 
-    public void onReceiveActionTogglePlayback(pfa pfaVar) {
-        if (pfaVar instanceof ne1) {
-            togglePlayback((ne1) pfaVar);
+    public void onReceiveActionTogglePlayback(aga agaVar) {
+        if (agaVar instanceof se1) {
+            togglePlayback((se1) agaVar);
         }
     }
 

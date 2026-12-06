@@ -1,90 +1,215 @@
 // default package
 
 import android.content.Context;
-import android.text.InputFilter;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public abstract class ecb {
-    public static void a(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, e eVar, hvb hvbVar) {
-        int i = nic.t0;
-        Context context = eVar.getContext();
-        ez3 ez3Var = new ez3(hvbVar, context, true, false);
-        ez3Var.u1 = new kf(i, context, tL_messages_stickerSet);
-        if (eVar.visibleDialog != null) {
-            ez3Var.show();
-        } else {
-            eVar.showDialog(ez3Var);
-        }
+public final class ecb extends be9 {
+    public final Context c;
+    public int d;
+    public final SparseArray e = new SparseArray();
+    public final SparseArray f = new SparseArray();
+    public int h;
+    public int n;
+    public final /* synthetic */ icb r;
+
+    public ecb(icb icbVar, Context context) {
+        this.r = icbVar;
+        this.c = context;
     }
 
-    public static void b(TLRPC.StickerSet stickerSet, hvb hvbVar, Context context, Runnable runnable) {
-        if (stickerSet != null) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hvbVar, context);
-            String M0 = ag6.M0(2131744457, null);
-            qd qdVar = alertDialog$Builder.a;
-            qdVar.S = M0;
-            qdVar.U = ag6.M0(2131744458, null);
-            alertDialog$Builder.j(ag6.M0(2131751555, null), new q3a(runnable, stickerSet, (byte) 6));
-            alertDialog$Builder.g(ag6.M0(2131752562, null), null);
-            qdVar.show();
-            TextView textView = (TextView) qdVar.c(-1);
-            if (textView != null) {
-                jwb.X(textView, lvb.q7, hvbVar);
+    @Override // be9
+    public final boolean D(ef9 ef9Var) {
+        return false;
+    }
+
+    @Override // ie9
+    public final int b() {
+        return this.h;
+    }
+
+    @Override // ie9
+    public final int d(int i) {
+        icb icbVar = this.r;
+        if (icbVar.M1 == null) {
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = icbVar.I1;
+            return (tL_messages_stickerSet == null || tL_messages_stickerSet.documents.size() != i) ? 0 : 3;
+        }
+        Object obj = this.e.get(i);
+        if (obj != null) {
+            return !(obj instanceof TLRPC.Document) ? 2 : 0;
+        }
+        return 1;
+    }
+
+    @Override // ie9
+    public final void f() {
+        int i;
+        int i2;
+        int i3;
+        icb icbVar = this.r;
+        if (icbVar.M1 != null) {
+            int measuredWidth = icbVar.i1.getMeasuredWidth();
+            if (measuredWidth == 0) {
+                measuredWidth = ul.q.x;
+            }
+            int M = measuredWidth / ul.M(72.0f);
+            this.d = M;
+            icbVar.C1.x1(M);
+            SparseArray sparseArray = this.e;
+            sparseArray.clear();
+            SparseArray sparseArray2 = this.f;
+            sparseArray2.clear();
+            this.h = 0;
+            this.n = 0;
+            for (int i4 = 0; i4 < icbVar.M1.size(); i4++) {
+                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) icbVar.M1.get(i4);
+                List list = stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered ? ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents : stickerSetCovered.covers;
+                if (list != null) {
+                    list = list.subList(0, Math.min(list.size(), this.d));
+                }
+                if (list != null && (!list.isEmpty() || stickerSetCovered.cover != null)) {
+                    this.n++;
+                    sparseArray2.put(this.h, stickerSetCovered);
+                    int i5 = this.h;
+                    this.h = i5 + 1;
+                    sparseArray.put(i5, Integer.valueOf(i4));
+                    int i6 = this.h / this.d;
+                    if (list.isEmpty()) {
+                        sparseArray.put(this.h, stickerSetCovered.cover);
+                        i = 1;
+                    } else {
+                        i = (int) Math.ceil(list.size() / this.d);
+                        for (int i7 = 0; i7 < list.size(); i7++) {
+                            sparseArray.put(this.h + i7, list.get(i7));
+                        }
+                    }
+                    int i8 = 0;
+                    while (true) {
+                        i2 = this.d * i;
+                        i3 = this.h;
+                        if (i8 >= i2) {
+                            break;
+                        }
+                        sparseArray2.put(i3 + i8, stickerSetCovered);
+                        i8++;
+                    }
+                    this.h = i2 + i3;
+                }
+            }
+        } else {
+            ArrayList arrayList = icbVar.O1;
+            if (arrayList != null) {
+                this.h = arrayList.size();
+            } else {
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = icbVar.I1;
+                this.h = tL_messages_stickerSet != null ? tL_messages_stickerSet.documents.size() : 0;
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = icbVar.I1;
+                if (tL_messages_stickerSet2 != null && tL_messages_stickerSet2.set.creator && tL_messages_stickerSet2.documents.size() < 120) {
+                    TLRPC.StickerSet stickerSet = icbVar.I1.set;
+                    if (!stickerSet.masks && !stickerSet.emojis) {
+                        this.h++;
+                    }
+                }
             }
         }
+        super.f();
     }
 
-    public static void c(TLRPC.StickerSet stickerSet, hvb hvbVar, Context context, yjc yjcVar) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hvbVar, context);
-        boolean z = stickerSet != null;
-        String M0 = ag6.M0(z ? 2131751179 : 2131748005, null);
-        qd qdVar = alertDialog$Builder.a;
-        qdVar.S = M0;
-        qdVar.U = ag6.M0(2131744462, null);
-        FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.setPadding(pl.M(24.0f), 0, pl.M(20.0f), 0);
-        ccb ccbVar = new ccb(context);
-        int i = lvb.j5;
-        jwb.X(ccbVar, i, hvbVar);
-        ccbVar.setInputType(16385);
-        ccbVar.setTextSize(1, 16.0f);
-        jwb.X(ccbVar, i, hvbVar);
-        jwb.l(ccbVar, 36, lvb.mg, hvbVar);
-        jwb.l(ccbVar, 35, lvb.L6, hvbVar);
-        ccbVar.setSingleLine(true);
-        ccbVar.setFocusable(true);
-        ccbVar.setFilters(new InputFilter[]{new InputFilter.LengthFilter(50), new g52(ccbVar, (byte) 2)});
-        jwb.F(ccbVar, lvb.k6, lvb.l6, lvb.p7, hvbVar);
-        ccbVar.setImeOptions(6);
-        ccbVar.setBackground(null);
-        ccbVar.requestFocus();
-        ccbVar.setPadding(pl.M(ag6.a0 ? 28.0f : 0.0f), 0, pl.M(ag6.a0 ? 0.0f : 28.0f), 0);
-        frameLayout.addView(ccbVar);
-        NumberTextView numberTextView = new NumberTextView(context);
-        numberTextView.setCenterAlign(true);
-        numberTextView.setTextSize(15);
-        numberTextView.a(50, false);
-        numberTextView.setTextColor(lvb.w0(null, lvb.B6, false));
-        numberTextView.setImportantForAccessibility(2);
-        frameLayout.addView(numberTextView, j0f.d(26, 20.0f, (ag6.a0 ? 3 : 5) | 16, 0.0f, 2.0f, 4.0f, 0.0f));
-        ccbVar.addTextChangedListener(new dcb(numberTextView, ccbVar));
-        if (z) {
-            ccbVar.setText(stickerSet.title);
-            ccbVar.setSelection(stickerSet.title.length());
+    @Override // ie9
+    public final void r(int i) {
+        ArrayList arrayList = this.r.O1;
+        if (arrayList != null) {
+            this.h = arrayList.size();
         }
-        alertDialog$Builder.n(frameLayout);
-        qdVar.H = (byte) 4;
-        alertDialog$Builder.j(ag6.M0(z ? 2131751311 : 2131751710, null), new ig(ccbVar, yjcVar, context, z));
-        alertDialog$Builder.g(ag6.M0(2131752562, null), new eqa(ccbVar, (byte) 16));
-        qd o = alertDialog$Builder.o();
-        o.k0 = false;
-        ccbVar.setOnEditorActionListener(new kx9(o, (byte) 1));
+        super.r(i);
+    }
+
+    @Override // ie9
+    public final void t(ef9 ef9Var, int i) {
+        View view = ef9Var.a;
+        icb icbVar = this.r;
+        ArrayList arrayList = icbVar.M1;
+        if (arrayList == null) {
+            if (icbVar.N1 != null) {
+                ((nab) view).setSticker((oea) icbVar.O1.get(i));
+                return;
+            }
+            if (ef9Var.f != 3) {
+                nab nabVar = (nab) view;
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = icbVar.I1;
+                if (tL_messages_stickerSet != null) {
+                    nabVar.d(tL_messages_stickerSet.documents.get(i), null, icbVar.I1, null, icbVar.X1, icbVar.H1);
+                    nabVar.K.setOnClickListener(new x39(this, nabVar, (byte) 27));
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        int i2 = ef9Var.f;
+        SparseArray sparseArray = this.e;
+        if (i2 == 0) {
+            ((nab) view).d((TLRPC.Document) sparseArray.get(i), null, this.f.get(i), null, false, false);
+        } else if (i2 == 1) {
+            ((b54) view).setHeight(ul.M(82.0f));
+        } else if (i2 == 2) {
+            ((lb4) view).c((TLRPC.StickerSetCovered) arrayList.get(((Integer) sparseArray.get(i)).intValue()), false, false, 0, 0, false);
+        }
+    }
+
+    @Override // ie9
+    public final ef9 x(ViewGroup viewGroup, int i) {
+        FrameLayout frameLayout;
+        icb icbVar = this.r;
+        Context context = this.c;
+        if (i == 0) {
+            dcb dcbVar = new dcb(this, context, icbVar.H0);
+            dcbVar.getImageView().m0(7);
+            frameLayout = dcbVar;
+        } else if (i == 1) {
+            frameLayout = new b54(context);
+        } else if (i == 2) {
+            frameLayout = new lb4(8, icbVar.H0, this.c, true, false);
+        } else if (i != 3) {
+            frameLayout = null;
+        } else {
+            nvb nvbVar = icbVar.H0;
+            ccb ccbVar = new ccb(context);
+            ccbVar.a = nvbVar;
+            View view = new View(context);
+            ccbVar.c = view;
+            int M = ul.M(28.0f);
+            int i2 = svb.Ef;
+            ShapeDrawable b0 = svb.b0(M, svb.r1(0.12f, svb.w0(i2, nvbVar)));
+            ccbVar.b = b0;
+            Drawable e = f10.e(context, R.drawable.filled_add_sticker);
+            qwb.x(ccbVar, e, i2, nvbVar, PorterDuff.Mode.MULTIPLY);
+            uo2 uo2Var = new uo2(b0, e);
+            int M2 = ul.M(56.0f);
+            int M3 = ul.M(56.0f);
+            uo2Var.h = M2;
+            uo2Var.n = M3;
+            int M4 = ul.M(24.0f);
+            int M5 = ul.M(24.0f);
+            uo2Var.e = M4;
+            uo2Var.f = M5;
+            view.setBackground(uo2Var);
+            b7f.a(view);
+            ccbVar.addView(view, n0f.e(56, 56, 17));
+            frameLayout = ccbVar;
+        }
+        return new md9(frameLayout);
     }
 }

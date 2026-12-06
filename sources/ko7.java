@@ -1,107 +1,131 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-import sun.misc.Unsafe;
+import j$.util.DesugarCollections;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ko7 extends dba implements io7 {
-    public static final /* synthetic */ AtomicReferenceFieldUpdater h = AtomicReferenceFieldUpdater.newUpdater(ko7.class, Object.class, "owner$volatile");
-    public static final /* synthetic */ long i = rx.a.objectFieldOffset(ko7.class.getDeclaredField("owner$volatile"));
-    private volatile /* synthetic */ Object owner$volatile = znd.a;
+public final class ko7 {
+    public final LinkedHashMap a;
+    public final in6 b;
 
-    public final boolean c() {
-        return Math.max(rx.a.getIntVolatile(this, dba.e), 0) == 0;
+    public ko7(LinkedHashMap linkedHashMap, boolean z) {
+        this.a = linkedHashMap;
+        in6 in6Var = new in6();
+        in6Var.a = new AtomicBoolean(z);
+        this.b = in6Var;
     }
 
-    public final Object d(wy2 wy2Var) {
-        boolean e = e();
-        vgc vgcVar = vgc.a;
-        if (!e) {
-            wb1 a = q3e.a(hye.a(wy2Var));
-            try {
-                a(new jo7(this, a));
-                Object q = a.q();
-                sz2 sz2Var = sz2.a;
-                if (q != sz2Var) {
-                    q = vgcVar;
-                }
-                if (q == sz2Var) {
-                    return q;
-                }
-            } catch (Throwable th) {
-                a.z();
-                throw th;
-            }
+    public final Map a() {
+        e48 e48Var;
+        Set<Map.Entry> entrySet = this.a.entrySet();
+        int b = lp6.b(pn2.c(entrySet, 10));
+        if (b < 16) {
+            b = 16;
         }
-        return vgcVar;
-    }
-
-    public final boolean e() {
-        ko7 ko7Var;
-        while (true) {
-            Unsafe unsafe = rx.a;
-            long j = dba.e;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile > 1) {
-                while (true) {
-                    Unsafe unsafe2 = rx.a;
-                    long j2 = dba.e;
-                    int intVolatile2 = unsafe2.getIntVolatile(this, j2);
-                    if (intVolatile2 <= 1) {
-                        ko7Var = this;
-                        break;
-                    }
-                    ko7 ko7Var2 = this;
-                    ko7Var = ko7Var2;
-                    if (!unsafe2.compareAndSwapInt(ko7Var2, j2, intVolatile2, 1)) {
-                        this = ko7Var;
-                    }
-                }
+        LinkedHashMap linkedHashMap = new LinkedHashMap(b);
+        for (Map.Entry entry : entrySet) {
+            Object value = entry.getValue();
+            if (value instanceof byte[]) {
+                byte[] bArr = (byte[]) value;
+                e48Var = new e48(entry.getKey(), Arrays.copyOf(bArr, bArr.length));
             } else {
-                ko7Var = this;
-                if (intVolatile <= 0) {
-                    return false;
-                }
-                if (unsafe.compareAndSwapInt(ko7Var, j, intVolatile, intVolatile - 1)) {
-                    unsafe.putObjectVolatile(ko7Var, i, (Object) null);
-                    return true;
-                }
+                e48Var = new e48(entry.getKey(), entry.getValue());
             }
-            this = ko7Var;
+            linkedHashMap.put(e48Var.a, e48Var.b);
+        }
+        Map unmodifiableMap = DesugarCollections.unmodifiableMap(linkedHashMap);
+        unmodifiableMap.getClass();
+        return unmodifiableMap;
+    }
+
+    public final void b() {
+        if (((AtomicBoolean) this.b.a).get()) {
+            fpb.c("Do mutate preferences once returned to DataStore.");
         }
     }
 
-    public final void f(Object obj) {
-        while (this.c()) {
-            Unsafe unsafe = rx.a;
-            long j = i;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            ct8 ct8Var = znd.a;
-            if (objectVolatile != ct8Var) {
-                if (objectVolatile != obj && obj != null) {
-                    throw new IllegalStateException(("This mutex is locked by " + objectVolatile + ", but " + obj + " is expected").toString());
-                }
-                while (true) {
-                    Unsafe unsafe2 = rx.a;
-                    ko7 ko7Var = this;
-                    if (unsafe2.compareAndSwapObject(ko7Var, i, objectVolatile, ct8Var)) {
-                        ko7Var.b();
-                        return;
-                    } else {
-                        if (unsafe2.getObjectVolatile(ko7Var, j) != objectVolatile) {
-                            this = ko7Var;
-                            break;
+    public final void c(vq8 vq8Var, Object obj) {
+        vq8Var.getClass();
+        d(vq8Var, obj);
+    }
+
+    public final void d(vq8 vq8Var, Object obj) {
+        vq8Var.getClass();
+        b();
+        LinkedHashMap linkedHashMap = this.a;
+        if (obj == null) {
+            b();
+            linkedHashMap.remove(vq8Var);
+        } else if (obj instanceof Set) {
+            Set unmodifiableSet = DesugarCollections.unmodifiableSet(nn2.m((Set) obj));
+            unmodifiableSet.getClass();
+            linkedHashMap.put(vq8Var, unmodifiableSet);
+        } else if (!(obj instanceof byte[])) {
+            linkedHashMap.put(vq8Var, obj);
+        } else {
+            byte[] bArr = (byte[]) obj;
+            linkedHashMap.put(vq8Var, Arrays.copyOf(bArr, bArr.length));
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:23:0x005c A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:24:? A[LOOP:0: B:10:0x0026->B:24:?, LOOP_END, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (obj instanceof ko7) {
+            LinkedHashMap linkedHashMap = ((ko7) obj).a;
+            LinkedHashMap linkedHashMap2 = this.a;
+            if (linkedHashMap != linkedHashMap2) {
+                if (linkedHashMap.size() == linkedHashMap2.size()) {
+                    if (!linkedHashMap.isEmpty()) {
+                        for (Map.Entry entry : linkedHashMap.entrySet()) {
+                            Object obj2 = linkedHashMap2.get(entry.getKey());
+                            if (obj2 != null) {
+                                Object value = entry.getValue();
+                                if (!(value instanceof byte[])) {
+                                    z = dw5.a(value, obj2);
+                                } else if ((obj2 instanceof byte[]) && Arrays.equals((byte[]) value, (byte[]) obj2)) {
+                                    z = true;
+                                }
+                                if (z) {
+                                }
+                            }
+                            z = false;
+                            if (z) {
+                            }
                         }
-                        this = ko7Var;
                     }
                 }
             }
+            return true;
         }
-        xob.c("This mutex is not locked");
+        return false;
+    }
+
+    public final int hashCode() {
+        Iterator it = this.a.entrySet().iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object value = ((Map.Entry) it.next()).getValue();
+            i += value instanceof byte[] ? Arrays.hashCode((byte[]) value) : value.hashCode();
+        }
+        return i;
     }
 
     public final String toString() {
-        return "Mutex@" + kb3.a(this) + "[isLocked=" + c() + ",owner=" + rx.a.getObjectVolatile(this, i) + ']';
+        return nn2.f(this.a.entrySet(), ",\n", "{\n", "\n}", gg4.d, 24);
+    }
+
+    public /* synthetic */ ko7(boolean z) {
+        this(new LinkedHashMap(), z);
     }
 }

@@ -1,33 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class sid extends ar2 {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ cr2 h;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sid(cr2 cr2Var, byte b) {
-        super(cr2Var, (byte) 0);
-        this.f = b;
-        this.h = cr2Var;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class sid extends c4 {
+    public static final Parcelable.Creator<sid> CREATOR = new yhd((byte) 11);
+    public final long a;
+
+    public sid(long j) {
+        this.a = j;
     }
 
-    @Override // ar2
-    public final Object b(int i) {
-        byte b = this.f;
-        cr2 cr2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = cr2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new kkd(cr2Var, i);
-            default:
-                Object[] objArr2 = cr2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
-        }
+    public final boolean equals(Object obj) {
+        return (obj instanceof sid) && this.a == ((sid) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 1, 8);
+        parcel.writeLong(this.a);
+        u6f.s(parcel, r);
     }
 }

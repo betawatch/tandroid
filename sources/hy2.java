@@ -1,38 +1,32 @@
 // default package
 
-import android.view.View;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class hy2 extends n8 {
-    public final /* synthetic */ ky2 p;
+public final /* synthetic */ class hy2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hy2(ky2 ky2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = ky2Var;
+    public /* synthetic */ hy2(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
+        this.a = b;
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
     }
 
-    @Override // n8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        oy2 oy2Var = this.p.a;
-        oy2Var.k = null;
-        oy2Var.K = false;
-        if (oy2Var.R) {
-            oy2Var.b();
-        }
-        View view = oy2Var.h;
-        if (view != null) {
-            if (view instanceof eab) {
-                ((eab) view).setScaled(false);
-            } else if (view instanceof bab) {
-                ((bab) view).setScaled(false);
-            } else if (view instanceof sy2) {
-                ((sy2) view).setScaled(false);
-            }
-            oy2Var.h = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        switch (b) {
+            case 0:
+                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                break;
+            default:
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                    break;
+                }
+                break;
         }
     }
 }

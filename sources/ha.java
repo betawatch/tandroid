@@ -1,58 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class ha {
-    public byte a;
-    public int b;
-    public Object c;
-    public int d;
+    public final long a;
+    public final int b;
+    public final List c;
+    public final List d;
+    public final List e;
+    public final List f;
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj == null || ha.class != obj.getClass()) {
-                return false;
-            }
-            ha haVar = (ha) obj;
-            byte b = this.a;
-            if (b != haVar.a) {
-                return false;
-            }
-            if (b != 8 || Math.abs(this.d - this.b) != 1 || this.d != haVar.b || this.b != haVar.d) {
-                if (this.d != haVar.d || this.b != haVar.b) {
-                    return false;
-                }
-                Object obj2 = this.c;
-                Object obj3 = haVar.c;
-                if (obj2 != null) {
-                    if (!obj2.equals(obj3)) {
-                        return false;
-                    }
-                } else if (obj3 != null) {
-                    return false;
-                }
-            }
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return (((this.a * 31) + this.b) * 31) + this.d;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append("[");
-        byte b = this.a;
-        sb.append(b != 1 ? b != 2 ? b != 4 ? b != 8 ? "??" : "mv" : "up" : "rm" : "add");
-        sb.append(",s:");
-        sb.append(this.b);
-        sb.append("c:");
-        sb.append(this.d);
-        sb.append(",p:");
-        sb.append(this.c);
-        sb.append("]");
-        return sb.toString();
+    public ha(long j, int i, ArrayList arrayList, List list, List list2, List list3) {
+        this.a = j;
+        this.b = i;
+        this.c = DesugarCollections.unmodifiableList(arrayList);
+        this.d = DesugarCollections.unmodifiableList(list);
+        this.e = DesugarCollections.unmodifiableList(list2);
+        this.f = DesugarCollections.unmodifiableList(list3);
     }
 }

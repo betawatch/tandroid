@@ -1,20 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class eq5 extends w35 {
-    @Override // gh0
-    public final ab4[] f() {
-        return qrd.c;
-    }
+public final class eq5 {
+    public final short a;
+    public final boolean b;
+    public final int c;
 
-    @Override // gh0
-    public final boolean p() {
-        return true;
-    }
-
-    @Override // gh0
-    public final boolean x() {
-        return true;
+    /* JADX WARN: Multi-variable type inference failed */
+    public eq5(int i, int i2, boolean z) {
+        this.a = i;
+        this.b = z;
+        this.c = i2;
     }
 }

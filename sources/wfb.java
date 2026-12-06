@@ -1,40 +1,33 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class wfb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ agb b;
+public final class wfb {
+    public final bd8 a;
+    public final zm b;
+    public final TextPaint c;
+    public final StaticLayout d;
+    public final float e;
+    public final float f;
+    public float g;
+    public boolean h;
+    public int i;
 
-    public /* synthetic */ wfb(agb agbVar, byte b) {
-        this.a = b;
-        this.b = agbVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        agb agbVar = this.b;
-        switch (b) {
-            case 0:
-                TL_account.getWebPagePreview getwebpagepreview = new TL_account.getWebPagePreview();
-                getwebpagepreview.message = agbVar.P1.d.getText().toString();
-                agbVar.Z1 = ConnectionsManager.getInstance(agbVar.a).sendRequest(getwebpagepreview, new lt9(agbVar, (byte) 15));
-                break;
-            case 1:
-                agbVar.X0();
-                break;
-            default:
-                dw3 dw3Var = agbVar.P1;
-                if (agbVar.isShowing()) {
-                    dw3Var.d.requestFocus();
-                    pl.G3(dw3Var.d);
-                    break;
-                }
-                break;
-        }
+    public wfb(dd8 dd8Var, bd8 bd8Var) {
+        this.a = bd8Var;
+        this.b = new zm(dd8Var, 0L, 360L, n63.h);
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        textPaint.setTextSize(ul.M(14.0f));
+        textPaint.setColor(-1);
+        textPaint.setShadowLayer(ul.M(3.0f), 0.0f, ul.M(1.0f), 805306368);
+        StaticLayout staticLayout = new StaticLayout(fg6.M0(2131744076, null), textPaint, ul.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.d = staticLayout;
+        this.e = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
+        this.f = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
     }
 }

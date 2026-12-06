@@ -1,51 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class mge extends sge {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ sge w;
+public final class mge implements nx7 {
+    public static final mge a = new mge();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mge(sge sgeVar, int i, int i2) {
-        super((byte) 5);
-        this.w = sgeVar;
-        this.r = i;
-        this.s = i2;
+    static {
+        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)), 4)), 5)));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        tef.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // hcd
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // hcd
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // hcd
-    public final Object[] x() {
-        return this.w.x();
-    }
-
-    @Override // sge, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final sge subList(int i, int i2) {
-        tef.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // t54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

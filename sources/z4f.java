@@ -1,6 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class z4f extends bcd implements pue {
+public final class z4f extends b4f {
+    @Override // b4f
+    public final void a(p0f p0fVar, p0f p0fVar2, long j) {
+        m2f m2fVar = (m2f) mdf.l(p0fVar, j);
+        m2f m2fVar2 = (m2f) mdf.l(p0fVar2, j);
+        int size = m2fVar.size();
+        int size2 = m2fVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!m2fVar.zza()) {
+                m2fVar = m2fVar.zza(size2 + size);
+            }
+            m2fVar.addAll(m2fVar2);
+        }
+        if (size > 0) {
+            m2fVar2 = m2fVar;
+        }
+        mdf.d(j, p0fVar, m2fVar2);
+    }
+
+    @Override // b4f
+    public final void b(long j, Object obj) {
+        ((m2f) mdf.l(obj, j)).zzb();
+    }
 }

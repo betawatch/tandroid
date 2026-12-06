@@ -1,60 +1,31 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class mv1 extends u5f {
-    public e97 a;
-    public int b = 0;
-    public boolean c = true;
-    public int d = 0;
-    public int e;
-    public boolean f;
-    public int g;
-    public final /* synthetic */ bw1 h;
+public final class mv1 extends p11 {
+    public final /* synthetic */ qd2 d;
+    public final /* synthetic */ qv1 e;
 
-    public mv1(bw1 bw1Var) {
-        this.h = bw1Var;
+    public mv1(qv1 qv1Var, qd2 qd2Var) {
+        this.e = qv1Var;
+        this.d = qd2Var;
     }
 
-    @Override // u5f
-    public final void a() {
-        e97 e97Var = this.a;
-        bw1 bw1Var = this.h;
-        ku1 ku1Var = bw1Var.D0;
-        if (e97Var != null) {
-            ku1Var.O();
-            int indexOf = bw1Var.M6.indexOf(this.a) + bw1Var.D0.K;
-            if (indexOf >= 0) {
-                bw1Var.C0.h1(indexOf, (int) ((this.e + this.g) - bw1Var.R9), this.f);
-            }
-        } else {
-            ku1Var.O();
-            bw1Var.C0.h1(this.b, this.d, this.c);
+    @Override // p11
+    public final void c(boolean z) {
+        if (z) {
+            return;
         }
-        this.a = null;
-        bw1Var.B3 = true;
-        bw1Var.Hd(false);
-        pl.e3(new bp1(this, (byte) 11));
+        ul.f3(new hq1(this.e.a, (byte) 8), 250L);
     }
 
-    @Override // u5f
-    public final void c() {
-        bw1 bw1Var = this.h;
-        bw1Var.ha = bw1Var.getNotificationCenter().p(bw1.Sd, bw1Var.ha, true);
-        ws1 ws1Var = bw1Var.Va;
-        if (ws1Var.n) {
-            ws1Var.e();
-        }
-    }
-
-    @Override // u5f
-    public final void d(View view) {
-        if (view instanceof ld2) {
-            ld2 ld2Var = (ld2) view;
-            ld2Var.setDelegate(null);
-            ld2Var.setResourcesProvider(null);
-        }
+    @Override // p11
+    public final void d() {
+        gw1 gw1Var = this.e.a;
+        qd2 qd2Var = this.d;
+        gw1Var.uc = qd2Var.getMessageObject().f1();
+        gw1Var.vc = 2;
+        gw1Var.wc = null;
+        qd2Var.invalidate();
     }
 }

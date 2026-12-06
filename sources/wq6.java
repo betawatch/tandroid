@@ -1,21 +1,25 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public interface wq6 {
-    void a(int i, f63 f63Var, long j, int i2);
+public abstract class wq6 extends lj2 {
+    public final long s;
 
-    void b(int i, int i2, int i3, long j);
+    public wq6(l93 l93Var, r93 r93Var, or4 or4Var, int i, Object obj, long j, long j2, long j3, String str) {
+        super(l93Var, r93Var, 1, or4Var, i, obj, j, j2, str);
+        or4Var.getClass();
+        this.s = j3;
+    }
 
-    void c();
+    public long b() {
+        long j = this.s;
+        if (j != -1) {
+            return j + 1;
+        }
+        return -1L;
+    }
 
-    void flush();
-
-    void setParameters(Bundle bundle);
-
-    void shutdown();
-
-    void start();
+    public boolean d() {
+        throw null;
+    }
 }

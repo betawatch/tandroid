@@ -1,147 +1,150 @@
 // default package
 
-import android.util.Pair;
-import java.util.ArrayList;
 import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
 import org.telegram.SQLite.SQLiteCursor;
 import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
 import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final /* synthetic */ class gi7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ak7 b;
+    public final /* synthetic */ gk7 b;
     public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ String e;
+    public final /* synthetic */ boolean[] d;
+    public final /* synthetic */ CountDownLatch e;
 
-    public /* synthetic */ gi7(ak7 ak7Var, long j, long j2, String str, byte b) {
+    public /* synthetic */ gi7(gk7 gk7Var, long j, boolean[] zArr, CountDownLatch countDownLatch, byte b) {
         this.a = b;
-        this.b = ak7Var;
+        this.b = gk7Var;
         this.c = j;
-        this.d = j2;
-        this.e = str;
+        this.d = zArr;
+        this.e = countDownLatch;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x0122, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x0035, code lost:
     
-        if (r12 != 0) goto L33;
+        if (r1 == null) goto L13;
      */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v0 */
-    /* JADX WARN: Type inference failed for: r5v2, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r5v9 */
+    /* JADX WARN: Removed duplicated region for block: B:84:0x0110  */
     @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        long j;
+        Exception e;
         SQLiteCursor sQLiteCursor;
-        long j2;
-        ?? r5 = 0;
-        switch (this.a) {
+        TLRPC.ChatFull chatFull;
+        NativeByteBuffer byteBufferValue;
+        byte b = this.a;
+        SQLiteCursor sQLiteCursor2 = null;
+        CountDownLatch countDownLatch = this.e;
+        boolean[] zArr = this.d;
+        long j = this.c;
+        gk7 gk7Var = this.b;
+        switch (b) {
             case 0:
-                ak7 ak7Var = this.b;
-                long j3 = this.c;
-                long j4 = this.d;
-                String str = this.e;
-                ArrayList arrayList = new ArrayList();
-                SQLiteCursor sQLiteCursor2 = 0;
-                sQLiteCursor2 = 0;
                 try {
+                    sQLiteCursor = gk7Var.b.queryFinalized("SELECT info FROM chat_settings_v2 WHERE uid = " + j, new Object[0]);
                     try {
-                        SQLiteDatabase sQLiteDatabase = ak7Var.b;
-                        Locale locale = Locale.US;
-                        sQLiteCursor2 = sQLiteDatabase.queryFinalized("SELECT mid, data FROM messages_v2 WHERE uid = " + j3 + " ORDER BY date DESC LIMIT 20", new Object[0]);
-                        while (sQLiteCursor2.next()) {
-                            try {
-                                int intValue = sQLiteCursor2.intValue(r5);
-                                NativeByteBuffer byteBufferValue = sQLiteCursor2.byteBufferValue(1);
-                                TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(r5), r5);
-                                if (TLdeserialize != null) {
-                                    j2 = j3;
-                                    try {
-                                        TLdeserialize.readAttachPath(byteBufferValue, nic.h(ak7Var.currentAccount).n);
-                                    } catch (Exception e) {
-                                        e = e;
-                                        j = j2;
-                                        ef4.g(e, true);
-                                        sQLiteCursor = sQLiteCursor2;
-                                        break;
-                                    }
-                                } else {
-                                    j2 = j3;
-                                }
-                                if (uh3.n(TLdeserialize.from_id) == j4) {
-                                    TLdeserialize.flags2 |= TLObject.FLAG_12;
-                                    TLdeserialize.from_rank = str;
-                                    arrayList.add(new Pair(Integer.valueOf(intValue), TLdeserialize));
-                                }
-                                j3 = j2;
-                                r5 = 0;
-                            } catch (Exception e2) {
-                                e = e2;
-                                j2 = j3;
-                                j = j2;
-                                ef4.g(e, true);
-                                sQLiteCursor = sQLiteCursor2;
+                        try {
+                            if (!sQLiteCursor.next() || (byteBufferValue = sQLiteCursor.byteBufferValue(0)) == null) {
+                                chatFull = null;
+                            } else {
+                                chatFull = TLRPC.ChatFull.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                                byteBufferValue.reuse();
                             }
-                        }
-                        j2 = j3;
-                        sQLiteCursor2.dispose();
-                        int i = 0;
-                        while (i < arrayList.size()) {
-                            int intValue2 = ((Integer) ((Pair) arrayList.get(i)).first).intValue();
-                            TLRPC.Message message = (TLRPC.Message) ((Pair) arrayList.get(i)).second;
-                            SQLitePreparedStatement executeFast = ak7Var.b.executeFast("UPDATE messages_v2 SET data = ? WHERE mid = ? AND uid = ?");
-                            executeFast.requery();
-                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(message.getObjectSize());
-                            e97.r5(message);
-                            message.serializeToStream(nativeByteBuffer);
-                            executeFast.bindByteBuffer(1, nativeByteBuffer);
-                            executeFast.bindInteger(2, intValue2);
-                            j = j2;
-                            try {
-                                executeFast.bindLong(3, j);
-                                executeFast.step();
-                                executeFast.dispose();
-                                nativeByteBuffer.reuse();
-                                i++;
-                                j2 = j;
-                            } catch (Exception e3) {
-                                e = e3;
-                                ef4.g(e, true);
-                                sQLiteCursor = sQLiteCursor2;
+                            sQLiteCursor.dispose();
+                            zArr[0] = (chatFull instanceof TLRPC.TL_channelFull) && chatFull.migrated_from_chat_id != 0;
+                            countDownLatch.countDown();
+                        } catch (Exception e2) {
+                            e = e2;
+                            gk7Var.p(e, true);
+                            if (sQLiteCursor != null) {
+                                sQLiteCursor.dispose();
                             }
+                            countDownLatch.countDown();
+                            return;
                         }
-                        j = j2;
-                        sQLiteCursor = sQLiteCursor2;
-                    } catch (Exception e4) {
-                        e = e4;
-                        j = j3;
+                    } catch (Throwable th) {
+                        th = th;
+                        sQLiteCursor2 = sQLiteCursor;
+                        if (sQLiteCursor2 != null) {
+                            sQLiteCursor2.dispose();
+                        }
+                        countDownLatch.countDown();
+                        throw th;
                     }
-                    sQLiteCursor.dispose();
-                    if (arrayList.size() > 0) {
-                        pl.e3(new gi7(ak7Var, j, j4, str, (byte) 1));
-                        return;
+                } catch (Exception e3) {
+                    e = e3;
+                    sQLiteCursor = null;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (sQLiteCursor2 != null) {
                     }
-                    return;
-                } catch (Throwable th) {
-                    if (sQLiteCursor2 != 0) {
-                        sQLiteCursor2.dispose();
-                    }
+                    countDownLatch.countDown();
                     throw th;
                 }
-            default:
-                ak7 ak7Var2 = this.b;
-                rt7.f(ak7Var2.currentAccount).k(2, 0);
-                rt7.f(ak7Var2.currentAccount).k(rt7.a4, Long.valueOf(-this.c), Long.valueOf(this.d), this.e);
+                countDownLatch.countDown();
                 return;
+            case 1:
+                try {
+                    try {
+                        long e4 = gk7Var.getUserConfig().e();
+                        sQLiteCursor2 = gk7Var.b.queryFinalized("SELECT data FROM messages_v2 WHERE uid = " + (-j) + " AND out = 0 ORDER BY mid DESC LIMIT 100", new Object[0]);
+                        while (true) {
+                            if (sQLiteCursor2.next()) {
+                                NativeByteBuffer byteBufferValue2 = sQLiteCursor2.byteBufferValue(0);
+                                if (byteBufferValue2 != null) {
+                                    TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), false);
+                                    byteBufferValue2.reuse();
+                                    TLRPC.MessageAction messageAction = TLdeserialize.action;
+                                    if ((messageAction instanceof TLRPC.TL_messageActionChatAddUser) && messageAction.users.contains(Long.valueOf(e4))) {
+                                        zArr[0] = true;
+                                    }
+                                }
+                            }
+                        }
+                        sQLiteCursor2.dispose();
+                    } catch (Throwable th3) {
+                        if (sQLiteCursor2 != null) {
+                            sQLiteCursor2.dispose();
+                        }
+                        countDownLatch.countDown();
+                        throw th3;
+                    }
+                } catch (Exception e5) {
+                    gk7Var.p(e5, true);
+                    if (sQLiteCursor2 != null) {
+                        sQLiteCursor2.dispose();
+                    }
+                }
+                countDownLatch.countDown();
+                return;
+            default:
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase = gk7Var.b;
+                        Locale locale = Locale.US;
+                        sQLiteCursor2 = sQLiteDatabase.queryFinalized("SELECT random_id FROM randoms_v2 WHERE random_id = " + j, new Object[0]);
+                        if (sQLiteCursor2.next()) {
+                            zArr[0] = true;
+                        }
+                    } catch (Exception e6) {
+                        gk7Var.p(e6, true);
+                        break;
+                    }
+                    sQLiteCursor2.dispose();
+                    countDownLatch.countDown();
+                    return;
+                } catch (Throwable th4) {
+                    if (sQLiteCursor2 != null) {
+                        sQLiteCursor2.dispose();
+                    }
+                    throw th4;
+                }
         }
     }
 }

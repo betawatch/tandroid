@@ -1,90 +1,79 @@
 // default package
 
 import android.os.Bundle;
-import android.os.SharedMemory;
-import android.system.OsConstants;
-import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class i41 {
-    public final SharedMemory a;
+public abstract class i41 {
+    public static final byte[] a = {65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 43, 47};
 
-    public i41(SharedMemory sharedMemory) {
-        this.a = sharedMemory;
-    }
-
-    public static i41 a(byte[] bArr) {
-        SharedMemory sharedMemory;
-        try {
-            sharedMemory = SharedMemory.create("BundleableByteArray", bArr.length);
-        } catch (Exception e) {
-            e = e;
-            sharedMemory = null;
-        }
-        try {
-            ByteBuffer mapReadWrite = sharedMemory.mapReadWrite();
-            mapReadWrite.put(bArr);
-            SharedMemory.unmap(mapReadWrite);
-            sharedMemory.setProtect(OsConstants.PROT_READ);
-            return new i41(sharedMemory);
-        } catch (Exception e2) {
-            e = e2;
-            qnd.g("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
-            if (sharedMemory != null) {
-                sharedMemory.close();
-            }
+    public static String a(byte[] bArr) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        if (bArr == 0) {
             return null;
         }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:21:0x003c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static byte[] b(Bundle bundle) {
-        ByteBuffer byteBuffer;
-        Throwable th;
-        SharedMemory sharedMemory = (SharedMemory) bundle.getParcelable(k41.f);
-        if (sharedMemory == null) {
-            return null;
-        }
-        try {
-            byteBuffer = sharedMemory.mapReadOnly();
-            try {
-                try {
-                    byte[] bArr = new byte[sharedMemory.getSize()];
-                    byteBuffer.get(bArr);
-                    SharedMemory.unmap(byteBuffer);
-                    sharedMemory.close();
-                    return bArr;
-                } catch (Exception e) {
-                    e = e;
-                    qnd.g("BundleableByteArray", "Failed to read byte array from shared memory", e);
-                    if (byteBuffer != null) {
-                        SharedMemory.unmap(byteBuffer);
+        int length = (((((bArr.length << 3) + 5) / 6) + 3) / 4) << 2;
+        StringBuilder sb = new StringBuilder(length);
+        int i5 = 0;
+        while (true) {
+            int i6 = i5 / 8;
+            if (bArr.length <= i6) {
+                i2 = -1;
+            } else {
+                int i7 = bArr.length - 1 == i6 ? 0 : bArr[i6 + 1];
+                int i8 = (i5 % 24) / 6;
+                if (i8 != 0) {
+                    if (i8 == 1) {
+                        i3 = (bArr[i6] << 4) & 48;
+                        i4 = (i7 >> 4) & 15;
+                    } else if (i8 == 2) {
+                        i3 = (bArr[i6] << 2) & 60;
+                        i4 = (i7 >> 6) & 3;
+                    } else if (i8 != 3) {
+                        i2 = 0;
+                    } else {
+                        i = bArr[i6];
                     }
-                    sharedMemory.close();
-                    return null;
+                    i2 = i3 | i4;
+                } else {
+                    i = bArr[i6] >> 2;
                 }
-            } catch (Throwable th2) {
-                th = th2;
-                if (byteBuffer != null) {
-                    SharedMemory.unmap(byteBuffer);
-                }
-                sharedMemory.close();
-                throw th;
+                i2 = i & 63;
             }
-        } catch (Exception e2) {
-            e = e2;
-            byteBuffer = null;
-        } catch (Throwable th3) {
-            byteBuffer = null;
-            th = th3;
-            if (byteBuffer != null) {
+            if (i2 < 0) {
+                break;
             }
-            sharedMemory.close();
-            throw th;
+            sb.append((char) a[i2]);
+            i5 += 6;
         }
+        for (int length2 = sb.length(); length2 < length; length2++) {
+            sb.append('=');
+        }
+        return sb.toString();
+    }
+
+    public static ig9 b(kv4 kv4Var, ArrayList arrayList) {
+        vs5 p = ys5.p();
+        for (int i = 0; i < arrayList.size(); i++) {
+            Bundle bundle = (Bundle) arrayList.get(i);
+            bundle.getClass();
+            p.c(kv4Var.apply(bundle));
+        }
+        return p.f();
+    }
+
+    public static ArrayList c(Collection collection, kv4 kv4Var) {
+        ArrayList arrayList = new ArrayList(collection.size());
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            arrayList.add((Bundle) kv4Var.apply(it.next()));
+        }
+        return arrayList;
     }
 }

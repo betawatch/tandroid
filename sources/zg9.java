@@ -1,42 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zg9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ah9 b;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ zg9(ah9 ah9Var, byte b) {
-        this.a = b;
-        this.b = ah9Var;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class zg9 extends cz2 {
+    public qo7 a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ ah9 c;
+    public int d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zg9(ah9 ah9Var, cz2 cz2Var) {
+        super(cz2Var);
+        this.c = ah9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ah9 ah9Var = this.b;
-        switch (b) {
-            case 0:
-                ch9 ch9Var = ah9Var.b.d;
-                if (ch9Var != null) {
-                    ch9Var.postRunnable(ch9Var.x);
-                    break;
-                }
-                break;
-            case 1:
-                ch9 ch9Var2 = ah9Var.b.d;
-                if (ch9Var2 != null) {
-                    ch9Var2.postRunnable(ch9Var2.x);
-                    break;
-                }
-                break;
-            default:
-                eh9 eh9Var = ah9Var.b;
-                ch9 ch9Var3 = eh9Var.d;
-                ch9Var3.getClass();
-                ch9Var3.postRunnable(new bh9(ch9Var3, (byte) 1));
-                eh9Var.d = null;
-                break;
-        }
+    @Override // tg0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.a(this);
     }
 }

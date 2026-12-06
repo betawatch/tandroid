@@ -1,76 +1,66 @@
 // default package
 
-import android.app.Activity;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class fv1 extends fla {
-    public final /* synthetic */ e97 Q2;
-    public final /* synthetic */ lv1 R2;
+public final /* synthetic */ class fv1 implements jkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kjb b;
+    public final /* synthetic */ View c;
+    public final /* synthetic */ qy0 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fv1(lv1 lv1Var, Activity activity, bw1 bw1Var, ArrayList arrayList, boolean z, boolean z2, hvb hvbVar, boolean z3, e97 e97Var) {
-        super(activity, bw1Var, arrayList, null, null, z, null, null, false, false, z2, null, hvbVar);
-        this.R2 = lv1Var;
-        this.Q2 = e97Var;
-        this.R1 = z3;
+    public /* synthetic */ fv1(qy0 qy0Var, kjb kjbVar, View view, byte b) {
+        this.a = b;
+        this.d = qy0Var;
+        this.b = kjbVar;
+        this.c = view;
     }
 
-    @Override // fla, ly0
-    public final void E() {
-        int i;
-        bw1 bw1Var = this.R2.a;
-        Activity parentActivity = bw1Var.getParentActivity();
-        i = ((e) bw1Var).classGuid;
-        pl.X2(parentActivity, i);
-        super.E();
-        if (bw1Var.a0.getVisibility() == 0) {
-            bw1Var.fragmentView.requestLayout();
+    @Override // jkc
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        djb djbVar = null;
+        View view = this.c;
+        kjb kjbVar = this.b;
+        qy0 qy0Var = this.d;
+        switch (b) {
+            case 0:
+                kv1 kv1Var = (kv1) qy0Var;
+                Runnable runnable = (Runnable) obj2;
+                Long l = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    ul.e3(new qk1(kv1Var, l, (byte) 23));
+                    kv1Var.dismiss();
+                    kjbVar.Y(null);
+                } else {
+                    if ((view instanceof tla) && view.isAttachedToWindow()) {
+                        djbVar = fjb.b((tla) view);
+                    }
+                    kjbVar.Y(djbVar);
+                }
+                ul.e3(runnable);
+                break;
+            default:
+                m2b m2bVar = (m2b) qy0Var;
+                Runnable runnable2 = (Runnable) obj2;
+                Long l2 = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    ul.e3(new b4a(m2bVar, l2, (byte) 29));
+                    kjbVar.Y(null);
+                    p0b p0bVar = m2bVar.Q2;
+                    if (p0bVar != null) {
+                        p0bVar.dismiss();
+                        m2bVar.Q2 = null;
+                    }
+                } else {
+                    if ((view instanceof tla) && view.isAttachedToWindow()) {
+                        djbVar = fjb.b((tla) view);
+                    }
+                    kjbVar.Y(djbVar);
+                }
+                ul.e3(runnable2);
+                break;
         }
-    }
-
-    @Override // fla
-    public final void G0(lm6 lm6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        int i2;
-        bw1 bw1Var = this.R2.a;
-        int i3 = bw1.Md;
-        bw1Var.i6();
-        if (bw1Var.N3 == null || !z) {
-            return;
-        }
-        if (lm6Var.m() != 1) {
-            bw1Var.N3.k(0L, 53, Integer.valueOf(i), Integer.valueOf(lm6Var.m()), null, null);
-            return;
-        }
-        if (((TLRPC.Dialog) lm6Var.n(0)).id == bw1Var.getUserConfig().e()) {
-            i2 = i;
-            if (c41.b0(bw1Var).h0(i2, ((TLRPC.Dialog) lm6Var.n(0)).id)) {
-                return;
-            }
-        } else {
-            i2 = i;
-        }
-        bw1Var.N3.k(((TLRPC.Dialog) lm6Var.n(0)).id, 53, Integer.valueOf(i2), tL_forumTopic, null, null);
-    }
-
-    @Override // fla
-    public final void H0(View view) {
-        bw1 bw1Var = this.R2.a;
-        uib b = view instanceof ila ? wib.b((ila) view) : null;
-        ArrayList arrayList = new ArrayList();
-        e97 e97Var = this.Q2;
-        z87 z87Var = e97Var.d1() != 0 ? (z87) bw1Var.P6.f(e97Var.d1()) : null;
-        if (z87Var != null) {
-            arrayList.addAll(z87Var.d);
-        } else {
-            arrayList.add(e97Var);
-        }
-        bjb D = bjb.D(bw1Var.getParentActivity(), this.a);
-        D.S = new av1(this, D, view, (byte) 0);
-        D.U(b, lfb.x(arrayList));
     }
 }

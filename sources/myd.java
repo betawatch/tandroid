@@ -1,43 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class myd {
-    public boolean a(b4 b4Var, w3 w3Var, w3 w3Var2) {
-        synchronized (b4Var) {
-            if (b4Var.b != w3Var) {
-                return false;
+    public static void a(int i, int i2, int i3) {
+        if (i < 0 || i2 > i3) {
+            eg6.g(i3, gu2.o("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
+        } else {
+            if (i <= i2) {
+                return;
             }
-            b4Var.b = w3Var2;
-            return true;
+            eg6.i(f10.h(i, i2, "fromIndex: ", " > toIndex: "));
         }
-    }
-
-    public boolean b(b4 b4Var, Object obj, Object obj2) {
-        synchronized (b4Var) {
-            if (b4Var.a != obj) {
-                return false;
-            }
-            b4Var.a = obj2;
-            return true;
-        }
-    }
-
-    public boolean c(b4 b4Var, a4 a4Var, a4 a4Var2) {
-        synchronized (b4Var) {
-            if (b4Var.c != a4Var) {
-                return false;
-            }
-            b4Var.c = a4Var2;
-            return true;
-        }
-    }
-
-    public void d(a4 a4Var, a4 a4Var2) {
-        a4Var.b = a4Var2;
-    }
-
-    public void e(a4 a4Var, Thread thread) {
-        a4Var.a = thread;
     }
 }

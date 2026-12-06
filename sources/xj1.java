@@ -1,47 +1,41 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class xj1 implements TextWatcher {
-    public final /* synthetic */ jk1 a;
+public final /* synthetic */ class xj1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pk1 b;
+    public final /* synthetic */ l9b c;
+    public final /* synthetic */ TwoStepVerificationActivity d;
 
-    public xj1(jk1 jk1Var) {
-        this.a = jk1Var;
+    public /* synthetic */ xj1(pk1 pk1Var, l9b l9bVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = pk1Var;
+        this.c = l9bVar;
+        this.d = twoStepVerificationActivity;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        jk1 jk1Var = this.a;
-        pj1 pj1Var = jk1Var.f1;
-        wt0 wt0Var = jk1Var.O0;
-        if (jk1Var.L0) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        l9b l9bVar = this.c;
+        pk1 pk1Var = this.b;
+        switch (b) {
+            case 0:
+                pk1Var.A0.setLoading(false);
+                l9bVar.presentFragment(twoStepVerificationActivity);
+                break;
+            case 1:
+                pk1Var.G0.setLoading(false);
+                l9bVar.presentFragment(twoStepVerificationActivity);
+                break;
+            default:
+                pk1Var.G0.setLoading(false);
+                l9bVar.presentFragment(twoStepVerificationActivity);
+                break;
         }
-        long parseLong = TextUtils.isEmpty(editable) ? 0L : Long.parseLong(editable.toString());
-        jk1Var.N0 = parseLong;
-        long j = jk1Var.D0.amount;
-        if (parseLong > j) {
-            jk1Var.N0 = j;
-            jk1Var.L0 = true;
-            wt0Var.setText(Long.toString(j));
-            wt0Var.setSelection(wt0Var.getText().length());
-            jk1Var.L0 = false;
-        }
-        jk1Var.M0 = jk1Var.N0 == jk1Var.D0.amount;
-        pl.r(pj1Var);
-        pj1Var.run();
-        jk1Var.M0 = false;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,70 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ukc implements x5a {
-    public final long[] a;
-    public final long[] b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final int f;
+public final class ukc extends c4 {
+    public static final Parcelable.Creator<ukc> CREATOR = new pmd((byte) 23);
+    public final int a;
+    public final short b;
+    public final short c;
 
-    public ukc(long[] jArr, long[] jArr2, long j, long j2, long j3) {
-        this.a = jArr;
-        this.b = jArr2;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
-        this.f = p2f.a(j3 - j2, j);
+    public ukc(int i, short s, short s2) {
+        this.a = i;
+        this.b = s;
+        this.c = s2;
     }
 
-    @Override // x5a
-    public final long a() {
-        return this.e;
-    }
-
-    @Override // x5a
-    public final long b() {
-        return this.d;
-    }
-
-    @Override // s5a
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // s5a
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // s5a
-    public final r5a e(long j) {
-        long[] jArr = this.a;
-        int f = wjc.f(jArr, j, true);
-        long j2 = jArr[f];
-        long[] jArr2 = this.b;
-        u5a u5aVar = new u5a(j2, jArr2[f]);
-        if (j2 >= j || f == jArr.length - 1) {
-            return new r5a(u5aVar, u5aVar);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ukc)) {
+            return false;
         }
-        int i = f + 1;
-        return new r5a(u5aVar, new u5a(jArr[i], jArr2[i]));
+        ukc ukcVar = (ukc) obj;
+        return this.a == ukcVar.a && this.b == ukcVar.b && this.c == ukcVar.c;
     }
 
-    @Override // x5a
-    public final long f(long j) {
-        return this.a[wjc.f(this.b, j, true)];
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Short.valueOf(this.b), Short.valueOf(this.c)});
     }
 
-    @Override // x5a
-    public final int g() {
-        return this.f;
-    }
-
-    @Override // s5a
-    public final long h() {
-        return this.c;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        u6f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        u6f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        u6f.s(parcel, r);
     }
 }

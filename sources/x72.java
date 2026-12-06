@@ -1,34 +1,32 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class x72 extends AnimatorListenerAdapter {
+public final /* synthetic */ class x72 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ o82 b;
+    public final /* synthetic */ t82 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ x72(o82 o82Var, byte b) {
+    public /* synthetic */ x72(t82 t82Var, int i, byte b) {
         this.a = b;
-        this.b = o82Var;
+        this.b = t82Var;
+        this.c = i;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        o82 o82Var = this.b;
+        int i = this.c;
+        t82 t82Var = this.b;
         switch (b) {
             case 0:
-                o82Var.Q.setTranslationY(0.0f);
+                t82Var.v0(i, null);
                 break;
             case 1:
-                o82Var.Q.setTranslationY(0.0f);
+                t82Var.r0(i);
                 break;
             default:
-                o82Var.r1 = false;
-                o82Var.Q.setTranslationY(0.0f);
-                o82Var.o0();
+                t82Var.v0(i, null);
                 break;
         }
     }

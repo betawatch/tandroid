@@ -1,52 +1,49 @@
 // default package
 
-import android.content.ContentResolver;
+import android.content.ClipDescription;
 import android.net.Uri;
-import android.util.Log;
-import java.util.HashMap;
+import android.view.inputmethod.InputContentInfo;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class qu5 implements gld {
-    public String a;
+public final class qu5 implements ru5 {
+    public final InputContentInfo a;
 
-    public qu5(String str) {
-        this.a = str;
+    public qu5(Uri uri, ClipDescription clipDescription, Uri uri2) {
+        this.a = new InputContentInfo(uri, clipDescription, uri2);
     }
 
-    @Override // gld
-    public final Object zzp() {
-        Object obj;
-        boolean z;
-        String str = this.a;
-        ContentResolver contentResolver = fjd.g.getContentResolver();
-        Uri uri = nuf.a;
-        synchronized (nuf.class) {
-            nuf.c(contentResolver);
-            obj = nuf.k;
-        }
-        HashMap hashMap = nuf.g;
-        Boolean bool = Boolean.FALSE;
-        Boolean bool2 = (Boolean) nuf.a(hashMap, str, bool);
-        if (bool2 != null) {
-            z = bool2.booleanValue();
-        } else {
-            String b = nuf.b(contentResolver, str);
-            boolean z2 = false;
-            if (b != null && !b.equals("")) {
-                if (nuf.c.matcher(b).matches()) {
-                    bool = Boolean.TRUE;
-                    z2 = true;
-                } else if (!nuf.d.matcher(b).matches()) {
-                    Log.w("Gservices", a10.j("attempt to read gservices key ", str, " (value \"", b, "\") as boolean"));
-                }
-                nuf.e(obj, hashMap, str, bool);
-                z = z2;
-            }
-            bool = bool2;
-            nuf.e(obj, hashMap, str, bool);
-            z = z2;
-        }
-        return Boolean.valueOf(z);
+    @Override // ru5
+    public final Uri e() {
+        return this.a.getContentUri();
+    }
+
+    @Override // ru5
+    public final void g() {
+        this.a.requestPermission();
+    }
+
+    @Override // ru5
+    public final ClipDescription getDescription() {
+        return this.a.getDescription();
+    }
+
+    @Override // ru5
+    public final Uri i() {
+        return this.a.getLinkUri();
+    }
+
+    @Override // ru5
+    public final Object l() {
+        return this.a;
+    }
+
+    @Override // ru5
+    public final void n() {
+        this.a.releasePermission();
+    }
+
+    public qu5(Object obj) {
+        this.a = (InputContentInfo) obj;
     }
 }

@@ -1,32 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xi6 implements nd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dm6 b;
+import android.util.Log;
+import java.io.Writer;
 
-    public /* synthetic */ xi6(dm6 dm6Var, byte b) {
-        this.a = b;
-        this.b = dm6Var;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class xi6 extends Writer {
+    public final StringBuilder b = new StringBuilder(128);
+    public final String a = "FragmentManager";
+
+    public final void a() {
+        StringBuilder sb = this.b;
+        if (sb.length() > 0) {
+            Log.d(this.a, sb.toString());
+            sb.delete(0, sb.length());
+        }
     }
 
-    @Override // nd
-    public final void n(qd qdVar, int i) {
-        byte b = this.a;
-        dm6 dm6Var = this.b;
-        switch (b) {
-            case 0:
-                dm6Var.b[dm6Var.a].e();
-                dm6Var.y1(true, true);
-                break;
-            default:
-                dm6Var.m0 = true;
-                if (dm6Var.a != 0) {
-                    dm6Var.J1(0, true, null, true);
-                    break;
-                }
-                break;
+    @Override // java.io.Writer, java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        a();
+    }
+
+    @Override // java.io.Writer, java.io.Flushable
+    public final void flush() {
+        a();
+    }
+
+    @Override // java.io.Writer
+    public final void write(char[] cArr, int i, int i2) {
+        for (int i3 = 0; i3 < i2; i3++) {
+            char c = cArr[i + i3];
+            if (c == '\n') {
+                a();
+            } else {
+                this.b.append(c);
+            }
         }
     }
 }

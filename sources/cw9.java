@@ -1,65 +1,27 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class cw9 {
+    public static final cw9 a;
+    public static final cw9 b;
+    public static final /* synthetic */ cw9[] c;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class cw9 extends Drawable {
-    public static Paint c;
-    public final /* synthetic */ byte a;
-    public Paint b;
-
-    public /* synthetic */ cw9(byte b) {
-        this.a = b;
+    static {
+        cw9 cw9Var = new cw9("FRONT", 0);
+        a = cw9Var;
+        cw9 cw9Var2 = new cw9("BACK", 1);
+        b = cw9Var2;
+        c = new cw9[]{cw9Var, cw9Var2};
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                canvas.drawCircle(getBounds().centerX(), getBounds().centerY() - pl.M(1.0f), (getBounds().width() - pl.M(8.0f)) / 2.0f, this.b);
-                break;
-            default:
-                Rect bounds = getBounds();
-                canvas.drawCircle(bounds.centerX(), bounds.centerY(), Math.max(bounds.width(), bounds.height()) / 2, this.b);
-                break;
-        }
+    public static cw9 valueOf(String str) {
+        return (cw9) Enum.valueOf(cw9.class, str);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return 0;
-            default:
-                return -2;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
+    public static cw9[] values() {
+        return (cw9[]) c.clone();
     }
 }

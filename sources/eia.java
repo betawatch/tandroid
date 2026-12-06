@@ -1,45 +1,54 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.io.Serializable;
-import org.telegram.ui.ActionBar.a;
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class eia implements dkc, ekc, ux7 {
-    public final /* synthetic */ nia a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class eia implements Application.ActivityLifecycleCallbacks {
+    public final hra a;
 
-    public /* synthetic */ eia(nia niaVar) {
-        this.a = niaVar;
+    public eia(hra hraVar) {
+        hraVar.getClass();
+        this.a = hraVar;
     }
 
-    @Override // ux7
-    public final tad A0(View view, tad tadVar) {
-        nu5 I0 = pl.I0(tadVar, false);
-        int i = I0.d;
-        nia niaVar = this.a;
-        niaVar.d0 = i;
-        int i2 = I0.b;
-        if (niaVar.Q != null) {
-            int currentActionBarHeight = a.getCurrentActionBarHeight() + i2;
-            ViewGroup.LayoutParams layoutParams = niaVar.Q.getLayoutParams();
-            if (layoutParams.height != currentActionBarHeight) {
-                layoutParams.height = currentActionBarHeight;
-                niaVar.Q.setLayoutParams(layoutParams);
-            }
-        }
-        dh0.i(niaVar.c, i2, i, pl.M(12.0f), niaVar.e0);
-        return tad.b;
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
     }
 
-    @Override // ekc
-    public final Boolean e(rfc rfcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.j0(rfcVar, view));
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityDestroyed(Activity activity) {
+        activity.getClass();
     }
 
-    @Override // dkc
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.i0((rfc) obj);
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityPaused(Activity activity) {
+        activity.getClass();
+        this.a.a();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityResumed(Activity activity) {
+        activity.getClass();
+        this.a.b();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.getClass();
+        bundle.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStarted(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStopped(Activity activity) {
+        activity.getClass();
     }
 }

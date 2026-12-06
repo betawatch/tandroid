@@ -1,137 +1,94 @@
 // default package
 
-import android.os.Handler;
-import android.os.HandlerThread;
-import java.util.ArrayList;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.tgnet.TLRPC;
+import android.media.MediaCodec;
+import android.media.MediaExtractor;
+import android.view.Surface;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.webrtc.EglBase;
+import org.webrtc.SurfaceTextureHelper;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class f11 implements l01 {
-    public final HandlerThread a;
-    public final Handler b;
-    public final h11 c;
-    public final w01 d;
-    public final NativeInstance e;
-    public final e11 f;
-    public final Object g = new Object();
-    public boolean h;
-    public final d11 i;
+public final /* synthetic */ class f11 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h11 b;
 
-    public f11(int i, TLRPC.InputGroupCall inputGroupCall, int i2, NativeInstance nativeInstance, e11 e11Var) {
-        this.e = nativeInstance;
-        this.f = e11Var;
-        HandlerThread handlerThread = new HandlerThread("BroadcastListener");
-        this.a = handlerThread;
-        handlerThread.start();
-        Handler handler = new Handler(handlerThread.getLooper());
-        this.b = handler;
-        this.c = new h11(i, inputGroupCall, i2, false, new f50(handler, (byte) 0), null);
-        this.d = new w01(this, true);
-        this.i = new d11(nativeInstance);
+    public /* synthetic */ f11(h11 h11Var, byte b) {
+        this.a = b;
+        this.b = h11Var;
     }
 
-    @Override // l01
-    public final void a(String str) {
-        if (e21.a) {
-            ef4.b("[BroadcastListener] ".concat(str));
-        }
-    }
-
-    @Override // l01
-    public final void c(s01 s01Var) {
-        synchronized (this.g) {
-            if (this.h) {
-                return;
-            }
-            int i = s01Var.d;
-            if (i > 0 && !this.e.deliverListenerAudio(s01Var.a, s01Var.c, i)) {
-                a("segment " + s01Var.a + " was not queued");
-            }
-            ArrayList arrayList = s01Var.f;
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                v01 v01Var = (v01) obj;
-                if (!this.i.a(s01Var.a, v01Var)) {
-                    this.e.deliverListenerVideo(s01Var.a, v01Var.d, v01Var.e);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        h11 h11Var = this.b;
+        switch (b) {
+            case 0:
+                h11Var.u = true;
+                h11Var.c.removeCallbacksAndMessages(null);
+                MediaExtractor mediaExtractor = h11Var.n;
+                if (mediaExtractor != null) {
+                    mediaExtractor.release();
+                    h11Var.n = null;
                 }
-            }
-        }
-    }
-
-    @Override // l01
-    public final void e(c01 c01Var) {
-        this.c.b(c01Var);
-    }
-
-    @Override // l01
-    public final void f() {
-        boolean z;
-        e11 e11Var = this.f;
-        synchronized (this.g) {
-            z = this.h;
-        }
-        if (z) {
-            return;
-        }
-        e11Var.onRejoinRequested();
-    }
-
-    @Override // l01
-    public final void g(long j, int i, long j2) {
-        synchronized (this.g) {
-            if (this.h) {
+                h11Var.m = -1L;
+                h11Var.r.clear();
+                MediaCodec mediaCodec = h11Var.g;
+                if (mediaCodec != null) {
+                    try {
+                        mediaCodec.stop();
+                    } catch (Throwable unused) {
+                    }
+                    h11Var.g.release();
+                    h11Var.g = null;
+                }
+                h11Var.h = null;
+                SurfaceTextureHelper surfaceTextureHelper = h11Var.d;
+                if (surfaceTextureHelper != null) {
+                    surfaceTextureHelper.stopListening();
+                    h11Var.d.dispose();
+                    h11Var.d = null;
+                }
+                Surface surface = h11Var.e;
+                if (surface != null) {
+                    surface.release();
+                    h11Var.e = null;
+                }
+                h11Var.b.quitSafely();
                 return;
-            }
-            this.e.playListenerAudio(j, j2 * 1000, i);
-            this.i.d(j, i, j2);
+            case 1:
+                try {
+                    EglBase eglBase = VideoCapturerDevice.getEglBase();
+                    SurfaceTextureHelper create = SurfaceTextureHelper.create("BroadcastTileTexture", eglBase != null ? eglBase.getEglBaseContext() : null);
+                    h11Var.d = create;
+                    if (create == null) {
+                        throw new IllegalStateException("no SurfaceTextureHelper");
+                    }
+                    h11Var.e = new Surface(h11Var.d.getSurfaceTexture());
+                    h11Var.d.startListening(new g11(h11Var, b2));
+                    return;
+                } catch (Throwable th) {
+                    h11Var.v.b(h11Var.a, th);
+                    return;
+                }
+            default:
+                h11Var.t = false;
+                if (h11Var.u || h11Var.e == null) {
+                    return;
+                }
+                try {
+                    h11Var.a();
+                    if (h11Var.f.isEmpty() || h11Var.t || h11Var.u) {
+                        return;
+                    }
+                    h11Var.t = true;
+                    h11Var.c.postDelayed(new f11(h11Var, (byte) 2), 16L);
+                    return;
+                } catch (Throwable th2) {
+                    h11Var.v.b(h11Var.a, th2);
+                    return;
+                }
         }
-    }
-
-    @Override // l01
-    public final long h() {
-        return System.nanoTime() / 1000000;
-    }
-
-    @Override // l01
-    public final eh i(p01 p01Var, o01 o01Var) {
-        return this.c.a(p01Var, new o(p01Var, o01Var, (byte) 28));
-    }
-
-    @Override // l01
-    public final k01 j(Runnable runnable, long j) {
-        x30 x30Var = new x30(this, runnable, (byte) 26);
-        this.b.postDelayed(x30Var, Math.max(0L, j));
-        return new o(this, x30Var, (byte) 27);
-    }
-
-    public final void k() {
-        synchronized (this.g) {
-            this.h = true;
-        }
-        d11 d11Var = this.i;
-        d11Var.f = true;
-        ArrayList arrayList = new ArrayList(d11Var.b.keySet());
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            d11Var.e((String) obj);
-        }
-        d11Var.e.clear();
-        this.b.post(new ts0(this, (byte) 10));
-    }
-
-    @Override // l01
-    public final void b(float f) {
-    }
-
-    @Override // l01
-    public final void d(long j) {
     }
 }

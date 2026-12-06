@@ -4,19 +4,19 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public class DataItemAssetParcelable extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<DataItemAssetParcelable> CREATOR = new htd(29);
+    public static final Parcelable.Creator<DataItemAssetParcelable> CREATOR = new mtd(29);
     public final String a;
     public final String b;
 
     public DataItemAssetParcelable(DataItemAssetParcelable dataItemAssetParcelable) {
         String str = dataItemAssetParcelable.a;
-        n4f.h(str);
+        r4f.h(str);
         this.a = str;
         String str2 = dataItemAssetParcelable.b;
-        n4f.h(str2);
+        r4f.h(str2);
         this.b = str2;
     }
 
@@ -31,15 +31,15 @@ public class DataItemAssetParcelable extends c4 implements ReflectedParcelable {
             sb.append(str);
         }
         sb.append(", key=");
-        return a10.k(sb, this.b, "]");
+        return f10.k(sb, this.b, "]");
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.l(parcel, 2, this.a);
-        q6f.l(parcel, 3, this.b);
-        q6f.s(parcel, r);
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 2, this.a);
+        u6f.l(parcel, 3, this.b);
+        u6f.s(parcel, r);
     }
 
     public DataItemAssetParcelable(String str, String str2) {

@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class yqe implements gx7 {
-    public static final yqe a = new yqe();
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-    static {
-        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)));
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class yqe extends c4 {
+    public static final Parcelable.Creator<yqe> CREATOR = new tbe((byte) 28);
+    public final int a;
+    public final long b;
+    public final ArrayList c;
+
+    public yqe(int i, long j, ArrayList arrayList) {
+        this.a = i;
+        this.b = j;
+        this.c = arrayList;
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u6f.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        u6f.p(parcel, 4, this.c);
+        u6f.s(parcel, r);
     }
 }

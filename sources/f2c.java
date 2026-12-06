@@ -1,39 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public enum f2c extends f4c {
+public enum f2c extends m4c {
     public f2c() {
-        super("ScriptDataEscapedDashDash", 23);
+        super("ScriptDataEndTagOpen", 17);
     }
 
-    @Override // f4c
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        if (jl1Var.j()) {
-            p1cVar.l(this);
-            p1cVar.c = f4c.a;
-            return;
-        }
-        char d = jl1Var.d();
-        d2c d2cVar = f4c.L;
-        if (d == 0) {
-            p1cVar.m(this);
-            p1cVar.f((char) 65533);
-            p1cVar.c = d2cVar;
+    @Override // m4c
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        if (pl1Var.o()) {
+            w1cVar.d(false);
+            w1cVar.c = m4c.I;
         } else {
-            if (d == '-') {
-                p1cVar.f(d);
-                return;
-            }
-            if (d == '<') {
-                p1cVar.c = f4c.O;
-            } else if (d != '>') {
-                p1cVar.f(d);
-                p1cVar.c = d2cVar;
-            } else {
-                p1cVar.f(d);
-                p1cVar.c = f4c.f;
-            }
+            w1cVar.h("</");
+            w1cVar.c = m4c.f;
         }
     }
 }

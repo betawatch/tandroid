@@ -1,82 +1,98 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
 /* loaded from: classes.dex */
-public abstract class p6e {
-    public static Object a(int i) {
-        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
-            return i <= 256 ? new byte[i] : i <= 65536 ? new short[i] : new int[i];
+public final class p6e extends c4 {
+    public static final Parcelable.Creator<p6e> CREATOR = new tbe((byte) 2);
+    public final hof a;
+    public byte[] b;
+    public final int[] c;
+    public final String[] d;
+    public final int[] e;
+    public final byte[][] f;
+    public final l94[] h;
+    public final boolean n;
+    public final vpe r;
+
+    public p6e(hof hofVar, byte[] bArr, int[] iArr, String[] strArr, int[] iArr2, byte[][] bArr2, boolean z, l94[] l94VarArr) {
+        this.a = hofVar;
+        this.b = bArr;
+        this.c = iArr;
+        this.d = strArr;
+        this.r = null;
+        this.e = iArr2;
+        this.f = bArr2;
+        this.h = l94VarArr;
+        this.n = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        zf6.i(io9.j(i, "must be power of 2 between 2^1 and 2^30: "));
-        return null;
-    }
-
-    public static int b(int i, int i2, int i3) {
-        return (i & (~i3)) | (i2 & i3);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x002a, code lost:
-    
-        r6 = r6 & r11;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x002b, code lost:
-    
-        if (r5 != (-1)) goto L16;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x002d, code lost:
-    
-        e(r1, r6, r12);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0030, code lost:
-    
-        return r2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0031, code lost:
-    
-        r13[r5] = b(r13[r5], r6, r11);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0039, code lost:
-    
-        return r2;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int c(Object obj, Object obj2, int i, Object obj3, int[] iArr, Object[] objArr, Object[] objArr2) {
-        int b = pwe.b(obj);
-        int i2 = b & i;
-        int d = d(i2, obj3);
-        if (d != 0) {
-            int i3 = ~i;
-            int i4 = b & i3;
-            int i5 = -1;
-            while (true) {
-                int i6 = d - 1;
-                int i7 = iArr[i6];
-                if ((i7 & i3) != i4 || !j3f.a(obj, objArr[i6]) || (objArr2 != null && !j3f.a(obj2, objArr2[i6]))) {
-                    int i8 = i7 & i;
-                    if (i8 == 0) {
-                        break;
-                    }
-                    i5 = i6;
-                    d = i8;
-                }
+        if (obj instanceof p6e) {
+            p6e p6eVar = (p6e) obj;
+            if (o3f.a(this.a, p6eVar.a) && Arrays.equals(this.b, p6eVar.b) && Arrays.equals(this.c, p6eVar.c) && Arrays.equals(this.d, p6eVar.d) && o3f.a(this.r, p6eVar.r) && o3f.a(null, null) && o3f.a(null, null) && Arrays.equals(this.e, p6eVar.e) && Arrays.deepEquals(this.f, p6eVar.f) && Arrays.equals(this.h, p6eVar.h) && this.n == p6eVar.n) {
+                return true;
             }
         }
-        return -1;
+        return false;
     }
 
-    public static int d(int i, Object obj) {
-        return obj instanceof byte[] ? ((byte[]) obj)[i] & 255 : obj instanceof short[] ? ((short[]) obj)[i] & 65535 : ((int[]) obj)[i];
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.r, null, null, this.e, this.f, this.h, Boolean.valueOf(this.n)});
     }
 
-    public static void e(int i, int i2, Object obj) {
-        if (obj instanceof byte[]) {
-            ((byte[]) obj)[i] = (byte) i2;
-        } else if (obj instanceof short[]) {
-            ((short[]) obj)[i] = (short) i2;
-        } else {
-            ((int[]) obj)[i] = i2;
-        }
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("LogEventParcelable[");
+        sb.append(this.a);
+        sb.append(", LogEventBytes: ");
+        byte[] bArr = this.b;
+        sb.append(bArr == null ? null : new String(bArr));
+        sb.append(", TestCodes: ");
+        sb.append(Arrays.toString(this.c));
+        sb.append(", MendelPackages: ");
+        sb.append(Arrays.toString(this.d));
+        sb.append(", LogEvent: ");
+        sb.append(this.r);
+        sb.append(", ExtensionProducer: null, VeProducer: null, ExperimentIDs: ");
+        sb.append(Arrays.toString(this.e));
+        sb.append(", ExperimentTokens: ");
+        sb.append(Arrays.toString(this.f));
+        sb.append(", ExperimentTokensParcelables: ");
+        sb.append(Arrays.toString(this.h));
+        sb.append(", AddPhenotypeExperimentTokens: ");
+        sb.append(this.n);
+        sb.append("]");
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.k(parcel, 2, this.a, i);
+        u6f.c(parcel, 3, this.b);
+        u6f.g(parcel, 4, this.c);
+        u6f.m(parcel, 5, this.d);
+        u6f.g(parcel, 6, this.e);
+        u6f.d(parcel, 7, this.f);
+        u6f.q(parcel, 8, 4);
+        parcel.writeInt(this.n ? 1 : 0);
+        u6f.o(parcel, 9, this.h, i);
+        u6f.s(parcel, r);
+    }
+
+    public p6e(hof hofVar, vpe vpeVar) {
+        this.a = hofVar;
+        this.r = vpeVar;
+        this.c = null;
+        this.d = null;
+        this.e = null;
+        this.f = null;
+        this.h = null;
+        this.n = true;
     }
 }

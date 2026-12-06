@@ -2,8 +2,9 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public final class fb4 extends AnimatorListenerAdapter {
     public final /* synthetic */ hb4 a;
@@ -15,10 +16,20 @@ public final class fb4 extends AnimatorListenerAdapter {
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         hb4 hb4Var = this.a;
-        if (hb4Var.r) {
-            hb4Var.d.setVisibility(4);
+        kr8 kr8Var = hb4Var.n;
+        TextView textView = hb4Var.h;
+        u29 u29Var = hb4Var.f;
+        if (hb4Var.x) {
+            u29Var.setVisibility(4);
+            textView.setVisibility(4);
+            kr8Var.setVisibility(0);
         } else {
-            hb4Var.e.setVisibility(4);
+            if (hb4Var.w) {
+                u29Var.setVisibility(4);
+            } else {
+                textView.setVisibility(4);
+            }
+            kr8Var.setVisibility(8);
         }
     }
 }

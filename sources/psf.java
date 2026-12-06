@@ -1,47 +1,29 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.os.IBinder;
+import android.os.IInterface;
 import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class psf extends c4 {
-    public static final Parcelable.Creator<psf> CREATOR = new zcf(29);
-    public final ArrayList a;
-    public final float[] b;
-    public final Bitmap c;
-    public final ArrayList d;
-
-    public psf(ArrayList arrayList, float[] fArr, Bitmap bitmap, ArrayList arrayList2) {
-        this.a = arrayList;
-        this.b = fArr;
-        this.c = bitmap;
-        this.d = arrayList2;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.p(parcel, 1, this.a);
-        float[] fArr = this.b;
-        if (fArr != null) {
-            int r2 = q6f.r(parcel, 2);
-            parcel.writeFloatArray(fArr);
-            q6f.s(parcel, r2);
+public final class psf extends hcd implements rsf {
+    public final nsf Z(px7 px7Var, xsf xsfVar) {
+        nsf nsfVar;
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken(this.c);
+        int i = aud.a;
+        obtain.writeStrongBinder(px7Var);
+        obtain.writeInt(1);
+        xsfVar.writeToParcel(obtain, 0);
+        Parcel T = T(obtain, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        if (readStrongBinder == null) {
+            nsfVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter");
+            nsfVar = queryLocalInterface instanceof nsf ? (nsf) queryLocalInterface : new nsf(readStrongBinder, "com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter", (byte) 8);
         }
-        q6f.k(parcel, 3, this.c, i);
-        ArrayList arrayList = this.d;
-        if (arrayList != null) {
-            int r3 = q6f.r(parcel, 4);
-            int size = arrayList.size();
-            parcel.writeInt(size);
-            for (int i2 = 0; i2 < size; i2++) {
-                parcel.writeFloat(((Float) arrayList.get(i2)).floatValue());
-            }
-            q6f.s(parcel, r3);
-        }
-        q6f.s(parcel, r);
+        T.recycle();
+        return nsfVar;
     }
 }

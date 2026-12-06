@@ -1,40 +1,95 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.text.TextUtils;
+import android.view.View;
+import j$.util.Objects;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.json.TLJsonParser;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ub extends b61 {
-    public final /* synthetic */ byte m0;
+public final /* synthetic */ class ub implements nkc {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ub(Context context, boolean z, hvb hvbVar, byte b) {
-        super(hvbVar, context, z);
-        this.m0 = b;
+    public /* synthetic */ ub(byte b) {
+        this.a = b;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.m0) {
-            case 1:
-                if (this.e0) {
-                    return super.dispatchTouchEvent(motionEvent);
-                }
-                return false;
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-        }
-    }
-
-    @Override // b61
-    public final boolean j() {
-        switch (this.m0) {
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x0084, code lost:
+    
+        if (q11.h(r4) != false) goto L46;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:46:0x0099, code lost:
+    
+        if (q11.h(r4) != false) goto L46;
+     */
+    @Override // nkc
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object a(Object obj) {
+        switch (this.a) {
             case 0:
+                return String.format(Locale.US, "%.1f%%", Float.valueOf(((Integer) obj).intValue() / 10.0f));
+            case 1:
+                return fg6.G(((Integer) obj).intValue(), "Hours", new Object[0]);
+            case 2:
+                return fg6.G(((Integer) obj).intValue(), "Minutes", new Object[0]);
             case 3:
-                return false;
+                k97 k97Var = (k97) obj;
+                return Boolean.valueOf((k97Var == null || k97Var.S0() == null) ? false : true);
+            case 4:
+                k97 k97Var2 = (k97) obj;
+                return Boolean.valueOf((k97Var2 == null || k97Var2.N0() == null) ? false : true);
+            case 5:
+                TL_wallet.exportSecretPhrase exportsecretphrase = new TL_wallet.exportSecretPhrase();
+                exportsecretphrase.password = (TLRPC.InputCheckPasswordSRP) obj;
+                return exportsecretphrase;
+            case 6:
+                TL_wallet.disableBackup disablebackup = new TL_wallet.disableBackup();
+                disablebackup.password = (TLRPC.InputCheckPasswordSRP) obj;
+                return disablebackup;
+            case 7:
+                TL_wallet.replaceWallet replacewallet = new TL_wallet.replaceWallet();
+                replacewallet.wallet = new TL_wallet.inputWalletNew();
+                replacewallet.password = (TLRPC.InputCheckPasswordSRP) obj;
+                return replacewallet;
+            case 8:
+                String str = (String) obj;
+                if (!TextUtils.isEmpty(str)) {
+                    if (!str.startsWith("tg:")) {
+                        break;
+                    }
+                    return Boolean.valueOf(r1);
+                }
+                r1 = false;
+                return Boolean.valueOf(r1);
+            case 9:
+                String str2 = (String) obj;
+                n63 n63Var = m69.A0;
+                if (!TextUtils.isEmpty(str2)) {
+                    if (!str2.startsWith("tg:")) {
+                        break;
+                    }
+                    return Boolean.valueOf(r1);
+                }
+                r1 = false;
+                return Boolean.valueOf(r1);
+            case 10:
+                View view = (View) obj;
+                return Boolean.valueOf(((view instanceof atb) || (view instanceof xja) || (view instanceof mk4) || (view instanceof w95) || (view instanceof gn2) || Objects.equals(view.getTag(), -33024)) ? false : true);
+            case 11:
+                return TLRPC.TL_textWithEntities.TLJsonDeserialize((TLJsonParser) obj);
+            case 12:
+                return TLRPC.MessageEntity.TLJsonDeserialize((TLJsonParser) obj);
+            case 13:
+                return Boolean.valueOf(hhc.K(((Integer) obj).intValue()));
+            case 14:
+                return Boolean.valueOf(wyc.x0(wyc.n1((String) obj)));
             default:
-                return super.j();
+                return Boolean.valueOf(m2d.l0((String) obj) != null);
         }
     }
 }

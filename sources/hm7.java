@@ -1,20 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class hm7 implements jk7 {
-    public final int a;
+public final class hm7 implements pk7 {
+    public final long a;
+    public final long b;
+    public final long c;
+    public final long d;
+    public final long e;
 
-    public hm7(int i) {
-        this.a = i;
+    public hm7(long j, long j2, long j3, long j4, long j5) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.d = j4;
+        this.e = j5;
     }
 
-    @Override // jk7
-    public final mr4 a() {
+    @Override // pk7
+    public final or4 a() {
         return null;
     }
 
-    @Override // jk7
+    @Override // pk7
     public final byte[] c() {
         return null;
     }
@@ -23,18 +31,24 @@ public final class hm7 implements jk7 {
         if (this == obj) {
             return true;
         }
-        return (obj instanceof hm7) && this.a == ((hm7) obj).a;
+        if (obj != null && hm7.class == obj.getClass()) {
+            hm7 hm7Var = (hm7) obj;
+            if (this.a == hm7Var.a && this.b == hm7Var.b && this.c == hm7Var.c && this.d == hm7Var.d && this.e == hm7Var.e) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return this.a;
+        return l1f.b(this.e) + ((l1f.b(this.d) + ((l1f.b(this.c) + ((l1f.b(this.b) + ((l1f.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
     }
 
     public final String toString() {
-        return "Mp4AlternateGroup: " + this.a;
+        return "Motion photo metadata: photoStartPosition=" + this.a + ", photoSize=" + this.b + ", photoPresentationTimestampUs=" + this.c + ", videoStartPosition=" + this.d + ", videoSize=" + this.e;
     }
 
-    @Override // jk7
-    public final void b(tx6 tx6Var) {
+    @Override // pk7
+    public final void b(zx6 zx6Var) {
     }
 }

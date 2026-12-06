@@ -1,35 +1,38 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class li3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mi3 b;
+public final class li3 extends uo2 {
+    public int E;
+    public final /* synthetic */ Drawable F;
+    public final /* synthetic */ Drawable G;
+    public final /* synthetic */ mk3 H;
 
-    public /* synthetic */ li3(mi3 mi3Var, byte b) {
-        this.a = b;
-        this.b = mi3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public li3(mk3 mk3Var, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super(drawable, drawable2);
+        this.H = mk3Var;
+        this.F = drawable3;
+        this.G = drawable4;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mi3 mi3Var = this.b;
-        switch (b) {
-            case 0:
-                gk3 gk3Var = mi3Var.c0;
-                ValueAnimator valueAnimator = gk3Var.k0;
-                if (valueAnimator != null) {
-                    valueAnimator.start();
-                }
-                gk3Var.l0 = null;
-                break;
-            default:
-                mi3Var.x = false;
-                mi3Var.invalidate();
-                break;
+    @Override // uo2, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        mk3 mk3Var = this.H;
+        int i = mk3Var.b;
+        int f = mk3Var.f(i == 0 ? svb.s8 : svb.M8);
+        if (this.E != f) {
+            this.E = f;
+            int f2 = qo2.f(0.1f, mk3Var.f(i == 0 ? svb.A8 : svb.P8), f);
+            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+            this.F.setColorFilter(new PorterDuffColorFilter(f2, mode));
+            this.G.setColorFilter(new PorterDuffColorFilter(f, mode));
         }
+        super.draw(canvas);
     }
 }

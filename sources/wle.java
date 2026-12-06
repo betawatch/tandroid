@@ -1,53 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class wle extends c4 {
-    public static final Parcelable.Creator<wle> CREATOR = new obe((byte) 13);
-    public final String a;
-    public final String b;
-    public final int c;
-    public final boolean d;
+public final class wle implements nx7 {
+    public static final wle a = new wle();
 
-    public wle(int i, String str, String str2, boolean z) {
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = z;
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof wle) {
-            return ((wle) obj).a.equals(this.a);
+    @Override // t54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder m = wub.m("Node{", this.b, ", id=", this.a, ", hops=");
-        m.append(this.c);
-        m.append(", isNearby=");
-        m.append(this.d);
-        m.append("}");
-        return m.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.l(parcel, 2, this.a);
-        q6f.l(parcel, 3, this.b);
-        q6f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        q6f.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        q6f.s(parcel, r);
+        throw null;
     }
 }

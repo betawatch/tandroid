@@ -1,24 +1,19 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class i8f {
-    public static void a(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
-        if (status.b()) {
-            taskCompletionSource.setResult(obj);
-        } else {
-            taskCompletionSource.setException(gzd.a(status));
-        }
+public final class i8f implements nx7 {
+    public static final i8f a = new i8f();
+
+    static {
+        pvb.y(pvb.p(kvd.class, new ftd(1)));
     }
 
-    public static void b(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
-        if (status.b()) {
-            taskCompletionSource.trySetResult(obj);
-        } else {
-            taskCompletionSource.trySetException(gzd.a(status));
+    @Override // t54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

@@ -1,51 +1,34 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ska extends Drawable {
-    public final Paint a = new Paint(1);
-    private final Path b = new Path();
-    public final /* synthetic */ fla c;
+public final class ska extends qp {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ qla d;
 
-    public ska(fla flaVar) {
-        this.c = flaVar;
+    public /* synthetic */ ska(qla qlaVar, byte b) {
+        this.c = b;
+        this.d = qlaVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float M = pl.M(25.0f);
-        float f = bounds.top;
-        fla flaVar = this.c;
-        float min = Math.min(f, flaVar.n1 - flaVar.h1.getY());
-        int v0 = lvb.v0(lvb.h5, flaVar.H0);
-        Paint paint = this.a;
-        paint.setColor(v0);
-        this.b.rewind();
-        this.b.addRoundRect(bounds.left, min, bounds.right, bounds.bottom + M, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipRect(bounds);
-        canvas.drawPath(this.b, paint);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // qp
+    public final int i(int i) {
+        byte b = this.c;
+        qla qlaVar = this.d;
+        switch (b) {
+            case 0:
+                if (i == 0) {
+                    return qlaVar.y1.J;
+                }
+                return 1;
+            case 1:
+                nla nlaVar = qlaVar.D1;
+                return (i == nlaVar.x || i == nlaVar.y || i == nlaVar.E || i == nlaVar.G || nlaVar.d(i) == 0) ? 4 : 1;
+            default:
+                if (i == 0) {
+                    return qlaVar.z1.J;
+                }
+                return 1;
+        }
     }
 }

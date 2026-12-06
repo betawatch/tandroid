@@ -1,32 +1,36 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u8c implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w8c b;
+public final class u8c extends Drawable {
+    public Paint a;
+    public RectF b;
 
-    public /* synthetic */ u8c(w8c w8cVar, byte b) {
-        this.a = b;
-        this.b = w8cVar;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        RectF rectF = this.b;
+        rectF.set(getBounds());
+        rectF.inset(ul.M(1.0f), (rectF.height() - ul.M(28.0f)) / 2.0f);
+        canvas.drawRoundRect(rectF, ul.M(14.0f), ul.M(14.0f), this.a);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        w8c w8cVar = this.b;
-        switch (b) {
-            case 0:
-                w8cVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                w8cVar.h();
-                w8cVar.g();
-                break;
-            default:
-                w8cVar.M = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                w8cVar.h.invalidate();
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

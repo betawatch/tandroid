@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class j4f {
-    public final Long a;
-    public final w5f b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.os.Build;
+import android.os.Process;
 
-    public /* synthetic */ j4f(rn2 rn2Var) {
-        this.a = (Long) rn2Var.b;
-        this.b = (w5f) rn2Var.c;
-        this.c = (Boolean) rn2Var.d;
-        this.d = (Boolean) rn2Var.e;
-        this.e = (Boolean) rn2Var.f;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public abstract class j4f {
+    public static fl8 a;
+
+    public static boolean a(Context context) {
+        return Build.VERSION.SDK_INT >= 26 && context.getPackageManager().hasSystemFeature("android.software.picture_in_picture") && ((AppOpsManager) context.getSystemService("appops")).checkOpNoThrow("android:picture_in_picture", Process.myUid(), context.getPackageName()) == 0;
     }
 }

@@ -1,66 +1,34 @@
 // default package
 
-import android.widget.FrameLayout;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import org.telegram.ui.p;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.identity.intents.model.UserAddress;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class k88 implements OnCompleteListener, nd, g03 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class k88 extends c4 {
+    public static final Parcelable.Creator<k88> CREATOR = new yhd(4);
+    public String a;
+    public he1 b;
+    public UserAddress c;
+    public r98 d;
+    public String e;
+    public Bundle f;
+    public String h;
+    public Bundle n;
 
-    public /* synthetic */ k88(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
-    }
-
-    @Override // g03
-    public final void F(d03 d03Var) {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
-            case 2:
-                pVar.B0 = d03Var;
-                pVar.f[4].setText(d03Var.a);
-                break;
-            default:
-                pVar.B0 = d03Var;
-                pVar.f[4].setText(d03Var.a);
-                pVar.C0 = d03Var.d;
-                break;
-        }
-    }
-
-    @Override // nd
-    public final void n(qd qdVar, int i) {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
-            case 1:
-                pVar.O0(pVar.S0[0]);
-                break;
-            case 2:
-            default:
-                pVar.J0(true);
-                pVar.E0();
-                break;
-            case 3:
-                pVar.G0(true);
-                break;
-        }
-    }
-
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final void onComplete(Task task) {
-        if (!task.isSuccessful()) {
-            ef4.e("isReadyToPay failed", task.getException());
-            return;
-        }
-        FrameLayout frameLayout = this.b.P;
-        if (frameLayout != null) {
-            frameLayout.setVisibility(0);
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 1, this.a);
+        u6f.k(parcel, 2, this.b, i);
+        u6f.k(parcel, 3, this.c, i);
+        u6f.k(parcel, 4, this.d, i);
+        u6f.l(parcel, 5, this.e);
+        u6f.b(parcel, 6, this.f);
+        u6f.l(parcel, 7, this.h);
+        u6f.b(parcel, 8, this.n);
+        u6f.s(parcel, r);
     }
 }

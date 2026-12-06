@@ -1,113 +1,103 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.LocusId;
-import android.content.pm.ShortcutInfo;
-import android.os.Build;
-import android.os.PersistableBundle;
-import android.text.TextUtils;
-import java.util.Arrays;
+import android.util.Log;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class dra {
-    public final era a;
+public final class dra extends pnb implements ov4 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ hra c;
 
-    public dra(Context context, ShortcutInfo shortcutInfo) {
-        jd8[] jd8VarArr;
-        String string;
-        era eraVar = new era();
-        this.a = eraVar;
-        eraVar.a = context;
-        eraVar.b = shortcutInfo.getId();
-        shortcutInfo.getPackage();
-        Intent[] intents = shortcutInfo.getIntents();
-        eraVar.c = (Intent[]) Arrays.copyOf(intents, intents.length);
-        eraVar.d = shortcutInfo.getActivity();
-        eraVar.e = shortcutInfo.getShortLabel();
-        eraVar.f = shortcutInfo.getLongLabel();
-        eraVar.g = shortcutInfo.getDisabledMessage();
-        if (Build.VERSION.SDK_INT >= 28) {
-            shortcutInfo.getDisabledReason();
-        } else {
-            shortcutInfo.isEnabled();
-        }
-        eraVar.j = shortcutInfo.getCategories();
-        PersistableBundle extras = shortcutInfo.getExtras();
-        li6 li6Var = null;
-        if (extras == null || !extras.containsKey("extraPersonCount")) {
-            jd8VarArr = null;
-        } else {
-            int i = extras.getInt("extraPersonCount");
-            jd8VarArr = new jd8[i];
-            int i2 = 0;
-            while (i2 < i) {
-                StringBuilder sb = new StringBuilder("extraPerson_");
-                int i3 = i2 + 1;
-                sb.append(i3);
-                PersistableBundle persistableBundle = extras.getPersistableBundle(sb.toString());
-                String string2 = persistableBundle.getString("name");
-                String string3 = persistableBundle.getString("uri");
-                String string4 = persistableBundle.getString("key");
-                boolean z = persistableBundle.getBoolean("isBot");
-                boolean z2 = persistableBundle.getBoolean("isImportant");
-                jd8 jd8Var = new jd8();
-                jd8Var.a = string2;
-                jd8Var.b = null;
-                jd8Var.c = string3;
-                jd8Var.d = string4;
-                jd8Var.e = z;
-                jd8Var.f = z2;
-                jd8VarArr[i2] = jd8Var;
-                i2 = i3;
-            }
-        }
-        eraVar.i = jd8VarArr;
-        shortcutInfo.getUserHandle();
-        shortcutInfo.getLastChangedTimestamp();
-        int i4 = Build.VERSION.SDK_INT;
-        if (i4 >= 30) {
-            shortcutInfo.isCached();
-        }
-        shortcutInfo.isDynamic();
-        shortcutInfo.isPinned();
-        shortcutInfo.isDeclaredInManifest();
-        shortcutInfo.isImmutable();
-        shortcutInfo.isEnabled();
-        shortcutInfo.hasKeyFieldsOnly();
-        era eraVar2 = this.a;
-        if (i4 < 29) {
-            PersistableBundle extras2 = shortcutInfo.getExtras();
-            if (extras2 != null && (string = extras2.getString("extraLocusId")) != null) {
-                li6Var = new li6(string);
-            }
-        } else if (shortcutInfo.getLocusId() != null) {
-            LocusId locusId = shortcutInfo.getLocusId();
-            s4f.a(locusId, "locusId cannot be null");
-            String id = locusId.getId();
-            if (TextUtils.isEmpty(id)) {
-                zf6.i("id cannot be empty");
-                throw null;
-            }
-            li6Var = new li6(id);
-        }
-        eraVar2.k = li6Var;
-        this.a.m = shortcutInfo.getRank();
-        this.a.n = shortcutInfo.getExtras();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ dra(hra hraVar, bz2 bz2Var, byte b) {
+        super(2, bz2Var);
+        this.a = b;
+        this.c = hraVar;
     }
 
-    public final era a() {
-        era eraVar = this.a;
-        if (TextUtils.isEmpty(eraVar.e)) {
-            zf6.i("Shortcut must have a non-empty label");
-            return null;
+    @Override // tg0
+    public final bz2 create(Object obj, bz2 bz2Var) {
+        byte b = this.a;
+        hra hraVar = this.c;
+        switch (b) {
+            case 0:
+                return new dra(hraVar, bz2Var, (byte) 0);
+            default:
+                return new dra(hraVar, bz2Var, (byte) 1);
         }
-        Intent[] intentArr = eraVar.c;
-        if (intentArr != null && intentArr.length != 0) {
-            return eraVar;
+    }
+
+    @Override // ov4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        chc chcVar = chc.a;
+        wz2 wz2Var = (wz2) obj;
+        bz2 bz2Var = (bz2) obj2;
+        switch (b) {
         }
-        zf6.i("Shortcut must have an intent");
-        return null;
+        return ((dra) create(wz2Var, bz2Var)).invokeSuspend(chcVar);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v1 */
+    /* JADX WARN: Type inference failed for: r2v2 */
+    /* JADX WARN: Type inference failed for: r4v0, types: [java.lang.Object, xz2] */
+    @Override // tg0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        chc chcVar = chc.a;
+        byte b2 = 0;
+        ?? r2 = 0;
+        ?? r4 = xz2.a;
+        hra hraVar = this.c;
+        bz2 bz2Var = null;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (z) {
+                    if (z) {
+                        i6f.b(obj);
+                        return chcVar;
+                    }
+                    fpb.c("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                i6f.b(obj);
+                e27 e27Var = new e27(hraVar.e.getData(), new cra(hraVar, null), r2 == true ? 1 : 0, (byte) 28);
+                da3 da3Var = new da3(hraVar, (byte) 2);
+                this.b = true;
+                return e27Var.j(da3Var, this) == r4 ? r4 : chcVar;
+            default:
+                boolean z2 = this.b;
+                try {
+                    if (!z2) {
+                        i6f.b(obj);
+                        s93 s93Var = hraVar.e;
+                        fra fraVar = new fra(hraVar, bz2Var, b2);
+                        this.b = true;
+                        if (s93Var.a(fraVar, this) == r4) {
+                            chcVar = r4;
+                        }
+                    } else {
+                        if (!z2) {
+                            fpb.c("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        i6f.b(obj);
+                    }
+                    return chcVar;
+                } catch (Exception e) {
+                    Log.d("FirebaseSessions", "App backgrounded, failed to update data. Message: " + e.getMessage());
+                    tga tgaVar = hraVar.h;
+                    if (tgaVar == null) {
+                        dw5.e("localSessionData");
+                        throw null;
+                    }
+                    hraVar.d.getClass();
+                    hraVar.h = tga.a(tgaVar, null, mzb.a(), null, 5);
+                    return chcVar;
+                }
+        }
     }
 }

@@ -1,24 +1,20 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class ywe {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
+    public static int a(ByteBuffer byteBuffer, int i, int i2) {
+        int i3 = 0;
+        while (i < i2) {
+            int i4 = byteBuffer.get(i) & 255;
+            if (i3 >= 2 && i4 == 1) {
+                return i - 2;
+            }
+            i3 = i4 == 0 ? i3 + 1 : 0;
+            i++;
         }
-        return null;
-    }
-
-    public static void b(Parcel parcel, Parcelable parcelable, int i) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-        } else {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, i);
-        }
+        return i2;
     }
 }

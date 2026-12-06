@@ -1,36 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.ArrayDeque;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class l3e extends afe {
-    private static final l3e zzb;
-    private int zzd;
-    private String zze = "";
-
-    static {
-        l3e l3eVar = new l3e();
-        zzb = l3eVar;
-        afe.k(l3e.class, l3eVar);
-    }
-
-    @Override // afe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class l3e {
+    public static byte[] a(ArrayDeque arrayDeque, int i) {
+        if (arrayDeque.isEmpty()) {
+            return new byte[0];
         }
-        if (i2 == 2) {
-            return new rne(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
+        byte[] bArr = (byte[]) arrayDeque.remove();
+        if (bArr.length == i) {
+            return bArr;
         }
-        if (i2 == 3) {
-            return new l3e();
+        int length = i - bArr.length;
+        byte[] copyOf = Arrays.copyOf(bArr, i);
+        while (length > 0) {
+            byte[] bArr2 = (byte[]) arrayDeque.remove();
+            int min = Math.min(length, bArr2.length);
+            System.arraycopy(bArr2, 0, copyOf, i - length, min);
+            length -= min;
         }
-        if (i2 == 4) {
-            return new c2e(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        return copyOf;
     }
 }

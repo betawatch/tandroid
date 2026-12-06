@@ -1,119 +1,49 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class d08 extends e {
-    public final CharSequence a;
-    public final ArrayList b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public ob7 f;
-    public mj7 h;
-    public fhc n;
-    public boolean r;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class d08 implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
+    public final View a;
+    public ViewTreeObserver b;
+    public final Runnable c;
 
-    public d08(CharSequence charSequence, ArrayList arrayList, int i, int i2, int i3) {
-        super(null);
-        this.a = charSequence;
-        this.b = arrayList;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.r = !arrayList.isEmpty();
+    public d08(View view, Runnable runnable) {
+        this.a = view;
+        this.b = view.getViewTreeObserver();
+        this.c = runnable;
     }
 
-    public final boolean Z() {
-        ArrayList arrayList = this.b;
-        return arrayList.size() == 1 && ((a08) arrayList.get(0)).a == 0 && ((a08) arrayList.get(0)).b == 1439;
-    }
-
-    public final boolean a0() {
-        ArrayList arrayList = this.b;
-        if (arrayList.size() >= this.e) {
-            return false;
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        boolean isAlive = this.b.isAlive();
+        View view = this.a;
+        if (isAlive) {
+            this.b.removeOnPreDrawListener(this);
+        } else {
+            view.getViewTreeObserver().removeOnPreDrawListener(this);
         }
-        return arrayList.isEmpty() || Z() || ((a08) a10.g(1, arrayList)).b < Math.min(1438, this.d + (-2));
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(this.a);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new hw5(this, (byte) 15));
-        FrameLayout frameLayout = new FrameLayout(context);
-        fhc fhcVar = new fhc(this, new ix4(this, (byte) 26), new mq6(this, (byte) 24), null);
-        this.n = fhcVar;
-        fhcVar.x1();
-        this.n.setSectionsDrawBackground(true);
-        frameLayout.addView(this.n, j0f.c(-1.0f, -1));
-        this.fragmentView = frameLayout;
-        return frameLayout;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final td9 getListViewForSimpleGlass() {
-        return this.n;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
+        view.removeOnAttachStateChangeListener(this);
+        this.c.run();
         return true;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyHidden() {
-        mj7 mj7Var = this.h;
-        if (mj7Var != null) {
-            mj7Var.run();
-        }
-        super.onBecomeFullyHidden();
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.b = view.getViewTreeObserver();
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (this.r) {
-            return;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        boolean isAlive = this.b.isAlive();
+        View view2 = this.a;
+        if (isAlive) {
+            this.b.removeOnPreDrawListener(this);
+        } else {
+            view2.getViewTreeObserver().removeOnPreDrawListener(this);
         }
-        ArrayList arrayList = this.b;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        arrayList.clear();
-        ob7 ob7Var = this.f;
-        if (ob7Var != null) {
-            ob7Var.run();
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onThemeColorsChanged() {
-        super.onThemeColorsChanged();
-        try {
-            if (this.n != null) {
-                for (int i = 0; i < this.n.getChildCount(); i++) {
-                    View childAt = this.n.getChildAt(i);
-                    if ((childAt instanceof hsb) && ((hsb) childAt).b == -1) {
-                        jwb.h(this.r ? lvb.f6 : lvb.e6, null, childAt);
-                    }
-                }
-            }
-        } catch (Exception e) {
-            ef4.g(e, true);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+        view2.removeOnAttachStateChangeListener(this);
     }
 }

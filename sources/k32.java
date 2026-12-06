@@ -1,177 +1,61 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import com.google.firebase.components.ComponentRegistrar;
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.util.List;
-import org.telegram.messenger.a;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.Components.CheckBoxBase;
-import org.telegram.utils.code.highlight.PrismaHighlighter;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k32 implements bta, cta, fy4, fx4, nd, zjc, e93, ekc, ls2 {
-    public final /* synthetic */ byte a;
+public final class k32 extends FrameLayout implements kvb {
+    public final nvb a;
+    public final TextView b;
+    public final TextView c;
 
-    public /* synthetic */ k32(byte b) {
-        this.a = b;
+    public k32(Context context, nvb nvbVar) {
+        super(context);
+        this.a = nvbVar;
+        setPadding(0, ul.M(42.0f), 0, ul.M(42.0f));
+        setTag(-33024);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, n0f.r(-1, -2, 17));
+        gf0 gf0Var = new gf0(context);
+        gf0Var.setImageDrawable(new d99(R.raw.utyan_empty, ul.M(120.0f), ul.M(120.0f)));
+        linearLayout.addView(gf0Var, n0f.t(yt7.E1, yt7.E1, 17, 0, 0, 0, 0));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 20.0f);
+        textView.setTypeface(ul.o());
+        textView.setGravity(17);
+        TextView m = er8.m(linearLayout, textView, n0f.t(-1, -2, 17, 32, 12, 32, 8), context);
+        this.c = m;
+        m.setTextSize(1, 14.0f);
+        m.setGravity(17);
+        linearLayout.addView(m, n0f.t(-1, -2, 17, 32, 0, 32, 0));
+        updateColors();
     }
 
-    public static tl2 a() {
-        InputStream open = a.b.getAssets().open("grammars.dat");
-        try {
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            try {
-                byte[] bArr = new byte[TLObject.FLAG_13];
-                while (true) {
-                    int read = open.read(bArr);
-                    if (read == -1) {
-                        byte[] byteArray = byteArrayOutputStream.toByteArray();
-                        byteArrayOutputStream.close();
-                        open.close();
-                        return new tl2(new PrismaHighlighter(byteArray));
-                    }
-                    byteArrayOutputStream.write(bArr, 0, read);
-                }
-            } finally {
-            }
-        } catch (Throwable th) {
-            if (open != null) {
-                try {
-                    open.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-            }
-            throw th;
-        }
+    @Override // kvb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(svb.G6));
+        hashSet.add(Integer.valueOf(svb.y6));
     }
 
-    public static /* synthetic */ void b(Object obj, String str) {
-        throw new IllegalArgumentException(str + obj);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    public static /* synthetic */ void h(String str, Object obj, Object obj2, Object obj3) {
-        throw new IllegalArgumentException(str + obj + obj2 + obj3);
-    }
-
-    @Override // fx4
-    public final boolean c(ws6 ws6Var) {
-        switch (this.a) {
-            case 5:
-                return false;
-            default:
-                return ChatAttachAlertPhotoLayout.L1.containsValue(ws6Var);
-        }
-    }
-
-    @Override // e93
-    public final g93 createDataSource() {
-        return new xx(a.b);
-    }
-
-    @Override // cta
-    public final void d(Object obj, float f) {
-        switch (this.a) {
-            case 1:
-                ((l32) obj).setLoadProgress(f);
-                break;
-            case 3:
-                ((q32) obj).setSwipeOffsetY(f);
-                break;
-            case 18:
-                em2 em2Var = (em2) obj;
-                em2Var.N1 = f;
-                if (em2Var.getParent() != null) {
-                    ((View) em2Var.getParent()).invalidate();
-                    break;
-                }
-                break;
-            case 20:
-                em2 em2Var2 = (em2) obj;
-                em2Var2.O1 = f;
-                if (em2Var2.getParent() != null) {
-                    ((View) em2Var2.getParent()).invalidate();
-                    break;
-                }
-                break;
-            case 22:
-                em2 em2Var3 = (em2) obj;
-                em2Var3.P1 = f;
-                if (em2Var3.getParent() != null) {
-                    ((View) em2Var3.getParent()).invalidate();
-                    break;
-                }
-                break;
-            default:
-                em2 em2Var4 = (em2) obj;
-                em2Var4.Q1 = f;
-                if (em2Var4.getParent() != null) {
-                    ((View) em2Var4.getParent()).invalidate();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // ekc
-    public final Boolean e(rfc rfcVar, View view, Integer num, Float f, Float f2) {
-        byte b = this.a;
-        return Boolean.FALSE;
-    }
-
-    @Override // ls2
-    public final List f(ComponentRegistrar componentRegistrar) {
-        return componentRegistrar.getComponents();
-    }
-
-    @Override // zjc
-    public final Object g(Integer num, Object obj) {
-        Integer num2 = (Integer) obj;
-        return num.intValue() == 0 ? ag6.H(',', "Stars", num2.intValue()) : String.valueOf(num2);
-    }
-
-    @Override // bta
-    public final float get(Object obj) {
-        switch (this.a) {
-            case 0:
-                return ((l32) obj).c;
-            case 2:
-                return ((q32) obj).getSwipeOffsetY();
-            case 17:
-                return ((em2) obj).N1;
-            case 19:
-                return ((em2) obj).O1;
-            case 21:
-                return ((em2) obj).P1;
-            default:
-                return ((em2) obj).Q1;
-        }
-    }
-
-    @Override // fy4
-    public final Object m(Object obj) {
-        switch (this.a) {
-            case 4:
-                dta dtaVar = q32.c0;
-                return Boolean.FALSE;
-            default:
-                return CheckBoxBase.I;
-        }
-    }
-
-    @Override // nd
-    public final void n(qd qdVar, int i) {
-        switch (this.a) {
-            case 6:
-                qdVar.dismiss();
-                break;
-            default:
-                qdVar.dismiss();
-                break;
-        }
+    @Override // kvb
+    public final void updateColors() {
+        int i = svb.G6;
+        nvb nvbVar = this.a;
+        this.b.setTextColor(svb.w0(i, nvbVar));
+        this.c.setTextColor(svb.w0(svb.y6, nvbVar));
     }
 }

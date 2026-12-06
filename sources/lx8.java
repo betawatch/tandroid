@@ -1,151 +1,142 @@
 // default package
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.graphics.RectF;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class lx8 extends ij8 {
-    public final /* synthetic */ ProfileActivity a;
+public final class lx8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
 
-    public lx8(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    public /* synthetic */ lx8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
-    @Override // ij8, oj8
-    public final void F() {
-        this.a.f0.getImageReceiver().v0(true, true);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0073  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00a2  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x00f3  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x0115  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x012c  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x012e  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x0118  */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x00f6  */
-    /* JADX WARN: Type inference failed for: r12v8, types: [bf0] */
-    @Override // ij8, oj8
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final pj8 M(e97 e97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        boolean z3;
-        zw8 zw8Var;
-        int i2;
-        boolean z4;
-        long j;
-        zw8 zw8Var2;
-        zw8 zw8Var3;
-        vz8 vz8Var;
-        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated;
-        if (fileLocation != null) {
-            ProfileActivity profileActivity = this.a;
-            if (profileActivity.Y.getScaleX() <= 0.96f || !z2) {
-                if (profileActivity.e1 != 0) {
-                    TLRPC.FileLocation fileLocation2 = null;
-                    boolean z5 = false;
-                    z3 = fileLocation2 == null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id;
-                    zw8Var = profileActivity.o0;
-                    if (zw8Var != null) {
-                        int realCount = zw8Var.getRealCount();
-                        i2 = 0;
-                        while (i2 < realCount) {
-                            lr5 G = profileActivity.o0.G(i2);
-                            if (G != null && (tL_fileLocationToBeDeprecated = G.f) != null && tL_fileLocationToBeDeprecated.local_id == fileLocation.local_id && tL_fileLocationToBeDeprecated.volume_id == fileLocation.volume_id && G.a == fileLocation.dc_id) {
-                                z3 = true;
-                                break;
-                            }
-                            i2++;
-                        }
-                    }
-                    i2 = -1;
-                    if (z3) {
-                        yw8 yw8Var = profileActivity.f0;
-                        if (i2 >= 0 && (zw8Var2 = profileActivity.o0) != null && zw8Var2.getVisibility() == 0) {
-                            if (i2 != profileActivity.o0.getRealPosition() && (vz8Var = (zw8Var3 = profileActivity.o0).E0) != null) {
-                                zw8Var3.x(vz8Var.j() + i2, false);
-                            }
-                            ?? currentItemView = profileActivity.o0.getCurrentItemView();
-                            if (currentItemView != 0) {
-                                yw8Var = currentItemView;
-                                z4 = true;
-                                int[] iArr = new int[2];
-                                yw8Var.getLocationInWindow(iArr);
-                                pj8 pj8Var = new pj8();
-                                pj8Var.b = iArr[0];
-                                pj8Var.c = iArr[1];
-                                pj8Var.d = yw8Var;
-                                ImageReceiver imageReceiver = yw8Var.getImageReceiver();
-                                pj8Var.a = imageReceiver;
-                                j = profileActivity.e1;
-                                if (j == 0) {
-                                    pj8Var.f = j;
-                                } else {
-                                    long j2 = profileActivity.f1;
-                                    if (j2 != 0) {
-                                        pj8Var.f = -j2;
-                                    }
-                                }
-                                pj8Var.e = imageReceiver.p();
-                                pj8Var.g = -1L;
-                                pj8Var.h = yw8Var.getImageReceiver().z();
-                                pj8Var.k = !z4 ? 1.0f : profileActivity.Y.getScaleX();
-                                pj8Var.p = profileActivity.e1 != profileActivity.getUserConfig().n;
-                                if (!z4 && profileActivity.Y.getScaleX() > 0.96f) {
-                                    z5 = true;
-                                }
-                                pj8Var.r = z5;
-                                pj8Var.s = z4;
-                                return pj8Var;
-                            }
-                        }
-                        z4 = false;
-                        int[] iArr2 = new int[2];
-                        yw8Var.getLocationInWindow(iArr2);
-                        pj8 pj8Var2 = new pj8();
-                        pj8Var2.b = iArr2[0];
-                        pj8Var2.c = iArr2[1];
-                        pj8Var2.d = yw8Var;
-                        ImageReceiver imageReceiver2 = yw8Var.getImageReceiver();
-                        pj8Var2.a = imageReceiver2;
-                        j = profileActivity.e1;
-                        if (j == 0) {
-                        }
-                        pj8Var2.e = imageReceiver2.p();
-                        pj8Var2.g = -1L;
-                        pj8Var2.h = yw8Var.getImageReceiver().z();
-                        pj8Var2.k = !z4 ? 1.0f : profileActivity.Y.getScaleX();
-                        pj8Var2.p = profileActivity.e1 != profileActivity.getUserConfig().n;
-                        if (!z4) {
-                            z5 = true;
-                        }
-                        pj8Var2.r = z5;
-                        pj8Var2.s = z4;
-                        return pj8Var2;
-                    }
-                } else {
-                    TLRPC.FileLocation fileLocation22 = null;
-                    boolean z52 = false;
-                    if (fileLocation22 == null) {
-                    }
-                    zw8Var = profileActivity.o0;
-                    if (zw8Var != null) {
-                    }
-                    i2 = -1;
-                    if (z3) {
-                    }
-                }
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 1:
+                profileActivity.l6 = null;
+                break;
+            case 5:
+                profileActivity.O1 = false;
+                profileActivity.a.P0 = true;
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
-        return null;
     }
 
-    @Override // ij8, oj8
-    public final void g(String str, String str2, boolean z) {
-        this.a.r0.p(str, str2, z);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        t25 t25Var;
+        a aVar;
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                t25Var = ((e) profileActivity).glassEngine;
+                t25Var.g();
+                aVar = ((e) profileActivity).actionBar;
+                aVar.K(profileActivity.q2 ? 1090519039 : profileActivity.F6 != null ? 553648127 : svb.w0(svb.f8, profileActivity.A0), false);
+                gx8 gx8Var = profileActivity.f0;
+                ImageReceiver imageReceiver = gx8Var.V;
+                ym m = imageReceiver.m();
+                if (m != null) {
+                    m.w(gx8Var);
+                }
+                imageReceiver.f();
+                vr5 vr5Var = gx8Var.a0;
+                if (vr5Var != null) {
+                    vr5Var.a();
+                    gx8Var.a0 = null;
+                }
+                gx8Var.W = 0.0f;
+                gx8Var.invalidate();
+                profileActivity.I0 = false;
+                profileActivity.s4(false);
+                break;
+            case 1:
+                if (profileActivity.l6 != null && !profileActivity.o6) {
+                    AnimatorSet animatorSet = new AnimatorSet();
+                    profileActivity.m6 = animatorSet;
+                    animatorSet.playTogether(ObjectAnimator.ofFloat(profileActivity, profileActivity.p5, 1.0f));
+                    profileActivity.m6.setDuration(100L);
+                    profileActivity.m6.addListener(new m58(this, (byte) 26));
+                    profileActivity.m6.start();
+                }
+                profileActivity.s4(false);
+                profileActivity.l6 = null;
+                break;
+            case 2:
+                super.onAnimationEnd(animator);
+                RectF rectF = ProfileActivity.s7;
+                profileActivity.Y2(true);
+                break;
+            case 3:
+                AnimatorSet animatorSet2 = profileActivity.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    profileActivity.w = null;
+                    break;
+                }
+                break;
+            case 4:
+                if (profileActivity.M5 == animator) {
+                    profileActivity.M5 = null;
+                    break;
+                }
+                break;
+            case 5:
+                profileActivity.O1 = false;
+                profileActivity.a.P0 = true;
+                profileActivity.k2.removeListener(this);
+                profileActivity.d1.setBackgroundColor(-16777216);
+                profileActivity.Y.setVisibility(8);
+                profileActivity.o0.setVisibility(0);
+                profileActivity.o0.setAlpha(1.0f);
+                break;
+            case 6:
+                profileActivity.k2.removeListener(this);
+                profileActivity.o0.setVisibility(8);
+                profileActivity.o0.setAlpha(1.0f);
+                break;
+            default:
+                profileActivity.x0 = null;
+                profileActivity.fragmentView.invalidate();
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                break;
+            case 5:
+                RectF rectF = ProfileActivity.s7;
+                ProfileActivity profileActivity = this.b;
+                profileActivity.D3(false);
+                profileActivity.o0.setAnimatedFileMaybe(profileActivity.f0.getImageReceiver().m());
+                profileActivity.o0.L();
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
+    }
+
+    private final void a(Animator animator) {
     }
 }

@@ -1,355 +1,205 @@
 // default package
 
+import android.app.Activity;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
 import j$.util.Objects;
-import java.util.Arrays;
-import org.telegram.tgnet.TLObject;
+import java.util.List;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class pvd extends ekd {
-    public static final pvd n = new pvd(null, new Object[0], 0);
-    public final transient Object e;
-    public final transient Object[] f;
-    public final transient int h;
+public final class pvd extends yi0 {
+    public final Context C;
+    public volatile byte D;
+    public volatile fnd E;
+    public volatile yfa F;
+    public volatile ScheduledExecutorService G;
 
-    public pvd(Object obj, Object[] objArr, int i) {
-        super((byte) 3);
-        this.e = obj;
-        this.f = objArr;
-        this.h = i;
+    public pvd(fje fjeVar, Context context, hk hkVar) {
+        super(fjeVar, context, hkVar);
+        this.D = (byte) 0;
+        this.C = context;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x01bc  */
-    /* JADX WARN: Type inference failed for: r16v10 */
-    /* JADX WARN: Type inference failed for: r16v11 */
-    /* JADX WARN: Type inference failed for: r16v12 */
-    /* JADX WARN: Type inference failed for: r16v13 */
-    /* JADX WARN: Type inference failed for: r16v4 */
-    /* JADX WARN: Type inference failed for: r4v6 */
-    /* JADX WARN: Type inference failed for: r4v8, types: [java.lang.Object[]] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static pvd c(int i, Object[] objArr, xp xpVar) {
-        int i2;
-        boolean z;
-        int i3;
-        char c;
-        Object obj;
-        char c2;
-        short[] sArr;
-        boolean z2;
-        int i4;
-        ?? r16;
-        boolean z3;
-        boolean z4;
-        int i5 = i;
-        Object[] objArr2 = objArr;
-        if (i5 == 0) {
-            return n;
+    public final b0e E(int i) {
+        if (!J()) {
+            bud.h("BillingClientTesting", "Billing Override Service is not ready.");
+            F(94, 28, uwd.a(-1, "Billing Override Service connection is disconnected."));
+            return new qzd(0);
         }
-        Object obj2 = null;
-        boolean z5 = false;
-        int i6 = 1;
-        if (i5 == 1) {
-            Objects.requireNonNull(objArr2[0]);
-            Objects.requireNonNull(objArr2[1]);
-            return new pvd(null, objArr2, 1);
-        }
-        jdf.b(i5, objArr2.length >> 1);
-        char c3 = 2;
-        int max = Math.max(i5, 2);
-        if (max < 751619276) {
-            i2 = Integer.highestOneBit(max - 1) << 1;
-            while (i2 * 0.7d < max) {
-                i2 <<= 1;
-            }
-        } else {
-            i2 = TLObject.FLAG_30;
-            if (max >= 1073741824) {
-                zf6.i("collection too large");
-                return null;
+        ij0 ij0Var = new ij0();
+        ij0Var.b = this;
+        ij0Var.a = i;
+        kkf kkfVar = new kkf();
+        kkfVar.c = new htf();
+        krf krfVar = new krf(kkfVar);
+        kkfVar.b = krfVar;
+        kkfVar.a = ij0Var.getClass();
+        try {
+            kkfVar.a = ij0Var.a(kkfVar);
+        } catch (Exception e) {
+            cje cjeVar = new cje(e);
+            pef pefVar = bif.f;
+            wpf wpfVar = krfVar.b;
+            if (pefVar.d(wpfVar, null, cjeVar)) {
+                bif.d(wpfVar);
             }
         }
-        if (i5 == 1) {
-            Objects.requireNonNull(objArr2[0]);
-            Objects.requireNonNull(objArr2[1]);
-            z4 = false;
-            i5 = 1;
-            i3 = 1;
-        } else {
-            int i7 = i2 - 1;
-            if (i2 <= 128) {
-                byte[] bArr = new byte[i2];
-                Arrays.fill(bArr, (byte) -1);
-                int i8 = 0;
-                int i9 = 0;
-                while (i8 < i5) {
-                    int i10 = i9 << 1;
-                    int i11 = i8 << 1;
-                    Object obj3 = objArr2[i11];
-                    Objects.requireNonNull(obj3);
-                    Object obj4 = objArr2[i11 ^ i6];
-                    Objects.requireNonNull(obj4);
-                    int a = rdf.a(obj3.hashCode());
-                    while (true) {
-                        int i12 = a & i7;
-                        z2 = z5;
-                        i4 = i6;
-                        int i13 = bArr[i12] & 255;
-                        if (i13 == 255) {
-                            bArr[i12] = (byte) i10;
-                            if (i9 < i8) {
-                                objArr2[i10] = obj3;
-                                objArr2[i10 ^ 1] = obj4;
-                            }
-                            i9++;
-                        } else {
-                            if (obj3.equals(objArr2[i13])) {
-                                int i14 = i13 ^ 1;
-                                Object obj5 = objArr2[i14];
-                                Objects.requireNonNull(obj5);
-                                obj2 = new isd(obj3, obj4, obj5);
-                                objArr2[i14] = obj4;
-                                break;
-                            }
-                            a = i12 + 1;
-                            z5 = z2;
-                            i6 = i4;
-                        }
-                    }
-                    i8++;
-                    z5 = z2;
-                    i6 = i4;
+        return krfVar;
+    }
+
+    public final void F(int i, int i2, kj0 kj0Var) {
+        int i3 = cwd.a;
+        hue b = cwd.b(i, i2, kj0Var, null, fxe.b);
+        Objects.requireNonNull(b, "ApiFailure should not be null");
+        this.h.z(b);
+    }
+
+    public final void G(int i, pv2 pv2Var, Runnable runnable) {
+        ScheduledExecutorService scheduledExecutorService;
+        b0e E = E(i);
+        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+        synchronized (this) {
+            if (this.G == null) {
+                this.G = Executors.newSingleThreadScheduledExecutor();
+            }
+            scheduledExecutorService = this.G;
+        }
+        if (!E.isDone()) {
+            w1e w1eVar = new w1e();
+            w1eVar.n = E;
+            f1e f1eVar = new f1e();
+            f1eVar.b = w1eVar;
+            w1eVar.r = scheduledExecutorService.schedule(f1eVar, 28500L, timeUnit);
+            E.c(f1eVar, eyd.a);
+            E = w1eVar;
+        }
+        h48 h48Var = new h48(this, i, pv2Var, runnable);
+        E.c(new xyd(E, h48Var, (byte) 0), e());
+    }
+
+    public final synchronized boolean J() {
+        if (this.D == 2 && this.E != null) {
+            if (this.F != null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // yi0
+    public final void a(mv2 mv2Var, nv2 nv2Var) {
+        G(4, new cr4(mv2Var, nv2Var), new b02(this, mv2Var, nv2Var, false, (byte) 7));
+    }
+
+    @Override // yi0
+    public final kj0 b(Activity activity, jj0 jj0Var) {
+        int i = 0;
+        try {
+            i = ((Integer) E(2).get(28500L, TimeUnit.MILLISECONDS)).intValue();
+        } catch (TimeoutException e) {
+            F(yt7.m1, 28, uwd.p);
+            bud.i("BillingClientTesting", "Asynchronous call to Billing Override Service timed out.", e);
+        } catch (Exception e2) {
+            if (e2 instanceof InterruptedException) {
+                Thread.currentThread().interrupt();
+            }
+            F(95, 28, uwd.p);
+            bud.i("BillingClientTesting", "An error occurred while retrieving billing override.", e2);
+        }
+        if (i > 0) {
+            kj0 a = uwd.a(i, "Billing override value was set by a license tester.");
+            F(93, 2, a);
+            D(a);
+            return a;
+        }
+        try {
+            return super.b(activity, jj0Var);
+        } catch (Exception e3) {
+            kj0 kj0Var = uwd.f;
+            F(yt7.n1, 2, kj0Var);
+            bud.i("BillingClientTesting", "An internal error occurred.", e3);
+            return kj0Var;
+        }
+    }
+
+    @Override // yi0
+    public final void c(xu4 xu4Var, wh0 wh0Var) {
+        G(7, new cr4((Object) wh0Var, (byte) 2), new b02(this, xu4Var, wh0Var, false, (byte) 6));
+    }
+
+    @Override // yi0
+    public final void d(gj0 gj0Var) {
+        synchronized (this) {
+            if (J()) {
+                bud.g("BillingClientTesting", "Billing Override Service connection is valid. No need to re-initialize.");
+                int i = cwd.a;
+                hve c = cwd.c(26, fxe.b);
+                Objects.requireNonNull(c, "ApiSuccess should not be null");
+                bec becVar = this.h;
+                becVar.getClass();
+                try {
+                    becVar.H(c, (nye) becVar.b);
+                } catch (Throwable th) {
+                    bud.i("BillingLogger", "Unable to log.", th);
                 }
-                z = z5;
-                i3 = i6;
-                if (i9 == i5) {
-                    c = 2;
-                    obj = bArr;
-                    r16 = z;
-                    z3 = obj instanceof Object[];
-                    Object obj6 = obj;
-                    if (z3) {
-                        Object[] objArr3 = (Object[]) obj;
-                        isd isdVar = (isd) objArr3[c];
-                        if (xpVar == null) {
-                            throw isdVar.a();
-                        }
-                        xpVar.d = isdVar;
-                        Object obj7 = objArr3[r16];
-                        int intValue = ((Integer) objArr3[i3]).intValue();
-                        objArr2 = Arrays.copyOf(objArr2, intValue << 1);
-                        obj6 = obj7;
-                        i5 = intValue;
-                    }
-                    return new pvd(obj6, objArr2, i5);
-                }
-                sArr = new Object[3];
-                sArr[z ? 1 : 0] = bArr;
-                sArr[i3] = Integer.valueOf(i9);
-                sArr[2] = obj2;
-                obj2 = sArr;
-                z4 = z;
             } else {
-                z = false;
-                i3 = 1;
-                if (i2 > 32768) {
-                    int[] iArr = new int[i2];
-                    Arrays.fill(iArr, -1);
-                    int i15 = 0;
-                    int i16 = 0;
-                    while (i15 < i5) {
-                        int i17 = i16 << 1;
-                        int i18 = i15 << 1;
-                        Object obj8 = objArr2[i18];
-                        Objects.requireNonNull(obj8);
-                        Object obj9 = objArr2[i18 ^ 1];
-                        Objects.requireNonNull(obj9);
-                        int a2 = rdf.a(obj8.hashCode());
-                        while (true) {
-                            int i19 = a2 & i7;
-                            int i20 = iArr[i19];
-                            if (i20 == -1) {
-                                iArr[i19] = i17;
-                                if (i16 < i15) {
-                                    objArr2[i17] = obj8;
-                                    objArr2[i17 ^ 1] = obj9;
-                                }
-                                i16++;
-                                c2 = c3;
+                int i2 = 1;
+                if (this.D == 1) {
+                    bud.h("BillingClientTesting", "Client is already in the process of connecting to Billing Override Service.");
+                } else if (this.D == 3) {
+                    bud.h("BillingClientTesting", "Billing Override Service Client was already closed and can't be reused. Please create another instance.");
+                    F(38, 26, uwd.a(-1, "Billing Override Service connection is disconnected."));
+                } else {
+                    this.D = (byte) 1;
+                    bud.g("BillingClientTesting", "Starting Billing Override Service setup.");
+                    this.F = new yfa(this, (byte) 2);
+                    Intent intent = new Intent("com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND");
+                    intent.setPackage("com.google.android.apps.play.billingtestcompanion");
+                    Context context = this.C;
+                    List<ResolveInfo> queryIntentServices = context.getPackageManager().queryIntentServices(intent, 0);
+                    if (queryIntentServices == null || queryIntentServices.isEmpty()) {
+                        i2 = 41;
+                    } else {
+                        ServiceInfo serviceInfo = queryIntentServices.get(0).serviceInfo;
+                        if (serviceInfo != null) {
+                            String str = serviceInfo.packageName;
+                            String str2 = serviceInfo.name;
+                            if (!Objects.equals(str, "com.google.android.apps.play.billingtestcompanion") || str2 == null) {
+                                bud.h("BillingClientTesting", "The device doesn't have valid Play Billing Lab.");
                             } else {
-                                c2 = c3;
-                                if (obj8.equals(objArr2[i20])) {
-                                    int i21 = i20 ^ 1;
-                                    Object obj10 = objArr2[i21];
-                                    Objects.requireNonNull(obj10);
-                                    obj2 = new isd(obj8, obj9, obj10);
-                                    objArr2[i21] = obj9;
-                                    break;
+                                ComponentName componentName = new ComponentName(str, str2);
+                                Intent intent2 = new Intent(intent);
+                                intent2.setComponent(componentName);
+                                if (context.bindService(intent2, this.F, 1)) {
+                                    bud.g("BillingClientTesting", "Billing Override Service was bonded successfully.");
+                                } else {
+                                    bud.h("BillingClientTesting", "Connection to Billing Override Service is blocked.");
                                 }
-                                a2 = i19 + 1;
-                                c3 = c2;
                             }
-                        }
-                        i15++;
-                        c3 = c2;
-                    }
-                    c = c3;
-                    if (i16 == i5) {
-                        obj = iArr;
-                        r16 = z;
-                    } else {
-                        Object[] objArr4 = new Object[3];
-                        objArr4[0] = iArr;
-                        objArr4[1] = Integer.valueOf(i16);
-                        objArr4[c] = obj2;
-                        obj = objArr4;
-                        r16 = z;
-                    }
-                    z3 = obj instanceof Object[];
-                    Object obj62 = obj;
-                    if (z3) {
-                    }
-                    return new pvd(obj62, objArr2, i5);
-                }
-                sArr = new short[i2];
-                Arrays.fill(sArr, (short) -1);
-                int i22 = 0;
-                for (int i23 = 0; i23 < i5; i23++) {
-                    int i24 = i22 << 1;
-                    int i25 = i23 << 1;
-                    Object obj11 = objArr2[i25];
-                    Objects.requireNonNull(obj11);
-                    Object obj12 = objArr2[i25 ^ 1];
-                    Objects.requireNonNull(obj12);
-                    int a3 = rdf.a(obj11.hashCode());
-                    while (true) {
-                        int i26 = a3 & i7;
-                        char c4 = (char) sArr[i26];
-                        if (c4 == 65535) {
-                            sArr[i26] = (short) i24;
-                            if (i22 < i23) {
-                                objArr2[i24] = obj11;
-                                objArr2[i24 ^ 1] = obj12;
-                            }
-                            i22++;
-                        } else {
-                            if (obj11.equals(objArr2[c4])) {
-                                int i27 = c4 ^ 1;
-                                Object obj13 = objArr2[i27];
-                                Objects.requireNonNull(obj13);
-                                obj2 = new isd(obj11, obj12, obj13);
-                                objArr2[i27] = obj12;
-                                break;
-                            }
-                            a3 = i26 + 1;
+                            i2 = 39;
                         }
                     }
+                    this.D = (byte) 0;
+                    bud.g("BillingClientTesting", "Billing Override Service unavailable on device.");
+                    F(i2, 26, uwd.a(2, "Billing Override Service unavailable on device."));
                 }
-                if (i22 != i5) {
-                    obj2 = new Object[]{sArr, Integer.valueOf(i22), obj2};
-                    z4 = z;
-                }
-                obj2 = sArr;
-                z4 = z;
             }
         }
-        c = 2;
-        obj = obj2;
-        r16 = z4;
-        z3 = obj instanceof Object[];
-        Object obj622 = obj;
-        if (z3) {
-        }
-        return new pvd(obj622, objArr2, i5);
+        l(gj0Var, 0);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0096 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0095 A[RETURN] */
-    @Override // ekd, java.util.Map
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object get(Object obj) {
-        Object obj2;
-        if (obj != null) {
-            int i = this.h;
-            Object[] objArr = this.f;
-            if (i == 1) {
-                Object obj3 = objArr[0];
-                Objects.requireNonNull(obj3);
-                if (obj3.equals(obj)) {
-                    obj2 = objArr[1];
-                    Objects.requireNonNull(obj2);
-                }
-            } else {
-                Object obj4 = this.e;
-                if (obj4 != null) {
-                    if (obj4 instanceof byte[]) {
-                        byte[] bArr = (byte[]) obj4;
-                        int length = bArr.length - 1;
-                        int a = rdf.a(obj.hashCode());
-                        while (true) {
-                            int i2 = a & length;
-                            int i3 = bArr[i2] & 255;
-                            if (i3 == 255) {
-                                break;
-                            }
-                            if (obj.equals(objArr[i3])) {
-                                obj2 = objArr[i3 ^ 1];
-                                break;
-                            }
-                            a = i2 + 1;
-                        }
-                    } else if (obj4 instanceof short[]) {
-                        short[] sArr = (short[]) obj4;
-                        int length2 = sArr.length - 1;
-                        int a2 = rdf.a(obj.hashCode());
-                        while (true) {
-                            int i4 = a2 & length2;
-                            char c = (char) sArr[i4];
-                            if (c == 65535) {
-                                break;
-                            }
-                            if (obj.equals(objArr[c])) {
-                                obj2 = objArr[c ^ 1];
-                                break;
-                            }
-                            a2 = i4 + 1;
-                        }
-                    } else {
-                        int[] iArr = (int[]) obj4;
-                        int length3 = iArr.length - 1;
-                        int a3 = rdf.a(obj.hashCode());
-                        while (true) {
-                            int i5 = a3 & length3;
-                            int i6 = iArr[i5];
-                            if (i6 == -1) {
-                                break;
-                            }
-                            if (obj.equals(objArr[i6])) {
-                                obj2 = objArr[i6 ^ 1];
-                                break;
-                            }
-                            a3 = i5 + 1;
-                        }
-                    }
-                }
-            }
-            if (obj2 != null) {
-                return null;
-            }
-            return obj2;
-        }
-        obj2 = null;
-        if (obj2 != null) {
-        }
-    }
-
-    @Override // java.util.Map
-    public final int size() {
-        return this.h;
+    public pvd(fje fjeVar, Context context, gj0 gj0Var, hk hkVar) {
+        super(fjeVar, context, gj0Var, hkVar);
+        this.D = (byte) 0;
+        this.C = context;
     }
 }

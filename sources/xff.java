@@ -1,38 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import org.telegram.messenger.WearAuthListenerService;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class xff {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = fgf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    zf6.i(io9.j(i2, "negative size: "));
-                    return;
-                }
-                a = fgf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+public final class xff extends Handler {
+    public boolean a;
+    public final edf b;
+    public final /* synthetic */ WearAuthListenerService c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xff(WearAuthListenerService wearAuthListenerService, Looper looper) {
+        super(looper);
+        this.c = wearAuthListenerService;
+        this.b = new edf();
+    }
+
+    public final synchronized void a(String str) {
+        if (this.a) {
+            if (Log.isLoggable("WearableLS", 2)) {
+                Log.v("WearableLS", "unbindService: " + str + ", " + String.valueOf(this.c.a));
             }
-            throw new IndexOutOfBoundsException(a);
+            try {
+                this.c.unbindService(this.b);
+            } catch (RuntimeException e) {
+                Log.e("WearableLS", "Exception when unbinding from local service", e);
+            }
+            this.a = false;
         }
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : fgf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+    @Override // android.os.Handler
+    public final void dispatchMessage(Message message) {
+        synchronized (this) {
+            if (!this.a) {
+                if (Log.isLoggable("WearableLS", 2)) {
+                    Log.v("WearableLS", "bindService: ".concat(String.valueOf(this.c.a)));
+                }
+                WearAuthListenerService wearAuthListenerService = this.c;
+                wearAuthListenerService.bindService(wearAuthListenerService.d, this.b, 1);
+                this.a = true;
+            }
         }
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return fgf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        try {
+            super.dispatchMessage(message);
+        } finally {
+            if (!hasMessages(0)) {
+                a("dispatch");
+            }
         }
-        if (i2 >= 0) {
-            return fgf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        zf6.i(io9.j(i2, "negative size: "));
-        return null;
     }
 }

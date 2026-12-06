@@ -1,233 +1,101 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Point;
-import android.graphics.PointF;
-import android.graphics.Rect;
-import android.os.Build;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class eg8 extends j64 {
-    public final um A0;
-    public final k66 B0;
-    public final Bitmap C0;
-    public boolean D0;
-    public boolean E0;
-    public final Rect F0;
-    public final Rect G0;
-    public final Paint H0;
-    private Path I0;
-    public os6 J0;
-    public final TLObject s0;
-    public final String t0;
-    public final int u0;
-    public boolean v0;
-    public final um w0;
-    public final sta x0;
-    public final int y0;
-    public boolean z0;
-
-    public eg8(Context context, PointF pointF, sta staVar, String str, int i) {
-        super(context, pointF);
-        this.u0 = -1;
-        this.v0 = false;
-        this.z0 = false;
-        new Paint(3);
-        this.F0 = new Rect();
-        this.G0 = new Rect();
-        this.H0 = new Paint(3);
-        setRotation(0.0f);
-        setScale(1.0f);
-        this.t0 = str;
-        this.x0 = staVar;
-        k66 k66Var = new k66(this, context);
-        this.B0 = k66Var;
-        addView(k66Var, j0f.c(-1.0f, -1));
-        j63 j63Var = j63.h;
-        this.w0 = new um(k66Var, 0L, 500L, j63Var);
-        this.A0 = new um(k66Var, 0L, 350L, j63Var);
-        this.y0 = i;
-        Bitmap q = lfb.q(new ad4(str, (byte) 4), 1920, 1920, 0, false);
-        this.C0 = q;
-        if (q != null) {
-            s(q);
-        }
-        k();
-    }
-
-    private String getImageFilter() {
-        Point point = pl.q;
-        int round = Math.round((Math.min(point.x, point.y) * 0.8f) / pl.p);
-        return tg4.n(round, round, "_");
-    }
-
-    @Override // j64
-    public final i64 a() {
-        return new dg8(this, getContext());
-    }
-
-    public int getAnchor() {
-        return this.u0;
-    }
-
-    public sta getBaseSize() {
-        return this.x0;
-    }
-
-    public int getContentHeight() {
-        Bitmap bitmap = this.C0;
-        if (bitmap == null) {
-            return 1;
-        }
-        return bitmap.getHeight();
-    }
-
-    public int getContentWidth() {
-        Bitmap bitmap = this.C0;
-        if (bitmap == null) {
-            return 1;
-        }
-        return bitmap.getWidth();
-    }
-
-    public int getOrientation() {
-        return this.y0;
-    }
-
-    public Bitmap getSegmentedOutBitmap() {
-        return null;
-    }
-
-    @Override // j64
-    public rc9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new rc9();
-        }
-        float scaleX = viewGroup.getScaleX();
-        float M = (pl.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
-        float M2 = (pl.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
-        float M3 = (pl.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
-        getMeasuredHeight();
-        getScale();
-        pl.M(64.0f);
-        float e = io9.e(M, 2.0f, getPositionX(), scaleX);
-        return new rc9(e, io9.e(M2, 2.0f, getPositionY(), scaleX), ((M3 * scaleX) + e) - e, M2 * scaleX);
-    }
-
-    @Override // j64
-    public final void k() {
-        sta staVar = this.x0;
-        float f = staVar.a / 2.0f;
-        float f2 = staVar.b / 2.0f;
-        os6 os6Var = this.J0;
-        if (os6Var != null) {
-            f *= os6Var.e;
-            f2 *= os6Var.f;
-        }
-        setX(getPositionX() - f);
-        setY(getPositionY() - f2);
-        m();
-    }
+public final class eg8 extends FrameLayout {
+    public gf0 a;
+    public FrameLayout b;
+    public ii2 c;
+    public TextView d;
+    public dg8 e;
+    public int f;
+    public int h;
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
+        this.c.b(svb.W9, svb.X9, svb.V9);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        sta staVar = this.x0;
-        float f = staVar.a;
-        float f2 = staVar.b;
-        os6 os6Var = this.J0;
-        if (os6Var != null) {
-            f *= os6Var.e;
-            f2 *= os6Var.f;
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) f, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) f2, TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.f + this.h, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.f, TLObject.FLAG_30));
     }
 
-    public final String q(int i) {
-        TLObject tLObject = this.s0;
-        if (tLObject instanceof TLRPC.Photo) {
-            TLRPC.PhotoSize x = ze4.x(((TLRPC.Photo) tLObject).sizes, 1000, false, null, false);
-            try {
-                ze4.H(i);
-                return ze4.L(x, null, true, true).getAbsolutePath();
-            } catch (Exception unused) {
-            }
-        }
-        return this.t0;
-    }
-
-    public final void r(boolean z) {
-        boolean z2 = !this.v0;
-        this.v0 = z2;
-        if (!z) {
-            this.w0.f(z2, true);
-        }
-        k66 k66Var = this.B0;
-        if (k66Var != null) {
-            k66Var.invalidate();
-        }
-    }
-
-    public final void s(Bitmap bitmap) {
-        if (this.E0 || this.D0 || bitmap == null || Build.VERSION.SDK_INT < 24) {
+    public void setImage(ct6 ct6Var) {
+        dg8 dg8Var = this.e;
+        gf0 gf0Var = this.a;
+        Drawable drawable = getResources().getDrawable(R.drawable.nophotos);
+        String str = ct6Var.c;
+        int i = ct6Var.C;
+        if (str != null) {
+            gf0Var.p(str, null, drawable);
             return;
         }
-        i10 i10Var = new i10();
-        i10Var.a = true;
-        k0e a = z7f.a(new nlb(i10Var));
-        this.D0 = true;
-        a.c(lu5.a(this.y0, bitmap)).addOnSuccessListener(new r58((Object) this, (byte) 5)).addOnFailureListener(new ue8((Object) this, (Object) bitmap, (byte) 1));
+        if (ct6Var.I == null) {
+            gf0Var.setImageDrawable(drawable);
+            return;
+        }
+        gf0Var.s(ct6Var.J, ct6Var.K, true);
+        if (ct6Var.d()) {
+            dg8Var.setVisibility(4);
+            setContentDescription(fg6.M0(2131753947, null));
+            StringBuilder m = to9.m(i, "thumb://", ":");
+            m.append(ct6Var.I);
+            gf0Var.p(m.toString(), null, drawable);
+            return;
+        }
+        if (!ct6Var.b) {
+            dg8Var.setVisibility(4);
+            setContentDescription(fg6.M0(2131753933, null));
+            StringBuilder m2 = to9.m(i, "thumb://", ":");
+            m2.append(ct6Var.I);
+            gf0Var.p(m2.toString(), null, drawable);
+            return;
+        }
+        dg8Var.setVisibility(0);
+        this.d.setText(ul.h0(ct6Var.E, false, false));
+        setContentDescription(fg6.M0(2131753918, null) + ", " + fg6.z(ct6Var.E));
+        gf0Var.p("vthumb://" + i + ":" + ct6Var.I, null, drawable);
     }
 
-    public final void t(boolean z) {
-        boolean z2 = !this.z0;
-        this.z0 = z2;
-        if (!z) {
-            this.A0.f(z2, true);
-        }
-        k66 k66Var = this.B0;
-        if (k66Var != null) {
-            k66Var.invalidate();
-        }
+    public void setNum(int i) {
+        this.c.setNum(i);
     }
 
-    public eg8(Context context, PointF pointF, sta staVar, TLObject tLObject) {
-        super(context, pointF);
-        this.u0 = -1;
-        this.v0 = false;
-        this.z0 = false;
-        new Paint(3);
-        this.F0 = new Rect();
-        this.G0 = new Rect();
-        this.H0 = new Paint(3);
-        setRotation(0.0f);
-        setScale(1.0f);
-        this.s0 = tLObject;
-        this.x0 = staVar;
-        k66 k66Var = new k66(this, context);
-        this.B0 = k66Var;
-        addView(k66Var, j0f.c(-1.0f, -1));
-        j63 j63Var = j63.h;
-        this.w0 = new um(k66Var, 0L, 500L, j63Var);
-        this.A0 = new um(k66Var, 0L, 350L, j63Var);
-        k();
+    public void setImage(gt6 gt6Var) {
+        gf0 gf0Var = this.a;
+        Drawable drawable = getResources().getDrawable(R.drawable.nophotos);
+        TLRPC.PhotoSize photoSize = gt6Var.M;
+        if (photoSize != null) {
+            gf0Var.n(sr5.i(photoSize, gt6Var.K), null, drawable, gt6Var);
+            return;
+        }
+        TLRPC.PhotoSize photoSize2 = gt6Var.L;
+        if (photoSize2 != null) {
+            gf0Var.n(sr5.i(photoSize2, gt6Var.K), "80_80", drawable, gt6Var);
+            return;
+        }
+        String str = gt6Var.c;
+        if (str != null) {
+            gf0Var.p(str, null, drawable);
+            return;
+        }
+        String str2 = gt6Var.D;
+        if (str2 != null && str2.length() > 0) {
+            gf0Var.p(gt6Var.D, null, drawable);
+        } else if (k97.X2(gt6Var.J)) {
+            gf0Var.n(sr5.c(df4.x(gt6Var.J.thumbs, yt7.q5, false, null, false), gt6Var.J), null, drawable, gt6Var);
+        } else {
+            gf0Var.setImageDrawable(drawable);
+        }
     }
 }

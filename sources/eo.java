@@ -1,49 +1,51 @@
 // default package
 
-import android.graphics.Paint;
+import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class eo extends fo {
-    public final /* synthetic */ byte b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class eo extends Drawable.ConstantState {
+    public final Drawable.ConstantState a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ eo(String str, byte b) {
-        super(str, (byte) 1);
-        this.b = b;
+    public eo(Drawable.ConstantState constantState) {
+        this.a = constantState;
     }
 
-    @Override // fo
-    public final void b(int i, Object obj) {
-        switch (this.b) {
-            case 0:
-                ((Paint) obj).setAlpha(i);
-                break;
-            case 1:
-                ((Paint) obj).setColor(i);
-                break;
-            case 2:
-                ((Drawable) obj).setAlpha(i);
-                break;
-            default:
-                ((ShapeDrawable) obj).getPaint().setAlpha(i);
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final boolean canApplyTheme() {
+        return this.a.canApplyTheme();
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Integer.valueOf(((Paint) obj).getAlpha());
-            case 1:
-                return Integer.valueOf(((Paint) obj).getColor());
-            case 2:
-                return Integer.valueOf(((Drawable) obj).getAlpha());
-            default:
-                return Integer.valueOf(((ShapeDrawable) obj).getPaint().getAlpha());
-        }
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final int getChangingConfigurations() {
+        return this.a.getChangingConfigurations();
+    }
+
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable() {
+        fo foVar = new fo(null);
+        Drawable newDrawable = this.a.newDrawable();
+        foVar.b = newDrawable;
+        newDrawable.setCallback(foVar.e);
+        return foVar;
+    }
+
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable(Resources resources) {
+        fo foVar = new fo(null);
+        Drawable newDrawable = this.a.newDrawable(resources);
+        foVar.b = newDrawable;
+        newDrawable.setCallback(foVar.e);
+        return foVar;
+    }
+
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
+        fo foVar = new fo(null);
+        Drawable newDrawable = this.a.newDrawable(resources, theme);
+        foVar.b = newDrawable;
+        newDrawable.setCallback(foVar.e);
+        return foVar;
     }
 }

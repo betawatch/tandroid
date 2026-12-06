@@ -1,48 +1,44 @@
 // default package
 
-import android.util.SparseBooleanArray;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class lm8 {
-    public static final nn4 b;
-    public static final nn4 c;
-    public final m41 a;
+public final class lm8 implements Parcelable {
+    public static final Parcelable.Creator<lm8> CREATOR = new a27((byte) 11);
+    public final String a;
+    public final CharSequence b;
+    public final int c;
+    public final Bundle d;
 
-    static {
-        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
-        for (int i : new int[]{16, 17, 18, 21, 22, 23, 28, 30}) {
-            q4f.p(!false);
-            sparseBooleanArray.append(i, true);
-        }
-        q4f.p(!false);
-        b = new nn4(sparseBooleanArray);
-        SparseBooleanArray sparseBooleanArray2 = new SparseBooleanArray();
-        for (int i2 : new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 31, 20, 24, 25, 33, 26, 34, 35, 27, 29, 32}) {
-            q4f.p(!false);
-            sparseBooleanArray2.append(i2, true);
-        }
-        q4f.p(!false);
-        c = new nn4(sparseBooleanArray2);
+    public lm8(Parcel parcel) {
+        String readString = parcel.readString();
+        readString.getClass();
+        this.a = readString;
+        CharSequence charSequence = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
+        charSequence.getClass();
+        this.b = charSequence;
+        this.c = parcel.readInt();
+        this.d = parcel.readBundle(e27.class.getClassLoader());
     }
 
-    public lm8(mm8 mm8Var) {
-        m41 m41Var = new m41();
-        this.a = m41Var;
-        m41Var.c(mm8Var.a);
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    public final void a(int i, boolean z) {
-        if (z) {
-            this.a.b(i);
-        }
+    public final String toString() {
+        return "Action:mName='" + ((Object) this.b) + ", mIcon=" + this.c + ", mExtras=" + this.d;
     }
 
-    public final mm8 b() {
-        return new mm8(this.a.f());
-    }
-
-    public lm8() {
-        this.a = new m41();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
+        TextUtils.writeToParcel(this.b, parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeBundle(this.d);
     }
 }

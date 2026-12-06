@@ -1,31 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class nl9 extends qfc {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class nl9 extends Binder implements lp5 {
     public static final /* synthetic */ int b = 0;
+    public final /* synthetic */ ol9 a;
 
-    static {
-        qfc.h(new nl9());
+    public nl9(ol9 ol9Var) {
+        this.a = ol9Var;
+        attachInterface(this, lp5.h);
     }
 
-    @Override // qfc
-    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
-        ((ol9) view).h((kl0) rfcVar.H, (xo9) rfcVar.I);
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        String str = lp5.h;
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface(str);
+        }
+        if (i == 1598968902) {
+            parcel2.writeString(str);
+            return true;
+        }
+        if (i != 1) {
+            return super.onTransact(i, parcel, parcel2, i2);
+        }
+        this.a.a(parcel.readInt(), (Bundle) (parcel.readInt() != 0 ? Bundle.CREATOR.createFromParcel(parcel) : null));
+        return true;
     }
 
-    @Override // qfc
-    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
-        ol9 ol9Var = new ol9(i, hvbVar, context);
-        ol9Var.setBackground(new kn9(lvb.v0(lvb.d6, hvbVar)));
-        return ol9Var;
-    }
-
-    @Override // qfc
-    public final boolean f() {
-        return false;
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this;
     }
 }

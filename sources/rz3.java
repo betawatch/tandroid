@@ -1,69 +1,35 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Selection;
-import android.text.Spannable;
-import android.widget.TextView;
-import java.lang.ref.WeakReference;
+import java.util.concurrent.ThreadPoolExecutor;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class rz3 extends iz3 {
-    public final WeakReference a;
-    public final WeakReference b;
+public final class rz3 extends qse {
+    public final /* synthetic */ qse a;
+    public final /* synthetic */ ThreadPoolExecutor b;
 
-    public rz3(TextView textView, sz3 sz3Var) {
-        this.a = new WeakReference(textView);
-        this.b = new WeakReference(sz3Var);
+    public rz3(qse qseVar, ThreadPoolExecutor threadPoolExecutor) {
+        this.a = qseVar;
+        this.b = threadPoolExecutor;
     }
 
-    @Override // iz3
-    public final void a() {
-        InputFilter[] filters;
-        int length;
-        TextView textView = (TextView) this.a.get();
-        InputFilter inputFilter = (InputFilter) this.b.get();
-        if (inputFilter == null || textView == null || (filters = textView.getFilters()) == null) {
-            return;
+    @Override // qse
+    public final void a(Throwable th) {
+        ThreadPoolExecutor threadPoolExecutor = this.b;
+        try {
+            this.a.a(th);
+        } finally {
+            threadPoolExecutor.shutdown();
         }
-        for (InputFilter inputFilter2 : filters) {
-            if (inputFilter2 == inputFilter) {
-                if (textView.isAttachedToWindow()) {
-                    CharSequence text = textView.getText();
-                    lz3 a = lz3.a();
-                    if (text == null) {
-                        length = 0;
-                    } else {
-                        a.getClass();
-                        length = text.length();
-                    }
-                    CharSequence e = a.e(0, length, text);
-                    if (text != e) {
-                        int selectionStart = Selection.getSelectionStart(e);
-                        int selectionEnd = Selection.getSelectionEnd(e);
-                        textView.setText(e);
-                        if (e instanceof Spannable) {
-                            Spannable spannable = (Spannable) e;
-                            if (selectionStart < 0) {
-                                if (selectionEnd >= 0) {
-                                    Selection.setSelection(spannable, selectionEnd);
-                                    return;
-                                }
-                                return;
-                            } else if (selectionEnd >= 0) {
-                                Selection.setSelection(spannable, selectionStart, selectionEnd);
-                                return;
-                            } else {
-                                Selection.setSelection(spannable, selectionStart);
-                                return;
-                            }
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            }
+    }
+
+    @Override // qse
+    public final void b(zfa zfaVar) {
+        ThreadPoolExecutor threadPoolExecutor = this.b;
+        try {
+            this.a.b(zfaVar);
+        } finally {
+            threadPoolExecutor.shutdown();
         }
     }
 }

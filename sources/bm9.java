@@ -1,91 +1,75 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class bm9 {
-    public static ArrayList d;
-    public final int a;
-    public final String b;
-    public final List c;
+public abstract class bm9 extends FrameLayout {
+    public ql0 a;
+    public final xe1 b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
 
-    public bm9(int i, String str, String... strArr) {
-        this.a = i;
-        this.b = str;
-        this.c = Arrays.asList(strArr);
+    public bm9(Context context) {
+        super(context);
+        xe1 xe1Var = new xe1();
+        xe1Var.b = Long.MIN_VALUE;
+        xe1Var.a = -1;
+        this.b = xe1Var;
     }
 
-    public static ArrayList a(String str) {
-        String trim = str == null ? "" : str.trim();
-        if (trim.startsWith("/")) {
-            trim = trim.substring(1);
+    public final void c(ql0 ql0Var) {
+        this.b.a(ql0Var, new am9(this, (byte) 0));
+    }
+
+    public int d() {
+        return 0;
+    }
+
+    public void e(int i) {
+        int i2;
+        int d = l6f.d(this.a);
+        int i3 = 0;
+        int d2 = (i > 0 || d > 0) ? d() : 0;
+        ql0 ql0Var = this.a;
+        if (ql0Var == null || !ql0Var.n) {
+            i2 = this.e;
+        } else {
+            i2 = ql0Var.l <= 0 ? 0 : ul.M(((r3 - 1) << 4) + 10);
         }
-        String lowerCase = trim.toLowerCase();
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = d;
-        if (arrayList2 == null) {
-            ArrayList arrayList3 = new ArrayList();
-            d = arrayList3;
-            arrayList3.add(new bm9(R.drawable.iv_h1, ag6.M0(2131754015, null), "#", "/h1", "/header", "/title", "/heading"));
-            d.add(new bm9(R.drawable.iv_h2, ag6.M0(2131754014, null), "##", "/h2"));
-            d.add(new bm9(R.drawable.iv_h3, ag6.M0(2131754013, null), "###", "/h3"));
-            d.add(new bm9(R.drawable.iv_h4, ag6.M0(2131754012, null), "####", "/h4"));
-            d.add(new bm9(R.drawable.iv_h5, ag6.M0(2131754011, null), "#####", "/h5"));
-            d.add(new bm9(R.drawable.iv_h6, ag6.M0(2131754010, null), "######", "/h6"));
-            d.add(new bm9(R.drawable.iv_quote, ag6.M0(2131753981, null), "|", "/quote"));
-            d.add(new bm9(R.drawable.iv_pullquote, ag6.M0(2131753982, null), "/pullquote"));
-            d.add(new bm9(R.drawable.iv_code, ag6.M0(2131754040, null), "```", "/code", "/pre", "/preformatted"));
-            d.add(new bm9(R.drawable.iv_footer, ag6.M0(2131754017, null), "/footer"));
-            d.add(new bm9(R.drawable.iv_list, ag6.M0(2131754036, null), "-", "/list"));
-            d.add(new bm9(R.drawable.iv_ordered_list, ag6.M0(2131754033, null), "1."));
-            d.add(new bm9(R.drawable.iv_todo, ag6.M0(2131753989, null), "[]", "/todo", "/checklist"));
-            d.add(new bm9(R.drawable.iv_details, ag6.M0(2131754031, null), ">", "/toggle", "/details"));
-            d.add(new bm9(R.drawable.iv_button, ag6.M0(2131745682, null), "/button"));
-            d.add(new bm9(R.drawable.iv_table, ag6.M0(2131754032, null), "/table"));
-            d.add(new bm9(R.drawable.iv_math, ag6.M0(2131754034, null), "/math", "/latex", "/expression"));
-            d.add(new bm9(R.drawable.iv_divider, ag6.M0(2131754038, null), "---"));
-            d.add(new bm9(R.drawable.iv_media, ag6.M0(2131754037, null), "/image", "/pic", "/picture", "/photo", "/img", "/media"));
-            d.add(new bm9(R.drawable.iv_media, ag6.M0(2131754030, null), "/video", "/vid", "/media"));
-            d.add(new bm9(R.drawable.iv_audio, ag6.M0(2131754039, null), "/audio", "/music", "/media"));
-            d.add(new bm9(R.drawable.iv_location, ag6.M0(2131754035, null), "/map", "/location", "/venue"));
-            arrayList2 = d;
-        }
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            bm9 bm9Var = (bm9) obj;
-            if (!lowerCase.isEmpty()) {
-                String[] split = bm9Var.b.toLowerCase().split(" ");
-                int length = split.length;
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= length) {
-                        Iterator it = bm9Var.c.iterator();
-                        while (it.hasNext()) {
-                            String lowerCase2 = ((String) it.next()).toLowerCase();
-                            if (lowerCase2.startsWith("/")) {
-                                lowerCase2 = lowerCase2.substring(1);
-                            }
-                            if (lowerCase2.startsWith(lowerCase)) {
-                            }
-                        }
-                    } else {
-                        if (split[i2].startsWith(lowerCase)) {
-                            break;
-                        }
-                        i2++;
-                    }
-                }
+        ql0 ql0Var2 = this.a;
+        if (ql0Var2 == null || !ql0Var2.o) {
+            i3 = this.h;
+        } else {
+            if (ql0Var2.m > 0) {
+                i3 = ul.M(((r4 - 1) << 4) + 10);
             }
-            arrayList.add(bm9Var);
         }
-        return arrayList;
+        int i4 = i + d2;
+        int i5 = d + d2;
+        int i6 = this.d;
+        int i7 = this.f;
+        if (fg6.a0) {
+            setPadding(i6 + i5, i2, i7 + i4, i3);
+        } else {
+            setPadding(i6 + i4, i2, i7 + i5, i3);
+        }
+    }
+
+    public final void f(int i, int i2, int i3, int i4) {
+        this.d = i;
+        this.e = i2;
+        this.f = i3;
+        this.h = i4;
+        int i5 = this.c;
+        if (fg6.a0) {
+            setPadding(i, i2, i3 + i5, i4);
+        } else {
+            setPadding(i + i5, i2, i3, i4);
+        }
     }
 }

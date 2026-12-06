@@ -1,69 +1,38 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class wa5 extends x89 {
-    public final /* synthetic */ nd5 r;
+public final class wa5 extends oe9 {
+    public final /* synthetic */ td5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wa5(nd5 nd5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.r = nd5Var;
+    public wa5(td5 td5Var) {
+        this.a = td5Var;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName(Button.class.getName());
-        nd5 nd5Var = this.r;
-        byte b = nd5Var.v3;
-        accessibilityNodeInfo.setEnabled(b == 0 || b == 1);
-        if (nd5Var.v3 == 1) {
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ag6.M0(2131742886, null)));
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        nd5 nd5Var = this.r;
-        aa5 aa5Var = nd5Var.m4;
-        ArrayList arrayList = nd5Var.O3;
-        if (motionEvent.getAction() == 0 && nd5Var.v3 == 0 && nd5Var.P2 != null) {
-            pl.f3(aa5Var, 300L);
-            nd5Var.G3 = true;
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (nd5Var.G3) {
-                pl.r(aa5Var);
-                nd5Var.G3 = false;
-            } else if (nd5Var.H3) {
-                pl.r(nd5Var.l4);
-                nd5Var.C1(0, true);
-                if (VoIPService.getSharedInstance() != null) {
-                    VoIPService.getSharedInstance().setMicMute(true, true, false);
-                    try {
-                        nd5Var.r1.performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
-                }
-                arrayList.clear();
-                arrayList.addAll(nd5Var.N3);
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ((ne5) arrayList.get(i)).j(true);
-                }
-                nd5Var.H3 = false;
-                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                super.onTouchEvent(obtain);
-                obtain.recycle();
-                return true;
+    @Override // oe9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, bf9 bf9Var) {
+        int S = RecyclerView.S(view);
+        if (S >= 0) {
+            rect.setEmpty();
+            od5 od5Var = this.a.E1;
+            int i = od5Var.H;
+            if (S < i || S >= od5Var.I) {
+                return;
+            }
+            int i2 = S - i;
+            int i3 = td5.q5 ? 6 : 2;
+            int i4 = i2 % i3;
+            if (i4 == 0) {
+                rect.right = ul.M(2.0f);
+            } else if (i4 == i3 - 1) {
+                rect.left = ul.M(2.0f);
+            } else {
+                rect.left = ul.M(1.0f);
             }
         }
-        return super.onTouchEvent(motionEvent);
     }
 }

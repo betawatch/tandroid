@@ -1,33 +1,40 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class q3f {
-    public static ArrayList a(byte[] bArr) {
-        ArrayList arrayList = new ArrayList(3);
-        arrayList.add(bArr);
-        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(((((bArr[11] & 255) << 8) | (bArr[10] & 255)) * 1000000000) / 48000).array());
-        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(80000000L).array());
-        return arrayList;
+public final class q3f extends ffe {
+    private static final q3f zzb;
+    private int zzd;
+    private int zze;
+
+    static {
+        q3f q3fVar = new q3f();
+        zzb = q3fVar;
+        ffe.k(q3f.class, q3fVar);
     }
 
-    public static long b(byte b, byte b2) {
-        int i;
-        int i2 = b & 255;
-        int i3 = b & 3;
-        if (i3 != 0) {
-            i = 2;
-            if (i3 != 1 && i3 != 2) {
-                i = b2 & 63;
-            }
-        } else {
-            i = 1;
+    public static q3f n() {
+        return zzb;
+    }
+
+    @Override // ffe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        int i4 = i2 >> 3;
-        return i * (i4 >= 16 ? 2500 << r5 : i4 >= 12 ? 10000 << (i4 & 1) : (i4 & 3) == 3 ? 60000 : 10000 << r5);
+        if (i2 == 2) {
+            return new xne(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", b4e.i});
+        }
+        if (i2 == 3) {
+            return new q3f();
+        }
+        if (i2 == 4) {
+            return new h2e(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

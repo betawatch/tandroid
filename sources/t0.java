@@ -8,46 +8,46 @@ import android.graphics.RectF;
 import android.text.style.ReplacementSpan;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public final class t0 extends ReplacementSpan {
     public static final /* synthetic */ int d = 0;
     public final /* synthetic */ byte a = 0;
     public final Paint b = new Paint(1);
-    public final asb c;
+    public final hsb c;
 
     public t0() {
-        asb asbVar = new asb("x50", 13.0f, pl.p1("fonts/num.otf"));
-        this.c = asbVar;
-        asbVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        hsb hsbVar = new hsb("x50", 13.0f, ul.p1("fonts/num.otf"));
+        this.c = hsbVar;
+        hsbVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
     @Override // android.text.style.ReplacementSpan
     public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
         byte b = this.a;
         Paint paint2 = this.b;
-        asb asbVar = this.c;
+        hsb hsbVar = this.c;
         switch (b) {
             case 0:
                 float f2 = (i3 + i5) / 2.0f;
-                RectF rectF = pl.P;
-                rectF.set(f, f2 - pl.M(7.66f), asbVar.c + f + pl.M(6.66f), pl.M(7.66f) + f2);
-                canvas.saveLayerAlpha(rectF, rt7.d4, 31);
+                RectF rectF = ul.P;
+                rectF.set(f, f2 - ul.M(7.66f), hsbVar.c + f + ul.M(6.66f), ul.M(7.66f) + f2);
+                canvas.saveLayerAlpha(rectF, yt7.d4, 31);
                 paint2.setColor(paint.getColor());
-                canvas.drawRoundRect(rectF, pl.M(5.0f), pl.M(5.0f), paint2);
-                this.c.c(f + pl.M(3.33f), f2, 1.0f, -1, canvas);
+                canvas.drawRoundRect(rectF, ul.M(5.0f), ul.M(5.0f), paint2);
+                this.c.c(f + ul.M(3.33f), f2, 1.0f, -1, canvas);
                 canvas.restore();
                 break;
             default:
-                float O = pl.O(14.66f);
+                float O = ul.O(14.66f);
                 float f3 = (i3 + i5) / 2.0f;
-                RectF rectF2 = pl.P;
+                RectF rectF2 = ul.P;
                 float f4 = O / 2.0f;
-                rectF2.set(f, f3 - f4, ((int) (asbVar.c + pl.M(10.0f))) + f, f4 + f3);
-                int i6 = lvb.z6;
-                paint2.setColor(lvb.p1(0.15f, lvb.w0(null, i6, false)));
-                canvas.drawRoundRect(rectF2, pl.M(4.0f), pl.M(4.0f), paint2);
-                this.c.c(f + pl.M(5.0f), f3, Utilities.i((paint.getAlpha() << 1) / 255.0f, 1.0f, 0.0f), lvb.w0(null, i6, false), canvas);
+                rectF2.set(f, f3 - f4, ((int) (hsbVar.c + ul.M(10.0f))) + f, f4 + f3);
+                int i6 = svb.z6;
+                paint2.setColor(svb.r1(0.15f, svb.x0(null, i6, false)));
+                canvas.drawRoundRect(rectF2, ul.M(4.0f), ul.M(4.0f), paint2);
+                this.c.c(f + ul.M(5.0f), f3, Utilities.i((paint.getAlpha() << 1) / 255.0f, 1.0f, 0.0f), svb.x0(null, i6, false), canvas);
                 break;
         }
     }
@@ -59,17 +59,17 @@ public final class t0 extends ReplacementSpan {
         switch (this.a) {
             case 0:
                 f = this.c.c;
-                M = pl.M(6.66f);
+                M = ul.M(6.66f);
                 break;
             default:
                 f = this.c.c;
-                M = pl.M(10.0f);
+                M = ul.M(10.0f);
                 break;
         }
         return (int) (f + M);
     }
 
     public t0(int i) {
-        this.c = new asb(ag6.G(i, "BusinessRepliesMore", new Object[0]), 9.33f, pl.o());
+        this.c = new hsb(fg6.G(i, "BusinessRepliesMore", new Object[0]), 9.33f, ul.o());
     }
 }

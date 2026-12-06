@@ -1,91 +1,30 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.Components.EditTextBoldCursor;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jf implements TextView.OnEditorActionListener {
+public final /* synthetic */ class jf implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ qd[] c;
-    public final /* synthetic */ View d;
-    public final /* synthetic */ EditTextBoldCursor e;
-    public final /* synthetic */ Object f;
+    public final /* synthetic */ xj7 b;
 
-    public /* synthetic */ jf(EditTextBoldCursor editTextBoldCursor, int i, Object obj, qd[] qdVarArr, View view, byte b) {
+    public /* synthetic */ jf(xj7 xj7Var, byte b) {
         this.a = b;
-        this.e = editTextBoldCursor;
-        this.b = i;
-        this.f = obj;
-        this.c = qdVarArr;
-        this.d = view;
+        this.b = xj7Var;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        View view = this.d;
-        qd[] qdVarArr = this.c;
-        Object obj = this.f;
-        int i2 = this.b;
-        EditTextBoldCursor editTextBoldCursor = this.e;
+        xj7 xj7Var = this.b;
         switch (b) {
             case 0:
-                qj qjVar = (qj) editTextBoldCursor;
-                yj7 yj7Var = (yj7) obj;
-                if (i == 6) {
-                    String obj2 = qjVar.getText().toString();
-                    if (obj2.length() > i2) {
-                        pl.B3(qjVar);
-                    } else {
-                        yj7Var.a(obj2);
-                        qd qdVar = qdVarArr[0];
-                        if (qdVar != null) {
-                            qdVar.dismiss();
-                        }
-                        if (view != null) {
-                            view.requestFocus();
-                        }
-                    }
-                    break;
-                }
+                xj7Var.i(false);
+                break;
+            case 1:
+                xj7Var.i(false);
                 break;
             default:
-                j51 j51Var = (j51) editTextBoldCursor;
-                TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) obj;
-                if (i == 6) {
-                    String obj3 = j51Var.getText().toString();
-                    if (obj3.length() > 32) {
-                        pl.B3(j51Var);
-                    } else {
-                        q51 d = q51.d(i2);
-                        TL_account.TL_businessChatLink c = d.c(tL_businessChatLink.link);
-                        if (c != null) {
-                            TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink = new TL_account.TL_inputBusinessChatLink();
-                            tL_inputBusinessChatLink.message = c.message;
-                            tL_inputBusinessChatLink.entities = c.entities;
-                            tL_inputBusinessChatLink.title = obj3;
-                            d.b(c, tL_inputBusinessChatLink, null);
-                        }
-                        qd qdVar2 = qdVarArr[0];
-                        if (qdVar2 != null) {
-                            qdVar2.dismiss();
-                        }
-                        if (qdVarArr[0] == m51.e) {
-                            m51.e = null;
-                        }
-                        if (view != null) {
-                            view.requestFocus();
-                        }
-                    }
-                    break;
-                }
+                xj7Var.i(true);
                 break;
         }
-        return false;
     }
 }

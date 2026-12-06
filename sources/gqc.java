@@ -1,42 +1,61 @@
 // default package
 
-import android.content.Context;
+import android.animation.ValueAnimator;
 import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class gqc extends h96 {
-    public final /* synthetic */ eh2 r;
+public final /* synthetic */ class gqc implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tqc b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gqc(eh2 eh2Var, Context context) {
-        super(context);
-        this.r = eh2Var;
+    public /* synthetic */ gqc(tqc tqcVar, byte b) {
+        this.a = b;
+        this.b = tqcVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
-    
-        if ((pl.M(21.0f) + r6.getRight()) > ((lqc) r5.r.J).getMeasuredWidth()) goto L12;
-     */
-    @Override // h96, qe9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(View view, pe9 pe9Var) {
-        int j = j(o(), view);
-        if (j > 0 || (j == 0 && view.getLeft() - pl.M(21.0f) < 0)) {
-            j += pl.M(60.0f);
-        } else {
-            if (j >= 0) {
-                if (j == 0) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        tqc tqcVar = this.b;
+        switch (b) {
+            case 0:
+                tqcVar.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View[] viewArr = tqcVar.e;
+                View view = viewArr[1];
+                if (view != null) {
+                    if (tqcVar.E) {
+                        tqcVar.F(view, (1.0f - floatValue) * viewArr[0].getMeasuredWidth());
+                        tqcVar.F(viewArr[0], (-r0.getMeasuredWidth()) * floatValue);
+                    } else {
+                        tqcVar.F(view, (1.0f - floatValue) * (-viewArr[0].getMeasuredWidth()));
+                        tqcVar.F(viewArr[0], r0.getMeasuredWidth() * floatValue);
+                    }
+                    tqcVar.c = floatValue;
+                    tqcVar.x(true);
+                    iqc iqcVar = tqcVar.N;
+                    if (iqcVar != null) {
+                        iqcVar.w.invalidate();
+                        tqcVar.N.w.m1();
+                        tqcVar.N.invalidate();
+                        break;
+                    }
                 }
-            }
-            j -= pl.M(60.0f);
-        }
-        int k = k(p(), view);
-        int max = Math.max(rt7.J2, m((int) Math.sqrt((k * k) + (j * j))));
-        if (max > 0) {
-            pe9Var.b(-j, -k, max, this.j);
+                break;
+            case 1:
+                tqcVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            case 2:
+                tqcVar.O.onAnimationUpdate(valueAnimator);
+                tqcVar.N.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tqcVar.N.w.m1();
+                tqcVar.N.invalidate();
+                break;
+            default:
+                tqcVar.getClass();
+                tqcVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
         }
     }
 }

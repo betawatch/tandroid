@@ -1,17 +1,6 @@
 // default package
 
-import android.os.Looper;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class wod {
-    public static final ui6 c = new ui6("MediaRouterOPTListener", null);
-    public final yqd a;
-    public final qf9 b;
-
-    public wod(yqd yqdVar) {
-        n4f.h(yqdVar);
-        this.a = yqdVar;
-        this.b = new qf9(Looper.getMainLooper(), (byte) 3);
-    }
+public final class wod extends hcd implements jp5 {
 }

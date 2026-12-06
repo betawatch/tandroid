@@ -9,6 +9,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapShader;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.RuntimeShader;
 import android.graphics.Shader;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
@@ -24,10 +25,13 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class t4 {
+    public static String a;
+
     public static Paint a(Bitmap bitmap) {
         Shader.TileMode tileMode = Shader.TileMode.CLAMP;
         BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
@@ -40,11 +44,31 @@ public abstract class t4 {
         return paint;
     }
 
-    public static void b(Canvas canvas, p9c p9cVar, int i, Paint paint) {
-        canvas.drawVertices(Canvas.VertexMode.TRIANGLES, i << 3, (float[]) p9cVar.c, 0, (float[]) p9cVar.d, 0, (int[]) p9cVar.f, 0, (short[]) p9cVar.e, 0, i * 6, paint);
+    public static Paint b(float f, float f2, int i, int i2) {
+        try {
+            if (a == null) {
+                a = ul.x2(null, R.raw.gift_bubble);
+            }
+            fc.c();
+            RuntimeShader e = fc.e(a);
+            e.setFloatUniform("radius", f);
+            e.setFloatUniform("glow", f2);
+            e.setColorUniform("centerColor", i);
+            e.setColorUniform("edgeColor", i2);
+            Paint paint = new Paint(1);
+            paint.setShader(e);
+            return paint;
+        } catch (Exception e2) {
+            if4.g(e2, true);
+            return null;
+        }
     }
 
-    public static ArrayList c(Context context) {
+    public static void c(Canvas canvas, v9c v9cVar, int i, Paint paint) {
+        canvas.drawVertices(Canvas.VertexMode.TRIANGLES, i << 3, (float[]) v9cVar.c, 0, (float[]) v9cVar.d, 0, (int[]) v9cVar.f, 0, (short[]) v9cVar.e, 0, i * 6, paint);
+    }
+
+    public static ArrayList d(Context context) {
         List<ActivityManager.RunningAppProcessInfo> list;
         context.getClass();
         int i = context.getApplicationInfo().uid;
@@ -52,7 +76,7 @@ public abstract class t4 {
         Object systemService = context.getSystemService("activity");
         ActivityManager activityManager = systemService instanceof ActivityManager ? (ActivityManager) systemService : null;
         if (activityManager == null || (list = activityManager.getRunningAppProcesses()) == null) {
-            list = b54.a;
+            list = f54.a;
         }
         ArrayList arrayList = new ArrayList();
         for (Object obj : list) {
@@ -71,7 +95,7 @@ public abstract class t4 {
                 arrayList2.add(obj2);
             }
         }
-        ArrayList arrayList3 = new ArrayList(ln2.c(arrayList2, 10));
+        ArrayList arrayList3 = new ArrayList(pn2.c(arrayList2, 10));
         int size2 = arrayList2.size();
         while (i2 < size2) {
             Object obj3 = arrayList2.get(i2);
@@ -79,109 +103,109 @@ public abstract class t4 {
             ActivityManager.RunningAppProcessInfo runningAppProcessInfo = (ActivityManager.RunningAppProcessInfo) obj3;
             String str2 = runningAppProcessInfo.processName;
             str2.getClass();
-            arrayList3.add(new dv8(runningAppProcessInfo.pid, runningAppProcessInfo.importance, str2, yv5.a(runningAppProcessInfo.processName, str)));
+            arrayList3.add(new iv8(runningAppProcessInfo.pid, runningAppProcessInfo.importance, str2, dw5.a(runningAppProcessInfo.processName, str)));
         }
         return arrayList3;
     }
 
-    public static r00 d(AudioManager audioManager, o00 o00Var, rs5 rs5Var, List list) {
-        List<AudioProfile> directProfilesForAttributes = audioManager.getDirectProfilesForAttributes(o00Var.b());
+    public static w00 e(AudioManager audioManager, t00 t00Var, ys5 ys5Var, List list) {
+        List<AudioProfile> directProfilesForAttributes = audioManager.getDirectProfilesForAttributes(t00Var.b());
         HashMap hashMap = new HashMap();
-        hashMap.put(2, new HashSet(kye.a(12)));
+        hashMap.put(2, new HashSet(oye.a(12)));
         for (int i = 0; i < directProfilesForAttributes.size(); i++) {
             AudioProfile audioProfile = directProfilesForAttributes.get(i);
             if (audioProfile.getEncapsulationType() != 1) {
                 int format = audioProfile.getFormat();
-                if (wjc.N(format) || r00.h.containsKey(Integer.valueOf(format))) {
+                if (dkc.N(format) || w00.h.containsKey(Integer.valueOf(format))) {
                     if (hashMap.containsKey(Integer.valueOf(format))) {
                         Set set = (Set) hashMap.get(Integer.valueOf(format));
                         set.getClass();
-                        set.addAll(kye.a(audioProfile.getChannelMasks()));
+                        set.addAll(oye.a(audioProfile.getChannelMasks()));
                     } else {
-                        hashMap.put(Integer.valueOf(format), new HashSet(kye.a(audioProfile.getChannelMasks())));
+                        hashMap.put(Integer.valueOf(format), new HashSet(oye.a(audioProfile.getChannelMasks())));
                     }
                 }
             }
         }
-        os5 p = rs5.p();
+        vs5 p = ys5.p();
         for (Map.Entry entry : hashMap.entrySet()) {
-            p.c(new q00(((Integer) entry.getKey()).intValue(), (Set) entry.getValue()));
+            p.c(new v00(((Integer) entry.getKey()).intValue(), (Set) entry.getValue()));
         }
-        return new r00(p.f(), rs5Var, list);
+        return new w00(p.f(), ys5Var, list);
     }
 
-    public static AudioDeviceInfo e(AudioManager audioManager, o00 o00Var) {
+    public static AudioDeviceInfo f(AudioManager audioManager, t00 t00Var) {
         audioManager.getClass();
-        List<AudioDeviceInfo> audioDevicesForAttributes = audioManager.getAudioDevicesForAttributes(o00Var.b());
+        List<AudioDeviceInfo> audioDevicesForAttributes = audioManager.getAudioDevicesForAttributes(t00Var.b());
         if (audioDevicesForAttributes.isEmpty()) {
             return null;
         }
         return audioDevicesForAttributes.get(0);
     }
 
-    public static dv8 f(Context context) {
+    public static iv8 g(Context context) {
         Object obj;
         String j;
         context.getClass();
         int myPid = Process.myPid();
-        ArrayList c = c(context);
-        int size = c.size();
+        ArrayList d = d(context);
+        int size = d.size();
         int i = 0;
         while (true) {
             if (i >= size) {
                 obj = null;
                 break;
             }
-            obj = c.get(i);
+            obj = d.get(i);
             i++;
-            if (((dv8) obj).b == myPid) {
+            if (((iv8) obj).b == myPid) {
                 break;
             }
         }
-        dv8 dv8Var = (dv8) obj;
-        if (dv8Var != null) {
-            return dv8Var;
+        iv8 iv8Var = (iv8) obj;
+        if (iv8Var != null) {
+            return iv8Var;
         }
         int i2 = Build.VERSION.SDK_INT;
         if (i2 > 33) {
             j = Process.myProcessName();
             j.getClass();
-        } else if ((i2 < 28 || (j = Application.getProcessName()) == null) && (j = to.j()) == null) {
+        } else if ((i2 < 28 || (j = Application.getProcessName()) == null) && (j = yo.j()) == null) {
             j = "";
         }
-        return new dv8(myPid, 0, j, false);
+        return new iv8(myPid, 0, j, false);
     }
 
-    public static Object g(Bundle bundle) {
+    public static Object h(Bundle bundle) {
         return bundle.getParcelable("RESULT_DATA", Intent.class);
     }
 
-    public static String h(AccessibilityNodeInfo accessibilityNodeInfo) {
+    public static String i(AccessibilityNodeInfo accessibilityNodeInfo) {
         return accessibilityNodeInfo.getUniqueId();
     }
 
-    public static boolean i(AccessibilityNodeInfo accessibilityNodeInfo) {
+    public static boolean j(AccessibilityNodeInfo accessibilityNodeInfo) {
         return accessibilityNodeInfo.isTextSelectable();
     }
 
-    public static hp j(xrc xrcVar, prc prcVar) {
-        OnBackInvokedDispatcher findOnBackInvokedDispatcher = xrcVar.findOnBackInvokedDispatcher();
+    public static mp k(fsc fscVar, xrc xrcVar) {
+        OnBackInvokedDispatcher findOnBackInvokedDispatcher = fscVar.findOnBackInvokedDispatcher();
         if (findOnBackInvokedDispatcher == null) {
             return null;
         }
-        hp hpVar = new hp(prcVar, (byte) 6);
-        findOnBackInvokedDispatcher.registerOnBackInvokedCallback(0, hpVar);
-        return hpVar;
+        mp mpVar = new mp(xrcVar, (byte) 6);
+        findOnBackInvokedDispatcher.registerOnBackInvokedCallback(0, mpVar);
+        return mpVar;
     }
 
-    public static void k(ShortcutInfo.Builder builder) {
+    public static void l(ShortcutInfo.Builder builder) {
         builder.setExcludedFromSurfaces(0);
     }
 
-    public static void l(xrc xrcVar, hp hpVar) {
-        OnBackInvokedDispatcher findOnBackInvokedDispatcher = xrcVar.findOnBackInvokedDispatcher();
+    public static void m(fsc fscVar, mp mpVar) {
+        OnBackInvokedDispatcher findOnBackInvokedDispatcher = fscVar.findOnBackInvokedDispatcher();
         if (findOnBackInvokedDispatcher != null) {
-            findOnBackInvokedDispatcher.unregisterOnBackInvokedCallback(hpVar);
+            findOnBackInvokedDispatcher.unregisterOnBackInvokedCallback(mpVar);
         }
     }
 }

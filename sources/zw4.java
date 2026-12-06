@@ -1,44 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class zw4 extends View {
-    public int a;
-    public final /* synthetic */ cx4 b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class zw4 extends gx4 {
+    public final /* synthetic */ hx4 y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zw4(cx4 cx4Var, Context context) {
-        super(context);
-        this.b = cx4Var;
+    public zw4(hx4 hx4Var) {
+        super(hx4Var);
+        this.y = hx4Var;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        cx4 cx4Var = this.b;
-        yr0 yr0Var = cx4Var.e;
-        ArrayList arrayList = cx4Var.c0;
-        int size = View.MeasureSpec.getSize(i);
-        int i4 = this.a;
-        if (i4 != -1) {
-            setMeasuredDimension(size, i4);
-            return;
+    @Override // gx4
+    public final void F(boolean z) {
+        hx4 hx4Var = this.y;
+        t7 t7Var = hx4Var.H;
+        if (t7Var != null) {
+            t7Var.setShowSearchProgress(z);
         }
-        if (cx4Var.f0 == cx4.m0) {
-            i3 = arrayList.size();
+        hx4Var.s.e(z, true);
+    }
+
+    @Override // ie9
+    public final void f() {
+        super.f();
+        boolean isEmpty = TextUtils.isEmpty(this.f);
+        pab pabVar = this.y.s;
+        if (isEmpty) {
+            pabVar.setStickerType(11);
+            pabVar.d.setText(fg6.M0(2131745433, null));
         } else {
-            List list = cx4Var.g0;
-            if (list != null) {
-                i3 = (cx4Var.e0 ? arrayList.size() : 0) + list.size() + (cx4Var.d0 ? 1 : 0);
-            } else {
-                i3 = 0;
-            }
+            pabVar.setStickerType(1);
+            pabVar.d.setText(fg6.a0(null, null, 2131747845, this.f));
         }
-        setMeasuredDimension(size, Math.max(0, (pl.q.y - pl.M(62.0f)) - (((int) (((int) (size / yr0Var.J)) * cx4Var.P)) * ((int) Math.ceil(i3 / yr0Var.J)))));
     }
 }

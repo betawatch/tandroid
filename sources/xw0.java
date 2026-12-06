@@ -1,40 +1,45 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class xw0 implements fkc {
+public final /* synthetic */ class xw0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vx0 b;
+    public final /* synthetic */ ay0 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ xw0(vx0 vx0Var, byte b) {
+    public /* synthetic */ xw0(ay0 ay0Var, int i, int i2, byte b) {
         this.a = b;
-        this.b = vx0Var;
+        this.b = ay0Var;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // fkc
-    public final void a(Object obj) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        vx0 vx0Var = this.b;
+        int i = this.d;
+        int i2 = this.c;
+        ay0 ay0Var = this.b;
         switch (b) {
             case 0:
-                Boolean bool = (Boolean) obj;
-                nx0 nx0Var = vx0Var.E;
-                if (nx0Var != null) {
-                    if (!bool.booleanValue()) {
-                        nx0Var.Q = System.currentTimeMillis();
-                        nx0Var.v("secondary_button_pressed", null);
-                        break;
-                    } else {
-                        nx0Var.Q = System.currentTimeMillis();
-                        nx0Var.v("main_button_pressed", null);
-                        break;
-                    }
+                Paint paint = ay0Var.R;
+                paint.setColor(qo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
+                ay0Var.F();
+                ay0Var.f.invalidate();
+                uw uwVar = ay0Var.Z0;
+                if (uwVar != null) {
+                    uwVar.b(ul.B(paint.getColor()) <= 0.721f, false);
+                    ay0Var.Z0.setBackgroundColor(paint.getColor());
                 }
+                ay0Var.K();
                 break;
             default:
-                pl.e3(new x30(vx0Var, (TLRPC.UserFull) obj, (byte) 20));
+                ay0Var.T = qo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                ay0Var.i();
                 break;
         }
     }

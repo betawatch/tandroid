@@ -1,76 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.TextView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public class om extends TextView {
-    public int a;
-    public PorterDuffColorFilter b;
-    public lm c;
+public final class om extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ um b;
 
-    public om(Context context) {
-        super(context);
-        this.a = 0;
+    public /* synthetic */ om(um umVar, byte b) {
+        this.a = b;
+        this.b = umVar;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c = pm.update(this.a, this, this.c, getLayout());
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        pm.release(this, this.c);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        float height = ((getGravity() & 16) == 0 || getLayout() == null) ? 0.0f : ((((getHeight() - getPaddingTop()) - getPaddingBottom()) - getLayout().getHeight()) / 2.0f) + getPaddingTop();
-        float paddingRight = ag6.a0 ? getPaddingRight() : getPaddingLeft();
-        if (height == 0.0f && paddingRight == 0.0f) {
-            canvas2 = canvas;
-        } else {
-            canvas.save();
-            canvas2 = canvas;
-            canvas2.translate(paddingRight, height);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        Runnable runnable;
+        Runnable runnable2;
+        byte b = this.a;
+        um umVar = this.b;
+        switch (b) {
+            case 0:
+                umVar.scaleAnimator = null;
+                um.lockPositionChanging = false;
+                break;
+            case 1:
+                umVar.scaleAnimator = null;
+                runnable = umVar.removedAction;
+                if (runnable != null) {
+                    runnable2 = umVar.removedAction;
+                    runnable2.run();
+                    umVar.removedAction = null;
+                    break;
+                }
+                break;
+            default:
+                umVar.moveAnimator = null;
+                break;
         }
-        pm.drawAnimatedEmojis(canvas2, getLayout(), this.c, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, this.b);
-        if (height == 0.0f && paddingRight == 0.0f) {
-            return;
-        }
-        canvas.restore();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.c = pm.update(this.a, this, this.c, getLayout());
-    }
-
-    public void setCacheType(int i) {
-        if (this.a == i) {
-            return;
-        }
-        this.a = i;
-        this.c = pm.update(i, this, this.c, getLayout());
-    }
-
-    public void setEmojiColor(int i) {
-        this.b = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
-    }
-
-    @Override // android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        this.c = pm.update(this.a, this, this.c, getLayout());
     }
 }

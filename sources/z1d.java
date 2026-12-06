@@ -1,131 +1,115 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.os.SystemClock;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
+import android.text.Editable;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 import java.util.ArrayList;
-import java.util.Random;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class z1d {
-    public static final int[] f = {-16106272, -16754689, -14779393, -13326081, -10235137, -6559233};
-    public final ArrayList a = new ArrayList();
-    public final Random b = new Random();
-    public final Paint c = new Paint(1);
-    private final Path d;
-    public long e;
+public final class z1d extends EditTextBoldCursor {
+    public final zm N1;
+    public final zm O1;
+    public float P1;
+    public float Q1;
+    public final /* synthetic */ d2d R1;
 
-    public z1d() {
-        Path path = new Path();
-        this.d = path;
-        path.moveTo(0.0f, -1.0f);
-        path.quadTo(0.12f, -0.12f, 1.0f, 0.0f);
-        path.quadTo(0.12f, 0.12f, 0.0f, 1.0f);
-        path.quadTo(-0.12f, 0.12f, -1.0f, 0.0f);
-        path.quadTo(-0.12f, -0.12f, 0.0f, -1.0f);
-        path.close();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z1d(d2d d2dVar, Context context) {
+        super(context);
+        this.R1 = d2dVar;
+        this.N1 = new zm(180L, this, n63.h);
+        this.O1 = new zm(320L, this, d2d.T);
+        this.P1 = 1.0f;
     }
 
-    public final y1d a(float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
-        ArrayList arrayList = this.a;
-        if (arrayList.isEmpty()) {
-            this.e = SystemClock.uptimeMillis();
+    @Override // org.telegram.ui.Components.EditTextBoldCursor
+    public final void n(Canvas canvas, GradientDrawable gradientDrawable) {
+        gradientDrawable.setCornerRadius(ul.O(1.5f));
+        int lineBaseline = getLayout().getLineBaseline(0);
+        Rect bounds = gradientDrawable.getBounds();
+        float f = lineBaseline;
+        int round = Math.round(((bounds.top - lineBaseline) * this.P1) + f);
+        int round2 = Math.round(((bounds.bottom - lineBaseline) * this.P1) + f);
+        int i = bounds.left;
+        int width = bounds.width();
+        if (this.Q1 > 0.0f) {
+            float f2 = i;
+            i = Math.round((((((((getWidth() + getScrollX()) - getCompoundPaddingLeft()) - getCompoundPaddingRight()) - getPaint().measureText("0")) - width) - f2) * this.Q1) + f2);
         }
-        y1d y1dVar = new y1d();
-        y1dVar.l = 1.0f;
-        y1dVar.a = f2;
-        y1dVar.b = f3;
-        double d = f4;
-        y1dVar.c = ((float) Math.cos(d)) * f5;
-        y1dVar.d = ((float) Math.sin(d)) * f5;
-        y1dVar.e = f6;
-        y1dVar.f = f7;
-        y1dVar.g = f8;
-        y1dVar.k = f[this.b.nextInt(6)];
-        y1dVar.h = e(0.0f, 90.0f);
-        y1dVar.i = e(-180.0f, 180.0f);
-        arrayList.add(y1dVar);
-        return y1dVar;
+        gradientDrawable.setBounds(i, round, width + i, round2);
+        gradientDrawable.draw(canvas);
     }
 
-    public final void b(float f2, float f3) {
-        float f4 = pl.p;
-        for (int i = 0; i < 28; i++) {
-            a(f2, f3, e(0.0f, 6.2831855f), e(60.0f, 300.0f) * f4, e(2.5f, 6.0f) * f4, e(0.5f, 0.9f), 3.0f);
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0082  */
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, jw3, android.widget.TextView, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        float lineLeft;
+        int size;
+        Editable text = getText();
+        int max = Math.max(TextUtils.indexOf((CharSequence) text, '.'), TextUtils.indexOf((CharSequence) text, ','));
+        int i = 0;
+        this.P1 = this.N1.e(false, (max < 0 || getSelectionStart() <= max) ? 1.0f : 0.6363636f);
+        this.Q1 = this.O1.d(length() == 0);
+        super.onDraw(canvas);
+        d2d d2dVar = this.R1;
+        if (d2dVar.J >= 1.0f) {
+            return;
         }
-    }
-
-    public final void c(Canvas canvas) {
-        long uptimeMillis = SystemClock.uptimeMillis();
-        float min = Math.min(0.033f, (uptimeMillis - this.e) / 1000.0f);
-        this.e = uptimeMillis;
-        ArrayList arrayList = this.a;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            y1d y1dVar = (y1d) arrayList.get(size);
-            float f2 = y1dVar.j + min;
-            y1dVar.j = f2;
-            if (f2 >= 0.0f) {
-                if (f2 >= y1dVar.f) {
-                    arrayList.remove(size);
-                } else {
-                    float exp = (float) Math.exp((-y1dVar.g) * min);
-                    float f3 = y1dVar.c * exp;
-                    y1dVar.c = f3;
-                    float f4 = y1dVar.d * exp;
-                    y1dVar.d = f4;
-                    y1dVar.a = (f3 * min) + y1dVar.a;
-                    y1dVar.b = (f4 * min) + y1dVar.b;
-                    y1dVar.h = (y1dVar.i * min) + y1dVar.h;
-                    float f5 = y1dVar.j / y1dVar.f;
-                    float i = zt2.i(f5, 0.35f, 0.65f, 1.0f, 0.0f);
-                    float min2 = (1.0f - ((3.0f - (i * 2.0f)) * (i * i))) * Math.min(1.0f, 8.0f * f5) * y1dVar.l;
-                    float B = wub.B(f5, 0.5f, 1.0f, y1dVar.e);
-                    int save = canvas.save();
-                    canvas.translate(y1dVar.a, y1dVar.b);
-                    canvas.rotate(y1dVar.h);
-                    canvas.scale(B, B);
-                    int i2 = y1dVar.k;
-                    Paint paint = this.c;
-                    paint.setColor(i2);
-                    paint.setAlpha(Math.round(20.4f * min2));
-                    canvas.drawCircle(0.0f, 0.0f, 1.4f, paint);
-                    paint.setAlpha(Math.round(min2 * 255.0f));
-                    canvas.drawPath(this.d, paint);
-                    canvas.restoreToCount(save);
-                }
+        TextPaint paint = getPaint();
+        float textSize = paint.getTextSize();
+        float compoundPaddingLeft = getCompoundPaddingLeft();
+        if (length() != 0) {
+            if (getLayout() != null) {
+                lineLeft = getLayout().getLineLeft(0);
             }
-        }
-    }
-
-    public final boolean d() {
-        return !this.a.isEmpty();
-    }
-
-    public final float e(float f2, float f3) {
-        return tg4.A(f3, f2, this.b.nextFloat(), f2);
-    }
-
-    public final void f() {
-        this.a.clear();
-        float f2 = pl.p;
-        for (int i = 0; i < 48; i++) {
-            int i2 = -1;
-            while (i2 <= 1) {
-                z1d z1dVar = this;
-                y1d a = z1dVar.a(0.0f, (this.e(-3.0f, 3.0f) * f2) + 0.0f, this.e(-0.6f, 0.6f) + (i2 < 0 ? 3.1415927f : 0.0f), this.e(150.0f, 310.0f) * f2, this.e(1.3f, 3.2f) * f2, this.e(0.65f, 1.05f), 1.8f);
-                a.k = -6562049;
-                a.l = z1dVar.e(0.3f, 1.0f);
-                a.j = (-i) * 0.006f;
-                i2 += 2;
-                this = z1dVar;
+            float f = compoundPaddingLeft;
+            int baseline = getBaseline();
+            ArrayList arrayList = d2dVar.M;
+            size = arrayList.size();
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                b2d b2dVar = (b2d) obj;
+                paint.setTextSize(b2dVar.b ? (28.0f * textSize) / 44.0f : textSize);
+                b2dVar.c.b(canvas, paint, b2dVar.a, f, baseline);
             }
+            paint.setTextSize(textSize);
+        }
+        lineLeft = getScrollX() + d2dVar.O;
+        compoundPaddingLeft += lineLeft;
+        float f2 = compoundPaddingLeft;
+        int baseline2 = getBaseline();
+        ArrayList arrayList2 = d2dVar.M;
+        size = arrayList2.size();
+        while (i < size) {
+        }
+        paint.setTextSize(textSize);
+    }
+
+    @Override // jw3, android.widget.TextView
+    public final void onSelectionChanged(int i, int i2) {
+        super.onSelectionChanged(i, i2);
+        if (i != i2) {
+            this.R1.b();
         }
     }
 
-    public final void g(float f2, float f3) {
-        float f4 = pl.p;
-        a(f2, f3, e(0.0f, 6.2831855f), e(0.0f, 28.0f) * f4, e(1.5f, 3.5f) * f4, e(0.35f, 0.6f), 2.0f);
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getActionMasked() == 0) {
+            this.R1.b();
+            this.O1.a(length() == 0);
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

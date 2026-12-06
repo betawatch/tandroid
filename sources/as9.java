@@ -1,111 +1,102 @@
 // default package
 
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Rect;
-import android.text.Layout;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class as9 implements wtb {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public final int c;
-    public final int d;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class as9 extends cr9 implements Drawable.Callback {
+    public final bic Z;
+    public final int a0;
+    public final int b0;
+    public final int c0;
+    public final int d0;
+    public esf e0;
+    public Bitmap f0;
 
-    public /* synthetic */ as9(Object obj, int i, int i2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = i;
-        this.d = i2;
+    public as9(gs9 gs9Var, Rect rect, int i, int i2, int i3) {
+        super(gs9Var, rect, i);
+        this.c0 = i2;
+        this.d0 = i3;
+        bic bicVar = new bic();
+        this.Z = bicVar;
+        bicVar.setCallback(this);
+        bicVar.n = fg6.M0(2131743428, null);
+        bicVar.o = fg6.M0(2131743429, null);
+        bicVar.p = fg6.M0(2131743423, null);
+        bicVar.j = new u79(gs9Var, (byte) 21);
+        int i4 = this.c;
+        this.a0 = i4;
+        this.b0 = bicVar.a(i4);
     }
 
-    @Override // wtb
-    public final Layout a() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return (Layout) obj;
-            case 1:
-                return (Layout) obj;
-            case 2:
-                return (Layout) obj;
-            default:
-                return ((wtb) obj).a();
+    @Override // cr9
+    public final int J() {
+        Rect rect = this.b;
+        return rect.top + this.b0 + rect.bottom;
+    }
+
+    @Override // cr9
+    public final boolean Z(MotionEvent motionEvent) {
+        View view = this.Y;
+        if (view != null) {
+            return this.Z.i.a(view, motionEvent);
+        }
+        return false;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        View view = this.Y;
+        if (view != null) {
+            view.invalidate();
         }
     }
 
-    @Override // wtb
-    public final Rect c() {
-        byte b = this.a;
-        return null;
+    public final float j0(xd2 xd2Var) {
+        int i;
+        if (xd2Var != null) {
+            gs9 gs9Var = this.a;
+            if (gs9Var.s || gs9Var.u) {
+                i = ul.W1(Math.max(0.0f, Math.min(1.0f, xd2Var.L1)), this.S, this.Q);
+                return i;
+            }
+        }
+        i = this.Q;
+        return i;
     }
 
-    @Override // wtb
-    public final CharSequence getPrefix() {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-                return null;
-            default:
-                return ((wtb) this.b).getPrefix();
+    public final float k0(xd2 xd2Var) {
+        if (xd2Var != null) {
+            gs9 gs9Var = this.a;
+            if (gs9Var.s || gs9Var.u) {
+                return ul.T1(this.R, this.P, Math.max(0.0f, Math.min(1.0f, xd2Var.L1)));
+            }
         }
+        return this.P;
     }
 
-    @Override // wtb
-    public final int getRow() {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return 0;
-            case 2:
-                return 1;
-            default:
-                return ((wtb) this.b).getRow();
-        }
+    @Override // cr9
+    public final void r(Canvas canvas) {
+        Rect rect = this.b;
+        int i = rect.left;
+        int i2 = rect.top;
+        int i3 = this.a0 + i;
+        int i4 = this.b0 + i2;
+        bic bicVar = this.Z;
+        bicVar.setBounds(i, i2, i3, i4);
+        bicVar.draw(canvas);
     }
 
-    @Override // wtb
-    public final CharSequence getText() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((Layout) obj).getText();
-            case 1:
-                return ((Layout) obj).getText();
-            case 2:
-                return ((Layout) obj).getText();
-            default:
-                return ((wtb) obj).getText();
-        }
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
     }
 
-    @Override // wtb
-    public final int getX() {
-        switch (this.a) {
-            case 0:
-                return this.c;
-            case 1:
-                return this.c;
-            case 2:
-                return this.c;
-            default:
-                return ((wtb) this.b).getX() + this.c;
-        }
-    }
-
-    @Override // wtb
-    public final int getY() {
-        switch (this.a) {
-            case 0:
-                return this.d;
-            case 1:
-                return this.d;
-            case 2:
-                return this.d;
-            default:
-                return ((wtb) this.b).getY() + this.d;
-        }
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

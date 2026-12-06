@@ -1,149 +1,163 @@
 // default package
 
-import android.graphics.Rect;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewConfiguration;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ArticleViewer$WindowView;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class nw implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o b;
+public final class nw extends View implements stb, vw {
+    public tw a;
+    public TL_iv.pageBlockTitle b;
+    public int c;
+    public int d;
+    public final gn5 e;
+    public final vx f;
 
-    public /* synthetic */ nw(o oVar, byte b) {
-        this.a = b;
-        this.b = oVar;
+    public nw(Activity activity, gn5 gn5Var, vx vxVar) {
+        super(activity);
+        this.e = gn5Var;
+        this.f = vxVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ArticleViewer$WindowView articleViewer$WindowView;
-        mtb mtbVar;
-        byte b = this.a;
-        byte b2 = 0;
-        o oVar = this.b;
-        switch (b) {
-            case 0:
-                if (oVar.L0 && (articleViewer$WindowView = oVar.g0) != null) {
-                    oVar.L0 = false;
-                    if (oVar.b != null) {
-                        try {
-                            articleViewer$WindowView.performHapticFeedback(0, 2);
-                        } catch (Exception unused) {
-                        }
-                        oVar.X(((atb) oVar.b.i).b);
-                        oVar.b = null;
-                        oVar.d = null;
-                        View view = oVar.f;
-                        if (view != null) {
-                            view.invalidate();
-                            break;
-                        }
-                    } else {
-                        View view2 = oVar.f;
-                        if (view2 != null && oVar.Q0.e0(view2)) {
-                            if (oVar.f.getTag() == null || oVar.f.getTag() != "bottomSheet" || (mtbVar = oVar.R0) == null) {
-                                oVar.Q0.k0();
-                            } else {
-                                mtbVar.k0();
-                            }
-                            if (oVar.Q0.w()) {
-                                try {
-                                    oVar.g0.performHapticFeedback(0, 2);
-                                    break;
-                                } catch (Exception unused2) {
-                                    return;
-                                }
-                            }
-                        } else if (oVar.d != null && oVar.f != null) {
-                            try {
-                                oVar.g0.performHapticFeedback(0, 2);
-                            } catch (Exception unused3) {
-                            }
-                            int[] iArr = new int[2];
-                            oVar.f.getLocationInWindow(iArr);
-                            byte b3 = 1;
-                            int M = (iArr[1] + oVar.e) - pl.M(54.0f);
-                            if (M < 0) {
-                                M = 0;
-                            }
-                            oVar.f.invalidate();
-                            oVar.h = true;
-                            View view3 = oVar.f;
-                            n8 n8Var = oVar.I;
-                            if (n8Var == null || !n8Var.isShowing()) {
-                                if (oVar.C0 == null) {
-                                    oVar.E0 = new Rect();
-                                    ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(oVar.M, null);
-                                    oVar.C0 = actionBarPopupWindow$ActionBarPopupWindowLayout;
-                                    actionBarPopupWindow$ActionBarPopupWindowLayout.setPadding(pl.M(1.0f), pl.M(1.0f), pl.M(1.0f), pl.M(1.0f));
-                                    oVar.C0.setBackgroundDrawable(oVar.M.getResources().getDrawable(R.drawable.menu_copy));
-                                    oVar.C0.setAnimationEnabled(false);
-                                    oVar.C0.setOnTouchListener(new b7(oVar, (byte) 1));
-                                    oVar.C0.setDispatchKeyEventListener(new kt(oVar));
-                                    oVar.C0.setShownFromBottom(false);
-                                    TextView textView = new TextView(oVar.M);
-                                    oVar.D0 = textView;
-                                    int i = lvb.i6;
-                                    fg0 f0 = lvb.f0(lvb.w0(null, i, false), 2, -1);
-                                    fwb M2 = jwb.M(i);
-                                    textView.setBackground(f0);
-                                    jwb.j(textView, f0, null, M2, null);
-                                    oVar.D0.setGravity(16);
-                                    oVar.D0.setPadding(pl.M(20.0f), 0, pl.M(20.0f), 0);
-                                    oVar.D0.setTextSize(1, 15.0f);
-                                    oVar.D0.setTypeface(pl.o());
-                                    oVar.D0.setText(ag6.M0(2131751724, null).toUpperCase());
-                                    oVar.D0.setOnClickListener(new jt(oVar, (byte) 5));
-                                    oVar.C0.addView(oVar.D0, j0f.c(48.0f, -2));
-                                    n8 n8Var2 = new n8(oVar.C0, -2, -2);
-                                    oVar.I = n8Var2;
-                                    n8Var2.b = false;
-                                    n8Var2.setAnimationStyle(R.style.PopupContextAnimation);
-                                    oVar.I.setOutsideTouchable(true);
-                                    oVar.I.setClippingEnabled(true);
-                                    oVar.I.setInputMethodMode(2);
-                                    oVar.I.setSoftInputMode(0);
-                                    oVar.I.getContentView().setFocusableInTouchMode(true);
-                                    oVar.I.setOnDismissListener(new y6(oVar, b3));
-                                }
-                                jwb.X(oVar.D0, lvb.E8, null);
-                                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = oVar.C0;
-                                if (actionBarPopupWindow$ActionBarPopupWindowLayout2 != null) {
-                                    jwb.h(lvb.G8, null, actionBarPopupWindow$ActionBarPopupWindowLayout2);
-                                }
-                                oVar.C0.measure(View.MeasureSpec.makeMeasureSpec(pl.M(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pl.M(1000.0f), TLObject.FLAG_31));
-                                oVar.I.setFocusable(true);
-                                oVar.I.showAtLocation(view3, 48, 0, M);
-                                oVar.I.h();
-                            } else {
-                                oVar.I.d(true);
-                            }
-                            oVar.v0[0].b.setLayoutFrozen(true);
-                            oVar.v0[0].b.setLayoutFrozen(false);
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                nw nwVar = oVar.M0;
-                if (nwVar == null) {
-                    nwVar = new nw(oVar, b2);
-                    oVar.M0 = nwVar;
-                }
-                ArticleViewer$WindowView articleViewer$WindowView2 = oVar.g0;
-                if (articleViewer$WindowView2 != null) {
-                    articleViewer$WindowView2.postDelayed(nwVar, ViewConfiguration.getLongPressTimeout() - ViewConfiguration.getTapTimeout());
-                    break;
-                }
-                break;
+    @Override // vw
+    public int getBoundLeft() {
+        tw twVar = this.a;
+        if (twVar == null) {
+            return -1;
         }
+        return er8.h(this.e, 18.0f, twVar.m() + twVar.s);
+    }
+
+    @Override // vw
+    public int getBoundRight() {
+        tw twVar = this.a;
+        if (twVar == null) {
+            return -1;
+        }
+        return er8.C(this.e, 18.0f, twVar.n() + twVar.s);
+    }
+
+    @Override // vw
+    public int getLastLineBoundRight() {
+        tw twVar = this.a;
+        if (twVar == null) {
+            return -1;
+        }
+        return er8.C(this.e, 18.0f, twVar.o() + twVar.s);
+    }
+
+    public /* bridge */ /* synthetic */ int getMinWidth() {
+        return er8.a(this);
+    }
+
+    @Override // stb
+    public final void j(ArrayList arrayList) {
+        tw twVar = this.a;
+        if (twVar != null) {
+            arrayList.add(twVar);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        tw twVar = this.a;
+        if (twVar != null) {
+            twVar.k(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        tw twVar = this.a;
+        if (twVar != null) {
+            twVar.h(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.b == null || this.a == null) {
+            return;
+        }
+        canvas.save();
+        canvas.translate(this.c, this.d);
+        o.s(this.e, canvas, this, 0);
+        this.a.d(canvas, this);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
+        accessibilityNodeInfo.setEnabled(true);
+        accessibilityNodeInfo.setClickable(false);
+        accessibilityNodeInfo.setLongClickable(false);
+        tw twVar = this.a;
+        if (twVar == null) {
+            return;
+        }
+        accessibilityNodeInfo.setText(o.f(2131754848, o.g(this.e, this.f, twVar)));
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        nw nwVar;
+        int i3;
+        int size = View.MeasureSpec.getSize(i);
+        gn5 gn5Var = this.e;
+        gn5Var.getClass();
+        this.c = ul.M(18.0f);
+        TL_iv.pageBlockTitle pageblocktitle = this.b;
+        if (pageblocktitle != null) {
+            if (pageblocktitle.first) {
+                gn5Var.getClass();
+                i3 = ul.M(8.0f);
+                gn5Var.getClass();
+                this.d = ul.M(16.0f);
+            } else {
+                gn5Var.getClass();
+                this.d = ul.M(8.0f);
+                i3 = 0;
+            }
+            TL_iv.RichText richText = this.b.text;
+            gn5 gn5Var2 = this.e;
+            int h = er8.h(gn5Var2, 36.0f, size);
+            TL_iv.pageBlockTitle pageblocktitle2 = this.b;
+            vx vxVar = this.f;
+            nwVar = this;
+            tw n = o.n(gn5Var2, nwVar, null, richText, h, 0, pageblocktitle2, (vxVar == null || !vxVar.H) ? Layout.Alignment.ALIGN_NORMAL : d8b.a(), 0, this.f);
+            nwVar.a = n;
+            if (n != null) {
+                gn5Var.getClass();
+                i3 += nwVar.a.d.getHeight() + ul.M(16.0f);
+                tw twVar = nwVar.a;
+                twVar.s = nwVar.c;
+                twVar.w = nwVar.d;
+            }
+        } else {
+            nwVar = this;
+            i3 = 1;
+        }
+        nwVar.setMeasuredDimension(size, i3);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return o.i(this.e, this.f, motionEvent, this, this.a, this.c, this.d) || super.onTouchEvent(motionEvent);
+    }
+
+    public void setBlock(TL_iv.pageBlockTitle pageblocktitle) {
+        this.b = pageblocktitle;
+        requestLayout();
     }
 }

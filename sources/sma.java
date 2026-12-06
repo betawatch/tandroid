@@ -1,32 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sma implements fkc {
+public final /* synthetic */ class sma implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bqa b;
+    public final /* synthetic */ oqa b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ sma(bqa bqaVar, byte b) {
+    public /* synthetic */ sma(oqa oqaVar, int i, byte b) {
         this.a = b;
-        this.b = bqaVar;
+        this.b = oqaVar;
+        this.c = i;
     }
 
-    @Override // fkc
-    public final void a(Object obj) {
-        r3a r3aVar;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        bqa bqaVar = this.b;
-        gdb gdbVar = (gdb) obj;
+        int i = this.c;
+        oqa oqaVar = this.b;
         switch (b) {
             case 0:
-                bqaVar.getClass();
-                r3aVar = new r3a(bqaVar, gdbVar, (byte) 20);
+                oqaVar.Y0(i, oqaVar.m1, oqaVar.y1);
+                break;
+            case 1:
+                oqaVar.r1(i, false);
+                break;
+            case 2:
+                oqaVar.s1(i);
+                break;
+            case 3:
+                oqaVar.Z0(i, oqaVar.m1, oqaVar.y1);
                 break;
             default:
-                int[] iArr = bqa.v2;
-                r3aVar = new r3a(bqaVar, gdbVar, (byte) 20);
+                oqaVar.s1(i);
                 break;
         }
-        pl.f3(r3aVar, 100L);
     }
 }

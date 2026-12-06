@@ -1,53 +1,33 @@
 // default package
 
-import j$.util.Objects;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class qkd extends zjd {
-    public static final qkd w = new qkd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+public final class qkd extends c4 {
+    public static final Parcelable.Creator<qkd> CREATOR = new yhd(20);
+    public final String a;
+    public final String b;
+    public final int c;
+    public final int d;
 
-    public qkd(int i, Object[] objArr) {
-        super((byte) 3);
-        this.r = objArr;
-        this.s = i;
+    public qkd(int i, int i2, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        jhf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // hcd
-    public final Object[] r() {
-        return this.r;
-    }
-
-    @Override // hcd
-    public final int s() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // hcd
-    public final int t() {
-        return this.s;
-    }
-
-    @Override // zjd, hcd
-    public final int w(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 2, this.a);
+        u6f.l(parcel, 3, this.b);
+        u6f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        u6f.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        u6f.s(parcel, r);
     }
 }

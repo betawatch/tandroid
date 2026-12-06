@@ -1,44 +1,24 @@
 // default package
 
-import java.io.Serializable;
+import android.R;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class wmb implements vmb, Serializable {
-    public final transient Object a = new Object();
-    public final vmb b;
-    public volatile transient boolean c;
-    public transient Object d;
+public final class wmb {
+    public final TextView a;
+    public final TextView b;
+    public final ImageView c;
+    public final ImageView d;
+    public final ImageView e;
 
-    public wmb(vmb vmbVar) {
-        this.b = vmbVar;
-    }
-
-    @Override // vmb
-    public final Object get() {
-        if (!this.c) {
-            synchronized (this.a) {
-                if (!this.c) {
-                    Object obj = this.b.get();
-                    this.d = obj;
-                    this.c = true;
-                    return obj;
-                }
-            }
-        }
-        return this.d;
-    }
-
-    public final String toString() {
-        Object obj;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (this.c) {
-            obj = "<supplier that returned " + this.d + ">";
-        } else {
-            obj = this.b;
-        }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
+    public wmb(View view) {
+        this.a = (TextView) view.findViewById(R.id.text1);
+        this.b = (TextView) view.findViewById(R.id.text2);
+        this.c = (ImageView) view.findViewById(R.id.icon1);
+        this.d = (ImageView) view.findViewById(R.id.icon2);
+        this.e = (ImageView) view.findViewById(org.telegram.messenger.beta.R.id.edit_query);
     }
 }

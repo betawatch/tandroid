@@ -1,52 +1,25 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z7a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c8a b;
-    public final /* synthetic */ Integer c;
+public final class z7a extends yr8 {
+    public final /* synthetic */ a8a N;
 
-    public /* synthetic */ z7a(c8a c8aVar, Integer num, byte b) {
-        this.a = b;
-        this.b = c8aVar;
-        this.c = num;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z7a(a8a a8aVar, Context context) {
+        super(2, null, context);
+        this.N = a8aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        c8a c8aVar = this.b;
-        switch (b) {
-            case 0:
-                c8aVar.d(this.c);
-                break;
-            default:
-                Integer num = this.c;
-                if (num != null) {
-                    try {
-                        c8aVar.Q.performHapticFeedback(0, 1);
-                    } catch (Exception unused) {
-                    }
-                    v6a v6aVar = (v6a) c8aVar;
-                    g8a g8aVar = v6aVar.T.e;
-                    List list = g8a.b2;
-                    g8aVar.k();
-                    TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-                    View view = v6aVar.R;
-                    long j = ((p7a) view).e.documentId;
-                    tL_emojiStatus.document_id = j;
-                    g8aVar.o(view, Long.valueOf(j), ((p7a) v6aVar.R).e.document, v6aVar.S, num);
-                    if (v6aVar.S == null) {
-                        sw6.d0(g8aVar.W).F1(tL_emojiStatus);
-                        break;
-                    }
-                }
-                break;
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        a8a a8aVar = this.N;
+        if (a8aVar.getParent() instanceof View) {
+            ((View) a8aVar.getParent()).invalidate();
         }
     }
 }

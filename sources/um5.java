@@ -1,64 +1,45 @@
 // default package
 
-import android.view.View;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.CountDownLatch;
+import java.io.IOException;
+import java.io.InterruptedIOException;
+import java.net.SocketTimeoutException;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public abstract class um5 {
-    public static Runnable c;
-    public static Boolean h;
-    public static final HashSet a = new HashSet();
-    public static volatile boolean b = false;
-    public static boolean d = true;
-    public static boolean e = false;
-    public static boolean f = false;
-    public static boolean g = false;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public class um5 extends o93 {
+    public final byte b;
 
-    public static void a() {
-        py2 py2Var = kr5.z().p;
-        CountDownLatch countDownLatch = (CountDownLatch) py2Var.c;
-        if (countDownLatch != null) {
-            countDownLatch.countDown();
-            py2Var.c = null;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public um5(IOException iOException, int i, int i2) {
+        super(iOException, i);
+        if (i == 2000 && i2 == 1) {
+            i = 2001;
         }
-        b = false;
-        e = false;
-        g = false;
-        c = null;
-        Iterator it = a.iterator();
-        while (it.hasNext()) {
-            ((View) it.next()).invalidate();
-        }
-        a.clear();
+        this.b = i2;
     }
 
-    public static boolean b(View view) {
-        if (b) {
-            a.add(view);
-        }
-        return b;
+    public static um5 a(IOException iOException, int i) {
+        String message = iOException.getMessage();
+        int i2 = iOException instanceof SocketTimeoutException ? 2002 : iOException instanceof InterruptedIOException ? 1004 : (message == null || !a0e.c(message).matches("cleartext.*not permitted.*")) ? 2001 : 2007;
+        return i2 == 2007 ? new tm5("Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted", iOException, 2007) : new um5(iOException, i2, i);
     }
 
-    public static boolean c(View... viewArr) {
-        Boolean bool = h;
-        if (bool == null) {
-            bool = Boolean.valueOf(tla.o() != 2);
-            h = bool;
-        }
-        if (!bool.booleanValue()) {
-            return false;
-        }
-        if (b) {
-            a.addAll(Arrays.asList(viewArr));
-        }
-        return b;
+    public um5(String str, int i) {
+        super(str, i == 2000 ? 2001 : i);
+        this.b = (byte) 1;
     }
 
-    public static boolean d() {
-        return b || e || g;
+    public um5() {
+        super(2008);
+        this.b = (byte) 1;
+    }
+
+    public um5(String str, IOException iOException, int i) {
+        super(str, iOException, i == 2000 ? 2001 : i);
+        this.b = (byte) 1;
     }
 }

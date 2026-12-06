@@ -1,40 +1,54 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.os.Bundle;
+import java.util.Map;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class s0a extends t0a {
-    public final /* synthetic */ TLRPC.Chat b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class s0a implements w0a {
+    public final gp a;
+    public boolean b;
+    public Bundle c;
+    public final kob d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s0a(String str, TLRPC.Chat chat) {
-        super(str);
-        this.b = chat;
+    public s0a(gp gpVar, qpc qpcVar) {
+        gpVar.getClass();
+        this.a = gpVar;
+        this.d = new kob(new hg4(qpcVar, (byte) 3));
     }
 
-    @Override // t0a
-    public final String a() {
-        return ag6.M0(2131754814, null);
+    public final void a() {
+        if (this.b) {
+            return;
+        }
+        Bundle c = this.a.c("androidx.lifecycle.internal.SavedStateHandlesProvider");
+        Bundle bundle = new Bundle();
+        Bundle bundle2 = this.c;
+        if (bundle2 != null) {
+            bundle.putAll(bundle2);
+        }
+        if (c != null) {
+            bundle.putAll(c);
+        }
+        this.c = bundle;
+        this.b = true;
     }
 
-    @Override // t0a
-    public final String b() {
-        return this.b.title;
-    }
-
-    @Override // t0a
-    public final void c(e eVar) {
-        eVar.presentFragment(bw1.ga(-this.b.id));
-    }
-
-    @Override // t0a
-    public final void d(ImageReceiver imageReceiver) {
-        pc0 pc0Var = new pc0((hvb) null);
-        TLRPC.Chat chat = this.b;
-        pc0Var.p(chat);
-        imageReceiver.U(chat, pc0Var, null);
+    @Override // w0a
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        Bundle bundle2 = this.c;
+        if (bundle2 != null) {
+            bundle.putAll(bundle2);
+        }
+        for (Map.Entry entry : ((t0a) this.d.getValue()).b.entrySet()) {
+            String str = (String) entry.getKey();
+            Bundle c = ((q0a) entry.getValue()).e.c();
+            if (!dw5.a(c, Bundle.EMPTY)) {
+                bundle.putBundle(str, c);
+            }
+        }
+        this.b = false;
+        return bundle;
     }
 }

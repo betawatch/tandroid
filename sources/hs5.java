@@ -1,41 +1,23 @@
 // default package
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Set;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public abstract class hs5 extends vs5 {
-    public static hs5 g(HashMap hashMap) {
-        Set entrySet = hashMap.entrySet();
-        gs5 gs5Var = new gs5(entrySet != null ? entrySet.size() : 4);
-        gs5Var.G(entrySet);
-        return gs5Var.D();
-    }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public interface hs5 {
+    void I(float f);
 
-    @Override // vs5
-    /* renamed from: f */
-    public final ls5 values() {
-        xf9 xf9Var = ((xf9) this).n;
-        dt5 dt5Var = xf9Var.b;
-        if (dt5Var != null) {
-            return dt5Var;
-        }
-        bg9 d = xf9Var.d();
-        xf9Var.b = d;
-        return d;
-    }
+    void P(boolean z, boolean z2);
 
-    @Override // vs5, java.util.Map
-    public final Collection values() {
-        xf9 xf9Var = ((xf9) this).n;
-        dt5 dt5Var = xf9Var.b;
-        if (dt5Var != null) {
-            return dt5Var;
-        }
-        bg9 d = xf9Var.d();
-        xf9Var.b = d;
-        return d;
-    }
+    void U();
+
+    void V(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize);
+
+    boolean e();
+
+    xj8 getCloseIntoObject();
+
+    String getInitialSearchString();
+
+    boolean y();
 }

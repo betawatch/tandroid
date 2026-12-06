@@ -1,29 +1,66 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.Window;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class t8b extends gf2 {
-    public final /* synthetic */ boolean[] d1;
-    public final /* synthetic */ c9b e1;
-    public final /* synthetic */ v8b f1;
+public final class t8b extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v8b b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t8b(v8b v8bVar, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z, boolean[] zArr, c9b c9bVar) {
-        super(j, j2, tL_chatAdminRights, null, tL_chatBannedRights, str, 0, true, z, null);
-        this.f1 = v8bVar;
-        this.d1 = zArr;
-        this.e1 = c9bVar;
+    public /* synthetic */ t8b(v8b v8bVar, byte b) {
+        this.a = b;
+        this.b = v8bVar;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.d1[0]) {
-            c9b c9bVar = this.e1;
-            if (c41.a(c9bVar)) {
-                c41.C(this.f1.a.first_name, c9bVar).j();
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        v8b v8bVar = this.b;
+        switch (b) {
+            case 0:
+                sg0 sg0Var = v8bVar.b;
+                sg0Var.setVisibility(4);
+                sg0Var.K = false;
+                sg0 sg0Var2 = v8bVar.c;
+                sg0Var2.K = true;
+                sg0Var.z0 = (byte) 0;
+                sg0Var2.z0 = (byte) 0;
+                Window window = v8bVar.a;
+                if (window != null) {
+                    window.clearFlags(16);
+                    break;
+                }
+                break;
+            case 1:
+                sg0 sg0Var3 = v8bVar.c;
+                sg0Var3.setVisibility(4);
+                sg0 sg0Var4 = v8bVar.b;
+                sg0Var4.z0 = (byte) 0;
+                sg0Var3.z0 = (byte) 0;
+                sg0Var4.K = true;
+                sg0Var3.K = false;
+                if (sg0Var4 instanceof xxa) {
+                    sg0Var4.v0 = false;
+                    sg0Var4.d();
+                } else {
+                    sg0Var4.v0 = true;
+                    sg0Var4.x((sg0Var4.H0 * sg0Var4.h0.k) - sg0.l1);
+                    sg0Var4.c(true);
+                    sg0Var4.invalidate();
+                }
+                Window window2 = v8bVar.a;
+                if (window2 != null) {
+                    window2.clearFlags(16);
+                    break;
+                }
+                break;
+            default:
+                v8bVar.b.z0 = (byte) 0;
+                v8bVar.e.setVisibility(8);
+                break;
         }
     }
 }

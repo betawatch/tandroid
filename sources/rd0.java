@@ -1,20 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class rd0 implements nd0 {
-    public final int a;
-    public final int b;
-    public final int c;
+public final class rd0 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public ArrayList f;
+    public ArrayList g;
+    public boolean h;
+    public int i;
+    public int j;
+    public int k;
+    public ArrayList l;
+    public int m;
+    public int n;
+    public int o;
+    public int p;
+    public int q;
 
-    public rd0(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-    }
-
-    @Override // nd0
-    public final int getType() {
-        return 1751742049;
+    public final String toString() {
+        return "AvcDecoderConfigurationRecord{configurationVersion=" + this.a + ", avcProfileIndication=" + this.b + ", profileCompatibility=" + this.c + ", avcLevelIndication=" + this.d + ", lengthSizeMinusOne=" + this.e + ", hasExts=" + this.h + ", chromaFormat=" + this.i + ", bitDepthLumaMinus8=" + this.j + ", bitDepthChromaMinus8=" + this.k + ", lengthSizeMinusOnePaddingBits=" + this.m + ", numberOfSequenceParameterSetsPaddingBits=" + this.n + ", chromaFormatPaddingBits=" + this.o + ", bitDepthLumaMinus8PaddingBits=" + this.p + ", bitDepthChromaMinus8PaddingBits=" + this.q + '}';
     }
 }

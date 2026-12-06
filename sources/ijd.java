@@ -1,51 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ijd extends qjd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ qjd w;
+public final class ijd implements lkd {
+    public final byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ijd(qjd qjdVar, int i, int i2) {
-        super((byte) 2);
-        this.w = qjdVar;
-        this.r = i;
-        this.s = i2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ijd(int i) {
+        this.a = i;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        rif.a(i, this.s);
-        return this.w.get(i + this.r);
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return lkd.class;
     }
 
-    @Override // hcd
-    public final int q() {
-        return this.w.s() + this.r + this.s;
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof lkd)) {
+            return false;
+        }
+        lkd lkdVar = (lkd) obj;
+        return this.a == lkdVar.zza() && dkd.a.equals(lkdVar.zzb());
     }
 
-    @Override // hcd
-    public final int s() {
-        return this.w.s() + this.r;
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (dkd.a.hashCode() ^ 2041407134);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + dkd.a + ')';
     }
 
-    @Override // hcd
-    public final Object[] v() {
-        return this.w.v();
+    @Override // lkd
+    public final int zza() {
+        return this.a;
     }
 
-    @Override // qjd, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final qjd subList(int i, int i2) {
-        rif.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // lkd
+    public final dkd zzb() {
+        return dkd.a;
     }
 }

@@ -1,113 +1,102 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PointF;
-import android.view.ViewGroup;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.style.CharacterStyle;
+import android.text.style.ClickableSpan;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class bb6 extends j64 {
-    public final qa6 s0;
-    public int t0;
-    public int u0;
-    public boolean v0;
-    public pa6 w0;
+public final class bb6 extends tta {
+    public final nvb O0;
+    public final ab6 P0;
+    public eb6 Q0;
 
-    public bb6(Context context, PointF pointF, int i, pa6 pa6Var, float f, int i2) {
-        super(context, pointF);
-        qa6 qa6Var = new qa6(context, f);
-        this.s0 = qa6Var;
-        qa6Var.setMaxWidth(i2);
-        this.w0 = pa6Var;
-        qa6Var.b(i, pa6Var, false);
-        m();
-        this.u0 = 3;
-        qa6Var.c(3, this.t0);
-        addView(qa6Var, j0f.e(-2, -2, 51));
-        setClipChildren(false);
-        setClipToPadding(false);
-        k();
+    public bb6(Context context, nvb nvbVar) {
+        super(context);
+        this.P0 = new ab6(this);
+        this.O0 = nvbVar;
     }
 
-    @Override // j64
-    public final i64 a() {
-        return new ab6(this, getContext());
-    }
-
-    public int getColor() {
-        return this.t0;
-    }
-
-    @Override // j64
-    public float getMaxScale() {
-        return 1.5f;
-    }
-
-    public int getNextType() {
-        int i = this.u0 + 1;
-        return i == 4 ? !this.v0 ? 1 : 0 : i;
-    }
-
-    @Override // j64
-    public rc9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new rc9();
+    @Override // tta, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(getLayoutX(), getLayoutY());
+        if (this.P0.g(canvas)) {
+            invalidate();
         }
-        float scaleX = viewGroup.getScaleX();
-        float M = (pl.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
-        float M2 = (pl.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
-        float e = io9.e(M, 2.0f, getPositionX(), scaleX);
-        return new rc9(e, io9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+        canvas.restore();
     }
 
-    @Override // j64
-    public float getStickyPaddingBottom() {
-        return this.s0.h;
-    }
-
-    @Override // j64
-    public float getStickyPaddingLeft() {
-        return this.s0.f;
-    }
-
-    @Override // j64
-    public float getStickyPaddingRight() {
-        return this.s0.f;
-    }
-
-    @Override // j64
-    public float getStickyPaddingTop() {
-        return this.s0.h;
-    }
-
-    public int getType() {
-        return this.u0;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        k();
-    }
-
-    public void setColor(int i) {
-        this.v0 = true;
-        this.t0 = i;
-    }
-
-    public void setMaxWidth(int i) {
-        this.s0.setMaxWidth(i);
-    }
-
-    public void setType(int i) {
-        this.u0 = i;
-        this.s0.c(i, this.t0);
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00b4  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x00d4  */
+    @Override // tta, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        ClickableSpan clickableSpan;
+        CharacterStyle characterStyle;
+        ab6 ab6Var = this.P0;
+        if (ab6Var != null) {
+            Layout layout = getLayout();
+            int x = (int) motionEvent.getX();
+            int y = (int) motionEvent.getY();
+            Layout layout2 = getLayout();
+            if (layout2 != null) {
+                int layoutX = (int) (x - getLayoutX());
+                int layoutY = (int) (y - getLayoutY());
+                int lineForVertical = layout2.getLineForVertical(layoutY);
+                float f = layoutX;
+                int offsetForHorizontal = layout2.getOffsetForHorizontal(lineForVertical, f);
+                float lineLeft = layout2.getLineLeft(lineForVertical);
+                if (lineLeft <= f && layout2.getLineWidth(lineForVertical) + lineLeft >= f && layoutY >= 0 && layoutY <= layout2.getHeight()) {
+                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) new SpannableString(layout2.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
+                    if (clickableSpanArr.length != 0 && !ul.C1()) {
+                        clickableSpan = clickableSpanArr[0];
+                        if (clickableSpan == null && motionEvent.getAction() == 0) {
+                            eb6 eb6Var = new eb6(clickableSpan, this.O0, motionEvent.getX(), motionEvent.getY(), 0);
+                            this.Q0 = eb6Var;
+                            ab6Var.a(eb6Var, null);
+                            SpannableString spannableString = new SpannableString(layout.getText());
+                            int spanStart = spannableString.getSpanStart(this.Q0.i);
+                            int spanEnd = spannableString.getSpanEnd(this.Q0.i);
+                            ta6 b = this.Q0.b();
+                            b.d(layout, spanStart, 0.0f);
+                            layout.getSelectionPath(spanStart, spanEnd, b);
+                            return true;
+                        }
+                        if (motionEvent.getAction() == 1) {
+                            ab6Var.e(true);
+                            eb6 eb6Var2 = this.Q0;
+                            if (eb6Var2 != null && (characterStyle = eb6Var2.i) == clickableSpan) {
+                                if (characterStyle instanceof ClickableSpan) {
+                                    ((ClickableSpan) characterStyle).onClick(this);
+                                }
+                                this.Q0 = null;
+                                return true;
+                            }
+                            this.Q0 = null;
+                        }
+                        if (motionEvent.getAction() == 3) {
+                            ab6Var.e(true);
+                            this.Q0 = null;
+                        }
+                    }
+                }
+            }
+            clickableSpan = null;
+            if (clickableSpan == null) {
+            }
+            if (motionEvent.getAction() == 1) {
+            }
+            if (motionEvent.getAction() == 3) {
+            }
+        }
+        return this.Q0 != null || super.onTouchEvent(motionEvent);
     }
 }

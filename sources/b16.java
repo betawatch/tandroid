@@ -1,72 +1,62 @@
 // default package
 
-import java.util.Date;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class b16 implements q54 {
-    public static final z06 f;
-    public static final z06 g;
-    public final HashMap a;
-    public final HashMap b;
-    public final y06 c;
-    public boolean d;
-    public static final y06 e = new y06((byte) 0);
-    public static final a16 h = new a16();
+public final class b16 {
+    public static final b16 d = new b16();
+    public final uo3 a = new uo3((byte) 14);
+    public final esf b = cqd.a;
+    public final zu2 c = new zu2((byte) 1);
 
-    /* JADX WARN: Type inference failed for: r0v1, types: [z06] */
-    /* JADX WARN: Type inference failed for: r0v2, types: [z06] */
-    static {
-        final byte b = 0;
-        f = new okc() { // from class: z06
-            @Override // p54
-            public final void a(Object obj, Object obj2) {
-                switch (b) {
-                    case 0:
-                        ((pkc) obj2).b((String) obj);
-                        break;
-                    default:
-                        ((pkc) obj2).c(((Boolean) obj).booleanValue());
-                        break;
-                }
+    public final Object a(s16 s16Var, String str) {
+        byte b;
+        s16Var.getClass();
+        v9c v9cVar = new v9c(str);
+        Object l = new ktf(this, xbd.c, v9cVar, s16Var.d()).l(s16Var);
+        String str2 = (String) v9cVar.f;
+        int i = v9cVar.b;
+        while (i != -1 && i < str2.length()) {
+            int i2 = i + 1;
+            char charAt = str2.charAt(i);
+            if (charAt != ' ' && charAt != '\n' && charAt != '\r' && charAt != '\t') {
+                v9cVar.b = i2;
+                b = jyd.a(charAt);
+                break;
             }
-        };
-        final byte b2 = 1;
-        g = new okc() { // from class: z06
-            @Override // p54
-            public final void a(Object obj, Object obj2) {
-                switch (b2) {
-                    case 0:
-                        ((pkc) obj2).b((String) obj);
-                        break;
-                    default:
-                        ((pkc) obj2).c(((Boolean) obj).booleanValue());
-                        break;
-                }
-            }
-        };
+            i = i2;
+        }
+        v9cVar.b = str2.length();
+        b = 10;
+        if (b == 10) {
+            return l;
+        }
+        v9c.m(v9cVar, "Expected EOF after parsing, but had " + str.charAt(v9cVar.b - 1) + " instead", 0, 6);
+        throw null;
     }
 
-    public b16() {
-        HashMap hashMap = new HashMap();
-        this.a = hashMap;
-        HashMap hashMap2 = new HashMap();
-        this.b = hashMap2;
-        this.c = e;
-        this.d = false;
-        hashMap2.put(String.class, f);
-        hashMap.remove(String.class);
-        hashMap2.put(Boolean.class, g);
-        hashMap.remove(Boolean.class);
-        hashMap2.put(Date.class, h);
-        hashMap.remove(Date.class);
-    }
-
-    @Override // q54
-    public final q54 a(Class cls, gx7 gx7Var) {
-        this.a.put(cls, gx7Var);
-        this.b.remove(cls);
-        return this;
+    public final String b(s16 s16Var, Object obj) {
+        char[] cArr;
+        s16Var.getClass();
+        dl1 dl1Var = new dl1((byte) 1);
+        cl1 cl1Var = cl1.c;
+        synchronized (cl1Var) {
+            ct ctVar = cl1Var.a;
+            cArr = null;
+            char[] cArr2 = (char[]) (ctVar.isEmpty() ? null : ctVar.removeLast());
+            if (cArr2 != null) {
+                cl1Var.b -= cArr2.length;
+                cArr = cArr2;
+            }
+        }
+        if (cArr == null) {
+            cArr = new char[128];
+        }
+        dl1Var.b = cArr;
+        try {
+            new f40(new r41(dl1Var, (byte) 3), this, xbd.c, new f40[xbd.n.h()]).j(s16Var, obj);
+            return dl1Var.toString();
+        } finally {
+            dl1Var.b();
+        }
     }
 }

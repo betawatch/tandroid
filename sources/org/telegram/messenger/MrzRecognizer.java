@@ -13,7 +13,7 @@ import android.util.SparseArray;
 import java.util.Calendar;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public class MrzRecognizer {
     public static String a(String str) {
@@ -324,30 +324,30 @@ public class MrzRecognizer {
         return c - '0';
     }
 
-    public static void f(String str, sm7 sm7Var) {
+    public static void f(String str, ym7 ym7Var) {
         try {
             int parseInt = Integer.parseInt(str.substring(0, 2));
-            sm7Var.i = parseInt;
+            ym7Var.i = parseInt;
             int i = (Calendar.getInstance().get(1) % 100) - 5;
-            int i2 = sm7Var.i;
-            sm7Var.i = parseInt < i ? i2 + 2000 : i2 + 1900;
-            sm7Var.j = Integer.parseInt(str.substring(2, 4));
-            sm7Var.k = Integer.parseInt(str.substring(4));
+            int i2 = ym7Var.i;
+            ym7Var.i = parseInt < i ? i2 + 2000 : i2 + 1900;
+            ym7Var.j = Integer.parseInt(str.substring(2, 4));
+            ym7Var.k = Integer.parseInt(str.substring(4));
         } catch (NumberFormatException unused) {
         }
     }
 
     private static native int[] findCornerPoints(Bitmap bitmap);
 
-    public static void g(String str, sm7 sm7Var) {
+    public static void g(String str, ym7 ym7Var) {
         try {
             if ("<<<<<<".equals(str)) {
-                sm7Var.o = true;
+                ym7Var.o = true;
                 return;
             }
-            sm7Var.f = Integer.parseInt(str.substring(0, 2)) + 2000;
-            sm7Var.g = Integer.parseInt(str.substring(2, 4));
-            sm7Var.h = Integer.parseInt(str.substring(4));
+            ym7Var.f = Integer.parseInt(str.substring(0, 2)) + 2000;
+            ym7Var.g = Integer.parseInt(str.substring(2, 4));
+            ym7Var.h = Integer.parseInt(str.substring(4));
         } catch (NumberFormatException unused) {
         }
     }
@@ -359,94 +359,94 @@ public class MrzRecognizer {
         return 2;
     }
 
-    public static sm7 i(Bitmap bitmap) {
-        pf0 pf0Var;
-        yf0 yf0Var = new yf0(new kod(a.b, new x4f()));
+    public static ym7 i(Bitmap bitmap) {
+        uf0 uf0Var;
+        dg0 dg0Var = new dg0(new pod(a.b, new b5f()));
         if (bitmap.getWidth() > 1500 || bitmap.getHeight() > 1500) {
             float max = 1500.0f / Math.max(bitmap.getWidth(), bitmap.getHeight());
             bitmap = Bitmap.createScaledBitmap(bitmap, Math.round(bitmap.getWidth() * max), Math.round(bitmap.getHeight() * max), true);
         }
         int i = 4;
-        oo3 oo3Var = new oo3((byte) 4);
+        uo3 uo3Var = new uo3((byte) 4);
         int width = bitmap.getWidth();
         int height = bitmap.getHeight();
-        oo3Var.d = bitmap;
-        pd0 pd0Var = (pd0) oo3Var.b;
-        pd0Var.a = width;
-        pd0Var.b = height;
-        SparseArray h = yf0Var.h(oo3Var);
+        uo3Var.d = bitmap;
+        ud0 ud0Var = (ud0) uo3Var.b;
+        ud0Var.a = width;
+        ud0Var.b = height;
+        SparseArray h = dg0Var.h(uo3Var);
         int i2 = 0;
         for (int i3 = 0; i3 < h.size(); i3++) {
-            xf0 xf0Var = (xf0) h.valueAt(i3);
-            int i4 = xf0Var.d;
+            cg0 cg0Var = (cg0) h.valueAt(i3);
+            int i4 = cg0Var.d;
             int i5 = 6;
-            if (i4 == 12 && (pf0Var = xf0Var.E) != null) {
-                sm7 sm7Var = new sm7();
-                sm7Var.a = "ID".equals(pf0Var.a) ? (byte) 2 : (byte) 4;
-                String str = xf0Var.E.E;
+            if (i4 == 12 && (uf0Var = cg0Var.E) != null) {
+                ym7 ym7Var = new ym7();
+                ym7Var.a = "ID".equals(uf0Var.a) ? (byte) 2 : (byte) 4;
+                String str = cg0Var.E.E;
                 str.getClass();
                 if (str.equals("CAN")) {
-                    sm7Var.l = "CA";
-                    sm7Var.m = "CA";
+                    ym7Var.l = "CA";
+                    ym7Var.m = "CA";
                 } else if (str.equals("USA")) {
-                    sm7Var.l = "US";
-                    sm7Var.m = "US";
+                    ym7Var.l = "US";
+                    ym7Var.m = "US";
                 }
-                sm7Var.b = a(xf0Var.E.b);
-                sm7Var.c = a(xf0Var.E.d);
-                sm7Var.d = a(xf0Var.E.c);
-                pf0 pf0Var2 = xf0Var.E;
-                sm7Var.e = pf0Var2.s;
-                String str2 = pf0Var2.e;
+                ym7Var.b = a(cg0Var.E.b);
+                ym7Var.c = a(cg0Var.E.d);
+                ym7Var.d = a(cg0Var.E.c);
+                uf0 uf0Var2 = cg0Var.E;
+                ym7Var.e = uf0Var2.s;
+                String str2 = uf0Var2.e;
                 if (str2 != null) {
                     if (str2.equals("1")) {
-                        sm7Var.n = 1;
+                        ym7Var.n = 1;
                     } else if (str2.equals("2")) {
-                        sm7Var.n = 2;
+                        ym7Var.n = 2;
                     }
                 }
-                if ("USA".equals(sm7Var.l)) {
+                if ("USA".equals(ym7Var.l)) {
                     i5 = 2;
                 } else {
                     i = 0;
                     i2 = 4;
                 }
                 try {
-                    String str3 = xf0Var.E.y;
+                    String str3 = cg0Var.E.y;
                     if (str3 != null && str3.length() == 8) {
-                        sm7Var.i = Integer.parseInt(xf0Var.E.y.substring(i, i + 4));
-                        sm7Var.j = Integer.parseInt(xf0Var.E.y.substring(i2, i2 + 2));
-                        sm7Var.k = Integer.parseInt(xf0Var.E.y.substring(i5, i5 + 2));
+                        ym7Var.i = Integer.parseInt(cg0Var.E.y.substring(i, i + 4));
+                        ym7Var.j = Integer.parseInt(cg0Var.E.y.substring(i2, i2 + 2));
+                        ym7Var.k = Integer.parseInt(cg0Var.E.y.substring(i5, i5 + 2));
                     }
-                    String str4 = xf0Var.E.x;
+                    String str4 = cg0Var.E.x;
                     if (str4 != null && str4.length() == 8) {
-                        sm7Var.f = Integer.parseInt(xf0Var.E.x.substring(i, i + 4));
-                        sm7Var.g = Integer.parseInt(xf0Var.E.x.substring(i2, i2 + 2));
-                        sm7Var.h = Integer.parseInt(xf0Var.E.x.substring(i5, i5 + 2));
+                        ym7Var.f = Integer.parseInt(cg0Var.E.x.substring(i, i + 4));
+                        ym7Var.g = Integer.parseInt(cg0Var.E.x.substring(i2, i2 + 2));
+                        ym7Var.h = Integer.parseInt(cg0Var.E.x.substring(i5, i5 + 2));
                     }
                 } catch (NumberFormatException unused) {
                 }
-                return sm7Var;
+                return ym7Var;
             }
-            if (i4 == 7 && xf0Var.a == 2048 && xf0Var.b.matches("^[A-Za-z0-9=]+$")) {
+            if (i4 == 7 && cg0Var.a == 2048 && cg0Var.b.matches("^[A-Za-z0-9=]+$")) {
                 try {
-                    String[] split = new String(Base64.decode(xf0Var.b, 0), "windows-1251").split("\\|");
+                    String[] split = new String(Base64.decode(cg0Var.b, 0), "windows-1251").split("\\|");
                     if (split.length >= 10) {
-                        sm7 sm7Var2 = new sm7();
-                        sm7Var2.a = (byte) 4;
-                        sm7Var2.l = "RU";
-                        sm7Var2.m = "RU";
-                        sm7Var2.e = split[0];
-                        sm7Var2.f = Integer.parseInt(split[2].substring(0, 4));
-                        sm7Var2.g = Integer.parseInt(split[2].substring(4, 6));
-                        sm7Var2.h = Integer.parseInt(split[2].substring(6));
-                        sm7Var2.c = a(c(split[3]));
-                        sm7Var2.b = a(c(split[4]));
-                        sm7Var2.d = a(c(split[5]));
-                        sm7Var2.i = Integer.parseInt(split[6].substring(0, 4));
-                        sm7Var2.j = Integer.parseInt(split[6].substring(4, 6));
-                        sm7Var2.k = Integer.parseInt(split[6].substring(6));
-                        return sm7Var2;
+                        ym7 ym7Var2 = new ym7();
+                        ym7Var2.a = (byte) 4;
+                        ym7Var2.l = "RU";
+                        ym7Var2.m = "RU";
+                        ym7Var2.e = split[0];
+                        ym7Var2.f = Integer.parseInt(split[2].substring(0, 4));
+                        ym7Var2.g = Integer.parseInt(split[2].substring(4, 6));
+                        ym7Var2.h = Integer.parseInt(split[2].substring(6));
+                        ym7Var2.c = a(c(split[3]));
+                        ym7Var2.b = a(c(split[4]));
+                        ym7Var2.d = a(c(split[5]));
+                        ym7Var2.i = Integer.parseInt(split[6].substring(0, 4));
+                        ym7Var2.j = Integer.parseInt(split[6].substring(4, 6));
+                        ym7Var2.k = Integer.parseInt(split[6].substring(6));
+                        return ym7Var2;
                     }
                     continue;
                 } catch (Exception unused2) {
@@ -469,7 +469,7 @@ public class MrzRecognizer {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static sm7 j(Bitmap bitmap) {
+    public static ym7 j(Bitmap bitmap) {
         float max;
         Bitmap createScaledBitmap;
         int i;
@@ -616,27 +616,27 @@ public class MrzRecognizer {
                         return null;
                     }
                     String[] split = TextUtils.split(performRecognition, "\n");
-                    sm7 sm7Var = new sm7();
+                    ym7 ym7Var = new ym7();
                     if (split.length < 2 || split[0].length() < 30 || split[1].length() != split[0].length()) {
                         return null;
                     }
-                    sm7Var.p = TextUtils.join("\n", split);
+                    ym7Var.p = TextUtils.join("\n", split);
                     HashMap d5 = d();
                     char charAt = split[0].charAt(0);
                     if (charAt == 'P') {
-                        sm7Var.a = (byte) 1;
+                        ym7Var.a = (byte) 1;
                         if (split[0].length() == 44) {
                             int i20 = i4;
-                            sm7Var.l = split[0].substring(2, i20);
+                            ym7Var.l = split[0].substring(2, i20);
                             int indexOf = split[0].indexOf("<<", i2);
                             if (indexOf != -1) {
-                                sm7Var.c = split[0].substring(i20, indexOf).replace('<', ' ').replace('0', 'O').trim();
+                                ym7Var.c = split[0].substring(i20, indexOf).replace('<', ' ').replace('0', 'O').trim();
                                 String trim = split[0].substring(indexOf + 2).replace('<', ' ').replace('0', 'O').trim();
-                                sm7Var.b = trim;
+                                ym7Var.b = trim;
                                 if (trim.contains("   ")) {
-                                    String str = sm7Var.b;
+                                    String str = ym7Var.b;
                                     i11 = 0;
-                                    sm7Var.b = str.substring(0, str.indexOf("   "));
+                                    ym7Var.b = str.substring(0, str.indexOf("   "));
                                 } else {
                                     i11 = 0;
                                 }
@@ -645,112 +645,112 @@ public class MrzRecognizer {
                             }
                             String trim2 = split[1].substring(i11, 9).replace('<', ' ').replace('O', '0').trim();
                             if (b(trim2) == e(split[1].charAt(9))) {
-                                sm7Var.e = trim2;
+                                ym7Var.e = trim2;
                             }
-                            sm7Var.m = split[1].substring(10, 13);
+                            ym7Var.m = split[1].substring(10, 13);
                             String replace = split[1].substring(13, 19).replace('O', '0').replace('I', '1');
                             if (b(replace) == e(split[1].charAt(19))) {
-                                f(replace, sm7Var);
+                                f(replace, ym7Var);
                             }
-                            sm7Var.n = h(split[1].charAt(20));
+                            ym7Var.n = h(split[1].charAt(20));
                             String replace2 = split[1].substring(21, 27).replace('O', '0').replace('I', '1');
                             if (b(replace2) == e(split[1].charAt(27)) || split[1].charAt(27) == '<') {
-                                g(replace2, sm7Var);
+                                g(replace2, ym7Var);
                             }
-                            if ("RUS".equals(sm7Var.l) && split[0].charAt(1) == 'N') {
-                                sm7Var.a = (byte) 3;
-                                String[] split2 = sm7Var.b.split(" ");
-                                sm7Var.b = c(k(split2[0]));
+                            if ("RUS".equals(ym7Var.l) && split[0].charAt(1) == 'N') {
+                                ym7Var.a = (byte) 3;
+                                String[] split2 = ym7Var.b.split(" ");
+                                ym7Var.b = c(k(split2[0]));
                                 if (split2.length > 1) {
-                                    sm7Var.d = c(k(split2[1]));
+                                    ym7Var.d = c(k(split2[1]));
                                 }
-                                sm7Var.c = c(k(sm7Var.c));
-                                String str2 = sm7Var.e;
+                                ym7Var.c = c(k(ym7Var.c));
+                                String str2 = ym7Var.e;
                                 if (str2 != null) {
-                                    sm7Var.e = str2.substring(0, 3) + split[1].charAt(28) + sm7Var.e.substring(3);
+                                    ym7Var.e = str2.substring(0, 3) + split[1].charAt(28) + ym7Var.e.substring(3);
                                 }
                             } else {
-                                sm7Var.b = sm7Var.b.replace('8', 'B');
-                                sm7Var.c = sm7Var.c.replace('8', 'B');
+                                ym7Var.b = ym7Var.b.replace('8', 'B');
+                                ym7Var.c = ym7Var.c.replace('8', 'B');
                             }
-                            sm7Var.c = a(sm7Var.c);
-                            sm7Var.b = a(sm7Var.b);
-                            sm7Var.d = a(sm7Var.d);
+                            ym7Var.c = a(ym7Var.c);
+                            ym7Var.b = a(ym7Var.b);
+                            ym7Var.d = a(ym7Var.d);
                         }
                     } else {
                         if (charAt != 'I' && charAt != 'A' && charAt != 'C') {
                             return null;
                         }
-                        sm7Var.a = (byte) 2;
+                        ym7Var.a = (byte) 2;
                         if (split.length == 3 && split[0].length() == 30 && split[2].length() == 30) {
-                            sm7Var.l = split[0].substring(2, 5);
+                            ym7Var.l = split[0].substring(2, 5);
                             String trim3 = split[0].substring(5, 14).replace('<', ' ').replace('O', '0').trim();
                             if (b(trim3) == split[0].charAt(14) - '0') {
-                                sm7Var.e = trim3;
+                                ym7Var.e = trim3;
                             }
                             String replace3 = split[1].substring(0, 6).replace('O', '0').replace('I', '1');
                             if (b(replace3) == e(split[1].charAt(6))) {
-                                f(replace3, sm7Var);
+                                f(replace3, ym7Var);
                             }
-                            sm7Var.n = h(split[1].charAt(i6));
+                            ym7Var.n = h(split[1].charAt(i6));
                             String replace4 = split[1].substring(8, 14).replace('O', '0').replace('I', '1');
                             if (b(replace4) == e(split[1].charAt(14)) || split[1].charAt(14) == '<') {
-                                g(replace4, sm7Var);
+                                g(replace4, ym7Var);
                             }
-                            sm7Var.m = split[1].substring(15, 18);
+                            ym7Var.m = split[1].substring(15, 18);
                             int indexOf2 = split[2].indexOf("<<");
                             if (indexOf2 != -1) {
-                                sm7Var.c = split[2].substring(0, indexOf2).replace('<', ' ').trim();
-                                sm7Var.b = split[2].substring(indexOf2 + 2).replace('<', ' ').trim();
+                                ym7Var.c = split[2].substring(0, indexOf2).replace('<', ' ').trim();
+                                ym7Var.b = split[2].substring(indexOf2 + 2).replace('<', ' ').trim();
                             }
                         } else if (split.length == 2 && split[0].length() == 36) {
                             String substring = split[0].substring(2, 5);
-                            sm7Var.l = substring;
+                            ym7Var.l = substring;
                             if ("FRA".equals(substring) && charAt == 'I' && split[0].charAt(1) == 'D') {
-                                sm7Var.m = "FRA";
-                                sm7Var.c = split[0].substring(5, 30).replace('<', ' ').trim();
-                                sm7Var.b = split[1].substring(13, 27).replace("<<", ", ").replace('<', ' ').trim();
+                                ym7Var.m = "FRA";
+                                ym7Var.c = split[0].substring(5, 30).replace('<', ' ').trim();
+                                ym7Var.b = split[1].substring(13, 27).replace("<<", ", ").replace('<', ' ').trim();
                                 String replace5 = split[1].substring(0, 12).replace('O', '0');
                                 if (b(replace5) == e(split[1].charAt(12))) {
-                                    sm7Var.e = replace5;
+                                    ym7Var.e = replace5;
                                 }
                                 String replace6 = split[1].substring(27, 33).replace('O', '0').replace('I', '1');
                                 if (b(replace6) == e(split[1].charAt(33))) {
-                                    f(replace6, sm7Var);
+                                    f(replace6, ym7Var);
                                 }
-                                sm7Var.n = h(split[1].charAt(34));
-                                sm7Var.o = true;
+                                ym7Var.n = h(split[1].charAt(34));
+                                ym7Var.o = true;
                             } else {
                                 int indexOf3 = split[0].indexOf("<<");
                                 if (indexOf3 != -1) {
-                                    sm7Var.c = split[0].substring(5, indexOf3).replace('<', ' ').trim();
-                                    sm7Var.b = split[0].substring(indexOf3 + 2).replace('<', ' ').trim();
+                                    ym7Var.c = split[0].substring(5, indexOf3).replace('<', ' ').trim();
+                                    ym7Var.b = split[0].substring(indexOf3 + 2).replace('<', ' ').trim();
                                 }
                                 String trim4 = split[1].substring(0, 9).replace('<', ' ').replace('O', '0').trim();
                                 if (b(trim4) == e(split[1].charAt(9))) {
-                                    sm7Var.e = trim4;
+                                    ym7Var.e = trim4;
                                 }
-                                sm7Var.m = split[1].substring(10, 13);
+                                ym7Var.m = split[1].substring(10, 13);
                                 String replace7 = split[1].substring(13, 19).replace('O', '0').replace('I', '1');
                                 if (b(replace7) == e(split[1].charAt(19))) {
-                                    f(replace7, sm7Var);
+                                    f(replace7, ym7Var);
                                 }
-                                sm7Var.n = h(split[1].charAt(20));
+                                ym7Var.n = h(split[1].charAt(20));
                                 String replace8 = split[1].substring(21, 27).replace('O', '0').replace('I', '1');
                                 if (b(replace8) == e(split[1].charAt(27)) || split[1].charAt(27) == '<') {
-                                    g(replace8, sm7Var);
+                                    g(replace8, ym7Var);
                                 }
                             }
                         }
-                        sm7Var.b = a(sm7Var.b.replace('0', 'O').replace('8', 'B'));
-                        sm7Var.c = a(sm7Var.c.replace('0', 'O').replace('8', 'B'));
+                        ym7Var.b = a(ym7Var.b.replace('0', 'O').replace('8', 'B'));
+                        ym7Var.c = a(ym7Var.c.replace('0', 'O').replace('8', 'B'));
                     }
-                    if (TextUtils.isEmpty(sm7Var.b) && TextUtils.isEmpty(sm7Var.c)) {
+                    if (TextUtils.isEmpty(ym7Var.b) && TextUtils.isEmpty(ym7Var.c)) {
                         return null;
                     }
-                    sm7Var.l = (String) d5.get(sm7Var.l);
-                    sm7Var.m = (String) d5.get(sm7Var.m);
-                    return sm7Var;
+                    ym7Var.l = (String) d5.get(ym7Var.l);
+                    ym7Var.m = (String) d5.get(ym7Var.m);
+                    return ym7Var;
                 }
                 return null;
             }

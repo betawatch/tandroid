@@ -1,35 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ViewGroup;
+import java.util.List;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class t28 extends l18 {
-    private Path o3;
-    public final /* synthetic */ fib p3;
+public final /* synthetic */ class t28 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q38 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t28(fib fibVar, Context context) {
-        super(context);
-        this.p3 = fibVar;
-        this.o3 = new Path();
+    public /* synthetic */ t28(q38 q38Var, byte b) {
+        this.a = b;
+        this.b = q38Var;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void draw(Canvas canvas) {
-        ViewGroup barView;
-        barView = this.p3.getBarView();
-        RectF rectF = pl.P;
-        rectF.set(pl.W1(r0.x1, barView.getLeft() - getLeft(), 0), pl.W1(r0.x1, barView.getTop() - getTop(), 0), pl.W1(r0.x1, barView.getRight() - getLeft(), getWidth()), pl.W1(r0.x1, barView.getBottom() - getTop(), getHeight()));
-        this.o3.rewind();
-        this.o3.addRoundRect(rectF, pl.M(32.0f), pl.M(32.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.o3);
-        super.draw(canvas);
-        canvas.restore();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        q38 q38Var = this.b;
+        switch (b) {
+            case 0:
+                t38 t38Var = q38Var.D0;
+                if (t38Var != null) {
+                    t38Var.invalidate();
+                    break;
+                }
+                break;
+            case 1:
+                new tr8((e) new uv0(q38Var, (byte) 8), 14, true).show();
+                break;
+            case 2:
+                t38 t38Var2 = q38Var.D0;
+                if (t38Var2 != null) {
+                    t38Var2.invalidate();
+                    break;
+                }
+                break;
+            case 3:
+                q38Var.s0(false);
+                break;
+            default:
+                boolean z = pd8.e(q38Var.f1).k;
+                int i = 0;
+                while (true) {
+                    List list = y11.c;
+                    if (i >= list.size()) {
+                        break;
+                    } else {
+                        y11 y11Var = (y11) list.get(i);
+                        int l = z ? y11Var.l() : y11Var.d();
+                        String m = y11Var.m();
+                        ta5 ta5Var = new ta5(q38Var, y11Var, l, (byte) 21);
+                        o38 o38Var = new o38(q38Var, q38Var.getContext());
+                        o38Var.setIcon(l);
+                        o38Var.setText(m);
+                        o38Var.setSelected(false);
+                        o38Var.setOnClickListener(new os7(ta5Var, (byte) 3));
+                        o38Var.setOnLongClickListener(new rt(q38Var, (byte) 6));
+                        q38Var.i1.a(o38Var, n0f.o(-1, 48));
+                        i++;
+                    }
+                }
+        }
     }
 }

@@ -1,82 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class v3f {
-    public static boolean a(int i, CharSequence charSequence) {
-        if (i >= charSequence.length()) {
+public final class v3f {
+    public final l3f a;
+    public final Integer b;
+
+    public /* synthetic */ v3f(cxa cxaVar) {
+        this.a = (l3f) cxaVar.b;
+        this.b = (Integer) cxaVar.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof v3f)) {
             return false;
         }
-        char charAt = charSequence.charAt(i);
-        switch (charAt) {
-            case '!':
-            case '\"':
-            case '#':
-            case '$':
-            case '%':
-            case '&':
-            case '\'':
-            case '(':
-            case ')':
-            case '*':
-            case '+':
-            case ',':
-            case '-':
-            case '.':
-            case '/':
-                return true;
-            default:
-                switch (charAt) {
-                    case rt7.u0 /* 58 */:
-                    case rt7.v0 /* 59 */:
-                    case rt7.w0 /* 60 */:
-                    case rt7.x0 /* 61 */:
-                    case rt7.y0 /* 62 */:
-                    case rt7.z0 /* 63 */:
-                    case '@':
-                        return true;
-                    default:
-                        switch (charAt) {
-                            case rt7.b1 /* 91 */:
-                            case rt7.c1 /* 92 */:
-                            case rt7.d1 /* 93 */:
-                            case rt7.e1 /* 94 */:
-                            case rt7.f1 /* 95 */:
-                            case '`':
-                                return true;
-                            default:
-                                switch (charAt) {
-                                    case '{':
-                                    case rt7.H1 /* 124 */:
-                                    case rt7.I1 /* 125 */:
-                                    case rt7.J1 /* 126 */:
-                                        return true;
-                                    default:
-                                        return false;
-                                }
-                        }
-                }
-        }
+        v3f v3fVar = (v3f) obj;
+        return o3f.a(this.a, v3fVar.a) && o3f.a(this.b, v3fVar.b) && o3f.a(null, null) && o3f.a(null, null);
     }
 
-    public static int b(char c, String str, int i, int i2) {
-        while (i < i2) {
-            if (str.charAt(i) != c) {
-                return i;
-            }
-            i++;
-        }
-        return i2;
-    }
-
-    public static int c(int i, int i2, CharSequence charSequence) {
-        while (i < i2) {
-            char charAt = charSequence.charAt(i);
-            if (charAt != '\t' && charAt != ' ') {
-                return i;
-            }
-            i++;
-        }
-        return i2;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

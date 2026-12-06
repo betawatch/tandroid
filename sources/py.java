@@ -1,35 +1,67 @@
 // default package
 
-import android.os.Build;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class py extends cbd {
-    public final /* synthetic */ byte J;
-    public final /* synthetic */ Object K;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class py implements iva {
+    public final /* synthetic */ byte a = 2;
+    public final long b;
+    public final int c;
+    public final byte d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ py(Object obj, Runnable runnable, byte b) {
-        super(runnable);
-        this.J = b;
-        this.K = obj;
+    /* JADX WARN: Multi-variable type inference failed */
+    public py(int i, long j, int i2) {
+        this.c = i;
+        this.b = j;
+        this.d = i2;
     }
 
-    @Override // cbd
-    public final tad b(tad tadVar) {
-        byte b = this.J;
-        Object obj = this.K;
-        switch (b) {
-            case 0:
-                if (tadVar == null || ((xy) obj).i(tadVar)) {
-                    return tadVar;
-                }
-                int i = Build.VERSION.SDK_INT;
-                jad iadVar = i >= 34 ? new iad(tadVar) : i >= 30 ? new had(tadVar) : i >= 29 ? new gad(tadVar) : new fad(tadVar);
-                iadVar.c(8, nu5.e);
-                return iadVar.b();
-            default:
-                return ((bw1) obj).Q6(tadVar);
+    public final boolean a(int i, int i2) {
+        byte b = this.d;
+        if (b != 1) {
+            if ((b == 2 || b == 3) && ConnectionsManager.getInstance(i).getCurrentTime() >= this.b) {
+                return false;
+            }
+        } else if (this.c >= i2) {
+            return false;
         }
+        return true;
+    }
+
+    public final int b() {
+        byte b = this.d;
+        if (b != 2) {
+            return b != 3 ? 14 : 16;
+        }
+        return 15;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("AtomSizeTooSmall{type=");
+                sb.append(dkc.f0(this.c));
+                sb.append(", size=");
+                sb.append(this.b);
+                sb.append(", minHeaderSize=");
+                return to9.l(sb, this.d, "}");
+            default:
+                return super.toString();
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public py(long j, int i, int i2) {
+        this.b = j;
+        this.c = i;
+        this.d = i2;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public py(int i, int i2, long j) {
+        this.d = i;
+        this.b = j;
+        this.c = i2;
     }
 }

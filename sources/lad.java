@@ -1,46 +1,90 @@
 // default package
 
+import android.graphics.Rect;
+import android.util.Log;
 import android.view.WindowInsets;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public class lad extends kad {
-    public nu5 n;
+public final class lad extends pad {
+    public static Field e = null;
+    public static boolean f = false;
+    public static Constructor g = null;
+    public static boolean h = false;
+    public WindowInsets c;
+    public uu5 d;
 
-    public lad(tad tadVar, WindowInsets windowInsets) {
-        super(tadVar, windowInsets);
-        this.n = null;
+    public lad() {
+        this.c = j();
     }
 
-    @Override // qad
-    public tad b() {
-        return tad.h(null, this.c.consumeStableInsets());
-    }
-
-    @Override // qad
-    public tad c() {
-        return tad.h(null, this.c.consumeSystemWindowInsets());
-    }
-
-    @Override // qad
-    public final nu5 i() {
-        nu5 nu5Var = this.n;
-        if (nu5Var != null) {
-            return nu5Var;
+    private static WindowInsets j() {
+        if (!f) {
+            try {
+                e = WindowInsets.class.getDeclaredField("CONSUMED");
+            } catch (ReflectiveOperationException e2) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets.CONSUMED field", e2);
+            }
+            f = true;
         }
+        Field field = e;
+        if (field != null) {
+            try {
+                WindowInsets windowInsets = (WindowInsets) field.get(null);
+                if (windowInsets != null) {
+                    return new WindowInsets(windowInsets);
+                }
+            } catch (ReflectiveOperationException e3) {
+                Log.i("WindowInsetsCompat", "Could not get value from WindowInsets.CONSUMED field", e3);
+            }
+        }
+        if (!h) {
+            try {
+                g = WindowInsets.class.getConstructor(Rect.class);
+            } catch (ReflectiveOperationException e4) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets(Rect) constructor", e4);
+            }
+            h = true;
+        }
+        Constructor constructor = g;
+        if (constructor != null) {
+            try {
+                return (WindowInsets) constructor.newInstance(new Rect());
+            } catch (ReflectiveOperationException e5) {
+                Log.i("WindowInsetsCompat", "Could not invoke WindowInsets(Rect) constructor", e5);
+            }
+        }
+        return null;
+    }
+
+    @Override // pad
+    public zad b() {
+        a();
+        zad h2 = zad.h(null, this.c);
+        uu5[] uu5VarArr = this.b;
+        wad wadVar = h2.a;
+        wadVar.q(uu5VarArr);
+        wadVar.s(this.d);
+        return h2;
+    }
+
+    @Override // pad
+    public void e(uu5 uu5Var) {
+        this.d = uu5Var;
+    }
+
+    @Override // pad
+    public void g(uu5 uu5Var) {
         WindowInsets windowInsets = this.c;
-        nu5 b = nu5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
-        this.n = b;
-        return b;
+        if (windowInsets != null) {
+            this.c = windowInsets.replaceSystemWindowInsets(uu5Var.a, uu5Var.b, uu5Var.c, uu5Var.d);
+        }
     }
 
-    @Override // qad
-    public boolean n() {
-        return this.c.isConsumed();
-    }
-
-    @Override // qad
-    public void s(nu5 nu5Var) {
-        this.n = nu5Var;
+    public lad(zad zadVar) {
+        super(zadVar);
+        this.c = zadVar.g();
     }
 }

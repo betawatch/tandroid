@@ -1,107 +1,25 @@
 // default package
 
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
+import java.util.ArrayList;
 import java.util.HashMap;
-import org.telegram.messenger.a;
-import org.telegram.ui.j;
-import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class dv implements l6d {
-    public final /* synthetic */ j a;
+public final class dv {
+    public final ArrayList a = new ArrayList();
+    public final HashMap b = new HashMap();
+    public final /* synthetic */ ev c;
 
-    public dv(j jVar) {
-        this.a = jVar;
+    public dv(ev evVar) {
+        this.c = evVar;
     }
 
-    @Override // l6d
-    public final TextureView b(View view, boolean z, float f, int i, boolean z2) {
-        j jVar = this.a;
-        o oVar = jVar.y;
-        if (z) {
-            oVar.S.addView(oVar.R, j0f.c(-1.0f, -1));
-            oVar.S.setVisibility(0);
-            oVar.S.a(f, i);
-            oVar.G0 = jVar.b;
-            oVar.Q.addView(view, j0f.c(-1.0f, -1));
-            oVar.Q.setVisibility(0);
-        } else {
-            oVar.S.removeView(oVar.R);
-            oVar.G0 = null;
-            oVar.S.setVisibility(8);
-            oVar.Q.setVisibility(4);
+    public final float a(int i, int i2, float[] fArr) {
+        float f = 0.0f;
+        while (i < i2) {
+            f += fArr[i];
+            i++;
         }
-        return oVar.R;
-    }
-
-    @Override // l6d
-    public final void d(float f) {
-        this.a.y.S.a(f, 0);
-    }
-
-    @Override // l6d
-    public final void e() {
-        this.a.a.setVisibility(0);
-        this.a.b.setVisibility(4);
-        this.a.b.g(null, null, null, null, false);
-        HashMap hashMap = new HashMap();
-        hashMap.put("Referer", a.b.getPackageName());
-        j jVar = this.a;
-        jVar.a.loadUrl(jVar.w.url, hashMap);
-    }
-
-    @Override // l6d
-    public final TextureView f(View view, boolean z, int i, int i2, boolean z2) {
-        return null;
-    }
-
-    @Override // l6d
-    public final void g(o6d o6dVar, boolean z) {
-        o oVar = this.a.y;
-        if (!z) {
-            if (oVar.F0 == o6dVar) {
-                oVar.F0 = null;
-            }
-            try {
-                oVar.M.getWindow().clearFlags(128);
-                return;
-            } catch (Exception e) {
-                ef4.g(e, true);
-                return;
-            }
-        }
-        o6d o6dVar2 = oVar.F0;
-        if (o6dVar2 != null && o6dVar2 != o6dVar) {
-            o6dVar2.a.f0();
-            o6dVar2.n();
-            o6dVar2.g0.d(true, true);
-        }
-        oVar.F0 = o6dVar;
-        try {
-            oVar.M.getWindow().addFlags(128);
-        } catch (Exception e2) {
-            ef4.g(e2, true);
-        }
-    }
-
-    @Override // l6d
-    public final ViewGroup h() {
-        return null;
-    }
-
-    @Override // l6d
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // l6d
-    public final void c() {
-    }
-
-    @Override // l6d
-    public final void a(boolean z, h6d h6dVar, float f, boolean z2) {
+        return 1000.0f / f;
     }
 }

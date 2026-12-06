@@ -1,20 +1,43 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class xkc {
+    public float a;
+    public float b;
+    public float c;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class xkc extends ImageReceiver {
-    public final /* synthetic */ ykc K1;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xkc(ykc ykcVar) {
-        super(null);
-        this.K1 = ykcVar;
+    public xkc(float f) {
+        d(f);
     }
 
-    @Override // org.telegram.messenger.ImageReceiver, mm
-    public final void invalidate() {
-        this.K1.invalidate();
+    public final boolean a(float f) {
+        float f2 = this.b;
+        float A = xg4.A(this.c, f2, f, f2);
+        if (this.a == A) {
+            return false;
+        }
+        this.a = A;
+        return true;
+    }
+
+    public final boolean b(float f) {
+        return this.c != f;
+    }
+
+    public final void c(boolean z) {
+        if (!z) {
+            this.b = this.a;
+            return;
+        }
+        float f = this.c;
+        this.a = f;
+        this.b = f;
+    }
+
+    public final void d(float f) {
+        this.b = f;
+        this.c = f;
+        this.a = f;
     }
 }

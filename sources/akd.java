@@ -1,49 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class akd implements ild {
-    public final byte a;
+public final class akd {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public akd(int i) {
-        this.a = i;
+    public akd(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return ild.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ild)) {
-            return false;
-        }
-        ild ildVar = (ild) obj;
-        return this.a == ildVar.zza() && cld.a.equals(ildVar.zzb());
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (cld.a.hashCode() ^ 2041407134);
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + cld.a + ')';
-    }
-
-    @Override // ild
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // ild
-    public final cld zzb() {
-        return cld.a;
+    public final IllegalArgumentException a() {
+        Object obj = this.a;
+        return new IllegalArgumentException(ez6.o(String.valueOf(obj), "=", String.valueOf(this.c), pvb.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
     }
 }

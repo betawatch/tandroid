@@ -1,130 +1,139 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
+import android.content.ContentResolver;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Binder;
+import android.os.Build;
+import android.os.Process;
+import android.util.Log;
+import j$.util.concurrent.ConcurrentHashMap;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ljd extends AbstractSet {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cr2 b;
+public abstract class ljd {
+    public static final Object f = new Object();
+    public static Context g;
+    public static volatile Boolean h;
+    public final ou9 a;
+    public final String b;
+    public final String c;
+    public final Object d;
+    public volatile uid e = null;
 
-    public /* synthetic */ ljd(cr2 cr2Var, byte b) {
-        this.a = b;
-        this.b = cr2Var;
+    public ljd(ou9 ou9Var, String str, Object obj) {
+        if (((Uri) ou9Var.b) == null) {
+            eg6.i("Must pass a valid SharedPreferences file name or ContentProvider URI");
+            throw null;
+        }
+        this.a = ou9Var;
+        String valueOf = String.valueOf((String) ou9Var.c);
+        this.c = str.length() != 0 ? valueOf.concat(str) : new String(valueOf);
+        String valueOf2 = String.valueOf((String) ou9Var.d);
+        this.b = str.length() != 0 ? valueOf2.concat(str) : new String(valueOf2);
+        this.d = obj;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        byte b = this.a;
-        cr2 cr2Var = this.b;
-        switch (b) {
-            case 0:
-                cr2Var.clear();
-                break;
-            default:
-                cr2Var.clear();
-                break;
+    public static void b(Context context) {
+        Context applicationContext;
+        if (g == null) {
+            synchronized (f) {
+                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
+                    context = applicationContext;
+                }
+                if (g != context) {
+                    h = null;
+                }
+                g = context;
+            }
         }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        cr2 cr2Var = this.b;
-        switch (b) {
-            case 0:
-                Map m = cr2Var.m();
-                if (m != null) {
-                    return m.entrySet().contains(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int s = cr2Var.s(entry.getKey());
-                    if (s != -1) {
-                        Object[] objArr = cr2Var.e;
-                        objArr.getClass();
-                        if (pef.a(objArr[s], entry.getValue())) {
-                            return true;
-                        }
-                    }
-                }
+    public static Object c(lld lldVar) {
+        try {
+            return lldVar.zzp();
+        } catch (SecurityException unused) {
+            long clearCallingIdentity = Binder.clearCallingIdentity();
+            try {
+                return lldVar.zzp();
+            } finally {
+                Binder.restoreCallingIdentity(clearCallingIdentity);
+            }
+        }
+    }
+
+    public static boolean e() {
+        if (h == null) {
+            Context context = g;
+            if (context == null) {
                 return false;
-            default:
-                return cr2Var.containsKey(obj);
+            }
+            h = Boolean.valueOf(d4f.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), Binder.getCallingPid() == Process.myPid() ? context.getPackageName() : null) == 0);
         }
+        return h.booleanValue();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        byte b = this.a;
-        cr2 cr2Var = this.b;
-        switch (b) {
-            case 0:
-                Map m = cr2Var.m();
-                return m != null ? m.entrySet().iterator() : new sid(cr2Var, (byte) 1);
-            default:
-                Map m2 = cr2Var.m();
-                return m2 != null ? m2.keySet().iterator() : new sid(cr2Var, (byte) 0);
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0091 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0092  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object a() {
+        Object obj;
+        String b;
+        Object obj2 = null;
+        if (g == null) {
+            fpb.c("Must call PhenotypeFlag.init() first");
+            return null;
         }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        cr2 cr2Var = this.b;
-        switch (b) {
-            case 0:
-                Map m = cr2Var.m();
-                if (m == null) {
-                    if (obj instanceof Map.Entry) {
-                        Map.Entry entry = (Map.Entry) obj;
-                        if (!cr2Var.p()) {
-                            int q = cr2Var.q();
-                            Object key = entry.getKey();
-                            Object value = entry.getValue();
-                            Object obj2 = cr2Var.b;
-                            obj2.getClass();
-                            int[] iArr = cr2Var.c;
-                            iArr.getClass();
-                            Object[] objArr = cr2Var.d;
-                            objArr.getClass();
-                            Object[] objArr2 = cr2Var.e;
-                            objArr2.getClass();
-                            int a = pcf.a(key, value, q, obj2, iArr, objArr, objArr2);
-                            if (a != -1) {
-                                cr2Var.o(a, q);
-                                cr2Var.h--;
-                                cr2Var.f += 32;
-                                break;
-                            }
+        if (e() ? ((Boolean) c(new mv2("gms:phenotype:phenotype_flag:debug_bypass_phenotype"))).booleanValue() : false) {
+            String str = this.b;
+            Log.w("PhenotypeFlag", str.length() != 0 ? "Bypass reading Phenotype values for flag: ".concat(str) : new String("Bypass reading Phenotype values for flag: "));
+        } else if (((Uri) this.a.b) != null) {
+            if (this.e == null) {
+                ContentResolver contentResolver = g.getContentResolver();
+                Uri uri = (Uri) this.a.b;
+                ConcurrentHashMap concurrentHashMap = uid.h;
+                uid uidVar = (uid) concurrentHashMap.get(uri);
+                if (uidVar == null) {
+                    uidVar = new uid(contentResolver, uri);
+                    uid uidVar2 = (uid) concurrentHashMap.putIfAbsent(uri, uidVar);
+                    if (uidVar2 == null) {
+                        uidVar.a.registerContentObserver(uidVar.b, false, uidVar.c);
+                    } else {
+                        uidVar = uidVar2;
+                    }
+                }
+                this.e = uidVar;
+            }
+            String str2 = (String) c(new cxa(this, this.e, (byte) 13));
+            if (str2 != null) {
+                obj = d(str2);
+                if (obj == null) {
+                    return obj;
+                }
+                String str3 = this.c;
+                if (e()) {
+                    try {
+                        b = tuf.b(g.getContentResolver(), str3);
+                    } catch (SecurityException unused) {
+                        long clearCallingIdentity = Binder.clearCallingIdentity();
+                        try {
+                            b = tuf.b(g.getContentResolver(), str3);
+                        } finally {
+                            Binder.restoreCallingIdentity(clearCallingIdentity);
                         }
                     }
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                Map m2 = cr2Var.m();
-                if (m2 == null) {
-                    if (cr2Var.v(obj) == cr2.x) {
-                        break;
+                    if (b != null) {
+                        obj2 = d(b);
                     }
-                } else {
-                    break;
                 }
-                break;
+                return obj2 != null ? obj2 : this.d;
+            }
         }
-        return false;
+        obj = null;
+        if (obj == null) {
+        }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.a;
-        cr2 cr2Var = this.b;
-        switch (b) {
-        }
-        return cr2Var.size();
-    }
+    public abstract Object d(String str);
 }

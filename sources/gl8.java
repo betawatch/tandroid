@@ -1,681 +1,494 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.app.Activity;
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.graphics.drawable.BitmapDrawable;
+import android.util.Property;
+import android.view.ScaleGestureDetector;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.widget.ImageView;
+import j$.util.Objects;
 import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
 public final class gl8 {
-    public static Paint B;
-    public static final RectF C = new RectF();
-    public int A;
-    public final TextPaint a;
-    public final TextPaint b;
-    public final TextPaint c;
-    public final TextPaint d;
-    public final TextPaint e;
-    public final Paint f;
-    public final Paint g;
-    public final Paint h;
-    public final Paint i;
-    private final Path j;
-    public final Matrix k;
-    public final RectF l;
-    public final RectF m;
-    public final Rect n;
-    public final ArrayList o;
-    public final ArrayList p;
-    public final RectF q;
-    public final RectF r;
-    public final RectF s;
-    public fl8 t;
-    public boolean u;
-    public float v;
-    public float w;
-    public dl8 x;
-    public BitmapShader y;
-    public int z;
+    public final dl8 a;
+    public final ke3 b;
+    public byte c = 0;
+    public byte d = 0;
+    public ap4 e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
 
-    public gl8() {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        this.b = textPaint2;
-        TextPaint textPaint3 = new TextPaint(1);
-        this.c = textPaint3;
-        TextPaint textPaint4 = new TextPaint(1);
-        this.d = textPaint4;
-        TextPaint textPaint5 = new TextPaint(1);
-        this.e = textPaint5;
-        this.f = new Paint(3);
-        Paint paint = new Paint();
-        this.g = paint;
-        this.h = new Paint(1);
-        Paint paint2 = new Paint(1);
-        this.i = paint2;
-        this.j = new Path();
-        this.k = new Matrix();
-        this.l = new RectF();
-        this.m = new RectF();
-        this.n = new Rect();
-        this.o = new ArrayList();
-        this.p = new ArrayList();
-        this.q = new RectF();
-        this.r = new RectF();
-        this.s = new RectF();
-        textPaint.setTextSize(pl.M(10.5f));
-        textPaint.setTypeface(pl.o());
-        textPaint2.setTextSize(pl.M(15.0f));
-        textPaint3.setTextSize(pl.M(22.0f));
-        textPaint4.setTextSize(pl.M(16.0f));
-        textPaint4.setTypeface(pl.o());
-        textPaint5.setTextSize(pl.M(12.0f));
-        textPaint5.setColor(-16777216);
-        paint.setFilterBitmap(false);
-        paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeWidth(pl.M(2.0f));
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeJoin(Paint.Join.ROUND);
+    public gl8(ke3 ke3Var, dl8 dl8Var) {
+        this.b = ke3Var;
+        this.a = dl8Var;
     }
 
-    public static void c(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
-        RectF rectF = C;
-        rectF.set(f, f2, f3 + f, f4 + f2);
-        canvas.drawRoundRect(rectF, f5, f5, B);
-    }
-
-    public final void a(Bitmap bitmap, float f, float f2, float f3, float f4) {
-        el8 el8Var = new el8();
-        el8Var.a = bitmap;
-        el8Var.b.set(f, f2, f3 + f, f4 + f2);
-        this.p.add(el8Var);
-    }
-
-    public final fl8 b(CharSequence charSequence, TextPaint textPaint, int i, float f, float f2, Layout.Alignment alignment, boolean z) {
-        if (TextUtils.isEmpty(charSequence) || i <= 0) {
-            return null;
-        }
-        CharSequence ellipsize = TextUtils.ellipsize(charSequence.toString().replace('\n', ' '), textPaint, i, TextUtils.TruncateAt.END);
-        int min = z ? Math.min(i, (int) Math.ceil(textPaint.measureText(ellipsize, 0, ellipsize.length()))) : i;
-        fl8 fl8Var = new fl8();
-        fl8Var.a = new StaticLayout(ellipsize, textPaint, Math.max(1, min), alignment, 1.0f, 0.0f, false);
-        fl8Var.b = f;
-        fl8Var.c = f2;
-        this.o.add(fl8Var);
-        return fl8Var;
-    }
-
-    public final void d(float f, float f2, float f3, Canvas canvas, RectF rectF) {
-        if (this.x == null) {
+    public final void a(mkc mkcVar) {
+        ap4 ap4Var;
+        if (this.c != 1 || (ap4Var = this.e) == null) {
             return;
         }
-        int i = (int) (255.0f * f3);
-        canvas.save();
-        canvas.translate(f, f2);
-        float f4 = rectF.left - f;
-        float f5 = rectF.top - f2;
-        float f6 = rectF.right - f;
-        float f7 = rectF.bottom - f2;
-        RectF rectF2 = this.l;
-        rectF2.set(f4, f5, f6, f7);
-        int i2 = this.x.b;
-        Paint paint = this.h;
-        paint.setColor(i2);
-        paint.setAlpha(i);
-        canvas.drawRect(rectF2, paint);
-        BitmapShader bitmapShader = this.y;
-        Paint paint2 = this.f;
-        if (bitmapShader != null) {
-            Bitmap bitmap = this.x.n;
-            float max = Math.max(rectF2.width() / bitmap.getWidth(), rectF2.height() / bitmap.getHeight());
-            Matrix matrix = this.k;
-            matrix.setScale(max, max);
-            matrix.postTranslate(((rectF2.width() - (bitmap.getWidth() * max)) / 2.0f) + rectF2.left, ((rectF2.height() - (bitmap.getHeight() * max)) / 2.0f) + rectF2.top);
-            this.y.setLocalMatrix(matrix);
-            paint2.setShader(this.y);
-            paint2.setAlpha(i);
-            canvas.drawRect(rectF2, paint2);
-            paint2.setShader(null);
-        }
-        RectF rectF3 = this.s;
-        int i3 = 0;
-        if (!rectF3.isEmpty()) {
-            float f8 = rectF2.left;
-            float f9 = rectF3.top;
-            float f10 = rectF2.right;
-            float f11 = rectF3.bottom;
-            RectF rectF4 = this.m;
-            rectF4.set(f8, f9, f10, f11);
-            int width = this.x.l.getWidth();
-            int height = this.x.l.getHeight();
-            Rect rect = this.n;
-            rect.set(0, 0, width, height);
-            int min = (int) Math.min(rect.height(), rect.width() * (rectF4.height() / rectF4.width()));
-            int height2 = (rect.height() - min) / 2;
-            rect.top = height2;
-            rect.bottom = height2 + min;
-            paint2.setAlpha(i);
-            canvas.drawBitmap(this.x.l, rect, rectF4, paint2);
-        }
-        paint2.setAlpha(i);
-        int i4 = 0;
-        while (true) {
-            ArrayList arrayList = this.p;
-            if (i4 >= arrayList.size()) {
-                break;
-            }
-            el8 el8Var = (el8) arrayList.get(i4);
-            canvas.drawBitmap(el8Var.a, (Rect) null, el8Var.b, paint2);
-            i4++;
-        }
-        int i5 = this.x.d;
-        TextPaint textPaint = this.a;
-        textPaint.setColor(i5);
-        int i6 = this.x.c;
-        TextPaint textPaint2 = this.b;
-        textPaint2.setColor(i6);
-        int i7 = this.x.c;
-        TextPaint textPaint3 = this.c;
-        textPaint3.setColor(i7);
-        int i8 = this.x.c;
-        TextPaint textPaint4 = this.d;
-        textPaint4.setColor(i8);
-        textPaint.setAlpha((int) (textPaint.getAlpha() * f3));
-        textPaint2.setAlpha(i);
-        textPaint3.setAlpha(i);
-        textPaint4.setAlpha(i);
-        while (true) {
-            ArrayList arrayList2 = this.o;
-            if (i3 >= arrayList2.size()) {
-                break;
-            }
-            fl8 fl8Var = (fl8) arrayList2.get(i3);
-            canvas.save();
-            canvas.translate(fl8Var.b, fl8Var.c);
-            fl8Var.a.draw(canvas);
-            canvas.restore();
-            i3++;
-        }
-        if (this.u) {
-            int i9 = this.x.c;
-            Paint paint3 = this.i;
-            paint3.setColor(i9);
-            paint3.setAlpha(i);
-            float M = pl.M(12.0f);
-            this.j.rewind();
-            this.j.moveTo(this.v - M, this.w);
-            this.j.lineTo(this.v + M, this.w);
-            this.j.moveTo((this.v + M) - pl.M(6.0f), this.w - pl.M(6.0f));
-            this.j.lineTo(this.v + M, this.w);
-            this.j.lineTo((this.v + M) - pl.M(6.0f), this.w + pl.M(6.0f));
-            canvas.drawPath(this.j, paint3);
-        }
-        RectF rectF5 = this.q;
-        if (!rectF5.isEmpty()) {
-            paint.setColor(-1);
-            paint.setAlpha(i);
-            canvas.drawRoundRect(rectF5, pl.M(6.0f), pl.M(6.0f), paint);
-            Paint paint4 = this.g;
-            paint4.setAlpha(i);
-            canvas.drawBitmap(this.x.q, (Rect) null, this.r, paint4);
-            if (this.t != null) {
-                this.e.setAlpha(i);
-                canvas.save();
-                fl8 fl8Var2 = this.t;
-                canvas.translate(fl8Var2.b, fl8Var2.c);
-                this.t.a.draw(canvas);
-                canvas.restore();
-            }
-        }
-        canvas.restore();
+        this.e = null;
+        this.c = (byte) 0;
+        ap4Var.N = true;
+        ap4Var.d();
+        ul.f3(new zh4(ap4Var, mkcVar, (byte) 9), 100L);
+        this.b.d();
     }
 
-    public final float e(cl8[] cl8VarArr, float f, int i, int i2, float f2, float f3) {
-        TextPaint textPaint;
-        int i3;
-        TextPaint textPaint2;
-        gl8 gl8Var = this;
-        int min = Math.min(cl8VarArr.length, 4);
-        if (min == 0) {
-            return f;
+    public final void b() {
+        c(true, false);
+    }
+
+    public final void c(boolean z, boolean z2) {
+        byte b = this.c;
+        if (b == 3) {
+            return;
         }
-        int M = pl.M(10.0f);
-        float[] fArr = new float[min];
-        int i4 = 0;
-        int i5 = 0;
-        float f4 = 0.0f;
-        while (true) {
-            textPaint = gl8Var.b;
-            i3 = i4;
-            textPaint2 = gl8Var.a;
-            if (i5 >= min) {
-                break;
-            }
-            cl8 cl8Var = cl8VarArr[i5];
-            String str = (String) cl8Var.b;
-            float measureText = str != null ? textPaint2.measureText(str) : 0.0f;
-            float ceil = (float) Math.ceil(Math.max(measureText, ((String) cl8Var.c) != null ? textPaint.measureText(r7) : 0.0f));
-            fArr[i5] = ceil;
-            f4 += ceil;
-            i5++;
-            i4 = i3;
+        this.c = (byte) 3;
+        this.f = z2;
+        ap4 ap4Var = this.e;
+        ke3 ke3Var = this.b;
+        dl8 dl8Var = this.a;
+        if (ap4Var == null) {
+            dl8Var.m0();
+            ke3Var.g(this, b);
+            return;
         }
-        int i6 = min - 1;
-        float f5 = i2 - (M * i6);
-        float f6 = M;
-        byte b = 1;
-        if (f4 > f5) {
-            float f7 = f5 / f4;
-            for (int i7 = i3; i7 < min; i7++) {
-                fArr[i7] = (float) Math.floor(fArr[i7] * f7);
+        this.e = null;
+        boolean z3 = z && b == 1;
+        Objects.requireNonNull(dl8Var);
+        dk8 dk8Var = new dk8(dl8Var, (byte) 4);
+        if (!ap4Var.N) {
+            ap4Var.N = true;
+            ap4Var.d();
+            jxa jxaVar = ap4Var.G;
+            if (jxaVar != null) {
+                jxaVar.d();
+                ap4Var.H.d();
             }
-        } else if (min > 1) {
-            f6 += (f5 - f4) / i6;
+            if (z3 && ap4Var.h) {
+                AnimatorSet animatorSet = new AnimatorSet();
+                animatorSet.setDuration(250L);
+                animatorSet.setInterpolator(n63.f);
+                animatorSet.playTogether(ObjectAnimator.ofFloat(ap4Var.j, (Property<zo4, Float>) View.ALPHA, 0.0f), ObjectAnimator.ofFloat(ap4Var.j, (Property<zo4, Float>) View.SCALE_X, 0.1f), ObjectAnimator.ofFloat(ap4Var.j, (Property<zo4, Float>) View.SCALE_Y, 0.1f));
+                animatorSet.addListener(new v5(ap4Var, dk8Var, (byte) 22));
+                animatorSet.start();
+            } else {
+                ap4Var.f(dk8Var);
+            }
         }
-        float f8 = f6;
-        float f9 = i;
-        int i8 = i3;
-        while (i8 < min) {
-            cl8 cl8Var2 = cl8VarArr[i8];
-            int i9 = (int) fArr[i8];
-            if (min == b) {
-                i9 = i2;
+        ke3Var.g(this, b);
+    }
+
+    public final Bitmap d() {
+        Bitmap bitmap;
+        ap4 ap4Var = this.e;
+        if (ap4Var == null) {
+            return null;
+        }
+        try {
+            ImageView imageView = ap4Var.n;
+            if (imageView != null && imageView.getVisibility() == 0 && (ap4Var.n.getDrawable() instanceof BitmapDrawable) && (bitmap = ((BitmapDrawable) ap4Var.n.getDrawable()).getBitmap()) != null && !bitmap.isRecycled()) {
+                return bitmap.copy(bitmap.getConfig() != null ? bitmap.getConfig() : Bitmap.Config.ARGB_8888, false);
             }
-            byte b2 = cl8Var2.a;
-            Layout.Alignment alignment = b2 == b ? Layout.Alignment.ALIGN_NORMAL : b2 == 3 ? Layout.Alignment.ALIGN_OPPOSITE : b2 == 2 ? Layout.Alignment.ALIGN_CENTER : (min <= b || i8 != i6) ? (min <= 2 || i8 <= 0) ? Layout.Alignment.ALIGN_NORMAL : Layout.Alignment.ALIGN_CENTER : Layout.Alignment.ALIGN_OPPOSITE;
-            gl8Var.b((String) cl8Var2.b, textPaint2, i9, f9, f, alignment, false);
-            b((String) cl8Var2.c, textPaint, i9, f9, f + f2, alignment, false);
-            f9 += fArr[i8] + f8;
-            i8++;
-            gl8Var = this;
-            textPaint2 = textPaint2;
+            hl8 hl8Var = ap4Var.l;
+            if (hl8Var == null || !hl8Var.isAvailable()) {
+                return null;
+            }
+            return ap4Var.l.getBitmap();
+        } catch (Throwable th) {
+            if4.g(th, true);
+            return null;
+        }
+    }
+
+    public final void e() {
+        ap4 ap4Var = this.e;
+        if (ap4Var != null) {
+            ap4Var.l();
+        }
+        this.b.d();
+    }
+
+    public final boolean f() {
+        return this.c != 3;
+    }
+
+    public final boolean g() {
+        if (this.e == null) {
+            return false;
+        }
+        byte b = this.c;
+        return b == 1 || (b == 2 && this.d == 1);
+    }
+
+    public final void h() {
+        byte b = this.c;
+        if (b == 3) {
+            return;
+        }
+        if (b != 0) {
+            b();
+        } else {
+            this.c = (byte) 3;
+            this.b.g(this, 0);
+        }
+    }
+
+    public final hl8 i(Activity activity, Bitmap bitmap, boolean z) {
+        ke3 ke3Var;
+        float f;
+        int i;
+        byte b;
+        if (this.c != 0) {
+            i8d.g(this.c, "startFloating in state ");
+            return null;
+        }
+        ke3 ke3Var2 = this.b;
+        ArrayList arrayList = (ArrayList) ke3Var2.c;
+        final byte b2 = 1;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            gl8 gl8Var = (gl8) arrayList.get(size);
+            if (gl8Var != this && gl8Var.g() && gl8Var.a.W() == this.a.W()) {
+                gl8Var.b();
+            }
+        }
+        final ap4 ap4Var = new ap4(this, activity);
+        this.e = ap4Var;
+        RectF rectF = new RectF();
+        dl8 dl8Var = ap4Var.b;
+        boolean z2 = ap4Var.d;
+        if (z2) {
+            float M = ul.M(126.0f);
+            SharedPreferences sharedPreferences = (SharedPreferences) pm4.V(true).a;
+            float f2 = sharedPreferences.getFloat("x", -1.0f);
+            float f3 = sharedPreferences.getFloat("y", -1.0f);
+            float p = f2 != -1.0f ? ap4.p(f2, M) : (ul.q.x - M) - ap4.n();
+            float e = (f3 != -1.0f ? ap4.e(f3, M) : ap4.e(ap4.n() + a.getCurrentActionBarHeight(), M)) + ul.m;
+            rectF.set(p, e, p + M, M + e);
+            ap4Var.D = 1.0f;
+            ap4Var.C = 1.0f;
+        } else {
+            ap4.k(rectF, dl8Var.Z(), dl8Var.x0());
+            ap4Var.C = ((SharedPreferences) pm4.V(z2).a).getFloat("scale_factor", 1.0f);
+            Point point = ul.q;
+            ap4Var.D = (Math.min(point.x, point.y) - (ap4.n() * 2.0f)) / ap4Var.i();
+        }
+        ap4Var.A = (int) rectF.width();
+        ap4Var.B = (int) rectF.height();
+        ap4Var.E = rectF.left;
+        ap4Var.F = rectF.top - ul.m;
+        int Z = dl8Var.Z();
+        int x0 = dl8Var.x0();
+        float f4 = ((Z <= 0 || x0 <= 0) ? 0.5625f : ((float) x0) / ((float) Z)) < 1.0f ? 0.6f : 0.45f;
+        omc omcVar = ap4Var.I;
+        omcVar.q = f4;
+        omcVar.a();
+        jxa jxaVar = new jxa(ap4Var, ap4.W);
+        kxa kxaVar = new kxa();
+        kxaVar.a(0.75f);
+        kxaVar.b(650.0f);
+        jxaVar.m = kxaVar;
+        final byte b3 = 0;
+        jxaVar.a(new xu3() { // from class: ro4
+            @Override // xu3
+            public final void a(jxa jxaVar2, boolean z3, float f5, float f6) {
+                byte b4 = b3;
+                ap4 ap4Var2 = ap4Var;
+                switch (b4) {
+                    case 0:
+                        ((SharedPreferences) pm4.V(ap4Var2.d).a).edit().putFloat("x", f5).apply();
+                        ap4Var2.a.b.d();
+                        break;
+                    default:
+                        ((SharedPreferences) pm4.V(ap4Var2.d).a).edit().putFloat("y", f5).apply();
+                        ap4Var2.a.b.d();
+                        break;
+                }
+            }
+        });
+        ap4Var.G = jxaVar;
+        jxa jxaVar2 = new jxa(ap4Var, ap4.X);
+        kxa kxaVar2 = new kxa();
+        kxaVar2.a(0.75f);
+        kxaVar2.b(650.0f);
+        jxaVar2.m = kxaVar2;
+        jxaVar2.a(new xu3() { // from class: ro4
+            @Override // xu3
+            public final void a(jxa jxaVar22, boolean z3, float f5, float f6) {
+                byte b4 = b2;
+                ap4 ap4Var2 = ap4Var;
+                switch (b4) {
+                    case 0:
+                        ((SharedPreferences) pm4.V(ap4Var2.d).a).edit().putFloat("x", f5).apply();
+                        ap4Var2.a.b.d();
+                        break;
+                    default:
+                        ((SharedPreferences) pm4.V(ap4Var2.d).a).edit().putFloat("y", f5).apply();
+                        ap4Var2.a.b.d();
+                        break;
+                }
+            }
+        });
+        ap4Var.H = jxaVar2;
+        Activity activity2 = ap4Var.c;
+        int scaledTouchSlop = ViewConfiguration.get(activity2).getScaledTouchSlop();
+        ScaleGestureDetector scaleGestureDetector = new ScaleGestureDetector(activity2, new p53(ap4Var, b2));
+        ap4Var.s = scaleGestureDetector;
+        scaleGestureDetector.setQuickScaleEnabled(false);
+        ap4Var.s.setStylusScaleEnabled(false);
+        ap4Var.t = new kt4(activity2, new wo4(ap4Var, scaledTouchSlop));
+        ap4Var.k = new so4(ap4Var, activity2, b2);
+        zo4 zo4Var = new zo4(ap4Var, activity2);
+        ap4Var.j = zo4Var;
+        zo4Var.addView(ap4Var.k, n0f.c(-1.0f, -1));
+        so4 so4Var = ap4Var.k;
+        if (z2) {
+            so4Var.setOutlineProvider(wpc.a);
+        } else {
+            float M2 = ul.M(10.0f);
+            mj mjVar = wpc.a;
+            so4Var.setOutlineProvider(new upc(0, M2));
+            qwb.h(svb.Vg, null, ap4Var.k);
+        }
+        ap4Var.k.setClipToOutline(true);
+        ImageView imageView = new ImageView(activity2);
+        ap4Var.n = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_XY);
+        ap4Var.n.setVisibility(8);
+        ap4Var.k.addView(ap4Var.n, n0f.c(-1.0f, -1));
+        byte b4 = 3;
+        if (z2) {
+            xo4 xo4Var = new xo4(ap4Var, activity2);
+            ap4Var.r = xo4Var;
+            ap4Var.k.addView(xo4Var, n0f.c(-1.0f, -1));
+            ke3Var = ke3Var2;
+            f = -1.0f;
+            i = -1;
+        } else {
+            omcVar.n = new v35(ap4Var, (byte) 28);
+            ap4Var.o = new so4(ap4Var, activity2, b3);
+            so4 so4Var2 = ap4Var.o;
+            Objects.requireNonNull(so4Var2);
+            ap4Var.J = new f6a(new sk4(so4Var2, b4), true);
+            ap4Var.o.setWillNotDraw(false);
+            ap4Var.o.setAlpha(0.0f);
+            View view = new View(activity2);
+            view.setBackgroundColor(1275068416);
+            ap4Var.o.addView(view, n0f.c(-1.0f, -1));
+            int M3 = ul.M(8.0f);
+            ImageView imageView2 = new ImageView(activity2);
+            imageView2.setImageResource(R.drawable.pip_video_close);
+            int i2 = svb.Wg;
+            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+            qwb.s(imageView2, i2, null, mode);
+            int i3 = svb.i6;
+            ke3Var = ke3Var2;
+            kg0 f0 = svb.f0(svb.x0(null, i3, false), 1, -1);
+            mwb M4 = qwb.M(i3);
+            imageView2.setBackground(f0);
+            qwb.j(imageView2, f0, null, M4, null);
+            imageView2.setPadding(M3, M3, M3, M3);
+            imageView2.setOnClickListener(new View.OnClickListener() { // from class: po4
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view2) {
+                    LaunchActivity launchActivity;
+                    byte b5 = b3;
+                    ap4 ap4Var2 = ap4Var;
+                    switch (b5) {
+                        case 0:
+                            ap4Var2.a.c(true, true);
+                            break;
+                        case 1:
+                            gl8 gl8Var2 = ap4Var2.a;
+                            if (gl8Var2.c == 1) {
+                                ke3 ke3Var3 = gl8Var2.b;
+                                dk8 dk8Var = new dk8(gl8Var2, (byte) 5);
+                                if (ke3Var3.b && (launchActivity = (LaunchActivity) ke3Var3.f) != null && !ul.H1(launchActivity)) {
+                                    dk8Var.run();
+                                    break;
+                                } else {
+                                    ((ArrayList) ke3Var3.d).add(dk8Var);
+                                    if (((LaunchActivity) ke3Var3.f) != null && !ke3Var3.a) {
+                                        try {
+                                            Intent intent = new Intent(org.telegram.messenger.a.b, ((LaunchActivity) ke3Var3.f).getClass());
+                                            intent.addFlags(TLObject.FLAG_28);
+                                            org.telegram.messenger.a.b.startActivity(intent);
+                                            break;
+                                        } catch (Exception e2) {
+                                            if4.g(e2, true);
+                                            return;
+                                        }
+                                    }
+                                }
+                            }
+                            break;
+                        default:
+                            ap4Var2.r();
+                            break;
+                    }
+                }
+            });
+            ap4Var.o.addView(imageView2, n0f.d(38, 38.0f, 5, 0.0f, 4.0f, 4.0f, 0.0f));
+            ImageView imageView3 = new ImageView(activity2);
+            imageView3.setImageResource(R.drawable.pip_video_expand);
+            qwb.s(imageView3, i2, null, mode);
+            final byte b5 = 1;
+            kg0 f02 = svb.f0(svb.x0(null, i3, false), 1, -1);
+            mwb M5 = qwb.M(i3);
+            imageView3.setBackground(f02);
+            qwb.j(imageView3, f02, null, M5, null);
+            imageView3.setPadding(M3, M3, M3, M3);
+            imageView3.setOnClickListener(new View.OnClickListener() { // from class: po4
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view2) {
+                    LaunchActivity launchActivity;
+                    byte b52 = b5;
+                    ap4 ap4Var2 = ap4Var;
+                    switch (b52) {
+                        case 0:
+                            ap4Var2.a.c(true, true);
+                            break;
+                        case 1:
+                            gl8 gl8Var2 = ap4Var2.a;
+                            if (gl8Var2.c == 1) {
+                                ke3 ke3Var3 = gl8Var2.b;
+                                dk8 dk8Var = new dk8(gl8Var2, (byte) 5);
+                                if (ke3Var3.b && (launchActivity = (LaunchActivity) ke3Var3.f) != null && !ul.H1(launchActivity)) {
+                                    dk8Var.run();
+                                    break;
+                                } else {
+                                    ((ArrayList) ke3Var3.d).add(dk8Var);
+                                    if (((LaunchActivity) ke3Var3.f) != null && !ke3Var3.a) {
+                                        try {
+                                            Intent intent = new Intent(org.telegram.messenger.a.b, ((LaunchActivity) ke3Var3.f).getClass());
+                                            intent.addFlags(TLObject.FLAG_28);
+                                            org.telegram.messenger.a.b.startActivity(intent);
+                                            break;
+                                        } catch (Exception e2) {
+                                            if4.g(e2, true);
+                                            return;
+                                        }
+                                    }
+                                }
+                            }
+                            break;
+                        default:
+                            ap4Var2.r();
+                            break;
+                    }
+                }
+            });
+            ap4Var.o.addView(imageView3, n0f.d(38, 38.0f, 5, 0.0f, 4.0f, 48.0f, 0.0f));
+            ImageView imageView4 = new ImageView(activity2);
+            ap4Var.p = imageView4;
+            qwb.s(imageView4, i2, null, mode);
+            qwb.R(ap4Var.p, svb.f0(svb.x0(null, i3, false), 1, -1), null, qwb.M(i3), null);
+            final byte b6 = 2;
+            ap4Var.p.setOnClickListener(new View.OnClickListener() { // from class: po4
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view2) {
+                    LaunchActivity launchActivity;
+                    byte b52 = b6;
+                    ap4 ap4Var2 = ap4Var;
+                    switch (b52) {
+                        case 0:
+                            ap4Var2.a.c(true, true);
+                            break;
+                        case 1:
+                            gl8 gl8Var2 = ap4Var2.a;
+                            if (gl8Var2.c == 1) {
+                                ke3 ke3Var3 = gl8Var2.b;
+                                dk8 dk8Var = new dk8(gl8Var2, (byte) 5);
+                                if (ke3Var3.b && (launchActivity = (LaunchActivity) ke3Var3.f) != null && !ul.H1(launchActivity)) {
+                                    dk8Var.run();
+                                    break;
+                                } else {
+                                    ((ArrayList) ke3Var3.d).add(dk8Var);
+                                    if (((LaunchActivity) ke3Var3.f) != null && !ke3Var3.a) {
+                                        try {
+                                            Intent intent = new Intent(org.telegram.messenger.a.b, ((LaunchActivity) ke3Var3.f).getClass());
+                                            intent.addFlags(TLObject.FLAG_28);
+                                            org.telegram.messenger.a.b.startActivity(intent);
+                                            break;
+                                        } catch (Exception e2) {
+                                            if4.g(e2, true);
+                                            return;
+                                        }
+                                    }
+                                }
+                            }
+                            break;
+                        default:
+                            ap4Var2.r();
+                            break;
+                    }
+                }
+            });
+            ap4Var.p.setVisibility(dl8Var.K0() ? 0 : 8);
+            ap4Var.o.addView(ap4Var.p, n0f.e(38, 38, 17));
+            yo4 yo4Var = new yo4(ap4Var, activity2);
+            ap4Var.q = yo4Var;
+            yo4Var.setVisibility(dl8Var.K0() ? 0 : 8);
+            f = -1.0f;
+            i = -1;
+            ap4Var.o.addView(ap4Var.q, n0f.c(-1.0f, -1));
+            ap4Var.k.addView(ap4Var.o, n0f.c(-1.0f, -1));
+        }
+        View T = dl8Var.T();
+        ap4Var.m = T;
+        if (T != null) {
+            ul.D2(T);
+            ap4Var.k.addView(ap4Var.m, 0, n0f.c(f, i));
+        } else {
+            hl8 hl8Var = new hl8(activity2);
+            ap4Var.l = hl8Var;
+            if (z2) {
+                hl8Var.setScaleX(1.0166667f);
+                ap4Var.l.setScaleY(1.0166667f);
+            }
+            ap4Var.k.addView(ap4Var.l, 0, n0f.c(-1.0f, -1));
+        }
+        if (bitmap != null && ap4Var.l != null) {
+            ap4Var.n.setImageBitmap(bitmap);
+            ap4Var.n.setVisibility(0);
+            ap4Var.l.setFirstFrameCallback(new qo4(ap4Var, (byte) 3));
+        }
+        ap4Var.a();
+        if (z) {
+            ap4Var.j.setAlpha(0.0f);
+            ap4Var.j.setScaleX(0.1f);
+            ap4Var.j.setScaleY(0.1f);
+            AnimatorSet animatorSet = new AnimatorSet();
+            animatorSet.setDuration(250L);
+            animatorSet.setInterpolator(n63.f);
+            b = 1;
+            animatorSet.playTogether(ObjectAnimator.ofFloat(ap4Var.j, (Property<zo4, Float>) View.ALPHA, 1.0f), ObjectAnimator.ofFloat(ap4Var.j, (Property<zo4, Float>) View.SCALE_X, 1.0f), ObjectAnimator.ofFloat(ap4Var.j, (Property<zo4, Float>) View.SCALE_Y, 1.0f));
+            animatorSet.start();
+        } else {
             b = 1;
         }
-        return f + f2 + f3 + pl.M(12.0f);
-    }
-
-    public final int f(dl8 dl8Var, int i) {
-        BitmapShader bitmapShader;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        float f7;
-        float f8;
-        float max;
-        float f9;
-        float f10;
-        float f11;
-        int i2;
-        int i3;
-        gl8 gl8Var;
-        float f12;
-        float f13;
-        float f14;
-        float M;
-        float f15;
-        float M2;
-        float min;
-        float f16;
-        float f17;
-        float f18;
-        boolean z;
-        int i4;
-        float f19;
-        float f20;
-        int i5;
-        if (this.x == dl8Var && this.z == i) {
-            return this.A;
-        }
-        this.x = dl8Var;
-        this.z = i;
-        if (dl8Var.n != null) {
-            Bitmap bitmap = dl8Var.n;
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-        } else {
-            bitmapShader = null;
-        }
-        this.y = bitmapShader;
-        ArrayList arrayList = this.o;
-        arrayList.clear();
-        this.p.clear();
-        this.t = null;
-        this.u = false;
-        RectF rectF = this.s;
-        rectF.setEmpty();
-        RectF rectF2 = this.q;
-        rectF2.setEmpty();
-        int M3 = pl.M(12.0f);
-        int i6 = this.z;
-        int i7 = i6 - (M3 << 1);
-        float f21 = M3;
-        float f22 = i6 - M3;
-        TextPaint textPaint = this.a;
-        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-        float f23 = fontMetrics.descent - fontMetrics.ascent;
-        TextPaint textPaint2 = this.b;
-        Paint.FontMetrics fontMetrics2 = textPaint2.getFontMetrics();
-        float f24 = fontMetrics2.descent - fontMetrics2.ascent;
-        cl8[] cl8VarArr = this.x.f;
-        float M4 = pl.M(28.0f);
-        if (this.x.k != null) {
-            f = 12.0f;
-            float width = r7.getWidth() / this.x.k.getHeight();
-            f4 = M4 * width;
-            f2 = 0.0f;
-            float f25 = i7 * 0.5f;
-            if (f4 > f25) {
-                f4 = f25;
-                f3 = f25 / width;
-            } else {
-                f3 = M4;
-            }
-        } else {
-            f = 12.0f;
-            f2 = 0.0f;
-            f3 = 0.0f;
-            f4 = 0.0f;
-        }
-        String str = this.x.e;
-        TextPaint textPaint3 = this.d;
-        if (str != null) {
-            if (f4 > f2) {
-                f5 = f22;
-                i5 = pl.M(8.0f);
-            } else {
-                f5 = f22;
-                i5 = 0;
-            }
-            f6 = textPaint3.measureText(this.x.e) + i5;
-        } else {
-            f5 = f22;
-            f6 = f2;
-        }
-        float f26 = f6 + f4;
-        TextPaint textPaint4 = textPaint3;
-        int min2 = Math.min(2, cl8VarArr.length);
-        if (min2 == 0) {
-            f7 = f21;
-            f8 = M4;
-            max = f2;
-        } else {
-            float f27 = i7;
-            f7 = f21;
-            f8 = M4;
-            max = Math.max(f27 / 4.0f, ((f27 - Math.min(f26, f27 * 0.5f)) - (pl.M(f) * min2)) / min2);
-        }
-        int length = cl8VarArr.length - 1;
-        float f28 = f2;
-        while (length >= 0 && length >= cl8VarArr.length - 2) {
-            cl8 cl8Var = cl8VarArr[length];
-            int i8 = (int) max;
-            float f29 = max;
-            String str2 = (String) cl8Var.b;
-            float measureText = str2 != null ? textPaint.measureText(str2) : f2;
-            int i9 = length;
-            String str3 = (String) cl8Var.c;
-            float max2 = Math.max(measureText, str3 != null ? textPaint2.measureText(str3) : f2);
-            float f30 = i8;
-            TextPaint textPaint5 = textPaint;
-            TextPaint textPaint6 = textPaint2;
-            float min3 = Math.min(f30, (float) Math.ceil(max2));
-            float f31 = f5 - min3;
-            String str4 = (String) cl8Var.b;
-            int i10 = (int) min3;
-            float f32 = f28;
-            Layout.Alignment alignment = Layout.Alignment.ALIGN_OPPOSITE;
-            cl8[] cl8VarArr2 = cl8VarArr;
-            float f33 = f7;
-            b(str4, textPaint5, i10, f31, f33, alignment, false);
-            b((String) cl8Var.c, textPaint6, i10, f31, f33 + f23, alignment, false);
-            f28 = Math.max(f32, f23 + f24);
-            f5 = f31 - pl.M(f);
-            length = i9 - 1;
-            textPaint2 = textPaint6;
-            f4 = f4;
-            cl8VarArr = cl8VarArr2;
-            M3 = M3;
-            max = f29;
-            textPaint4 = textPaint4;
-            f3 = f3;
-            f7 = f33;
-            textPaint = textPaint5;
-        }
-        TextPaint textPaint7 = textPaint;
-        float f34 = f3;
-        TextPaint textPaint8 = textPaint4;
-        float f35 = f7;
-        float f36 = f28;
-        float f37 = f4;
-        int i11 = M3;
-        float f38 = f8;
-        if (this.x.k != null) {
-            float f39 = f37 / f34;
-            float max3 = Math.max(pl.M(40.0f), f5 - f35);
-            if (f37 > max3) {
-                f20 = max3 / f39;
-                f19 = max3;
-            } else {
-                f19 = f37;
-                f20 = f34;
-            }
-            a(this.x.k, f35, ((Math.max(f36, f38) - f20) / 2.0f) + f35, f19, f20);
-            f9 = f35;
-            f11 = f19 + pl.M(8.0f) + f9;
-            f10 = Math.max(f36, f20);
-        } else {
-            f9 = f35;
-            f10 = f36;
-            f11 = f9;
-        }
-        if (this.x.e != null) {
-            Paint.FontMetrics fontMetrics3 = textPaint8.getFontMetrics();
-            float f40 = fontMetrics3.descent - fontMetrics3.ascent;
-            float max4 = Math.max(f10, f40);
-            b(this.x.e, textPaint8, (int) (f5 - f11), f11, cq1.y(max4, f40, 2.0f, f9), Layout.Alignment.ALIGN_NORMAL, true);
-            f10 = max4;
-        }
-        float M5 = f10 + pl.M(f) + f9;
-        dl8 dl8Var2 = this.x;
-        cl8[] cl8VarArr3 = dl8Var2.g;
-        boolean z2 = dl8Var2.l != null && ((i4 = dl8Var2.a) == 2 || i4 == 3 || i4 == 4);
-        boolean z3 = !z2 && dl8Var2.a == 1 && cl8VarArr3.length >= 2;
-        float M6 = z3 ? (i7 - pl.M(48.0f)) / 2.0f : i7;
-        if (!z2 && !z3 && this.x.m != null) {
-            M6 -= pl.M(74.0f);
-        }
-        int i12 = z3 ? 2 : 1;
-        float M7 = pl.M(22.0f);
-        float M8 = pl.M(15.0f);
-        float f41 = M6;
-        TextPaint textPaint9 = this.c;
-        textPaint9.setTextSize(M7);
-        int i13 = 0;
-        boolean z4 = z3;
-        while (i13 < Math.min(i12, cl8VarArr3.length)) {
-            String str5 = (String) cl8VarArr3[i13].c;
-            if (str5 != null) {
-                if (textPaint9.measureText(str5) > f41) {
-                    z = z2;
-                    M7 = Math.min(M7, Math.max(M8, (float) Math.floor((M7 * f41) / r1)));
-                    i13++;
-                    z2 = z;
-                }
-            }
-            z = z2;
-            i13++;
-            z2 = z;
-        }
-        boolean z5 = z2;
-        textPaint9.setTextSize(M7);
-        Paint.FontMetrics fontMetrics4 = textPaint7.getFontMetrics();
-        float f42 = fontMetrics4.descent - fontMetrics4.ascent;
-        Paint.FontMetrics fontMetrics5 = textPaint9.getFontMetrics();
-        float f43 = fontMetrics5.descent - fontMetrics5.ascent;
-        if (z5) {
-            float min4 = Math.min(this.z * (this.x.l.getHeight() / this.x.l.getWidth()), pl.M(150.0f));
-            rectF.set(f2, M5, this.z, M5 + min4);
-            float max5 = Math.max(pl.M(8.0f), ((min4 - f42) - f43) - pl.M(10.0f)) + M5;
-            if (cl8VarArr3.length > 0) {
-                cl8 cl8Var2 = cl8VarArr3[0];
-                String str6 = (String) cl8Var2.b;
-                Layout.Alignment alignment2 = Layout.Alignment.ALIGN_NORMAL;
-                f18 = f9;
-                i3 = 3;
-                b(str6, textPaint7, i7, f18, max5, alignment2, false);
-                b((String) cl8Var2.c, textPaint9, i7, f18, max5 + f42, alignment2, false);
-                i2 = i7;
-            } else {
-                f18 = f9;
-                i2 = i7;
-                i3 = 3;
-            }
-            gl8Var = this;
-            f13 = min4 + pl.M(10.0f) + M5;
-            f12 = f18;
-        } else {
-            float f44 = f9;
-            i2 = i7;
-            i3 = 3;
-            if (z4) {
-                int D = xq8.D(48.0f, i2, 2);
-                cl8 cl8Var3 = cl8VarArr3[0];
-                cl8 cl8Var4 = cl8VarArr3[1];
-                String str7 = (String) cl8Var3.b;
-                Layout.Alignment alignment3 = Layout.Alignment.ALIGN_NORMAL;
-                b(str7, textPaint7, D, f44, M5, alignment3, false);
-                String str8 = (String) cl8Var3.c;
-                float f45 = M5 + f42;
-                gl8Var = this;
-                gl8Var.b(str8, textPaint9, D, f44, f45, alignment3, false);
-                f12 = f44;
-                String str9 = (String) cl8Var4.b;
-                float f46 = (gl8Var.z - i11) - D;
-                Layout.Alignment alignment4 = Layout.Alignment.ALIGN_OPPOSITE;
-                gl8Var.b(str9, textPaint7, D, f46, M5, alignment4, false);
-                gl8Var.b((String) cl8Var4.c, textPaint9, D, (gl8Var.z - i11) - D, f45, alignment4, false);
-                gl8Var.u = true;
-                gl8Var.v = gl8Var.z / 2.0f;
-                gl8Var.w = (f43 / 2.0f) + f45;
-                M = f42 + f43 + pl.M(f) + M5;
-            } else {
-                gl8Var = this;
-                f12 = f44;
-                if (cl8VarArr3.length > 0) {
-                    float f47 = i2;
-                    float f48 = f42 + f43;
-                    if (gl8Var.x.m != null) {
-                        float width2 = r1.getWidth() / gl8Var.x.m.getHeight();
-                        float min5 = Math.min(pl.M(64.0f), pl.M(64.0f) * width2);
-                        float f49 = min5 / width2;
-                        gl8Var.a(gl8Var.x.m, (gl8Var.z - i11) - min5, M5, min5, f49);
-                        f14 = M5;
-                        f47 -= min5 + pl.M(10.0f);
-                        f48 = Math.max(f48, f49);
-                    } else {
-                        f14 = M5;
-                    }
-                    cl8 cl8Var5 = cl8VarArr3[0];
-                    String str10 = (String) cl8Var5.b;
-                    int i14 = (int) f47;
-                    Layout.Alignment alignment5 = Layout.Alignment.ALIGN_NORMAL;
-                    b(str10, textPaint7, i14, f12, f14, alignment5, false);
-                    float f50 = f14;
-                    gl8Var = this;
-                    gl8Var.b((String) cl8Var5.c, textPaint9, i14, f12, f50 + f42, alignment5, false);
-                    f12 = f12;
-                    M = f48 + pl.M(f) + f50;
-                } else {
-                    f13 = M5;
-                }
-            }
-            f13 = M;
-        }
-        int i15 = i2;
-        float e = gl8Var.e(gl8Var.x.i, gl8Var.e(gl8Var.x.h, f13, i11, i15, f23, f24), i11, i15, f23, f24);
-        if (gl8Var.x.o != null) {
-            float height = r2.getHeight() / gl8Var.x.o.getWidth();
-            float min6 = Math.min(Math.min(i2, pl.M(286.0f)) * height, pl.M(24.0f));
-            float f51 = min6 / height;
-            gl8Var.a(gl8Var.x.o, (gl8Var.z - f51) / 2.0f, e, f51, min6);
-            f15 = min6 + pl.M(10.0f) + e;
-        } else {
-            f15 = e;
-        }
-        if (gl8Var.x.q != null) {
-            int M9 = pl.M(8.0f);
-            int width3 = gl8Var.x.q.getWidth();
-            int height2 = gl8Var.x.q.getHeight();
-            int i16 = gl8Var.x.p;
-            if (i16 == 1 || i16 == i3) {
-                min = Math.min(pl.M(150.0f), i2 * 0.6f);
-                f16 = min;
-            } else if (i16 == 2) {
-                min = Math.min(i2 - (M9 << 1), pl.M(260.0f));
-                f16 = Math.min(pl.M(90.0f), (height2 * min) / width3);
-            } else {
-                min = Math.min(i2 - (M9 << 1), pl.M(260.0f));
-                f16 = pl.M(56.0f);
-            }
-            float f52 = width3;
-            float max6 = Math.max(1.0f, (float) Math.floor(min / f52));
-            dl8 dl8Var3 = gl8Var.x;
-            int i17 = dl8Var3.p;
-            if (i17 == 4 || i17 == 2) {
-                float f53 = f52 * max6;
-                if (f53 <= i2 - (M9 << 1)) {
-                    min = f53;
-                }
-            } else {
-                f16 = f52 * max6;
-                min = f16;
-            }
-            float f54 = M9 << 1;
-            float f55 = min + f54;
-            float f56 = f16 + f54;
-            boolean isEmpty = TextUtils.isEmpty(dl8Var3.r);
-            TextPaint textPaint10 = gl8Var.e;
-            if (isEmpty) {
-                f17 = 0.0f;
-            } else {
-                Paint.FontMetrics fontMetrics6 = textPaint10.getFontMetrics();
-                f17 = pl.M(2.0f) + (fontMetrics6.descent - fontMetrics6.ascent);
-                f55 = Math.max(f55, Math.min(i2, textPaint10.measureText(gl8Var.x.r) + f54));
-            }
-            float f57 = f56 + f17;
-            float f58 = (gl8Var.z - f55) / 2.0f;
-            rectF2.set(f58, f15, f58 + f55, f15 + f57);
-            float f59 = gl8Var.z;
-            float f60 = M9;
-            float f61 = f15 + f60;
-            RectF rectF3 = gl8Var.r;
-            rectF3.set((f59 - min) / 2.0f, f61, (f59 + min) / 2.0f, f16 + f61);
-            if (f17 > 0.0f) {
-                fl8 b = gl8Var.b(gl8Var.x.r, textPaint10, (int) (f55 - f54), f58 + f60, rectF3.bottom + pl.M(2.0f), Layout.Alignment.ALIGN_CENTER, false);
-                gl8Var.t = b;
-                arrayList.remove(b);
-            }
-            M2 = f57 + f12 + f15;
-        } else {
-            M2 = f15 + (i11 - pl.M(f));
-        }
-        int ceil = (int) Math.ceil(M2);
-        gl8Var.A = ceil;
-        return ceil;
+        ap4Var.l();
+        hl8 hl8Var2 = ap4Var.l;
+        this.c = b;
+        ke3Var.d();
+        return hl8Var2;
     }
 }

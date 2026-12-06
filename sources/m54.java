@@ -1,68 +1,71 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class m54 {
-    public static final m54 E;
-    public static final /* synthetic */ m54[] F;
-    public static final m54 a;
-    public static final m54 b;
-    public static final m54 c;
-    public static final m54 d;
-    public static final m54 e;
-    public static final m54 f;
-    public static final m54 h;
-    public static final m54 n;
-    public static final m54 r;
-    public static final m54 s;
-    public static final m54 w;
-    public static final m54 x;
-    public static final m54 y;
+import android.animation.ValueAnimator;
+import android.view.ViewGroup;
+import java.io.Serializable;
 
-    static {
-        m54 m54Var = new m54("ERROR_CORRECTION", 0);
-        a = m54Var;
-        m54 m54Var2 = new m54("CHARACTER_SET", 1);
-        b = m54Var2;
-        m54 m54Var3 = new m54("DATA_MATRIX_SHAPE", 2);
-        m54 m54Var4 = new m54("DATA_MATRIX_COMPACT", 3);
-        m54 m54Var5 = new m54("MIN_SIZE", 4);
-        m54 m54Var6 = new m54("MAX_SIZE", 5);
-        m54 m54Var7 = new m54("MARGIN", 6);
-        c = m54Var7;
-        m54 m54Var8 = new m54("PDF417_COMPACT", 7);
-        d = m54Var8;
-        m54 m54Var9 = new m54("PDF417_COMPACTION", 8);
-        e = m54Var9;
-        m54 m54Var10 = new m54("PDF417_DIMENSIONS", 9);
-        f = m54Var10;
-        m54 m54Var11 = new m54("PDF417_AUTO_ECI", 10);
-        h = m54Var11;
-        m54 m54Var12 = new m54("AZTEC_LAYERS", 11);
-        n = m54Var12;
-        m54 m54Var13 = new m54("QR_VERSION", 12);
-        r = m54Var13;
-        m54 m54Var14 = new m54("QR_MASK_PATTERN", 13);
-        s = m54Var14;
-        m54 m54Var15 = new m54("QR_COMPACT", 14);
-        w = m54Var15;
-        m54 m54Var16 = new m54("GS1_FORMAT", 15);
-        x = m54Var16;
-        m54 m54Var17 = new m54("FORCE_CODE_SET", 16);
-        y = m54Var17;
-        m54 m54Var18 = new m54("FORCE_C40", 17);
-        m54 m54Var19 = new m54("CODE128_COMPACT", 18);
-        E = m54Var19;
-        F = new m54[]{m54Var, m54Var2, m54Var3, m54Var4, m54Var5, m54Var6, m54Var7, m54Var8, m54Var9, m54Var10, m54Var11, m54Var12, m54Var13, m54Var14, m54Var15, m54Var16, m54Var17, m54Var18, m54Var19};
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class m54 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+
+    public /* synthetic */ m54(qoa qoaVar, int i, tna tnaVar) {
+        this.a = (byte) 3;
+        this.c = qoaVar;
+        this.b = i;
+        this.d = tnaVar;
     }
 
-    public static m54 valueOf(String str) {
-        return (m54) Enum.valueOf(m54.class, str);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.d;
+        int i = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                o54 o54Var = (o54) obj2;
+                float[] fArr = (float[]) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int i2 = 0;
+                while (i2 < 3) {
+                    o54Var.f[i2] = ul.T1(fArr[i2], i2 == i ? 1.0f : 0.0f, floatValue);
+                    i2++;
+                }
+                o54Var.a();
+                break;
+            case 1:
+                i36 i36Var = (i36) obj2;
+                i36Var.k1.a = qo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i);
+                e36 e36Var = i36Var.C0;
+                if (e36Var != null) {
+                    e36Var.invalidate();
+                    break;
+                }
+                break;
+            case 2:
+                q38 q38Var = (q38) obj2;
+                q38Var.a1.a = qo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i);
+                m38 m38Var = q38Var.t0;
+                if (m38Var != null) {
+                    m38Var.invalidate();
+                    break;
+                }
+                break;
+            default:
+                ((qoa) obj2).e.U1.put(i, (Float) valueAnimator.getAnimatedValue());
+                ((tna) obj).invalidate();
+                break;
+        }
     }
 
-    public static m54[] values() {
-        return (m54[]) F.clone();
+    public /* synthetic */ m54(ViewGroup viewGroup, Serializable serializable, int i, byte b) {
+        this.a = b;
+        this.c = viewGroup;
+        this.d = serializable;
+        this.b = i;
     }
 }

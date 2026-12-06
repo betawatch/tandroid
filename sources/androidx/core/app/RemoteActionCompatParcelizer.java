@@ -5,61 +5,61 @@ import android.os.Parcel;
 import android.text.TextUtils;
 import androidx.core.graphics.drawable.IconCompat;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public class RemoteActionCompatParcelizer {
-    public static RemoteActionCompat read(olc olcVar) {
+    public static RemoteActionCompat read(vlc vlcVar) {
         RemoteActionCompat remoteActionCompat = new RemoteActionCompat();
-        qlc qlcVar = remoteActionCompat.a;
+        xlc xlcVar = remoteActionCompat.a;
         boolean z = true;
-        if (olcVar.e(1)) {
-            qlcVar = olcVar.h();
+        if (vlcVar.e(1)) {
+            xlcVar = vlcVar.h();
         }
-        remoteActionCompat.a = (IconCompat) qlcVar;
+        remoteActionCompat.a = (IconCompat) xlcVar;
         CharSequence charSequence = remoteActionCompat.b;
-        if (olcVar.e(2)) {
-            charSequence = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(((plc) olcVar).e);
+        if (vlcVar.e(2)) {
+            charSequence = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(((wlc) vlcVar).e);
         }
         remoteActionCompat.b = charSequence;
         CharSequence charSequence2 = remoteActionCompat.c;
-        if (olcVar.e(3)) {
-            charSequence2 = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(((plc) olcVar).e);
+        if (vlcVar.e(3)) {
+            charSequence2 = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(((wlc) vlcVar).e);
         }
         remoteActionCompat.c = charSequence2;
-        remoteActionCompat.d = (PendingIntent) olcVar.g(remoteActionCompat.d, 4);
+        remoteActionCompat.d = (PendingIntent) vlcVar.g(remoteActionCompat.d, 4);
         boolean z2 = remoteActionCompat.e;
-        if (olcVar.e(5)) {
-            z2 = ((plc) olcVar).e.readInt() != 0;
+        if (vlcVar.e(5)) {
+            z2 = ((wlc) vlcVar).e.readInt() != 0;
         }
         remoteActionCompat.e = z2;
         boolean z3 = remoteActionCompat.f;
-        if (!olcVar.e(6)) {
+        if (!vlcVar.e(6)) {
             z = z3;
-        } else if (((plc) olcVar).e.readInt() == 0) {
+        } else if (((wlc) vlcVar).e.readInt() == 0) {
             z = false;
         }
         remoteActionCompat.f = z;
         return remoteActionCompat;
     }
 
-    public static void write(RemoteActionCompat remoteActionCompat, olc olcVar) {
-        olcVar.getClass();
+    public static void write(RemoteActionCompat remoteActionCompat, vlc vlcVar) {
+        vlcVar.getClass();
         IconCompat iconCompat = remoteActionCompat.a;
-        olcVar.i(1);
-        olcVar.l(iconCompat);
+        vlcVar.i(1);
+        vlcVar.l(iconCompat);
         CharSequence charSequence = remoteActionCompat.b;
-        olcVar.i(2);
-        Parcel parcel = ((plc) olcVar).e;
+        vlcVar.i(2);
+        Parcel parcel = ((wlc) vlcVar).e;
         TextUtils.writeToParcel(charSequence, parcel, 0);
         CharSequence charSequence2 = remoteActionCompat.c;
-        olcVar.i(3);
+        vlcVar.i(3);
         TextUtils.writeToParcel(charSequence2, parcel, 0);
-        olcVar.k(remoteActionCompat.d, 4);
+        vlcVar.k(remoteActionCompat.d, 4);
         boolean z = remoteActionCompat.e;
-        olcVar.i(5);
+        vlcVar.i(5);
         parcel.writeInt(z ? 1 : 0);
         boolean z2 = remoteActionCompat.f;
-        olcVar.i(6);
+        vlcVar.i(6);
         parcel.writeInt(z2 ? 1 : 0);
     }
 }

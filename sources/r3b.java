@@ -1,39 +1,32 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r3b implements RequestDelegate {
+public final /* synthetic */ class r3b implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ o4b b;
+    public final /* synthetic */ lg2 b;
 
-    public /* synthetic */ r3b(o4b o4bVar, byte b) {
+    public /* synthetic */ r3b(lg2 lg2Var, byte b) {
         this.a = b;
-        this.b = o4bVar;
+        this.b = lg2Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        o4b o4bVar = this.b;
+        lg2 lg2Var = this.b;
         switch (b) {
             case 0:
-                pl.e3(new u2b(o4bVar, tLObject, (byte) 1));
+                lg2Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
                 break;
             case 1:
-                pl.e3(new u2b(o4bVar, tLObject, (byte) 2));
+                lg2Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
                 break;
             case 2:
-                pl.e3(new u2b(o4bVar, tLObject, (byte) 3));
-                break;
-            case 3:
-                pl.e3(new u2b(o4bVar, tLObject, (byte) 4));
+                lg2Var.a(Boolean.FALSE, null);
                 break;
             default:
-                pl.e3(new u2b(o4bVar, tLObject, (byte) 0));
+                ul.e3(new r3b(lg2Var, (byte) 2));
                 break;
         }
     }

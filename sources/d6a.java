@@ -1,64 +1,70 @@
 // default package
 
-import java.math.BigDecimal;
-import java.math.BigInteger;
-import java.math.RoundingMode;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class d6a extends b6a {
-    public final du9 j;
-    public final du9 k;
-    public final long l;
+public final class d6a {
+    public static final d6a c;
+    public static final d6a d;
+    public static final d6a e;
+    public static final d6a f;
+    public final long a;
+    public final long b;
 
-    public d6a(g99 g99Var, long j, long j2, long j3, long j4, long j5, ArrayList arrayList, long j6, du9 du9Var, du9 du9Var2, long j7, long j8) {
-        super(g99Var, j, j2, j3, j5, arrayList, j6, j7, j8);
-        this.j = du9Var;
-        this.k = du9Var2;
-        this.l = j4;
+    static {
+        d6a d6aVar = new d6a(0L, 0L);
+        c = d6aVar;
+        d = new d6a(Long.MAX_VALUE, Long.MAX_VALUE);
+        e = new d6a(Long.MAX_VALUE, 0L);
+        new d6a(0L, Long.MAX_VALUE);
+        f = d6aVar;
     }
 
-    @Override // g6a
-    public final g6a a() {
-        return new d6a(this.a, this.b, 0L, this.d, this.l, this.e, this.f, this.i, this.j, this.k, this.g, this.h);
+    public d6a(long j, long j2) {
+        u4f.f(j >= 0);
+        u4f.f(j2 >= 0);
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override // g6a
-    public final g99 b(li9 li9Var) {
-        du9 du9Var = this.j;
-        if (du9Var == null) {
-            return this.a;
+    public final long a(long j, long j2, long j3) {
+        long j4 = this.a;
+        long j5 = this.b;
+        if (j4 == 0 && j5 == 0) {
+            return j;
         }
-        mr4 mr4Var = li9Var.a;
-        return new g99(0L, -1L, du9Var.f(mr4Var.k, 0L, 0L, mr4Var.a));
+        String str = dkc.a;
+        long j6 = j - j4;
+        long j7 = (((j4 ^ j) > 0L ? 1 : ((j4 ^ j) == 0L ? 0 : -1)) >= 0) | (((j ^ j6) > 0L ? 1 : ((j ^ j6) == 0L ? 0 : -1)) >= 0) ? j6 : ((j6 >>> 63) ^ 1) + Long.MAX_VALUE;
+        if ((j7 == Long.MIN_VALUE && j6 != Long.MIN_VALUE) || (j7 == Long.MAX_VALUE && j6 != Long.MAX_VALUE)) {
+            j7 = Long.MIN_VALUE;
+        }
+        long a = dkc.a(j, j5);
+        boolean z = j7 <= j2 && j2 <= a;
+        boolean z2 = j7 <= j3 && j3 <= a;
+        if (z) {
+            if (!z2 || Math.abs(j2 - j) <= Math.abs(j3 - j)) {
+                return j2;
+            }
+        } else if (!z2) {
+            return j7;
+        }
+        return j3;
     }
 
-    @Override // b6a
-    public final long e(long j) {
-        if (this.f != null) {
-            return r0.size();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        long j2 = this.l;
-        if (j2 != -1) {
-            return (j2 - this.d) + 1;
+        if (obj != null && d6a.class == obj.getClass()) {
+            d6a d6aVar = (d6a) obj;
+            if (this.a == d6aVar.a && this.b == d6aVar.b) {
+                return true;
+            }
         }
-        if (j == -9223372036854775807L) {
-            return -1L;
-        }
-        BigInteger multiply = BigInteger.valueOf(j).multiply(BigInteger.valueOf(this.b));
-        BigInteger multiply2 = BigInteger.valueOf(this.e).multiply(BigInteger.valueOf(1000000L));
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        int i = si0.a;
-        return new BigDecimal(multiply).divide(new BigDecimal(multiply2), 0, roundingMode).toBigIntegerExact().longValue();
+        return false;
     }
 
-    @Override // b6a
-    public final g99 i(ji9 ji9Var, long j) {
-        ArrayList arrayList = this.f;
-        long j2 = j - this.d;
-        long j3 = arrayList != null ? ((e6a) arrayList.get((int) j2)).a : j2 * this.e;
-        mr4 mr4Var = ji9Var.a;
-        return new g99(0L, -1L, this.k.f(mr4Var.k, j, j3, mr4Var.a));
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

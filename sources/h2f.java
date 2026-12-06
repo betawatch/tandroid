@@ -1,38 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class h2f extends afe {
-    private static final h2f zzb;
-    private int zzd;
-    private int zzf;
-    private yfe zze = lne.e;
-    private String zzg = "";
+import java.io.IOException;
 
-    static {
-        h2f h2fVar = new h2f();
-        zzb = h2fVar;
-        afe.k(h2f.class, h2fVar);
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public class h2f extends IOException {
+    public static h2f a() {
+        return new h2f("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
     }
 
-    @Override // afe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new rne(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001a\u0002င\u0000\u0003ဈ\u0001", new Object[]{"zzd", "zze", "zzf", "zzg"});
-        }
-        if (i2 == 3) {
-            return new h2f();
-        }
-        if (i2 == 4) {
-            return new c2e(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+    public static h2f b() {
+        return new h2f("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+    }
+
+    public static h2f c() {
+        return new h2f("Protocol message had invalid UTF-8.");
     }
 }

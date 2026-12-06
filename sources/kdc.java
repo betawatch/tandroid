@@ -1,28 +1,44 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class kdc implements wbb {
-    public final /* synthetic */ qdc a;
+public final class kdc extends e3a {
+    public final /* synthetic */ vdc f;
 
-    public kdc(qdc qdcVar) {
-        this.a = qdcVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kdc(vdc vdcVar, Context context, nvb nvbVar) {
+        super(context, 14.0f, nvbVar);
+        this.f = vdcVar;
     }
 
-    @Override // wbb
-    public final boolean b() {
-        return this.a.b.a();
-    }
-
-    @Override // wbb
-    public final boolean c() {
-        return this.a.b.c();
-    }
-
-    @Override // wbb
-    public final void e(TLRPC.Document document, String str, Object obj, a97 a97Var, boolean z, boolean z2, int i, int i2) {
-        this.a.b.f(i, obj, document, z2);
+    @Override // e3a
+    public final void a(String str) {
+        pcb pcbVar = this.f.w;
+        ocb ocbVar = pcbVar.T;
+        int i = pcbVar.c;
+        if (pcbVar.O != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(pcbVar.O, true);
+            pcbVar.O = 0;
+        }
+        if (pcbVar.P != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(pcbVar.P, true);
+            pcbVar.P = 0;
+        }
+        if (TextUtils.isEmpty(str)) {
+            pcbVar.S = null;
+            pcbVar.G.clear();
+            pcbVar.J.clear();
+            pcbVar.F.clear();
+            pcbVar.e.b(false);
+            pcbVar.f();
+        } else {
+            pcbVar.S = str.toLowerCase();
+        }
+        ul.r(ocbVar);
+        ul.f3(ocbVar, 300L);
     }
 }

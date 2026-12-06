@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ef3 implements Comparable {
-    public final boolean a;
-    public final boolean b;
+public final class ef3 extends qp {
+    public final /* synthetic */ byte c;
 
-    public ef3(mr4 mr4Var, int i) {
-        this.a = (mr4Var.e & 1) != 0;
-        this.b = wx6.c(i, false);
+    @Override // qp
+    public final int h(int i, int i2) {
+        switch (this.c) {
+            case 1:
+                return i % i2;
+            default:
+                return super.h(i, i2);
+        }
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        ef3 ef3Var = (ef3) obj;
-        return gr2.a.c(this.b, ef3Var.b).c(this.a, ef3Var.a).e();
+    @Override // qp
+    public final int i(int i) {
+        byte b = this.c;
+        return 1;
     }
 }

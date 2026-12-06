@@ -1,15 +1,30 @@
 // default package
 
-import android.location.Location;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.ui.SaveToGallerySettingsActivity;
-import org.telegram.ui.SecretMediaViewer;
-import org.telegram.ui.SessionsActivity;
-import org.webrtc.ScreenCapturerAndroid;
+import java.util.HashMap;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.StickersActivity;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ax9 implements Runnable {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ax9 implements mkc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -18,214 +33,259 @@ public final /* synthetic */ class ax9 implements Runnable {
         this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    @Override // mkc
+    public final void a(Object obj) {
+        String str;
+        hhc hhcVar;
+        byte b;
+        byte b2 = this.a;
+        TL_account.TL_birthday tL_birthday = null;
+        int i = 0;
+        Object obj2 = this.b;
+        switch (b2) {
             case 0:
-                ke6 ke6Var = ((bx9) obj).a.Y;
-                if (ke6Var != null) {
-                    ke6Var.run();
+                fx9 fx9Var = (fx9) obj2;
+                if (((Boolean) obj).booleanValue() && !fx9Var.w) {
+                    fx9Var.n = true;
+                    fx9Var.R = true;
+                    fx9Var.E(false);
+                    ne6.N = fx9Var;
+                    fx9Var.S = NativeInstance.createVideoCapturer(fx9Var.Q, fx9Var.R ? 1 : 0);
+                    fx9Var.M();
+                    fx9Var.I();
+                    fx9Var.n();
+                    yt7.f(fx9Var.e).k(yt7.H2, Long.valueOf(fx9Var.f.id));
                     break;
                 }
                 break;
             case 1:
-                by9 by9Var = ((yx9) obj).h;
-                zk8 zk8Var = by9Var.a;
-                if (zk8Var != null) {
-                    zk8Var.e();
+                fkc fkcVar = (fkc) obj2;
+                Bitmap bitmap = (Bitmap) obj;
+                ColorMatrix colorMatrix = new ColorMatrix();
+                ul.i(colorMatrix, svb.I.o() ? 0.04f : 0.25f);
+                ul.h(colorMatrix, svb.I.o() ? -0.04f : -0.07f);
+                Bitmap l = ul.l(bitmap, colorMatrix);
+                l.setHasAlpha(false);
+                ColorMatrix colorMatrix2 = new ColorMatrix();
+                colorMatrix2.setSaturation(svb.I.o() ? 2.0f : 3.0f);
+                if (!svb.I.o()) {
+                    ul.h(colorMatrix2, svb.I.o() ? -0.2f : -0.07f);
                 }
-                ay9 ay9Var = by9Var.f;
-                if (ay9Var != null) {
-                    ay9Var.a();
-                    break;
-                }
+                Bitmap l2 = ul.l(bitmap, colorMatrix2);
+                l2.setHasAlpha(false);
+                bitmap.recycle();
+                fkcVar.a(l, l2);
                 break;
             case 2:
-                SaveToGallerySettingsActivity saveToGallerySettingsActivity = (SaveToGallerySettingsActivity) obj;
-                saveToGallerySettingsActivity.w.clear();
-                saveToGallerySettingsActivity.getUserConfig().z(saveToGallerySettingsActivity.a, saveToGallerySettingsActivity.w);
-                saveToGallerySettingsActivity.e0();
+                v8a v8aVar = (v8a) obj2;
+                Long l3 = (Long) obj;
+                v8aVar.u2 = false;
+                TLRPC.User X1 = l3 != null ? qh7.s1(v8aVar.a).X1(l3) : null;
+                v8aVar.t2 = X1;
+                v8aVar.v2 = X1 == null;
+                if (X1 != null) {
+                    v8aVar.W0();
+                    break;
+                }
                 break;
             case 3:
-                ((ScreenCapturerAndroid) obj).updateVirtualDisplay();
+                HashMap hashMap = ((q9a) obj2).r;
+                hashMap.clear();
+                hashMap.putAll((HashMap) obj);
                 break;
             case 4:
-                ai5 ai5Var = (ai5) obj;
-                ai5Var.dismiss();
-                l11.u(ai5Var.getContext(), ag6.M0(2131746292, null));
-                break;
+                cba cbaVar = (cba) obj;
+                kba kbaVar = ((hba) obj2).e;
+                while (true) {
+                    ArrayList arrayList = kbaVar.H;
+                    if (i >= arrayList.size()) {
+                        break;
+                    } else {
+                        if (cbaVar != arrayList.get(i)) {
+                            ((cba) arrayList.get(i)).getClass();
+                        }
+                        i++;
+                    }
+                }
             case 5:
-                r2a r2aVar = (r2a) obj;
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                int i = r2aVar.d;
-                ze4.H(i).z(arrayList);
-                ze4.H(i).R(arrayList2);
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ze4.H(i);
-                    if (ze4.O(((e97) arrayList.get(i2)).k, false, true).exists()) {
-                        arrayList3.add((e97) arrayList.get(i2));
-                    }
-                }
-                for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                    ze4.H(i);
-                    if (!ze4.O(((e97) arrayList2.get(i3)).k, false, true).exists()) {
-                        arrayList4.add((e97) arrayList2.get(i3));
-                    }
-                }
-                pl.e3(new ts9(r2aVar, arrayList3, arrayList4, (byte) 10));
+                bo0.j(((eca) obj2).getContext(), (TLRPC.TL_error) obj);
                 break;
             case 6:
-                ((u2a) obj).invalidateSelf();
+                vya vyaVar = (vya) obj2;
+                vyaVar.Z1.g();
+                vyaVar.b2.O(true);
                 break;
             case 7:
-                ((g3a) obj).f.setVisibility(8);
+                x0b x0bVar = (x0b) obj2;
+                x0bVar.s = new Matrix();
+                x0bVar.w = new Matrix();
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader((Bitmap) obj, tileMode, tileMode);
+                x0bVar.r = bitmapShader;
+                Paint paint = x0bVar.c;
+                paint.setShader(bitmapShader);
+                ColorMatrix colorMatrix3 = new ColorMatrix();
+                ul.i(colorMatrix3, 0.25f);
+                paint.setColorFilter(new ColorMatrixColorFilter(colorMatrix3));
                 break;
             case 8:
-                ((yk3) obj).q();
+                t2b t2bVar = (t2b) obj2;
+                boolean e = wc6.e(131072);
+                if (t2bVar.e != e) {
+                    t2bVar.e = e;
+                    t2bVar.invalidate();
+                    break;
+                }
                 break;
             case 9:
-                p4a p4aVar = (p4a) obj;
-                ArrayList arrayList5 = p4aVar.f;
-                if (!arrayList5.isEmpty()) {
-                    p4aVar.getMessagesController().Y3(arrayList5, null, null, false, 0);
-                    arrayList5.clear();
-                    break;
-                }
+                ((x4b) obj2).T((TL_stars.StarGifts) obj);
                 break;
             case 10:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) ((ik8) obj).c;
-                Runnable runnable = secretMediaViewer.n0;
-                if (runnable != null) {
-                    runnable.run();
-                    secretMediaViewer.n0 = null;
-                    break;
-                }
+                ((Boolean) obj).getClass();
+                ((qy0) obj2).dismiss();
                 break;
             case 11:
-                d5a d5aVar = (d5a) ((vp8) obj).b;
-                d5aVar.R = true;
-                d5aVar.O.invalidate();
-                d5aVar.c.invalidate();
+                TextView textView = (TextView) obj2;
+                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
+                if (starGift != null) {
+                    boolean z = starGift instanceof TL_stars.TL_starGiftUnique;
+                    int i2 = starGift.availability_remains;
+                    if (!z) {
+                        int i3 = starGift.availability_total;
+                        textView.setText(i2 <= 0 ? fg6.H(',', "Gift2Availability2ValueNone", i3) : fg6.K("Gift2Availability4Value", i2, ',', fg6.E(i3, ',')));
+                        break;
+                    } else {
+                        textView.setText(i2 <= 0 ? fg6.H(',', "Gift2QuantityIssuedNone", starGift.availability_total) : fg6.H(',', "Gift2QuantityIssued1", starGift.availability_issued).concat(fg6.H(',', "Gift2QuantityIssued2", starGift.availability_total)));
+                        break;
+                    }
+                }
                 break;
             case 12:
-                ((g5a) obj).k();
+                ((StickersActivity) obj2).q0((View) obj);
                 break;
             case 13:
-                ld2 ld2Var = ((q5a) obj).n;
-                if (ld2Var != null) {
-                    ld2Var.invalidate();
-                    break;
+                ueb uebVar = (ueb) obj2;
+                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj;
+                uebVar.p = true;
+                if (storyItem != null && (str = storyItem.caption) != null) {
+                    uebVar.m = true;
+                    uebVar.l = str;
+                    uebVar.f = TextUtils.isEmpty(str);
+                    View view = uebVar.r;
+                    if (view != null) {
+                        view.invalidate();
+                    }
+                    Runnable runnable = uebVar.s;
+                    if (runnable != null) {
+                        runnable.run();
+                        break;
+                    }
                 }
                 break;
             case 14:
-                v5a v5aVar = (v5a) obj;
-                v5aVar.q = false;
-                v5aVar.b.run();
+                dgb dgbVar = (dgb) obj2;
+                dgbVar.n = (Bitmap) obj;
+                Paint paint2 = new Paint(1);
+                dgbVar.s = paint2;
+                Bitmap bitmap2 = dgbVar.n;
+                Shader.TileMode tileMode2 = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader2 = new BitmapShader(bitmap2, tileMode2, tileMode2);
+                dgbVar.r = bitmapShader2;
+                paint2.setShader(bitmapShader2);
+                ColorMatrix colorMatrix4 = new ColorMatrix();
+                ul.i(colorMatrix4, svb.I.o() ? 0.08f : 0.25f);
+                ul.h(colorMatrix4, svb.I.o() ? -0.02f : -0.07f);
+                dgbVar.s.setColorFilter(new ColorMatrixColorFilter(colorMatrix4));
+                dgbVar.w = new Matrix();
                 break;
             case 15:
-                pl.R3(((x6a) obj).c, true, true);
-                break;
-            case 16:
-                ahc ahcVar = ((u8a) obj).Z1;
-                if (ahcVar != null) {
-                    ahcVar.O(true);
+                jgb jgbVar = (jgb) obj2;
+                ua6 ua6Var = (ua6) obj;
+                if (ua6Var != null) {
+                    jgbVar.f2 = ua6Var.e;
+                    jgbVar.e2 = ua6Var.f;
+                    break;
+                } else {
+                    jgbVar.U0();
                     break;
                 }
+            case 16:
+                ((fhb) obj2).n.a0.x1 = ((Integer) obj).intValue();
                 break;
             case 17:
-                ((n8a) obj).a();
+                ((kib) obj2).h((mkc) obj);
                 break;
             case 18:
-                ((n9a) obj).f();
+                mmb mmbVar = (mmb) obj2;
+                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
+                TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
+                updatebirthday.flags |= 1;
+                updatebirthday.birthday = tL_birthday2;
+                int i4 = mmbVar.a;
+                TLRPC.UserFull Y1 = qh7.s1(i4).Y1(uic.h(i4).e());
+                if (Y1 != null) {
+                    tL_birthday = Y1.birthday;
+                    Y1.flags2 |= 32;
+                    Y1.birthday = tL_birthday2;
+                    gk7.a0(i4).m2(Y1, false);
+                }
+                ConnectionsManager.getInstance(i4).sendRequest(updatebirthday, new ju8(mmbVar, Y1, tL_birthday, (byte) 25), 1024);
+                qh7.s1(i4).j2();
+                qh7.s1(i4).w4(0L, "BIRTHDAY_SETUP");
+                yt7.f(i4).k(yt7.u1, new Object[0]);
                 break;
             case 19:
-                new mr8(((naa) obj).d.L.f, 14, false).show();
+                ((ThemeActivity) obj2).B0((TL_account.contentSettings) obj);
                 break;
             case 20:
-                int i4 = raa.c0;
-                new mr8(((raa) obj).L.f, 14, false).show();
+                ((os1) obj2).E(((Integer) obj).intValue());
                 break;
             case 21:
-                pl.G3(((aba) obj).i1);
+                ((l7c) obj2).Y = (TL_stories.TL_premium_boostsStatus) obj;
                 break;
             case 22:
-                pl.e3((jca) obj);
+                mhc mhcVar = (mhc) obj2;
+                mhcVar.h3.R(mhcVar.U((View) obj), mhcVar.l3);
                 break;
             case 23:
-                ((lbb) obj).a(null);
+                ((msc) obj2).v(true);
                 break;
             case 24:
-                kea keaVar = (kea) obj;
-                keaVar.getNotificationCenter().a(keaVar, rt7.W1);
-                keaVar.getNotificationCenter().a(keaVar, rt7.Y1);
-                keaVar.getNotificationCenter().a(keaVar, rt7.X1);
-                keaVar.getNotificationCenter().a(keaVar, rt7.c2);
-                keaVar.getNotificationCenter().a(keaVar, rt7.d2);
-                keaVar.getNotificationCenter().a(keaVar, rt7.e2);
-                keaVar.getNotificationCenter().a(keaVar, rt7.U1);
-                keaVar.getNotificationCenter().a(keaVar, rt7.T1);
-                keaVar.getNotificationCenter().a(keaVar, rt7.a2);
-                keaVar.getNotificationCenter().a(keaVar, rt7.b2);
+                ((VoIPService) obj2).lambda$onStartCommand$1((Boolean) obj);
                 break;
             case 25:
-                rp rpVar = (rp) obj;
-                gea geaVar = (gea) rpVar.a;
-                Location location = (Location) rpVar.f;
-                if (location != null) {
-                    geaVar.O(location);
-                } else {
-                    geaVar.L();
-                }
-                rpVar.c();
+                ((svc) ((z6d) obj2).e).m(obj);
                 break;
             case 26:
-                ((SessionsActivity) obj).m0();
+                ul.e3(new pxc((a1d) obj2, (TLRPC.UserFull) obj, (byte) 7));
                 break;
             case 27:
-                ((lka) obj).b.R0(1);
-                break;
-            case 28:
-                ((ey3) obj).setVisibility(8);
-                break;
-            default:
-                nla nlaVar = (nla) obj;
-                ey3[] ey3VarArr = nlaVar.a;
-                if (nlaVar.b != 1) {
-                    for (ey3 ey3Var : ey3VarArr) {
-                        gta gtaVar = (gta) ey3Var.e;
-                        gtaVar.setAlpha(1.0f);
-                        gtaVar.setScaleX(1.0f);
-                        gtaVar.setScaleY(1.0f);
-                        ((gta) ey3Var.f).setAlpha(0.0f);
-                    }
-                    nlaVar.F = false;
-                    pl.f3(nlaVar.H, 4000L);
-                    break;
-                } else {
-                    nlaVar.F = !nlaVar.F;
-                    for (ey3 ey3Var2 : ey3VarArr) {
-                        gta gtaVar2 = (gta) ey3Var2.e;
-                        gta gtaVar3 = (gta) ey3Var2.f;
-                        gtaVar2.setPivotX(0.0f);
-                        gtaVar3.setPivotX(0.0f);
-                        boolean z = nlaVar.F;
-                        gta gtaVar4 = (gta) ey3Var2.e;
-                        if (z) {
-                            gtaVar4.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
-                            gtaVar3.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
-                        } else {
-                            gtaVar4.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
-                            gtaVar3.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
-                        }
-                    }
-                    pl.f3(nlaVar.H, 4000L);
+                d1d d1dVar = (d1d) obj2;
+                byte b3 = ((Integer) obj).intValue() == 0 ? (byte) 12 : (byte) 24;
+                if (d1dVar.a != b3) {
+                    d1dVar.a = b3;
+                    d1dVar.Z(d1dVar.getParentActivity());
+                    d1dVar.d0();
+                    d1dVar.h.setText(d1dVar.s != null ? fg6.V(null, null, 2131742685, Integer.valueOf(b3)) : fg6.V(null, null, 2131742683, Integer.valueOf(b3)));
                     break;
                 }
+                break;
+            case 28:
+                w5d w5dVar = (w5d) obj2;
+                w5dVar.r = ((ArrayList) obj).size();
+                ya yaVar = w5dVar.a;
+                if (yaVar != null && (hhcVar = yaVar.h3) != null && yaVar.H) {
+                    hhcVar.O(true);
+                    break;
+                }
+                break;
+            default:
+                ibd ibdVar = (ibd) obj2;
+                if (((d26) obj) == d26.d && ((b = ibdVar.s) == 2 || b == 3)) {
+                    ibdVar.s = (byte) 1;
+                }
+                ibdVar.h.run();
+                break;
         }
     }
 }

@@ -1,46 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final /* synthetic */ class knc implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ dkb b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoPlayerHolderBase b;
 
-    public /* synthetic */ knc(dkb dkbVar, int i, long j) {
-        this.b = dkbVar;
-        this.d = i;
-        this.c = j;
+    public /* synthetic */ knc(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        dkb dkbVar = this.b;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
         switch (b) {
             case 0:
-                mnc mncVar = (mnc) dkbVar.c;
-                String str = wjc.a;
-                dc3 dc3Var = ((o84) mncVar).a.s;
-                ck R = dc3Var.R((d47) dc3Var.d.e);
-                dc3Var.V(R, 1018, new zb3(R, i, j));
+                videoPlayerHolderBase.lambda$new$13();
+                break;
+            case 1:
+                videoPlayerHolderBase.lambda$start$1();
+                break;
+            case 2:
+                videoPlayerHolderBase.lambda$new$14();
+                break;
+            case 3:
+                videoPlayerHolderBase.lambda$play$6();
+                break;
+            case 4:
+                videoPlayerHolderBase.lambda$pause$4();
                 break;
             default:
-                mnc mncVar2 = (mnc) dkbVar.c;
-                String str2 = wjc.a;
-                dc3 dc3Var2 = ((o84) mncVar2).a.s;
-                ck R2 = dc3Var2.R((d47) dc3Var2.d.e);
-                dc3Var2.V(R2, 1021, new zb3(R2, j, i));
+                videoPlayerHolderBase.lambda$loopBack$9();
                 break;
         }
-    }
-
-    public /* synthetic */ knc(dkb dkbVar, long j, int i) {
-        this.b = dkbVar;
-        this.c = j;
-        this.d = i;
     }
 }

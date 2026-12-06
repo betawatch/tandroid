@@ -1,50 +1,32 @@
 // default package
 
 import java.util.ArrayList;
-import java.util.Comparator;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class v57 implements Comparator {
-    public final /* synthetic */ lm6 a;
-    public final /* synthetic */ ArrayList b;
+public final /* synthetic */ class v57 implements vw6, wy2 {
+    public final /* synthetic */ g67 a;
 
-    public v57(lm6 lm6Var, ArrayList arrayList) {
-        this.a = lm6Var;
-        this.b = arrayList;
+    public /* synthetic */ v57(g67 g67Var) {
+        this.a = g67Var;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        TLObject tLObject = (TLObject) obj;
-        TLObject tLObject2 = (TLObject) obj2;
-        long j = tLObject instanceof TLRPC.User ? ((TLRPC.User) tLObject).id : -((TLRPC.Chat) tLObject).id;
-        long j2 = tLObject2 instanceof TLRPC.User ? ((TLRPC.User) tLObject2).id : -((TLRPC.Chat) tLObject2).id;
-        lm6 lm6Var = this.a;
-        if (lm6Var.h(j) >= 0 && lm6Var.h(j2) >= 0) {
-            return 0;
-        }
-        if (lm6Var.h(j) < 0) {
-            if (lm6Var.h(j2) >= 0) {
-                return 1;
-            }
-            Long valueOf = Long.valueOf(j);
-            ArrayList arrayList = this.b;
-            int indexOf = arrayList.indexOf(valueOf);
-            int indexOf2 = arrayList.indexOf(Long.valueOf(j2));
-            if (indexOf == -1) {
-                return indexOf2 != -1 ? 1 : 0;
-            }
-            if (indexOf2 != -1) {
-                if (indexOf >= indexOf2) {
-                    return indexOf == indexOf2 ? 0 : 1;
-                }
-            } else if (indexOf2 != -1) {
-                return 0;
-            }
-        }
-        return -1;
+    @Override // vw6
+    public final void b(String str, ArrayList arrayList) {
+        g67 g67Var = this.a;
+        g67Var.O = arrayList;
+        g67Var.J = null;
+        g67Var.B0 = null;
+        g67Var.y = null;
+        g67Var.E = null;
+        g67Var.K = null;
+        g67Var.R = null;
+        g67Var.N = null;
+        g67Var.L = null;
+        g67Var.Q = null;
+        g67Var.f();
+        l67 l67Var = g67Var.W;
+        ArrayList arrayList2 = g67Var.O;
+        l67Var.a((arrayList2 == null || arrayList2.isEmpty()) ? false : true);
     }
 }

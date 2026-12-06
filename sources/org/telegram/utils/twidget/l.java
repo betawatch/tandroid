@@ -1,8 +1,8 @@
 package org.telegram.utils.twidget;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class l implements g8d, v8d {
+public final /* synthetic */ class l implements n8d, b9d {
     public final /* synthetic */ byte a;
     public final /* synthetic */ byte[] b;
     public final /* synthetic */ Object c;
@@ -13,14 +13,14 @@ public final /* synthetic */ class l implements g8d, v8d {
         this.b = bArr;
     }
 
-    @Override // g8d
+    @Override // n8d
     public final void run() {
         byte b = this.a;
         byte[] bArr = this.b;
         Object obj = this.c;
         switch (b) {
             case 0:
-                ((h8d) obj).a(bArr);
+                ((o8d) obj).a(bArr);
                 break;
             default:
                 ((WidgetEngineBackend) obj).lambda$send$11(bArr);
@@ -28,7 +28,7 @@ public final /* synthetic */ class l implements g8d, v8d {
         }
     }
 
-    @Override // v8d
+    @Override // b9d
     public final Object run() {
         w wVar = (w) this.c;
         wVar.b.selectableText(wVar.b(this.b));

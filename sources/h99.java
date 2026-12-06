@@ -1,30 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class h99 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hp0 b;
-    public final /* synthetic */ x89 c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public enum h99 implements yj {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(-257),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(-258),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(-259),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(-262),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(-37),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(-38),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(-39),
+    b(-65535);
 
-    public /* synthetic */ h99(hp0 hp0Var, x89 x89Var, byte b) {
-        this.a = b;
-        this.b = hp0Var;
-        this.c = x89Var;
+    public final int a;
+
+    h99(int i) {
+        this.a = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        x89 x89Var = this.c;
-        hp0 hp0Var = this.b;
-        switch (b) {
-            case 0:
-                pl.e3(new h99(hp0Var, x89Var, (byte) 1));
-                break;
-            default:
-                hp0Var.removeView(x89Var);
-                break;
-        }
+    @Override // yj
+    public final int a() {
+        return this.a;
     }
 }

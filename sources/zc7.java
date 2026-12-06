@@ -1,42 +1,19 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
+import java.util.function.IntFunction;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class zc7 implements Runnable {
+public final /* synthetic */ class zc7 implements IntFunction {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kh7 b;
-    public final /* synthetic */ TL_account.TL_webBrowserSettings c;
 
-    public /* synthetic */ zc7(kh7 kh7Var, TL_account.TL_webBrowserSettings tL_webBrowserSettings, byte b) {
-        this.a = b;
-        this.b = kh7Var;
-        this.c = tL_webBrowserSettings;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TL_account.TL_webBrowserSettings tL_webBrowserSettings = this.c;
-        kh7 kh7Var = this.b;
-        switch (b) {
+    @Override // java.util.function.IntFunction
+    public final Object apply(int i) {
+        switch (this.a) {
             case 0:
-                if (tL_webBrowserSettings != null) {
-                    kh7Var.q5 = tL_webBrowserSettings;
-                    kh7Var.getNotificationCenter().k(rt7.W5, new Object[0]);
-                    break;
-                }
-                break;
+                return new int[i][];
             default:
-                wc7 wc7Var = kh7Var.p5;
-                if (tL_webBrowserSettings != null) {
-                    kh7Var.q5 = tL_webBrowserSettings;
-                    kh7Var.getNotificationCenter().k(rt7.W5, new Object[0]);
-                }
-                pl.r(wc7Var);
-                pl.f3(wc7Var, 3600010L);
-                break;
+                return String.valueOf(i);
         }
     }
 }

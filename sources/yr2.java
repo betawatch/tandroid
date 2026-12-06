@@ -1,12 +1,8 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yr2 implements l0a {
+public final /* synthetic */ class yr2 implements os2 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -15,31 +11,9 @@ public final /* synthetic */ class yr2 implements l0a {
         this.b = obj;
     }
 
-    @Override // l0a
-    public final Bundle c() {
+    @Override // os2
+    public final Object d0(vn2 vn2Var) {
         byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Bundle bundle = new Bundle();
-                as2 as2Var = ((gs2) obj).x;
-                as2Var.getClass();
-                HashMap hashMap = as2Var.b;
-                bundle.putIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS", new ArrayList<>(hashMap.values()));
-                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS", new ArrayList<>(hashMap.keySet()));
-                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS", new ArrayList<>(as2Var.d));
-                bundle.putBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT", (Bundle) as2Var.g.clone());
-                return bundle;
-            case 1:
-                ls4 ls4Var = (ls4) obj;
-                while (ls4.v(ls4Var.u())) {
-                }
-                ls4Var.L.e(f76.ON_STOP);
-                return new Bundle();
-            case 2:
-                return ((lt4) obj).Y();
-            default:
-                return f0a.a((f0a) obj);
-        }
+        return this.b;
     }
 }

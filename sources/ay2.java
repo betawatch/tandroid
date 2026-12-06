@@ -1,75 +1,166 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.ArrayList;
+import android.content.ClipData;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.ContentInfo;
+import java.util.Iterator;
+import java.util.Locale;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ay2 implements ux7, ya9 {
-    public final /* synthetic */ oy2 a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class ay2 implements zx2, cy2 {
+    public static ay2 g;
+    public final /* synthetic */ byte a = 0;
+    public Object b;
+    public byte c;
+    public boolean d;
+    public Object e;
+    public Object f;
 
-    public /* synthetic */ ay2(oy2 oy2Var) {
-        this.a = oy2Var;
+    public ay2(ay2 ay2Var) {
+        ClipData clipData = (ClipData) ay2Var.b;
+        clipData.getClass();
+        this.b = clipData;
+        byte b = ay2Var.c;
+        if (b < 0) {
+            Locale locale = Locale.US;
+            eg6.i("source is out of range of [0, 5] (too low)");
+            throw null;
+        }
+        if (b > 5) {
+            Locale locale2 = Locale.US;
+            eg6.i("source is out of range of [0, 5] (too high)");
+            throw null;
+        }
+        this.c = b;
+        this.d = ay2Var.d;
+        this.e = (Uri) ay2Var.e;
+        this.f = (Bundle) ay2Var.f;
     }
 
-    @Override // ux7
-    public final tad A0(View view, tad tadVar) {
-        this.a.q = pl.I0(tadVar, false);
-        return tadVar;
-    }
-
-    @Override // ya9
-    public final void j(View view, nb9 nb9Var, boolean z, boolean z2) {
-        if (nb9Var != null) {
-            oy2 oy2Var = this.a;
-            d73 reactionsWindow = oy2Var.P.getReactionsWindow();
-            boolean contains = oy2Var.o.contains(nb9Var.f);
-            ArrayList arrayList = oy2Var.o;
-            if (!contains) {
-                arrayList.add(nb9Var.f);
-                if (oy2Var.o.size() > 7) {
-                    oy2Var.o.remove(0);
-                }
-            } else if (arrayList.size() <= 1) {
-                return;
-            } else {
-                oy2Var.o.remove(nb9Var.f);
+    public static synchronized ay2 g(Context context) {
+        ay2 ay2Var;
+        synchronized (ay2.class) {
+            ay2Var = g;
+            if (ay2Var == null) {
+                ay2Var = new ay2(context);
+                g = ay2Var;
             }
-            oy2Var.P.setSelectedEmojis(oy2Var.o);
-            if (reactionsWindow != null) {
-                z63 z63Var = reactionsWindow.m;
-                oy2Var.P.m(null, null, false);
-                if (z63Var != null) {
-                    z63Var.setSelectedReactions(oy2Var.o);
-                    z63Var.setRecentReactions(oy2Var.P.W);
-                }
-                reactionsWindow.d();
+        }
+        return ay2Var;
+    }
+
+    @Override // cy2
+    public final int a() {
+        return this.d ? 1 : 0;
+    }
+
+    @Override // cy2
+    public final ClipData b() {
+        return (ClipData) this.b;
+    }
+
+    @Override // zx2
+    public final dy2 build() {
+        return new dy2(new ay2(this));
+    }
+
+    @Override // zx2
+    public final void c(Uri uri) {
+        this.e = uri;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // zx2
+    public final void d(int i) {
+        this.d = i;
+    }
+
+    @Override // cy2
+    public final ContentInfo e() {
+        return null;
+    }
+
+    @Override // cy2
+    public final int f() {
+        return this.c;
+    }
+
+    public final int h() {
+        byte b;
+        synchronized (this.f) {
+            b = this.c;
+        }
+        return b;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void i(int i) {
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) this.e;
+        Iterator it = copyOnWriteArrayList.iterator();
+        while (it.hasNext()) {
+            cq7 cq7Var = (cq7) it.next();
+            if (cq7Var.a.get() == null) {
+                copyOnWriteArrayList.remove(cq7Var);
+            }
+        }
+        synchronized (this.f) {
+            if (this.d && this.c == i) {
+                return;
+            }
+            this.d = true;
+            this.c = i;
+            Iterator it2 = ((CopyOnWriteArrayList) this.e).iterator();
+            while (it2.hasNext()) {
+                cq7 cq7Var2 = (cq7) it2.next();
+                cq7Var2.b.execute(new ub7(cq7Var2, (byte) 8));
             }
         }
     }
 
-    @Override // ya9
-    public final boolean k() {
-        return true;
+    @Override // zx2
+    public final void setExtras(Bundle bundle) {
+        this.f = bundle;
     }
 
-    @Override // ya9
-    public final boolean m() {
-        return false;
+    public final String toString() {
+        String str;
+        switch (this.a) {
+            case 1:
+                Uri uri = (Uri) this.e;
+                StringBuilder sb = new StringBuilder("ContentInfoCompat{clip=");
+                sb.append(((ClipData) this.b).getDescription());
+                sb.append(", source=");
+                byte b = this.c;
+                sb.append(b != 0 ? b != 1 ? b != 2 ? b != 3 ? b != 4 ? b != 5 ? String.valueOf((int) b) : "SOURCE_PROCESS_TEXT" : "SOURCE_AUTOFILL" : "SOURCE_DRAG_AND_DROP" : "SOURCE_INPUT_METHOD" : "SOURCE_CLIPBOARD" : "SOURCE_APP");
+                sb.append(", flags=");
+                boolean z = this.d;
+                sb.append(z ? "FLAG_CONVERT_TO_PLAIN_TEXT" : String.valueOf(z ? 1 : 0));
+                if (uri == null) {
+                    str = "";
+                } else {
+                    str = ", hasLinkUri(" + uri.toString().length() + ")";
+                }
+                sb.append(str);
+                return f10.k(sb, ((Bundle) this.f) != null ? ", hasExtras" : "", "}");
+            default:
+                return super.toString();
+        }
     }
 
-    @Override // ya9
-    public final boolean u() {
-        return false;
+    public ay2(Context context) {
+        Executor a = ue0.a();
+        this.b = a;
+        this.e = new CopyOnWriteArrayList();
+        this.f = new Object();
+        this.c = (byte) 0;
+        a.execute(new sj7(this, context, (byte) 1));
     }
 
-    @Override // ya9
-    public final void s() {
-    }
-
-    @Override // ya9
-    public final void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    public /* synthetic */ ay2() {
     }
 }

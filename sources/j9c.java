@@ -1,19 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public interface j9c {
-    void a(long j, int i, int i2, int i3, i9c i9cVar);
+public final class j9c {
+    public final boolean a;
+    public final String b;
+    public final o9c c;
+    public final short d;
+    public final byte[] e;
 
-    void b(l48 l48Var, int i, int i2);
-
-    int c(y83 y83Var, int i, boolean z);
-
-    void d(long j);
-
-    void e(int i, l48 l48Var);
-
-    int f(y83 y83Var, int i, boolean z);
-
-    void g(mr4 mr4Var);
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x004d, code lost:
+    
+        if (r6.equals("cbc1") == false) goto L25;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public j9c(boolean z, String str, int i, byte[] bArr, int i2, int i3, byte[] bArr2) {
+        char c = 0;
+        int i4 = 1;
+        u4f.f((i == 0) ^ (bArr2 == null));
+        this.a = z;
+        this.b = str;
+        this.d = i;
+        this.e = bArr2;
+        if (str != null) {
+            switch (str.hashCode()) {
+                case 3046605:
+                    break;
+                case 3046671:
+                    if (str.equals("cbcs")) {
+                        c = 1;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 3049879:
+                    if (str.equals("cenc")) {
+                        c = 2;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 3049895:
+                    if (str.equals("cens")) {
+                        c = 3;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                default:
+                    c = 65535;
+                    break;
+            }
+            switch (c) {
+                case 0:
+                case 1:
+                    i4 = 2;
+                    break;
+                case 2:
+                case 3:
+                    break;
+                default:
+                    vnd.f("TrackEncryptionBox", "Unsupported protection scheme type '" + str + "'. Assuming AES-CTR crypto mode.");
+                    break;
+            }
+        }
+        this.c = new o9c(i4, i2, i3, bArr);
+    }
 }

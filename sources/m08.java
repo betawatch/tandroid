@@ -1,241 +1,117 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.content.Intent;
+import android.text.TextUtils;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class m08 extends rt2 {
-    public final /* synthetic */ byte d;
+public abstract class m08 {
+    public static final eb4[] a = new eb4[0];
+    public static final eb4 b;
+    public static final eb4 c;
+    public static final amd d;
 
-    public m08(g96 g96Var, byte b) {
-        this.d = b;
-        this.a = TLObject.FLAG_31;
-        this.c = new Rect();
-        this.b = g96Var;
-    }
-
-    @Override // rt2
-    public final int a(View view) {
-        int x;
-        int i;
-        switch (this.d) {
-            case 0:
-                ge9 ge9Var = (ge9) view.getLayoutParams();
-                x = fe9.x(view);
-                i = ((ViewGroup.MarginLayoutParams) ge9Var).rightMargin;
-                break;
-            default:
-                ge9 ge9Var2 = (ge9) view.getLayoutParams();
-                x = fe9.v(view);
-                i = ((ViewGroup.MarginLayoutParams) ge9Var2).bottomMargin;
-                break;
+    static {
+        eb4 eb4Var = new eb4("vision.barcode", 1L);
+        eb4 eb4Var2 = new eb4("vision.custom.ica", 1L);
+        eb4 eb4Var3 = new eb4("vision.face", 1L);
+        eb4 eb4Var4 = new eb4("vision.ica", 1L);
+        eb4 eb4Var5 = new eb4("vision.ocr", 1L);
+        eb4 eb4Var6 = new eb4("mlkit.langid", 1L);
+        b = eb4Var6;
+        eb4 eb4Var7 = new eb4("mlkit.nlclassifier", 1L);
+        eb4 eb4Var8 = new eb4("tflite_dynamite", 1L);
+        eb4 eb4Var9 = new eb4("mlkit.barcode.ui", 1L);
+        eb4 eb4Var10 = new eb4("mlkit.smartreply", 1L);
+        c = new eb4("mlkit.segmentation.subject", 1L);
+        cq cqVar = new cq((byte) 17);
+        cqVar.D("barcode", eb4Var);
+        cqVar.D("custom_ica", eb4Var2);
+        cqVar.D("face", eb4Var3);
+        cqVar.D("ica", eb4Var4);
+        cqVar.D("ocr", eb4Var5);
+        cqVar.D("langid", eb4Var6);
+        cqVar.D("nlclassifier", eb4Var7);
+        cqVar.D("tflite_dynamite", eb4Var8);
+        cqVar.D("barcode_ui", eb4Var9);
+        cqVar.D("smart_reply", eb4Var10);
+        akd akdVar = (akd) cqVar.d;
+        if (akdVar != null) {
+            throw akdVar.a();
         }
-        return x + i;
-    }
-
-    @Override // rt2
-    public final int b(View view) {
-        int measuredWidth;
-        int i;
-        switch (this.d) {
-            case 0:
-                ge9 ge9Var = (ge9) view.getLayoutParams();
-                Rect rect = ((ge9) view.getLayoutParams()).b;
-                measuredWidth = view.getMeasuredWidth() + rect.left + rect.right + ((ViewGroup.MarginLayoutParams) ge9Var).leftMargin;
-                i = ((ViewGroup.MarginLayoutParams) ge9Var).rightMargin;
-                break;
-            default:
-                ge9 ge9Var2 = (ge9) view.getLayoutParams();
-                Rect rect2 = ((ge9) view.getLayoutParams()).b;
-                measuredWidth = view.getMeasuredHeight() + rect2.top + rect2.bottom + ((ViewGroup.MarginLayoutParams) ge9Var2).topMargin;
-                i = ((ViewGroup.MarginLayoutParams) ge9Var2).bottomMargin;
-                break;
+        amd c2 = amd.c(cqVar.b, (Object[]) cqVar.c, cqVar);
+        akd akdVar2 = (akd) cqVar.d;
+        if (akdVar2 != null) {
+            throw akdVar2.a();
         }
-        return measuredWidth + i;
-    }
-
-    @Override // rt2
-    public final int c(View view) {
-        int measuredHeight;
-        int i;
-        switch (this.d) {
-            case 0:
-                ge9 ge9Var = (ge9) view.getLayoutParams();
-                Rect rect = ((ge9) view.getLayoutParams()).b;
-                measuredHeight = view.getMeasuredHeight() + rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) ge9Var).topMargin;
-                i = ((ViewGroup.MarginLayoutParams) ge9Var).bottomMargin;
-                break;
-            default:
-                ge9 ge9Var2 = (ge9) view.getLayoutParams();
-                Rect rect2 = ((ge9) view.getLayoutParams()).b;
-                measuredHeight = view.getMeasuredWidth() + rect2.left + rect2.right + ((ViewGroup.MarginLayoutParams) ge9Var2).leftMargin;
-                i = ((ViewGroup.MarginLayoutParams) ge9Var2).rightMargin;
-                break;
+        d = c2;
+        cq cqVar2 = new cq((byte) 17);
+        cqVar2.D("com.google.android.gms.vision.barcode", eb4Var);
+        cqVar2.D("com.google.android.gms.vision.custom.ica", eb4Var2);
+        cqVar2.D("com.google.android.gms.vision.face", eb4Var3);
+        cqVar2.D("com.google.android.gms.vision.ica", eb4Var4);
+        cqVar2.D("com.google.android.gms.vision.ocr", eb4Var5);
+        cqVar2.D("com.google.android.gms.mlkit.langid", eb4Var6);
+        cqVar2.D("com.google.android.gms.mlkit.nlclassifier", eb4Var7);
+        cqVar2.D("com.google.android.gms.tflite_dynamite", eb4Var8);
+        cqVar2.D("com.google.android.gms.mlkit_smartreply", eb4Var10);
+        akd akdVar3 = (akd) cqVar2.d;
+        if (akdVar3 != null) {
+            throw akdVar3.a();
         }
-        return measuredHeight + i;
-    }
-
-    @Override // rt2
-    public final int d(View view) {
-        int w;
-        int i;
-        switch (this.d) {
-            case 0:
-                ge9 ge9Var = (ge9) view.getLayoutParams();
-                w = fe9.w(view);
-                i = ((ViewGroup.MarginLayoutParams) ge9Var).leftMargin;
-                break;
-            default:
-                ge9 ge9Var2 = (ge9) view.getLayoutParams();
-                w = fe9.y(view);
-                i = ((ViewGroup.MarginLayoutParams) ge9Var2).topMargin;
-                break;
-        }
-        return w - i;
-    }
-
-    @Override // rt2
-    public final int e() {
-        switch (this.d) {
-            case 0:
-                return ((g96) this.b).m;
-            default:
-                return ((g96) this.b).n;
+        amd.c(cqVar2.b, (Object[]) cqVar2.c, cqVar2);
+        akd akdVar4 = (akd) cqVar2.d;
+        if (akdVar4 != null) {
+            throw akdVar4.a();
         }
     }
 
-    @Override // rt2
-    public final int f() {
-        int i;
-        int D;
-        switch (this.d) {
-            case 0:
-                g96 g96Var = (g96) this.b;
-                i = g96Var.m;
-                D = g96Var.D();
-                break;
-            default:
-                g96 g96Var2 = (g96) this.b;
-                i = g96Var2.n;
-                D = g96Var2.B();
-                break;
+    public static void a(Context context) {
+        gjd gjdVar = wjd.n;
+        Object[] objArr = {"ica"};
+        ucf.a(1, objArr);
+        gld gldVar = new gld(1, objArr);
+        i45.b.getClass();
+        if (b55.a(context) < 221500000) {
+            Intent intent = new Intent();
+            intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
+            intent.setAction("com.google.android.gms.vision.DEPENDENCY");
+            intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", TextUtils.join(",", gldVar));
+            intent.putExtra("requester_app_package", context.getApplicationInfo().packageName);
+            context.sendBroadcast(intent);
+            return;
         }
-        return i - D;
+        int i = gldVar.s;
+        eb4[] eb4VarArr = new eb4[i];
+        for (int i2 = 0; i2 < i; i2++) {
+            eb4 eb4Var = (eb4) d.get(gldVar.get(i2));
+            r4f.h(eb4Var);
+            eb4VarArr[i2] = eb4Var;
+        }
+        b(context, eb4VarArr);
     }
 
-    @Override // rt2
-    public final int g() {
-        switch (this.d) {
-            case 0:
-                return ((g96) this.b).D();
-            default:
-                return ((g96) this.b).B();
+    public static void b(Context context, eb4[] eb4VarArr) {
+        Task e;
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new gif(eb4VarArr, (byte) 0));
+        r4f.a("APIs must not be empty.", !arrayList.isEmpty());
+        wd4 wd4Var = new wd4(context, wd4.p, po.g, f45.c);
+        xo b2 = xo.b(arrayList, true);
+        if (b2.a.isEmpty()) {
+            e = Tasks.forResult(new tl7(0, false));
+        } else {
+            nrb b3 = orb.b();
+            b3.c = new eb4[]{grd.a};
+            b3.b = true;
+            b3.d = (char) 27304;
+            b3.a = new cxa(wd4Var, b2, (byte) 11);
+            e = wd4Var.e(0, b3.a());
         }
-    }
-
-    @Override // rt2
-    public final int h() {
-        switch (this.d) {
-            case 0:
-                return ((g96) this.b).k;
-            default:
-                return ((g96) this.b).l;
-        }
-    }
-
-    @Override // rt2
-    public final int i() {
-        switch (this.d) {
-            case 0:
-                return ((g96) this.b).l;
-            default:
-                return ((g96) this.b).k;
-        }
-    }
-
-    @Override // rt2
-    public final int j() {
-        switch (this.d) {
-            case 0:
-                return ((g96) this.b).C();
-            default:
-                return ((g96) this.b).I();
-        }
-    }
-
-    @Override // rt2
-    public final int k() {
-        switch (this.d) {
-            case 0:
-                g96 g96Var = (g96) this.b;
-                return (g96Var.m - g96Var.C()) - g96Var.D();
-            default:
-                return ((g96) this.b).J();
-        }
-    }
-
-    @Override // rt2
-    public final int l(View view) {
-        switch (this.d) {
-            case 0:
-                g96 g96Var = (g96) this.b;
-                Rect rect = (Rect) this.c;
-                g96Var.K(view, rect);
-                return rect.right;
-            default:
-                g96 g96Var2 = (g96) this.b;
-                Rect rect2 = (Rect) this.c;
-                g96Var2.K(view, rect2);
-                return rect2.bottom;
-        }
-    }
-
-    @Override // rt2
-    public final int m(View view) {
-        switch (this.d) {
-            case 0:
-                g96 g96Var = (g96) this.b;
-                Rect rect = (Rect) this.c;
-                g96Var.K(view, rect);
-                return rect.left;
-            default:
-                g96 g96Var2 = (g96) this.b;
-                Rect rect2 = (Rect) this.c;
-                g96Var2.K(view, rect2);
-                return rect2.top;
-        }
-    }
-
-    @Override // rt2
-    public final void p(int i) {
-        int i2 = 0;
-        switch (this.d) {
-            case 0:
-                RecyclerView recyclerView = ((g96) this.b).b;
-                if (recyclerView != null) {
-                    int M = recyclerView.e.M();
-                    while (i2 < M) {
-                        recyclerView.e.K(i2).offsetLeftAndRight(i);
-                        i2++;
-                    }
-                    break;
-                }
-                break;
-            default:
-                RecyclerView recyclerView2 = ((g96) this.b).b;
-                if (recyclerView2 != null) {
-                    int M2 = recyclerView2.e.M();
-                    while (i2 < M2) {
-                        recyclerView2.e.K(i2).offsetTopAndBottom(i);
-                        i2++;
-                    }
-                    break;
-                }
-                break;
-        }
+        e.addOnFailureListener(new eid((byte) 4));
     }
 }

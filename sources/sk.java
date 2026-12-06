@@ -1,60 +1,50 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.os.Build;
+import java.lang.Thread;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class sk implements tu3 {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class sk extends d2 implements mz2 {
+    private volatile Object _preHandler;
 
-    public /* synthetic */ sk(float f, View view, Runnable runnable) {
-        this.c = runnable;
-        this.d = view;
-        this.b = f;
+    public sk() {
+        super(zj5.b);
+        this._preHandler = this;
     }
 
-    @Override // tu3
-    public final void a(axa axaVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        Object obj = this.d;
-        float f3 = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                Runnable runnable = (Runnable) obj2;
-                View view = (View) obj;
-                if (runnable != null) {
-                    runnable.run();
-                }
-                view.setTranslationX(f3);
-                view.setTag(R.id.spring_tag, null);
-                view.setTag(R.id.spring_was_translation_x_tag, null);
-                break;
-            default:
-                kx4 kx4Var = (kx4) obj2;
-                hx4 hx4Var = (hx4) obj;
-                jx4 jx4Var = kx4Var.h1;
-                if (!z) {
-                    jx4Var.setTranslationY(f3);
-                    jx4Var.L = false;
-                    kx4Var.j1 = null;
-                    kx4Var.k1 = null;
-                    if (hx4Var != null) {
-                        hx4Var.run();
-                        break;
-                    }
-                }
-                break;
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x002c, code lost:
+    
+        if (java.lang.reflect.Modifier.isStatic(r0.getModifiers()) == false) goto L13;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(Throwable th) {
+        Method method;
+        int i = Build.VERSION.SDK_INT;
+        if (26 > i || i >= 28) {
+            return;
         }
-    }
-
-    public /* synthetic */ sk(kx4 kx4Var, float f, hx4 hx4Var) {
-        this.c = kx4Var;
-        this.b = f;
-        this.d = hx4Var;
+        Object obj = this._preHandler;
+        if (obj != this) {
+            method = (Method) obj;
+        } else {
+            try {
+                method = Thread.class.getDeclaredMethod("getUncaughtExceptionPreHandler", null);
+                if (Modifier.isPublic(method.getModifiers())) {
+                }
+            } catch (Throwable unused) {
+            }
+            method = null;
+            this._preHandler = method;
+        }
+        Object invoke = method != null ? method.invoke(null, null) : null;
+        Thread.UncaughtExceptionHandler uncaughtExceptionHandler = invoke instanceof Thread.UncaughtExceptionHandler ? (Thread.UncaughtExceptionHandler) invoke : null;
+        if (uncaughtExceptionHandler != null) {
+            uncaughtExceptionHandler.uncaughtException(Thread.currentThread(), th);
+        }
     }
 }

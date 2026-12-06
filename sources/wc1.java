@@ -1,36 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class wc1 implements fkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rib b;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 
-    public /* synthetic */ wc1(rib ribVar, byte b) {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wc1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zc1 b;
+
+    public /* synthetic */ wc1(zc1 zc1Var, byte b) {
         this.a = b;
-        this.b = ribVar;
+        this.b = zc1Var;
     }
 
-    @Override // fkc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        rib ribVar = this.b;
-        Integer num = (Integer) obj;
+        zc1 zc1Var = this.b;
         switch (b) {
             case 0:
-                ribVar.setPeriod(num.intValue());
-                fkc fkcVar = ribVar.B1;
-                if (fkcVar != null) {
-                    fkcVar.a(num);
+                if (zc1Var.o1) {
+                    zc1Var.o1 = false;
+                    zc1Var.invalidate();
                     break;
                 }
                 break;
             default:
-                fkc fkcVar2 = ribVar.C1;
-                if (fkcVar2 != null) {
-                    fkcVar2.a(num);
-                    break;
-                }
+                Drawable[] drawableArr = PhotoViewer.e9;
+                zc1Var.setVisibility(8);
                 break;
         }
     }

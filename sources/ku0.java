@@ -1,49 +1,62 @@
 // default package
 
-import j$.util.function.Predicate$-CC;
-import java.util.HashSet;
-import java.util.function.Predicate;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ku0 implements Predicate {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ku0 implements DialogInterface.OnCancelListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ HashSet b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ ku0(HashSet hashSet, byte b) {
+    public /* synthetic */ ku0(Object obj, int i, byte b) {
         this.a = b;
-        this.b = hashSet;
+        this.c = obj;
+        this.b = i;
     }
 
-    public final /* synthetic */ Predicate and(Predicate predicate) {
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
         byte b = this.a;
-        return Predicate$-CC.$default$and(this, predicate);
-    }
-
-    public final /* synthetic */ Predicate negate() {
-        byte b = this.a;
-        return Predicate$-CC.$default$negate(this);
-    }
-
-    public final /* synthetic */ Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$or(this, predicate);
-    }
-
-    @Override // java.util.function.Predicate
-    public final boolean test(Object obj) {
-        boolean contains;
-        byte b = this.a;
-        HashSet hashSet = this.b;
-        mu0 mu0Var = (mu0) obj;
+        int i = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                contains = hashSet.contains(Long.valueOf(mu0Var.b));
+                ConnectionsManager.getInstance(((ou0) obj).a).cancelRequest(i, true);
+                break;
+            case 1:
+                ((cg1) obj).h0(i);
+                break;
+            case 2:
+                ((qv1) obj).a.getConnectionsManager().cancelRequest(i, true);
+                break;
+            case 3:
+                int i2 = ChatActivityEnterView.W7;
+                ((ChatActivityEnterView) obj).E3.getConnectionsManager().cancelRequest(i, true);
+                break;
+            case 4:
+                za2 za2Var = (za2) obj;
+                za2Var.O0 = false;
+                za2Var.b = null;
+                za2Var.getConnectionsManager().cancelRequest(i, true);
+                break;
+            case 5:
+                ConnectionsManager.getInstance(((w34) ((t34) obj).c.b).G.d1).cancelRequest(i, true);
+                break;
+            case 6:
+                ConnectionsManager.getInstance(((td5) obj).j1.a).cancelRequest(i, true);
+                break;
+            case 7:
+                ((lh6) obj).getConnectionsManager().cancelRequest(i, true);
+                break;
+            case 8:
+                ((z4a) obj).getConnectionsManager().cancelRequest(i, true);
                 break;
             default:
-                contains = hashSet.contains(Long.valueOf(mu0Var.b));
+                ((syb) obj).d0(i);
                 break;
         }
-        return !contains;
     }
 }

@@ -1,75 +1,44 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class zcc extends ke9 {
-    public final /* synthetic */ byte a = 0;
-    public int b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class zcc {
+    public final wb0 a;
+    public final String b;
+    public final v54 c;
+    public final qac d;
+    public final adc e;
 
-    public zcc(zn0 zn0Var, int i) {
-        this.c = zn0Var;
-        this.b = i;
+    public zcc(wb0 wb0Var, String str, v54 v54Var, qac qacVar, adc adcVar) {
+        this.a = wb0Var;
+        this.b = str;
+        this.c = v54Var;
+        this.d = qacVar;
+        this.e = adcVar;
     }
 
-    @Override // ke9
-    public final void a(RecyclerView recyclerView, int i) {
-        h1d h1dVar;
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    this.b = 0;
-                    break;
-                }
-                break;
-            default:
-                if (i == 1 && (h1dVar = ((pyc) ((zn0) this.c).c).o0) != null) {
-                    h1dVar.a();
-                    break;
-                }
-                break;
+    public final void a(sa0 sa0Var, bdc bdcVar) {
+        qac qacVar = this.d;
+        if (qacVar == null) {
+            i8d.i("Null transformer");
+            return;
         }
-    }
-
-    @Override // ke9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                cdc cdcVar = (cdc) obj;
-                qdc qdcVar = cdcVar.j1;
-                this.b += i2;
-                if (recyclerView.getScrollState() == 1 && Math.abs(this.b) > pl.M(96.0f)) {
-                    View findFocus = qdcVar.findFocus();
-                    if (findFocus == null) {
-                        findFocus = qdcVar;
-                    }
-                    pl.v1(findFocus);
-                }
-                if (i2 != 0 && qdcVar.c()) {
-                    cdcVar.k1 = qdcVar.getContentTopOffset();
-                    cdcVar.b.invalidate();
-                    break;
-                }
-                break;
-            default:
-                int i3 = this.b;
-                pyc pycVar = (pyc) ((zn0) obj).c;
-                if (i3 != 0) {
-                    recyclerView.post(new wwc(pycVar, (byte) 9));
-                    break;
-                } else {
-                    pycVar.I0();
-                    break;
-                }
+        adc adcVar = this.e;
+        we3 we3Var = adcVar.c;
+        wb0 b = this.a.b(sa0Var.c);
+        ta0 ta0Var = new ta0();
+        ta0Var.h = new HashMap();
+        ta0Var.f = Long.valueOf(adcVar.a.d());
+        ta0Var.g = Long.valueOf(adcVar.b.d());
+        ta0Var.a = this.b;
+        ta0Var.e = new r54(this.c, (byte[]) qacVar.apply(sa0Var.b));
+        ta0Var.c = sa0Var.a;
+        mb0 mb0Var = sa0Var.d;
+        if (mb0Var != null) {
+            ta0Var.d = mb0Var.a;
         }
-    }
-
-    public zcc(cdc cdcVar) {
-        this.c = cdcVar;
+        we3Var.b.execute(new jp1(we3Var, b, bdcVar, ta0Var.b(), (byte) 12));
     }
 }

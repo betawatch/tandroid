@@ -4,9 +4,9 @@ import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class b implements sg9 {
+public final /* synthetic */ class b implements dh9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ CarAppBinder b;
     public final /* synthetic */ Parcelable c;
@@ -17,7 +17,7 @@ public final /* synthetic */ class b implements sg9 {
         this.c = parcelable;
     }
 
-    @Override // sg9
+    @Override // dh9
     public final Object a() {
         Object lambda$onConfigurationChanged$6;
         Object lambda$onNewIntent$5;

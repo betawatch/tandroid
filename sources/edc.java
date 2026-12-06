@@ -1,42 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class edc {
-    public final /* synthetic */ ndc a;
-    public final /* synthetic */ qdc b;
+public final class edc extends ue9 {
+    public final /* synthetic */ byte a = 1;
+    public int b;
+    public final /* synthetic */ Object c;
 
-    public edc(qdc qdcVar, ndc ndcVar) {
-        this.b = qdcVar;
-        this.a = ndcVar;
+    public edc(eo0 eo0Var, int i) {
+        this.c = eo0Var;
+        this.b = i;
     }
 
-    public final int a() {
-        return this.b.s.w;
+    @Override // ue9
+    public final void a(RecyclerView recyclerView, int i) {
+        o1d o1dVar;
+        switch (this.a) {
+            case 0:
+                if (i == 0) {
+                    this.b = 0;
+                    break;
+                }
+                break;
+            default:
+                if (i == 1 && (o1dVar = ((wyc) ((eo0) this.c).c).o0) != null) {
+                    o1dVar.a();
+                    break;
+                }
+                break;
+        }
     }
 
-    public final void b(boolean z) {
-        qdc qdcVar = this.b;
-        gdc gdcVar = qdcVar.n;
-        if (z) {
-            yd9 adapter = gdcVar.getAdapter();
-            gcb gcbVar = qdcVar.w;
-            if (adapter == gcbVar) {
-                return;
-            } else {
-                gdcVar.setAdapter(gcbVar);
-            }
-        } else {
-            yd9 adapter2 = gdcVar.getAdapter();
-            pdc pdcVar = qdcVar.s;
-            if (adapter2 == pdcVar) {
-                return;
-            } else {
-                gdcVar.setAdapter(pdcVar);
-            }
+    @Override // ue9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                hdc hdcVar = (hdc) obj;
+                vdc vdcVar = hdcVar.j1;
+                this.b += i2;
+                if (recyclerView.getScrollState() == 1 && Math.abs(this.b) > ul.M(96.0f)) {
+                    View findFocus = vdcVar.findFocus();
+                    if (findFocus == null) {
+                        findFocus = vdcVar;
+                    }
+                    ul.v1(findFocus);
+                }
+                if (i2 != 0 && vdcVar.c()) {
+                    hdcVar.k1 = vdcVar.getContentTopOffset();
+                    hdcVar.b.invalidate();
+                    break;
+                }
+                break;
+            default:
+                int i3 = this.b;
+                wyc wycVar = (wyc) ((eo0) obj).c;
+                if (i3 != 0) {
+                    recyclerView.post(new dxc(wycVar, (byte) 9));
+                    break;
+                } else {
+                    wycVar.I0();
+                    break;
+                }
         }
-        if (gdcVar.getAdapter().b() > 0) {
-            qdcVar.r.h1(0, pl.M(58.0f) + (-gdcVar.getPaddingTop()) + qdcVar.F, false);
-        }
+    }
+
+    public edc(hdc hdcVar) {
+        this.c = hdcVar;
     }
 }

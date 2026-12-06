@@ -1,14 +1,13 @@
 // default package
 
-import android.graphics.drawable.AnimatedVectorDrawable;
-import android.graphics.drawable.Drawable;
+import java.io.Serializable;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class cl4 {
-    public static void a(Drawable drawable) {
-        if (drawable instanceof AnimatedVectorDrawable) {
-            ((AnimatedVectorDrawable) drawable).start();
-        }
+public final class cl4 implements Comparator, Serializable {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return Float.compare(((bl4) obj).c, ((bl4) obj2).c);
     }
 }

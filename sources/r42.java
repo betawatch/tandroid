@@ -1,28 +1,62 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.io.File;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class r42 extends h96 {
-    public final /* synthetic */ y32 r;
+public final /* synthetic */ class r42 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h52 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r42(y32 y32Var, Context context) {
-        super(context);
-        this.r = y32Var;
+    public /* synthetic */ r42(h52 h52Var, byte b) {
+        this.a = b;
+        this.b = h52Var;
     }
 
-    @Override // h96
-    public final int k(int i, View view) {
-        int k = super.k(i, view);
-        c52 c52Var = (c52) this.r.V;
-        return io9.f(56.0f, c52Var.K.getPaddingTop() - c52Var.d.T.c, k);
-    }
-
-    @Override // h96
-    public final int m(int i) {
-        return super.m(i) << 1;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        h52 h52Var = this.b;
+        a52 a52Var = (a52) obj;
+        a52 a52Var2 = (a52) obj2;
+        switch (b) {
+            case 0:
+                File file = a52Var.f;
+                if (file != null) {
+                    if (a52Var2.f == null) {
+                        return 1;
+                    }
+                    boolean isDirectory = file.isDirectory();
+                    if (isDirectory != a52Var2.f.isDirectory()) {
+                        if (!isDirectory) {
+                            return 1;
+                        }
+                    } else {
+                        if (isDirectory || h52Var.q0) {
+                            return a52Var.f.getName().compareToIgnoreCase(a52Var2.f.getName());
+                        }
+                        long lastModified = a52Var.f.lastModified();
+                        long lastModified2 = a52Var2.f.lastModified();
+                        if (lastModified == lastModified2) {
+                            return 0;
+                        }
+                        if (lastModified <= lastModified2) {
+                            return 1;
+                        }
+                    }
+                }
+                return -1;
+            default:
+                if (h52Var.q0) {
+                    return a52Var.f.getName().compareToIgnoreCase(a52Var2.f.getName());
+                }
+                long lastModified3 = a52Var.f.lastModified();
+                long lastModified4 = a52Var2.f.lastModified();
+                if (lastModified3 == lastModified4) {
+                    return 0;
+                }
+                return lastModified3 > lastModified4 ? -1 : 1;
+        }
     }
 }

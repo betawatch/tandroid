@@ -1,18 +1,21 @@
 // default package
 
-import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ia4 {
-    public final int a;
-    public final List b;
-    public final List c;
+public interface ia4 {
+    ia4 a();
 
-    public ia4(int i, i36[] i36VarArr, arf[] arfVarArr) {
-        this.a = i;
-        this.b = Arrays.asList(i36VarArr);
-        this.c = Arrays.asList(arfVarArr);
-    }
+    int b(ja4 ja4Var, z21 z21Var);
+
+    boolean c(ja4 ja4Var);
+
+    void d(long j, long j2);
+
+    List e();
+
+    void f(ka4 ka4Var);
+
+    void release();
 }

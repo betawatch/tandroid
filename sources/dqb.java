@@ -1,32 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public final class dqb {
-    public final int a;
-    public final int b;
+    public final /* synthetic */ byte a;
 
-    public dqb(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public /* synthetic */ dqb(byte b) {
+        this.a = b;
     }
 
-    public final int a() {
-        return this.b - this.a;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final int a(kqb kqbVar, int i) {
+        switch (this.a) {
+            case 0:
+            case 3:
+            default:
+                return TLObject.FLAG_31;
+            case 1:
+                return 0;
+            case 2:
+                return i;
         }
-        if (obj == null || dqb.class != obj.getClass()) {
-            return false;
-        }
-        dqb dqbVar = (dqb) obj;
-        return this.b == dqbVar.b && this.a == dqbVar.a;
     }
 
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
+    public final int b(kqb kqbVar, int i) {
+        switch (this.a) {
+            case 0:
+                return TLObject.FLAG_31;
+            case 1:
+            case 3:
+            default:
+                return 0;
+            case 2:
+                return i;
+        }
+    }
+
+    public final int c(int i, int i2) {
+        switch (this.a) {
+            case 4:
+                return i2;
+            default:
+                return i;
+        }
     }
 }

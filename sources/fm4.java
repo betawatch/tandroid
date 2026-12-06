@@ -1,69 +1,34 @@
 // default package
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.CancellationToken;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.CancellationException;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class fm4 implements f43 {
-    public final /* synthetic */ CancellationToken a;
-    public final /* synthetic */ TaskCompletionSource b;
-    public final /* synthetic */ e86 c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Runnable[] e;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fm4 implements OnSuccessListener, OnFailureListener {
+    public final /* synthetic */ cm3 a;
 
-    public fm4(CancellationToken cancellationToken, TaskCompletionSource taskCompletionSource, e86 e86Var, int i, Runnable[] runnableArr) {
-        this.a = cancellationToken;
-        this.b = taskCompletionSource;
-        this.c = e86Var;
-        this.d = i;
-        this.e = runnableArr;
+    public /* synthetic */ fm4(cm3 cm3Var) {
+        this.a = cm3Var;
     }
 
-    @Override // f43
-    public final void a(Object obj) {
-        qy4 qy4Var = (qy4) obj;
-        if (this.a.isCancellationRequested()) {
-            return;
-        }
-        boolean z = qy4Var instanceof ws7;
-        TaskCompletionSource taskCompletionSource = this.b;
-        if (z) {
-            taskCompletionSource.trySetException(new Exception("EMPTY"));
-        } else if ((qy4Var instanceof ny4) || (qy4Var instanceof ry4)) {
-            taskCompletionSource.trySetException(new CancellationException());
-        } else {
-            taskCompletionSource.trySetException(qy4Var);
-        }
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        if4.g(exc, true);
+        this.a.a(Collections.EMPTY_LIST);
     }
 
-    @Override // f43
-    public final void onResult(Object obj) {
-        ty4 ty4Var = (ty4) obj;
-        TaskCompletionSource taskCompletionSource = this.b;
-        CancellationToken cancellationToken = this.a;
-        if (cancellationToken.isCancellationRequested()) {
-            return;
-        }
-        try {
-            String string = new JSONObject(((Bundle) ty4Var.a.a).getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON")).getJSONObject("data").getJSONObject("vp_token").getJSONArray("firebase").getString(0);
-            this.c.run();
-            TLRPC.TL_auth_finishFirebasePnvLogin tL_auth_finishFirebasePnvLogin = new TLRPC.TL_auth_finishFirebasePnvLogin();
-            tL_auth_finishFirebasePnvLogin.google_token = string;
-            int i = this.d;
-            vu2 vu2Var = new vu2(i, ConnectionsManager.getInstance(i).sendRequestTyped(tL_auth_finishFirebasePnvLogin, new qc((byte) 0), new gg2(cancellationToken, taskCompletionSource, (byte) 13), 8), (byte) 3);
-            Runnable[] runnableArr = this.e;
-            runnableArr[0] = vu2Var;
-            if (cancellationToken.isCancellationRequested()) {
-                runnableArr[0].run();
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        ArrayList arrayList = new ArrayList();
+        for (slc slcVar : (List) obj) {
+            if (slcVar.c == 1) {
+                arrayList.add(slcVar);
             }
-        } catch (Exception e) {
-            taskCompletionSource.trySetException(e);
         }
+        this.a.a(arrayList);
     }
 }

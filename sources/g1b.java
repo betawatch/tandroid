@@ -1,43 +1,49 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class g1b {
-    public final xj a;
-    public final TLRPC.TL_payments_paymentFormStarGift b;
-    public final wj c;
+public final class g1b extends View {
+    public final Paint a;
+    public final zm b;
+    public final zm c;
+    public float d;
+    public float e;
 
-    public g1b(xj xjVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
-        long j;
-        this.a = xjVar;
-        this.b = tL_payments_paymentFormStarGift;
-        o4b[][] o4bVarArr = o4b.S;
-        if (tL_payments_paymentFormStarGift != null) {
-            ArrayList<TLRPC.TL_labeledPrice> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
-            int size = arrayList.size();
-            int i = 0;
-            j = 0;
-            while (i < size) {
-                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
-                i++;
-                j += tL_labeledPrice.amount;
-            }
-        } else {
-            j = 0;
-        }
-        xj xjVar2 = xj.a;
-        if (xjVar == xjVar2) {
-            this.c = wj.h(j, xjVar2);
-            return;
-        }
-        xj xjVar3 = xj.b;
-        if (xjVar == xjVar3) {
-            this.c = wj.j(j, xjVar3);
-        } else {
-            this.c = wj.j(0L, xjVar2);
+    public g1b(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        kna knaVar = new kna(this, (byte) 17);
+        n63 n63Var = n63.h;
+        this.b = new zm(knaVar, 420L, n63Var, 0);
+        this.c = new zm(new kna(this, (byte) 17), 420L, n63Var, 0);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float e = this.b.e(false, this.d);
+        float d = this.c.d(this.d > 0.0f);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float f = this.e;
+        RectF rectF = ul.P;
+        rectF.set(width - f, height - f, width + f, height + f);
+        int r1 = svb.r1(0.25f, -1);
+        Paint paint = this.a;
+        paint.setColor(r1);
+        canvas.drawArc(rectF, 135.0f, 270.0f, false, paint);
+        if (d > 0.0f) {
+            paint.setColor(svb.r1(d, -1));
+            canvas.drawArc(rectF, 135.0f, e * 270.0f, false, paint);
         }
     }
 }

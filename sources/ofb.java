@@ -1,38 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ofb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ufb b;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.tl.TL_stories;
 
-    public /* synthetic */ ofb(ufb ufbVar, byte b) {
-        this.a = b;
-        this.b = ufbVar;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public abstract class ofb {
+    public static void a(TL_stories.StoryItem storyItem, NativeByteBuffer nativeByteBuffer) {
+        if (nativeByteBuffer == null) {
+            return;
+        }
+        int readInt32 = nativeByteBuffer.readInt32(true);
+        if (readInt32 == 1) {
+            new nfb(storyItem).readParams(nativeByteBuffer, true);
+        } else {
+            ql4.i(to9.k(readInt32, "(story) can't read params version = "));
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ufb ufbVar = this.b;
-        switch (b) {
-            case 0:
-                ufbVar.b();
-                break;
-            case 1:
-                pl.e3(new ofb(ufbVar, (byte) 0));
-                break;
-            case 2:
-                ufbVar.dismiss();
-                break;
-            default:
-                pw9 pw9Var = ufbVar.I;
-                if (pw9Var != null) {
-                    pw9Var.a(null);
-                    ufbVar.I = null;
-                }
-                ufbVar.dismiss();
-                break;
+    public static NativeByteBuffer b(TL_stories.StoryItem storyItem) {
+        if (storyItem.detectedLng == null && storyItem.translatedLng == null && !storyItem.translated && storyItem.translatedText == null) {
+            return null;
+        }
+        nfb nfbVar = new nfb(storyItem);
+        try {
+            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(nfbVar.getObjectSize());
+            nfbVar.serializeToStream(nativeByteBuffer);
+            return nativeByteBuffer;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

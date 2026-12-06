@@ -1,23 +1,6 @@
 // default package
 
-import android.media.MediaRouter;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ul8 extends i07 {
-    public final MediaRouter.RouteInfo a;
-
-    public ul8(MediaRouter.RouteInfo routeInfo) {
-        this.a = routeInfo;
-    }
-
-    @Override // i07
-    public final void f(int i) {
-        this.a.requestSetVolume(i);
-    }
-
-    @Override // i07
-    public final void i(int i) {
-        this.a.requestUpdateVolume(i);
-    }
+public abstract class ul8 {
 }

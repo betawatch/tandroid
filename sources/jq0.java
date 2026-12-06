@@ -1,146 +1,59 @@
 // default package
 
-import android.app.DownloadManager;
-import android.database.Cursor;
-import android.net.Uri;
-import android.os.Environment;
-import android.text.TextUtils;
+import android.os.AsyncTask;
+import android.os.Build;
 import android.util.Pair;
-import java.io.File;
-import org.json.JSONObject;
-import org.telegram.tgnet.TLRPC;
+import java.net.HttpURLConnection;
+import java.net.URL;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class jq0 {
-    public Long a;
-    public final String b;
-    public final String c;
-    public File d;
-    public final String e;
-    public long f;
-    public long g;
-    public boolean h;
-    public boolean i;
-    public long j;
-    public boolean k;
-    public boolean l;
-    public final Runnable m = new f00(this, 22);
-    public final /* synthetic */ kq0 n;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class jq0 extends AsyncTask {
+    public String a;
+    public long b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ c d;
 
-    public jq0(kq0 kq0Var, String str, String str2) {
-        this.n = kq0Var;
-        this.b = str;
-        this.c = str2;
-        TLRPC.User X1 = kh7.s1(kq0Var.b).X1(Long.valueOf(kq0Var.c));
-        DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
-        request.setTitle(bjc.r(X1));
-        request.setDescription(TextUtils.isEmpty(str2) ? "Downloading file..." : wx6.o("Downloading ", str2, "..."));
-        request.setNotificationVisibility(0);
-        request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str2);
-        this.a = Long.valueOf(kq0Var.d.enqueue(request));
+    public jq0(String str, c cVar) {
+        this.c = str;
+        this.d = cVar;
     }
 
-    public final void a() {
-        kq0 kq0Var = this.n;
-        kq0Var.getClass();
-        this.i = true;
-        Long l = this.a;
-        if (l != null) {
-            kq0Var.d.remove(l.longValue());
-            this.a = null;
-        }
-        kq0Var.e.remove(this);
-        kq0Var.e();
-    }
-
-    public final Pair b() {
-        if (this.h) {
-            return new Pair(Long.valueOf(this.g), Long.valueOf(this.g));
-        }
-        if (this.a == null || this.i) {
-            return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
-        }
-        if (System.currentTimeMillis() - this.j < 150) {
-            return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
-        }
-        d();
-        return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
-    }
-
-    public final boolean c() {
-        return (this.h || this.a == null) ? false : true;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x00a7, code lost:
-    
-        if (0 == 0) goto L29;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d() {
-        kq0 kq0Var = this.n;
-        if (this.h || this.i) {
-            return;
-        }
-        Runnable runnable = this.m;
-        pl.r(runnable);
-        this.j = System.currentTimeMillis();
-        DownloadManager.Query query = new DownloadManager.Query();
-        query.setFilterById(this.a.longValue());
-        Cursor cursor = null;
+    @Override // android.os.AsyncTask
+    public final Object doInBackground(Object[] objArr) {
         try {
-            try {
-                cursor = kq0Var.d.query(query);
-                if (cursor.moveToFirst()) {
-                    int i = cursor.getInt(cursor.getColumnIndex("status"));
-                    if (i == 8) {
-                        File file = new File(Uri.parse(cursor.getString(cursor.getColumnIndex("local_uri"))).getPath());
-                        this.d = file;
-                        this.h = true;
-                        long length = file.length();
-                        this.g = length;
-                        if (length <= 0) {
-                            a();
-                        }
-                        kq0Var.f();
-                    } else if (i == 16) {
-                        a();
-                        cursor.close();
-                        return;
-                    } else {
-                        this.f = cursor.getLong(cursor.getColumnIndex("bytes_so_far"));
-                        this.g = cursor.getLong(cursor.getColumnIndex("total_size"));
-                        pl.f3(runnable, 160L);
-                    }
-                } else if (!this.h) {
-                    a();
-                }
-            } catch (Exception e) {
-                ef4.g(e, true);
+            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(this.c).openConnection();
+            httpURLConnection.setRequestMethod("GET");
+            httpURLConnection.setRequestProperty("Accept-Encoding", "identity");
+            httpURLConnection.setConnectTimeout(1000);
+            httpURLConnection.setReadTimeout(1000);
+            httpURLConnection.setUseCaches(false);
+            httpURLConnection.setDefaultUseCaches(false);
+            httpURLConnection.setDoOutput(false);
+            httpURLConnection.setDoInput(false);
+            httpURLConnection.getResponseCode();
+            if (Build.VERSION.SDK_INT >= 24) {
+                this.b = httpURLConnection.getContentLengthLong();
+            } else {
+                this.b = httpURLConnection.getContentLength();
             }
-            cursor.close();
-            kq0Var.e();
-        } catch (Throwable th) {
-            if (0 != 0) {
-                cursor.close();
+            String contentType = httpURLConnection.getContentType();
+            this.a = contentType;
+            if (contentType.contains("; ")) {
+                String str = this.a;
+                this.a = str.substring(0, str.indexOf("; "));
             }
-            throw th;
+            httpURLConnection.getInputStream().close();
+            return null;
+        } catch (Exception e) {
+            if4.g(e, true);
+            return null;
         }
     }
 
-    public jq0(kq0 kq0Var, JSONObject jSONObject) {
-        this.n = kq0Var;
-        this.b = jSONObject.optString("url");
-        this.c = jSONObject.optString("file_name");
-        this.g = jSONObject.optLong("size");
-        this.h = jSONObject.optBoolean("done");
-        this.e = jSONObject.optString("mime");
-        String optString = jSONObject.optString("path");
-        if (TextUtils.isEmpty(optString)) {
-            return;
-        }
-        this.d = new File(optString);
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        pq0.h.put(this.c, new Pair(this.a, Long.valueOf(this.b)));
+        this.d.a(this.a, Long.valueOf(this.b));
     }
 }

@@ -1,34 +1,90 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class f47 implements kv2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xp b;
-    public final /* synthetic */ ue6 c;
-    public final /* synthetic */ rx6 d;
+public final class f47 extends uzb {
+    public final uzb e;
+    public final os5 f;
+    public final os5 g;
 
-    public /* synthetic */ f47(xp xpVar, ue6 ue6Var, rx6 rx6Var, byte b) {
-        this.a = b;
-        this.b = xpVar;
-        this.c = ue6Var;
-        this.d = rx6Var;
+    public f47(uzb uzbVar, os5 os5Var, os5 os5Var2) {
+        this.e = uzbVar;
+        this.f = os5Var;
+        this.g = os5Var2;
     }
 
-    @Override // kv2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        rx6 rx6Var = this.d;
-        ue6 ue6Var = this.c;
-        xp xpVar = this.b;
-        h47 h47Var = (h47) obj;
-        switch (b) {
-            case 0:
-                h47Var.u(xpVar.b, (d47) xpVar.c, ue6Var, rx6Var);
-                break;
-            default:
-                h47Var.s(xpVar.b, (d47) xpVar.c, ue6Var, rx6Var);
-                break;
+    @Override // uzb
+    public final int a(boolean z) {
+        return this.e.a(z);
+    }
+
+    @Override // uzb
+    public final int b(Object obj) {
+        Object obj2;
+        boolean z = obj instanceof String;
+        uzb uzbVar = this.e;
+        return (!z || (obj2 = ((hg9) this.g).n.get(obj)) == null) ? uzbVar.b(obj) : uzbVar.b(obj2);
+    }
+
+    @Override // uzb
+    public final int c(boolean z) {
+        return this.e.c(z);
+    }
+
+    @Override // uzb
+    public final int e(int i, int i2, boolean z) {
+        return this.e.e(i, i2, z);
+    }
+
+    @Override // uzb
+    public final rzb f(int i, rzb rzbVar, boolean z) {
+        String str;
+        String str2;
+        this.e.f(i, rzbVar, z);
+        if (z) {
+            Object obj = rzbVar.a;
+            os5 os5Var = this.g;
+            if (obj != null && (str2 = (String) os5Var.get(obj)) != null) {
+                rzbVar.a = str2;
+            }
+            Object obj2 = rzbVar.b;
+            if (obj2 != null && (str = (String) os5Var.get(obj2)) != null) {
+                rzbVar.b = str;
+            }
         }
+        return rzbVar;
+    }
+
+    @Override // uzb
+    public final int h() {
+        return this.e.h();
+    }
+
+    @Override // uzb
+    public final int k(int i, int i2, boolean z) {
+        return this.e.k(i, i2, z);
+    }
+
+    @Override // uzb
+    public final Object l(int i) {
+        Object l = this.e.l(i);
+        String str = (String) this.g.get(l);
+        return str == null ? l : str;
+    }
+
+    @Override // uzb
+    public final tzb m(int i, tzb tzbVar, long j) {
+        String str;
+        this.e.m(i, tzbVar, j);
+        Object obj = tzbVar.a;
+        if (obj != null && (str = (String) this.f.get(obj)) != null) {
+            tzbVar.a = str;
+        }
+        return tzbVar;
+    }
+
+    @Override // uzb
+    public final int o() {
+        return this.e.o();
     }
 }

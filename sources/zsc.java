@@ -1,113 +1,82 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.transition.TransitionSet;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class zsc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class zsc extends LinearLayout {
+    public HashMap a;
+    public ArrayList b;
+    public ArrayList c;
+    public TransitionSet d;
+    public boolean e;
+    public boolean f;
+    public Runnable h;
+    public irc n;
+    public TextPaint r;
 
-    public /* synthetic */ zsc(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
+    public final void a(int i, String str, String str2) {
+        HashMap hashMap = this.a;
+        if (hashMap.get(str2) != null) {
+            return;
+        }
+        ysc yscVar = new ysc(getContext(), this.n, i);
+        yscVar.a = str2;
+        int M = ul.q.x - ul.M(120.0f);
+        TextView textView = yscVar.c;
+        StaticLayout c = d8b.c(str, textView.getPaint(), M, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, M, 10, true);
+        if (c != null) {
+            M = 0;
+            for (int i2 = 0; i2 < c.getLineCount(); i2++) {
+                M = (int) Math.max(M, Math.ceil(c.getLineWidth(i2)));
+            }
+        }
+        textView.setMaxWidth(M);
+        textView.setText(str);
+        yscVar.b.setImageResource(i);
+        hashMap.put(str2, yscVar);
+        if (this.e) {
+            this.b.add(yscVar);
+        } else {
+            this.f = true;
+            addView(yscVar, n0f.t(-2, -2, 1, 4, 0, 0, 4));
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$endConnectionServiceCall$124();
-                break;
-            case 1:
-                voIPService.lambda$playStartRecordSound$117();
-                break;
-            case 2:
-                voIPService.lambda$playAllowTalkSound$118();
-                break;
-            case 3:
-                voIPService.lambda$getConnectionAndStartCall$103();
-                break;
-            case 4:
-                voIPService.lambda$callFailed$112();
-                break;
-            case 5:
-                voIPService.lambda$callFailed$113();
-                break;
-            case 6:
-                voIPService.lambda$callEnded$120();
-                break;
-            case 7:
-                voIPService.lambda$callEnded$121();
-                break;
-            case 8:
-                voIPService.lambda$callEnded$122();
-                break;
-            case 9:
-                voIPService.lambda$callEnded$123();
-                break;
-            case 10:
-                voIPService.lambda$onCallUpdated$19();
-                break;
-            case 11:
-                voIPService.lambda$onCallUpdated$20();
-                break;
-            case 12:
-                voIPService.lambda$setMicMute$0();
-                break;
-            case 13:
-                voIPService.lambda$onCallUpdated$21();
-                break;
-            case 14:
-                voIPService.lambda$switchToSpeaker$89();
-                break;
-            case 15:
-                voIPService.lambda$convertToConferenceCall$33();
-                break;
-            case 16:
-                voIPService.updateBroadcastVideoRequests();
-                break;
-            case 17:
-                voIPService.lambda$initiateActualEncryptedCall$81();
-                break;
-            case 18:
-                voIPService.lambda$loadResources$106();
-                break;
-            case 19:
-                voIPService.lambda$setupCaptureDevice$14();
-                break;
-            case 20:
-                voIPService.lambda$startOutgoingCall$8();
-                break;
-            case 21:
-                voIPService.lambda$onStartCommand$2();
-                break;
-            case 22:
-                voIPService.lambda$onStartCommand$3();
-                break;
-            case 23:
-                voIPService.lambda$createFirstGroupInstance$69();
-                break;
-            case 24:
-                voIPService.lambda$declineIncomingCall$101();
-                break;
-            case 25:
-                voIPService.callFailed();
-                break;
-            case 26:
-                voIPService.lambda$startGroupCheckShortpoll$68();
-                break;
-            case 27:
-                voIPService.lambda$onDestroy$96();
-                break;
-            case 28:
-                voIPService.lambda$startConnectingSound$86();
-                break;
-            default:
-                voIPService.lambda$onGroupCallUpdated$16();
-                break;
+    public final CharSequence b(String str) {
+        return str == null ? "" : TextUtils.ellipsize(str, this.r, ul.M(300.0f), TextUtils.TruncateAt.END);
+    }
+
+    public final void c(String str) {
+        ysc yscVar = (ysc) this.a.remove(str);
+        this.n.m.remove(yscVar);
+        if (yscVar != null) {
+            if (!this.e) {
+                this.f = true;
+                removeView(yscVar);
+            } else {
+                if (this.b.remove(yscVar)) {
+                    return;
+                }
+                this.c.add(yscVar);
+            }
         }
+    }
+
+    public int getChildsHight() {
+        int childCount = getChildCount();
+        return to9.y(32.0f, childCount, childCount > 0 ? ul.M(16.0f) : 0);
+    }
+
+    public void setOnViewsUpdated(Runnable runnable) {
+        this.h = runnable;
     }
 }

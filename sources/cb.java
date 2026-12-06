@@ -1,120 +1,70 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class cb extends FrameLayout implements evb {
-    public final hvb a;
-    public final bf0 b;
-    public final LinearLayout c;
-    public final FrameLayout.LayoutParams d;
-    public final TextView e;
-    public final TextView f;
-    public final TextView h;
-    public final ImageView n;
-    public final za r;
-    public int s;
-    public final Paint w;
-    public boolean x;
+public final class cb extends Drawable {
+    public final /* synthetic */ byte a;
+    public final hsb b;
+    public final /* synthetic */ eb c;
 
-    public cb(Context context, hvb hvbVar) {
-        super(context);
-        this.w = new Paint(1);
-        this.a = hvbVar;
-        x6f.b(this, 0.03f, 1.25f);
-        bf0 bf0Var = new bf0(context);
-        this.b = bf0Var;
-        bf0Var.setRoundRadius(pl.M(6.0f));
-        addView(bf0Var, j0f.d(32, 32.0f, 19, 10.0f, 8.0f, 8.0f, 8.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.c = linearLayout;
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 16.0f);
-        textView.setMaxLines(1);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        linearLayout.addView(textView, j0f.r(-1, -2, 51));
-        TextView textView2 = new TextView(context);
-        this.f = textView2;
-        textView2.setTextSize(1, 13.0f);
-        textView2.setMaxLines(1);
-        textView2.setEllipsize(truncateAt);
-        linearLayout.addView(textView2, j0f.t(-1, -2, 51, 0, 3, 0, 0));
-        FrameLayout.LayoutParams d = j0f.d(-1, -2.0f, 19, 64.0f, 0.0f, 70.0f, 0.0f);
-        this.d = d;
-        addView(linearLayout, d);
-        TextView textView3 = new TextView(context);
-        this.h = textView3;
-        textView3.setTextSize(1, 13.0f);
-        textView3.setMaxLines(1);
-        textView3.setEllipsize(truncateAt);
-        textView3.setGravity(5);
-        textView3.setTextAlignment(6);
-        addView(textView3, j0f.d(-2, -2.0f, 21, 64.0f, -10.0f, 12.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.n = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.attach_arrow_right);
-        addView(imageView, j0f.d(32, 32.0f, 21, 8.0f, 8.0f, 8.0f, 8.0f));
-        za zaVar = new za(this, getContext(), hvbVar, (byte) 0);
-        this.r = zaVar;
-        zaVar.b(-1, lvb.d6, lvb.k7);
-        zaVar.setDrawUnchecked(false);
-        zaVar.setDrawBackgroundAsArc(3);
-        addView(zaVar, j0f.d(24, 24.0f, 19, 26.0f, 12.0f, 0.0f, 0.0f));
-    }
-
-    @Override // evb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(lvb.d6));
-        hashSet.add(Integer.valueOf(lvb.G6));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.x) {
-            canvas.drawRect(pl.M(59.0f), getHeight() - Math.max(pl.M(0.66f), 1), getWidth(), getHeight(), this.w);
+    public cb(eb ebVar, String str, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.c = ebVar;
+                this.b = new hsb(str, 14.0f, ul.o());
+                break;
+            default:
+                this.c = ebVar;
+                this.b = new hsb(str, 14.0f, ul.o());
+                break;
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(56.0f), TLObject.FLAG_30));
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        eb ebVar = this.c;
+        hsb hsbVar = this.b;
+        switch (b) {
+            case 0:
+                this.b.c(getBounds().centerX() - (hsbVar.c / 2.0f), getBounds().centerY(), 1.0f, ebVar.s, canvas);
+                break;
+            default:
+                this.b.c(getBounds().centerX() - (hsbVar.c / 2.0f), getBounds().centerY(), 1.0f, ebVar.s, canvas);
+                break;
+        }
     }
 
-    public void setChecked(boolean z) {
-        this.r.a(z, true);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        byte b = this.a;
+        return -2;
     }
 
-    @Override // evb
-    public final void updateColors() {
-        int i = lvb.d6;
-        hvb hvbVar = this.a;
-        int v0 = lvb.v0(i, hvbVar);
-        int v02 = lvb.v0(lvb.G6, hvbVar);
-        this.s = v02;
-        this.e.setTextColor(v02);
-        this.f.setTextColor(lvb.v(v0, lvb.p1(0.55f, v02)));
-        this.h.setTextColor(lvb.p1(0.55f, v02));
-        this.n.setColorFilter(new PorterDuffColorFilter(lvb.p1(0.6f, v02), PorterDuff.Mode.SRC_IN));
-        this.w.setColor(lvb.p1(0.1f, v02));
-        this.b.invalidate();
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        byte b = this.a;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(int i) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
+    }
+
+    private final void d(ColorFilter colorFilter) {
     }
 }

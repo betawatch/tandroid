@@ -1,23 +1,24 @@
 // default package
 
-import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class mdd extends qcd {
-    @Override // qcd
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 2) {
-            return false;
-        }
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) vcd.a(parcel);
-        vcd.b(parcel);
-        b(bundle);
-        return true;
+public final class mdd extends c4 {
+    public static final Parcelable.Creator<mdd> CREATOR = new a27((byte) 25);
+    public final String a;
+
+    public mdd(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    public abstract void b(Bundle bundle);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 1, this.a);
+        u6f.s(parcel, r);
+    }
 }

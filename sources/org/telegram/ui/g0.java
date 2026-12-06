@@ -6,11 +6,11 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class g0 extends sd9 {
+public final class g0 extends be9 {
     public final Context c;
-    public kvb d;
+    public rvb d;
     public ArrayList e;
     public final /* synthetic */ ThemeActivity f;
 
@@ -20,12 +20,12 @@ public final class g0 extends sd9 {
         f();
     }
 
-    @Override // sd9
-    public final boolean D(ue9 ue9Var) {
+    @Override // be9
+    public final boolean D(ef9 ef9Var) {
         return false;
     }
 
-    @Override // yd9
+    @Override // ie9
     public final int b() {
         if (this.e.isEmpty()) {
             return 0;
@@ -33,48 +33,48 @@ public final class g0 extends sd9 {
         return this.e.size() + 1;
     }
 
-    @Override // yd9
+    @Override // ie9
     public final int d(int i) {
         return i == b() - 1 ? 1 : 0;
     }
 
-    @Override // yd9
+    @Override // ie9
     public final void f() {
-        this.d = this.f.f == 1 ? lvb.J : lvb.B0();
+        this.d = this.f.f == 1 ? svb.J : svb.C0();
         this.e = new ArrayList(this.d.c0);
         super.f();
     }
 
-    @Override // yd9
-    public final void t(ue9 ue9Var, int i) {
-        View view = ue9Var.a;
+    @Override // ie9
+    public final void t(ef9 ef9Var, int i) {
+        View view = ef9Var.a;
         int d = d(i);
         if (d == 0) {
             ThemeActivity.InnerAccentView innerAccentView = (ThemeActivity.InnerAccentView) view;
-            kvb kvbVar = this.d;
-            jvb jvbVar = (jvb) this.e.get(i);
-            innerAccentView.d = kvbVar;
-            innerAccentView.e = jvbVar;
+            rvb rvbVar = this.d;
+            qvb qvbVar = (qvb) this.e.get(i);
+            innerAccentView.d = rvbVar;
+            innerAccentView.e = qvbVar;
             innerAccentView.a(false);
             return;
         }
         if (d != 1) {
             return;
         }
-        xvb xvbVar = (xvb) view;
-        kvb kvbVar2 = this.d;
-        int i2 = xvb.c;
-        xvbVar.getClass();
-        if (kvbVar2.X >= 8) {
-            xvbVar.b = new int[]{kvbVar2.j(6), kvbVar2.j(4), kvbVar2.j(7), kvbVar2.j(2), kvbVar2.j(0), kvbVar2.j(5), kvbVar2.j(3)};
+        ewb ewbVar = (ewb) view;
+        rvb rvbVar2 = this.d;
+        int i2 = ewb.c;
+        ewbVar.getClass();
+        if (rvbVar2.X >= 8) {
+            ewbVar.b = new int[]{rvbVar2.j(6), rvbVar2.j(4), rvbVar2.j(7), rvbVar2.j(2), rvbVar2.j(0), rvbVar2.j(5), rvbVar2.j(3)};
         } else {
-            xvbVar.b = new int[7];
+            ewbVar.b = new int[7];
         }
     }
 
-    @Override // yd9
-    public final ue9 x(ViewGroup viewGroup, int i) {
+    @Override // ie9
+    public final ef9 x(ViewGroup viewGroup, int i) {
         Context context = this.c;
-        return i != 0 ? new dd9(new xvb(context)) : new dd9(new ThemeActivity.InnerAccentView(context));
+        return i != 0 ? new md9(new ewb(context)) : new md9(new ThemeActivity.InnerAccentView(context));
     }
 }

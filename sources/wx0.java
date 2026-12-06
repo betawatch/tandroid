@@ -1,63 +1,27 @@
 // default package
 
-import android.os.Build;
-import android.os.VibrationEffect;
-import android.os.Vibrator;
-import org.telegram.messenger.a;
+import android.content.Context;
+import android.graphics.Point;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public enum wx0 {
-    e(new long[]{7}, new int[]{65}, new long[]{60}),
-    f(new long[]{7}, new int[]{rt7.a2}, new long[]{70}),
-    h(new long[]{7}, new int[]{rt7.d4}, new long[]{80}),
-    n(new long[]{3}, new int[]{rt7.B3}, new long[]{50}),
-    r(new long[]{10}, new int[]{rt7.E2}, new long[]{55}),
-    s(new long[]{14, 48, 14, 48, 14, 48, 20}, new int[]{rt7.d3, 0, rt7.d3, 0, rt7.d4, 0, rt7.a2}, new long[]{40, 60, 40, 60, 65, 60, 40}),
-    w(new long[]{14, 65, 14}, new int[]{rt7.E2, 0, rt7.d4}, new long[]{50, 60, 65}),
-    x(new long[]{14, 64, 14}, new int[]{rt7.B3, 0, rt7.E2}, new long[]{65, 60, 40}),
-    y(new long[]{1}, new int[]{65}, new long[]{30}),
-    E(new long[]{30, 10, 150, 10}, new int[]{0, 100, 0, 100}, new long[]{40, 60, 40, 60, 65, 60, 40});
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class wx0 extends cq0 {
+    public final /* synthetic */ ay0 s;
 
-    public final long[] a;
-    public final int[] b;
-    public final long[] c;
-    public Object d;
-
-    wx0(long[] jArr, int[] iArr, long[] jArr2) {
-        this.a = jArr;
-        this.b = iArr;
-        this.c = jArr2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wx0(ay0 ay0Var, Context context, nvb nvbVar) {
+        super(context, nvbVar);
+        this.s = ay0Var;
     }
 
-    public final void a() {
-        long[] jArr = this.c;
-        if (Build.VERSION.SDK_INT < 26) {
-            Vibrator vibrator = pl.J;
-            if (vibrator == null) {
-                vibrator = (Vibrator) a.b.getSystemService("vibrator");
-                pl.J = vibrator;
-            }
-            vibrator.vibrate(jArr, -1);
-            return;
+    @Override // cq0, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (!this.s.f0 && ul.Q1() && !ul.E && !ul.P1()) {
+            Point point = ul.q;
+            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), TLObject.FLAG_30);
         }
-        Vibrator vibrator2 = pl.J;
-        if (vibrator2 == null) {
-            vibrator2 = (Vibrator) a.b.getSystemService("vibrator");
-            pl.J = vibrator2;
-        }
-        Vibrator vibrator3 = vibrator2;
-        if (this.d == null) {
-            if (vibrator3 == null) {
-                vibrator3 = (Vibrator) a.b.getSystemService("vibrator");
-                pl.J = vibrator3;
-            }
-            if (vibrator3.hasAmplitudeControl()) {
-                this.d = VibrationEffect.createWaveform(this.a, this.b, -1);
-            } else {
-                this.d = VibrationEffect.createWaveform(jArr, -1);
-            }
-        }
-        vibrator2.vibrate((VibrationEffect) this.d);
+        super.onMeasure(i, i2);
     }
 }

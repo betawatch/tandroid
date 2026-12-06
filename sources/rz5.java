@@ -1,24 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.concurrent.CancellationException;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class rz5 extends wb1 {
-    public final a06 r;
+public interface rz5 extends mz2 {
+    ri2 attachChild(ui2 ui2Var);
 
-    public rz5(wy2 wy2Var, a06 a06Var) {
-        super(1, wy2Var);
-        this.r = a06Var;
-    }
+    void cancel(CancellationException cancellationException);
 
-    @Override // wb1
-    public final Throwable p(a06 a06Var) {
-        Throwable c;
-        Object v = this.r.v();
-        return (!(v instanceof tz5) || (c = ((tz5) v).c()) == null) ? v instanceof pr2 ? ((pr2) v).a : a06Var.getCancellationException() : c;
-    }
+    CancellationException getCancellationException();
 
-    @Override // wb1
-    public final String y() {
-        return "AwaitContinuation";
-    }
+    kfa getChildren();
+
+    lr3 invokeOnCompletion(av4 av4Var);
+
+    lr3 invokeOnCompletion(boolean z, boolean z2, av4 av4Var);
+
+    boolean isActive();
+
+    boolean isCancelled();
+
+    Object join(bz2 bz2Var);
+
+    boolean start();
 }

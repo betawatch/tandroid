@@ -1,23 +1,30 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ml7 extends c4 {
-    public static final Parcelable.Creator<ml7> CREATOR = new ydd((byte) 1);
-    public final PendingIntent a;
+public enum ml7 {
+    c(new int[]{0, 0, 0}, 0),
+    d(new int[]{10, 12, 14}, 1),
+    e(new int[]{9, 11, 13}, 2),
+    f(new int[]{0, 0, 0}, 3),
+    h(new int[]{8, 16, 16}, 4),
+    n(new int[]{0, 0, 0}, 7),
+    r(new int[]{8, 10, 12}, 8),
+    s(new int[]{0, 0, 0}, 5),
+    w(new int[]{0, 0, 0}, 9),
+    x(new int[]{8, 10, 12}, 13);
 
-    public ml7(PendingIntent pendingIntent) {
-        this.a = pendingIntent;
+    public final int[] a;
+    public final byte b;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    ml7(int[] iArr, int i) {
+        this.a = iArr;
+        this.b = i;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.k(parcel, 1, this.a, i);
-        q6f.s(parcel, r);
+    public final int a(ulc ulcVar) {
+        byte b = ulcVar.a;
+        return this.a[b <= 9 ? (char) 0 : b <= 26 ? (char) 1 : (char) 2];
     }
 }

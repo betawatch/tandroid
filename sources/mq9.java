@@ -1,39 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class mq9 extends qfc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public abstract class mq9 {
+    public static final HashMap a = new HashMap();
+    public static final HashMap b = new HashMap();
 
-    static {
-        qfc.h(new mq9());
-    }
-
-    @Override // qfc
-    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
-        nq9 nq9Var = (nq9) view;
-        nq9Var.set((TL_iv.RichMessage) rfcVar.H);
-        nq9Var.setTranslationLoading(rfcVar.e);
-    }
-
-    @Override // qfc
-    public final boolean c(rfc rfcVar, rfc rfcVar2) {
-        return rfcVar.d == rfcVar2.d && rfcVar.H == rfcVar2.H && rfcVar.e == rfcVar2.e;
-    }
-
-    @Override // qfc
-    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
-        nq9 nq9Var = new nq9(i, hvbVar, context);
-        nq9Var.setPadding(pl.M(20.0f), 0, pl.M(20.0f), pl.M(16.0f));
-        return nq9Var;
-    }
-
-    @Override // qfc
-    public final boolean e(rfc rfcVar, rfc rfcVar2) {
-        return rfcVar.d == rfcVar2.d;
+    public static synchronized void a(ArrayList arrayList, ArrayList arrayList2) {
+        synchronized (mq9.class) {
+            a.clear();
+            b.clear();
+            int i = 0;
+            if (arrayList != null) {
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    TLRPC.Photo photo = (TLRPC.Photo) obj;
+                    if (photo != null) {
+                        a.put(Long.valueOf(photo.id), photo);
+                    }
+                }
+            }
+            if (arrayList2 != null) {
+                int size2 = arrayList2.size();
+                while (i < size2) {
+                    Object obj2 = arrayList2.get(i);
+                    i++;
+                    TLRPC.Document document = (TLRPC.Document) obj2;
+                    if (document != null) {
+                        b.put(Long.valueOf(document.id), document);
+                    }
+                }
+            }
+        }
     }
 }

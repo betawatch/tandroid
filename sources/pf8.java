@@ -1,65 +1,76 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class pf8 implements ke8 {
-    public final /* synthetic */ q30 a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class pf8 extends View {
+    public boolean E;
+    public long F;
+    public float G;
+    public float H;
+    public float I;
+    public k58 J;
+    public TextPaint a;
+    public TextPaint b;
+    public StaticLayout c;
+    public float d;
+    public float e;
+    public StaticLayout f;
+    public float h;
+    public float n;
+    public boolean r;
+    public zm s;
+    public boolean w;
+    public rf8 x;
+    public thb y;
 
-    public pf8(q30 q30Var) {
-        this.a = q30Var;
-    }
-
-    public final void a() {
-        bw1 bw1Var;
-        TLRPC.Chat chat;
-        sf8 sf8Var = (sf8) this.a.e;
-        if (!sf8Var.J || (bw1Var = sf8Var.V) == null || (chat = bw1Var.e) == null || ne2.N(chat) || !chat.slowmode_enabled || sf8Var.X == 2) {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float d = this.s.d(this.r);
+        if (d <= 0.0f || this.c == null || this.f == null) {
             return;
         }
-        rj.r0(sf8Var, ag6.M0(2131744982, null), ag6.M0(2131744975, null), null);
-        if (sf8Var.X == 1) {
-            sf8Var.X = (byte) 2;
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (d * 255.0f), 31);
+        canvas.save();
+        canvas.translate(((getWidth() - this.d) / 2.0f) - this.e, getHeight() * 0.22f);
+        this.c.draw(canvas);
+        canvas.restore();
+        canvas.save();
+        canvas.translate(((getWidth() - this.h) / 2.0f) - this.n, (getHeight() * 0.22f) + ul.M(60.0f));
+        this.f.draw(canvas);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        TextPaint textPaint = this.a;
+        textPaint.setColor(-1);
+        textPaint.setShadowLayer(ul.M(8.0f), 0.0f, 0.0f, 805306368);
+        textPaint.setTextSize(ul.M(34.0f));
+        TextPaint textPaint2 = this.b;
+        textPaint2.setColor(-1);
+        textPaint2.setShadowLayer(ul.M(12.0f), 0.0f, 0.0f, 805306368);
+        textPaint2.setTextSize(ul.M(58.0f));
+        if (this.c == null) {
+            StaticLayout staticLayout = new StaticLayout(fg6.M0(2131751084, null), textPaint, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.c = staticLayout;
+            this.d = staticLayout.getLineCount() > 0 ? this.c.getLineWidth(0) : 0.0f;
+            this.e = this.c.getLineCount() > 0 ? this.c.getLineLeft(0) : 0.0f;
         }
     }
 
-    @Override // ke8
-    public final void d(le8 le8Var) {
-        boolean z;
-        int intValue = ((Integer) le8Var.getTag()).intValue();
-        sf8 sf8Var = (sf8) this.a.e;
-        ms6 ms6Var = sf8Var.K;
-        int i = -1;
-        if (ms6Var != null) {
-            ws6 ws6Var = (ws6) ms6Var.e.get(intValue);
-            boolean containsKey = sf8Var.b.containsKey(Integer.valueOf(ws6Var.C));
-            z = !containsKey;
-            if (!containsKey && sf8Var.I > 0 && sf8Var.b.size() >= sf8Var.I) {
-                a();
-                return;
-            }
-            if (sf8Var.e && !containsKey) {
-                i = sf8Var.c.size();
-            }
-            le8Var.c(i, z, true);
-            sf8Var.b0(intValue, ws6Var);
-        } else {
-            pl.v1(sf8Var.getParentActivity().getCurrentFocus());
-            at6 at6Var = (at6) sf8Var.f.get(intValue);
-            boolean containsKey2 = sf8Var.b.containsKey(at6Var.B);
-            z = !containsKey2;
-            if (!containsKey2 && sf8Var.I > 0 && sf8Var.b.size() >= sf8Var.I) {
-                a();
-                return;
-            }
-            if (sf8Var.e && !containsKey2) {
-                i = sf8Var.c.size();
-            }
-            le8Var.c(i, z, true);
-            sf8Var.b0(intValue, at6Var);
-        }
-        sf8Var.n0(z ? 1 : 2);
-        sf8Var.t0.h();
+    public void setAllowTouch(boolean z) {
+        this.w = z;
+    }
+
+    public void setFilterView(rf8 rf8Var) {
+        this.x = rf8Var;
     }
 }

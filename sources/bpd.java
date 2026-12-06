@@ -1,15 +1,17 @@
 // default package
 
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class bpd {
-    public static Task a(BasePendingResult basePendingResult, ad8 ad8Var) {
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        basePendingResult.b(new dgd(basePendingResult, taskCompletionSource, ad8Var));
-        return taskCompletionSource.getTask();
+public final class bpd {
+    public static final zi6 c = new zi6("MediaRouterOPTListener", null);
+    public final drd a;
+    public final ag9 b;
+
+    public bpd(drd drdVar) {
+        r4f.h(drdVar);
+        this.a = drdVar;
+        this.b = new ag9(Looper.getMainLooper(), (byte) 3);
     }
 }

@@ -1,112 +1,92 @@
 // default package
 
-import java.net.URI;
-import java.security.SecureRandom;
-import java.util.TreeMap;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import javax.net.SocketFactory;
-import javax.net.ssl.SSLSocketFactory;
+import android.util.Base64;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class a7d {
-    public final aje a;
-    public short b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class a7d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d7d b;
 
-    public a7d() {
-        aje ajeVar = new aje();
-        new TreeMap(String.CASE_INSENSITIVE_ORDER).clear();
-        this.a = ajeVar;
+    public /* synthetic */ a7d(d7d d7dVar, byte b) {
+        this.a = b;
+        this.b = d7dVar;
     }
 
-    public final x6d a(String str) {
-        String str2;
-        boolean z;
-        String str3;
-        Matcher matcher;
-        Matcher matcher2;
-        short s = this.b;
-        if (str == null) {
-            zf6.i("The given URI is null.");
-            return null;
-        }
-        if (s < 0) {
-            zf6.i("The given timeout value is negative.");
-            return null;
-        }
-        URI create = URI.create(str);
-        if (create == null) {
-            zf6.i("The given URI is null.");
-            return null;
-        }
-        if (s < 0) {
-            zf6.i("The given timeout value is negative.");
-            return null;
-        }
-        String scheme = create.getScheme();
-        String userInfo = create.getUserInfo();
-        SecureRandom secureRandom = yk7.a;
-        String host = create.getHost();
-        if (host == null) {
-            String rawAuthority = create.getRawAuthority();
-            host = (rawAuthority == null || (matcher2 = Pattern.compile("^(.*@)?([^:]+)(:\\d+)?$").matcher(rawAuthority)) == null || !matcher2.matches()) ? null : matcher2.group(2);
-            if (host == null) {
-                String uri = create.toString();
-                if (uri == null || (matcher = Pattern.compile("^\\w+://([^@/]*@)?([^:/]+)(:\\d+)?(/.*)?$").matcher(uri)) == null || !matcher.matches()) {
-                    str2 = null;
-                    int port = create.getPort();
-                    String rawPath = create.getRawPath();
-                    String rawQuery = create.getRawQuery();
-                    if (scheme != null || scheme.length() == 0) {
-                        zf6.i("The scheme part is empty.");
-                        return null;
-                    }
-                    if ("wss".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme)) {
-                        z = true;
-                    } else {
-                        if (!"ws".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) {
-                            zf6.i("Bad scheme: ".concat(scheme));
-                            return null;
-                        }
-                        z = false;
-                    }
-                    if (str2 == null || str2.length() == 0) {
-                        zf6.i("The host part is empty.");
-                        return null;
-                    }
-                    if (rawPath == null || rawPath.length() == 0) {
-                        str3 = "/";
-                    } else {
-                        if (!rawPath.startsWith("/")) {
-                            rawPath = "/".concat(rawPath);
-                        }
-                        str3 = rawPath;
-                    }
-                    int i = port >= 0 ? port : z ? 443 : 80;
-                    this.a.getClass();
-                    dva dvaVar = new dva(z ? SSLSocketFactory.getDefault() : SocketFactory.getDefault(), new ra(str2, i), s, null, null);
-                    dvaVar.d = 1;
-                    dvaVar.e = (short) 250;
-                    dvaVar.f = true;
-                    if (port >= 0) {
-                        str2 = str2 + ":" + port;
-                    }
-                    if (rawQuery != null) {
-                        str3 = wx6.o(str3, "?", rawQuery);
-                    }
-                    return new x6d(z, userInfo, str2, str3, dvaVar);
-                }
-                host = matcher.group(2);
+    private final void a() {
+        d7d d7dVar = this.b;
+        d7dVar.g();
+        synchronized (d7dVar.a) {
+            if (d7dVar.u) {
+                return;
             }
+            ul.f3(new a7d(d7dVar, (byte) 2), 1000L);
         }
-        str2 = host;
-        int port2 = create.getPort();
-        String rawPath2 = create.getRawPath();
-        String rawQuery2 = create.getRawQuery();
-        if (scheme != null) {
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x0087, code lost:
+    
+        return;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                d7d d7dVar = this.b;
+                pz5 pz5Var = d7dVar.p;
+                if (pz5Var != null) {
+                    try {
+                        if (!p7d.c.b()) {
+                            throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
+                        }
+                        pz5Var.a.postMessage("{\"t\":\"close\"}");
+                    } catch (Exception unused) {
+                    }
+                }
+                d7dVar.g();
+                return;
+            case 1:
+                this.b.c();
+                return;
+            case 2:
+                this.b.e();
+                return;
+            case 3:
+                a();
+                return;
+            default:
+                d7d d7dVar2 = this.b;
+                while (true) {
+                    synchronized (d7dVar2.a) {
+                        pz5 pz5Var2 = d7dVar2.p;
+                        if (!d7dVar2.u && pz5Var2 != null && d7dVar2.r && !d7dVar2.n.isEmpty()) {
+                            byte[] bArr = (byte[]) d7dVar2.n.removeFirst();
+                            d7dVar2.w -= bArr.length;
+                            try {
+                                if (!d7dVar2.q) {
+                                    String str = "tproxy-base64:" + Base64.encodeToString(bArr, 2);
+                                    if (!p7d.c.b()) {
+                                        throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
+                                    }
+                                    pz5Var2.a.postMessage(str);
+                                } else {
+                                    if (!p7d.a.b()) {
+                                        throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
+                                    }
+                                    pz5Var2.a.postMessageWithPayload(new sz0(new g6d(bArr)));
+                                }
+                            } catch (Exception e) {
+                                if4.g(e, true);
+                                d7dVar2.h();
+                                return;
+                            }
+                        }
+                    }
+                }
+                break;
         }
-        zf6.i("The scheme part is empty.");
-        return null;
     }
 }

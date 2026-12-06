@@ -1,45 +1,37 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
+import android.app.Activity;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uh9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ hvb d;
-    public final /* synthetic */ hi9 e;
+public final class uh9 extends r31 {
+    public final vh9 c;
 
-    public /* synthetic */ uh9(e eVar, Context context, hvb hvbVar, hi9 hi9Var, byte b) {
-        this.a = b;
-        this.b = eVar;
-        this.c = context;
-        this.d = hvbVar;
-        this.e = hi9Var;
+    public uh9(Activity activity, String str) {
+        super(activity, null);
+        this.b.setText(str);
+        this.b.setTranslationY(-1.0f);
+        ImageView imageView = this.a;
+        vh9 vh9Var = new vh9();
+        this.c = vh9Var;
+        imageView.setImageDrawable(vh9Var);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        hi9 hi9Var = this.e;
-        hvb hvbVar = this.d;
-        Context context = this.c;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                c41.b0(eVar).c(pl.P2(ag6.M0(2131754480, null), -1, 2, new yg1(context, (byte) 11), hvbVar)).j();
-                pl.e3(hi9Var);
-                break;
-            case 1:
-                c41.b0(eVar).c(pl.P2(ag6.M0(2131754480, null), -1, 2, new yg1(context, (byte) 9), hvbVar)).j();
-                pl.e3(hi9Var);
-                break;
-            default:
-                c41.b0(eVar).c(pl.P2(ag6.M0(2131754480, null), -1, 2, new yg1(context, (byte) 14), hvbVar)).j();
-                pl.e3(hi9Var);
-                break;
-        }
+    @Override // d31
+    public final void onEnterTransitionEnd() {
+        super.onEnterTransitionEnd();
+        vh9 vh9Var = this.c;
+        vh9Var.getClass();
+        vh9Var.g = System.currentTimeMillis();
+        vh9Var.invalidateSelf();
+    }
+
+    @Override // d31
+    public final void onExitTransitionEnd() {
+        super.onExitTransitionEnd();
+        vh9 vh9Var = this.c;
+        vh9Var.g = -1L;
+        vh9Var.invalidateSelf();
     }
 }

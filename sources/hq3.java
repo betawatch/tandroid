@@ -1,90 +1,52 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
 import android.os.SystemClock;
-import android.text.Spanned;
-import android.text.style.ReplacementSpan;
+import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class hq3 extends ReplacementSpan {
-    public final long a;
-    public final int b;
-    public int c;
+public final class hq3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jq3 b;
 
-    public hq3(long j, int i) {
-        this.a = j;
-        this.b = i;
+    public /* synthetic */ hq3(jq3 jq3Var, byte b) {
+        this.a = b;
+        this.b = jq3Var;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2;
-        float f3;
-        hq3 hq3Var = this;
-        CharSequence charSequence2 = charSequence;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        int color = paint.getColor();
-        float f4 = i4;
-        float textSize = f4 - (paint.getTextSize() * 0.35f);
-        int i6 = hq3Var.b;
-        paint.setColor(i6);
-        int i7 = i;
-        while (i7 < i2) {
-            int charCount = Character.charCount(Character.codePointAt(charSequence2, i7)) + i7;
-            while (charCount < i2 && Character.getType(charSequence2.charAt(charCount)) == 6) {
-                charCount++;
-            }
-            float f5 = f4;
-            float x = wx6.x((uptimeMillis - hq3Var.a) - ((i7 - i) * 22), 320.0f, 1.0f, 0.0f);
-            if (x > 0.0f) {
-                float measureText = paint.measureText(charSequence2, i, i7) + f;
-                float measureText2 = paint.measureText(charSequence2, i7, charCount);
-                float f6 = x - 1.0f;
-                float f7 = (((1.4f * f6 * f6) + (2.4f * f6 * f6 * f6) + 1.0f) * 0.39999998f) + 0.6f;
-                float alpha = Color.alpha(i6);
-                float min = 1.0f - Math.min(1.0f, x * 1.6f);
-                float f8 = (1.0f - ((min * min) * min)) * alpha;
-                if (charSequence2 instanceof Spanned) {
-                    f2 = f8;
-                    fq3[] fq3VarArr = (fq3[]) ((Spanned) charSequence2).getSpans(i7, i7 + 1, fq3.class);
-                    int length = fq3VarArr.length;
-                    int i8 = 0;
-                    float f9 = 1.0f;
-                    while (i8 < length) {
-                        fq3[] fq3VarArr2 = fq3VarArr;
-                        f9 *= fq3VarArr2[i8].a(uptimeMillis);
-                        i8++;
-                        fq3VarArr = fq3VarArr2;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                jq3 jq3Var = this.b;
+                if (!jq3Var.i && !jq3Var.h) {
+                    jq3Var.f.postDelayed(this, 700L);
+                    if (!jq3Var.v && DictationLid.c != 0) {
+                        int c = jq3Var.l.c();
+                        if (c - jq3Var.y >= 16000) {
+                            jq3Var.y = c;
+                            jq3Var.v = true;
+                            byte[] b = jq3Var.l.b(0, c);
+                            DictationLid.a.execute(new aj3(b, new yy1(this, b, (byte) 14), (byte) 19));
+                            break;
+                        }
                     }
-                    f3 = f9;
-                } else {
-                    f2 = f8;
-                    f3 = 1.0f;
                 }
-                paint.setAlpha((int) (f2 * f3));
-                canvas.save();
-                canvas.scale(f7, f7, (measureText2 / 2.0f) + measureText, textSize);
-                f4 = f5;
-                canvas.drawText(charSequence2, i7, charCount, measureText, f4, paint);
-                canvas.restore();
-            } else {
-                f4 = f5;
-            }
-            hq3Var = this;
-            charSequence2 = charSequence;
-            i7 = charCount;
+                break;
+            default:
+                jq3 jq3Var2 = this.b;
+                if (!jq3Var2.i) {
+                    long elapsedRealtime = SystemClock.elapsedRealtime();
+                    double d = elapsedRealtime - jq3Var2.K;
+                    float sin = (((float) Math.sin(d / 90.0d)) * 0.03f) + 0.04f;
+                    if (elapsedRealtime < jq3Var2.I) {
+                        sin = (((float) Math.random()) * 0.12f) + (((float) Math.sin(d / 61.0d)) * 0.28f * ((float) Math.sin((d / 173.0d) + 1.3d))) + 0.45f;
+                    }
+                    jq3Var2.d.e(Math.max(0.0f, Math.min(1.0f, sin)));
+                    jq3Var2.f.postDelayed(this, 50L);
+                    break;
+                }
+                break;
         }
-        paint.setColor(color);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
-        }
-        return Math.round(paint.measureText(charSequence, i, i2));
     }
 }

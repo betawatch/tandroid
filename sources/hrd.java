@@ -1,16 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public abstract class hrd {
-    public static final ab4 a;
-    public static final ab4[] b;
+import java.util.Iterator;
+import java.util.Map;
 
-    static {
-        ab4 ab4Var = new ab4("sms_code_autofill", 2L);
-        ab4 ab4Var2 = new ab4("sms_code_browser", 2L);
-        ab4 ab4Var3 = new ab4("sms_retrieve", 1L);
-        a = ab4Var3;
-        b = new ab4[]{ab4Var, ab4Var2, ab4Var3, new ab4("user_consent", 3L)};
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class hrd extends bod {
+    public final transient kkd h;
+    public final transient Object[] n;
+    public final transient boolean r;
+
+    public hrd(kkd kkdVar, Object[] objArr) {
+        super((byte) 0);
+        this.h = kkdVar;
+        this.n = objArr;
+        this.r = true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // dmd
+    public final int h(Object[] objArr) {
+        gnd gndVar = this.f;
+        if (gndVar == null) {
+            gndVar = new brd(this);
+            this.f = gndVar;
+        }
+        return gndVar.h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        gnd gndVar = this.f;
+        if (gndVar == null) {
+            gndVar = new brd(this);
+            this.f = gndVar;
+        }
+        return gndVar.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

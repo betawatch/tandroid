@@ -1,16 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class g5d extends j5d {
-    public final /* synthetic */ ju d;
+import java.util.TimeZone;
 
-    public g5d(ju juVar) {
-        this.d = juVar;
-    }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public abstract class g5d {
+    public static String a;
+    public static f5d b;
 
-    public final void a() {
-        invalidateSelf();
-        this.d.P.setContentDescription(ag6.M0(2131750539, null));
+    public static boolean a() {
+        String id = TimeZone.getDefault().getID();
+        return (id.startsWith("US/") || "America/Nassau".equals(id) || "America/Belize".equals(id) || "America/Cayman".equals(id) || "Pacific/Palau".equals(id)) ? false : true;
     }
 }

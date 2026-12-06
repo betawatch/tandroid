@@ -1,48 +1,64 @@
 // default package
 
-import android.os.Process;
-import android.os.RemoteException;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.IllegalFormatException;
-import java.util.Locale;
+import android.os.IBinder;
+import android.os.IInterface;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Set;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ndd {
-    public final String a;
-
-    public ndd(String str) {
-        this.a = ("UID: [" + Process.myUid() + "]  PID: [" + Process.myPid() + "] ").concat(str);
+public final class ndd extends c45 {
+    @Override // kh0
+    public final IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        int i = wdd.b;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.firebase.pnv.internal.IFpnvService");
+        return queryLocalInterface instanceof ydd ? (ydd) queryLocalInterface : new udd(iBinder);
     }
 
-    public static String d(String str, String str2, Object... objArr) {
-        if (objArr.length > 0) {
-            try {
-                str2 = String.format(Locale.US, str2, objArr);
-            } catch (IllegalFormatException e) {
-                Log.e("PlayCore", "Unable to format ".concat(str2), e);
-                str2 = tg4.r(str2, " [", TextUtils.join(", ", objArr), "]");
-            }
+    @Override // kh0
+    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        if (fileDescriptor == null || strArr == null) {
+            return;
         }
-        return wx6.o(str, " : ", str2);
+        super.e(str, fileDescriptor, printWriter, strArr);
     }
 
-    public final void a(RemoteException remoteException, String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 6)) {
-            Log.e("PlayCore", d(this.a, str, objArr), remoteException);
+    @Override // kh0
+    public final eb4[] f() {
+        return ard.b;
+    }
+
+    @Override // kh0
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override // kh0
+    public final void j(fn5 fn5Var, Set set) {
+        if (set != null) {
+            super.j(fn5Var, set);
         }
     }
 
-    public final void b(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 4)) {
-            Log.i("PlayCore", d(this.a, str, objArr));
-        }
+    @Override // kh0
+    public final String l() {
+        return "com.google.firebase.pnv.internal.IFpnvService";
     }
 
-    public final void c(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 5)) {
-            Log.w("PlayCore", d(this.a, str, objArr));
-        }
+    @Override // kh0
+    public final String n() {
+        return "com.google.android.gms.firebase.fpnv.service.START";
+    }
+
+    @Override // kh0
+    public final boolean p() {
+        return true;
+    }
+
+    @Override // kh0
+    public final boolean x() {
+        return true;
     }
 }

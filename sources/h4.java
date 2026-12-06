@@ -3,29 +3,29 @@
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class h4 implements ea4 {
+public final class h4 implements ia4 {
     public final g4 a = new g4(null, 0, "audio/ac4", (byte) 1);
-    public final l48 b = new l48(TLObject.FLAG_14);
+    public final r48 b = new r48(TLObject.FLAG_14);
     public boolean c;
 
-    @Override // ea4
-    public final int b(fa4 fa4Var, u21 u21Var) {
-        l48 l48Var = this.b;
-        int read = ((bd3) fa4Var).read(l48Var.a, 0, TLObject.FLAG_14);
+    @Override // ia4
+    public final int b(ja4 ja4Var, z21 z21Var) {
+        r48 r48Var = this.b;
+        int read = ((hd3) ja4Var).read(r48Var.a, 0, TLObject.FLAG_14);
         if (read == -1) {
             return -1;
         }
-        l48Var.N(0);
-        l48Var.M(read);
+        r48Var.N(0);
+        r48Var.M(read);
         boolean z = this.c;
         g4 g4Var = this.a;
         if (!z) {
             g4Var.o = 0L;
             this.c = true;
         }
-        g4Var.b(l48Var);
+        g4Var.b(r48Var);
         return 0;
     }
 
@@ -33,50 +33,50 @@ public final class h4 implements ea4 {
     
         return false;
      */
-    @Override // ea4
+    @Override // ia4
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean c(fa4 fa4Var) {
-        bd3 bd3Var;
+    public final boolean c(ja4 ja4Var) {
+        hd3 hd3Var;
         int i;
-        l48 l48Var = new l48(10);
+        r48 r48Var = new r48(10);
         int i2 = 0;
         while (true) {
-            bd3Var = (bd3) fa4Var;
-            bd3Var.d(l48Var.a, 0, 10, false);
-            l48Var.N(0);
-            if (l48Var.D() != 4801587) {
+            hd3Var = (hd3) ja4Var;
+            hd3Var.d(r48Var.a, 0, 10, false);
+            r48Var.N(0);
+            if (r48Var.D() != 4801587) {
                 break;
             }
-            l48Var.O(3);
-            int z = l48Var.z();
+            r48Var.O(3);
+            int z = r48Var.z();
             i2 += z + 10;
-            bd3Var.a(z, false);
+            hd3Var.a(z, false);
         }
-        bd3Var.f = 0;
-        bd3Var.a(i2, false);
+        hd3Var.f = 0;
+        hd3Var.a(i2, false);
         int i3 = 0;
         int i4 = i2;
         while (true) {
             int i5 = 7;
-            bd3Var.d(l48Var.a, 0, 7, false);
-            l48Var.N(0);
-            int H = l48Var.H();
+            hd3Var.d(r48Var.a, 0, 7, false);
+            r48Var.N(0);
+            int H = r48Var.H();
             if (H != 44096 && H != 44097) {
-                bd3Var.f = 0;
+                hd3Var.f = 0;
                 i4++;
                 if (i4 - i2 >= 8192) {
                     break;
                 }
-                bd3Var.a(i4, false);
+                hd3Var.a(i4, false);
                 i3 = 0;
             } else {
                 i3++;
                 if (i3 >= 4) {
                     return true;
                 }
-                byte[] bArr = l48Var.a;
+                byte[] bArr = r48Var.a;
                 if (bArr.length < 7) {
                     i = -1;
                 } else {
@@ -94,36 +94,36 @@ public final class h4 implements ea4 {
                 if (i == -1) {
                     break;
                 }
-                bd3Var.a(i - 7, false);
+                hd3Var.a(i - 7, false);
             }
         }
     }
 
-    @Override // ea4
+    @Override // ia4
     public final void d(long j, long j2) {
         this.c = false;
         this.a.d();
     }
 
-    @Override // ea4
+    @Override // ia4
     public final List e() {
-        ps5 ps5Var = rs5.b;
-        return yf9.e;
+        ws5 ws5Var = ys5.b;
+        return ig9.e;
     }
 
-    @Override // ea4
-    public final void f(ga4 ga4Var) {
-        this.a.h(ga4Var, new ydc(0, 1));
-        ga4Var.B();
-        ga4Var.m0(new od0(-9223372036854775807L));
+    @Override // ia4
+    public final void f(ka4 ka4Var) {
+        this.a.h(ka4Var, new eec(0, 1));
+        ka4Var.B();
+        ka4Var.l0(new td0(-9223372036854775807L));
     }
 
-    @Override // ea4
-    public final ea4 a() {
+    @Override // ia4
+    public final ia4 a() {
         return this;
     }
 
-    @Override // ea4
+    @Override // ia4
     public final void release() {
     }
 }

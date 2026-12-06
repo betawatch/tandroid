@@ -1,140 +1,94 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.Calendar;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+import android.util.Pair;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class on0 implements nw7, ea9, nd {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class on0 extends ReplacementSpan {
+    public final Drawable a;
+    public final Drawable b;
+    public boolean c;
+    public boolean d;
+    public final zn e;
+    public final TextPaint f;
+    public final int h;
 
-    public /* synthetic */ on0(int i, boolean[] zArr, TLRPC.Document document, int i2, boolean[] zArr2, fkc fkcVar) {
-        this.a = i;
-        this.c = zArr;
-        this.d = document;
-        this.b = i2;
-        this.e = zArr2;
-        this.f = fkcVar;
+    public on0(qd2 qd2Var, TextPaint textPaint, int i) {
+        this.f = textPaint;
+        zn znVar = new zn(false, false, true);
+        this.e = znVar;
+        znVar.n(0.3f, 250L, n63.h);
+        znVar.setCallback(qd2Var);
+        znVar.w(ul.M(11.5f));
+        znVar.x(ul.o());
+        znVar.t("", true, true);
+        znVar.b = 17;
+        Drawable mutate = qd2Var.getContext().getDrawable(R.drawable.mini_boost_profile_badge).mutate();
+        this.a = mutate;
+        Drawable mutate2 = qd2Var.getContext().getDrawable(R.drawable.mini_boost_profile_badge2).mutate();
+        this.b = mutate2;
+        mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
+        mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
+        this.h = i;
+        znVar.t(i > 1 ? String.valueOf(i) : "", false, true);
     }
 
-    @Override // ea9
-    public final void e(ga9 ga9Var, int i) {
-        SparseIntArray sparseIntArray = (SparseIntArray) this.c;
-        vpc vpcVar = (vpc) this.d;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.e;
-        int[] iArr = (int[]) this.f;
-        int i2 = this.b + i;
-        int i3 = this.a;
-        sparseIntArray.put(i3, i2);
-        if (vpcVar.getCurrentItem() == i3) {
-            actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().f(iArr[0], i2, true);
-        }
+    public static Pair a(qd2 qd2Var, TextPaint textPaint, int i) {
+        SpannableString spannableString = new SpannableString("d");
+        on0 on0Var = new on0(qd2Var, textPaint, i);
+        spannableString.setSpan(on0Var, 0, 1, 33);
+        return new Pair(spannableString, on0Var);
     }
 
-    @Override // nw7
-    public final void i(pw7 pw7Var, int i) {
-        si siVar = (si) this.c;
-        un0 un0Var = (un0) this.d;
-        vn0 vn0Var = (vn0) this.e;
-        pw7 pw7Var2 = (pw7) this.f;
-        try {
-            siVar.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
-        }
-        if (pw7Var.getTag() != null && pw7Var.getTag().equals("DAY")) {
-            if (pw7Var.getValue() == pw7Var.getMinValue()) {
-                Calendar calendar = Calendar.getInstance();
-                calendar.setTimeInMillis(System.currentTimeMillis());
-                int i2 = calendar.get(11);
-                int i3 = (calendar.get(12) / 5) + 1;
-                if (i3 > 11) {
-                    if (i2 == 23) {
-                        pw7Var.setMinValue(pw7Var.getMinValue() + 1);
-                        un0Var.setMinValue(0);
-                    } else {
-                        un0Var.setMinValue(i2 + 1);
-                    }
-                    vn0Var.setMinValue(0);
-                } else {
-                    un0Var.setMinValue(i2);
-                    vn0Var.setMinValue(i3);
-                }
-            } else if (pw7Var.getValue() == pw7Var.getMaxValue()) {
-                un0Var.setMaxValue(this.a);
-                vn0Var.setMaxValue(Math.min(this.b / 5, 11));
-            } else {
-                un0Var.setMinValue(0);
-                vn0Var.setMinValue(0);
-                un0Var.setMaxValue(23);
-                vn0Var.setMaxValue(11);
-            }
-        }
-        if (pw7Var.getTag() != null && pw7Var.getTag().equals("HOUR") && pw7Var2.getValue() == pw7Var2.getMinValue()) {
-            if (pw7Var.getValue() != pw7Var.getMinValue()) {
-                vn0Var.setMinValue(0);
-                vn0Var.setMaxValue(11);
-                return;
-            }
-            Calendar calendar2 = Calendar.getInstance();
-            calendar2.setTimeInMillis(System.currentTimeMillis());
-            int i4 = (calendar2.get(12) / 5) + 1;
-            if (i4 > 11) {
-                vn0Var.setMinValue(0);
-            } else {
-                vn0Var.setMinValue(i4);
-            }
-        }
+    public final int b() {
+        return (int) (this.e.e() + ul.M((this.d ? 8 : 0) + 16));
     }
 
-    @Override // nd
-    public final void n(qd qdVar, int i) {
-        boolean[] zArr = (boolean[]) this.c;
-        TLRPC.Document document = (TLRPC.Document) this.d;
-        boolean[] zArr2 = (boolean[]) this.e;
-        fkc fkcVar = (fkc) this.f;
-        int i2 = this.a;
-        if (!nic.h(i2).p()) {
-            new mr8((e) new eja(null), 12, false).show();
-            return;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        TextPaint textPaint = this.f;
+        int color = textPaint.getColor();
+        zn znVar = this.e;
+        TextPaint textPaint2 = znVar.a;
+        TextPaint textPaint3 = znVar.a;
+        int color2 = textPaint2.getColor();
+        Drawable drawable = this.b;
+        Drawable drawable2 = this.a;
+        if (color != color2) {
+            znVar.u(textPaint.getColor());
+            int color3 = textPaint3.getColor();
+            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+            drawable2.setColorFilter(new PorterDuffColorFilter(color3, mode));
+            drawable.setColorFilter(new PorterDuffColorFilter(textPaint3.getColor(), mode));
         }
-        zArr[0] = true;
-        TL_account.updateEmojiStatus updateemojistatus = new TL_account.updateEmojiStatus();
-        TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-        tL_emojiStatus.document_id = document.id;
-        int i3 = this.b;
-        if (i3 > 0) {
-            tL_emojiStatus.flags |= 1;
-            tL_emojiStatus.until = ConnectionsManager.getInstance(i2).getCurrentTime() + i3;
+        canvas.save();
+        canvas.translate(f + ((!this.d || this.c) ? 0 : ul.M(8.0f)), -ul.M(0.2f));
+        if (this.h == 1) {
+            canvas.translate(ul.M(1.5f), 0.0f);
+            drawable2.draw(canvas);
+        } else {
+            drawable.draw(canvas);
         }
-        updateemojistatus.emoji_status = tL_emojiStatus;
-        ConnectionsManager.getInstance(i2).sendRequest(updateemojistatus, new th(zArr2, fkcVar, i2, updateemojistatus, (byte) 8));
+        canvas.translate(ul.M(16.0f), 0.0f);
+        Rect rect = ul.Q;
+        rect.set(0, 0, (int) znVar.c(), (int) znVar.e);
+        znVar.setBounds(rect);
+        znVar.draw(canvas);
+        canvas.restore();
     }
 
-    public /* synthetic */ on0(si siVar, un0 un0Var, vn0 vn0Var, int i, int i2, pw7 pw7Var) {
-        this.c = siVar;
-        this.d = un0Var;
-        this.e = vn0Var;
-        this.a = i;
-        this.b = i2;
-        this.f = pw7Var;
-    }
-
-    public /* synthetic */ on0(SparseIntArray sparseIntArray, int i, int i2, vpc vpcVar, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
-        this.c = sparseIntArray;
-        this.a = i;
-        this.b = i2;
-        this.d = vpcVar;
-        this.e = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.f = iArr;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return b();
     }
 }

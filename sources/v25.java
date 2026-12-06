@@ -1,70 +1,141 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.SystemClock;
-import java.lang.reflect.Array;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public abstract class v25 {
-    public static final Paint a;
-    public static final LinearGradient b;
-    public static final Matrix c;
-    public static final RectF d;
-    public static int e;
-    public static int f;
-    public static final ColorFilter[][] g;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class v25 extends jwe {
+    public final boolean a;
+    public final Paint b = new Paint();
+    public final Paint c;
+    public final Paint d;
+    public int e;
+    public int f;
+    public final /* synthetic */ z25 g;
 
-    static {
+    public v25(z25 z25Var, boolean z) {
+        this.g = z25Var;
         Paint paint = new Paint(1);
-        a = paint;
-        Paint paint2 = new Paint(1);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, 16777215, -1, tileMode);
-        b = linearGradient;
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{-637534209, 872415231, 234881023, 654311423}, new float[]{0.0f, 0.4f, 0.75f, 1.0f}, tileMode);
-        c = new Matrix();
-        d = new RectF();
-        paint.setShader(linearGradient);
-        paint2.setShader(linearGradient2);
-        paint2.setStyle(Paint.Style.STROKE);
-        e = -16733772;
-        f = -14774554;
-        g = (ColorFilter[][]) Array.newInstance((Class<?>) ColorFilter.class, 2, 49);
+        this.c = paint;
+        this.d = new Paint(1);
+        this.e = -1;
+        this.f = -1;
+        this.a = z;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
     }
 
-    public static void a(Canvas canvas, float f2, float f3, float f4, float f5, float f6, boolean z, float f7, float f8) {
-        if (f7 <= 0.01f) {
+    @Override // jwe
+    public final void b() {
+        this.e = -1;
+    }
+
+    @Override // jwe
+    public final void c(Canvas canvas) {
+        Paint paint;
+        float f;
+        Paint paint2;
+        float f2;
+        Paint paint3;
+        z25 z25Var;
+        float f3;
+        float f4;
+        z25 z25Var2 = this.g;
+        Rect bounds = z25Var2.getBounds();
+        int width = bounds.width();
+        int height = bounds.height();
+        float f5 = width;
+        int ceil = (int) Math.ceil(f5 / 5.0f);
+        float f6 = height;
+        int ceil2 = (int) Math.ceil(f6 / 5.0f);
+        boolean z = this.a;
+        boolean z2 = z ? z25Var2.w : z25Var2.x;
+        Paint paint4 = this.c;
+        Paint paint5 = this.d;
+        if (!z2 && this.e == width && this.f == height) {
+            z25Var = z25Var2;
+            paint2 = paint4;
+            f2 = f5;
+            paint3 = paint5;
+        } else {
+            int i = z25Var2.y;
+            if (i == 1 || i == 4) {
+                paint = paint4;
+                f = f6;
+            } else {
+                paint = paint4;
+                f = f5;
+            }
+            if (z) {
+                a35 a35Var = z25Var2.E;
+                a35Var.getClass();
+                paint2 = paint;
+                f2 = f5;
+                paint3 = paint5;
+                paint2.setShader(z25Var2.l(a35Var, f, 0.0f, -1, 5));
+                a35 a35Var2 = z25Var2.F;
+                a35Var2.getClass();
+                paint3.setShader(z25Var2.l(a35Var2, f, 0.0f, z25Var2.I, 5));
+                z25Var = z25Var2;
+            } else {
+                paint2 = paint;
+                f2 = f5;
+                paint3 = paint5;
+                a35 a35Var3 = z25Var2.G;
+                a35Var3.getClass();
+                z25Var = z25Var2;
+                paint3.setShader(z25Var2.l(a35Var3, f, 0.0f, z25Var2.K, 1));
+            }
+            this.e = width;
+            this.f = height;
+            if (z) {
+                z25Var.w = false;
+            } else {
+                z25Var.x = false;
+            }
+        }
+        Paint paint6 = this.b;
+        if (!z) {
+            paint3.setAlpha(paint6.getAlpha());
+            canvas.drawRect(0.0f, 0.0f, f2, f6, paint3);
             return;
         }
-        int round = Math.round(((((float) Math.sin(((SystemClock.uptimeMillis() / 1000.0d) * 0.9d) + 1.3d)) * 0.5f) + 0.5f) * 48.0f);
-        ColorFilter[][] colorFilterArr = g;
-        ColorFilter colorFilter = colorFilterArr[z ? 1 : 0][round];
-        if (colorFilter == null) {
-            float f9 = round / 48.0f;
-            int e2 = z ? hp3.e(mo2.f(f9, -14717953, -7447553)) : mo2.f(f9, e, f);
-            ColorFilter[] colorFilterArr2 = colorFilterArr[z ? 1 : 0];
-            colorFilter = new PorterDuffColorFilter(e2, PorterDuff.Mode.SRC_IN);
-            colorFilterArr2[round] = colorFilter;
+        Paint paint7 = paint3;
+        canvas.save();
+        canvas.scale(5.0f, 5.0f);
+        float f7 = ceil;
+        float f8 = ceil2;
+        int saveLayer = canvas.saveLayer(0.0f, 0.0f, f7, f8, paint6);
+        if (z) {
+            canvas.drawColor((z25Var.I & 16777215) | (-16777216));
+            canvas.save();
+            canvas.scale(0.2f, 0.2f);
+            float f9 = bounds.left;
+            float f10 = z25Var.d;
+            float f11 = f9 + f10;
+            float f12 = bounds.top;
+            float f13 = z25Var.e;
+            float f14 = f12 + f13;
+            canvas.translate(-f11, -f14);
+            z25Var.f.B(f11, f14, bounds.right + f10, f13 + bounds.bottom, canvas);
+            canvas.restore();
+            f3 = f7;
+            f4 = f8;
+            canvas.drawRect(0.0f, 0.0f, f3, f4, paint2);
+        } else {
+            f3 = f7;
+            f4 = f8;
         }
-        Paint paint = a;
-        paint.setColorFilter(colorFilter);
-        float f10 = f5 - f3;
-        Matrix matrix = c;
-        matrix.setScale(1.0f, 0.65f * f10);
-        matrix.postTranslate(0.0f, (f10 * 0.35f) + f3);
-        b.setLocalMatrix(matrix);
-        paint.setAlpha((int) (Math.min(1.0f, (f8 * 0.11f) + (z ? 0.26f : 0.2f)) * f7 * 255.0f));
-        RectF rectF = d;
-        rectF.set(f2, f3, f4, f5);
-        canvas.drawRoundRect(rectF, f6, f6, paint);
+        canvas.drawRect(0.0f, 0.0f, f3, f4, paint7);
+        canvas.restoreToCount(saveLayer);
+        canvas.restore();
+    }
+
+    @Override // jwe
+    public final void e(float f) {
+        this.b.setAlpha(Math.round(f * 255.0f));
     }
 }

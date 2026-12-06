@@ -1,30 +1,18 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
 public final class e35 {
-    public final boolean a;
+    public static final e35 c = new e35(false, Float.POSITIVE_INFINITY);
+    public final float a;
     public final boolean b;
 
-    public e35(boolean z, boolean z2) {
-        this.a = z;
-        this.b = z2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public e35(boolean z, float f) {
+        if (Float.isNaN(f) || f < 0.0f) {
+            eg6.i("distance must be >= 0");
+            throw null;
         }
-        if (!(obj instanceof e35)) {
-            return false;
-        }
-        e35 e35Var = (e35) obj;
-        return this.a == e35Var.a && this.b == e35Var.b;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b));
+        this.a = f;
+        this.b = z;
     }
 }

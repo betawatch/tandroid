@@ -1,84 +1,55 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.EditText;
-import android.widget.TextView;
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.content.Intent;
+import android.net.Uri;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class k2d implements TextView.OnEditorActionListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final /* synthetic */ class k2d implements un3, td {
+    public final /* synthetic */ m2d a;
 
-    public /* synthetic */ k2d(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public /* synthetic */ k2d(m2d m2dVar) {
+        this.a = m2dVar;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                n2d n2dVar = (n2d) obj;
-                if (i != 6) {
-                    return false;
-                }
-                n2dVar.n0();
-                return true;
-            default:
-                b3d b3dVar = (b3d) obj;
-                EditText editText = b3dVar.a;
-                boolean z = keyEvent != null && (keyEvent.getKeyCode() == 66 || keyEvent.getKeyCode() == 160);
-                if (i != 5 && !z) {
-                    return false;
-                }
-                if (keyEvent != null && (keyEvent.getAction() != 1 || keyEvent.isCanceled())) {
-                    return true;
-                }
-                String lowerCase = editText.getText().toString().trim().toLowerCase();
-                if (!lowerCase.isEmpty() && b3dVar.b()) {
-                    b3dVar.setError(false);
-                    b3dVar.a();
-                    Runnable runnable = b3dVar.r;
-                    if (runnable == null) {
-                        return true;
-                    }
-                    editText.post(runnable);
-                    return true;
-                }
-                String str = null;
-                if (!lowerCase.isEmpty()) {
-                    String[] mnemonicWordlist = WalletEngine2.getMnemonicWordlist();
-                    int length = mnemonicWordlist.length;
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 < length) {
-                            String str2 = mnemonicWordlist[i2];
-                            if (str2.startsWith(lowerCase)) {
-                                str = str2;
-                            } else {
-                                i2++;
-                            }
-                        }
-                    }
-                }
-                if (str == null) {
-                    b3dVar.setError(true);
-                    return true;
-                }
-                editText.setText(str);
-                editText.setSelection(str.length());
-                b3dVar.setError(false);
-                b3dVar.a();
-                Runnable runnable2 = b3dVar.r;
-                if (runnable2 == null) {
-                    return true;
-                }
-                editText.post(runnable2);
-                return true;
+    @Override // un3
+    public final void a(qm6 qm6Var, ArrayList arrayList) {
+        m2d m2dVar = this.a;
+        ArrayList arrayList2 = m2dVar.s;
+        if (m2dVar.r) {
+            return;
+        }
+        arrayList2.clear();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            vn3 vn3Var = (vn3) obj;
+            TLObject tLObject = vn3Var.a;
+            if ((tLObject instanceof TLRPC.User) && m2d.e0((TLRPC.User) tLObject)) {
+                arrayList2.add((TLRPC.User) vn3Var.a);
+            }
+        }
+        ya yaVar = m2dVar.a;
+        if (yaVar != null) {
+            yaVar.h3.O(true);
+        }
+    }
+
+    @Override // td
+    public final void r(wd wdVar, int i) {
+        m2d m2dVar = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            m2dVar.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            if4.g(e, true);
         }
     }
 }

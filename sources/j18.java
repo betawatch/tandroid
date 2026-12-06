@@ -1,36 +1,38 @@
 // default package
 
 import android.content.Context;
-import android.view.ViewGroup;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class j18 extends yd9 {
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ l18 d;
+public final class j18 extends TextView {
+    public final /* synthetic */ k18 a;
 
-    public j18(l18 l18Var, Context context) {
-        this.d = l18Var;
-        this.c = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j18(k18 k18Var, Context context, int i) {
+        super(context);
+        this.a = k18Var;
     }
 
-    @Override // yd9
-    public final void t(ue9 ue9Var, int i) {
-        k18 k18Var = (k18) ue9Var.a;
-        ViewGroup.LayoutParams layoutParams = k18Var.getLayoutParams();
-        l18 l18Var = this.d;
-        layoutParams.height = ((l18Var.getHeight() - l18Var.getPaddingTop()) - l18Var.getPaddingBottom()) / 2;
-        id8 id8Var = l18Var.i3;
-        if (id8Var != null) {
-            k18Var.a = id8Var.b(i);
-            k18Var.invalidate();
-            k18Var.b = l18Var.h3 == i ? 1.0f : 0.0f;
-            k18Var.invalidate();
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        k18 k18Var = this.a;
+        if (k18Var.e.getAdapter() instanceof q34) {
+            ((q34) k18Var.e.getAdapter()).getClass();
         }
     }
 
-    @Override // yd9
-    public final ue9 x(ViewGroup viewGroup, int i) {
-        return new dd9(new k18(this.d, this.c));
+    @Override // android.widget.TextView, android.view.View
+    public final void setSelected(boolean z) {
+        super.setSelected(z);
+        Drawable background = getBackground();
+        k18 k18Var = this.a;
+        if (background != null) {
+            svb.H1(background, k18Var.b(z ? 0.1f : 0.05f), true);
+        }
+        setTextColor(k18Var.b(z ? 0.8f : 0.6f));
     }
 }

@@ -1,65 +1,27 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPPendingCall;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kx2 implements nt7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class kx2 {
+    public int a;
+    public String b;
+    public String c;
+    public boolean d;
+    public final ArrayList e = new ArrayList(4);
+    public final ArrayList f = new ArrayList(4);
+    public final ArrayList g = new ArrayList(4);
+    public final ArrayList h = new ArrayList(4);
+    public String i;
+    public String j;
+    public boolean k;
+    public int l;
+    public TLRPC.User m;
 
-    public /* synthetic */ kx2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // nt7
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
-        wa waVar;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                a40 a40Var = (a40) obj;
-                if (i == 25) {
-                    a40Var.o(false);
-                    break;
-                }
-                break;
-            case 1:
-                bub bubVar = (bub) obj;
-                if (i == 265) {
-                    bubVar.getTextView().invalidate();
-                    break;
-                }
-                break;
-            case 2:
-                ((dy0) obj).invalidate();
-                break;
-            case 3:
-                z69 z69Var = (z69) obj;
-                if (objArr.length > 1 && objArr[1] == z69Var.k2) {
-                    z69Var.y0();
-                    break;
-                }
-                break;
-            case 4:
-                orb orbVar = (orb) obj;
-                if (i == 259) {
-                    pl.e3(new icb(orbVar, (byte) 23));
-                    break;
-                }
-                break;
-            case 5:
-                ((VoIPPendingCall) obj).lambda$new$0(i, i2, objArr);
-                break;
-            default:
-                f2d f2dVar = (f2d) obj;
-                if (!f2dVar.r && (waVar = f2dVar.a) != null) {
-                    waVar.g3.O(true);
-                    break;
-                }
-                break;
-        }
+    public static String a(String str, String str2) {
+        return !TextUtils.isEmpty(str) ? str.substring(0, 1) : !TextUtils.isEmpty(str2) ? str2.substring(0, 1) : "#";
     }
 }

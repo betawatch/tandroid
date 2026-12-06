@@ -1,29 +1,30 @@
 // default package
 
-import java.util.ArrayList;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class uo4 implements tu3 {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ l53 b;
+public final class uo4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ap4 b;
 
-    public uo4(l53 l53Var, ArrayList arrayList) {
-        this.b = l53Var;
-        this.a = arrayList;
+    public /* synthetic */ uo4(ap4 ap4Var, byte b) {
+        this.a = b;
+        this.b = ap4Var;
     }
 
-    @Override // tu3
-    public final void a(axa axaVar, boolean z, float f, float f2) {
-        ArrayList arrayList = axaVar.k;
-        int indexOf = arrayList.indexOf(this);
-        if (indexOf >= 0) {
-            arrayList.set(indexOf, null);
-        }
-        ArrayList arrayList2 = this.a;
-        arrayList2.add(axaVar);
-        if (arrayList2.size() == 2) {
-            this.b.b();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ap4 ap4Var = this.b;
+        switch (b) {
+            case 0:
+                ap4Var.a.c(false, true);
+                break;
+            default:
+                ap4Var.y = null;
+                break;
         }
     }
 }

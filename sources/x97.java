@@ -1,37 +1,34 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class x97 implements hd9 {
-    public final /* synthetic */ aa7 a;
+public final /* synthetic */ class x97 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ga7 b;
 
-    public x97(aa7 aa7Var) {
-        this.a = aa7Var;
+    public /* synthetic */ x97(ga7 ga7Var, byte b) {
+        this.a = b;
+        this.b = ga7Var;
     }
 
-    @Override // hd9
-    public final void c(int i, View view) {
-        aa7 aa7Var = this.a;
-        if (aa7Var.a != 1 || aa7Var.r.f.size() <= 1) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ga7 ga7Var = this.b;
+        switch (b) {
+            case 0:
+                boolean z = ga7Var.d0.d.r;
+                xu xuVar = ga7Var.f;
+                if (!z) {
+                    xuVar.B0(xuVar.computeVerticalScrollRange() - (xuVar.computeVerticalScrollExtent() + xuVar.computeVerticalScrollOffset()), yt7.Y3, uc2.V);
+                    break;
+                } else {
+                    xuVar.B0(-xuVar.computeVerticalScrollOffset(), yt7.Y3, uc2.V);
+                    break;
+                }
+            default:
+                ga7Var.g(true, false);
+                break;
         }
-        int f1 = ((e97) aa7Var.r.f.get(i)).f1();
-        boolean z = aa7Var.r.g.get(f1, false);
-        boolean z2 = !z;
-        if (aa7Var.r.g.size() == 1 && z) {
-            return;
-        }
-        g97 g97Var = aa7Var.r;
-        if (z) {
-            g97Var.g.delete(f1);
-        } else {
-            g97Var.g.put(f1, z2);
-        }
-        if (view instanceof ld2) {
-            ((ld2) view).o3(z2, z2, true);
-        }
-        aa7Var.l(true);
     }
 }

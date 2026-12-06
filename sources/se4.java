@@ -1,40 +1,77 @@
 // default package
 
+import java.io.File;
 import java.util.ArrayList;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final /* synthetic */ class se4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ze4 b;
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ ArrayList c;
 
-    public /* synthetic */ se4(ze4 ze4Var, byte b) {
-        this.a = b;
-        this.b = ze4Var;
+    public /* synthetic */ se4(int i, ArrayList arrayList) {
+        this.b = i;
+        this.c = arrayList;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        ze4 ze4Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                bf4[] bf4VarArr = ze4Var.c;
-                bf4[] bf4VarArr2 = ze4Var.b;
-                for (int i = 0; i < bf4VarArr2.length; i++) {
-                    if (((ArrayList) bf4VarArr2[i].d).size() > 0 || ((ArrayList) bf4VarArr[i].d).size() > 0) {
-                        ef4.b("download queue: dc" + (i + 1) + " account=" + ze4Var.currentAccount + " small_operations=" + ((ArrayList) bf4VarArr2[i].d).size() + " large_operations=" + ((ArrayList) bf4VarArr[i].d).size());
+                ArrayList arrayList = this.c;
+                int i = this.b;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    File file = (File) arrayList.get(i2);
+                    File file2 = new File(file.getAbsolutePath() + ".enc");
+                    if (file2.exists()) {
+                        try {
+                            if (!file2.delete()) {
+                                file2.deleteOnExit();
+                            }
+                        } catch (Exception e) {
+                            if4.g(e, true);
+                        }
+                        try {
+                            File file3 = new File(a.b.getCacheDir(), file.getName() + ".enc.key");
+                            if (!file3.delete()) {
+                                file3.deleteOnExit();
+                            }
+                        } catch (Exception e2) {
+                            if4.g(e2, true);
+                        }
+                    } else if (file.exists()) {
+                        try {
+                            if (!file.delete()) {
+                                file.deleteOnExit();
+                            }
+                        } catch (Exception e3) {
+                            if4.g(e3, true);
+                        }
+                    }
+                    try {
+                        File file4 = new File(file.getParentFile(), "q_" + file.getName());
+                        if (file4.exists() && !file4.delete()) {
+                            file4.deleteOnExit();
+                        }
+                    } catch (Exception e4) {
+                        if4.g(e4, true);
                     }
                 }
-                if (e21.a) {
-                    ze4.K.a(ze4Var.I);
-                    ze4.K.c(ze4Var.I, 10000L);
+                if (i == 2) {
+                    rr5.z().f();
                     break;
                 }
                 break;
             default:
-                ze4Var.getNotificationCenter().k(rt7.g5, new Object[0]);
+                qh7.s1(this.b).k4(this.c, true);
                 break;
         }
+    }
+
+    public /* synthetic */ se4(ArrayList arrayList, int i) {
+        this.c = arrayList;
+        this.b = i;
     }
 }

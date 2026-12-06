@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ixd implements gx7 {
-    public static final ixd a = new ixd();
+public final class ixd {
+    public static final ixd a;
+    public static final /* synthetic */ ixd[] b;
 
     static {
-        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)));
+        ixd ixdVar = new ixd("DEFAULT", 0);
+        a = ixdVar;
+        b = new ixd[]{ixdVar, new ixd("SIGNED", 1), new ixd("FIXED", 2)};
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static ixd[] values() {
+        return (ixd[]) b.clone();
     }
 }

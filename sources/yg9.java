@@ -1,37 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yg9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ eh9 b;
+import android.os.IBinder;
+import android.os.RemoteException;
+import android.util.Log;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
 
-    public /* synthetic */ yg9(eh9 eh9Var, byte b) {
-        this.a = b;
-        this.b = eh9Var;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class yg9 {
+    public final HashMap a;
+
+    public yg9(Set set) {
+        this.a = new HashMap();
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            xg9 xg9Var = (xg9) it.next();
+            HashMap hashMap = this.a;
+            xg9Var.getClass();
+            hashMap.put(q73.class, xg9Var.a);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        eh9 eh9Var = this.b;
-        switch (b) {
-            case 0:
-                dh9 dh9Var = eh9Var.a;
-                if (dh9Var != null) {
-                    dh9Var.t();
-                    break;
+    public final void a(IBinder iBinder) {
+        synchronized (this.a) {
+            if (iBinder != null) {
+                iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
+            }
+            new ive();
+            for (Map.Entry entry : this.a.entrySet()) {
+                if (entry.getValue() != null) {
+                    throw new ClassCastException();
                 }
-                break;
-            case 1:
-                eh9Var.c.a(eh9Var.r);
-                ch9 ch9Var = eh9Var.d;
-                ch9Var.getClass();
-                ch9Var.postRunnable(new bh9(ch9Var, (byte) 1));
-                eh9Var.d = null;
+                try {
+                    throw null;
+                } catch (RemoteException unused) {
+                    Log.w("WearableClient", "onPostInitHandler: Didn't add: " + String.valueOf(entry.getKey()) + "/null");
+                }
+            }
+        }
+    }
+
+    public yg9(byte b) {
+        switch (b) {
+            case 2:
+                this.a = new HashMap();
                 break;
             default:
-                eh9Var.c.q(eh9Var.y);
+                this.a = new HashMap();
                 break;
         }
     }

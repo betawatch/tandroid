@@ -1,32 +1,49 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class wic implements Runnable {
-    public final /* synthetic */ xic a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wic implements mkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ UserInfoActivity b;
 
-    public wic(xic xicVar) {
-        this.a = xicVar;
+    public /* synthetic */ wic(UserInfoActivity userInfoActivity, byte b) {
+        this.a = b;
+        this.b = userInfoActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        xic xicVar = this.a;
-        int i = xicVar.a;
-        ArrayList arrayList = xicVar.d;
-        if (arrayList.isEmpty()) {
-            return;
+    @Override // mkc
+    public final void a(Object obj) {
+        byte b = this.a;
+        UserInfoActivity userInfoActivity = this.b;
+        switch (b) {
+            case 0:
+                userInfoActivity.K = (TL_account.TL_birthday) obj;
+                ya yaVar = userInfoActivity.y;
+                if (yaVar != null) {
+                    yaVar.h3.O(true);
+                }
+                userInfoActivity.f0(true);
+                break;
+            default:
+                TLRPC.Chat chat = (TLRPC.Chat) obj;
+                if (userInfoActivity.L != chat) {
+                    userInfoActivity.L = chat;
+                    if (chat != null) {
+                        gu2.u(null, 2131751191, h41.b0(userInfoActivity), R.raw.contact_check, 36);
+                    }
+                    userInfoActivity.f0(true);
+                    ya yaVar2 = userInfoActivity.y;
+                    if (yaVar2 != null) {
+                        yaVar2.h3.O(true);
+                        break;
+                    }
+                }
+                break;
         }
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        arrayList.clear();
-        TL_stories.TL_stories_getPeerMaxIDs tL_stories_getPeerMaxIDs = new TL_stories.TL_stories_getPeerMaxIDs();
-        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-            tL_stories_getPeerMaxIDs.id.add(kh7.s1(i).j1(((Long) arrayList2.get(i2)).longValue()));
-        }
-        ConnectionsManager.getInstance(i).sendRequestTyped(tL_stories_getPeerMaxIDs, new qc((byte) 0), new xe7(this, arrayList2, (byte) 18));
     }
 }

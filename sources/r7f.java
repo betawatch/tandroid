@@ -1,17 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class r7f implements gx7 {
-    public static final r7f a = new r7f();
-    public static final ud4 b = new ud4("errorCode", a10.n(wub.q(fvd.class, new atd(1))));
-    public static final ud4 c = new ud4("subjectSegmenterOptions", a10.n(wub.q(fvd.class, new atd(2))));
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
 
-    @Override // p54
-    public final void a(Object obj, Object obj2) {
-        unf unfVar = (unf) obj;
-        hx7 hx7Var = (hx7) obj2;
-        hx7Var.a(b, unfVar.a);
-        hx7Var.a(c, unfVar.b);
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public abstract class r7f {
+    public static ArrayList a(rwb rwbVar, int... iArr) {
+        ArrayList arrayList = new ArrayList(iArr.length);
+        for (int i : iArr) {
+            arrayList.add(new swb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, rwbVar, i));
+        }
+        return arrayList;
     }
 }

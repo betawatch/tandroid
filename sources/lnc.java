@@ -1,42 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final /* synthetic */ class lnc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dkb b;
-    public final /* synthetic */ ob3 c;
+    public final /* synthetic */ VideoPlayerHolderBase b;
+    public final /* synthetic */ float c;
 
-    public /* synthetic */ lnc(dkb dkbVar, ob3 ob3Var, byte b) {
+    public /* synthetic */ lnc(VideoPlayerHolderBase videoPlayerHolderBase, float f, byte b) {
         this.a = b;
-        this.b = dkbVar;
-        this.c = ob3Var;
+        this.b = videoPlayerHolderBase;
+        this.c = f;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        float f = this.c;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
             case 0:
-                dkb dkbVar = this.b;
-                ob3 ob3Var = this.c;
-                mnc mncVar = (mnc) dkbVar.c;
-                String str = wjc.a;
-                dc3 dc3Var = ((o84) mncVar).a.s;
-                ck U = dc3Var.U();
-                dc3Var.V(U, 1015, new zb3(U, ob3Var, (byte) 24));
+                videoPlayerHolderBase.lambda$setSpeed$5(f);
+                break;
+            case 1:
+                videoPlayerHolderBase.lambda$play$7(f);
                 break;
             default:
-                dkb dkbVar2 = this.b;
-                ob3 ob3Var2 = this.c;
-                synchronized (ob3Var2) {
-                }
-                mnc mncVar2 = (mnc) dkbVar2.c;
-                String str2 = wjc.a;
-                t84 t84Var = ((o84) mncVar2).a;
-                dc3 dc3Var2 = t84Var.s;
-                ck R = dc3Var2.R((d47) dc3Var2.d.e);
-                dc3Var2.V(R, 1020, new dv2(R, ob3Var2, (byte) 17));
-                t84Var.S = null;
+                videoPlayerHolderBase.lambda$setVolume$10(f);
                 break;
         }
     }

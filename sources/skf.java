@@ -1,38 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class skf extends rrf {
-    private static final skf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private bkf zzg;
-
-    static {
-        skf skfVar = new skf();
-        zzb = skfVar;
-        rrf.e(skf.class, skfVar);
-    }
-
-    @Override // rrf
-    public final Object h(int i, rrf rrfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new otf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
-        }
-        if (i2 == 3) {
-            return new skf();
-        }
-        if (i2 == 4) {
-            return new rle(zzb);
-        }
-        if (i2 != 5) {
+public final class skf extends c45 {
+    @Override // kh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
             return null;
         }
-        return zzb;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
+        return queryLocalInterface instanceof spf ? (spf) queryLocalInterface : new spf(iBinder, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
+    }
+
+    @Override // kh0
+    public final eb4[] f() {
+        return new eb4[]{krd.b, krd.a};
+    }
+
+    @Override // kh0
+    public final Bundle h() {
+        Bundle bundle = new Bundle();
+        bundle.putString("FIDO2_ACTION_START_SERVICE", "com.google.android.gms.fido.fido2.regular.START");
+        return bundle;
+    }
+
+    @Override // kh0
+    public final int i() {
+        return 13000000;
+    }
+
+    @Override // kh0
+    public final String l() {
+        return "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService";
+    }
+
+    @Override // kh0
+    public final String n() {
+        return "com.google.android.gms.fido.fido2.regular.START";
+    }
+
+    @Override // kh0
+    public final boolean x() {
+        return true;
     }
 }

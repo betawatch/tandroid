@@ -1,103 +1,59 @@
 // default package
 
-import android.text.Editable;
-import android.text.Html;
-import java.util.ArrayDeque;
-import org.xml.sax.Attributes;
-import org.xml.sax.ContentHandler;
-import org.xml.sax.Locator;
-import org.xml.sax.XMLReader;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class cz2 implements Html.TagHandler, ContentHandler {
-    public ContentHandler a;
-    public Editable b;
-    public final ArrayDeque c = new ArrayDeque();
+public abstract class cz2 extends tg0 {
+    private final oz2 _context;
+    private transient bz2 intercepted;
 
-    public cz2(gl2 gl2Var) {
+    public cz2(bz2 bz2Var) {
+        this(bz2Var, bz2Var != null ? bz2Var.getContext() : null);
     }
 
-    public static String a(String str, Attributes attributes) {
-        int length = attributes.getLength();
-        for (int i = 0; i < length; i++) {
-            if (str.equals(attributes.getLocalName(i))) {
-                return attributes.getValue(i);
+    @Override // bz2
+    public oz2 getContext() {
+        oz2 oz2Var = this._context;
+        oz2Var.getClass();
+        return oz2Var;
+    }
+
+    public final bz2 intercepted() {
+        bz2 bz2Var = this.intercepted;
+        if (bz2Var != null) {
+            return bz2Var;
+        }
+        rz2 rz2Var = (rz2) getContext().get(ll2.b);
+        bz2 fr3Var = rz2Var != null ? new fr3(rz2Var, this) : this;
+        this.intercepted = fr3Var;
+        return fr3Var;
+    }
+
+    @Override // tg0
+    public void releaseIntercepted() {
+        Unsafe unsafe;
+        long j;
+        bz2 bz2Var = this.intercepted;
+        if (bz2Var != null && bz2Var != this) {
+            mz2 mz2Var = getContext().get(ll2.b);
+            mz2Var.getClass();
+            fr3 fr3Var = (fr3) bz2Var;
+            do {
+                unsafe = wx.a;
+                j = fr3.n;
+            } while (unsafe.getObjectVolatile(fr3Var, j) == nfc.b);
+            Object objectVolatile = unsafe.getObjectVolatile(fr3Var, j);
+            bc1 bc1Var = objectVolatile instanceof bc1 ? (bc1) objectVolatile : null;
+            if (bc1Var != null) {
+                bc1Var.n();
             }
         }
-        return null;
+        this.intercepted = sr2.b;
     }
 
-    @Override // org.xml.sax.ContentHandler
-    public final void characters(char[] cArr, int i, int i2) {
-        this.a.characters(cArr, i, i2);
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void endDocument() {
-        this.a.endDocument();
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void endElement(String str, String str2, String str3) {
-        if (!((Boolean) this.c.removeLast()).booleanValue()) {
-            this.a.endElement(str, str2, str3);
-        }
-        gl2.Y1(false, str2, this.b, null);
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void endPrefixMapping(String str) {
-        this.a.endPrefixMapping(str);
-    }
-
-    @Override // android.text.Html.TagHandler
-    public final void handleTag(boolean z, String str, Editable editable, XMLReader xMLReader) {
-        if (this.a == null) {
-            this.b = editable;
-            this.a = xMLReader.getContentHandler();
-            xMLReader.setContentHandler(this);
-            this.c.addLast(Boolean.FALSE);
-        }
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void ignorableWhitespace(char[] cArr, int i, int i2) {
-        this.a.ignorableWhitespace(cArr, i, i2);
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void processingInstruction(String str, String str2) {
-        this.a.processingInstruction(str, str2);
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void setDocumentLocator(Locator locator) {
-        this.a.setDocumentLocator(locator);
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void skippedEntity(String str) {
-        this.a.skippedEntity(str);
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void startDocument() {
-        this.a.startDocument();
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void startElement(String str, String str2, String str3, Attributes attributes) {
-        boolean Y1 = gl2.Y1(true, str2, this.b, attributes);
-        this.c.addLast(Boolean.valueOf(Y1));
-        if (Y1) {
-            return;
-        }
-        this.a.startElement(str, str2, str3, attributes);
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void startPrefixMapping(String str, String str2) {
-        this.a.startPrefixMapping(str, str2);
+    public cz2(bz2 bz2Var, oz2 oz2Var) {
+        super(bz2Var);
+        this._context = oz2Var;
     }
 }

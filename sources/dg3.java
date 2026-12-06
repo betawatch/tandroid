@@ -1,70 +1,37 @@
 // default package
 
-import java.nio.ByteBuffer;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class dg3 extends ata implements slb {
-    public final String r;
-    public final bmb s;
+public final /* synthetic */ class dg3 implements hg3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gg3 b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ TimeUnit f;
 
-    public dg3(String str, bmb bmbVar) {
-        super(new xlb[2], new ylb[2]);
-        this.r = str;
-        q(1024);
-        this.s = bmbVar;
+    public /* synthetic */ dg3(gg3 gg3Var, Runnable runnable, long j, long j2, TimeUnit timeUnit, byte b) {
+        this.a = b;
+        this.b = gg3Var;
+        this.c = runnable;
+        this.d = j;
+        this.e = j2;
+        this.f = timeUnit;
     }
 
-    @Override // ata
-    public final rb3 f() {
-        return new xlb();
-    }
-
-    @Override // ata
-    public final tb3 g() {
-        return new fta(this);
-    }
-
-    @Override // mb3
-    public final String getName() {
-        return this.r;
-    }
-
-    @Override // ata
-    public final pb3 h(Throwable th) {
-        return new tlb("Unexpected decode error", th);
-    }
-
-    @Override // ata
-    public final pb3 i(rb3 rb3Var, tb3 tb3Var, boolean z) {
-        xlb xlbVar = (xlb) rb3Var;
-        ylb ylbVar = (ylb) tb3Var;
-        try {
-            ByteBuffer byteBuffer = xlbVar.c;
-            byteBuffer.getClass();
-            byte[] array = byteBuffer.array();
-            int limit = byteBuffer.limit();
-            bmb bmbVar = this.s;
-            if (z) {
-                bmbVar.reset();
-            }
-            rlb l = bmbVar.l(0, limit, array);
-            long j = xlbVar.e;
-            long j2 = xlbVar.r;
-            ylbVar.timeUs = j;
-            ylbVar.a = l;
-            if (j2 != Long.MAX_VALUE) {
-                j = j2;
-            }
-            ylbVar.b = j;
-            ylbVar.shouldBeSkipped = false;
-            return null;
-        } catch (tlb e) {
-            return e;
+    @Override // hg3
+    public final ScheduledFuture a(bu9 bu9Var) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        gg3 gg3Var = this.b;
+        switch (b) {
+            case 0:
+                return gg3Var.b.scheduleAtFixedRate(new eg3(gg3Var, runnable, bu9Var, (byte) 0), this.d, this.e, this.f);
+            default:
+                return gg3Var.b.scheduleWithFixedDelay(new eg3(gg3Var, runnable, bu9Var, (byte) 2), this.d, this.e, this.f);
         }
-    }
-
-    @Override // slb
-    public final void b(long j) {
     }
 }

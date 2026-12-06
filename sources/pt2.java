@@ -1,13 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class pt2 extends rt2 {
-    public boolean d;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public final qt2 u(fu2 fu2Var) {
-        qt2 qt2Var = new qt2(this.a, s(), this.d);
-        q(fu2Var, qt2Var);
-        return qt2Var;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class pt2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ConferenceCall b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ TLObject d;
+    public final /* synthetic */ TLRPC.TL_error e;
+
+    public /* synthetic */ pt2(ConferenceCall conferenceCall, long j, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = conferenceCall;
+        this.c = j;
+        this.d = tLObject;
+        this.e = tL_error;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.e;
+        TLObject tLObject = this.d;
+        long j = this.c;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
+            case 0:
+                conferenceCall.lambda$pull_outbound$5(j, tLObject, tL_error);
+                break;
+            case 1:
+                conferenceCall.lambda$kick$12(j, tLObject, tL_error);
+                break;
+            default:
+                conferenceCall.lambda$updateParticipants$10(j, tLObject, tL_error);
+                break;
+        }
     }
 }

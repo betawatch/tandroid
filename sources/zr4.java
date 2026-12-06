@@ -1,61 +1,171 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class zr4 extends nzb {
-    public final nzb e;
+public final class zr4 implements vm8 {
+    public final vm8 a;
 
-    public zr4(nzb nzbVar) {
-        this.e = nzbVar;
+    public zr4(in8 in8Var, vm8 vm8Var) {
+        this.a = vm8Var;
     }
 
-    @Override // nzb
-    public final int a(boolean z) {
-        return this.e.a(z);
+    @Override // vm8
+    public final void A(int i, wm8 wm8Var, wm8 wm8Var2) {
+        this.a.A(i, wm8Var, wm8Var2);
     }
 
-    @Override // nzb
-    public int b(Object obj) {
-        return this.e.b(obj);
+    @Override // vm8
+    public final void B(by6 by6Var) {
+        this.a.B(by6Var);
     }
 
-    @Override // nzb
-    public final int c(boolean z) {
-        return this.e.c(z);
+    @Override // vm8
+    public final void C(by6 by6Var) {
+        this.a.C(by6Var);
     }
 
-    @Override // nzb
-    public int e(int i, int i2, boolean z) {
-        return this.e.e(i, i2, z);
+    @Override // vm8
+    public final void D(uzb uzbVar, int i) {
+        this.a.D(uzbVar, i);
     }
 
-    @Override // nzb
-    public kzb f(int i, kzb kzbVar, boolean z) {
-        return this.e.f(i, kzbVar, z);
+    @Override // vm8
+    public final void E(j84 j84Var) {
+        this.a.E(j84Var);
     }
 
-    @Override // nzb
-    public final int h() {
-        return this.e.h();
+    @Override // vm8
+    public final void F(j84 j84Var) {
+        this.a.F(j84Var);
     }
 
-    @Override // nzb
-    public int k(int i, int i2, boolean z) {
-        return this.e.k(i, i2, z);
+    @Override // vm8
+    public final void G(ig9 ig9Var) {
+        this.a.G(ig9Var);
     }
 
-    @Override // nzb
-    public Object l(int i) {
-        return this.e.l(i);
+    @Override // vm8
+    public final void H(int i, boolean z) {
+        this.a.H(i, z);
     }
 
-    @Override // nzb
-    public mzb m(int i, mzb mzbVar, long j) {
-        return this.e.m(i, mzbVar, j);
+    @Override // vm8
+    public final void J(im8 im8Var) {
+        this.a.J(im8Var);
     }
 
-    @Override // nzb
-    public final int o() {
-        return this.e.o();
+    @Override // vm8
+    public final void K(tm8 tm8Var) {
+        this.a.K(tm8Var);
+    }
+
+    @Override // vm8
+    public final void L(rk7 rk7Var) {
+        this.a.L(rk7Var);
+    }
+
+    @Override // vm8
+    public final void M(int i, int i2) {
+        this.a.M(i, i2);
+    }
+
+    @Override // vm8
+    public final void P(boolean z) {
+        this.a.P(z);
+    }
+
+    @Override // vm8
+    public final void b(foc focVar) {
+        this.a.b(focVar);
+    }
+
+    @Override // vm8
+    public final void c(int i) {
+        this.a.c(i);
+    }
+
+    @Override // vm8
+    public final void d(int i) {
+        this.a.d(i);
+    }
+
+    @Override // vm8
+    public final void e(um8 um8Var) {
+        this.a.e(um8Var);
+    }
+
+    @Override // vm8
+    public final void f(boolean z) {
+        this.a.o(z);
+    }
+
+    @Override // vm8
+    public final void g(int i) {
+        this.a.g(i);
+    }
+
+    @Override // vm8
+    public final void h(boolean z) {
+        this.a.h(z);
+    }
+
+    @Override // vm8
+    public final void i(int i) {
+        this.a.i(i);
+    }
+
+    @Override // vm8
+    public final void l(t00 t00Var) {
+        this.a.l(t00Var);
+    }
+
+    @Override // vm8
+    public final void m(u9c u9cVar) {
+        this.a.m(u9cVar);
+    }
+
+    @Override // vm8
+    public final void o(boolean z) {
+        this.a.o(z);
+    }
+
+    @Override // vm8
+    public final void onRenderedFirstFrame() {
+        this.a.onRenderedFirstFrame();
+    }
+
+    @Override // vm8
+    public final void p(int i, boolean z) {
+        this.a.p(i, z);
+    }
+
+    @Override // vm8
+    public final void q(float f) {
+        this.a.q(f);
+    }
+
+    @Override // vm8
+    public final void r(int i, tx6 tx6Var) {
+        this.a.r(i, tx6Var);
+    }
+
+    @Override // vm8
+    public final void t(int i) {
+        this.a.t(i);
+    }
+
+    @Override // vm8
+    public final void v(boolean z) {
+        this.a.v(z);
+    }
+
+    @Override // vm8
+    public final void x(q63 q63Var) {
+        this.a.x(q63Var);
+    }
+
+    @Override // vm8
+    public final void z(x9c x9cVar) {
+        this.a.z(x9cVar);
     }
 }

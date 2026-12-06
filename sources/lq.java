@@ -1,124 +1,30 @@
 // default package
 
-import android.content.DialogInterface;
-import android.graphics.drawable.Drawable;
-import android.util.Log;
-import android.widget.ListAdapter;
-import androidx.appcompat.app.AlertController$RecycleListView;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class lq implements rq, DialogInterface.OnClickListener {
-    public rd a;
-    public mq b;
-    public CharSequence c;
-    public final /* synthetic */ sq d;
+public final class lq extends yr4 {
+    public final /* synthetic */ uq s;
+    public final /* synthetic */ xq w;
 
-    public lq(sq sqVar) {
-        this.d = sqVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lq(xq xqVar, xq xqVar2, uq uqVar) {
+        super(xqVar2);
+        this.w = xqVar;
+        this.s = uqVar;
     }
 
-    @Override // rq
-    public final boolean a() {
-        rd rdVar = this.a;
-        if (rdVar != null) {
-            return rdVar.isShowing();
+    @Override // yr4
+    public final yra b() {
+        return this.s;
+    }
+
+    @Override // yr4
+    public final boolean c() {
+        xq xqVar = this.w;
+        if (xqVar.getInternalPopup().a()) {
+            return true;
         }
-        return false;
-    }
-
-    @Override // rq
-    public final int b() {
-        return 0;
-    }
-
-    @Override // rq
-    public final void c(int i) {
-        Log.e("AppCompatSpinner", "Cannot set horizontal offset for MODE_DIALOG, ignoring");
-    }
-
-    @Override // rq
-    public final void dismiss() {
-        rd rdVar = this.a;
-        if (rdVar != null) {
-            rdVar.dismiss();
-            this.a = null;
-        }
-    }
-
-    @Override // rq
-    public final CharSequence f() {
-        return this.c;
-    }
-
-    @Override // rq
-    public final Drawable h() {
-        return null;
-    }
-
-    @Override // rq
-    public final void i(CharSequence charSequence) {
-        this.c = charSequence;
-    }
-
-    @Override // rq
-    public final void j(Drawable drawable) {
-        Log.e("AppCompatSpinner", "Cannot set popup background for MODE_DIALOG, ignoring");
-    }
-
-    @Override // rq
-    public final void k(int i) {
-        Log.e("AppCompatSpinner", "Cannot set vertical offset for MODE_DIALOG, ignoring");
-    }
-
-    @Override // rq
-    public final void l(int i) {
-        Log.e("AppCompatSpinner", "Cannot set horizontal (original) offset for MODE_DIALOG, ignoring");
-    }
-
-    @Override // rq
-    public final void m(int i, int i2) {
-        if (this.b == null) {
-            return;
-        }
-        sq sqVar = this.d;
-        md mdVar = new md(sqVar.getPopupContext(), (byte) 0);
-        yc ycVar = (yc) mdVar.c;
-        CharSequence charSequence = this.c;
-        if (charSequence != null) {
-            ycVar.d = charSequence;
-        }
-        mq mqVar = this.b;
-        int selectedItemPosition = sqVar.getSelectedItemPosition();
-        ycVar.i = mqVar;
-        ycVar.j = this;
-        ycVar.m = selectedItemPosition;
-        ycVar.l = true;
-        rd b0 = mdVar.b0();
-        this.a = b0;
-        AlertController$RecycleListView alertController$RecycleListView = b0.f.e;
-        jq.d(alertController$RecycleListView, i);
-        jq.c(alertController$RecycleListView, i2);
-        this.a.show();
-    }
-
-    @Override // rq
-    public final int n() {
-        return 0;
-    }
-
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        sq sqVar = this.d;
-        sqVar.setSelection(i);
-        if (sqVar.getOnItemClickListener() != null) {
-            sqVar.performItemClick(null, i, this.b.getItemId(i));
-        }
-        dismiss();
-    }
-
-    @Override // rq
-    public final void p(ListAdapter listAdapter) {
-        this.b = (mq) listAdapter;
+        xqVar.f.m(oq.b(xqVar), oq.a(xqVar));
+        return true;
     }
 }

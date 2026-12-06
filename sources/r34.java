@@ -1,25 +1,27 @@
 // default package
 
-import java.util.LinkedHashSet;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class r34 implements Runnable {
-    public final /* synthetic */ s34 a;
-
-    public r34(s34 s34Var) {
-        this.a = s34Var;
+public final class r34 extends mhc {
+    public r34(Context context, int i, fkc fkcVar, kkc kkcVar, nvb nvbVar) {
+        super(context, i, -1, false, fkcVar, kkcVar, null, nvbVar, -1, 0);
+        this.z2 = true;
+        setOverScrollMode(2);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
-        String str = this.a.w;
-        d24 d24Var = new d24(this, str, (byte) 4);
-        if (ux3.d(str)) {
-            aab.G3.c(nic.t0, str, new ty1((Object) linkedHashSet, (Object) d24Var, (byte) 17));
-        } else {
-            d24Var.run();
+    public final void S1(View view) {
+        if (view != null) {
+            float M = ul.M(92.0f);
+            float width = getWidth() - M;
+            float x = view.getX();
+            float width2 = view.getWidth() + x;
+            int i = x < M ? (int) (x - M) : width2 > width ? (int) (width2 - width) : 0;
+            if (i != 0) {
+                ul.K(this, new wj7((Object) this, (Object) view, i, (byte) 28));
+            }
         }
     }
 }

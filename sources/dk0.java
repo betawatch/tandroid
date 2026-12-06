@@ -1,20 +1,56 @@
 // default package
 
-import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class dk0 {
-    public final Context a;
+public final class dk0 implements Executor {
+    public final /* synthetic */ byte a;
+    public final Handler b;
 
-    public dk0(Context context, byte b) {
+    public dk0(byte b) {
+        this.a = b;
         switch (b) {
             case 1:
-                this.a = context;
+                this.b = new Handler(Looper.getMainLooper());
                 break;
             default:
-                this.a = context.getApplicationContext();
+                this.b = new Handler(Looper.getMainLooper());
                 break;
         }
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        Handler handler = this.b;
+        switch (b) {
+            case 0:
+                handler.post(runnable);
+                return;
+            case 1:
+                handler.post(runnable);
+                return;
+            case 2:
+                runnable.getClass();
+                if (handler.post(runnable)) {
+                    return;
+                }
+                throw new RejectedExecutionException(handler + " is shutting down");
+            default:
+                runnable.getClass();
+                if (handler.post(runnable)) {
+                    return;
+                }
+                throw new RejectedExecutionException(handler + " is shutting down");
+        }
+    }
+
+    public /* synthetic */ dk0(Handler handler, byte b) {
+        this.a = b;
+        this.b = handler;
     }
 }

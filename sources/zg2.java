@@ -1,41 +1,61 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class zg2 extends gf2 {
-    public final /* synthetic */ boolean[] d1;
-    public final /* synthetic */ long e1;
-    public final /* synthetic */ rh2 f1;
+public final /* synthetic */ class zg2 implements ak7, td, rd9, sd9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wh2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zg2(rh2 rh2Var, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, TLRPC.TL_chatBannedRights tL_chatBannedRights2, String str, int i, boolean[] zArr, long j3) {
-        super(j, j2, tL_chatAdminRights, tL_chatBannedRights, tL_chatBannedRights2, str, i, true, false, null);
-        this.f1 = rh2Var;
-        this.d1 = zArr;
-        this.e1 = j3;
+    public /* synthetic */ zg2(wh2 wh2Var, byte b) {
+        this.a = b;
+        this.b = wh2Var;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.d1[0]) {
-            rh2 rh2Var = this.f1;
-            if (c41.a(rh2Var)) {
-                long j = this.e1;
-                if (j > 0) {
-                    TLRPC.User X1 = getMessagesController().X1(Long.valueOf(j));
-                    if (X1 != null) {
-                        c41.C(X1.first_name, rh2Var).j();
-                        return;
-                    }
-                    return;
-                }
-                TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(-j));
-                if (M0 != null) {
-                    c41.C(M0.title, rh2Var).j();
-                }
+    @Override // rd9
+    public final void c(float f, float f2, int i, View view) {
+        this.b.s0(i, view);
+    }
+
+    @Override // sd9
+    public final boolean d(int i, View view) {
+        wh2 wh2Var = this.b;
+        if (wh2Var.getParentActivity() != null) {
+            ie9 adapter = wh2Var.c.getAdapter();
+            sh2 sh2Var = wh2Var.a;
+            if (adapter == sh2Var) {
+                return wh2Var.i0(sh2Var.E(i), false, view);
             }
         }
+        return false;
+    }
+
+    @Override // rd9
+    public final boolean o0(View view) {
+        return false;
+    }
+
+    @Override // td
+    public final void r(wd wdVar, int i) {
+        byte b = this.a;
+        wh2 wh2Var = this.b;
+        switch (b) {
+            case 1:
+                wh2Var.y0();
+                break;
+            default:
+                wh2Var.finishFragment();
+                break;
+        }
+    }
+
+    @Override // ak7
+    public final void run(long j) {
+        this.b.t0(j);
+    }
+
+    @Override // rd9
+    public final void Q(View view, float f, float f2) {
     }
 }

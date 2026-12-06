@@ -1,23 +1,25 @@
 // default package
 
-import android.content.Context;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class e06 extends aw4 implements qv4 {
+    public static final e06 a = new e06(3, f06.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class e06 extends td9 {
-    public final /* synthetic */ i06 f3;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e06(i06 i06Var, Context context) {
-        super(context, null);
-        this.f3 = i06Var;
-    }
-
-    @Override // td9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.f3.p1) {
-            return;
+    @Override // qv4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        Object v;
+        f06 f06Var = (f06) obj;
+        if (obj2 != null) {
+            throw new ClassCastException();
         }
-        super.requestLayout();
+        int i = f06.c;
+        do {
+            v = f06Var.v();
+            if (!(v instanceof qt5)) {
+                throw null;
+            }
+        } while (f06Var.K(v) < 0);
+        xye.c(f06Var, true, new a06());
+        throw null;
     }
 }

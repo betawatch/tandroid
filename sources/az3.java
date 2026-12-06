@@ -1,71 +1,53 @@
 // default package
 
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.net.Socket;
-import java.util.ArrayDeque;
-import java.util.TimerTask;
+import android.content.Context;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class az3 extends TimerTask {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class az3 extends jab {
+    public final /* synthetic */ boolean I3;
+    public final /* synthetic */ bz3 J3;
 
-    public /* synthetic */ az3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public az3(bz3 bz3Var, Context context, int i, nvb nvbVar, boolean z) {
+        super(i, nvbVar, context);
+        this.J3 = bz3Var;
+        this.I3 = z;
     }
 
-    @Override // java.util.TimerTask, java.lang.Runnable
-    public final void run() {
-        BasePendingResult basePendingResult;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                pl.e3(new zx3((Object) this, (byte) 4));
-                break;
-            case 1:
-                if (((fk6) obj).O != null) {
-                    pl.e3(new ka6(this, (byte) 11));
+    @Override // jab
+    public final gab[] L1(gab[] gabVarArr) {
+        if (gabVarArr != null && this.I3) {
+            int i = 0;
+            while (true) {
+                if (i >= gabVarArr.length) {
+                    i = -1;
                     break;
                 }
-                break;
-            case 2:
-                pl.e3(new s58(this, (byte) 3));
-                break;
-            case 3:
-                try {
-                    Socket socket = ((tb9) obj).a.a.g;
-                    if (socket != null) {
-                        socket.close();
-                        break;
-                    }
-                } catch (Throwable unused) {
-                    return;
-                }
-                break;
-            default:
-                ky6 ky6Var = (ky6) obj;
-                ArrayDeque arrayDeque = ky6Var.h;
-                if (!arrayDeque.isEmpty() && ky6Var.k == null && ky6Var.b != 0) {
-                    kg9 kg9Var = ky6Var.c;
-                    int[] e = re1.e(arrayDeque);
-                    kg9Var.getClass();
-                    n4f.e("Must be called from the main thread.");
-                    if (kg9Var.w()) {
-                        pmd pmdVar = new pmd(kg9Var, e);
-                        kg9.x(pmdVar);
-                        basePendingResult = pmdVar;
-                    } else {
-                        basePendingResult = kg9.t();
-                    }
-                    ky6Var.k = basePendingResult;
-                    basePendingResult.i(new hif(ky6Var, (byte) 1));
-                    arrayDeque.clear();
+                gab gabVar = gabVarArr[i];
+                if (gabVar != null && gabVar.b) {
                     break;
                 }
-                break;
+                i++;
+            }
+            if (i >= 0) {
+                int length = gabVarArr.length;
+                gab[] gabVarArr2 = new gab[length];
+                gabVarArr2[0] = gabVarArr[i];
+                int i2 = 1;
+                while (i2 < length) {
+                    gabVarArr2[i2] = gabVarArr[i2 <= i ? i2 - 1 : i2];
+                    i2++;
+                }
+                return gabVarArr2;
+            }
         }
+        return gabVarArr;
+    }
+
+    @Override // jab
+    public final void O1(int i) {
+        super.O1(i);
+        this.J3.d(false);
     }
 }

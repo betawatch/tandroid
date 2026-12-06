@@ -1,27 +1,13 @@
 // default package
 
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class v1e implements n3e {
-    public n3e[] a;
-
-    @Override // n3e
-    public final boolean zza(Class cls) {
-        for (n3e n3eVar : this.a) {
-            if (n3eVar.zza(cls)) {
-                return true;
-            }
-        }
-        return false;
+public abstract class v1e {
+    public static boolean a(int i, int i2) {
+        return (i & i2) != 0;
     }
 
-    @Override // n3e
-    public final d7e zzb(Class cls) {
-        for (n3e n3eVar : this.a) {
-            if (n3eVar.zza(cls)) {
-                return n3eVar.zzb(cls);
-            }
-        }
-        String name = cls.getName();
-        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
+    public static int b(int i, int i2, boolean z) {
+        return z ? i | i2 : i & (~i2);
     }
 }

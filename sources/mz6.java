@@ -1,93 +1,109 @@
 // default package
 
-import android.net.Uri;
 import android.os.Bundle;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Message;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.PlaybackStateCompat;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class mz6 {
-    public final Bundle a;
+public final class mz6 implements IBinder.DeathRecipient {
+    public final kt6 a = new kt6(this);
+    public vc3 b;
+    public lt6 c;
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ vp e;
 
-    public mz6(Bundle bundle) {
-        this.a = bundle;
+    public mz6(vp vpVar, byte b) {
+        this.d = b;
+        this.e = vpVar;
     }
 
-    public final HashSet a() {
-        Bundle bundle = this.a;
-        return !bundle.containsKey("allowedPackages") ? new HashSet() : new HashSet(bundle.getStringArrayList("allowedPackages"));
+    public final void a(MediaMetadataCompat mediaMetadataCompat) {
+        byte b = this.d;
+        vp vpVar = this.e;
+        switch (b) {
+            case 0:
+                pz6 pz6Var = (pz6) vpVar;
+                pz6Var.m0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
+                pz6Var.r();
+                pz6Var.q(false);
+                break;
+            default:
+                k07 k07Var = (k07) vpVar;
+                k07Var.c0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
+                k07Var.f();
+                k07Var.k();
+                break;
+        }
     }
 
-    public final ArrayList b() {
-        Bundle bundle = this.a;
-        return !bundle.containsKey("controlFilters") ? new ArrayList() : new ArrayList(bundle.getParcelableArrayList("controlFilters"));
+    public final void b(PlaybackStateCompat playbackStateCompat) {
+        switch (this.d) {
+            case 0:
+                pz6 pz6Var = (pz6) this.e;
+                pz6Var.l0 = playbackStateCompat;
+                pz6Var.q(false);
+                break;
+        }
     }
 
-    public final ArrayList c() {
-        Bundle bundle = this.a;
-        return !bundle.containsKey("groupMemberIds") ? new ArrayList() : new ArrayList(bundle.getStringArrayList("groupMemberIds"));
+    @Override // android.os.IBinder.DeathRecipient
+    public final void binderDied() {
+        e(8, null, null);
     }
 
-    public final String d() {
-        return this.a.getString("id");
+    public final void d() {
+        byte b = this.d;
+        vp vpVar = this.e;
+        switch (b) {
+            case 0:
+                pz6 pz6Var = (pz6) vpVar;
+                et4 et4Var = pz6Var.j0;
+                if (et4Var != null) {
+                    et4Var.T(pz6Var.k0);
+                    pz6Var.j0 = null;
+                    break;
+                }
+                break;
+            default:
+                k07 k07Var = (k07) vpVar;
+                et4 et4Var2 = k07Var.a0;
+                if (et4Var2 != null) {
+                    et4Var2.T(k07Var.b0);
+                    k07Var.a0 = null;
+                    break;
+                }
+                break;
+        }
     }
 
-    public final boolean e() {
-        return (TextUtils.isEmpty(d()) || TextUtils.isEmpty(this.a.getString("name")) || b().contains(null)) ? false : true;
+    public final void e(int i, Object obj, Bundle bundle) {
+        vc3 vc3Var = this.b;
+        if (vc3Var != null) {
+            Message obtainMessage = vc3Var.obtainMessage(i, obj);
+            obtainMessage.setData(bundle);
+            obtainMessage.sendToTarget();
+        }
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("MediaRouteDescriptor{ id=");
-        sb.append(d());
-        sb.append(", groupMemberIds=");
-        sb.append(c());
-        sb.append(", name=");
-        Bundle bundle = this.a;
-        sb.append(bundle.getString("name"));
-        sb.append(", description=");
-        sb.append(bundle.getString("status"));
-        sb.append(", iconUri=");
-        String string = bundle.getString("iconUri");
-        sb.append(string == null ? null : Uri.parse(string));
-        sb.append(", isEnabled=");
-        sb.append(bundle.getBoolean("enabled", true));
-        sb.append(", isSystemRoute=");
-        sb.append(bundle.getBoolean("isSystemRoute", false));
-        sb.append(", connectionState=");
-        sb.append(bundle.getInt("connectionState", 0));
-        sb.append(", controlFilters=");
-        sb.append(Arrays.toString(b().toArray()));
-        sb.append(", playbackType=");
-        sb.append(bundle.getInt("playbackType", 1));
-        sb.append(", playbackStream=");
-        sb.append(bundle.getInt("playbackStream", -1));
-        sb.append(", deviceType=");
-        sb.append(bundle.getInt("deviceType"));
-        sb.append(", volume=");
-        sb.append(bundle.getInt("volume"));
-        sb.append(", volumeMax=");
-        sb.append(bundle.getInt("volumeMax"));
-        sb.append(", volumeHandling=");
-        sb.append(bundle.getInt("volumeHandling", 0));
-        sb.append(", presentationDisplayId=");
-        sb.append(bundle.getInt("presentationDisplayId", -1));
-        sb.append(", extras=");
-        sb.append(bundle.getBundle("extras"));
-        sb.append(", isValid=");
-        sb.append(e());
-        sb.append(", minClientVersion=");
-        sb.append(bundle.getInt("minClientVersion", 1));
-        sb.append(", maxClientVersion=");
-        sb.append(bundle.getInt("maxClientVersion", ConnectionsManager.DEFAULT_DATACENTER_ID));
-        sb.append(", isVisibilityPublic=");
-        sb.append(bundle.getBoolean("isVisibilityPublic", true));
-        sb.append(", allowedPackages=");
-        sb.append(Arrays.toString(a().toArray()));
-        sb.append(" }");
-        return sb.toString();
+    public final void f(Handler handler) {
+        if (handler != null) {
+            vc3 vc3Var = new vc3(this, handler.getLooper());
+            this.b = vc3Var;
+            vc3Var.b = true;
+        } else {
+            vc3 vc3Var2 = this.b;
+            if (vc3Var2 != null) {
+                vc3Var2.b = false;
+                vc3Var2.removeCallbacksAndMessages(null);
+                this.b = null;
+            }
+        }
+    }
+
+    public final void c(PlaybackStateCompat playbackStateCompat) {
     }
 }

@@ -1,33 +1,12 @@
 // default package
 
-import android.util.SparseArray;
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class me9 {
-    public final SparseArray a = new SparseArray();
-    public int b = 0;
-
-    public final void a() {
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.a;
-            if (i >= sparseArray.size()) {
-                return;
-            }
-            ((le9) sparseArray.valueAt(i)).a.clear();
-            i++;
-        }
-    }
-
-    public final le9 b(int i) {
-        SparseArray sparseArray = this.a;
-        le9 le9Var = (le9) sparseArray.get(i);
-        if (le9Var != null) {
-            return le9Var;
-        }
-        le9 le9Var2 = new le9();
-        sparseArray.put(i, le9Var2);
-        return le9Var2;
+public class me9 {
+    public EdgeEffect a(RecyclerView recyclerView, int i) {
+        return new EdgeEffect(recyclerView.getContext());
     }
 }

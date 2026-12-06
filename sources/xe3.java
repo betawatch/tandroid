@@ -1,134 +1,149 @@
 // default package
 
-import android.content.ActivityNotFoundException;
-import android.content.Context;
-import android.content.Intent;
-import android.content.SharedPreferences;
+import android.text.TextUtils;
 import android.util.Log;
-import android.view.View;
-import android.view.Window;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
+import j$.util.Objects;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class xe3 implements View.OnClickListener {
+public final class xe3 implements gv3 {
     public final /* synthetic */ byte a;
-    public final Object b;
-    public final /* synthetic */ Object c;
+    public String b;
 
-    public xe3(x4c x4cVar) {
-        this.a = (byte) 2;
-        this.c = x4cVar;
-        Context context = x4cVar.a.getContext();
-        CharSequence charSequence = x4cVar.h;
-        w8 w8Var = new w8();
-        w8Var.e = TLObject.FLAG_12;
-        w8Var.g = TLObject.FLAG_12;
-        w8Var.l = null;
-        w8Var.m = null;
-        w8Var.n = false;
-        w8Var.o = false;
-        w8Var.p = 16;
-        w8Var.i = context;
-        w8Var.a = charSequence;
-        this.b = w8Var;
+    public xe3(String str) {
+        this.a = (byte) 1;
+        str.getClass();
+        this.b = str;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:35:0x00b9  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x00ca  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00d0  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00be  */
-    @Override // android.view.View.OnClickListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                if (!rl3.F4) {
-                    rl3.F4 = true;
-                    SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
-                    String str = "Blue";
-                    String string = sharedPreferences.getString("lastDayTheme", "Blue");
-                    if (lvb.O0(string) == null || lvb.O0(string).o()) {
-                        string = "Blue";
-                    }
-                    String str2 = "Dark Blue";
-                    String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-                    if (lvb.O0(string2) == null || !lvb.O0(string2).o()) {
-                        string2 = "Dark Blue";
-                    }
-                    kvb kvbVar = lvb.I;
-                    if (!string.equals(string2)) {
-                        str2 = string2;
-                    } else if (kvbVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
-                        str2 = string2;
-                        boolean o = lvb.I.o();
-                        boolean z = !o;
-                        kvb O0 = o ? lvb.O0(str2) : lvb.O0(str);
-                        u89 u89Var = ((ze3) this.c).d;
-                        u89Var.L(o ? u89Var.e[0] - 1 : 0);
-                        ((ze3) this.c).e.getImageView().d();
-                        int[] iArr = {(((ze3) this.c).e.getImageView().getMeasuredWidth() / 2) + r6, io9.v(3.0f, ((ze3) this.c).e.getImageView().getMeasuredHeight() / 2, r6)};
-                        ((ze3) this.c).e.getImageView().getLocationInWindow(iArr);
-                        int i = iArr[0];
-                        int i2 = iArr[1];
-                        rt7.e().k(rt7.y4, O0, Boolean.FALSE, iArr, -1, Boolean.valueOf(z), ((ze3) this.c).e.getImageView(), ((ze3) this.c).e, new yw2((Object) this, this.b, (byte) 27));
-                        break;
-                    }
-                    str = string;
-                    boolean o2 = lvb.I.o();
-                    boolean z2 = !o2;
-                    if (o2) {
-                    }
-                    u89 u89Var2 = ((ze3) this.c).d;
-                    u89Var2.L(o2 ? u89Var2.e[0] - 1 : 0);
-                    ((ze3) this.c).e.getImageView().d();
-                    int[] iArr2 = {(((ze3) this.c).e.getImageView().getMeasuredWidth() / 2) + i, io9.v(3.0f, ((ze3) this.c).e.getImageView().getMeasuredHeight() / 2, i2)};
-                    ((ze3) this.c).e.getImageView().getLocationInWindow(iArr2);
-                    int i3 = iArr2[0];
-                    int i22 = iArr2[1];
-                    rt7.e().k(rt7.y4, O0, Boolean.FALSE, iArr2, -1, Boolean.valueOf(z2), ((ze3) this.c).e.getImageView(), ((ze3) this.c).e, new yw2((Object) this, this.b, (byte) 27));
-                }
-                break;
-            case 1:
-                rz6 rz6Var = (rz6) this.c;
-                tz6 tz6Var = rz6Var.z.r;
-                r07 r07Var = (r07) this.b;
-                tz6Var.E = r07Var;
-                r07Var.l();
-                rz6Var.w.setVisibility(4);
-                rz6Var.x.setVisibility(0);
-                break;
-            case 2:
-                x4c x4cVar = (x4c) this.c;
-                Window.Callback callback = x4cVar.k;
-                if (callback != null && x4cVar.l) {
-                    callback.onMenuItemSelected(0, (w8) this.b);
-                    break;
-                }
-                break;
-            default:
-                try {
-                    ((Context) this.b).startActivity((Intent) this.c);
-                    break;
-                } catch (ActivityNotFoundException e) {
-                    Log.e("DeferredLifecycleHelper", "Failed to start resolution intent", e);
-                    return;
-                }
+    public static void b(uo3 uo3Var, gja gjaVar) {
+        String str = gjaVar.a;
+        if (str != null) {
+            uo3Var.A("X-CRASHLYTICS-GOOGLE-APP-ID", str);
+        }
+        uo3Var.A("X-CRASHLYTICS-API-CLIENT-TYPE", "android");
+        uo3Var.A("X-CRASHLYTICS-API-CLIENT-VERSION", "20.1.1");
+        uo3Var.A("Accept", "application/json");
+        uo3Var.A("X-CRASHLYTICS-DEVICE-MODEL", gjaVar.b);
+        String str2 = gjaVar.c;
+        if (str2 != null) {
+            uo3Var.A("X-CRASHLYTICS-OS-BUILD-VERSION", str2);
+        }
+        String str3 = gjaVar.d;
+        if (str3 != null) {
+            uo3Var.A("X-CRASHLYTICS-OS-DISPLAY-VERSION", str3);
+        }
+        String str4 = gjaVar.e.c().a;
+        if (str4 != null) {
+            uo3Var.A("X-CRASHLYTICS-INSTALLATION-ID", str4);
         }
     }
 
-    public /* synthetic */ xe3(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    public static HashMap c(gja gjaVar) {
+        HashMap hashMap = new HashMap();
+        hashMap.put("build_version", gjaVar.h);
+        hashMap.put("display_version", gjaVar.g);
+        hashMap.put("source", Integer.toString(gjaVar.i));
+        String str = gjaVar.f;
+        if (!TextUtils.isEmpty(str)) {
+            hashMap.put("instance", str);
+        }
+        return hashMap;
     }
 
-    public xe3(Context context, Intent intent) {
-        this.a = (byte) 3;
-        this.b = context;
-        this.c = intent;
+    public static CharSequence g(Object obj) {
+        Objects.requireNonNull(obj);
+        return obj instanceof CharSequence ? (CharSequence) obj : obj.toString();
+    }
+
+    public final void a(StringBuilder sb, Iterator it) {
+        try {
+            if (it.hasNext()) {
+                sb.append(g(it.next()));
+                while (it.hasNext()) {
+                    sb.append((CharSequence) this.b);
+                    sb.append(g(it.next()));
+                }
+            }
+        } catch (IOException e) {
+            s37.b(e);
+        }
+    }
+
+    @Override // gv3
+    public final char charAt(int i) {
+        return this.b.charAt(i);
+    }
+
+    public final JSONObject d(ym5 ym5Var) {
+        String str = this.b;
+        int i = ym5Var.b;
+        fje fjeVar = fje.b;
+        fjeVar.k("Settings response code was: " + i);
+        if (i == 200 || i == 201 || i == 202 || i == 203) {
+            String str2 = ym5Var.c;
+            try {
+                return new JSONObject(str2);
+            } catch (Exception e) {
+                fjeVar.l("Failed to parse settings JSON from ".concat(str), e);
+                fjeVar.l("Settings response " + str2, null);
+                return null;
+            }
+        }
+        String str3 = "Settings request failed; (status: " + i + ") from " + str;
+        if (fjeVar.f(6)) {
+            Log.e("FirebaseCrashlytics", str3, null);
+        }
+        return null;
+    }
+
+    public final String e(List list) {
+        Iterator it = list.iterator();
+        StringBuilder sb = new StringBuilder();
+        a(sb, it);
+        return sb.toString();
+    }
+
+    @Override // gv3
+    public final int f(int i) {
+        return -1;
+    }
+
+    @Override // gv3
+    public final int length() {
+        return this.b.length();
+    }
+
+    @Override // gv3
+    public final CharSequence subSequence(int i, int i2) {
+        return this.b.subSequence(i, i2);
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 2:
+                return this.b;
+            default:
+                return super.toString();
+        }
+    }
+
+    @Override // gv3
+    public final boolean y(int i) {
+        return false;
+    }
+
+    public xe3(String str, grf grfVar) {
+        this.a = (byte) 0;
+        this.b = str;
+    }
+
+    public /* synthetic */ xe3(byte b) {
+        this.a = b;
     }
 }

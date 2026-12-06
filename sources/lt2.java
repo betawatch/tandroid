@@ -1,43 +1,29 @@
 // default package
 
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.concurrent.ThreadFactory;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class lt2 implements Runnable {
+public final /* synthetic */ class lt2 implements ThreadFactory {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ConferenceCall b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ TLObject d;
-    public final /* synthetic */ TLRPC.TL_error e;
+    public final /* synthetic */ String b;
 
-    public /* synthetic */ lt2(ConferenceCall conferenceCall, long j, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+    public /* synthetic */ lt2(String str, byte b) {
         this.a = b;
-        this.b = conferenceCall;
-        this.c = j;
-        this.d = tLObject;
-        this.e = tL_error;
+        this.b = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // java.util.concurrent.ThreadFactory
+    public final Thread newThread(Runnable runnable) {
         byte b = this.a;
-        TLRPC.TL_error tL_error = this.e;
-        TLObject tLObject = this.d;
-        long j = this.c;
-        ConferenceCall conferenceCall = this.b;
+        String str = this.b;
         switch (b) {
             case 0:
-                conferenceCall.lambda$pull_outbound$5(j, tLObject, tL_error);
-                break;
-            case 1:
-                conferenceCall.lambda$kick$12(j, tLObject, tL_error);
-                break;
+                Thread thread = new Thread(runnable, str);
+                thread.setPriority(10);
+                return thread;
             default:
-                conferenceCall.lambda$updateParticipants$10(j, tLObject, tL_error);
-                break;
+                return new Thread(runnable, str);
         }
     }
 }

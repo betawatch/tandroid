@@ -1,69 +1,27 @@
 // default package
 
-import android.media.AudioManager;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
+import android.content.ContentResolver;
+import android.database.ContentObserver;
+import android.net.Uri;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class y00 implements AudioManager.OnAudioFocusChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class y00 extends ContentObserver {
+    public final ContentResolver a;
+    public final Uri b;
+    public final /* synthetic */ z00 c;
 
-    public /* synthetic */ y00(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y00(z00 z00Var, Handler handler, ContentResolver contentResolver, Uri uri) {
+        super(handler);
+        this.c = z00Var;
+        this.a = contentResolver;
+        this.b = uri;
     }
 
-    @Override // android.media.AudioManager.OnAudioFocusChangeListener
-    public final void onAudioFocusChange(int i) {
-        o00 o00Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                b10 b10Var = (b10) obj;
-                b10Var.getClass();
-                if (i != -3 && i != -2) {
-                    if (i == -1) {
-                        d94 d94Var = b10Var.c;
-                        if (d94Var != null) {
-                            d94Var.h.b(33, -1, 0).b();
-                        }
-                        b10Var.a();
-                        b10Var.b(1);
-                        break;
-                    } else if (i == 1) {
-                        b10Var.b(2);
-                        d94 d94Var2 = b10Var.c;
-                        if (d94Var2 != null) {
-                            d94Var2.h.b(33, 1, 0).b();
-                            break;
-                        }
-                    } else {
-                        a10.p(i, "Unknown focus change type: ", "AudioFocusManager");
-                        break;
-                    }
-                } else if (i != -2 && ((o00Var = b10Var.d) == null || o00Var.a != 1)) {
-                    b10Var.b(4);
-                    break;
-                } else {
-                    d94 d94Var3 = b10Var.c;
-                    if (d94Var3 != null) {
-                        d94Var3.h.b(33, 0, 0).b();
-                    }
-                    b10Var.b(3);
-                    break;
-                }
-                break;
-            default:
-                MediaController mediaController = (MediaController) obj;
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                if (i != 1) {
-                    mediaController.W = false;
-                    break;
-                }
-                break;
-        }
+    @Override // android.database.ContentObserver
+    public final void onChange(boolean z) {
+        this.c.o();
     }
 }

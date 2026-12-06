@@ -1,31 +1,22 @@
 // default package
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
 import android.graphics.Shader;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class hc extends ec {
-    public final kja n;
-    public final kja r;
+public final class hc extends gc {
+    public final vja n;
 
     public hc() {
-        super("uniform shader shaderPattern;\nuniform shader shaderGradient;\nuniform shader shaderGradientSoftLight;\nhalf4 main(float2 p) {\n    half a = shaderPattern.eval(p).a;\n    half4 gradient = shaderGradient.eval(p);\n    half4 gradientSoftLight = shaderGradientSoftLight.eval(p);\n    return half4(mix(gradient.rgb, gradientSoftLight.rgb, a), 1.0);\n}\n");
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.n = new kja(tileMode);
-        this.r = new kja(tileMode);
+        super("uniform shader shaderPattern;\nuniform shader shaderGradient;\nhalf4 main(float2 p) {\n    return half4(shaderGradient.eval(p).rgb * shaderPattern.eval(p).a, 1.0);\n}\n");
+        this.n = new vja(Shader.TileMode.CLAMP);
     }
 
-    @Override // v3d
-    public final void D(Canvas canvas, j3d j3dVar) {
-        d(j3dVar);
-        boolean b = b(j3dVar);
-        Bitmap bitmap = j3dVar.h;
-        Matrix matrix = j3dVar.c;
-        c("shaderGradient", this.n, bitmap, matrix, b);
-        c("shaderGradientSoftLight", this.r, j3dVar.d(), matrix, b);
-        a(canvas, j3dVar);
+    @Override // c4d
+    public final void B(Canvas canvas, q3d q3dVar) {
+        d(q3dVar);
+        c("shaderGradient", this.n, q3dVar.a(), q3dVar.c, b(q3dVar));
+        a(canvas, q3dVar);
     }
 }

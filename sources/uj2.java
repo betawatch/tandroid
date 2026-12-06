@@ -1,90 +1,44 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class uj2 implements tpc {
+public final class uj2 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public int b;
-    public final /* synthetic */ View c;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ uj2(View view, byte b) {
+    public /* synthetic */ uj2(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.c = view;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    @Override // tpc
-    public final void a(int i) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                oy8 oy8Var = (oy8) this.c;
-                ProfileActivity profileActivity = oy8Var.n;
-                int k = profileActivity.o0.E0.k(i);
-                oy8Var.a(this.b != k);
-                this.b = k;
-                if (profileActivity.r0 != null) {
-                    if (!profileActivity.T0.y()) {
-                        oy8Var.c();
-                        break;
-                    } else {
-                        pl.f3(new vj8(oy8Var, (byte) 19), 500L);
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // tpc
-    public final void b(float f, int i, int i2) {
-        n25 n25Var;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        View view = this.c;
+        Object obj = this.b;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                if (i == ((wz8) view).getCurrentItem() && f == 0.0f && this.b == 1) {
-                    d();
-                    break;
-                }
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yj2 yj2Var = (yj2) obj2;
+                wj2 wj2Var = (wj2) obj;
+                yj2.b(floatValue, wj2Var);
+                yj2Var.a(floatValue, wj2Var, false);
+                yj2Var.invalidateSelf();
+                break;
+            case 1:
+                lbb lbbVar = (lbb) obj2;
+                lbbVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lbbVar.invalidate();
+                ((z1a) obj).invalidate();
                 break;
             default:
-                n25Var = ((e) ((oy8) view).n).glassEngine;
-                n25Var.g();
+                ((tqc) obj2).F((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
         }
-    }
-
-    @Override // tpc
-    public final void c(int i) {
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    d();
-                }
-                this.b = i;
-                break;
-        }
-    }
-
-    public final void d() {
-        wz8 wz8Var = (wz8) this.c;
-        if (wz8Var.x0 != null) {
-            int currentItem = wz8Var.getCurrentItem();
-            int k = wz8Var.x0.k(currentItem) + wz8Var.x0.j();
-            if (currentItem != k) {
-                wz8Var.x(k, false);
-            }
-        }
-    }
-
-    private final void e(int i) {
-    }
-
-    private final void f(int i) {
     }
 }

@@ -1,38 +1,93 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public enum pv8 {
-    d(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "MESSAGE"),
-    e(R.drawable.filled_profile_mute_24, R.drawable.outline_profile_mute_24, "NOTIFICATION_MUTE"),
-    f(R.drawable.filled_profile_unmute_24, R.drawable.outline_profile_unmute_24, "NOTIFICATION_UNMUTE"),
-    h(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "DISCUSS"),
-    n(R.drawable.gift, R.drawable.input_gift_s, "GIFT"),
-    r(R.drawable.action_share, R.drawable.msg_share, "SHARE"),
-    s(R.drawable.filled_profile_call_24, R.drawable.outline_profile_call_24, "CALL"),
-    w(R.drawable.filled_profile_video_24, R.drawable.outline_profile_video_24, "VIDEO"),
-    x(R.drawable.filled_profile_member_24, R.drawable.outline_profile_member_24, "JOIN"),
-    y(R.drawable.report, R.drawable.msg_report, "REPORT"),
-    E(R.drawable.leave, R.drawable.leave, "LEAVE"),
-    F(R.drawable.live_stream, R.drawable.live_stream, "VOICE_CHAT"),
-    G(R.drawable.live_stream, R.drawable.live_stream, "STREAM"),
-    H(R.drawable.filled_profile_story, R.drawable.outline_profile_story, "STORY"),
-    I(R.drawable.filled_profile_stop_24, R.drawable.outline_profile_stop_24, "STOP"),
-    J(R.drawable.filled_profile_photo, R.drawable.outline_profile_photo, "SET_PHOTO"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF16(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_USERNAME"),
-    K(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_INFO"),
-    L(R.drawable.filled_profile_settings, R.drawable.outline_profile_settings, "SETTINGS");
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class pv8 {
+    public final String a;
+    public final long b;
+    public final String c;
+    public final String d;
+    public final ArrayList e;
+    public final String f;
+    public final jjd g;
 
-    public final int a;
-    public final int b;
-    public final int c;
-
-    pv8(int i, int i2, String str) {
-        this.a = r2;
-        this.b = i;
-        this.c = i2;
+    public pv8(JSONObject jSONObject) {
+        this.a = jSONObject.optString("formattedPrice");
+        this.b = jSONObject.optLong("priceAmountMicros");
+        this.c = jSONObject.optString("priceCurrencyCode");
+        String optString = jSONObject.optString("offerIdToken");
+        jjd jjdVar = null;
+        this.d = true == optString.isEmpty() ? null : optString;
+        jSONObject.optString("offerId").getClass();
+        jSONObject.optString("purchaseOptionId").getClass();
+        jSONObject.optInt("offerType");
+        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
+        this.e = new ArrayList();
+        if (optJSONArray != null) {
+            for (int i = 0; i < optJSONArray.length(); i++) {
+                this.e.add(optJSONArray.getString(i));
+            }
+        }
+        if (jSONObject.has("fullPriceMicros")) {
+            jSONObject.optLong("fullPriceMicros");
+        }
+        JSONObject optJSONObject = jSONObject.optJSONObject("discountDisplayInfo");
+        if (optJSONObject != null) {
+            if (optJSONObject.has("percentageDiscount")) {
+                optJSONObject.optInt("percentageDiscount");
+            }
+            JSONObject optJSONObject2 = optJSONObject.optJSONObject("discountAmount");
+            if (optJSONObject2 != null) {
+                optJSONObject2.optString("formattedDiscountAmount");
+                optJSONObject2.optLong("discountAmountMicros");
+                optJSONObject2.optString("discountAmountCurrencyCode");
+            }
+        }
+        JSONObject optJSONObject3 = jSONObject.optJSONObject("validTimeWindow");
+        if (optJSONObject3 != null) {
+            if (optJSONObject3.has("startTimeMillis")) {
+                optJSONObject3.optLong("startTimeMillis");
+            }
+            if (optJSONObject3.has("endTimeMillis")) {
+                optJSONObject3.optLong("endTimeMillis");
+            }
+        }
+        JSONObject optJSONObject4 = jSONObject.optJSONObject("limitedQuantityInfo");
+        if (optJSONObject4 != null) {
+            optJSONObject4.getInt("maximumQuantity");
+            optJSONObject4.getInt("remainingQuantity");
+        }
+        this.f = jSONObject.optString("serializedDocid");
+        JSONObject optJSONObject5 = jSONObject.optJSONObject("preorderDetails");
+        if (optJSONObject5 != null) {
+            optJSONObject5.getLong("preorderReleaseTimeMillis");
+            optJSONObject5.getLong("preorderPresaleEndTimeMillis");
+        }
+        JSONObject optJSONObject6 = jSONObject.optJSONObject("rentalDetails");
+        if (optJSONObject6 != null) {
+            optJSONObject6.getString("rentalPeriod");
+            optJSONObject6.optString("rentalExpirationPeriod").getClass();
+        }
+        JSONObject optJSONObject7 = jSONObject.optJSONObject("autoPayDetails");
+        if (optJSONObject7 != null) {
+            jjdVar = new jjd();
+            optJSONObject7.getString(TeXSymbolParser.TYPE_ATTR);
+        }
+        this.g = jjdVar;
+        JSONArray optJSONArray2 = jSONObject.optJSONArray("pricingPhases");
+        if (optJSONArray2 != null) {
+            ArrayList arrayList = new ArrayList();
+            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
+                JSONObject optJSONObject8 = optJSONArray2.optJSONObject(i2);
+                if (optJSONObject8 != null) {
+                    arrayList.add(new qv8(optJSONObject8));
+                }
+            }
+        }
     }
 }

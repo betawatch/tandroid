@@ -1,74 +1,140 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class ji9 extends li9 implements i83 {
-    public final b6a f;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class ji9 extends FrameLayout {
+    public final zm a;
+    public float b;
+    private final Path c;
+    public Boolean d;
+    public final /* synthetic */ oi9 e;
 
-    public ji9(mr4 mr4Var, rs5 rs5Var, b6a b6aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        super(mr4Var, rs5Var, b6aVar, arrayList, arrayList2, arrayList3);
-        this.f = b6aVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ji9(oi9 oi9Var, Context context) {
+        super(context);
+        this.e = oi9Var;
+        this.a = new zm(250L, this, n63.h);
+        this.c = new Path();
     }
 
-    @Override // i83
-    public final long C(long j, long j2) {
-        return this.f.g(j, j2);
-    }
-
-    @Override // i83
-    public final boolean N() {
-        return this.f.j();
-    }
-
-    @Override // i83
-    public final long S() {
-        return this.f.d;
-    }
-
-    @Override // i83
-    public final long W(long j) {
-        return this.f.e(j);
-    }
-
-    @Override // i83
-    public final long Y(long j, long j2) {
-        return this.f.c(j, j2);
-    }
-
-    @Override // i83
-    public final long f(long j) {
-        return this.f.h(j);
-    }
-
-    @Override // i83
-    public final long k(long j, long j2) {
-        return this.f.f(j, j2);
-    }
-
-    @Override // i83
-    public final long l(long j, long j2) {
-        return this.f.d(j, j2);
-    }
-
-    @Override // i83
-    public final long u(long j, long j2) {
-        b6a b6aVar = this.f;
-        if (b6aVar.f != null) {
-            return -9223372036854775807L;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        hhc hhcVar;
+        View[] viewArr;
+        yfc G;
+        oi9 oi9Var = this.e;
+        View[] viewPages = oi9Var.h1.getViewPages();
+        float f = 0.0f;
+        this.b = 0.0f;
+        int length = viewPages.length;
+        int i = 0;
+        while (i < length) {
+            View view = viewPages[i];
+            if (view == null) {
+                viewArr = viewPages;
+            } else {
+                ni9 ni9Var = (ni9) view;
+                FrameLayout frameLayout = ni9Var.e;
+                mhc mhcVar = ni9Var.f;
+                float i2 = Utilities.i(1.0f - Math.abs(ni9Var.getTranslationX() / ni9Var.getMeasuredWidth()), 1.0f, f);
+                float f2 = this.b;
+                float paddingTop = frameLayout.getPaddingTop();
+                int i3 = 0;
+                while (true) {
+                    int childCount = mhcVar.getChildCount();
+                    hhcVar = mhcVar.h3;
+                    if (i3 >= childCount) {
+                        break;
+                    }
+                    View childAt = mhcVar.getChildAt(i3);
+                    mhcVar.g3.getClass();
+                    int G2 = pe9.G(childAt);
+                    View[] viewArr2 = viewPages;
+                    if (G2 >= 0 && G2 < hhcVar.E.size() && (G = hhcVar.G(G2)) != null && G.a == 28) {
+                        paddingTop = childAt.getY() + frameLayout.getPaddingTop();
+                    }
+                    i3++;
+                    viewPages = viewArr2;
+                }
+                viewArr = viewPages;
+                this.b = (paddingTop * i2) + f2;
+                if (ni9Var.getVisibility() == 0) {
+                    mp0 mp0Var = ni9Var.h;
+                    float f3 = -mp0Var.getHeight();
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 >= mhcVar.getChildCount()) {
+                            break;
+                        }
+                        View childAt2 = mhcVar.getChildAt(i4);
+                        mhcVar.g3.getClass();
+                        if (hhcVar.G(pe9.G(childAt2)).a == 28) {
+                            f3 = childAt2.getY() + frameLayout.getPaddingTop();
+                            break;
+                        }
+                        i4++;
+                    }
+                    mp0Var.setTranslationY(Math.max(ul.m, f3));
+                }
+            }
+            i++;
+            viewPages = viewArr;
+            f = 0.0f;
         }
-        long c = b6aVar.c(j, j2) + b6aVar.d(j, j2);
-        return (b6aVar.f(c, j) + b6aVar.h(c)) - b6aVar.i;
+        float e = this.a.e(false, this.b <= ((float) ul.m) ? 1.0f : 0.0f);
+        float f4 = ul.m;
+        float f5 = f4 * e;
+        float max = Math.max(f4, this.b) - (ul.m * e);
+        this.b = max;
+        RectF rectF = ul.P;
+        rectF.set(oi9Var.s0, max, getWidth() - oi9Var.s0, ul.M(8.0f) + getHeight());
+        float W1 = ul.W1(e, ul.M(14.0f), 0);
+        canvas.drawRoundRect(rectF, W1, W1, oi9Var.i1);
+        canvas.save();
+        this.c.rewind();
+        this.c.addRoundRect(rectF, W1, W1, Path.Direction.CW);
+        canvas.clipPath(this.c);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+        boolean z = f5 > ((float) ul.m) / 2.0f;
+        Boolean bool = this.d;
+        if (bool == null || bool.booleanValue() != z) {
+            boolean z2 = ul.B(svb.w0(svb.h5, oi9Var.H0)) > 0.721f;
+            boolean z3 = ul.B(svb.v(svb.w0(svb.s8, oi9Var.H0), 855638016)) > 0.721f;
+            this.d = Boolean.valueOf(z);
+            if (!z) {
+                z2 = z3;
+            }
+            ul.p3(oi9Var.getWindow(), z2);
+        }
     }
 
-    @Override // i83
-    public final g99 v(long j) {
-        return this.f.i(this, j);
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.b) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        this.e.dismiss();
+        return true;
     }
 
-    @Override // li9
-    public final i83 b() {
-        return this;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
     }
 }

@@ -1,31 +1,32 @@
 // default package
 
-import android.os.CancellationSignal;
+import android.content.Context;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class d43 implements vu4 {
+public final class d43 implements u39 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final ad3 b;
 
-    public /* synthetic */ d43(Object obj, byte b) {
+    public /* synthetic */ d43(ad3 ad3Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = ad3Var;
     }
 
-    @Override // vu4
-    public final Object invoke(Object obj) {
+    @Override // u39
+    public final Object get() {
         byte b = this.a;
-        vgc vgcVar = vgc.a;
-        Object obj2 = this.b;
+        ad3 ad3Var = this.b;
         switch (b) {
             case 0:
-                ((CancellationSignal) obj2).cancel();
-                break;
+                return new f27((Context) ad3Var.b, new fje(), new lff((byte) 28), false, (byte) 26);
             default:
-                ((wb1) obj2).resumeWith(vgcVar);
-                break;
+                String packageName = ((Context) ad3Var.b).getPackageName();
+                if (packageName != null) {
+                    return packageName;
+                }
+                i8d.i("Cannot return null from a non-@Nullable @Provides method");
+                return null;
         }
-        return vgcVar;
     }
 }

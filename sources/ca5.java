@@ -1,110 +1,417 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
+import android.graphics.Rect;
 import android.view.View;
-import java.nio.charset.StandardCharsets;
-import java.util.Calendar;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.video.VideoAds;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ca5 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public abstract class ca5 extends ba5 {
+    public final ArrayList Q;
+    public boolean R;
 
-    public /* synthetic */ ca5(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object obj7, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-        this.f = obj5;
-        this.h = obj6;
-        this.n = obj7;
+    public ca5(boolean z) {
+        super(1000, z);
+        this.Q = new ArrayList(4);
+        this.R = true;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        Object obj = this.n;
-        Object obj2 = this.h;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.d;
-        Object obj6 = this.c;
-        Object obj7 = this.b;
-        switch (b) {
-            case 0:
-                nd5 nd5Var = (nd5) obj7;
-                pw7 pw7Var = (pw7) obj6;
-                xb5 xb5Var = (xb5) obj5;
-                yb5 yb5Var = (yb5) obj4;
-                TLRPC.Chat chat = (TLRPC.Chat) obj3;
-                k5 k5Var = (k5) obj2;
-                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                nd5Var.M2 = ofFloat;
-                ofFloat.setDuration(600L);
-                nd5Var.M2.addUpdateListener(new zb4(nd5Var, (byte) 12));
-                nd5Var.M2.addListener(new ac5(nd5Var));
-                nd5Var.M2.start();
-                boolean W = ne2.W(nd5Var.O2);
-                za5 za5Var = nd5Var.T2;
-                if (W) {
-                    za5Var.b(ag6.M0(2131743040, null), true);
-                } else {
-                    za5Var.b(ag6.M0(2131742899, null), true);
-                }
-                Calendar calendar = Calendar.getInstance();
-                boolean g = rj.g(null, null, 0L, 604800L, 3, pw7Var, xb5Var, yb5Var);
-                calendar.setTimeInMillis((pw7Var.getValue() * 86400000) + System.currentTimeMillis());
-                calendar.set(11, xb5Var.getValue());
-                calendar.set(12, yb5Var.getValue());
-                if (g) {
-                    calendar.set(13, 0);
-                }
-                nd5Var.Y3 = (int) (calendar.getTimeInMillis() / 1000);
-                nd5Var.E1(false);
-                TL_phone.createGroupCall creategroupcall = new TL_phone.createGroupCall();
-                creategroupcall.peer = kh7.l1(chat);
-                creategroupcall.random_id = Utilities.b.nextInt();
-                creategroupcall.schedule_date = nd5Var.Y3;
-                creategroupcall.flags |= 2;
-                ConnectionsManager.getInstance(k5Var.a).sendRequest(creategroupcall, new do0((Object) nd5Var, (Object) chat, (Object) inputPeer, (byte) 28), 2);
-                break;
-            case 1:
-                ((VideoAds) obj7).lambda$show$17((u31) obj6, (TLRPC.TL_sponsoredMessage) obj5, (Context) obj4, (hvb) obj3, (VideoAds.AdLayout) obj2, (ulc) obj, view);
-                break;
-            default:
-                b61 b61Var = (b61) obj7;
-                txc txcVar = (txc) obj6;
-                akc akcVar = (akc) obj5;
-                String[] strArr = (String[]) obj4;
-                boolean[] zArr = (boolean[]) obj3;
-                xp7[] xp7VarArr = (xp7[]) obj2;
-                hvb hvbVar = (hvb) obj;
-                if (!b61Var.R) {
-                    if (txcVar != null && txcVar.getText().toString().getBytes(StandardCharsets.UTF_8).length > 960) {
-                        pl.D3(txcVar);
-                        break;
-                    } else {
-                        b61Var.setLoading(true);
-                        akcVar.a(strArr[0], Boolean.valueOf(zArr[0]), new xr7((Object) b61Var, (Object) xp7VarArr, (Object) hvbVar, (byte) 15));
-                        break;
+    public boolean A1(View view) {
+        return false;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:100:0x01d6, code lost:
+    
+        r15 = r15 + r1;
+        pe9.N(r8, r1, r7, r15, r2);
+        r17 = r1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:101:0x01df, code lost:
+    
+        if (r24.f != (-1)) goto L101;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:102:0x01e1, code lost:
+    
+        r1 = r15;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:104:0x01eb, code lost:
+    
+        if (r13.a.j() != false) goto L106;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:106:0x01f3, code lost:
+    
+        if (r13.a.m() == false) goto L151;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:108:0x01f8, code lost:
+    
+        r25.d |= r8.hasFocusable();
+        r10 = r10 - 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:109:0x01f5, code lost:
+    
+        r25.c = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:111:0x01e3, code lost:
+    
+        r1 = r17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:112:0x01d4, code lost:
+    
+        r1 = r17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:115:0x01aa, code lost:
+    
+        r2 = r1 + r7;
+        r2 = r2 + r14;
+        r1 = r21.m;
+        r7 = r2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:116:0x0204, code lost:
+    
+        r1 = r24.b;
+        r5 = r25.a;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:117:0x0209, code lost:
+    
+        if (r2 != (-1)) goto L111;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:118:0x020b, code lost:
+    
+        r1 = r1 - r5;
+        r2 = r1 - r14;
+        r2 = r1;
+        r1 = r21.m;
+        r5 = r2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:119:0x021e, code lost:
+    
+        r7 = r1;
+        r1 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:120:0x0220, code lost:
+    
+        if (r1 >= r10) goto L134;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:121:0x0222, code lost:
+    
+        r8 = r21.L[r1];
+        r13 = (aa5) r8.getLayoutParams();
+        r15 = r21.q.c(r8);
+        r17 = r1;
+        r19 = r6;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:122:0x0239, code lost:
+    
+        if (r24.f != (-1)) goto L117;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:123:0x023b, code lost:
+    
+        r7 = r7 - r15;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:124:0x023c, code lost:
+    
+        r15 = r15 + r7;
+        pe9.N(r8, r7, r5, r15, r2);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:125:0x0243, code lost:
+    
+        if (r24.f != 1) goto L120;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:126:0x0245, code lost:
+    
+        r7 = r15;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:128:0x024c, code lost:
+    
+        if (r13.a.j() != false) goto L124;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:130:0x0254, code lost:
+    
+        if (r13.a.m() == false) goto L153;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:132:0x0259, code lost:
+    
+        r25.d |= r8.hasFocusable();
+        r1 = r17 + 1;
+        r6 = r19;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:133:0x0256, code lost:
+    
+        r25.c = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:136:0x0217, code lost:
+    
+        r2 = r1 + r5;
+        r5 = r2;
+        r2 = r2 + r14;
+        r1 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:138:0x019b, code lost:
+    
+        if (r2 == 1) goto L88;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:140:0x00d8, code lost:
+    
+        r25.b = r16;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:141:0x00dc, code lost:
+    
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:91:0x0195, code lost:
+    
+        if (r2 != (-1)) goto L108;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:92:0x019d, code lost:
+    
+        r1 = r24.b;
+        r7 = r25.a;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:93:0x01a1, code lost:
+    
+        if (r2 != r13) goto L91;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:94:0x01a3, code lost:
+    
+        r1 = r1 - r7;
+        r7 = r1 - r14;
+        r2 = r1;
+        r1 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:95:0x01b6, code lost:
+    
+        r10 = r10 - 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:96:0x01b8, code lost:
+    
+        if (r10 < 0) goto L133;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:97:0x01ba, code lost:
+    
+        r8 = r21.L[r10];
+        r13 = (aa5) r8.getLayoutParams();
+        r15 = r21.q.c(r8);
+        r17 = r1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:98:0x01cf, code lost:
+    
+        if (r24.f != 1) goto L97;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:99:0x01d1, code lost:
+    
+        r1 = r17 - r15;
+     */
+    @Override // ba5, l96
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void Y0(ij2 ij2Var, bf9 bf9Var, j96 j96Var, i96 i96Var) {
+        boolean z;
+        View[] viewArr;
+        int i;
+        int i2;
+        boolean z2;
+        View c;
+        int i3;
+        boolean z3;
+        ij2 ij2Var2 = ij2Var;
+        bf9 bf9Var2 = bf9Var;
+        int i4 = this.q.i();
+        int i5 = 0;
+        boolean z4 = true;
+        boolean z5 = j96Var.e == 1;
+        i96Var.a = 0;
+        int i6 = j96Var.d;
+        boolean z6 = this.v;
+        Rect rect = this.P;
+        ArrayList arrayList = this.Q;
+        int i7 = -1;
+        if (z6 && j96Var.f != -1 && z1(i6) && m(j96Var.d + 1) == null) {
+            boolean z1 = z1(j96Var.d + 1);
+            int i8 = j96Var.d;
+            if (z1) {
+                i3 = i8 + 3;
+                j96Var.d = i3;
+            } else {
+                i3 = i8 + 2;
+                j96Var.d = i3;
+            }
+            int i9 = i3;
+            while (i9 > i6) {
+                View c2 = j96Var.c(ij2Var2);
+                if (c2 != null) {
+                    arrayList.add(c2);
+                    if (i9 != i3) {
+                        c(c2, rect);
+                        v1(i4, c2, false);
+                        z3 = z4;
+                        int b = this.q.b(c2);
+                        j96Var.b -= b;
+                        j96Var.c += b;
+                        i9--;
+                        z4 = z3;
                     }
                 }
-                break;
+                z3 = z4;
+                i9--;
+                z4 = z3;
+            }
+            z = z4;
+            j96Var.d = i3;
+        } else {
+            z = true;
+        }
+        boolean z7 = z;
+        while (z7) {
+            int i10 = this.J;
+            boolean z8 = !arrayList.isEmpty();
+            int i11 = i5;
+            while (i11 < this.J && j96Var.b(bf9Var2) && i10 > 0) {
+                int i12 = j96Var.d;
+                i10 -= u1(i12, ij2Var2, bf9Var2);
+                if (i10 < 0) {
+                    break;
+                }
+                if (arrayList.isEmpty()) {
+                    c = j96Var.c(ij2Var2);
+                } else {
+                    c = (View) arrayList.get(i5);
+                    arrayList.remove(i5);
+                    j96Var.d--;
+                }
+                if (c == null) {
+                    break;
+                }
+                this.L[i11] = c;
+                i11++;
+                if (j96Var.f == i7 && i10 <= 0 && z1(i12)) {
+                    z8 = z;
+                }
+                i5 = 0;
+            }
+            o1(i11, ij2Var2, bf9Var2, z5);
+            float f = 0.0f;
+            int i13 = 0;
+            for (int i14 = 0; i14 < i11; i14++) {
+                View view = this.L[i14];
+                if (j96Var.k == null) {
+                    if (z5) {
+                        a(-1, view, false);
+                    } else {
+                        a(0, view, false);
+                    }
+                    z2 = false;
+                } else if (z5) {
+                    a(-1, view, true);
+                    z2 = false;
+                } else {
+                    z2 = false;
+                    a(0, view, true);
+                }
+                c(view, rect);
+                v1(i4, view, z2);
+                int b2 = this.q.b(view);
+                if (b2 > i13) {
+                    i13 = b2;
+                }
+                float c3 = (this.q.c(view) * 1.0f) / ((aa5) view.getLayoutParams()).f;
+                if (c3 > f) {
+                    f = c3;
+                }
+            }
+            int i15 = 0;
+            while (true) {
+                viewArr = this.L;
+                if (i15 >= i11) {
+                    break;
+                }
+                View view2 = viewArr[i15];
+                if (this.q.b(view2) != i13) {
+                    aa5 aa5Var = (aa5) view2.getLayoutParams();
+                    Rect rect2 = aa5Var.b;
+                    i = i15;
+                    i2 = i4;
+                    w1(pe9.s(false, this.K[aa5Var.f], TLObject.FLAG_30, rect2.left + rect2.right + ((ViewGroup.MarginLayoutParams) aa5Var).leftMargin + ((ViewGroup.MarginLayoutParams) aa5Var).rightMargin, ((ViewGroup.MarginLayoutParams) aa5Var).width), View.MeasureSpec.makeMeasureSpec(i13 - (((rect2.top + rect2.bottom) + ((ViewGroup.MarginLayoutParams) aa5Var).topMargin) + ((ViewGroup.MarginLayoutParams) aa5Var).bottomMargin), TLObject.FLAG_30), view2, true);
+                } else {
+                    i = i15;
+                    i2 = i4;
+                }
+                i15 = i + 1;
+                i4 = i2;
+            }
+            int i16 = i4;
+            boolean A1 = A1(viewArr[0]);
+            int i17 = j96Var.f;
+            int i18 = A1 ? -1 : -1;
+            i96Var.a += i13;
+            Arrays.fill(this.L, (Object) null);
+            bf9Var2 = bf9Var;
+            z = true;
+            z7 = z8;
+            i4 = i16;
+            z5 = z5;
+            i5 = 0;
+            i7 = -1;
+            ij2Var2 = ij2Var;
         }
     }
+
+    @Override // l96
+    public final void d1(ij2 ij2Var, int i, int i2) {
+        if (i >= 0) {
+            int r = r();
+            if (!this.v) {
+                for (int i3 = 0; i3 < r; i3++) {
+                    View q = q(i3);
+                    if (q.getBottom() + ((ViewGroup.MarginLayoutParams) ((qe9) q.getLayoutParams())).bottomMargin <= i) {
+                        if (q.getHeight() + q.getTop() <= i) {
+                        }
+                    }
+                    c1(ij2Var, 0, i3);
+                    return;
+                }
+                return;
+            }
+            int i4 = r - 1;
+            for (int i5 = i4; i5 >= 0; i5--) {
+                View q2 = q(i5);
+                if (q2.getBottom() + ((ViewGroup.MarginLayoutParams) ((qe9) q2.getLayoutParams())).bottomMargin <= i) {
+                    if (q2.getHeight() + q2.getTop() <= i) {
+                    }
+                }
+                c1(ij2Var, i4, i5);
+                return;
+            }
+        }
+    }
+
+    @Override // l96, pe9
+    public final boolean e() {
+        return this.R;
+    }
+
+    @Override // ba5
+    public final int[] p1(int i, int i2, int[] iArr) {
+        if (iArr == null || iArr.length != i + 1 || iArr[iArr.length - 1] != i2) {
+            iArr = new int[i + 1];
+        }
+        iArr[0] = 0;
+        for (int i3 = 1; i3 <= i; i3++) {
+            iArr[i3] = (int) Math.ceil((i3 / i) * i2);
+        }
+        return iArr;
+    }
+
+    @Override // ba5
+    public final void v1(int i, View view, boolean z) {
+        aa5 aa5Var = (aa5) view.getLayoutParams();
+        Rect rect = aa5Var.b;
+        int i2 = rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) aa5Var).topMargin + ((ViewGroup.MarginLayoutParams) aa5Var).bottomMargin;
+        w1(pe9.s(false, this.K[aa5Var.f], i, rect.left + rect.right + ((ViewGroup.MarginLayoutParams) aa5Var).leftMargin + ((ViewGroup.MarginLayoutParams) aa5Var).rightMargin, ((ViewGroup.MarginLayoutParams) aa5Var).width), pe9.s(true, this.q.k(), this.l, i2, ((ViewGroup.MarginLayoutParams) aa5Var).height), view, z);
+    }
+
+    public abstract boolean z1(int i);
 }

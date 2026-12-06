@@ -1,133 +1,196 @@
 // default package
 
+import android.graphics.Bitmap;
+import android.os.Bundle;
+import android.os.Parcelable;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.SpannedString;
+import android.text.TextUtils;
+import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class p63 implements rlb {
-    public static final c61 c = new c61(new o41(3), dp7.b);
-    public final rs5 a;
-    public final long[] b;
+public final class p63 {
+    public static final String A;
+    public static final String B;
+    public static final String C;
+    public static final String D;
+    public static final String E;
+    public static final String F;
+    public static final String G;
+    public static final String H;
+    public static final String I;
+    public static final String J;
+    public static final String K;
+    public static final String L;
+    public static final String s;
+    public static final String t;
+    public static final String u;
+    public static final String v;
+    public static final String w;
+    public static final String x;
+    public static final String y;
+    public static final String z;
+    public final CharSequence a;
+    public final Layout.Alignment b;
+    public final Layout.Alignment c;
+    public final Bitmap d;
+    public final float e;
+    public final int f;
+    public final int g;
+    public final float h;
+    public final int i;
+    public final float j;
+    public final float k;
+    public final boolean l;
+    public final int m;
+    public final int n;
+    public final float o;
+    public final int p;
+    public final float q;
+    public final int r;
 
-    /* JADX WARN: Removed duplicated region for block: B:45:0x0104  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0110 A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public p63(yf9 yf9Var) {
-        long j;
-        int i = yf9Var.d;
-        long j2 = -9223372036854775807L;
-        int i2 = 0;
-        if (i == 1) {
-            ps5 listIterator = yf9Var.listIterator(0);
-            Object next = listIterator.next();
-            if (listIterator.hasNext()) {
-                StringBuilder sb = new StringBuilder("expected one element but was: <");
-                sb.append(next);
-                while (i2 < 4 && listIterator.hasNext()) {
-                    sb.append(", ");
-                    sb.append(listIterator.next());
-                    i2++;
+    static {
+        new p63("", null, null, null, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
+        String str = dkc.a;
+        s = "0";
+        t = "h";
+        u = "1";
+        v = "2";
+        w = "3";
+        x = "i";
+        y = "4";
+        z = "5";
+        A = "6";
+        B = "7";
+        C = "8";
+        D = "9";
+        E = "a";
+        F = "b";
+        G = "c";
+        H = "d";
+        I = "e";
+        J = "f";
+        K = "g";
+        L = "j";
+    }
+
+    public p63(CharSequence charSequence, Layout.Alignment alignment, Layout.Alignment alignment2, Bitmap bitmap, float f, int i, int i2, float f2, int i3, int i4, float f3, float f4, float f5, boolean z2, int i5, int i6, float f6, int i7) {
+        if (charSequence == null) {
+            bitmap.getClass();
+        } else {
+            u4f.f(bitmap == null);
+        }
+        if (charSequence instanceof Spanned) {
+            this.a = SpannedString.valueOf(charSequence);
+        } else if (charSequence != null) {
+            this.a = charSequence.toString();
+        } else {
+            this.a = null;
+        }
+        this.b = alignment;
+        this.c = alignment2;
+        this.d = bitmap;
+        this.e = f;
+        this.f = i;
+        this.g = i2;
+        this.h = f2;
+        this.i = i3;
+        this.j = f4;
+        this.k = f5;
+        this.l = z2;
+        this.m = i5;
+        this.n = i4;
+        this.o = f3;
+        this.p = i6;
+        this.q = f6;
+        this.r = i7;
+    }
+
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        CharSequence charSequence = this.a;
+        if (charSequence != null) {
+            bundle.putCharSequence(s, charSequence);
+            if (charSequence instanceof Spanned) {
+                Spanned spanned = (Spanned) charSequence;
+                String str = r73.a;
+                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+                for (yy9 yy9Var : (yy9[]) spanned.getSpans(0, spanned.length(), yy9.class)) {
+                    yy9Var.getClass();
+                    Bundle bundle2 = new Bundle();
+                    bundle2.putString(yy9.c, yy9Var.a);
+                    bundle2.putInt(yy9.d, yy9Var.b);
+                    arrayList.add(r73.a(spanned, yy9Var, 1, bundle2));
                 }
-                if (listIterator.hasNext()) {
-                    sb.append(", ...");
+                for (ysb ysbVar : (ysb[]) spanned.getSpans(0, spanned.length(), ysb.class)) {
+                    ysbVar.getClass();
+                    Bundle bundle3 = new Bundle();
+                    bundle3.putInt(ysb.d, ysbVar.a);
+                    bundle3.putInt(ysb.e, ysbVar.b);
+                    bundle3.putInt(ysb.f, ysbVar.c);
+                    arrayList.add(r73.a(spanned, ysbVar, 2, bundle3));
                 }
-                sb.append('>');
-                throw new IllegalArgumentException(sb.toString());
-            }
-            o63 o63Var = (o63) next;
-            long j3 = o63Var.b;
-            long j4 = o63Var.c;
-            long j5 = j3 == -9223372036854775807L ? 0L : j3;
-            rs5 rs5Var = o63Var.a;
-            if (j4 == -9223372036854775807L) {
-                this.a = rs5.u(rs5Var);
-                this.b = new long[]{j5};
-                return;
-            } else {
-                ps5 ps5Var = rs5.b;
-                this.a = rs5.v(rs5Var, yf9.e);
-                this.b = new long[]{j5, j4 + j5};
-                return;
-            }
-        }
-        long[] jArr = new long[i << 1];
-        this.b = jArr;
-        Arrays.fill(jArr, Long.MAX_VALUE);
-        ArrayList arrayList = new ArrayList();
-        yf9 w = rs5.w(c, yf9Var);
-        int i3 = 0;
-        while (i2 < w.d) {
-            o63 o63Var2 = (o63) w.get(i2);
-            long j6 = o63Var2.b;
-            long j7 = o63Var2.c;
-            rs5 rs5Var2 = o63Var2.a;
-            j6 = j6 == j2 ? 0L : j6;
-            long j8 = j6 + j7;
-            if (i3 != 0) {
-                int i4 = i3 - 1;
-                long j9 = this.b[i4];
-                if (j9 >= j6) {
-                    if (j9 == j6 && ((rs5) arrayList.get(i4)).isEmpty()) {
-                        arrayList.set(i4, rs5Var2);
-                        j = j2;
-                    } else {
-                        j = j2;
-                        qnd.f("CuesWithTimingSubtitle", "Truncating unsupported overlapping cues.");
-                        this.b[i4] = j6;
-                        arrayList.set(i4, rs5Var2);
-                    }
-                    if (j7 == j) {
-                        this.b[i3] = j8;
-                        arrayList.add(yf9.e);
-                        i3++;
-                    }
-                    i2++;
-                    j2 = j;
+                for (jm5 jm5Var : (jm5[]) spanned.getSpans(0, spanned.length(), jm5.class)) {
+                    arrayList.add(r73.a(spanned, jm5Var, 3, null));
+                }
+                for (awc awcVar : (awc[]) spanned.getSpans(0, spanned.length(), awc.class)) {
+                    awcVar.getClass();
+                    Bundle bundle4 = new Bundle();
+                    bundle4.putString(awc.b, awcVar.a);
+                    arrayList.add(r73.a(spanned, awcVar, 4, bundle4));
+                }
+                if (!arrayList.isEmpty()) {
+                    bundle.putParcelableArrayList(t, arrayList);
                 }
             }
-            j = j2;
-            this.b[i3] = j6;
-            arrayList.add(rs5Var2);
-            i3++;
-            if (j7 == j) {
+        }
+        bundle.putSerializable(u, this.b);
+        bundle.putSerializable(v, this.c);
+        bundle.putFloat(y, this.e);
+        bundle.putInt(z, this.f);
+        bundle.putInt(A, this.g);
+        bundle.putFloat(B, this.h);
+        bundle.putInt(C, this.i);
+        bundle.putInt(D, this.n);
+        bundle.putFloat(E, this.o);
+        bundle.putFloat(F, this.j);
+        bundle.putFloat(G, this.k);
+        bundle.putBoolean(I, this.l);
+        bundle.putInt(H, this.m);
+        bundle.putInt(J, this.p);
+        bundle.putFloat(K, this.q);
+        bundle.putInt(L, this.r);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || p63.class != obj.getClass()) {
+            return false;
+        }
+        p63 p63Var = (p63) obj;
+        if (!TextUtils.equals(this.a, p63Var.a) || this.b != p63Var.b || this.c != p63Var.c) {
+            return false;
+        }
+        Bitmap bitmap = p63Var.d;
+        Bitmap bitmap2 = this.d;
+        if (bitmap2 == null) {
+            if (bitmap != null) {
+                return false;
             }
-            i2++;
-            j2 = j;
+        } else if (bitmap == null || !bitmap2.sameAs(bitmap)) {
+            return false;
         }
-        this.a = rs5.q(arrayList);
+        return this.e == p63Var.e && this.f == p63Var.f && this.g == p63Var.g && this.h == p63Var.h && this.i == p63Var.i && this.j == p63Var.j && this.k == p63Var.k && this.l == p63Var.l && this.m == p63Var.m && this.n == p63Var.n && this.o == p63Var.o && this.p == p63Var.p && this.q == p63Var.q && this.r == p63Var.r;
     }
 
-    @Override // rlb
-    public final int h(long j) {
-        int b = wjc.b(this.b, j, false);
-        if (b < this.a.size()) {
-            return b;
-        }
-        return -1;
-    }
-
-    @Override // rlb
-    public final long k(int i) {
-        q4f.f(i < this.a.size());
-        return this.b[i];
-    }
-
-    @Override // rlb
-    public final List p(long j) {
-        int f = wjc.f(this.b, j, false);
-        if (f != -1) {
-            return (rs5) this.a.get(f);
-        }
-        ps5 ps5Var = rs5.b;
-        return yf9.e;
-    }
-
-    @Override // rlb
-    public final int y() {
-        return this.a.size();
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c, this.d, Float.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.g), Float.valueOf(this.h), Integer.valueOf(this.i), Float.valueOf(this.j), Float.valueOf(this.k), Boolean.valueOf(this.l), Integer.valueOf(this.m), Integer.valueOf(this.n), Float.valueOf(this.o), Integer.valueOf(this.p), Float.valueOf(this.q), Integer.valueOf(this.r));
     }
 }

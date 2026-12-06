@@ -1,36 +1,86 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class a65 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yjc b;
-    public final /* synthetic */ Exception c;
+import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-    public /* synthetic */ a65(yjc yjcVar, Exception exc, byte b) {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class a65 implements fkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c b;
+
+    public /* synthetic */ a65(c cVar, byte b) {
         this.a = b;
-        this.b = yjcVar;
-        this.c = exc;
+        this.b = cVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // fkc
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        Exception exc = this.c;
-        yjc yjcVar = this.b;
+        c cVar = this.b;
         switch (b) {
             case 0:
-                yjcVar.a(null, exc.getMessage() != null ? exc.getMessage() : "NULL_ERROR");
+                TL_wallet.existingBalance existingbalance = (TL_wallet.existingBalance) obj;
+                cVar.E = -1;
+                if (existingbalance != null) {
+                    cVar.i = Boolean.valueOf(existingbalance.has_balance);
+                    cVar.j = existingbalance.url;
+                }
+                Boolean bool = cVar.i;
+                if (bool != null && bool.booleanValue() && !TextUtils.isEmpty(cVar.j)) {
+                    cVar.W();
+                    break;
+                }
                 break;
             case 1:
-                yjcVar.a(null, exc.getMessage() != null ? exc.getMessage() : "NULL_ERROR");
-                break;
-            case 2:
-                yjcVar.a(null, exc.getMessage());
+                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                cVar.C = -1;
+                if (walletState == null) {
+                    StringBuilder sb = new StringBuilder("requesting gasless info: ");
+                    sb.append(tL_error != null ? tL_error.text : "NULL_ERROR");
+                    c.m(sb.toString());
+                    break;
+                } else {
+                    long currentTimeMillis = System.currentTimeMillis();
+                    if (walletState instanceof TL_wallet.TL_walletState) {
+                        TL_wallet.WalletState walletState2 = cVar.e;
+                        if ((walletState2 instanceof TL_wallet.TL_walletState) && cVar.l) {
+                            TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) walletState2;
+                            TL_wallet.TL_walletState tL_walletState2 = (TL_wallet.TL_walletState) walletState;
+                            if (currentTimeMillis - cVar.k < 30000) {
+                                tL_walletState2.balance = tL_walletState.balance;
+                            } else {
+                                cVar.l = false;
+                            }
+                            cVar.e = walletState;
+                            cVar.Y();
+                            cVar.W();
+                            break;
+                        }
+                    }
+                    cVar.l = false;
+                    cVar.e = walletState;
+                    cVar.Y();
+                    cVar.W();
+                }
                 break;
             default:
-                yjcVar.a(null, exc.getMessage());
-                break;
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                cVar.D = -1;
+                if (updates != null) {
+                    Utilities.d.b(new zh4(cVar, updates, (byte) 16));
+                    break;
+                } else {
+                    StringBuilder sb2 = new StringBuilder("requesting gasless info: ");
+                    sb2.append(tL_error2 != null ? tL_error2.text : "NULL_ERROR");
+                    c.m(sb2.toString());
+                    break;
+                }
         }
     }
 }

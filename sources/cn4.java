@@ -1,40 +1,58 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class cn4 extends View {
-    public final /* synthetic */ byte a;
-    public final byte b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class cn4 {
+    public long a;
+    public long b;
+    public long c;
+    public long d;
+    public long e;
+    public long f;
+    public final boolean[] g = new boolean[15];
+    public int h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public cn4(Context context, int i, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = i;
-                super(context);
-                break;
-            default:
-                this.b = i;
-                break;
-        }
+    public final boolean a() {
+        return this.d > 15 && this.h == 0;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(this.b), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(this.b), TLObject.FLAG_30));
-                break;
+    public final void b(long j) {
+        long j2 = this.d;
+        if (j2 == 0) {
+            this.a = j;
+        } else if (j2 == 1) {
+            long j3 = j - this.a;
+            this.b = j3;
+            this.f = j3;
+            this.e = 1L;
+        } else {
+            long j4 = j - this.c;
+            int i = (int) (j2 % 15);
+            long abs = Math.abs(j4 - this.b);
+            boolean[] zArr = this.g;
+            if (abs <= 1000000) {
+                this.e++;
+                this.f += j4;
+                if (zArr[i]) {
+                    zArr[i] = false;
+                    this.h--;
+                }
+            } else if (!zArr[i]) {
+                zArr[i] = true;
+                this.h++;
+            }
         }
+        this.d++;
+        this.c = j;
+    }
+
+    public final void c() {
+        this.d = 0L;
+        this.e = 0L;
+        this.f = 0L;
+        this.h = 0;
+        Arrays.fill(this.g, false);
     }
 }

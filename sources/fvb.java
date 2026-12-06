@@ -1,27 +1,84 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.util.SparseIntArray;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public enum fvb {
-    h(lvb.rg, lvb.sg, lvb.tg, lvb.Gg, lvb.Hg, lvb.Ig),
-    n(lvb.ug, lvb.vg, lvb.wg, lvb.Jg, lvb.Kg, lvb.Lg),
-    r(lvb.xg, lvb.yg, lvb.zg, lvb.Mg, lvb.Ng, lvb.Og),
-    s(lvb.Ag, lvb.Bg, lvb.Cg, lvb.Pg, lvb.Qg, lvb.Rg),
-    w(lvb.Dg, lvb.Eg, lvb.Fg, lvb.Sg, lvb.Tg, lvb.Ug);
+public final class fvb extends j87 {
+    public final /* synthetic */ byte U;
+    public final /* synthetic */ Object V;
 
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ fvb(boolean z, SparseIntArray sparseIntArray, byte b) {
+        super(2, z, false, null);
+        this.U = b;
+        this.V = sparseIntArray;
+    }
 
-    fvb(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+    @Override // j87
+    public final int g(int i) {
+        byte b = this.U;
+        Object obj = this.V;
+        switch (b) {
+            case 0:
+                SparseIntArray sparseIntArray = (SparseIntArray) obj;
+                int indexOfKey = sparseIntArray.indexOfKey(i);
+                return indexOfKey > 0 ? sparseIntArray.valueAt(indexOfKey) : svb.fm[i];
+            case 1:
+                return ((SparseIntArray) obj).get(i);
+            default:
+                return super.g(i);
+        }
+    }
+
+    @Override // j87
+    public final int i(int i) {
+        byte b = this.U;
+        Object obj = this.V;
+        switch (b) {
+            case 0:
+                return ((SparseIntArray) obj).get(i);
+            case 1:
+                return ((SparseIntArray) obj).get(i);
+            default:
+                return super.i(i);
+        }
+    }
+
+    @Override // j87
+    public final void o(int i, int i2, int i3) {
+        switch (this.U) {
+            case 2:
+                if (!((jyb) this.V).f2) {
+                    super.o(i, i2, i3);
+                    break;
+                }
+                break;
+            default:
+                super.o(i, i2, i3);
+                break;
+        }
+    }
+
+    @Override // j87
+    public final void p(int i, int i2, int i3, int i4, int i5, int i6, boolean z, boolean z2) {
+        switch (this.U) {
+            case 2:
+                if (!((jyb) this.V).f2) {
+                    super.p(i, i2, i3, i4, i5, i6, z, z2);
+                    break;
+                }
+                break;
+            default:
+                super.p(i, i2, i3, i4, i5, i6, z, z2);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fvb(jyb jybVar, int i, boolean z) {
+        super(i, true, z, null);
+        this.U = (byte) 2;
+        this.V = jybVar;
     }
 }

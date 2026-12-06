@@ -1,38 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class qmf extends rrf {
-    private static final qmf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
+public abstract class qmf {
+    public static final String[] a = {"text1", "text2", "icon", "intent_action", "intent_data", "intent_data_id", "intent_extra_data", "suggest_large_icon", "intent_activity", "thing_proto"};
+    public static final HashMap b = new HashMap(10);
 
     static {
-        qmf qmfVar = new qmf();
-        zzb = qmfVar;
-        rrf.e(qmf.class, qmfVar);
-    }
-
-    @Override // rrf
-    public final Object h(int i, rrf rrfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+        int i = 0;
+        while (true) {
+            String[] strArr = a;
+            if (i >= 10) {
+                return;
+            }
+            b.put(strArr[i], Integer.valueOf(i));
+            i++;
         }
-        if (i2 == 2) {
-            tj5 tj5Var = tj5.w;
-            return new otf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", tj5Var, "zzf", tj5Var});
-        }
-        if (i2 == 3) {
-            return new qmf();
-        }
-        if (i2 == 4) {
-            return new slf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

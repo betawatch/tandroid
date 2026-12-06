@@ -1,23 +1,17 @@
 // default package
 
-import android.app.Dialog;
-import android.content.DialogInterface;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public interface oh3 {
+    void k(sh3 sh3Var);
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class oh3 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ rh3 a;
+    boolean l();
 
-    public oh3(rh3 rh3Var) {
-        this.a = rh3Var;
-    }
+    void o(sh3 sh3Var);
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        rh3 rh3Var = this.a;
-        Dialog dialog = rh3Var.w0;
-        if (dialog != null) {
-            rh3Var.onCancel(dialog);
-        }
-    }
+    void s();
+
+    void v(sh3 sh3Var);
+
+    void w(sh3 sh3Var);
 }

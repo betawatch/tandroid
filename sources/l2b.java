@@ -1,62 +1,103 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class l2b extends l99 {
-    public static final String d;
-    public static final String e;
-    public final int b;
-    public final float c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class l2b extends View implements kvb {
+    public final ImageReceiver a;
+    public final ImageReceiver b;
+    private final Path c;
+    public final Paint d;
 
-    static {
-        String str = wjc.a;
-        d = "1";
-        e = "2";
+    public l2b(Context context, TLObject tLObject, TLObject tLObject2) {
+        super(context);
+        Path path = new Path();
+        this.c = path;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        pwb pwbVar = qwb.a;
+        uc0 uc0Var = new uc0((nvb) null);
+        uc0Var.k(tLObject);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.a = imageReceiver;
+        imageReceiver.q0(ul.M(30.0f));
+        imageReceiver.U(tLObject, uc0Var, null);
+        uc0 uc0Var2 = new uc0((nvb) null);
+        uc0Var2.k(tLObject2);
+        ImageReceiver imageReceiver2 = new ImageReceiver(this);
+        this.b = imageReceiver2;
+        imageReceiver2.q0(ul.M(30.0f));
+        imageReceiver2.U(tLObject2, uc0Var2, null);
+        paint.setColor(svb.x0(null, svb.E6, false));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(ul.M(2.0f));
+        path.rewind();
+        path.moveTo(0.0f, -ul.M(8.0f));
+        path.lineTo(ul.M(6.166f), 0.0f);
+        path.lineTo(0.0f, ul.M(8.0f));
     }
 
-    public l2b(int i, float f) {
-        boolean z = false;
-        q4f.e("maxStars must be a positive integer", i > 0);
-        if (f >= 0.0f && f <= i) {
-            z = true;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.I();
+        this.b.I();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.K();
+        this.b.K();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int width = (getWidth() / 2) - (ul.M(156.0f) / 2);
+        float height = (getHeight() / 2) - ul.M(30.0f);
+        float M = ul.M(60.0f);
+        float M2 = ul.M(60.0f);
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(width, height, M, M2);
+        imageReceiver.h(canvas, null);
+        canvas.save();
+        canvas.translate((getWidth() / 2.0f) - (ul.M(6.166f) / 2.0f), getHeight() / 2.0f);
+        canvas.drawPath(this.c, this.d);
+        canvas.restore();
+        float M3 = ul.M(96.0f) + width;
+        float M4 = ul.M(60.0f);
+        float M5 = ul.M(60.0f);
+        ImageReceiver imageReceiver2 = this.b;
+        imageReceiver2.i0(M3, height, M4, M5);
+        imageReceiver2.h(canvas, null);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ul.M(100.0f), TLObject.FLAG_30));
+    }
+
+    @Override // kvb
+    public final void updateColors() {
+        try {
+            this.d.setColor(svb.x0(null, svb.E6, false));
+            invalidate();
+        } catch (Exception e) {
+            if4.g(e, true);
         }
-        q4f.e("starRating is out of range [0, maxStars]", z);
-        this.b = i;
-        this.c = f;
     }
 
-    @Override // l99
-    public final boolean b() {
-        return this.c != -1.0f;
-    }
-
-    @Override // l99
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(l99.a, 2);
-        bundle.putInt(d, this.b);
-        bundle.putFloat(e, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof l2b)) {
-            return false;
-        }
-        l2b l2bVar = (l2b) obj;
-        return this.b == l2bVar.b && this.c == l2bVar.c;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.b), Float.valueOf(this.c));
-    }
-
-    public l2b(int i) {
-        q4f.e("maxStars must be a positive integer", i > 0);
-        this.b = i;
-        this.c = -1.0f;
+    @Override // kvb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

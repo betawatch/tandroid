@@ -1,60 +1,49 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.RemoteException;
-import com.google.android.gms.maps.model.LatLng;
+import android.location.Location;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class p45 {
-    public final np6 a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class p45 implements OnCompleteListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pv2 b;
 
-    public p45(np6 np6Var) {
-        this.a = np6Var;
+    public /* synthetic */ p45(pv2 pv2Var, byte b) {
+        this.a = b;
+        this.b = pv2Var;
     }
 
-    public final do5 a() {
-        np6 np6Var = this.a;
-        np6Var.getClass();
-        try {
-            ouf oufVar = (ouf) np6Var.a;
-            Parcel Q = oufVar.Q(oufVar.R(), 4);
-            Parcelable.Creator<LatLng> creator = LatLng.CREATOR;
-            int i = rtd.a;
-            LatLng createFromParcel = Q.readInt() == 0 ? null : creator.createFromParcel(Q);
-            Q.recycle();
-            return new do5(createFromParcel.a, createFromParcel.b);
-        } catch (RemoteException e) {
-            b8d.j(e);
-            return null;
-        }
-    }
-
-    public final void b(do5 do5Var) {
-        LatLng latLng = new LatLng(do5Var.a, do5Var.b);
-        np6 np6Var = this.a;
-        np6Var.getClass();
-        try {
-            ouf oufVar = (ouf) np6Var.a;
-            Parcel R = oufVar.R();
-            rtd.b(R, latLng);
-            oufVar.V(R, 3);
-        } catch (RemoteException e) {
-            b8d.j(e);
-        }
-    }
-
-    public final void c(float f) {
-        np6 np6Var = this.a;
-        np6Var.getClass();
-        try {
-            ouf oufVar = (ouf) np6Var.a;
-            Parcel R = oufVar.R();
-            R.writeFloat(f);
-            oufVar.V(R, 22);
-        } catch (RemoteException e) {
-            b8d.j(e);
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final void onComplete(Task task) {
+        byte b = this.a;
+        pv2 pv2Var = this.b;
+        switch (b) {
+            case 0:
+                if (task.getException() == null) {
+                    pv2Var.accept((Location) task.getResult());
+                    break;
+                }
+                break;
+            default:
+                try {
+                    task.getResult(to.class);
+                    pv2Var.accept(0);
+                    break;
+                } catch (to e) {
+                    int statusCode = e.getStatusCode();
+                    if (statusCode == 6) {
+                        pv2Var.accept(1);
+                        return;
+                    } else {
+                        if (statusCode == 8502) {
+                            pv2Var.accept(2);
+                            return;
+                        }
+                        return;
+                    }
+                }
         }
     }
 }

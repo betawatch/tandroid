@@ -1,200 +1,66 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class afe extends q4e {
-    private static final Map zzb = new ConcurrentHashMap();
-    protected fre zzc;
-    private int zzd;
+public final class afe extends p0f {
+    private static final afe zzi;
+    private static volatile f9f zzj;
+    private int zzc;
+    private hee zzd;
+    private vee zze;
+    private ree zzf;
+    private int zzg;
+    private boolean zzh;
 
-    public afe() {
-        this.zza = 0;
-        this.zzd = -1;
-        this.zzc = fre.f;
+    static {
+        afe afeVar = new afe();
+        zzi = afeVar;
+        p0f.g(afe.class, afeVar);
     }
 
-    public static final boolean c(afe afeVar, boolean z) {
-        byte byteValue = ((Byte) afeVar.d(1)).byteValue();
-        if (byteValue == 1) {
-            return true;
-        }
-        if (byteValue == 0) {
-            return false;
-        }
-        boolean d = fne.c.a(afeVar.getClass()).d(afeVar);
-        if (z) {
-            afeVar.d(2);
-        }
-        return d;
+    public static zee k() {
+        return (zee) ((l0f) zzi.d(5));
     }
 
-    public static afe h(Class cls) {
-        Map map = zzb;
-        afe afeVar = (afe) map.get(cls);
-        if (afeVar == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                afeVar = (afe) map.get(cls);
-            } catch (ClassNotFoundException e) {
-                zt3.f("Class initialization cannot fail.", e);
+    /* JADX WARN: Type inference failed for: r2v12, types: [f9f, java.lang.Object] */
+    @Override // p0f
+    public final Object d(int i) {
+        f9f f9fVar;
+        switch (ofe.a[i - 1]) {
+            case 1:
+                return new afe();
+            case 2:
+                return new zee(zzi);
+            case 3:
+                return new u9f(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003ဉ\u0002\u0004င\u0003\u0005ဇ\u0004", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh"});
+            case 4:
+                return zzi;
+            case 5:
+                f9f f9fVar2 = zzj;
+                if (f9fVar2 != null) {
+                    return f9fVar2;
+                }
+                synchronized (afe.class) {
+                    f9f f9fVar3 = zzj;
+                    f9fVar = f9fVar3;
+                    if (f9fVar3 == null) {
+                        ?? k0fVar = new k0f();
+                        zzj = k0fVar;
+                        f9fVar = k0fVar;
+                    }
+                }
+                return f9fVar;
+            case 6:
+                return (byte) 1;
+            default:
+                i8d.b();
+            case 7:
                 return null;
-            }
-        }
-        if (afeVar != null) {
-            return afeVar;
-        }
-        try {
-            afe afeVar2 = (afe) ((afe) kse.a.allocateInstance(cls)).d(6);
-            if (afeVar2 != null) {
-                map.put(cls, afeVar2);
-                return afeVar2;
-            }
-            xob.b();
-            return null;
-        } catch (InstantiationException e2) {
-            rla.l(e2);
-            return null;
         }
     }
 
-    public static Object i(Method method, afe afeVar, Object... objArr) {
-        try {
-            return method.invoke(afeVar, objArr);
-        } catch (IllegalAccessException e) {
-            ucc.g("Couldn't use Java reflection to implement protocol message reflection.", e);
-            return null;
-        } catch (InvocationTargetException e2) {
-            Throwable cause = e2.getCause();
-            if (cause instanceof RuntimeException) {
-                throw ((RuntimeException) cause);
-            }
-            if (cause instanceof Error) {
-                throw ((Error) cause);
-            }
-            ucc.g("Unexpected exception thrown by generated accessor method.", cause);
-            return null;
-        }
-    }
-
-    public static void k(Class cls, afe afeVar) {
-        afeVar.j();
-        zzb.put(cls, afeVar);
-    }
-
-    @Override // q4e
-    public final int b(xne xneVar) {
-        if (m()) {
-            int e = xneVar.e(this);
-            if (e >= 0) {
-                return e;
-            }
-            xob.c(io9.j(e, "serialized size must be non-negative, was "));
-            return 0;
-        }
-        int i = this.zzd & ConnectionsManager.DEFAULT_DATACENTER_ID;
-        if (i != Integer.MAX_VALUE) {
-            return i;
-        }
-        int e2 = xneVar.e(this);
-        if (e2 >= 0) {
-            this.zzd = (this.zzd & TLObject.FLAG_31) | e2;
-            return e2;
-        }
-        xob.c(io9.j(e2, "serialized size must be non-negative, was "));
-        return 0;
-    }
-
-    public abstract Object d(int i);
-
-    public final int e() {
-        if (m()) {
-            int e = fne.c.a(getClass()).e(this);
-            if (e >= 0) {
-                return e;
-            }
-            xob.c(io9.j(e, "serialized size must be non-negative, was "));
-            return 0;
-        }
-        int i = this.zzd & ConnectionsManager.DEFAULT_DATACENTER_ID;
-        if (i != Integer.MAX_VALUE) {
-            return i;
-        }
-        int e2 = fne.c.a(getClass()).e(this);
-        if (e2 >= 0) {
-            this.zzd = (this.zzd & TLObject.FLAG_31) | e2;
-            return e2;
-        }
-        xob.c(io9.j(e2, "serialized size must be non-negative, was "));
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        return fne.c.a(getClass()).b(this, (afe) obj);
-    }
-
-    public final cde f() {
-        return (cde) d(5);
-    }
-
-    public final cde g() {
-        cde cdeVar = (cde) d(5);
-        if (!cdeVar.a.equals(this)) {
-            if (!cdeVar.b.m()) {
-                afe afeVar = (afe) cdeVar.a.d(4);
-                fne.c.a(afeVar.getClass()).zzg(afeVar, cdeVar.b);
-                cdeVar.b = afeVar;
-            }
-            afe afeVar2 = cdeVar.b;
-            fne.c.a(afeVar2.getClass()).zzg(afeVar2, this);
-        }
-        return cdeVar;
-    }
-
-    public final int hashCode() {
-        if (m()) {
-            return fne.c.a(getClass()).c(this);
-        }
-        int i = this.zza;
-        if (i != 0) {
-            return i;
-        }
-        int c = fne.c.a(getClass()).c(this);
-        this.zza = c;
-        return c;
-    }
-
-    public final void j() {
-        this.zzd &= ConnectionsManager.DEFAULT_DATACENTER_ID;
-    }
-
-    public final void l() {
-        this.zzd = (this.zzd & TLObject.FLAG_31) | ConnectionsManager.DEFAULT_DATACENTER_ID;
-    }
-
-    public final boolean m() {
-        return (this.zzd & TLObject.FLAG_31) != 0;
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        char[] cArr = cme.a;
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        cme.c(this, sb, 0);
-        return sb.toString();
+    public final void j(ree reeVar) {
+        this.zzf = reeVar;
+        this.zzc |= 4;
     }
 }

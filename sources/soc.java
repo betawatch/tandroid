@@ -1,24 +1,17 @@
 // default package
 
 import android.view.View;
-import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public abstract class soc {
-    public static tad a(View view) {
-        WindowInsets rootWindowInsets = view.getRootWindowInsets();
-        if (rootWindowInsets == null) {
-            return null;
-        }
-        tad h = tad.h(null, rootWindowInsets);
-        qad qadVar = h.a;
-        qadVar.r(h);
-        qadVar.d(view.getRootView());
-        return h;
-    }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public interface soc {
+    int I();
 
-    public static void b(View view, int i, int i2) {
-        view.setScrollIndicators(i, i2);
-    }
+    View Q(int i);
+
+    int T(View view);
+
+    int r(View view);
+
+    int z();
 }

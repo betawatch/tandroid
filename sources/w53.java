@@ -1,144 +1,341 @@
 // default package
 
-import android.view.ViewTreeObserver;
-import org.telegram.ui.Components.Crop.CropAreaView;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.os.Build;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class w53 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ os6 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ a63 e;
+public final class w53 extends FrameLayout {
+    public final Paint a;
+    public final Paint b;
+    public final ImageView c;
+    public final ImageView d;
+    public final ImageView e;
+    public String f;
+    public final TextPaint h;
+    public float n;
+    public final RectF r;
+    public float s;
+    public v53 w;
 
-    public /* synthetic */ w53(a63 a63Var, os6 os6Var, int i, int i2, byte b) {
-        this.a = b;
-        this.e = a63Var;
-        this.b = os6Var;
-        this.c = i;
-        this.d = i2;
+    public w53(Context context) {
+        super(context);
+        this.r = new RectF(0.0f, 0.0f, 0.0f, 0.0f);
+        Paint paint = new Paint();
+        this.a = paint;
+        Paint.Style style = Paint.Style.FILL;
+        paint.setStyle(style);
+        paint.setColor(-1);
+        paint.setAlpha(yt7.d4);
+        final byte b = 1;
+        paint.setAntiAlias(true);
+        Paint paint2 = new Paint();
+        this.b = paint2;
+        paint2.setStyle(style);
+        paint2.setColor(-11420173);
+        paint2.setAlpha(yt7.d4);
+        paint2.setAntiAlias(true);
+        ImageView imageView = new ImageView(context);
+        this.e = imageView;
+        imageView.setImageResource(R.drawable.msg_photo_flip);
+        imageView.setBackgroundDrawable(svb.f0(1090519039, 1, -1));
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        final byte b2 = 0;
+        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: u53
+            public final /* synthetic */ w53 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                w53 w53Var = this.b;
+                switch (b3) {
+                    case 0:
+                        v53 v53Var = w53Var.w;
+                        if (v53Var != null) {
+                            w53Var.setMirrored(v53Var.a());
+                            break;
+                        }
+                        break;
+                    case 1:
+                        v53 v53Var2 = w53Var.w;
+                        if (v53Var2 != null) {
+                            v53Var2.b();
+                            break;
+                        }
+                        break;
+                    default:
+                        v53 v53Var3 = w53Var.w;
+                        if (v53Var3 != null) {
+                            w53Var.setRotated(v53Var3.d());
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+        imageView.setOnLongClickListener(new rt(this, (byte) 3));
+        imageView.setContentDescription(fg6.M0(2131754835, null));
+        addView(imageView, n0f.e(70, 64, 19));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        imageView2.setImageResource(R.drawable.msg_photo_cropfix);
+        imageView2.setBackgroundDrawable(svb.f0(1090519039, 1, -1));
+        imageView2.setScaleType(scaleType);
+        imageView2.setOnClickListener(new View.OnClickListener(this) { // from class: u53
+            public final /* synthetic */ w53 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                w53 w53Var = this.b;
+                switch (b3) {
+                    case 0:
+                        v53 v53Var = w53Var.w;
+                        if (v53Var != null) {
+                            w53Var.setMirrored(v53Var.a());
+                            break;
+                        }
+                        break;
+                    case 1:
+                        v53 v53Var2 = w53Var.w;
+                        if (v53Var2 != null) {
+                            v53Var2.b();
+                            break;
+                        }
+                        break;
+                    default:
+                        v53 v53Var3 = w53Var.w;
+                        if (v53Var3 != null) {
+                            w53Var.setRotated(v53Var3.d());
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+        imageView2.setVisibility(8);
+        imageView2.setContentDescription(fg6.M0(2131754918, null));
+        addView(imageView2, n0f.e(70, 64, 19));
+        ImageView imageView3 = new ImageView(context);
+        this.d = imageView3;
+        imageView3.setImageResource(R.drawable.msg_photo_rotate);
+        imageView3.setBackgroundDrawable(svb.f0(1090519039, 1, -1));
+        imageView3.setScaleType(scaleType);
+        final byte b3 = 2;
+        imageView3.setOnClickListener(new View.OnClickListener(this) { // from class: u53
+            public final /* synthetic */ w53 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b3;
+                w53 w53Var = this.b;
+                switch (b32) {
+                    case 0:
+                        v53 v53Var = w53Var.w;
+                        if (v53Var != null) {
+                            w53Var.setMirrored(v53Var.a());
+                            break;
+                        }
+                        break;
+                    case 1:
+                        v53 v53Var2 = w53Var.w;
+                        if (v53Var2 != null) {
+                            v53Var2.b();
+                            break;
+                        }
+                        break;
+                    default:
+                        v53 v53Var3 = w53Var.w;
+                        if (v53Var3 != null) {
+                            w53Var.setRotated(v53Var3.d());
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+        imageView3.setContentDescription(fg6.M0(2131754778, null));
+        addView(imageView3, n0f.e(70, 64, 21));
+        TextPaint textPaint = new TextPaint(1);
+        this.h = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(ul.M(14.0f));
+        setWillNotDraw(false);
+        b(0.0f);
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        byte b = this.a;
-        os6 os6Var = this.b;
-        a63 a63Var = this.e;
-        int i = this.d;
-        int i2 = this.c;
-        switch (b) {
-            case 0:
-                a63Var.l(false);
-                CropAreaView cropAreaView = a63Var.a;
-                if (os6Var != null) {
-                    float f5 = os6Var.v;
-                    if (f5 > 1.0E-4f) {
-                        cropAreaView.setLockedAspectRatio(f5);
-                        z53 z53Var = a63Var.N;
-                        if (z53Var != null) {
-                            z53Var.Z(true);
-                        }
-                    }
-                    a63Var.setFreeform(os6Var.u);
-                    float aspectRatio = cropAreaView.getAspectRatio();
-                    int i3 = os6Var.k;
-                    if (i3 == 90 || i3 == 270) {
-                        aspectRatio = 1.0f / aspectRatio;
-                        y53 y53Var = a63Var.M;
-                        f = y53Var.b;
-                        f2 = y53Var.a;
-                        i2 = i;
-                        i = i2;
-                    } else {
-                        y53 y53Var2 = a63Var.M;
-                        f = y53Var2.a;
-                        f2 = y53Var2.b;
-                    }
-                    if (!a63Var.y || cropAreaView.getLockAspectRatio() <= 0.0f) {
-                        cropAreaView.e(a63Var.getCurrentWidth(), a63Var.getCurrentHeight(), (((float) i3) + a63Var.M.g) % 180.0f != 0.0f, a63Var.y);
-                    } else {
-                        cropAreaView.setLockedAspectRatio(1.0f / cropAreaView.getLockAspectRatio());
-                        cropAreaView.setActualRect(cropAreaView.getLockAspectRatio());
-                    }
-                    a63Var.M.d(i3);
-                    cropAreaView.setActualRect((aspectRatio * os6Var.e) / os6Var.f);
-                    y53 y53Var3 = a63Var.M;
-                    y53Var3.j = os6Var.l;
-                    y53Var3.e(os6Var.d);
-                    y53 y53Var4 = a63Var.M;
-                    float f6 = os6Var.a * i;
-                    float f7 = y53Var4.f;
-                    y53Var4.g(f6 * f7, os6Var.b * i2 * f7);
-                    float max = Math.max(cropAreaView.getCropWidth() / f, cropAreaView.getCropHeight() / f2);
-                    y53 y53Var5 = a63Var.M;
-                    y53Var5.f(os6Var.c * (max / y53Var5.f), 0.0f, 0.0f);
-                    a63Var.r(false);
-                    z53 z53Var2 = a63Var.N;
-                    if (z53Var2 != null) {
-                        z53Var2.q0(false);
-                    }
-                }
-                cropAreaView.getViewTreeObserver().removeOnPreDrawListener(this);
-                break;
-            default:
-                a63Var.l(false);
-                CropAreaView cropAreaView2 = a63Var.a;
-                if (os6Var != null) {
-                    float f8 = os6Var.v;
-                    if (f8 > 1.0E-4f) {
-                        cropAreaView2.setLockedAspectRatio(f8);
-                        z53 z53Var3 = a63Var.N;
-                        if (z53Var3 != null) {
-                            z53Var3.Z(true);
-                        }
-                    }
-                    a63Var.setFreeform(os6Var.u);
-                    float aspectRatio2 = cropAreaView2.getAspectRatio();
-                    int i4 = os6Var.k;
-                    if (i4 == 90 || i4 == 270) {
-                        aspectRatio2 = 1.0f / aspectRatio2;
-                        y53 y53Var6 = a63Var.M;
-                        f3 = y53Var6.b;
-                        f4 = y53Var6.a;
-                        i2 = i;
-                        i = i2;
-                    } else {
-                        y53 y53Var7 = a63Var.M;
-                        f3 = y53Var7.a;
-                        f4 = y53Var7.b;
-                    }
-                    if (!a63Var.y || cropAreaView2.getLockAspectRatio() <= 0.0f) {
-                        cropAreaView2.e(a63Var.getCurrentWidth(), a63Var.getCurrentHeight(), (((float) i4) + a63Var.M.g) % 180.0f != 0.0f, a63Var.y);
-                    } else {
-                        cropAreaView2.setLockedAspectRatio(1.0f / cropAreaView2.getLockAspectRatio());
-                        cropAreaView2.setActualRect(cropAreaView2.getLockAspectRatio());
-                    }
-                    a63Var.M.d(i4);
-                    cropAreaView2.setActualRect((aspectRatio2 * os6Var.e) / os6Var.f);
-                    y53 y53Var8 = a63Var.M;
-                    y53Var8.j = os6Var.l;
-                    y53Var8.e(os6Var.d);
-                    y53 y53Var9 = a63Var.M;
-                    float f9 = os6Var.a * i;
-                    float f10 = y53Var9.f;
-                    y53Var9.g(f9 * f10, os6Var.b * i2 * f10);
-                    float max2 = Math.max(cropAreaView2.getCropWidth() / f3, cropAreaView2.getCropHeight() / f4);
-                    y53 y53Var10 = a63Var.M;
-                    y53Var10.f(os6Var.c * (max2 / y53Var10.f), 0.0f, 0.0f);
-                    a63Var.r(false);
-                    z53 z53Var4 = a63Var.N;
-                    if (z53Var4 != null) {
-                        z53Var4.q0(false);
-                    }
-                }
-                cropAreaView2.getViewTreeObserver().removeOnPreDrawListener(this);
-                break;
+    public final void a(Canvas canvas, int i, float f, int i2, int i3, boolean z, Paint paint) {
+        int M;
+        int i4;
+        int M2 = (int) ((i2 / 2.0f) - ul.M(70.0f));
+        int cos = (i2 / 2) + ((int) (Math.cos(Math.toRadians(90.0f - ((i * 5) + f))) * M2));
+        float abs = Math.abs(r8) / M2;
+        int min = Math.min(yt7.d4, Math.max(0, (int) ((1.0f - (abs * abs)) * 255.0f)));
+        if (z) {
+            paint = this.b;
         }
-        return false;
+        Paint paint2 = paint;
+        paint2.setAlpha(min);
+        if (z) {
+            M = ul.M(16.0f);
+            i4 = 4;
+        } else {
+            M = ul.M(12.0f);
+            i4 = 2;
+        }
+        int i5 = i4 / 2;
+        canvas.drawRect(cos - i5, (i3 - M) / 2, cos + i5, (i3 + M) / 2, paint2);
+    }
+
+    public final void b(float f) {
+        this.n = f;
+        if (Math.abs(f) < 0.099d) {
+            f = Math.abs(f);
+        }
+        this.f = String.format("%.1fº", Float.valueOf(f));
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public float getRotation() {
+        return this.n;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int width = getWidth();
+        int height = getHeight();
+        float f = ((-this.n) * 2.0f) % 5.0f;
+        int floor = (int) Math.floor(r0 / 5.0f);
+        int i = 0;
+        while (true) {
+            Paint paint = this.b;
+            if (i >= 16) {
+                w53 w53Var = this;
+                Canvas canvas2 = canvas;
+                paint.setAlpha(yt7.d4);
+                float M = (width - ul.M(2.5f)) / 2;
+                RectF rectF = w53Var.r;
+                rectF.left = M;
+                rectF.top = er8.E(22.0f, height, 2);
+                rectF.right = (ul.M(2.5f) + width) / 2;
+                rectF.bottom = (ul.M(22.0f) + height) / 2;
+                canvas2.drawRoundRect(rectF, ul.M(2.0f), ul.M(2.0f), paint);
+                String str = w53Var.f;
+                TextPaint textPaint = w53Var.h;
+                canvas2.drawText(w53Var.f, (width - textPaint.measureText(str)) / 2.0f, ul.M(14.0f), textPaint);
+                return;
+            }
+            Paint paint2 = this.a;
+            w53 w53Var2 = this;
+            Canvas canvas3 = canvas;
+            w53Var2.a(canvas3, i, f, width, height, i == floor || (i == 0 && floor == -1), (i < floor || (i == 0 && f < 0.0f)) ? paint : paint2);
+            int i2 = i;
+            if (i2 != 0) {
+                int i3 = -i2;
+                w53Var2.a(canvas3, i3, f, width, height, i3 == floor + 1, i3 > floor ? paint : paint2);
+            }
+            i = i2 + 1;
+            this = w53Var2;
+            canvas = canvas3;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), ul.M(400.0f)), TLObject.FLAG_30), i2);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        float x = motionEvent.getX();
+        if (actionMasked == 0) {
+            this.s = x;
+            v53 v53Var = this.w;
+            if (v53Var != null) {
+                v53Var.e();
+                return true;
+            }
+        } else {
+            if (actionMasked == 1 || actionMasked == 3) {
+                v53 v53Var2 = this.w;
+                if (v53Var2 != null) {
+                    v53Var2.c();
+                }
+                ul.i2(String.format("%.1f°", Float.valueOf(this.n)));
+                return true;
+            }
+            if (actionMasked == 2) {
+                float f = pvb.f(this.n, (float) ((((this.s - x) / ul.p) / 3.141592653589793d) / 1.649999976158142d), 45.0f, -45.0f);
+                if (Build.VERSION.SDK_INT >= 27) {
+                    try {
+                        if ((Math.abs(f - 45.0f) < 0.001f && Math.abs(this.n - 45.0f) >= 0.001f) || (Math.abs(f - (-45.0f)) < 0.001f && Math.abs(this.n - (-45.0f)) >= 0.001f)) {
+                            performHapticFeedback(3, 1);
+                        } else if (Math.floor(this.n / 2.5f) != Math.floor(f / 2.5f)) {
+                            ul.Y3(this);
+                        }
+                    } catch (Exception unused) {
+                    }
+                }
+                if (Math.abs(f - this.n) > 0.001d) {
+                    if (Math.abs(f) < 0.05d) {
+                        f = 0.0f;
+                    }
+                    b(f);
+                    v53 v53Var3 = this.w;
+                    if (v53Var3 != null) {
+                        v53Var3.f(this.n);
+                    }
+                    this.s = x;
+                }
+            }
+        }
+        return true;
+    }
+
+    public void setAspectLock(boolean z) {
+        this.c.setColorFilter(z ? new PorterDuffColorFilter(-11420173, PorterDuff.Mode.MULTIPLY) : null);
+    }
+
+    public void setListener(v53 v53Var) {
+        this.w = v53Var;
+    }
+
+    public void setMirrored(boolean z) {
+        this.e.setColorFilter(z ? new PorterDuffColorFilter(svb.x0(null, svb.og, false), PorterDuff.Mode.MULTIPLY) : null);
+    }
+
+    public void setRotated(boolean z) {
+        this.d.setColorFilter(z ? new PorterDuffColorFilter(svb.x0(null, svb.og, false), PorterDuff.Mode.MULTIPLY) : null);
+    }
+
+    public void setFreeform(boolean z) {
     }
 }

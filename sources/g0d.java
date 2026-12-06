@@ -1,62 +1,35 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class g0d extends qfc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class g0d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ WalletEngine2 b;
+    public final /* synthetic */ fkc c;
 
-    static {
-        qfc.h(new g0d());
+    public /* synthetic */ g0d(WalletEngine2 walletEngine2, fkc fkcVar, byte b) {
+        this.a = b;
+        this.b = walletEngine2;
+        this.c = fkcVar;
     }
 
-    @Override // qfc
-    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
-        h0d h0dVar = (h0d) view;
-        t0d t0dVar = h0dVar.y0;
-        if (t0dVar != null) {
-            t0dVar.h.remove(h0dVar);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        fkc fkcVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
+        switch (b) {
+            case 0:
+                walletEngine2.lambda$emulateRotateKey$33(fkcVar);
+                break;
+            case 1:
+                walletEngine2.lambda$prepareSendNFT$27(fkcVar);
+                break;
+            default:
+                walletEngine2.lambda$balance$17(fkcVar);
+                break;
         }
-        ValueAnimator valueAnimator = h0dVar.B0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        h0dVar.z0 = 1.0f;
-        h0dVar.E.setAlpha(1.0f);
-        h0dVar.x0 = (TL_wallet.nftItem) rfcVar.H;
-        h0dVar.y0 = (t0d) rfcVar.I;
-        TL_stars.SavedStarGift savedStarGift = new TL_stars.SavedStarGift();
-        savedStarGift.gift = h0dVar.x0.gift;
-        h0dVar.k(false, true, 0.0f);
-        h0dVar.i(savedStarGift, true, false);
-        t0d t0dVar2 = h0dVar.y0;
-        if (t0dVar2 != null) {
-            t0dVar2.i(h0dVar);
-        }
-    }
-
-    @Override // qfc
-    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
-        h0d h0dVar = new h0d(i, hvbVar, context);
-        h0dVar.z0 = 1.0f;
-        h0dVar.setStateListAnimator(null);
-        h0dVar.setWillNotDraw(false);
-        return h0dVar;
-    }
-
-    @Override // qfc
-    public final boolean e(rfc rfcVar, rfc rfcVar2) {
-        return TextUtils.equals(((TL_wallet.nftItem) rfcVar.H).address, ((TL_wallet.nftItem) rfcVar2.H).address);
-    }
-
-    @Override // qfc
-    public final boolean f() {
-        return true;
     }
 }

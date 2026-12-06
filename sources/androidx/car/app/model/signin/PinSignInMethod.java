@@ -3,9 +3,9 @@ package androidx.car.app.model.signin;
 import androidx.car.app.model.CarText;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class PinSignInMethod implements yra {
+public final class PinSignInMethod implements lsa {
     private static final int MAX_PIN_LENGTH = 12;
     private final CarText mPinCode;
 
@@ -13,13 +13,13 @@ public final class PinSignInMethod implements yra {
         Objects.requireNonNull(charSequence);
         int length = charSequence.length();
         if (length == 0) {
-            zf6.i("PIN must not be empty");
+            eg6.i("PIN must not be empty");
             throw null;
         }
         if (length <= 12) {
             this.mPinCode = CarText.create(charSequence);
         } else {
-            zf6.i("PIN must not be longer than 12 characters");
+            eg6.i("PIN must not be longer than 12 characters");
             throw null;
         }
     }

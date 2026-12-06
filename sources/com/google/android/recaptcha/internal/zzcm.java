@@ -2,45 +2,45 @@ package com.google.android.recaptcha.internal;
 
 import java.util.concurrent.Executors;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class zzcm implements zzcr {
-    private final rz2 zza;
-    private final rz2 zzb;
-    private final rz2 zzc;
-    private final rz2 zzd;
+    private final wz2 zza;
+    private final wz2 zzb;
+    private final wz2 zzc;
+    private final wz2 zzd;
 
     public zzcm() {
-        umb umbVar = new umb();
-        pe3 pe3Var = dr3.a;
-        this.zza = new uy2(yle.c(umbVar, kn6.a));
-        uy2 a = wme.a(new q74(Executors.newSingleThreadExecutor()));
-        z2e.b(a, new zzcl(null));
+        cnb cnbVar = new cnb();
+        ve3 ve3Var = ir3.a;
+        this.zza = new zy2(eme.c(cnbVar, qn6.a));
+        zy2 a = cne.a(new u74(Executors.newSingleThreadExecutor()));
+        e3e.b(a, new zzcl(null));
         this.zzb = a;
-        this.zzc = wme.a(pd3.c);
-        uy2 a2 = wme.a(new q74(Executors.newSingleThreadExecutor()));
-        z2e.b(a2, new zzck(null));
+        this.zzc = cne.a(vd3.c);
+        zy2 a2 = cne.a(new u74(Executors.newSingleThreadExecutor()));
+        e3e.b(a2, new zzck(null));
         this.zzd = a2;
-        z2e.b(wme.a(new q74(Executors.newSingleThreadExecutor())), new zzcj(null));
+        e3e.b(cne.a(new u74(Executors.newSingleThreadExecutor())), new zzcj(null));
     }
 
     @Override // com.google.android.recaptcha.internal.zzcr
-    public final rz2 zza() {
+    public final wz2 zza() {
         return this.zzc;
     }
 
     @Override // com.google.android.recaptcha.internal.zzcr
-    public final rz2 zzb() {
+    public final wz2 zzb() {
         return this.zza;
     }
 
     @Override // com.google.android.recaptcha.internal.zzcr
-    public final rz2 zzc() {
+    public final wz2 zzc() {
         return this.zzd;
     }
 
     @Override // com.google.android.recaptcha.internal.zzcr
-    public final rz2 zzd() {
+    public final wz2 zzd() {
         return this.zzb;
     }
 }

@@ -3,7 +3,7 @@ package org.webrtc;
 import org.webrtc.VideoProcessor;
 import org.webrtc.VideoSource;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
 public class VideoSource extends MediaSource {
     private final CapturerObserver capturerObserver;
@@ -12,7 +12,7 @@ public class VideoSource extends MediaSource {
     private VideoProcessor videoProcessor;
     private final Object videoProcessorLock;
 
-    /* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+    /* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
     class 1 implements CapturerObserver {
         public 1() {
         }
@@ -81,7 +81,7 @@ public class VideoSource extends MediaSource {
         }
     }
 
-    /* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+    /* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
     public static class AspectRatio {
         public static final AspectRatio UNDEFINED = new AspectRatio(0, 0);
         public final int height;
@@ -117,7 +117,7 @@ public class VideoSource extends MediaSource {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$setVideoProcessor$3(VideoFrame videoFrame) {
-        runWithReference(new umc(this, videoFrame, (byte) 11));
+        runWithReference(new bnc(this, videoFrame, (byte) 11));
     }
 
     public void adaptOutputFormat(int i, int i2, int i3, int i4, int i5) {
@@ -139,7 +139,7 @@ public class VideoSource extends MediaSource {
     }
 
     public void setIsScreencast(boolean z) {
-        runWithReference(new z98((byte) 23, (Object) this, z));
+        runWithReference(new ga8((byte) 23, (Object) this, z));
     }
 
     public void setVideoProcessor(VideoProcessor videoProcessor) {
@@ -153,7 +153,7 @@ public class VideoSource extends MediaSource {
             }
             this.videoProcessor = videoProcessor;
             if (videoProcessor != null) {
-                videoProcessor.setSink(new b11(this, (byte) 2));
+                videoProcessor.setSink(new g11(this, (byte) 2));
                 if (this.isCapturerRunning) {
                     videoProcessor.onCapturerStarted(true);
                 }
@@ -168,6 +168,6 @@ public class VideoSource extends MediaSource {
     }
 
     public void adaptOutputFormat(AspectRatio aspectRatio, Integer num, AspectRatio aspectRatio2, Integer num2, Integer num3) {
-        runWithReference(new m4a((Object) this, (Object) aspectRatio, (Object) num, (Object) aspectRatio2, (Object) num2, (Object) num3, (byte) 14));
+        runWithReference(new w4a((Object) this, (Object) aspectRatio, (Object) num, (Object) aspectRatio2, (Object) num2, (Object) num3, (byte) 14));
     }
 }

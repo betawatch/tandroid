@@ -1,56 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.text.style.CharacterStyle;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class sn1 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class sn1 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gw1 b;
+    public final /* synthetic */ ArrayList c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ sn1(bw1 bw1Var, int i, int i2, CharacterStyle characterStyle, ld2 ld2Var) {
-        this.d = bw1Var;
-        this.b = i;
-        this.c = i2;
-        this.e = characterStyle;
-        this.f = ld2Var;
+    public /* synthetic */ sn1(gw1 gw1Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = gw1Var;
+        this.c = arrayList;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.f;
-        byte b2 = this.c;
-        int i = this.b;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        switch (b) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        switch (this.a) {
             case 0:
-                bw1 bw1Var = (bw1) obj3;
-                bw1Var.uc = i;
-                bw1Var.vc = b2;
-                bw1Var.wc = (CharacterStyle) obj2;
-                ((ld2) obj).invalidate();
+                gw1 gw1Var = this.b;
+                if (gw1Var.getParentActivity() != null && gw1Var.getParentActivity() != null) {
+                    new t04(gw1Var, gw1Var.getParentActivity(), gw1Var.Da, this.c).show();
+                    gw1Var.M5(true);
+                    break;
+                }
                 break;
             default:
-                syc sycVar = (syc) obj;
-                pl.e3(new tyc((wyc) obj3, new ryc(((Context) obj2).getApplicationContext(), i, b2, sycVar), sycVar, (byte) 0));
+                gw1 gw1Var2 = this.b;
+                zq1 zq1Var = new zq1(gw1Var2, gw1Var2, gw1Var2.getParentActivity(), gw1Var2.Da, this.c);
+                boolean X7 = gw1Var2.X7();
+                zq1Var.g0 = X7;
+                zq1Var.h = X7;
+                zq1Var.n0 = false;
+                gw1Var2.M5(false);
+                gw1Var2.showDialog(zq1Var);
                 break;
         }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ sn1(wyc wycVar, Context context, int i, int i2, syc sycVar) {
-        this.d = wycVar;
-        this.e = context;
-        this.b = i;
-        this.c = i2;
-        this.f = sycVar;
     }
 }

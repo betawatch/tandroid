@@ -1,211 +1,243 @@
 // default package
 
-import android.text.TextUtils;
-import java.io.File;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.SurfaceTexture;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.concurrent.ExecutorService;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class kv9 implements Runnable {
-    public final /* synthetic */ byte a = 2;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class kv9 implements dl8 {
+    public final gl8 a = ke3.b().h(this);
+    public hl8 b;
 
-    public /* synthetic */ kv9(int i, b61 b61Var, TLObject tLObject, TL_stars.StarsSubscription starsSubscription, boolean z, boolean z2, ly0[] ly0VarArr) {
-        this.e = b61Var;
-        this.f = ly0VarArr;
-        this.d = i;
-        this.b = z;
-        this.h = starsSubscription;
-        this.c = z2;
-        this.n = tLObject;
+    @Override // dl8
+    public final boolean A() {
+        TLRPC.Message message;
+        k97 k97Var = MediaController.z().v0;
+        if (k97Var == null) {
+            return false;
+        }
+        if (!k97Var.g4() && ((message = k97Var.k) == null || !message.noforwards)) {
+            long B0 = k97.B0(message);
+            if (!ai3.B(B0) && !qh7.s1(k97Var.K1).E2(B0)) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x01b4  */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x01b9  */
-    /* JADX WARN: Type inference failed for: r12v0, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r12v1 */
-    /* JADX WARN: Type inference failed for: r12v2 */
-    /* JADX WARN: Type inference failed for: r12v3, types: [java.io.File] */
-    /* JADX WARN: Type inference failed for: r12v4, types: [java.io.File] */
-    /* JADX WARN: Type inference failed for: r12v5 */
-    /* JADX WARN: Type inference failed for: r5v1, types: [java.lang.Object, yv9] */
-    /* JADX WARN: Type inference failed for: r5v2, types: [yv9] */
-    /* JADX WARN: Type inference failed for: r5v3 */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        File file;
-        yv9 yv9Var;
-        File file2;
-        int i;
-        switch (this.a) {
-            case 0:
-                ?? r5 = (yv9) this.e;
-                su9 su9Var = (su9) this.f;
-                boolean z = this.b;
-                File file3 = (File) this.h;
-                ?? r12 = this.c;
-                int i2 = this.d;
-                uv9 uv9Var = (uv9) this.n;
-                r5.getClass();
-                long nanoTime = System.nanoTime();
-                try {
-                    try {
-                        su9Var.g();
-                        r5.m.b("preview output finalized: size=" + su9Var.a.length() + ", replace=" + z + ", elapsedMs=" + yv9.f(nanoTime));
-                        r5.g();
-                        try {
-                            if (z) {
-                                synchronized (su9Var) {
-                                    try {
-                                        i = su9Var.t;
-                                    } catch (Throwable th) {
-                                        th = th;
-                                        while (true) {
-                                            try {
-                                                throw th;
-                                            } catch (Throwable th2) {
-                                                th = th2;
-                                            }
-                                        }
-                                    }
-                                }
-                                r5.u(file3, i, r5.L, r5.M, r12, i2);
-                                file2 = file3;
-                                yv9Var = r5;
-                            } else {
-                                r12 = file3;
-                                File file4 = su9Var.a;
-                                long j = r5.P;
-                                if (j <= 0) {
-                                    j = r5.J;
-                                }
-                                ExecutorService executorService = r5.k;
-                                try {
-                                    nv9 nv9Var = new nv9((yv9) r5, uv9Var, file4, j, true);
-                                    yv9Var = r5;
-                                    executorService.execute(nv9Var);
-                                    file2 = r12;
-                                } catch (Exception e) {
-                                    e = e;
-                                    r5 = r5;
-                                    r5.i.post(new lv9(r5, e, (byte) 0));
-                                    if (r12 != 0) {
-                                        l6f.c(r12);
-                                    }
-                                    if (z) {
-                                        file = su9Var.a;
-                                        l6f.c(file);
-                                        return;
-                                    }
-                                    return;
-                                }
-                            }
-                            yv9Var.W = null;
-                            if (file2 != null) {
-                                l6f.c(file2);
-                            }
-                        } catch (Exception e2) {
-                            e = e2;
-                        }
-                    } catch (Throwable th3) {
-                        th = th3;
-                        if (r12 != 0) {
-                            l6f.c(r12);
-                        }
-                        if (z) {
-                            l6f.c(su9Var.a);
-                        }
-                        throw th;
-                    }
-                } catch (Exception e3) {
-                    e = e3;
-                    r12 = file3;
-                } catch (Throwable th4) {
-                    th = th4;
-                    r12 = file3;
-                    if (r12 != 0) {
-                    }
-                    if (z) {
-                    }
-                    throw th;
-                }
-                if (z) {
-                    file = su9Var.a;
-                    l6f.c(file);
-                    return;
-                }
-                return;
-            case 1:
-                kea keaVar = (kea) this.e;
-                boolean z2 = this.b;
-                TLRPC.Message message = (TLRPC.Message) this.f;
-                ArrayList arrayList = (ArrayList) this.h;
-                boolean z3 = this.c;
-                ArrayList arrayList2 = (ArrayList) this.n;
-                int i3 = this.d;
-                keaVar.getMessagesController().Z(arrayList, null, null, message.dialog_id, false, z3 ? 1 : 0, false, 0L, null, 0, !z3 && z2, (!z2 || message == null) ? 0 : message.id);
-                keaVar.getMessagesController().A5(z2 ? 1 : 0, message.dialog_id, arrayList2);
-                keaVar.getMediaDataController().x0(message.dialog_id);
-                keaVar.c0(i3);
-                keaVar.h0(i3, z3);
-                return;
-            default:
-                b61 b61Var = (b61) this.e;
-                ly0[] ly0VarArr = (ly0[]) this.f;
-                int i4 = this.d;
-                boolean z4 = this.b;
-                TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) this.h;
-                boolean z5 = this.c;
-                TLObject tLObject = (TLObject) this.n;
-                b61Var.setLoading(false);
-                ly0 ly0Var = ly0VarArr[0];
-                if (ly0Var != null) {
-                    ly0Var.dismiss();
-                }
-                o4b.v(i4, false).P();
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    c41.b0(S).V(Collections.singletonList(tLObject), ag6.M0(2131744595, null), pl.U2((!z4 || TextUtils.isEmpty(starsSubscription.title)) ? (!z5 || TextUtils.isEmpty(starsSubscription.title)) ? ag6.a0(null, null, 2131744594, ag6.u(starsSubscription.until_date, false)) : ag6.a0(null, null, 2131744597, ag6.u(starsSubscription.until_date, false), starsSubscription.title) : ag6.a0(null, null, 2131744598, ag6.u(starsSubscription.until_date, false), starsSubscription.title)), null).k(false);
-                    return;
-                }
-                return;
+    @Override // dl8
+    public final boolean H0() {
+        return false;
+    }
+
+    @Override // dl8
+    public final boolean I() {
+        return false;
+    }
+
+    @Override // dl8
+    public final boolean J(boolean z, float f, f6a f6aVar) {
+        return false;
+    }
+
+    @Override // dl8
+    public final boolean K() {
+        return false;
+    }
+
+    @Override // dl8
+    public final boolean K0() {
+        return false;
+    }
+
+    @Override // dl8
+    public final void N(Rect rect) {
+        rect.setEmpty();
+    }
+
+    @Override // dl8
+    public final View O(LaunchActivity launchActivity) {
+        return null;
+    }
+
+    @Override // dl8
+    public final View T() {
+        return null;
+    }
+
+    @Override // dl8
+    public final boolean U() {
+        return false;
+    }
+
+    @Override // dl8
+    public final int W() {
+        return 1;
+    }
+
+    @Override // dl8
+    public final int Z() {
+        return 1;
+    }
+
+    public final void a() {
+        this.a.b();
+    }
+
+    @Override // dl8
+    public final void b() {
+        k97 k97Var = MediaController.z().v0;
+        if (k97Var != null) {
+            MediaController.z().U(k97Var, true);
         }
     }
 
-    public /* synthetic */ kv9(yv9 yv9Var, su9 su9Var, boolean z, File file, boolean z2, int i, uv9 uv9Var) {
-        this.e = yv9Var;
-        this.f = su9Var;
-        this.b = z;
-        this.h = file;
-        this.c = z2;
-        this.d = i;
-        this.n = uv9Var;
+    @Override // dl8
+    public final boolean d0() {
+        return false;
     }
 
-    public /* synthetic */ kv9(kea keaVar, boolean z, TLRPC.Message message, ArrayList arrayList, boolean z2, ArrayList arrayList2, int i) {
-        this.e = keaVar;
-        this.b = z;
-        this.f = message;
-        this.h = arrayList;
-        this.c = z2;
-        this.n = arrayList2;
-        this.d = i;
+    @Override // dl8
+    public final boolean e0() {
+        return false;
+    }
+
+    @Override // dl8
+    public final void f(long j) {
+        k97 k97Var = MediaController.z().v0;
+        long duration = getDuration();
+        if (k97Var == null || duration <= 0) {
+            return;
+        }
+        MediaController.z().k0(k97Var, j / duration);
+    }
+
+    @Override // dl8
+    public final boolean g() {
+        return (MediaController.z().v0 == null || MediaController.z().G()) ? false : true;
+    }
+
+    @Override // dl8
+    public final long getDuration() {
+        k97 k97Var = MediaController.z().v0;
+        if (k97Var != null) {
+            return (long) (k97Var.M0() * 1000.0d);
+        }
+        return 0L;
+    }
+
+    @Override // dl8
+    public final void i() {
+        k97 k97Var = MediaController.z().v0;
+        if (k97Var != null) {
+            MediaController.z().V(k97Var);
+        }
+    }
+
+    @Override // dl8
+    public final xm8 i0() {
+        return null;
+    }
+
+    @Override // dl8
+    public final long k() {
+        k97 k97Var = MediaController.z().v0;
+        if (k97Var == null) {
+            return 0L;
+        }
+        return (long) (k97Var.M0() * k97Var.b0 * 1000.0d);
+    }
+
+    @Override // dl8
+    public final boolean k0() {
+        return false;
+    }
+
+    @Override // dl8
+    public final void m0() {
+        this.b = null;
+        MediaController z = MediaController.z();
+        boolean z2 = this.a.f;
+        if (z.I0 == this) {
+            z.I0 = null;
+            inc incVar = z.F0;
+            if (incVar != null) {
+                incVar.z0(null);
+            }
+            if (z2) {
+                z.m(true, true, false, false);
+            }
+        }
+    }
+
+    @Override // dl8
+    public final int q() {
+        return 0;
+    }
+
+    @Override // dl8
+    public final void t(SurfaceTexture surfaceTexture, Bitmap bitmap) {
+        surfaceTexture.release();
+    }
+
+    @Override // dl8
+    public final int x0() {
+        return 1;
+    }
+
+    @Override // dl8
+    public final float y0() {
+        return 0.0f;
+    }
+
+    @Override // dl8
+    public final void L0(int i) {
+    }
+
+    @Override // dl8
+    public final void P(View view) {
+    }
+
+    @Override // dl8
+    public final void S(View view) {
+    }
+
+    @Override // dl8
+    public final void V(hl8 hl8Var) {
+    }
+
+    @Override // dl8
+    public final void Y() {
+    }
+
+    @Override // dl8
+    public final void a0(float f) {
+    }
+
+    @Override // dl8
+    public final void l(View view) {
+    }
+
+    @Override // dl8
+    public final void t0(View view) {
+    }
+
+    @Override // dl8
+    public final void v0() {
+    }
+
+    @Override // dl8
+    public final void A0(int i, ArrayList arrayList) {
+    }
+
+    @Override // dl8
+    public final void E0(Canvas canvas, int i, int i2) {
     }
 }

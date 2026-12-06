@@ -1,83 +1,29 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class dy1 extends c02 {
-    public final /* synthetic */ ChatActivityEnterView A0;
-    public final /* synthetic */ byte z0 = 0;
+public final class dy1 extends View.AccessibilityDelegate {
+    public final /* synthetic */ byte a = 1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dy1(ChatActivityEnterView chatActivityEnterView, Context context, hvb hvbVar) {
-        super(R.drawable.input_done, hvbVar, context, true);
-        this.A0 = chatActivityEnterView;
-    }
-
-    @Override // c02
-    public final boolean b() {
-        switch (this.z0) {
+    @Override // android.view.View.AccessibilityDelegate
+    public final void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
             case 0:
-                return this.A0.c();
+                super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
+                accessibilityNodeInfo.setClassName("android.widget.ImageButton");
+                accessibilityNodeInfo.setClickable(true);
+                accessibilityNodeInfo.setLongClickable(true);
+                break;
             default:
-                return super.b();
-        }
-    }
-
-    @Override // c02
-    public final boolean c() {
-        byte b = this.z0;
-        ChatActivityEnterView chatActivityEnterView = this.A0;
-        switch (b) {
-            case 0:
-                return !chatActivityEnterView.c() && chatActivityEnterView.H0 == Integer.MAX_VALUE;
-            default:
-                return !chatActivityEnterView.f4;
-        }
-    }
-
-    @Override // c02
-    public final boolean d() {
-        switch (this.z0) {
-            case 0:
-                eb7 eb7Var = this.A0.M0;
-                if ((eb7Var == null || eb7Var.u0) && this.w <= 0) {
+                super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
+                if (view.isEnabled()) {
+                    accessibilityNodeInfo.addAction(16);
+                    break;
                 }
                 break;
         }
-        return true;
-    }
-
-    @Override // c02
-    public final boolean j() {
-        switch (this.z0) {
-            case 0:
-                return this.A0.j6;
-            default:
-                return super.j();
-        }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.z0) {
-            case 0:
-                super.setAlpha(f);
-                int i = ChatActivityEnterView.Y7;
-                this.A0.p2();
-                break;
-            default:
-                super.setAlpha(f);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dy1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, hvb hvbVar) {
-        super(i, hvbVar, activity, true);
-        this.A0 = chatActivityEnterView;
     }
 }

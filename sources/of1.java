@@ -1,40 +1,27 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class of1 extends sf1 {
-    public final /* synthetic */ byte K = 1;
-    public final /* synthetic */ sd9 L;
+public final class of1 extends EditTextBoldCursor {
+    public final /* synthetic */ byte N1;
+    public final /* synthetic */ pf1 O1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public of1(pf1 pf1Var, Activity activity, hvb hvbVar) {
-        super(activity, hvbVar);
-        this.L = pf1Var;
-        this.a = true;
+    public /* synthetic */ of1(pf1 pf1Var, Context context, byte b) {
+        super(context);
+        this.N1 = b;
+        this.O1 = pf1Var;
     }
 
-    @Override // sf1
-    public final String getUsernameEditable() {
-        byte b = this.K;
-        sd9 sd9Var = this.L;
+    @Override // org.telegram.ui.Components.EditTextBoldCursor
+    public final nvb getResourcesProvider() {
+        byte b = this.N1;
+        pf1 pf1Var = this.O1;
         switch (b) {
-            case 0:
-                return ((pf1) sd9Var).c.r;
-            default:
-                m7 m7Var = ((hb2) sd9Var).c.i3.b;
-                if (m7Var == null) {
-                    return null;
-                }
-                return m7Var.getText().toString();
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public of1(hb2 hb2Var, Context context, hvb hvbVar) {
-        super(context, hvbVar);
-        this.L = hb2Var;
+        return pf1Var.d;
     }
 }

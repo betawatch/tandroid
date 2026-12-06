@@ -1,102 +1,184 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yo3 implements View.OnClickListener {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
+public final class yo3 {
+    public boolean a;
+    public boolean b;
+    public long c;
+    public final Object d;
+    public final Object e;
+    public Object f;
+    public Object g;
+    public Object h;
 
-    public /* synthetic */ yo3(b61 b61Var, boolean z, int i, p71 p71Var, Runnable runnable, Context context, hvb hvbVar) {
-        this.d = b61Var;
-        this.b = z;
-        this.c = i;
-        this.e = p71Var;
-        this.f = runnable;
-        this.h = context;
-        this.n = hvbVar;
+    public yo3(Context context, rmc rmcVar) {
+        this.d = context.getApplicationContext();
+        this.e = rmcVar;
+        this.c = 15000L;
+        this.h = new smc();
+        this.g = mob.a;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        boolean z = false;
-        Object obj = this.n;
-        Object obj2 = this.h;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        boolean z2 = this.b;
-        Object obj5 = this.d;
-        switch (b) {
-            case 0:
-                dp3 dp3Var = (dp3) obj5;
-                String str = (String) obj3;
-                String[] strArr = (String[]) obj2;
-                rz4 rz4Var = (rz4) obj;
-                dp3Var.getClass();
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                String v0 = DictationAsr.v0((mo3) obj4, str);
-                int length = strArr.length;
-                int i = 0;
-                while (i < length) {
-                    String str2 = strArr[i];
-                    arrayList.add(new l7(dp3Var.h, dp3.R(str2), null, this.c, (z2 && str2.equals(v0)) ? true : z));
-                    arrayList2.add(new dx2(dp3Var, str, str2, (byte) 10));
-                    i++;
-                    z = false;
-                }
-                rz4Var.h(arrayList, arrayList2);
-                break;
-            default:
-                b61 b61Var = (b61) obj5;
-                p71 p71Var = (p71) obj4;
-                Runnable runnable = (Runnable) obj3;
-                Context context = (Context) obj2;
-                hvb hvbVar = (hvb) obj;
-                b61Var.setLoading(true);
-                int i2 = this.c;
-                if (!z2) {
-                    TL_account.setGlobalPrivacySettings setglobalprivacysettings = new TL_account.setGlobalPrivacySettings();
-                    TLRPC.GlobalPrivacySettings globalPrivacySettings = ix2.r(i2).Y;
-                    setglobalprivacysettings.settings = globalPrivacySettings;
-                    if (globalPrivacySettings == null) {
-                        globalPrivacySettings = new TLRPC.TL_globalPrivacySettings();
-                        setglobalprivacysettings.settings = globalPrivacySettings;
+    public static yo3 c(uo3 uo3Var, hd6 hd6Var) {
+        long nativeSessionNew;
+        so3 so3Var = (so3) uo3Var.b;
+        long h = DictationAsr.h(so3Var);
+        if (h == 0) {
+            return null;
+        }
+        yo3 yo3Var = new yo3(uo3Var, hd6Var);
+        String a = so3Var.a((String) uo3Var.c);
+        nativeSessionNew = DictationAsr.nativeSessionNew(h, a, a.split(",")[0], DictationAsr.D() ? 4 : 2, !DictationAsr.D());
+        yo3Var.c = nativeSessionNew;
+        if (nativeSessionNew != 0) {
+            return yo3Var;
+        }
+        DictationAsr.d0(so3Var);
+        return null;
+    }
+
+    public final void a() {
+        String nativeSessionFinish;
+        long j = this.c;
+        if (j == 0) {
+            return;
+        }
+        nativeSessionFinish = DictationAsr.nativeSessionFinish(j);
+        b(nativeSessionFinish);
+        DictationAsr.nativeSessionFree(this.c);
+        this.c = 0L;
+        DictationAsr.d0((so3) this.e);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x00df  */
+    /* JADX WARN: Removed duplicated region for block: B:46:0x0161  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x0173  */
+    /* JADX WARN: Removed duplicated region for block: B:60:? A[ADDED_TO_REGION, RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(String str) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        int i;
+        hd6 hd6Var = (hd6) this.f;
+        StringBuilder sb = (StringBuilder) this.g;
+        if (str == null || str.length() <= 2) {
+            return;
+        }
+        boolean z4 = this.b;
+        try {
+            JSONArray jSONArray = new JSONArray(str);
+            z2 = false;
+            for (int i2 = 0; i2 < jSONArray.length(); i2++) {
+                try {
+                    JSONObject jSONObject = jSONArray.getJSONObject(i2);
+                    String optString = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
+                    int hashCode = optString.hashCode();
+                    z = true;
+                    if (hashCode != -1354815177) {
+                        if (hashCode != -792934015) {
+                            if (hashCode == 100619) {
+                                try {
+                                    if (optString.equals("eou") && jSONObject.optDouble("p") > 0.5d) {
+                                        z4 = true;
+                                    }
+                                } catch (Exception e) {
+                                    e = e;
+                                    if4.d("Dictation: tinyasr: unreadable events (" + str.length() + " chars): " + e.getClass().getSimpleName());
+                                    z3 = z4;
+                                    if (z2) {
+                                    }
+                                    i = 0;
+                                    this.b = (z3 || ((String) this.h).isEmpty()) ? i : z;
+                                    if (z3) {
+                                    }
+                                }
+                            } else {
+                                continue;
+                            }
+                        } else if (optString.equals("partial")) {
+                            StringBuilder sb2 = new StringBuilder();
+                            this.a = DictationAsr.y(jSONObject.optJSONArray("open"), jSONObject.optJSONArray("tail"));
+                            DictationAsr.n(sb2, jSONObject.optJSONArray("open"), null, 0);
+                            DictationAsr.n(sb2, jSONObject.optJSONArray("tail"), null, 0);
+                            this.h = sb2.toString();
+                            z2 = true;
+                        }
+                    } else if (optString.equals("commit")) {
+                        DictationAsr.n(sb, jSONObject.optJSONArray("words"), null, 0);
+                        z2 = true;
                     }
-                    globalPrivacySettings.hide_read_marks = false;
-                    ConnectionsManager.getInstance(i2).sendRequest(setglobalprivacysettings, new go0(context, hvbVar, b61Var, p71Var, runnable, (byte) 9));
-                    break;
-                } else {
-                    TL_account.setPrivacy setprivacy = new TL_account.setPrivacy();
-                    setprivacy.key = new TLRPC.TL_inputPrivacyKeyStatusTimestamp();
-                    setprivacy.rules.add(new TLRPC.TL_inputPrivacyValueAllowAll());
-                    ConnectionsManager.getInstance(i2).sendRequest(setprivacy, new oa5(b61Var, p71Var, runnable, (byte) 13));
-                    break;
+                } catch (Exception e2) {
+                    e = e2;
+                    z = true;
                 }
+            }
+            z = true;
+        } catch (Exception e3) {
+            e = e3;
+            z = true;
+            z2 = false;
+        }
+        z3 = z4;
+        if (z2) {
+            String sb3 = sb.toString();
+            String str2 = (String) this.h;
+            boolean z5 = this.a;
+            hd6Var.w++;
+            if (hd6Var.g > sb3.length()) {
+                hd6Var.g = 0;
+            }
+            hd6Var.h = sb3.length();
+            hd6Var.i = str2.isEmpty();
+            String trim = sb3.substring(hd6Var.g).trim();
+            if (trim.length() > 180 && str2.isEmpty()) {
+                ul.e3(new n71((Object) hd6Var, hd6Var.f, (Object) trim, z, (byte) 2));
+                id6 id6Var = hd6Var.x;
+                long j = id6Var.f;
+                id6Var.f = 1 + j;
+                hd6Var.f = j;
+                hd6Var.g = sb3.length();
+                hd6Var.q.reset();
+                trim = "";
+            }
+            String q = DictationAsr.q(trim, str2, z5);
+            if (!q.equals(hd6Var.j)) {
+                hd6Var.j = q;
+                boolean z6 = 0;
+                ul.e3(new n71((Object) hd6Var, hd6Var.f, (Object) q, z6, (byte) 2));
+                i = z6;
+                this.b = (z3 || ((String) this.h).isEmpty()) ? i : z;
+                if (z3 && ((String) this.h).isEmpty() && sb.length() > 0) {
+                    sb.setLength(i);
+                    hd6Var.b();
+                    hd6Var.h = i;
+                    hd6Var.g = i;
+                    return;
+                }
+                return;
+            }
+        }
+        i = 0;
+        this.b = (z3 || ((String) this.h).isEmpty()) ? i : z;
+        if (z3) {
         }
     }
 
-    public /* synthetic */ yo3(dp3 dp3Var, mo3 mo3Var, String str, String[] strArr, int i, boolean z, rz4 rz4Var) {
-        this.d = dp3Var;
-        this.e = mo3Var;
-        this.f = str;
-        this.h = strArr;
-        this.c = i;
-        this.b = z;
-        this.n = rz4Var;
+    public yo3(uo3 uo3Var, hd6 hd6Var) {
+        this.g = new StringBuilder();
+        this.h = "";
+        this.d = uo3Var;
+        this.e = (so3) uo3Var.b;
+        this.f = hd6Var;
     }
 }

@@ -1,7 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public interface fy4 {
-    Object m(Object obj);
+public abstract class fy4 implements Cloneable {
+    public final hy4 a;
+    public hy4 b;
+
+    public fy4(hy4 hy4Var) {
+        this.a = hy4Var;
+        if (hy4Var.g()) {
+            eg6.i("Default instance must be immutable.");
+            throw null;
+        }
+        this.b = hy4Var.i();
+    }
+
+    public final hy4 a() {
+        hy4 b = b();
+        b.getClass();
+        if (hy4.f(b, true)) {
+            return b;
+        }
+        throw new bhc();
+    }
+
+    public final hy4 b() {
+        boolean g = this.b.g();
+        hy4 hy4Var = this.b;
+        if (!g) {
+            return hy4Var;
+        }
+        hy4Var.getClass();
+        o39 o39Var = o39.c;
+        o39Var.getClass();
+        o39Var.a(hy4Var.getClass()).c(hy4Var);
+        hy4Var.h();
+        return this.b;
+    }
+
+    public final void c() {
+        if (this.b.g()) {
+            return;
+        }
+        hy4 i = this.a.i();
+        hy4 hy4Var = this.b;
+        o39 o39Var = o39.c;
+        o39Var.getClass();
+        o39Var.a(i.getClass()).b(i, hy4Var);
+        this.b = i;
+    }
+
+    public final Object clone() {
+        fy4 fy4Var = (fy4) this.a.c(5);
+        fy4Var.b = b();
+        return fy4Var;
+    }
 }

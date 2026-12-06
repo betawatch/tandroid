@@ -6,7 +6,7 @@ import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class l1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a = 1;
@@ -40,18 +40,18 @@ public final /* synthetic */ class l1 implements ValueAnimator.AnimatorUpdateLis
                 Float f3 = (Float) valueAnimator.getAnimatedValue();
                 float floatValue = (f3.floatValue() - ((Float) ((AtomicReference) obj2).getAndSet(f3)).floatValue()) * 1000.0f * 8.0f;
                 ((Float) valueAnimator.getAnimatedValue()).getClass();
-                Typeface typeface = pl.a;
+                Typeface typeface = ul.a;
                 float min = Math.min(floatValue, 250.0f);
                 while (true) {
                     float f4 = s1Var.a;
                     if (min <= 0.0f) {
-                        float T1 = pl.T1(f2, f, f4);
-                        t1Var.W = T1;
+                        float T1 = ul.T1(f2, f, f4);
+                        t1Var.e0 = T1;
                         if (T1 > 0.8f && frameLayout2.getBackground() == null) {
                             frameLayout2.setBackground(t1Var.L);
                         }
-                        t1Var.r.setAlpha(1.0f - t1Var.W);
-                        t1Var.s.setAlpha((float) Math.pow(1.0f - t1Var.W, 2.0d));
+                        t1Var.r.setAlpha(1.0f - t1Var.e0);
+                        t1Var.s.setAlpha((float) Math.pow(1.0f - t1Var.e0, 2.0d));
                         t1Var.i();
                         frameLayout2.invalidate();
                         break;
@@ -67,18 +67,18 @@ public final /* synthetic */ class l1 implements ValueAnimator.AnimatorUpdateLis
                 break;
             default:
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ((HorizontalScrollView) frameLayout).setScrollX((int) tg4.A(f, f2, floatValue2, f2));
-                ((ia9) obj2).setOutlineProgress(1.0f - floatValue2);
-                ((ia9) obj).setOutlineProgress(floatValue2);
+                ((HorizontalScrollView) frameLayout).setScrollX((int) xg4.A(f, f2, floatValue2, f2));
+                ((ra9) obj2).setOutlineProgress(1.0f - floatValue2);
+                ((ra9) obj).setOutlineProgress(floatValue2);
                 break;
         }
     }
 
-    public /* synthetic */ l1(HorizontalScrollView horizontalScrollView, float f, float f2, ia9 ia9Var, ia9 ia9Var2) {
+    public /* synthetic */ l1(HorizontalScrollView horizontalScrollView, float f, float f2, ra9 ra9Var, ra9 ra9Var2) {
         this.d = horizontalScrollView;
         this.b = f;
         this.c = f2;
-        this.e = ia9Var;
-        this.f = ia9Var2;
+        this.e = ra9Var;
+        this.f = ra9Var2;
     }
 }

@@ -1,46 +1,80 @@
 // default package
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class mjd extends w35 {
-    public final Context F;
+public final class mjd extends rhc implements ListIterator {
+    public final int b;
+    public int c;
+    public final fkd d;
 
-    public mjd(jg4 jg4Var, d45 d45Var, e45 e45Var, Context context, Looper looper) {
-        super(45, jg4Var, d45Var, e45Var, context, looper);
-        this.F = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mjd(fkd fkdVar, int i) {
+        super((byte) 5);
+        int size = fkdVar.size();
+        if (i < 0 || i > size) {
+            du3.g(phf.c(i, size, "index"));
+            throw null;
+        }
+        this.b = size;
+        this.c = i;
+        this.d = fkdVar;
     }
 
-    @Override // gh0
-    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            ka5.n();
             return null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
-        return queryLocalInterface instanceof dpe ? (dpe) queryLocalInterface : new dpe(iBinder);
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
     }
 
-    @Override // gh0
-    public final int i() {
-        return 12200000;
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
     }
 
-    @Override // gh0
-    public final String l() {
-        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            ka5.n();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
     }
 
-    @Override // gh0
-    public final String n() {
-        return "com.google.android.gms.safetynet.service.START";
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
     }
 
-    @Override // gh0
-    public final boolean x() {
-        return true;
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

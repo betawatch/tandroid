@@ -2,24 +2,21 @@
 
 import java.util.ListIterator;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class gjd extends khc implements ListIterator {
+public final class gjd extends rhc implements ListIterator {
     public final int b;
     public int c;
-    public final zjd d;
+    public final wjd d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gjd(zjd zjdVar, int i) {
-        super((byte) 5);
-        int size = zjdVar.size();
-        if (i < 0 || i > size) {
-            zt3.g(jhf.c(i, size, "index"));
-            throw null;
-        }
+    public gjd(wjd wjdVar, int i) {
+        super((byte) 6);
+        int size = wjdVar.size();
+        xif.b(i, size);
         this.b = size;
         this.c = i;
-        this.d = zjdVar;
+        this.d = wjdVar;
     }
 
     public final Object a(int i) {
@@ -44,7 +41,7 @@ public final class gjd extends khc implements ListIterator {
     @Override // java.util.Iterator, java.util.ListIterator
     public final Object next() {
         if (!hasNext()) {
-            ea5.o();
+            ka5.n();
             return null;
         }
         int i = this.c;
@@ -60,7 +57,7 @@ public final class gjd extends khc implements ListIterator {
     @Override // java.util.ListIterator
     public final Object previous() {
         if (!hasPrevious()) {
-            ea5.o();
+            ka5.n();
             return null;
         }
         int i = this.c - 1;

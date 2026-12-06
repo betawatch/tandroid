@@ -1,60 +1,66 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.net.Uri;
+import android.os.Bundle;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q56 implements fkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ LaunchActivity b;
+public final /* synthetic */ class q56 implements ak7 {
+    public final /* synthetic */ LaunchActivity a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ xl3 c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ ArrayList e;
+    public final /* synthetic */ Uri f;
+    public final /* synthetic */ wd h;
 
-    public /* synthetic */ q56(LaunchActivity launchActivity, byte b) {
-        this.a = b;
-        this.b = launchActivity;
+    public /* synthetic */ q56(LaunchActivity launchActivity, int i, xl3 xl3Var, boolean z, ArrayList arrayList, Uri uri, wd wdVar) {
+        this.a = launchActivity;
+        this.b = i;
+        this.c = xl3Var;
+        this.d = z;
+        this.e = arrayList;
+        this.f = uri;
+        this.h = wdVar;
     }
 
-    @Override // fkc
-    public final void a(Object obj) {
-        e lastFragment;
-        byte b = this.a;
-        LaunchActivity launchActivity = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.User user = (TLRPC.User) obj;
-                String str = LaunchActivity.C1;
-                kh7.s1(launchActivity.P).H3(null, user, null, 0, null, false, false);
-                break;
-            default:
-                boolean booleanValue = ((Boolean) obj).booleanValue();
-                String str2 = LaunchActivity.C1;
-                if (launchActivity.p0 != null && booleanValue && rc6.c() < 100 && (lastFragment = launchActivity.p0.getLastFragment()) != null && !(lastFragment instanceof zc6)) {
-                    int b2 = rc6.b();
-                    c41 b0 = c41.b0(lastFragment);
-                    bi0 bi0Var = new bi0(b2 / 100.0f, lastFragment.getThemedColor(lvb.Y5));
-                    String M0 = ag6.M0(2131748458, null);
-                    String a0 = ag6.a0("LowPowerEnabledSubtitle", null, 2131748459, String.format("%d%%", Integer.valueOf(b2)));
-                    String M02 = ag6.M0(2131751392, null);
-                    z36 z36Var = new z36(launchActivity, (byte) 9);
-                    b0.getClass();
-                    Context X = b0.X();
-                    hvb hvbVar = b0.c;
-                    r31 r31Var = new r31(X, hvbVar);
-                    r31Var.a.setImageDrawable(bi0Var);
-                    r31Var.b.setText(M0);
-                    r31Var.c.setText(a0);
-                    s31 s31Var = new s31(hvbVar, b0.X(), true);
-                    s31Var.e(M02);
-                    s31Var.b = z36Var;
-                    r31Var.setButton(s31Var);
-                    u31 b3 = b0.b(r31Var, 2750);
-                    b3.j = 5000;
-                    b3.j();
-                    break;
-                }
-                break;
+    @Override // ak7
+    public final void run(long j) {
+        wd wdVar = this.h;
+        String str = LaunchActivity.C1;
+        LaunchActivity launchActivity = this.a;
+        if (j != 0) {
+            Bundle k = gu2.k("scrollToTopOnResume", true);
+            if (!ul.Q1()) {
+                yt7.f(this.b).k(yt7.s, new Object[0]);
+            }
+            if (ai3.D(j)) {
+                k.putLong("user_id", j);
+            } else {
+                k.putLong("chat_id", -j);
+            }
+            gw1 gw1Var = new gw1(k);
+            gw1Var.Q9 = true;
+            fp5 N = launchActivity.N();
+            xl3 xl3Var = this.c;
+            ((ActionBarLayout) N).U(gw1Var, xl3Var != null || this.d, xl3Var == null);
+        } else {
+            ArrayList arrayList = this.e;
+            launchActivity.X = arrayList;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                launchActivity.X = arrayList;
+            }
+            arrayList.add(0, this.f);
+            launchActivity.j0(true);
+        }
+        try {
+            wdVar.dismiss();
+        } catch (Exception e) {
+            if4.g(e, true);
         }
     }
 }

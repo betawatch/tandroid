@@ -1,57 +1,34 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.util.Iterator;
+import android.util.Log;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class oqd extends BasePendingResult {
-    public hkd o;
-    public final boolean p;
-    public final /* synthetic */ kg9 q;
+public final /* synthetic */ class oqd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ drd b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oqd(kg9 kg9Var, boolean z) {
-        super(null);
-        this.q = kg9Var;
-        this.p = z;
+    public /* synthetic */ oqd(drd drdVar, byte b) {
+        this.a = b;
+        this.b = drdVar;
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* synthetic */ zk9 d(Status status) {
-        return new xpd(status, (byte) 1);
-    }
-
-    public abstract void n();
-
-    public final gmd o() {
-        hkd hkdVar = this.o;
-        if (hkdVar != null) {
-            return hkdVar;
-        }
-        hkd hkdVar2 = new hkd((Object) this, (byte) 1);
-        this.o = hkdVar2;
-        return hkdVar2;
-    }
-
-    public final void p() {
-        if (!this.p) {
-            Iterator it = this.q.h.iterator();
-            if (it.hasNext()) {
-                throw wx6.l(it);
-            }
-            Iterator it2 = this.q.i.iterator();
-            while (it2.hasNext()) {
-                ((jg9) it2.next()).f();
-            }
-        }
-        try {
-            synchronized (this.q.a) {
-                n();
-            }
-        } catch (mld unused) {
-            a(new xpd(new Status(2100, null, null, null), (byte) 1));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        drd drdVar = this.b;
+        switch (b) {
+            case 0:
+                zi6 zi6Var = drd.i;
+                Log.i(zi6Var.a, zi6Var.d("transfer with type = %d has timed out", Integer.valueOf(drdVar.e)));
+                drdVar.b(101);
+                break;
+            default:
+                rgd rgdVar = new rgd((Object) drdVar, (byte) 3);
+                gha ghaVar = drdVar.f;
+                r4f.h(ghaVar);
+                ghaVar.a(rgdVar);
+                break;
         }
     }
 }

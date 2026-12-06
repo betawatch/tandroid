@@ -1,50 +1,43 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Arrays;
-import java.util.Comparator;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class gt2 extends k08 implements Serializable {
-    public final Comparator[] a;
+public final class gt2 extends h2 {
+    public static final /* synthetic */ xu4 f;
+    public List e;
 
-    public gt2(c61 c61Var, c61 c61Var2) {
-        this.a = new Comparator[]{c61Var, c61Var2};
+    static {
+        ya4 ya4Var = new ya4(gt2.class, "CompositionTimeToSample.java");
+        ya4Var.e(ya4Var.d("getEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "", "", "java.util.List"));
+        f = ya4Var.e(ya4Var.d("setEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "java.util.List", "entries", "void"));
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        int i = 0;
-        while (true) {
-            Comparator[] comparatorArr = this.a;
-            if (i >= comparatorArr.length) {
-                return 0;
-            }
-            int compare = comparatorArr[i].compare(obj, obj2);
-            if (compare != 0) {
-                return compare;
-            }
-            i++;
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = z3e.a(pye.g(byteBuffer));
+        this.e = new ArrayList(a);
+        for (int i = 0; i < a; i++) {
+            this.e.add(new ft2(z3e.a(pye.g(byteBuffer)), byteBuffer.getInt()));
         }
     }
 
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.size());
+        for (ft2 ft2Var : this.e) {
+            byteBuffer.putInt(ft2Var.a);
+            byteBuffer.putInt(ft2Var.b);
         }
-        if (obj instanceof gt2) {
-            return Arrays.equals(this.a, ((gt2) obj).a);
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.a);
-    }
-
-    public final String toString() {
-        return a10.k(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
+    @Override // z1
+    public final long getContentSize() {
+        return (this.e.size() << 3) + 8;
     }
 }

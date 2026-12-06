@@ -1,31 +1,31 @@
 // default package
 
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final /* synthetic */ class df7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wg7 b;
-    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ qh7 b;
+    public final /* synthetic */ TLRPC.Updates c;
+    public final /* synthetic */ boolean d;
 
-    public /* synthetic */ df7(wg7 wg7Var, TLRPC.TL_error tL_error, byte b) {
+    public /* synthetic */ df7(qh7 qh7Var, TLRPC.Updates updates, boolean z, byte b) {
         this.a = b;
-        this.b = wg7Var;
-        this.c = tL_error;
+        this.b = qh7Var;
+        this.c = updates;
+        this.d = z;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        wg7 wg7Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                wg7Var.b(tL_error);
+                Utilities.d.b(new df7(this.b, this.c, this.d, (byte) 1));
                 break;
             default:
-                wg7Var.b(tL_error);
+                this.b.Z3(this.c, this.d);
                 break;
         }
     }

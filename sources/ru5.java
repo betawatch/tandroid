@@ -1,24 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class ru5 implements k39, v8a {
-    public final Object a;
+import android.content.ClipDescription;
+import android.net.Uri;
 
-    public /* synthetic */ ru5(Object obj) {
-        this.a = obj;
-    }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public interface ru5 {
+    Uri e();
 
-    public static ru5 a(Object obj) {
-        if (obj != null) {
-            return new ru5(obj);
-        }
-        b8d.i("instance cannot be null");
-        return null;
-    }
+    void g();
 
-    @Override // l39
-    public final Object get() {
-        return this.a;
-    }
+    ClipDescription getDescription();
+
+    Uri i();
+
+    Object l();
+
+    void n();
 }

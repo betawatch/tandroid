@@ -1,28 +1,15 @@
 // default package
 
-import android.media.AudioDeviceCallback;
-import android.media.AudioDeviceInfo;
+import android.media.AudioAttributes;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class s00 extends AudioDeviceCallback {
-    public final /* synthetic */ u00 a;
-
-    public s00(u00 u00Var) {
-        this.a = u00Var;
+public abstract class s00 {
+    public static void a(AudioAttributes.Builder builder, boolean z) {
+        builder.setIsContentSpatialized(z);
     }
 
-    @Override // android.media.AudioDeviceCallback
-    public final void onAudioDevicesAdded(AudioDeviceInfo[] audioDeviceInfoArr) {
-        this.a.o();
-    }
-
-    @Override // android.media.AudioDeviceCallback
-    public final void onAudioDevicesRemoved(AudioDeviceInfo[] audioDeviceInfoArr) {
-        u00 u00Var = this.a;
-        if (wjc.l(audioDeviceInfoArr, (AudioDeviceInfo) u00Var.s)) {
-            u00Var.s = null;
-        }
-        u00Var.o();
+    public static void b(AudioAttributes.Builder builder, int i) {
+        builder.setSpatializationBehavior(i);
     }
 }

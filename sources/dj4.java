@@ -1,42 +1,60 @@
 // default package
 
-import android.content.Context;
+import android.graphics.RectF;
 import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class dj4 extends h96 {
-    public final /* synthetic */ eh2 r;
+public final /* synthetic */ class dj4 implements rd9, sd9 {
+    public final /* synthetic */ nj4 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dj4(eh2 eh2Var, Context context) {
-        super(context);
-        this.r = eh2Var;
+    public /* synthetic */ dj4(nj4 nj4Var) {
+        this.a = nj4Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
-    
-        if ((pl.M(21.0f) + r6.getRight()) > ((kj4) r5.r.J).getMeasuredWidth()) goto L12;
-     */
-    @Override // h96, qe9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(View view, pe9 pe9Var) {
-        int j = j(o(), view);
-        if (j > 0 || (j == 0 && view.getLeft() - pl.M(21.0f) < 0)) {
-            j += pl.M(60.0f);
-        } else {
-            if (j >= 0) {
-                if (j == 0) {
+    @Override // rd9
+    public final void c(float f, float f2, int i, View view) {
+        ij4 ij4Var;
+        nj4 nj4Var = this.a;
+        if (nj4Var.K.b()) {
+            lj4 lj4Var = (lj4) view;
+            if (!nj4Var.n) {
+                if (i != nj4Var.L || (ij4Var = nj4Var.K) == null) {
+                    nj4Var.i(lj4Var.b, i);
+                    return;
+                } else {
+                    ij4Var.d();
+                    return;
                 }
             }
-            j -= pl.M(60.0f);
+            if (i != 0) {
+                int M = ul.M(6.0f);
+                RectF rectF = lj4Var.f;
+                float f3 = M;
+                if (rectF.left - f3 >= f || rectF.right + f3 <= f) {
+                    return;
+                }
+                nj4Var.K.q(lj4Var.b.a);
+            }
         }
-        int k = k(p(), view);
-        int max = Math.max(rt7.J2, m((int) Math.sqrt((k * k) + (j * j))));
-        if (max > 0) {
-            pe9Var.b(-j, -k, max, this.j);
+    }
+
+    @Override // sd9
+    public final boolean d(int i, View view) {
+        nj4 nj4Var = this.a;
+        if (!nj4Var.K.b() || nj4Var.n || !nj4Var.K.f((lj4) view)) {
+            return false;
         }
+        nj4Var.G.i1(true);
+        return true;
+    }
+
+    @Override // rd9
+    public final boolean o0(View view) {
+        return false;
+    }
+
+    @Override // rd9
+    public final void Q(View view, float f, float f2) {
     }
 }

@@ -1,11 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class vgc {
+public final class vgc implements mz2, nz2 {
     public static final vgc a = new vgc();
 
-    public final String toString() {
-        return "kotlin.Unit";
+    @Override // oz2
+    public final Object fold(Object obj, ov4 ov4Var) {
+        return ov4Var.invoke(obj, this);
+    }
+
+    @Override // oz2
+    public final mz2 get(nz2 nz2Var) {
+        return eme.a(this, nz2Var);
+    }
+
+    @Override // oz2
+    public final oz2 minusKey(nz2 nz2Var) {
+        return eme.b(this, nz2Var);
+    }
+
+    @Override // oz2
+    public final oz2 plus(oz2 oz2Var) {
+        return eme.c(this, oz2Var);
+    }
+
+    @Override // mz2
+    public final nz2 getKey() {
+        return this;
     }
 }

@@ -1,15 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class n9f {
-    public final j4f a;
-    public final haf b;
-    public final r3f c;
+import android.os.Binder;
+import android.os.IInterface;
 
-    public /* synthetic */ n9f(c0e c0eVar) {
-        this.a = (j4f) c0eVar.b;
-        this.b = (haf) c0eVar.c;
-        this.c = (r3f) c0eVar.d;
-    }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public abstract class n9f extends Binder implements uue, IInterface {
+    public static final /* synthetic */ int a = 0;
 }

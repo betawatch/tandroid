@@ -1,39 +1,34 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final /* synthetic */ class lca implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kea b;
-    public final /* synthetic */ TLRPC.Message c;
-    public final /* synthetic */ boolean d;
+    public final /* synthetic */ vea b;
+    public final /* synthetic */ TL_update.TL_updateNewMessage c;
 
-    public /* synthetic */ lca(kea keaVar, TLRPC.Message message, boolean z, byte b) {
+    public /* synthetic */ lca(vea veaVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
         this.a = b;
-        this.b = keaVar;
-        this.c = message;
-        this.d = z;
+        this.b = veaVar;
+        this.c = tL_updateNewMessage;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        boolean z = this.d;
-        TLRPC.Message message = this.c;
-        kea keaVar = this.b;
+        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
+        vea veaVar = this.b;
         switch (b) {
             case 0:
-                keaVar.c0(message.id);
-                keaVar.h0(message.id, z);
+                veaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
                 break;
             case 1:
-                keaVar.c0(message.id);
-                keaVar.h0(message.id, z);
+                veaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
                 break;
             default:
-                keaVar.f0(message, z);
+                veaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
                 break;
         }
     }

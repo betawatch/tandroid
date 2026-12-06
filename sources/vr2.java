@@ -1,69 +1,33 @@
 // default package
 
-import java.util.Collections;
-import java.util.HashSet;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class vr2 {
-    public String a = null;
-    public final HashSet b;
-    public final HashSet c;
-    public byte d;
-    public boolean e;
-    public ks2 f;
-    public final HashSet g;
+    public static final vr2 a;
+    public static final /* synthetic */ vr2[] b;
 
-    public vr2(Class cls, Class... clsArr) {
-        HashSet hashSet = new HashSet();
-        this.b = hashSet;
-        this.c = new HashSet();
-        this.d = (byte) 0;
-        this.e = false;
-        this.g = new HashSet();
-        hashSet.add(c79.a(cls));
-        for (Class cls2 : clsArr) {
-            r4f.a(cls2, "Null interface");
-            this.b.add(c79.a(cls2));
-        }
+    /* JADX INFO: Fake field, exist only in values array */
+    vr2 EF0;
+
+    static {
+        vr2 vr2Var = new vr2("NOT_SET", 0);
+        vr2 vr2Var2 = new vr2("EVENT_OVERRIDE", 1);
+        a = vr2Var2;
+        b = new vr2[]{vr2Var, vr2Var2};
+        SparseArray sparseArray = new SparseArray();
+        sparseArray.put(0, vr2Var);
+        sparseArray.put(5, vr2Var2);
     }
 
-    public final void a(pg3 pg3Var) {
-        if (this.b.contains(pg3Var.a)) {
-            zf6.i("Components are not allowed to depend on interfaces they themselves provide.");
-        } else {
-            this.c.add(pg3Var);
-        }
+    public static vr2 valueOf(String str) {
+        return (vr2) Enum.valueOf(vr2.class, str);
     }
 
-    public final wr2 b() {
-        if (!(this.f != null)) {
-            xob.c("Missing required property: factory.");
-            return null;
-        }
-        return new wr2(this.a, new HashSet(this.b), new HashSet(this.c), this.d, this.e ? 1 : 0, this.f, this.g);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void c(int i) {
-        if (this.d == 0) {
-            this.d = i;
-        } else {
-            xob.c("Instantiation type has already been set.");
-        }
-    }
-
-    public vr2(c79 c79Var, c79... c79VarArr) {
-        HashSet hashSet = new HashSet();
-        this.b = hashSet;
-        this.c = new HashSet();
-        this.d = (byte) 0;
-        this.e = false;
-        this.g = new HashSet();
-        hashSet.add(c79Var);
-        for (c79 c79Var2 : c79VarArr) {
-            r4f.a(c79Var2, "Null interface");
-        }
-        Collections.addAll(this.b, c79VarArr);
+    public static vr2[] values() {
+        return (vr2[]) b.clone();
     }
 }

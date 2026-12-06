@@ -1,36 +1,41 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final /* synthetic */ class cv2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yjc b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ TLRPC.TL_error d;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ cv2(yjc yjcVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = yjcVar;
-        this.c = tLObject;
-        this.d = tL_error;
+    public /* synthetic */ cv2(boolean z, int i, int i2) {
+        this.a = (byte) 1;
+        this.b = z;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.d;
-        TLObject tLObject = this.c;
-        yjc yjcVar = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                yjcVar.a(tLObject, tL_error);
+                ConnectionsManager.lambda$onPremiumFloodWait$24(this.c, this.b, this.d);
+                break;
+            case 1:
+                ConnectionsManager.lambda$onPremiumFloodWait$23(this.b, this.c, this.d);
                 break;
             default:
-                yjcVar.a(tLObject instanceof TLRPC.TL_payments_starsRevenueStats ? ((TLRPC.TL_payments_starsRevenueStats) tLObject).status : null, tL_error);
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(this.c, this.b, this.d);
                 break;
         }
+    }
+
+    public /* synthetic */ cv2(int i, boolean z, int i2, byte b) {
+        this.a = b;
+        this.c = i;
+        this.b = z;
+        this.d = i2;
     }
 }

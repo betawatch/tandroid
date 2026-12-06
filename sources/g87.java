@@ -1,138 +1,179 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Path;
-import android.view.TextureView;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class g87 extends FrameLayout {
-    public final Matrix a;
-    public final float[] b;
-    private final Path c;
-    public final /* synthetic */ a38 d;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class g87 extends TLObject {
+    public final TLRPC.Message a;
+    public int b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g87(a38 a38Var, Context context) {
-        super(context);
-        this.d = a38Var;
-        this.a = new Matrix();
-        this.b = new float[8];
-        this.c = new Path();
+    public g87(TLRPC.Message message) {
+        this.b = 0;
+        this.a = message;
+        int i = message.voiceTranscription != null ? 1 : 0;
+        this.b = i;
+        int i2 = i | (message.voiceTranscriptionForce ? 2 : 0);
+        this.b = i2;
+        int i3 = i2 | (message.originalLanguage != null ? 4 : 0);
+        this.b = i3;
+        int i4 = i3 | (message.translatedToLanguage != null ? 8 : 0);
+        this.b = i4;
+        int i5 = i4 | (message.translatedText != null ? 16 : 0);
+        this.b = i5;
+        int i6 = i5 | (message.translatedPoll != null ? 32 : 0);
+        this.b = i6;
+        int i7 = i6 | (message.errorAllowedPriceStars != 0 ? 64 : 0);
+        this.b = i7;
+        int i8 = i7 | (message.errorNewPriceStars != 0 ? 128 : 0);
+        this.b = i8;
+        int i9 = i8 | (message.translatedVoiceTranscription != null ? 256 : 0);
+        this.b = i9;
+        int flag = TLObject.setFlag(i9, 1024, message.summaryText != null);
+        this.b = flag;
+        int flag2 = TLObject.setFlag(flag, 2048, message.translatedSummaryText != null);
+        this.b = flag2;
+        int flag3 = TLObject.setFlag(flag2, TLObject.FLAG_12, message.translatedSummaryLanguage != null);
+        this.b = flag3;
+        int flag4 = TLObject.setFlag(flag3, TLObject.FLAG_13, message.translatedRichMessage != null);
+        this.b = flag4;
+        TLRPC.MessageAction messageAction = message.action;
+        int flag5 = TLObject.setFlag(flag4, TLObject.FLAG_14, (messageAction instanceof TLRPC.TL_messageActionGramTransfer) && ((TLRPC.TL_messageActionGramTransfer) messageAction).comment_encrypted_preparing);
+        this.b = flag5;
+        int flag6 = TLObject.setFlag(flag5, 32768, message.voiceTranscriptionLocal);
+        this.b = flag6;
+        this.b = TLObject.setFlag(flag6, 65536, message.voiceTranscriptionWords != null);
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        ld2 cell;
-        ImageReceiver photoImage;
-        a38 a38Var = this.d;
-        h87 h87Var = a38Var.t0;
-        if (view != a38Var.y0) {
-            return super.drawChild(canvas, view, j);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(true);
+        this.b = readInt32;
+        TLRPC.Message message = this.a;
+        TLRPC.MessageAction messageAction = message.action;
+        if (messageAction instanceof TLRPC.TL_messageActionGramTransfer) {
+            TLRPC.TL_messageActionGramTransfer tL_messageActionGramTransfer = (TLRPC.TL_messageActionGramTransfer) messageAction;
+            tL_messageActionGramTransfer.comment_encrypted_preparing = !tL_messageActionGramTransfer.comment_encrypted && TLObject.hasFlag(readInt32, TLObject.FLAG_14);
         }
-        cell = a38Var.getCell();
-        int i = 0;
-        if (cell == null || (photoImage = cell.getPhotoImage()) == null) {
-            return false;
+        if ((this.b & 1) != 0) {
+            message.voiceTranscription = inputSerializedData.readString(z);
         }
-        Matrix matrix = this.a;
-        matrix.reset();
-        float max = Math.max(photoImage.N0 / a38Var.A0, photoImage.O0 / a38Var.B0);
-        matrix.postScale((a38Var.A0 / a38Var.y0.getWidth()) * max, (a38Var.B0 / a38Var.y0.getHeight()) * max);
-        matrix.postTranslate((photoImage.r() + (cell.getX() + h87Var.getX())) - ((a38Var.A0 * max) / 2.0f), (photoImage.s() + (cell.getY() + h87Var.getY())) - ((a38Var.B0 * max) / 2.0f));
-        a38Var.y0.setTransform(matrix);
-        canvas.save();
-        this.c.rewind();
-        pl.P.set(cell.getX() + h87Var.getX() + photoImage.L0, cell.getY() + h87Var.getY() + photoImage.M0, photoImage.w() + cell.getX() + h87Var.getX(), photoImage.x() + cell.getY() + h87Var.getY());
-        while (true) {
-            int[] iArr = photoImage.X0;
-            int length = iArr.length;
-            float[] fArr = this.b;
-            if (i >= length) {
-                this.c.addRoundRect(pl.P, fArr, Path.Direction.CW);
-                canvas.clipPath(this.c);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            }
-            int i2 = i << 1;
-            float f = iArr[i];
-            fArr[i2] = f;
-            fArr[i2 + 1] = f;
-            i++;
+        int i = this.b;
+        message.voiceTranscriptionForce = (i & 2) != 0;
+        message.summarizedOpen = (i & 512) != 0;
+        message.voiceTranscriptionOpen = inputSerializedData.readBool(z);
+        message.voiceTranscriptionFinal = inputSerializedData.readBool(z);
+        message.voiceTranscriptionRated = inputSerializedData.readBool(z);
+        message.voiceTranscriptionId = inputSerializedData.readInt64(z);
+        message.premiumEffectWasPlayed = inputSerializedData.readBool(z);
+        if ((this.b & 4) != 0) {
+            message.originalLanguage = inputSerializedData.readString(z);
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        a38 a38Var = this.d;
-        h87 h87Var = a38Var.t0;
-        int measuredWidth = h87Var.getMeasuredWidth();
-        for (int i5 = 0; i5 < h87Var.getChildCount(); i5++) {
-            View childAt = h87Var.getChildAt(i5);
-            int left = childAt.getLeft();
-            childAt.getRight();
-            if (childAt instanceof ld2) {
-                ld2 ld2Var = (ld2) childAt;
-                left = childAt.getLeft() + ld2Var.getBoundsLeft();
-                childAt.getLeft();
-                ld2Var.getBoundsRight();
-            } else if (childAt instanceof em1) {
-                em1 em1Var = (em1) childAt;
-                left = childAt.getLeft() + em1Var.getBoundsLeft();
-                childAt.getLeft();
-                em1Var.getBoundsRight();
-            }
-            measuredWidth = Math.min(left, measuredWidth);
+        if ((this.b & 8) != 0) {
+            message.translatedToLanguage = inputSerializedData.readString(z);
         }
-        h87Var.layout(-measuredWidth, 0, h87Var.getMeasuredWidth() - measuredWidth, h87Var.getMeasuredHeight());
-        TextureView textureView = a38Var.y0;
-        if (textureView != null) {
-            textureView.layout(0, 0, getMeasuredWidth(), h87Var.getMeasuredHeight());
+        if ((this.b & 16) != 0) {
+            message.translatedText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if ((this.b & 32) != 0) {
+            int readInt322 = inputSerializedData.readInt32(z);
+            message.translatedPoll = (qcc) TLObject.TLdeserialize(qcc.class, 613759672 != readInt322 ? null : new qcc(), inputSerializedData, readInt322, z);
+        }
+        if ((this.b & 64) != 0) {
+            message.errorAllowedPriceStars = inputSerializedData.readInt64(z);
+        }
+        if ((this.b & 128) != 0) {
+            message.errorNewPriceStars = inputSerializedData.readInt64(z);
+        }
+        if ((this.b & 256) != 0) {
+            message.translatedVoiceTranscription = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.b, 1024)) {
+            message.summaryText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.b, 2048)) {
+            message.translatedSummaryText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.b, TLObject.FLAG_12)) {
+            message.translatedSummaryLanguage = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.b, TLObject.FLAG_13)) {
+            message.translatedRichMessage = TL_iv.RichMessage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        message.voiceTranscriptionLocal = TLObject.hasFlag(this.b, 32768);
+        if (!TLObject.hasFlag(this.b, 65536)) {
+            message.voiceTranscriptionWords = null;
+            return;
+        }
+        int readInt323 = inputSerializedData.readInt32(z);
+        message.voiceTranscriptionWords = new int[readInt323];
+        for (int i2 = 0; i2 < readInt323; i2++) {
+            message.voiceTranscriptionWords[i2] = inputSerializedData.readInt32(z);
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int left;
-        int boundsRight;
-        a38 a38Var = this.d;
-        h87 h87Var = a38Var.t0;
-        h87Var.measure(i, 0);
-        TextureView textureView = a38Var.y0;
-        if (textureView != null) {
-            textureView.measure(View.MeasureSpec.makeMeasureSpec(h87Var.getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(h87Var.getMeasuredHeight(), TLObject.FLAG_30));
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1);
+        TLRPC.Message message = this.a;
+        boolean z = message.voiceTranscriptionForce;
+        int i = this.b;
+        int i2 = z ? i | 2 : i & (-3);
+        this.b = i2;
+        int i3 = message.summarizedOpen ? i2 | 512 : i2 & (-513);
+        this.b = i3;
+        outputSerializedData.writeInt32(i3);
+        if ((this.b & 1) != 0) {
+            outputSerializedData.writeString(message.voiceTranscription);
         }
-        int measuredWidth = h87Var.getMeasuredWidth();
-        int i3 = 0;
-        for (int i4 = 0; i4 < h87Var.getChildCount(); i4++) {
-            View childAt = h87Var.getChildAt(i4);
-            int left2 = childAt.getLeft();
-            int right = childAt.getRight();
-            if (childAt instanceof ld2) {
-                ld2 ld2Var = (ld2) childAt;
-                left2 = childAt.getLeft() + ld2Var.getBoundsLeft();
-                left = childAt.getLeft();
-                boundsRight = ld2Var.getBoundsRight();
-            } else if (childAt instanceof em1) {
-                em1 em1Var = (em1) childAt;
-                left2 = childAt.getLeft() + em1Var.getBoundsLeft();
-                left = childAt.getLeft();
-                boundsRight = em1Var.getBoundsRight();
-            } else {
-                measuredWidth = Math.min(left2, measuredWidth);
-                i3 = Math.max(right, i3);
+        outputSerializedData.writeBool(message.voiceTranscriptionOpen);
+        outputSerializedData.writeBool(message.voiceTranscriptionFinal);
+        outputSerializedData.writeBool(message.voiceTranscriptionRated);
+        outputSerializedData.writeInt64(message.voiceTranscriptionId);
+        outputSerializedData.writeBool(message.premiumEffectWasPlayed);
+        if ((this.b & 4) != 0) {
+            outputSerializedData.writeString(message.originalLanguage);
+        }
+        if ((this.b & 8) != 0) {
+            outputSerializedData.writeString(message.translatedToLanguage);
+        }
+        if ((this.b & 16) != 0) {
+            message.translatedText.serializeToStream(outputSerializedData);
+        }
+        if ((this.b & 32) != 0) {
+            message.translatedPoll.serializeToStream(outputSerializedData);
+        }
+        if ((this.b & 64) != 0) {
+            outputSerializedData.writeInt64(message.errorAllowedPriceStars);
+        }
+        if ((this.b & 128) != 0) {
+            outputSerializedData.writeInt64(message.errorNewPriceStars);
+        }
+        if ((this.b & 256) != 0) {
+            message.translatedVoiceTranscription.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.b, 1024)) {
+            message.summaryText.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.b, 2048)) {
+            message.translatedSummaryText.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.b, TLObject.FLAG_12)) {
+            outputSerializedData.writeString(message.translatedSummaryLanguage);
+        }
+        if (TLObject.hasFlag(this.b, TLObject.FLAG_13)) {
+            message.translatedRichMessage.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.b, 65536)) {
+            outputSerializedData.writeInt32(message.voiceTranscriptionWords.length);
+            int[] iArr = message.voiceTranscriptionWords;
+            for (int i4 : iArr) {
+                outputSerializedData.writeInt32(i4);
             }
-            right = boundsRight + left;
-            measuredWidth = Math.min(left2, measuredWidth);
-            i3 = Math.max(right, i3);
         }
-        setMeasuredDimension(i3 - measuredWidth, h87Var.getMeasuredHeight());
     }
 }

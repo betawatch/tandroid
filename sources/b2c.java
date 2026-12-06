@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public enum b2c extends f4c {
+public enum b2c extends m4c {
     public b2c() {
-        super("ScriptDataEscapeStart", 19);
+        super("RawtextLessthanSign", 13);
     }
 
-    @Override // f4c
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        if (!jl1Var.m('-')) {
-            p1cVar.c = f4c.f;
+    @Override // m4c
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        if (pl1Var.m('/')) {
+            w1cVar.e();
+            w1cVar.a(m4c.E);
         } else {
-            p1cVar.f('-');
-            p1cVar.a(f4c.K);
+            w1cVar.f('<');
+            w1cVar.c = m4c.e;
         }
     }
 }

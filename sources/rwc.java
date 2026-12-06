@@ -1,47 +1,25 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.Shader;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class rwc extends gf6 {
-    public final Paint M;
-    public final /* synthetic */ twc N;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class rwc implements po {
+    public final byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rwc(twc twcVar, hvb hvbVar) {
-        super(hvbVar);
-        this.N = twcVar;
-        Paint paint = new Paint(1);
-        this.M = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+    public rwc(h10 h10Var) {
+        this.a = h10Var.a;
     }
 
-    @Override // gf6
-    public final void b(Canvas canvas, Path path) {
-        super.b(canvas, path);
-        twc twcVar = this.N;
-        RectF rectF = twcVar.f;
-        if (twcVar.o0 != null) {
-            canvas.saveLayer(rectF, null);
-            twcVar.o0.c((pl.M(206.0f) - twcVar.o0.j()) / 2.0f, (rectF.bottom - pl.M(7.0f)) - twcVar.o0.h(), 1.0f, -1, canvas);
-            Shader shader = this.x.getShader();
-            Paint paint = this.M;
-            paint.setShader(shader);
-            canvas.drawRect(rectF, paint);
-            canvas.restore();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof rwc) || !o3f.a(Integer.valueOf(this.a), Integer.valueOf(((rwc) obj).a)) || !o3f.a(1, 1) || !o3f.a(null, null)) {
+            return false;
         }
+        Boolean bool = Boolean.TRUE;
+        return o3f.a(bool, bool);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        this.N.a.invalidate();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

@@ -1,222 +1,87 @@
 // default package
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import java.util.ArrayList;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.NinePatchDrawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public abstract class it3 implements nt7 {
-    public static md M;
-    public final wq3 E;
-    public boolean F;
-    public final ht3 G;
-    public boolean H;
-    public boolean J;
-    public int K;
-    public final int L;
-    public boolean a;
-    public Bitmap b;
-    public Canvas c;
-    public Bitmap d;
-    public Canvas e;
-    public boolean f;
-    public int n;
-    public boolean r;
-    public int w;
-    public int x;
-    public int y;
-    public byte h = 1;
-    public final Paint s = new Paint(1);
-    public final ht3 I = new ht3(this, 1);
+public abstract class it3 {
+    public static final Rect a = new Rect();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public it3() {
-        byte b = 0;
-        this.G = new ht3(this, b);
-        md mdVar = M;
-        if (mdVar == null) {
-            mdVar = new md((byte) 7);
-            M = mdVar;
+    public static void a(Canvas canvas, Drawable drawable, float f, float f2, float f3) {
+        float O = f - ul.O(36.0f);
+        float O2 = f2 - ul.O(36.0f);
+        float O3 = f3 / ul.O(72.0f);
+        d(drawable, ul.O(9.66f) + O, ul.O(4.66f) + O2, 53);
+        canvas.save();
+        canvas.scale(O3, O3, f, f2);
+        drawable.draw(canvas);
+        canvas.restore();
+    }
+
+    public static void b(Canvas canvas, Drawable drawable, float f) {
+        if (drawable == null || f == 0.0f) {
+            return;
         }
-        int i = mdVar.b + 1;
-        mdVar.b = i;
-        if (i > 1) {
-            mdVar.b = 0;
+        if (f == 1.0f) {
+            drawable.draw(canvas);
+            return;
+        }
+        canvas.save();
+        canvas.scale(f, f, drawable.getBounds().exactCenterX(), drawable.getBounds().exactCenterY());
+        drawable.draw(canvas);
+        canvas.restore();
+    }
+
+    public static void c(Rect rect, float f, float f2, int i, int i2, int i3) {
+        int i4 = i3 & 7;
+        int round = i4 != 3 ? i4 != 5 ? Math.round(f - (i / 2.0f)) : Math.round(f - i) : Math.round(f);
+        int i5 = i3 & yt7.w1;
+        int round2 = i5 != 48 ? i5 != 80 ? Math.round(f2 - (i2 / 2.0f)) : Math.round(f2 - i2) : Math.round(f2);
+        rect.set(round, round2, i + round, i2 + round2);
+    }
+
+    public static void d(Drawable drawable, float f, float f2, int i) {
+        if (drawable == null) {
+            return;
+        }
+        e(drawable, f, f2, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), i);
+    }
+
+    public static void e(Drawable drawable, float f, float f2, int i, int i2, int i3) {
+        if (drawable != null) {
+            Rect rect = a;
+            c(rect, f, f2, i, i2, i3);
+            drawable.setBounds(rect);
+        }
+    }
+
+    public static void f(ImageReceiver imageReceiver, float f, float f2, int i, int i2) {
+        if (imageReceiver != null) {
+            Rect rect = a;
+            c(rect, f, f2, i, i2, 17);
+            imageReceiver.j0(rect);
+        }
+    }
+
+    public static void g(Drawable drawable, int i, int i2, int i3, int i4) {
+        Rect rect = a;
+        if (drawable.getPadding(rect)) {
+            drawable.setBounds(i - rect.left, i2 - rect.top, i3 + rect.right, i4 + rect.bottom);
         } else {
-            b = i;
-        }
-        wq3[] wq3VarArr = (wq3[]) mdVar.c;
-        wq3 wq3Var = wq3VarArr[b];
-        if (wq3Var == null) {
-            wq3Var = new wq3("draw_background_queue_" + mdVar.b, true);
-            wq3VarArr[b] = wq3Var;
-        }
-        this.E = wq3Var;
-        this.L = M.b;
-    }
-
-    public void a(Canvas canvas, long j, int i, int i2, float f) {
-        if (this.F) {
-            boolean z = e21.a;
-            return;
-        }
-        this.x = i2;
-        this.y = i;
-        if (this.H) {
-            this.H = false;
-            Bitmap bitmap = this.d;
-            Canvas canvas2 = this.e;
-            this.d = this.b;
-            this.e = this.c;
-            this.b = bitmap;
-            this.c = canvas2;
-        }
-        Bitmap bitmap2 = this.d;
-        if (bitmap2 == null || this.J) {
-            this.J = false;
-            if (bitmap2 != null) {
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(this.d);
-                pl.z2(arrayList);
-                this.d = null;
-            }
-            int i3 = this.x + 0;
-            Bitmap bitmap3 = this.d;
-            if (bitmap3 != null && bitmap3.getHeight() == i3 && this.d.getWidth() == this.y) {
-                this.d.eraseColor(0);
-            } else {
-                this.d = Bitmap.createBitmap(this.y, i3, Bitmap.Config.ARGB_8888);
-                this.e = new Canvas(this.d);
-            }
-            this.e.save();
-            this.e.translate(0.0f, 0);
-            d(this.e, f);
-            this.e.restore();
-        }
-        if (!this.f && !this.r) {
-            this.f = true;
-            i(j);
-            this.K = this.w;
-            this.E.postRunnable(this.G);
-        }
-        Bitmap bitmap4 = this.d;
-        if (bitmap4 != null) {
-            Paint paint = this.s;
-            paint.setAlpha((int) (f * 255.0f));
-            canvas.save();
-            canvas.translate(0.0f, -0);
-            b(canvas, bitmap4, paint);
-            canvas.restore();
+            drawable.setBounds(i, i2, i3, i4);
         }
     }
 
-    public void b(Canvas canvas, Bitmap bitmap, Paint paint) {
-        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-    }
-
-    public abstract void c(Canvas canvas);
-
-    public abstract void d(Canvas canvas, float f);
-
-    @Override // nt7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3;
-        if (i == rt7.l1) {
-            Integer num = (Integer) objArr[0];
-            if (this.h < num.intValue()) {
-                if (num.intValue() != 512 || tla.o() < 2) {
-                    int intValue = this.n | num.intValue();
-                    this.n = intValue;
-                    if (intValue == 0 || this.r) {
-                        return;
-                    }
-                    this.r = true;
-                    return;
-                }
-                return;
-            }
-            return;
+    public static void h(NinePatchDrawable ninePatchDrawable, Rect rect) {
+        Rect rect2 = a;
+        if (ninePatchDrawable.getPadding(rect2)) {
+            ninePatchDrawable.setBounds(rect.left - rect2.left, rect.top - rect2.top, rect.right + rect2.right, rect.bottom + rect2.bottom);
+        } else {
+            ninePatchDrawable.setBounds(rect);
         }
-        if (i == rt7.m1) {
-            Integer num2 = (Integer) objArr[0];
-            if (this.h >= num2.intValue() || (i3 = this.n) == 0) {
-                return;
-            }
-            int i4 = i3 & (~num2.intValue());
-            this.n = i4;
-            if (i4 == 0 && this.r) {
-                this.r = false;
-            }
-        }
-    }
-
-    public final void e() {
-        if (this.a) {
-            return;
-        }
-        this.a = true;
-        this.F = false;
-        int i = rt7.e().p & (~this.h);
-        this.n = i;
-        if (i == 0 && this.r) {
-            this.r = false;
-        }
-        rt7.e().b(this, rt7.l1);
-        rt7.e().b(this, rt7.m1);
-    }
-
-    public final void f() {
-        if (this.a) {
-            if (!this.f) {
-                j();
-            }
-            this.a = false;
-            rt7.e().n(this, rt7.l1);
-            rt7.e().n(this, rt7.m1);
-        }
-    }
-
-    public abstract void g();
-
-    public abstract void i(long j);
-
-    public final void j() {
-        ArrayList arrayList = new ArrayList();
-        Bitmap bitmap = this.d;
-        if (bitmap != null) {
-            arrayList.add(bitmap);
-        }
-        Bitmap bitmap2 = this.b;
-        if (bitmap2 != null) {
-            arrayList.add(bitmap2);
-        }
-        this.d = null;
-        this.b = null;
-        this.c = null;
-        this.e = null;
-        pl.z2(arrayList);
-    }
-
-    public final void k() {
-        this.J = true;
-        this.w++;
-        if (this.d != null) {
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(this.d);
-            this.d = null;
-            pl.z2(arrayList);
-        }
-    }
-
-    public final void l(int i) {
-        this.h = (byte) 7;
-        if (this.a) {
-            this.n = rt7.e().p & (~this.h);
-        }
-    }
-
-    public final void h() {
     }
 }

@@ -1,100 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.ResolveInfo;
-import android.content.res.XmlResourceParser;
-import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 import android.util.Log;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class zpd {
-    public static volatile ArrayList a;
-    public static final Object b = new Object();
+public final class zpd extends c4 {
+    public static final Parcelable.Creator<zpd> CREATOR = new pmd((byte) 24);
+    public final trd a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public static String a(XmlResourceParser xmlResourceParser, String str) {
-        String attributeValue = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
-        return attributeValue == null ? xmlResourceParser.getAttributeValue(null, str) : attributeValue;
+    public zpd(trd trdVar, int i, int i2, int i3) {
+        this.a = trdVar;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
-    public static lla b(XmlResourceParser xmlResourceParser) {
-        String a2 = a(xmlResourceParser, "targetClass");
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        while (true) {
-            int next = xmlResourceParser.next();
-            if (next != 1) {
-                if (next != 2) {
-                    if (next == 3 && xmlResourceParser.getName().equals("share-target")) {
-                        break;
-                    }
-                } else {
-                    String name = xmlResourceParser.getName();
-                    name.getClass();
-                    if (name.equals("data")) {
-                        a(xmlResourceParser, "scheme");
-                        a(xmlResourceParser, "host");
-                        a(xmlResourceParser, "port");
-                        a(xmlResourceParser, "path");
-                        a(xmlResourceParser, "pathPattern");
-                        a(xmlResourceParser, "pathPrefix");
-                        arrayList.add(new kla(a(xmlResourceParser, "mimeType")));
-                    } else if (name.equals("category")) {
-                        arrayList2.add(a(xmlResourceParser, "name"));
-                    }
-                }
-            } else {
-                break;
+    public final void b(vh1 vh1Var) {
+        trd trdVar = this.a;
+        int i = this.b;
+        if (i == 1) {
+            vh1Var.a(trdVar);
+            return;
+        }
+        if (i == 2) {
+            vh1Var.b(trdVar);
+            return;
+        }
+        if (i == 3) {
+            vh1Var.c(trdVar);
+        } else {
+            if (i == 4) {
+                vh1Var.d(trdVar);
+                return;
             }
+            Log.w("ChannelEventParcelable", "Unknown type: " + i);
         }
-        if (arrayList.isEmpty() || a2 == null || arrayList2.isEmpty()) {
-            return null;
-        }
-        return new lla((kla[]) arrayList.toArray(new kla[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
     }
 
-    public static ArrayList c(Context context) {
-        lla b2;
-        ArrayList arrayList = new ArrayList();
-        Intent intent = new Intent("android.intent.action.MAIN");
-        intent.addCategory("android.intent.category.LAUNCHER");
-        intent.setPackage(context.getPackageName());
-        List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 128);
-        if (queryIntentActivities != null) {
-            Iterator<ResolveInfo> it = queryIntentActivities.iterator();
-            while (it.hasNext()) {
-                ActivityInfo activityInfo = it.next().activityInfo;
-                Bundle bundle = activityInfo.metaData;
-                if (bundle != null && bundle.containsKey("android.app.shortcuts")) {
-                    ArrayList arrayList2 = new ArrayList();
-                    XmlResourceParser loadXmlMetaData = activityInfo.loadXmlMetaData(context.getPackageManager(), "android.app.shortcuts");
-                    if (loadXmlMetaData == null) {
-                        k32.b(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
-                        return null;
-                    }
-                    while (true) {
-                        try {
-                            int next = loadXmlMetaData.next();
-                            if (next == 1) {
-                                break;
-                            }
-                            if (next == 2 && loadXmlMetaData.getName().equals("share-target") && (b2 = b(loadXmlMetaData)) != null) {
-                                arrayList2.add(b2);
-                            }
-                        } catch (Exception e) {
-                            Log.e("ShareTargetXmlParser", "Failed to parse the Xml resource: ", e);
-                        }
-                    }
-                    loadXmlMetaData.close();
-                    arrayList.addAll(arrayList2);
-                }
-            }
-        }
-        return arrayList;
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        int i = this.b;
+        String num = i != 1 ? i != 2 ? i != 3 ? i != 4 ? Integer.toString(i) : "OUTPUT_CLOSED" : "INPUT_CLOSED" : "CHANNEL_CLOSED" : "CHANNEL_OPENED";
+        int i2 = this.c;
+        String num2 = i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? Integer.toString(i2) : "CLOSE_REASON_LOCAL_CLOSE" : "CLOSE_REASON_REMOTE_CLOSE" : "CLOSE_REASON_DISCONNECTED" : "CLOSE_REASON_NORMAL";
+        StringBuilder l = pvb.l("ChannelEventParcelable[, channel=", valueOf, ", type=", num, ", closeReason=");
+        l.append(num2);
+        l.append(", appErrorCode=");
+        l.append(this.d);
+        l.append("]");
+        return l.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.k(parcel, 2, this.a, i);
+        u6f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        u6f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        u6f.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        u6f.s(parcel, r);
     }
 }

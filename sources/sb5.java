@@ -1,70 +1,113 @@
 // default package
 
 import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.view.View;
-import org.telegram.ui.ActionBar.e;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class sb5 extends pw3 {
-    public final /* synthetic */ nd5 d0;
+public final class sb5 extends FrameLayout {
+    public final Rect a;
+    public final RectF b;
+    final Path c;
+    public final /* synthetic */ td5 d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sb5(nd5 nd5Var, LaunchActivity launchActivity, tc5 tc5Var, e eVar, hvb hvbVar) {
-        super(launchActivity, tc5Var, eVar, 5, true, hvbVar);
-        this.d0 = nd5Var;
+    public sb5(td5 td5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.d = td5Var;
+        this.a = new Rect();
+        this.b = new RectF();
+        this.c = new Path();
     }
 
-    @Override // pw3
-    public final void C() {
-        this.d0.b.requestApplyInsets();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view != getEditText()) {
-            return super.drawChild(canvas, view, j);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        View view;
+        te5 te5Var;
+        td5 td5Var = this.d;
+        qb5 qb5Var = td5Var.h1;
+        if (td5Var.S3 != 1.0f) {
+            if (td5Var.I4 != null && td5Var.M4) {
+                canvas.save();
+                float measuredHeight = (td5Var.I4.getAvatarImageView().getMeasuredHeight() / 2.0f) * (getMeasuredHeight() / td5Var.I4.getAvatarImageView().getMeasuredHeight());
+                float f = (1.0f - td5Var.S3) * measuredHeight;
+                float M = ul.M(13.0f);
+                float f2 = td5Var.S3;
+                int i = (int) ((M * f2) + f);
+                int i2 = (int) ((1.0f - f2) * measuredHeight);
+                td5Var.I4.getAvatarWavesDrawable().a(canvas, td5Var.I4.getAvatarImageView().getMeasuredHeight() / 2, td5Var.I4.getAvatarImageView().getMeasuredHeight() / 2, this);
+                td5Var.I4.getAvatarImageView().getImageReceiver().i0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                td5Var.I4.getAvatarImageView().t(i, i, i2, i2);
+                td5Var.I4.getAvatarImageView().getImageReceiver().h(canvas, null);
+                td5Var.I4.getAvatarImageView().setRoundRadius(td5Var.I4.getAvatarImageView().getMeasuredHeight() / 2);
+                canvas.restore();
+            } else if (td5Var.L4 != null && td5Var.K4 == null && td5Var.A4) {
+                canvas.save();
+                float measuredHeight2 = (td5Var.L4.getAvatarImageView().getMeasuredHeight() / 2.0f) * (getMeasuredHeight() / td5Var.L4.getAvatarImageView().getMeasuredHeight());
+                float f3 = (1.0f - td5Var.S3) * measuredHeight2;
+                float M2 = ul.M(13.0f);
+                float f4 = td5Var.S3;
+                int i3 = (int) ((M2 * f4) + f3);
+                int i4 = (int) ((1.0f - f4) * measuredHeight2);
+                td5Var.L4.getAvatarImageView().getImageReceiver().i0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                td5Var.L4.getAvatarImageView().t(i3, i3, i4, i4);
+                td5Var.L4.getAvatarImageView().getImageReceiver().h(canvas, null);
+                td5Var.L4.getAvatarImageView().setRoundRadius(td5Var.L4.getAvatarImageView().getMeasuredHeight() / 2);
+                canvas.restore();
+            }
         }
+        qb5Var.setAlpha(td5Var.S3);
+        this.c.reset();
+        float measuredHeight3 = getMeasuredHeight();
+        float measuredWidth = getMeasuredWidth();
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, measuredHeight3, measuredWidth);
+        this.c.addRoundRect(rectF, new float[]{ul.M(13.0f), ul.M(13.0f), ul.M(13.0f), ul.M(13.0f), 0.0f, 0.0f, 0.0f, 0.0f}, Path.Direction.CCW);
         canvas.save();
-        nd5 nd5Var = this.d0;
-        nd5Var.w1.getEditText().setTranslationY(view.getMeasuredHeight() - nd5Var.m5.f);
-        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.clipPath(this.c);
+        if (qb5Var.j1) {
+            for (int i5 = 0; i5 < qb5Var.getChildCount(); i5++) {
+                view = qb5Var.getChildAt(i5);
+                if (view instanceof e09) {
+                    break;
+                }
+            }
+        }
+        view = null;
+        if (view != null && (te5Var = td5Var.K4) != null && te5Var.w && !td5Var.r4) {
+            canvas.save();
+            Rect rect = this.a;
+            rect.setEmpty();
+            qb5Var.getChildVisibleRect(view, rect, null);
+            int i6 = rect.left;
+            if (i6 < (-qb5Var.getMeasuredWidth())) {
+                i6 += qb5Var.getMeasuredWidth() << 1;
+            } else if (i6 > qb5Var.getMeasuredWidth()) {
+                i6 -= qb5Var.getMeasuredWidth() << 1;
+            }
+            canvas.translate(i6, 0.0f);
+            td5Var.K4.draw(canvas);
+            canvas.restore();
+        }
+        super.dispatchDraw(canvas);
         canvas.restore();
-        return drawChild;
     }
 
-    @Override // pw3
-    public final void g() {
-        super.g();
-        s44 emojiView = getEmojiView();
-        if (emojiView != null) {
-            emojiView.x0 = false;
-            emojiView.x2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(this.d0.b.getPaddingBottom());
-        }
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.d.b.invalidate();
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ta4 ta4Var = this.d0.m5;
-        if (ta4Var.f == 0.0f) {
-            ta4Var.c(getMeasuredHeight());
-        } else {
-            ta4Var.a(getMeasuredHeight());
-        }
-    }
-
-    @Override // pw3
-    public final void r() {
-        int max = this.e ? Math.max(0, getEmojiPadding()) : this.N ? Math.max(0, getKeyboardHeight()) : 0;
-        cbd cbdVar = this.d0.s3;
-        if (max > 0) {
-            cbdVar.g(max);
-        } else {
-            cbdVar.i(false);
-        }
+        int min = Math.min(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + min, TLObject.FLAG_30));
     }
 }

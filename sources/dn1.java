@@ -1,85 +1,106 @@
 // default package
 
-import android.content.Context;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.TextView;
+import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.regex.Pattern;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dn1 implements Runnable {
-    public final /* synthetic */ byte a;
+public final /* synthetic */ class dn1 implements View.OnClickListener {
+    public final /* synthetic */ byte a = 0;
     public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ nt7 e;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ e d;
+    public final /* synthetic */ Serializable e;
 
-    public /* synthetic */ dn1(bw1 bw1Var, long j, boolean z, boolean z2) {
-        this.a = (byte) 0;
-        this.e = bw1Var;
-        this.d = j;
+    public /* synthetic */ dn1(gw1 gw1Var, TLRPC.User user, String str, boolean z, int i) {
+        this.d = gw1Var;
+        this.e = str;
         this.b = z;
-        this.c = z2;
+        this.c = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        int i = 2131751871;
-        long j = this.d;
-        boolean z = this.c;
-        boolean z2 = this.b;
-        nt7 nt7Var = this.e;
+        Serializable serializable = this.e;
+        int i = this.c;
+        boolean z = this.b;
+        e eVar = this.d;
+        byte b2 = 0;
         switch (b) {
             case 0:
-                ((bw1) nt7Var).c9(j, z2, z);
-                break;
-            case 1:
-                op2 op2Var = (op2) nt7Var;
-                String M0 = ag6.M0(2131751872, null);
-                if (z2) {
-                    i = 2131751874;
-                } else if (z) {
-                    i = 2131751873;
-                }
-                rj.s0(op2Var, M0, ag6.M0(i, null), ag6.M0(2131745995, null), true, new ip2(op2Var, j, (byte) 0));
-                break;
-            case 2:
-                oq2 oq2Var = (oq2) nt7Var;
-                Context context = oq2Var.getContext();
-                hvb hvbVar = oq2Var.H0;
-                String M02 = ag6.M0(2131751872, null);
-                if (z2) {
-                    i = 2131751874;
-                } else if (z) {
-                    i = 2131751873;
-                }
-                qd M = rj.M(context, hvbVar, M02, ag6.M0(i, null), ag6.M0(2131745995, null), new wt((Object) oq2Var, j, (byte) 10));
-                M.show();
-                TextView textView = (TextView) M.c(-1);
-                if (textView != null) {
-                    jwb.X(textView, lvb.q7, null);
+                gw1 gw1Var = (gw1) eVar;
+                String str = (String) serializable;
+                Pattern pattern = xj.a;
+                if (gw1Var.getParentActivity() != null) {
+                    qy0 i2 = er8.i(gw1Var.getParentActivity(), false, 1, null);
+                    i2.O = fg6.M0(z ? 2131752152 : 2131752151, null);
+                    i2.P = true;
+                    LinearLayout linearLayout = new LinearLayout(gw1Var.getParentActivity());
+                    linearLayout.setOrientation(1);
+                    TextView textView = new TextView(gw1Var.getParentActivity());
+                    linearLayout.addView(textView, n0f.t(-1, -1, 0, 21, 0, 21, 8));
+                    qwb.X(textView, svb.G6, null);
+                    textView.setTextSize(1, 16.0f);
+                    textView.setText(ul.U2(fg6.a0("ChatWithAdminMessage", null, 2131752150, str, fg6.s(i, false))));
+                    TextView textView2 = new TextView(gw1Var.getParentActivity());
+                    textView2.setPadding(ul.M(34.0f), 0, ul.M(34.0f), 0);
+                    textView2.setGravity(17);
+                    textView2.setTextSize(1, 14.0f);
+                    textView2.setTypeface(ul.o());
+                    textView2.setText(fg6.M0(2131749021, null));
+                    qwb.X(textView2, svb.Hi, null);
+                    int M = ul.M(8.0f);
+                    int i3 = svb.Di;
+                    int x0 = svb.x0(null, i3, false);
+                    int i4 = svb.Fi;
+                    int x02 = svb.x0(null, i4, false);
+                    kg0 i0 = svb.i0(M, M, M, M, x0, x02, x02);
+                    mwb M2 = qwb.M(i3);
+                    mwb M3 = qwb.M(i4);
+                    textView2.setBackground(i0);
+                    qwb.j(textView2, i0, M2, M3, null);
+                    linearLayout.addView(textView2, n0f.t(-1, 48, 0, 16, 12, 16, 8));
+                    i2.N = linearLayout;
+                    i2.show();
+                    textView2.setOnClickListener(new fh(i2, b2));
                     break;
                 }
                 break;
             default:
-                kh7 kh7Var = (kh7) nt7Var;
-                ArrayList arrayList = z2 ? kh7Var.o0 : kh7Var.n0;
-                if (!z) {
-                    arrayList.remove(Long.valueOf(j));
-                    break;
-                } else if (!arrayList.contains(Long.valueOf(j))) {
-                    arrayList.add(Long.valueOf(j));
-                    break;
-                }
+                xl3 xl3Var = (xl3) eVar;
+                ArrayList arrayList = (ArrayList) serializable;
+                String M0 = fg6.M0(2131743504, null);
+                int i5 = svb.vj;
+                SpannableStringBuilder P2 = ul.P2(M0, i5, 0, new gj3(xl3Var, (byte) 19), null);
+                SpannableString spannableString = new SpannableString(">");
+                ro2 ro2Var = new ro2(R.drawable.attach_arrow_right, 0);
+                ro2Var.y = svb.x0(null, i5, false);
+                ro2Var.I = 0.7f;
+                ro2Var.J = 0.7f;
+                ro2Var.F = ul.M(12.0f);
+                spannableString.setSpan(ro2Var, 0, spannableString.length(), 33);
+                ul.I2(P2, spannableString, ">");
+                h41.b0(xl3Var).I(R.raw.contact_check, fg6.M0(z ? 2131743505 : 2131743506, null), P2).j();
+                qh7.s1(i).R1().f(true, arrayList, new t7c((byte) 1));
+                qh7.s1(i).R1().a();
                 break;
         }
     }
 
-    public /* synthetic */ dn1(nt7 nt7Var, boolean z, boolean z2, long j, byte b) {
-        this.a = b;
-        this.e = nt7Var;
+    public /* synthetic */ dn1(xl3 xl3Var, boolean z, int i, ArrayList arrayList) {
+        this.d = xl3Var;
         this.b = z;
-        this.c = z2;
-        this.d = j;
+        this.c = i;
+        this.e = arrayList;
     }
 }

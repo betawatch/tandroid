@@ -1,37 +1,49 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.messenger.Utilities;
+import java.util.Arrays;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class fwa {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public long e;
-    public float f;
-    public final /* synthetic */ gwa g;
+public final /* synthetic */ class fwa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jwa b;
 
-    public fwa(gwa gwaVar) {
-        this.g = gwaVar;
+    public /* synthetic */ fwa(jwa jwaVar, byte b) {
+        this.a = b;
+        this.b = jwaVar;
     }
 
-    public final void a(long j, boolean z) {
-        gwa gwaVar = this.g;
-        RectF rectF = gwaVar.a;
-        vbd vbdVar = Utilities.c;
-        this.e = j + 2000 + vbdVar.nextInt(1000);
-        RectF rectF2 = z ? gwaVar.b : rectF;
-        float abs = Math.abs(((int) vbdVar.nextLong()) % rectF2.width()) + rectF2.left;
-        float abs2 = Math.abs(((int) vbdVar.nextLong()) % rectF2.height()) + rectF2.top;
-        this.a = abs;
-        this.b = abs2;
-        double atan2 = Math.atan2(abs - rectF.centerX(), this.b - rectF.centerY());
-        this.c = (float) Math.sin(atan2);
-        this.d = (float) Math.cos(atan2);
-        vbdVar.nextInt(50);
-        this.f = 0.0f;
+    @Override // java.lang.Runnable
+    public final void run() {
+        ya yaVar;
+        hhc hhcVar;
+        byte b = this.a;
+        jwa jwaVar = this.b;
+        switch (b) {
+            case 0:
+                if (!Arrays.equals(jwaVar.n, DictationAsr.P()) && jwaVar.getParentActivity() != null && jwaVar.a != null) {
+                    jwaVar.e0(jwaVar.getParentActivity());
+                    jwaVar.a.h3.O(true);
+                    jwaVar.f0();
+                    jwaVar.g0();
+                    break;
+                } else if (jwaVar.x != DictationAsr.m() && (yaVar = jwaVar.a) != null && (hhcVar = yaVar.h3) != null) {
+                    hhcVar.O(true);
+                    jwaVar.g0();
+                    break;
+                } else {
+                    jwaVar.i0();
+                    break;
+                }
+                break;
+            case 1:
+                jwaVar.showDialog(new tr8((e) jwaVar, 8, true));
+                break;
+            default:
+                jwaVar.i0();
+                break;
+        }
     }
 }

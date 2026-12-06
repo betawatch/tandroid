@@ -1,107 +1,202 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public class od0 implements s5a {
-    public final /* synthetic */ byte a;
-    public final long b;
-    public final Object c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public od0(long j, long j2) {
-        this.a = (byte) 2;
-        this.b = j;
-        u5a u5aVar = j2 == 0 ? u5a.c : new u5a(0L, j2);
-        this.c = new r5a(u5aVar, u5aVar);
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class od0 extends Drawable {
+    public final View a;
+    public final int b;
+    public boolean d;
+    public final int e;
+    public final int f;
+    public final float g;
+    public final pb6 c = new pb6(new v35(this, (byte) 8), n63.h, 380);
+    public final ArrayList h = new ArrayList();
+    public int i = yt7.d4;
+
+    public od0(int i, View view, int i2, int i3, float f) {
+        this.b = i;
+        this.a = view;
+        this.e = i2;
+        this.f = i3;
+        this.g = f;
     }
 
-    @Override // s5a
-    public final boolean c() {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return true;
-            default:
-                return false;
+    public final void a() {
+        if (this.d) {
+            return;
+        }
+        this.d = true;
+        ArrayList arrayList = this.h;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            nd0 nd0Var = (nd0) obj;
+            if (nd0Var.c != 0 && !nd0Var.d) {
+                nd0Var.d = true;
+                nd0Var.a.I();
+            }
         }
     }
 
-    @Override // s5a
-    public final boolean d() {
-        byte b = this.a;
-        return false;
+    public final void b() {
+        if (this.d) {
+            this.d = false;
+            ArrayList arrayList = this.h;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                nd0 nd0Var = (nd0) obj;
+                if (nd0Var.d) {
+                    nd0Var.d = false;
+                    nd0Var.a.K();
+                }
+            }
+        }
     }
 
-    @Override // s5a
-    public final r5a e(long j) {
-        long j2;
-        long j3;
-        byte b = this.a;
-        int i = 1;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                qd0 qd0Var = (qd0) obj;
-                r5a b2 = qd0Var.i[0].b(j);
+    public final void c(Canvas canvas) {
+        Rect bounds = getBounds();
+        if (bounds.isEmpty() || this.i == 0) {
+            return;
+        }
+        float f = bounds.left;
+        float f2 = bounds.top;
+        pb6 pb6Var = this.c;
+        canvas.saveLayer(f, f2, f + pb6Var.d.f.a, f2 + this.e, null);
+        for (int size = pb6Var.b.size() - 1; size >= 0; size--) {
+            mb6 i = pb6Var.i(size);
+            RectF b = i.b();
+            Object obj = i.a;
+            float f3 = i.f.a;
+            float c = i.c();
+            float f4 = b.left + f3;
+            float width = b.width() - f3;
+            float f5 = f + f4;
+            float f6 = width / 2.0f;
+            float f7 = f5 + f6;
+            float f8 = f2 + f6;
+            canvas.save();
+            canvas.scale(c, c, f7, f8);
+            canvas.drawCircle(f7, f8, f6 + this.g, svb.Em);
+            nd0 nd0Var = (nd0) obj;
+            nd0Var.a.i0(f5, f2, width, width);
+            nd0Var.a.setAlpha((this.i / 255.0f) * i.c());
+            nd0Var.a.h(canvas, null);
+            canvas.restore();
+        }
+        canvas.restore();
+    }
+
+    public final void d(List list, boolean z) {
+        nd0 nd0Var;
+        pb6 pb6Var = this.c;
+        if (list == null || list.isEmpty()) {
+            pb6Var.m(null, z);
+            return;
+        }
+        if (!z) {
+            pb6Var.m(null, false);
+        }
+        ArrayList arrayList = new ArrayList(list.size());
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            long n = ai3.n((TLRPC.Peer) it.next());
+            ArrayList arrayList2 = this.h;
+            int size = arrayList2.size();
+            int i = 0;
+            while (true) {
+                if (i >= size) {
+                    nd0Var = null;
+                    break;
+                }
+                Object obj = arrayList2.get(i);
+                i++;
+                nd0Var = (nd0) obj;
+                if (nd0Var.c == n) {
+                    break;
+                }
+            }
+            if (nd0Var == null) {
+                int size2 = arrayList2.size();
+                int i2 = 0;
                 while (true) {
-                    jj2[] jj2VarArr = qd0Var.i;
-                    if (i >= jj2VarArr.length) {
-                        return b2;
+                    if (i2 >= size2) {
+                        nd0Var = null;
+                        break;
                     }
-                    r5a b3 = jj2VarArr[i].b(j);
-                    if (b3.a.b < b2.a.b) {
-                        b2 = b3;
+                    Object obj2 = arrayList2.get(i2);
+                    i2++;
+                    nd0Var = (nd0) obj2;
+                    if (nd0Var.c == 0) {
+                        break;
                     }
-                    i++;
                 }
-            case 1:
-                in4 in4Var = (in4) obj;
-                in4Var.k.getClass();
-                y17 y17Var = in4Var.k;
-                long[] jArr = (long[]) y17Var.b;
-                long[] jArr2 = (long[]) y17Var.c;
-                int f = wjc.f(jArr, wjc.j((in4Var.e * j) / 1000000, 0L, in4Var.j - 1), false);
-                if (f == -1) {
-                    j3 = 0;
-                    j2 = 0;
+            }
+            if (nd0Var == null) {
+                nd0Var = new nd0(this, this.a);
+                arrayList2.add(nd0Var);
+            }
+            nd0 nd0Var2 = nd0Var;
+            ImageReceiver imageReceiver = nd0Var2.a;
+            uc0 uc0Var = nd0Var2.b;
+            if (nd0Var2.c != n) {
+                nd0Var2.c = n;
+                TLObject b2 = qh7.s1(this.b).b2(n);
+                if (b2 != null) {
+                    uc0Var.o(b2);
+                    imageReceiver.U(b2, uc0Var, null);
                 } else {
-                    j2 = jArr[f];
-                    j3 = jArr2[f];
+                    uc0Var.j(n, "", "", null);
+                    imageReceiver.f();
                 }
-                int i2 = in4Var.e;
-                long j4 = (j2 * 1000000) / i2;
-                long j5 = this.b;
-                u5a u5aVar = new u5a(j4, j3 + j5);
-                if (j4 == j || f == jArr.length - 1) {
-                    return new r5a(u5aVar, u5aVar);
-                }
-                int i3 = f + 1;
-                return new r5a(u5aVar, new u5a((jArr[i3] * 1000000) / i2, j5 + jArr2[i3]));
-            default:
-                return (r5a) obj;
+            }
+            arrayList.add(nd0Var2);
+            if (this.d && !nd0Var2.d) {
+                nd0Var2.d = true;
+                imageReceiver.I();
+            }
         }
+        pb6Var.m(arrayList, z);
     }
 
-    @Override // s5a
-    public final long h() {
-        switch (this.a) {
-            case 0:
-                return this.b;
-            case 1:
-                return ((in4) this.c).b();
-            default:
-                return this.b;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        c(canvas);
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public od0(long j) {
-        this(j, 0L);
-        this.a = (byte) 2;
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return this.i;
     }
 
-    public /* synthetic */ od0(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.i = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

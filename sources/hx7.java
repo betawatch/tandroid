@@ -1,15 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public interface hx7 {
-    hx7 a(ud4 ud4Var, Object obj);
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class hx7 extends g2e {
+    public final /* synthetic */ g61 a;
 
-    hx7 d(ud4 ud4Var, boolean z);
+    public hx7(g61 g61Var) {
+        this.a = g61Var;
+    }
 
-    hx7 e(ud4 ud4Var, int i);
-
-    hx7 f(ud4 ud4Var, double d);
-
-    hx7 g(ud4 ud4Var, long j);
+    @Override // g2e, ly0
+    public final boolean b() {
+        return !this.a.R;
+    }
 }

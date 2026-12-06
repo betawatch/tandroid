@@ -1,107 +1,37 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class kyc extends FrameLayout implements evb {
-    public final hvb a;
-    public final x0 b;
-    public final TextView[] c;
-    public int d;
-    public boolean e;
-    public final um f;
-    public final Paint h;
+public final class kyc extends jzc {
+    public final /* synthetic */ wyc m0;
 
-    public kyc(Context context, CharSequence[] charSequenceArr, pw9 pw9Var, hvb hvbVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kyc(wyc wycVar, Context context) {
         super(context);
-        this.d = 0;
-        this.e = false;
-        this.h = new Paint(1);
-        this.a = hvbVar;
-        x0 x0Var = new x0(this, context, hvbVar);
-        this.b = x0Var;
-        this.f = new um(new jyc(this, (byte) 0), 420L, j63.h);
-        x0Var.setOrientation(0);
-        x0Var.setPadding(pl.M(3.0f), pl.M(3.0f), pl.M(3.0f), pl.M(3.0f));
-        this.c = new TextView[charSequenceArr.length];
-        int i = 0;
-        while (i < charSequenceArr.length) {
-            TextView textView = new TextView(context);
-            textView.setPadding(pl.M(12.0f), pl.M(6.0f), pl.M(12.0f), pl.M(6.0f));
-            textView.setTypeface(pl.o());
-            textView.setTextSize(1, 14.0f);
-            textView.setText(charSequenceArr[i]);
-            textView.setOnClickListener(new ie((Object) this, (Object) pw9Var, i, (byte) 21));
-            x6f.a(textView);
-            this.b.addView(textView, j0f.q(-2, -2, 0.0f, 19, i == 0 ? 0 : 3, 0, 0, 0));
-            this.c[i] = textView;
-            i++;
-        }
-        addView(this.b, j0f.e(-2, -2, 17));
-        updateColors();
+        this.m0 = wycVar;
     }
 
-    public final void a() {
-        int i = 0;
-        float e = this.f.e(false, this.d);
-        while (true) {
-            TextView[] textViewArr = this.c;
-            if (i >= textViewArr.length) {
-                this.b.invalidate();
-                return;
-            }
-            float l = Utilities.l(1.0f - Math.abs(e - i));
-            TextView textView = textViewArr[i];
-            int i2 = lvb.z6;
-            hvb hvbVar = this.a;
-            textView.setTextColor(mo2.f(l, lvb.v0(i2, hvbVar), lvb.v0(lvb.Fi, hvbVar)));
-            i++;
-        }
-    }
-
-    @Override // evb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(lvb.z6));
-        hashSet.add(Integer.valueOf(lvb.Fi));
-        hashSet.add(Integer.valueOf(lvb.d6));
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        x0 x0Var;
-        if (this.e && view == (x0Var = this.b)) {
-            float O = pl.O(1.67f);
-            float O2 = pl.O(0.67f);
-            Paint paint = this.h;
-            paint.setShadowLayer(O, 0.0f, O2, 520093696);
-            paint.setColor(lvb.v0(lvb.d6, this.a));
-            RectF rectF = pl.P;
-            rectF.set(x0Var.getX(), x0Var.getY(), x0Var.getX() + x0Var.getWidth(), x0Var.getY() + x0Var.getHeight());
-            canvas.drawRoundRect(rectF, pl.M(18.0f), pl.M(18.0f), paint);
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    public void setSelected(int i) {
-        if (this.d == i) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, 0);
+        wyc wycVar = this.m0;
+        if (wycVar.r <= 0 || getMeasuredHeight() <= wycVar.r) {
             return;
         }
-        this.d = i;
-        a();
+        int paddingRight = getPaddingRight() + getPaddingLeft();
+        int paddingBottom = getPaddingBottom() + getPaddingTop();
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, wycVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), TLObject.FLAG_30), 0);
     }
 
-    @Override // evb
-    public final void updateColors() {
-        a();
-        this.b.setBackground(this.e ? null : lvb.b0(pl.M(18.0f), lvb.v0(lvb.d6, this.a)));
+    @Override // jzc
+    public final void setStickerStyle(float[] fArr) {
+        super.setStickerStyle(fArr);
+        wyc wycVar = this.m0;
+        wycVar.c1(wycVar.F0);
+        wycVar.d1(fArr);
     }
 }

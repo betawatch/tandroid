@@ -1,36 +1,56 @@
 // default package
 
 import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class qj9 extends b8 {
-    public final int W;
-    public long a0;
-    public oj9 b0;
+public final class qj9 extends xfc {
+    public static final /* synthetic */ int b = 0;
 
-    public qj9(int i, hvb hvbVar, Context context) {
-        super(0, hvbVar, context, false, false);
-        this.W = i;
-        setPadding(pl.M(18.0f), 0, pl.M(18.0f), 0);
-        c(lvb.E8, lvb.F8);
-        setIconColor(-1);
-        this.c.setTranslationX(pl.M(2.0f));
-        this.c.setScaleX(1.2f);
-        this.c.setScaleY(1.2f);
-        a(2);
-        setBackground(null);
-        this.c.addOnAttachStateChangeListener(new fd(this, (byte) 16));
+    static {
+        xfc.h(new qj9());
     }
 
-    @Override // b8, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = pl.M(250.0f);
+    @Override // xfc
+    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
+        rj9 rj9Var = (rj9) view;
+        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) yfcVar.H;
+        int i = yfcVar.A;
+        String str = (String) yfcVar.m;
+        boolean z2 = yfcVar.e;
+        rj9Var.getClass();
+        ShapeDrawable K = svb.K(ul.M(20.0f), stargiftattributebackdrop.center_color | (-16777216));
+        CharSequence charSequence = stargiftattributebackdrop.name;
+        if (!TextUtils.isEmpty(str)) {
+            charSequence = ul.w1(charSequence, str, rj9Var.P);
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+        if (i > 0) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
+            spannableStringBuilder.append((CharSequence) "  ");
+            int length = spannableStringBuilder.length();
+            spannableStringBuilder.append((CharSequence) Integer.toString(i));
+            spannableStringBuilder.setSpan(new vfc(ul.o()), length, spannableStringBuilder.length(), 33);
+            charSequence = spannableStringBuilder;
+        }
+        rj9Var.k(charSequence, 0, K);
+        rj9Var.setChecked(z2);
+    }
+
+    @Override // xfc
+    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        rj9 rj9Var = new rj9(0, nvbVar, context, false, false);
+        rj9Var.setPadding(ul.M(18.0f), 0, ul.M(18.0f), 0);
+        rj9Var.c(svb.E8, svb.F8);
+        rj9Var.h(-1, PorterDuff.Mode.MULTIPLY);
+        rj9Var.c.setTranslationX(ul.M(2.0f));
+        rj9Var.a(2);
+        rj9Var.setBackground(null);
+        return rj9Var;
     }
 }

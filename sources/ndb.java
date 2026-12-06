@@ -1,14 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class ndb extends h55 {
-    public int n;
-    public int o;
+import java.util.List;
 
-    @Override // h55
-    public final void e() {
-        d(lvb.w0(null, this.n, false), lvb.w0(null, this.o, false), 0, 0);
-        super.e();
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ndb implements nkc {
+    public final /* synthetic */ odb a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ List d;
+
+    public /* synthetic */ ndb(odb odbVar, boolean z, int i, List list) {
+        this.a = odbVar;
+        this.b = z;
+        this.c = i;
+        this.d = list;
+    }
+
+    @Override // nkc
+    public final Object a(Object obj) {
+        return Boolean.valueOf(this.a.q(this.c, this.d, this.b));
     }
 }

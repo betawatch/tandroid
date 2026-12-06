@@ -1,80 +1,181 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
+import android.graphics.Bitmap;
+import android.text.TextUtils;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.RLottieNative;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class c99 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final RadioButton c;
-    public byte d;
+public class c99 extends d99 {
+    public volatile RLottieNative V0;
+    public boolean W0;
+    public boolean X0;
+    public volatile boolean Y0;
+    public boolean Z0;
+    public final int a1;
+    public int b1;
 
-    public c99(Context context, hvb hvbVar) {
-        super(context);
-        this.d = (byte) 50;
-        RadioButton radioButton = new RadioButton(context);
-        this.c = radioButton;
-        radioButton.setSize(pl.M(20.0f));
-        jwb.O(radioButton, lvb.D5, lvb.E5, hvbVar);
-        boolean z = ag6.a0;
-        addView(radioButton, j0f.d(22, 22.0f, (z ? 5 : 3) | 48, z ? 0 : 18, 14.0f, z ? 18 : 0, 0.0f));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        jwb.X(textView, lvb.j5, hvbVar);
-        xq8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setGravity((ag6.a0 ? 5 : 3) | 16);
-        boolean z2 = ag6.a0;
-        addView(textView, j0f.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21 : 51, 13.0f, z2 ? 51 : 21, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        jwb.X(textView2, lvb.y6, hvbVar);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setGravity((ag6.a0 ? 5 : 3) | 16);
-        textView2.setVisibility(8);
-        boolean z3 = ag6.a0;
-        addView(textView2, j0f.d(-2, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 21 : 51, 37.0f, z3 ? 51 : 21, 0.0f));
-    }
-
-    public final void a(int i, int i2) {
-        this.c.b(i, i2);
-    }
-
-    public final void b(CharSequence charSequence, boolean z) {
-        this.a.setText(charSequence);
-        this.b.setVisibility(8);
-        this.c.a(z, false);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.c.f);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        TextView textView = this.b;
-        if (textView.getVisibility() == 0) {
-            textView.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i) - pl.M(72.0f), TLObject.FLAG_30), i2);
-        }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
-        int M = pl.M(this.d);
-        if (textView.getVisibility() == 0) {
-            i3 = textView.getMeasuredHeight() + pl.M(4.0f);
+    public c99(String str, int i, int i2) {
+        super(i, i2);
+        String x2;
+        this.a1 = -1;
+        this.K = (byte) 1;
+        if ("🎲".equals(str)) {
+            x2 = ul.x2(null, R.raw.diceloop);
+            this.a1 = 60;
         } else {
-            i3 = 0;
+            x2 = "🎯".equals(str) ? ul.x2(null, R.raw.dartloop) : null;
         }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(M + i3, TLObject.FLAG_30));
+        getPaint().setFlags(2);
+        if (TextUtils.isEmpty(x2)) {
+            return;
+        }
+        this.n0 = RLottieNative.b(x2, this.e, null, null);
+    }
+
+    @Override // d99
+    public void d() {
+        byte b = this.K;
+        if (b != 1) {
+            if (b == 2) {
+                int i = this.b0 + 1;
+                if (i < this.b1) {
+                    this.b0 = i;
+                    return;
+                } else {
+                    this.O = true;
+                    this.N++;
+                    return;
+                }
+            }
+            return;
+        }
+        int i2 = this.b0 + 1;
+        int i3 = this.a1;
+        if (i3 == -1) {
+            i3 = this.e[0];
+        }
+        if (i2 < i3) {
+            this.b0 = i2;
+            return;
+        }
+        this.b0 = 0;
+        this.O = false;
+        if (this.V0 != null) {
+            this.K = (byte) 2;
+        }
+        if (this.E) {
+            this.y = null;
+            this.E = false;
+        }
+    }
+
+    @Override // d99
+    public int e() {
+        if (this.m0) {
+            return 3;
+        }
+        return (this.n0 == null || (this.K == 2 && this.V0 == null)) ? 2 : 1;
+    }
+
+    @Override // d99
+    public void l() {
+        if (this.W) {
+            i();
+            if (this.Q == null && this.n0 != null) {
+                z(true);
+            }
+        }
+        if (this.n0 == null && this.V0 == null && this.C0 == null) {
+            A();
+            return;
+        }
+        this.U = true;
+        if (!r()) {
+            stop();
+        }
+        if (this.l0) {
+            E();
+        }
+    }
+
+    @Override // d99
+    public final boolean s() {
+        return this.Z0;
+    }
+
+    @Override // d99
+    public final boolean v() {
+        return false;
+    }
+
+    @Override // d99
+    public int x(Bitmap bitmap, boolean z) {
+        RLottieNative rLottieNative;
+        byte b = this.K;
+        if (b == 1) {
+            rLottieNative = this.n0;
+        } else if (b == 2) {
+            rLottieNative = this.V0;
+            if (this.Y0) {
+                this.b0 = this.b1 - 1;
+            }
+        } else {
+            rLottieNative = this.n0;
+        }
+        return rLottieNative.c(this.b0, bitmap, z) < 0 ? 2 : 1;
+    }
+
+    @Override // d99
+    public void y(boolean z) {
+        this.l0 = false;
+        this.m0 = true;
+        i();
+        g();
+        if (this.Z0 || this.W0) {
+            this.X0 = true;
+            return;
+        }
+        if (this.Q != null || this.y0) {
+            this.W = true;
+            return;
+        }
+        z(z);
+        il0 il0Var = this.C0;
+        if (il0Var != null) {
+            RandomAccessFile randomAccessFile = il0Var.s;
+            if (randomAccessFile != null) {
+                try {
+                    randomAccessFile.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+                il0Var.s = null;
+            }
+            il0Var.r = true;
+            this.C0 = null;
+        }
+        A();
+    }
+
+    @Override // d99
+    public final void z(boolean z) {
+        RLottieNative rLottieNative = this.n0;
+        RLottieNative rLottieNative2 = this.V0;
+        this.n0 = null;
+        this.V0 = null;
+        if (rLottieNative == null && rLottieNative2 == null) {
+            return;
+        }
+        zy8 zy8Var = new zy8(rLottieNative, rLottieNative2, (byte) 21);
+        if (z) {
+            cr3.a(zy8Var);
+        } else {
+            Utilities.e.b(zy8Var);
+        }
     }
 }

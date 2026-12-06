@@ -1,35 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class m33 extends vv4 implements jv4 {
-    public final /* synthetic */ byte a;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ m33(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
-        super(i, obj, cls, str, str2, i2);
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class m33 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j43 b;
+
+    public /* synthetic */ m33(j43 j43Var, byte b) {
         this.a = b;
+        this.b = j43Var;
     }
 
-    @Override // jv4
-    public final Object invoke(Object obj, Object obj2) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        j43 j43Var = this.b;
+        switch (b) {
             case 0:
-                ((k43) this.receiver).getClass();
+                j43Var.F(new w23((CharSequence) null, (byte) 2));
                 break;
             case 1:
-                ((k43) this.receiver).getClass();
+                j43Var.F(new w23((CharSequence) null, (byte) 2));
                 break;
             case 2:
-                ((k43) this.receiver).getClass();
+                j43Var.onResult(null);
                 break;
             case 3:
-                ((k43) this.receiver).getClass();
+                CredentialProviderPlayServicesImpl.onCreateCredential$lambda$5$lambda$4(j43Var);
+                break;
+            case 4:
+                CredentialProviderPlayServicesImpl.onGetCredential$lambda$3$lambda$2(j43Var);
+                break;
+            case 5:
+                CredentialProviderPlayServicesImpl.onGetCredential$lambda$1$lambda$0(j43Var);
+                break;
+            case 6:
+                j43Var.onResult(null);
+                break;
+            case 7:
+                CredentialProviderPlayServicesImpl.onClearCredential$lambda$7$lambda$6(j43Var);
+                break;
+            case 8:
+                j43Var.onResult(null);
+                break;
+            case 9:
+                j43Var.F(new vy4("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
                 break;
             default:
-                ((k43) this.receiver).getClass();
+                j43Var.F(new vy4("No provider data returned.", (byte) 2));
                 break;
         }
-        return k43.b((String) obj, (String) obj2);
     }
 }

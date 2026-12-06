@@ -1,63 +1,27 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class agd implements Handler.Callback {
-    public final mc9 a;
-    public final qf9 n;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public volatile boolean e = false;
-    public final AtomicInteger f = new AtomicInteger(0);
-    public boolean h = false;
-    public final Object r = new Object();
+public abstract class agd {
+    public final byte a;
 
-    public agd(Looper looper, mc9 mc9Var) {
-        this.a = mc9Var;
-        this.n = new qf9(looper, this);
+    /* JADX WARN: Multi-variable type inference failed */
+    public agd(int i) {
+        this.a = i;
     }
 
-    public final void a(e45 e45Var) {
-        n4f.h(e45Var);
-        synchronized (this.r) {
-            ArrayList arrayList = this.d;
-            if (arrayList.contains(e45Var)) {
-                String valueOf = String.valueOf(e45Var);
-                StringBuilder sb = new StringBuilder(valueOf.length() + 67);
-                sb.append("registerConnectionFailedListener(): listener ");
-                sb.append(valueOf);
-                sb.append(" is already registered");
-                Log.w("GmsClientEvents", sb.toString());
-            } else {
-                arrayList.add(e45Var);
-            }
-        }
+    public static Status e(RemoteException remoteException) {
+        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        int i = message.what;
-        if (i != 1) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
-            sb.append("Don't know how to handle message: ");
-            sb.append(i);
-            Log.wtf("GmsClientEvents", sb.toString(), new Exception());
-            return false;
-        }
-        d45 d45Var = (d45) message.obj;
-        synchronized (this.r) {
-            if (this.e && this.a.m() && this.b.contains(d45Var)) {
-                d45Var.onConnected(null);
-            }
-        }
-        return true;
-    }
+    public abstract void a(Status status);
+
+    public abstract void b(RuntimeException runtimeException);
+
+    public abstract void c(bec becVar, boolean z);
+
+    public abstract void d(xed xedVar);
 }

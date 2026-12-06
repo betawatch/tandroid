@@ -1,47 +1,22 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uoa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ voa b;
-    public final /* synthetic */ String c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class uoa extends qla {
+    public final /* synthetic */ e Q2;
 
-    public /* synthetic */ uoa(voa voaVar, String str, byte b) {
-        this.a = b;
-        this.b = voaVar;
-        this.c = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uoa(Context context, String str, String str2, nvb nvbVar, e eVar) {
+        super(context, null, str, false, str2, false, nvbVar);
+        this.Q2 = eVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                voa voaVar = this.b;
-                String str = this.c;
-                voaVar.getClass();
-                pl.e3(new uoa(voaVar, str, b));
-                break;
-            default:
-                voa voaVar2 = this.b;
-                String str2 = this.c;
-                ArrayList arrayList = null;
-                voaVar2.f = null;
-                if (!ne2.T(voaVar2.n) && voaVar2.s.g1 != null) {
-                    arrayList = new ArrayList(voaVar2.s.g1.participants.participants);
-                }
-                voaVar2.r = 2;
-                if (arrayList != null) {
-                    Utilities.g.b(new ts9(voaVar2, str2, arrayList, (byte) 23));
-                } else {
-                    voaVar2.r = 1;
-                }
-                voaVar2.e.g(str2, false, false, true, false, ne2.T(voaVar2.n) ? voaVar2.n.id : 0L, false, 2, 1);
-                break;
-        }
+    @Override // qla
+    public final void G0(qm6 qm6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        ul.f3(new j69(this.Q2, qm6Var, i, (byte) 9), 100L);
     }
 }

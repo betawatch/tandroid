@@ -1,74 +1,42 @@
 // default package
 
 import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
+import java.lang.ref.WeakReference;
 import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class hed extends qf9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class hed implements ih0 {
+    public final WeakReference a;
+    public final so b;
+    public final boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ hed(Object obj, Looper looper, byte b) {
-        super(looper, (byte) 1);
-        this.a = b;
-        this.b = obj;
+    public hed(med medVar, so soVar, boolean z) {
+        this.a = new WeakReference(medVar);
+        this.b = soVar;
+        this.c = z;
     }
 
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        switch (this.a) {
-            case 0:
-                jed jedVar = (jed) this.b;
-                int i = message.what;
-                if (i == 1) {
-                    ReentrantLock reentrantLock = jedVar.b;
-                    reentrantLock.lock();
-                    try {
-                        if (jedVar.e()) {
-                            jedVar.i();
-                        }
-                        return;
-                    } finally {
-                        reentrantLock.unlock();
-                    }
+    @Override // ih0
+    public final void a(wu2 wu2Var) {
+        med medVar = (med) this.a.get();
+        if (medVar == null) {
+            return;
+        }
+        ReentrantLock reentrantLock = medVar.b;
+        r4f.j("onReportServiceBinding must be called on the GoogleApiClient handler thread", Looper.myLooper() == medVar.a.o.h);
+        reentrantLock.lock();
+        try {
+            if (medVar.j(0)) {
+                if (!wu2Var.c()) {
+                    medVar.e(wu2Var, this.b, this.c);
                 }
-                if (i == 2) {
-                    jedVar.g();
-                    return;
+                if (medVar.k()) {
+                    medVar.b();
                 }
-                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
-                sb.append("Unknown message id: ");
-                sb.append(i);
-                Log.w("GoogleApiClientImpl", sb.toString());
-                return;
-            default:
-                int i2 = message.what;
-                if (i2 != 1) {
-                    if (i2 == 2) {
-                        throw ((RuntimeException) message.obj);
-                    }
-                    StringBuilder sb2 = new StringBuilder(String.valueOf(i2).length() + 20);
-                    sb2.append("Unknown message id: ");
-                    sb2.append(i2);
-                    Log.w("GACStateManager", sb2.toString());
-                    return;
-                }
-                ned nedVar = (ned) message.obj;
-                oed oedVar = (oed) this.b;
-                nedVar.getClass();
-                oedVar.a.lock();
-                try {
-                    if (oedVar.m == nedVar.a) {
-                        nedVar.a();
-                    }
-                    return;
-                } finally {
-                    oedVar.a.unlock();
-                }
+            }
+        } finally {
+            reentrantLock.unlock();
         }
     }
 }

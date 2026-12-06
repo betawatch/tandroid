@@ -1,45 +1,27 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class n54 {
-    public final r54 a;
-    public final byte[] b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class n54 extends xfc {
+    public static final /* synthetic */ int b = 0;
 
-    public n54(r54 r54Var, byte[] bArr) {
-        if (r54Var == null) {
-            b8d.i("encoding is null");
-            throw null;
-        }
-        if (bArr == null) {
-            b8d.i("bytes is null");
-            throw null;
-        }
-        this.a = r54Var;
-        this.b = bArr;
+    static {
+        xfc.h(new n54());
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof n54)) {
-            return false;
-        }
-        n54 n54Var = (n54) obj;
-        if (this.a.equals(n54Var.a)) {
-            return Arrays.equals(this.b, n54Var.b);
-        }
-        return false;
+    @Override // xfc
+    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
+        o54 o54Var = (o54) view;
+        o54Var.n = (mkc) yfcVar.H;
+        o54Var.r = yfcVar;
+        o54Var.b(yfcVar.A, false);
     }
 
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
-    }
-
-    public final String toString() {
-        return "EncodedPayload{encoding=" + this.a + ", bytes=[...]}";
+    @Override // xfc
+    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        return new o54(context, nvbVar);
     }
 }

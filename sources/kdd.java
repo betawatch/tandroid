@@ -1,23 +1,20 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class kdd extends qcd {
-    @Override // qcd
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 2) {
-            return false;
-        }
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) vcd.a(parcel);
-        vcd.b(parcel);
-        b(bundle);
-        return true;
-    }
+public final class kdd implements em4 {
+    public static final pi0 b = new pi0("fpnvsdk", "FirebasePhoneNumberVerificationImpl");
+    public final fcd a;
 
-    public abstract void b(Bundle bundle);
+    public kdd(Context context, fcd fcdVar, ik0 ik0Var, ddd dddVar, String str, String str2) {
+        context.getClass();
+        str.getClass();
+        str2.getClass();
+        this.a = fcdVar;
+        cnb cnbVar = new cnb();
+        ve3 ve3Var = ir3.a;
+        eme.c(cnbVar, qn6.a);
+    }
 }

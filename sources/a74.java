@@ -1,44 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class a74 extends mz2 {
-    public static final /* synthetic */ int f = 0;
-    public long c;
-    public boolean d;
-    public xs e;
+public abstract class a74 {
+    public static final Pattern a = Pattern.compile("[\\\\&]");
+    public static final Pattern b = Pattern.compile("\\\\[!\"#$%&'()*+,./:;<=>?@\\[\\\\\\]^_`{|}~-]|&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
+    public static final Pattern c;
+    public static final fje d;
 
-    public final void f(boolean z) {
-        long j = this.c - (z ? 4294967296L : 1L);
-        this.c = j;
-        if (j > 0 || !this.d) {
-            return;
-        }
-        shutdown();
+    static {
+        Pattern.compile("(%[a-fA-F0-9]{0,2}|[^:/?#@!$&'()*+,;=a-zA-Z0-9\\-._~])");
+        c = Pattern.compile("[ \t\r\n]+");
+        d = new fje();
     }
 
-    public final void g(boolean z) {
-        this.c = (z ? 4294967296L : 1L) + this.c;
-        if (z) {
-            return;
+    public static String a(String str) {
+        if (!a.matcher(str).find()) {
+            return str;
         }
-        this.d = true;
+        Matcher matcher = b.matcher(str);
+        if (!matcher.find()) {
+            return str;
+        }
+        StringBuilder sb = new StringBuilder(str.length() + 16);
+        int i = 0;
+        do {
+            sb.append((CharSequence) str, i, matcher.start());
+            String group = matcher.group();
+            d.getClass();
+            if (group.charAt(0) == '\\') {
+                sb.append((CharSequence) group, 1, group.length());
+            } else {
+                sb.append(mm5.a(group));
+            }
+            i = matcher.end();
+        } while (matcher.find());
+        if (i != str.length()) {
+            sb.append((CharSequence) str, i, str.length());
+        }
+        return sb.toString();
     }
-
-    public abstract long h();
-
-    public final boolean i() {
-        xs xsVar = this.e;
-        if (xsVar == null) {
-            return false;
-        }
-        cr3 cr3Var = (cr3) (xsVar.isEmpty() ? null : xsVar.removeFirst());
-        if (cr3Var == null) {
-            return false;
-        }
-        cr3Var.run();
-        return true;
-    }
-
-    public abstract void shutdown();
 }

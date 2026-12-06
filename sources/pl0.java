@@ -1,57 +1,12 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class pl0 extends y1 {
+    public final nl0 a = new nl0();
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pl0 implements View.OnClickListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ ql0 b;
-
-    public /* synthetic */ pl0(ql0 ql0Var) {
-        this.b = ql0Var;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        ql0 ql0Var = this.b;
-        switch (b) {
-            case 0:
-                int i = ql0Var.w + 1;
-                ql0Var.w = i;
-                if (i >= 10) {
-                    ql0Var.setVisibility(8);
-                    tla.e1 = null;
-                    tla.x();
-                    break;
-                }
-                break;
-            default:
-                a.t();
-                boolean z = e21.a;
-                if (a.a.b(ql0Var.getContext())) {
-                    TLRPC.TL_help_appUpdate tL_help_appUpdate = ql0Var.n;
-                    if (!(tL_help_appUpdate.document instanceof TLRPC.TL_document)) {
-                        if (tL_help_appUpdate.url != null) {
-                            l11.u(ql0Var.getContext(), ql0Var.n.url);
-                            break;
-                        }
-                    } else if (!a.a.u((Activity) ql0Var.getContext(), ql0Var.n.document)) {
-                        ze4.H(ql0Var.s).Z(ql0Var.n.document, "update", 3, 1);
-                        ql0Var.a(true);
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    public /* synthetic */ pl0(ql0 ql0Var, LaunchActivity launchActivity) {
-        this.b = ql0Var;
+    @Override // y1
+    public final ll0 e() {
+        return this.a;
     }
 }

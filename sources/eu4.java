@@ -1,70 +1,31 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.util.Log;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class eu4 implements fv4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public abstract class eu4 {
+    public static final du4 a = du4.a;
 
-    public /* synthetic */ eu4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public static du4 a(ks4 ks4Var) {
+        while (ks4Var != null) {
+            if (ks4Var.t()) {
+                ks4Var.p();
+            }
+            ks4Var = ks4Var.N;
+        }
+        return a;
     }
 
-    @Override // fv4
-    public final Object apply(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                iu4 iu4Var = (iu4) obj2;
-                b9c b9cVar = (b9c) obj;
-                if (b9cVar == null) {
-                    return null;
-                }
-                if ((iu4Var.b & 2048) == 0 || !im2.e(b9cVar.g)) {
-                    return b9cVar;
-                }
-                return null;
-            case 1:
-                mm7 mm7Var = (mm7) obj2;
-                b9c b9cVar2 = (b9c) obj;
-                if (b9cVar2 == null) {
-                    return null;
-                }
-                if ((mm7Var.b & 1024) == 0 || !im2.e(b9cVar2.g)) {
-                    return b9cVar2;
-                }
-                return null;
-            case 2:
-                Bitmap bitmap = (Bitmap) obj;
-                int height = bitmap.getHeight();
-                int width = bitmap.getWidth();
-                ns5 ns5Var = (ns5) ((nm4) obj2).c;
-                if (!ns5Var.a(Math.max(height, width))) {
-                    return bitmap;
-                }
-                if (ns5Var.a(height)) {
-                    height--;
-                }
-                if (ns5Var.a(width)) {
-                    width--;
-                }
-                return vy.r(Bitmap.createScaledBitmap(bitmap, width, height, true));
-            default:
-                Bitmap bitmap2 = (Bitmap) obj;
-                int width2 = bitmap2.getWidth();
-                int i = ((md) obj2).b;
-                if (width2 > i || bitmap2.getHeight() > i) {
-                    float f = i;
-                    float width3 = bitmap2.getWidth();
-                    float height2 = bitmap2.getHeight();
-                    float min = Math.min(f / width3, f / height2);
-                    bitmap2 = Bitmap.createScaledBitmap(bitmap2, (int) (width3 * min), (int) (height2 * min), true);
-                }
-                return vy.r(bitmap2);
+    public static void b(ut4 ut4Var) {
+        if (pt4.K(3)) {
+            Log.d("FragmentManager", "StrictMode violation in ".concat(ut4Var.a.getClass().getName()), ut4Var);
         }
+    }
+
+    public static final void c(ks4 ks4Var, String str) {
+        str.getClass();
+        b(new ut4(ks4Var, "Attempting to reuse fragment " + ks4Var + " with previous ID " + str));
+        a(ks4Var).getClass();
     }
 }

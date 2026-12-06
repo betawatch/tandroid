@@ -1,27 +1,10 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
+import android.content.SharedPreferences;
 import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class eja extends e {
-    @Override // org.telegram.ui.ActionBar.e
-    public final Context getContext() {
-        return pl.X(LaunchActivity.H1);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final int getCurrentAccount() {
-        return this.currentAccount;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final Activity getParentActivity() {
-        Activity X = pl.X(a.b);
-        return X == null ? LaunchActivity.H1 : X;
-    }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public abstract class eja {
+    public static final SharedPreferences a = a.b.getSharedPreferences("mainconfig", 0);
 }

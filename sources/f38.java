@@ -1,126 +1,114 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.SweepGradient;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.os.Build;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class f38 extends FrameLayout {
-    public float a;
-    public float b;
-    private Path c;
-    public final /* synthetic */ id8 d;
-    public final /* synthetic */ fib e;
+public final class f38 extends iz3 {
+    public final /* synthetic */ q38 A1;
+    public final /* synthetic */ int z1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f38(fib fibVar, Context context, id8 id8Var) {
-        super(context);
-        this.e = fibVar;
-        this.d = id8Var;
-        this.c = new Path();
-        setWillNotDraw(false);
-        Paint paint = fibVar.r1;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(pl.M(2.0f));
+    public f38(q38 q38Var, Context context, dp5 dp5Var, int i) {
+        super(dp5Var, context, false, false);
+        this.A1 = q38Var;
+        this.z1 = i;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        ViewGroup barView;
-        Canvas canvas2;
-        super.onDraw(canvas);
-        fib fibVar = this.e;
-        rnb rnbVar = fibVar.u1;
-        Paint paint = fibVar.s1;
-        Paint paint2 = fibVar.r1;
-        Paint paint3 = fibVar.t1;
-        barView = fibVar.getBarView();
-        RectF rectF = pl.P;
-        int left = barView.getLeft();
-        t28 t28Var = fibVar.q1;
-        rectF.set(pl.W1(fibVar.x1, left, t28Var.getLeft()), pl.W1(fibVar.x1, barView.getTop(), t28Var.getTop()), pl.W1(fibVar.x1, barView.getRight(), t28Var.getRight()), pl.W1(fibVar.x1, barView.getBottom(), t28Var.getBottom()));
-        float W1 = pl.W1(fibVar.x1, pl.M(32.0f), pl.M(24.0f));
-        canvas.drawRoundRect(rectF, W1, W1, fibVar.y1);
-        if (barView.getChildCount() < 1 || fibVar.x1 == 1.0f) {
-            return;
+    @Override // iz3
+    public final boolean A0(Runnable runnable) {
+        kjb kjbVar = ((oib) this.A1).e2;
+        Activity activity = kjbVar.b;
+        if (activity == null) {
+            return true;
         }
-        canvas.save();
-        canvas.translate(barView.getLeft(), barView.getTop());
-        View childAt = barView.getChildAt(0);
-        if (barView instanceof s18) {
-            childAt = ((s18) barView).getColorClickableView();
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (activity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") == 0) {
+                return true;
+            }
+            activity.requestPermissions(new String[]{"android.permission.READ_MEDIA_AUDIO"}, yt7.z1);
+            kjbVar.z2 = (kn3) runnable;
+            return false;
         }
-        if (childAt.getAlpha() != 0.0f) {
-            canvas.scale(childAt.getScaleX(), childAt.getScaleY(), childAt.getPivotX(), childAt.getPivotY());
-            paint2.setAlpha((int) (childAt.getAlpha() * (1.0f - fibVar.x1) * 255.0f));
-            int width = (childAt.getWidth() - childAt.getPaddingLeft()) - childAt.getPaddingRight();
-            int height = (childAt.getHeight() - childAt.getPaddingTop()) - childAt.getPaddingBottom();
-            float x = (width / 2.0f) + childAt.getX() + childAt.getPaddingLeft();
-            float y = (height / 2.0f) + childAt.getY() + childAt.getPaddingTop();
-            int i = rnbVar.a;
-            int i2 = fibVar.T0;
-            View view = childAt;
-            if (i2 != -1) {
-                ViewGroup viewGroup = i2 == 0 ? fibVar.e1 : i2 == 2 ? fibVar.f1 : null;
-                View childAt2 = (viewGroup == null ? barView : viewGroup).getChildAt(0);
-                if (viewGroup instanceof s18) {
-                    childAt2 = ((s18) viewGroup).getColorClickableView();
+        if (activity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == 0) {
+            return true;
+        }
+        activity.requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, yt7.z1);
+        kjbVar.z2 = (kn3) runnable;
+        return false;
+    }
+
+    @Override // qy0
+    public final void g0() {
+        this.A1.L0(this.z1);
+    }
+
+    @Override // iz3
+    public final boolean y0(Integer num) {
+        l38 l38Var = this.A1.r0;
+        if (num.intValue() == 3) {
+            byte b = 0;
+            int i = 0;
+            for (int i2 = 0; i2 < l38Var.getChildCount(); i2++) {
+                if (l38Var.getChildAt(i2) instanceof ta9) {
+                    i++;
                 }
-                x = pl.T1(x, (((childAt2.getWidth() - childAt2.getPaddingLeft()) - childAt2.getPaddingRight()) / 2.0f) + childAt2.getX() + childAt2.getPaddingLeft(), fibVar.U0);
-                y = pl.T1(y, (((childAt2.getHeight() - childAt2.getPaddingTop()) - childAt2.getPaddingBottom()) / 2.0f) + childAt2.getY() + childAt2.getPaddingTop(), fibVar.U0);
             }
-            if (t28Var != null && t28Var.getChildCount() > 0) {
-                View childAt3 = t28Var.getChildAt(0);
-                x = pl.T1(x, (childAt3.getWidth() / 2.0f) + childAt3.getX() + (t28Var.getX() - barView.getLeft()), fibVar.x1);
-                y = pl.T1(y, (childAt3.getHeight() / 2.0f) + childAt3.getY() + (t28Var.getY() - barView.getTop()), fibVar.x1);
-                i = mo2.f(fibVar.x1, rnbVar.a, this.d.b(0));
+            int f = qh7.s1(this.a).n4.I1.f();
+            hy0 hy0Var = this.c;
+            if (i >= f && !uic.h(this.a).p()) {
+                String G = fg6.G(qh7.s1(this.a).n4.J1.f(), "StoryPremiumWidgets2", new Object[0]);
+                try {
+                    hy0Var.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+                new h41(hy0Var, this.H0).I(R.raw.star_premium_2, fg6.M0(2131748946, null), ul.P2(G, svb.Xc, 0, new dy3(this, b), this.H0)).k(true);
+                return false;
             }
-            if (x != this.a || y != this.b) {
-                this.a = x;
-                this.b = y;
-                paint2.setShader(new SweepGradient(x, y, new int[]{-1356981, -1146130, -10452764, -16711681, -7352832, -256, -23296, -1356981}, (float[]) null));
+            if (i >= qh7.s1(this.a).n4.J1.f()) {
+                try {
+                    hy0Var.performHapticFeedback(3);
+                } catch (Exception unused2) {
+                }
+                new h41(hy0Var, this.H0).I(R.raw.chats_infotip, fg6.M0(2131748722, "LimitReached"), fg6.G(qh7.s1(this.a).n4.J1.f(), "StoryReactionsWidgetLimit2", new Object[0])).k(true);
+                return false;
             }
-            float min = (Math.min(width, height) / 2.0f) - pl.M(0.5f);
-            if (t28Var != null && t28Var.getChildCount() > 0) {
-                View childAt4 = t28Var.getChildAt(0);
-                min = pl.T1(min, (Math.min((childAt4.getWidth() - childAt4.getPaddingLeft()) - childAt4.getPaddingRight(), (childAt4.getHeight() - childAt4.getPaddingTop()) - childAt4.getPaddingBottom()) / 2.0f) - pl.M(2.0f), fibVar.x1);
-            }
-            float f = min;
-            rectF.set(x - f, y - f, x + f, y + f);
-            canvas2 = canvas;
-            canvas2.drawArc(rectF, 0.0f, 360.0f, false, paint2);
-            paint.setColor(i);
-            paint.setAlpha((int) (view.getAlpha() * paint.getAlpha()));
-            paint3.setColor(i);
-            paint3.setAlpha((int) (view.getAlpha() * 255.0f));
-            float M = f - pl.M(3.0f);
-            if (t28Var != null && t28Var.getSelectedColorIndex() != 0) {
-                M = pl.T1(f - pl.M(3.0f), pl.M(2.0f) + f, fibVar.x1);
-            }
-            l18.G1(x, y, M, paint.getColor(), canvas2);
-            if (t28Var != null && t28Var.getSelectedColorIndex() == 0) {
-                paint3.setAlpha((int) (view.getAlpha() * paint3.getAlpha() * fibVar.x1));
-                canvas2.drawCircle(x, y, wx6.B(1.0f, fibVar.x1, paint3.getStrokeWidth() + pl.M(3.0f), f), paint3);
-            }
-        } else {
-            canvas2 = canvas;
         }
-        canvas2.restore();
+        return true;
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        s28 s28Var = this.e.O0;
-        if (s28Var != null) {
-            s28Var.invalidate();
+    /* JADX WARN: Removed duplicated region for block: B:5:0x0040 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x0041 A[RETURN] */
+    @Override // iz3
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean z0(Integer num) {
+        ld1 ld1Var;
+        q38 q38Var = this.A1;
+        l38 l38Var = q38Var.r0;
+        boolean z = false;
+        if (q38Var.x1) {
+            return num.intValue() == 2;
+        }
+        if (num.intValue() == 5) {
+            int i = 0;
+            while (true) {
+                if (i >= l38Var.getChildCount()) {
+                    break;
+                }
+                if (l38Var.getChildAt(i) instanceof i5d) {
+                    z = true;
+                    break;
+                }
+                i++;
+            }
+            return !z;
+        }
+        if (num.intValue() != 6 || ((ld1Var = q38Var.K1) != null && ld1Var.c())) {
         }
     }
 }

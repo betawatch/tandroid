@@ -1,200 +1,293 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.ValueAnimator;
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
+import android.graphics.Paint;
 import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.graphics.RectF;
+import android.graphics.SurfaceTexture;
+import android.opengl.GLES20;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import javax.microedition.khronos.egl.EGL10;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.egl.EGLContext;
+import javax.microedition.khronos.egl.EGLDisplay;
+import javax.microedition.khronos.egl.EGLSurface;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class nh9 extends Drawable implements Animator.AnimatorListener {
-    public final Context a;
-    public ColorFilter b;
-    public Drawable d;
-    public Drawable e;
-    public ValueAnimator f;
-    public boolean r;
-    public int c = 0;
-    public float h = 1.0f;
-    public final ArrayList n = new ArrayList();
+public final class nh9 extends br3 {
+    public final /* synthetic */ ph9 E;
+    public final SurfaceTexture a;
+    public EGL10 b;
+    public EGLDisplay c;
+    public EGLContext d;
+    public EGLSurface e;
+    public boolean f;
+    public volatile boolean h;
+    public int n;
+    public int r;
+    public mh9 s;
+    public final wm0 w;
+    public final q97 x;
+    public final mh9 y;
 
-    public nh9(Context context) {
-        this.a = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nh9(ph9 ph9Var, SurfaceTexture surfaceTexture, wm0 wm0Var) {
+        super("CanvasInternal", true);
+        this.E = ph9Var;
+        this.x = new q97(this, (byte) 18);
+        this.y = new mh9(this, (byte) 0);
+        this.w = wm0Var;
+        this.a = surfaceTexture;
     }
 
-    public final void a(int i, boolean z) {
-        if (this.c == i) {
-            return;
-        }
-        b(this.a.getDrawable(i).mutate(), z);
-        this.c = i;
-    }
-
-    public final void b(Drawable drawable, boolean z) {
-        if (drawable == null) {
-            this.d = null;
-            this.e = null;
-            invalidateSelf();
-            return;
-        }
-        if (getBounds() == null || getBounds().isEmpty()) {
-            z = false;
-        }
-        Drawable drawable2 = this.d;
-        if (drawable == drawable2) {
-            drawable2.setColorFilter(this.b);
-            return;
-        }
-        this.c = 0;
-        this.e = drawable2;
-        this.d = drawable;
-        drawable.setColorFilter(this.b);
-        c(this.d, getBounds());
-        c(this.e, getBounds());
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            this.f.cancel();
-        }
-        if (!z) {
-            this.h = 1.0f;
-            this.e = null;
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.f = ofFloat;
-        ofFloat.addUpdateListener(new e49(this, (byte) 9));
-        this.f.addListener(this);
-        this.f.setDuration(150L);
-        this.f.start();
-    }
-
-    public final void c(Drawable drawable, Rect rect) {
-        int height;
-        int intrinsicHeight;
-        int width;
-        int intrinsicWidth;
-        if (drawable == null) {
-            return;
-        }
-        if (this.r) {
-            drawable.setBounds(rect);
-            return;
-        }
-        if (drawable.getIntrinsicHeight() < 0) {
-            height = rect.top;
-            intrinsicHeight = rect.bottom;
-        } else {
-            height = ((rect.height() - drawable.getIntrinsicHeight()) / 2) + rect.top;
-            intrinsicHeight = drawable.getIntrinsicHeight() + height;
-        }
-        if (drawable.getIntrinsicWidth() < 0) {
-            width = rect.left;
-            intrinsicWidth = rect.right;
-        } else {
-            width = ((rect.width() - drawable.getIntrinsicWidth()) / 2) + rect.left;
-            intrinsicWidth = drawable.getIntrinsicWidth() + width;
-        }
-        drawable.setBounds(width, height, intrinsicWidth, intrinsicHeight);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        if (this.h == 1.0f || this.d == null) {
-            Drawable drawable = this.d;
-            if (drawable != null) {
-                drawable.setAlpha(rt7.d4);
-                this.d.draw(canvas);
-            }
-        } else {
-            canvas.save();
-            float f = this.h;
-            canvas.scale(f, f, centerX, centerY);
-            this.d.setAlpha((int) (this.h * 255.0f));
-            this.d.draw(canvas);
-            canvas.restore();
-        }
-        float f2 = this.h;
-        if (f2 == 1.0f || this.e == null) {
-            Drawable drawable2 = this.e;
-            if (drawable2 != null) {
-                drawable2.setAlpha(rt7.d4);
-                this.e.draw(canvas);
+    public final void a() {
+        if (this.f) {
+            if (this.d.equals(this.b.eglGetCurrentContext()) && this.e.equals(this.b.eglGetCurrentSurface(12377))) {
                 return;
             }
-            return;
+            EGL10 egl10 = this.b;
+            EGLDisplay eGLDisplay = this.c;
+            EGLSurface eGLSurface = this.e;
+            egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.d);
         }
-        float f3 = 1.0f - f2;
-        canvas.save();
-        canvas.scale(f3, f3, centerX, centerY);
-        this.e.setAlpha((int) (f3 * 255.0f));
-        this.e.draw(canvas);
-        canvas.restore();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        ArrayList arrayList = this.n;
-        if (arrayList != null) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                ((View) arrayList.get(i)).invalidate();
+    public final void finish() {
+        wm0 wm0Var = this.w;
+        if (this.e != null) {
+            EGL10 egl10 = this.b;
+            EGLDisplay eGLDisplay = this.c;
+            EGLSurface eGLSurface = EGL10.EGL_NO_SURFACE;
+            egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL10.EGL_NO_CONTEXT);
+            this.b.eglDestroySurface(this.c, this.e);
+            this.e = null;
+        }
+        EGLContext eGLContext = this.d;
+        if (eGLContext != null) {
+            if (wm0Var != null) {
+                synchronized (wm0Var.f) {
+                    if (wm0Var.g == eGLContext) {
+                        wm0Var.g = null;
+                    }
+                }
+            }
+            this.b.eglDestroyContext(this.c, this.d);
+            this.d = null;
+        }
+        EGLDisplay eGLDisplay2 = this.c;
+        if (eGLDisplay2 != null) {
+            this.b.eglTerminate(eGLDisplay2);
+            this.c = null;
+        }
+        if (wm0Var != null) {
+            mh9 mh9Var = this.y;
+            ArrayList arrayList = wm0Var.e;
+            arrayList.remove(mh9Var);
+            if (arrayList.isEmpty() && wm0Var.d.isEmpty()) {
+                wm0Var.n.a();
             }
         }
     }
 
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.e = null;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        c(this.d, rect);
-        c(this.e, rect);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b = colorFilter;
-        Drawable drawable = this.d;
-        if (drawable != null) {
-            drawable.setColorFilter(colorFilter);
+    @Override // br3, java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        EGLContext eGLContext;
+        int i;
+        ph9 ph9Var = this.E;
+        Bitmap bitmap = ph9Var.h;
+        if (bitmap == null || bitmap.isRecycled()) {
+            return;
         }
-        Drawable drawable2 = this.e;
-        if (drawable2 != null) {
-            drawable2.setColorFilter(colorFilter);
+        SurfaceTexture surfaceTexture = this.a;
+        wm0 wm0Var = this.w;
+        EGL10 egl10 = (EGL10) EGLContext.getEGL();
+        this.b = egl10;
+        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(EGL10.EGL_DEFAULT_DISPLAY);
+        this.c = eglGetDisplay;
+        int i2 = 0;
+        r6 = false;
+        r6 = false;
+        r6 = false;
+        r6 = false;
+        boolean z = false;
+        if (eglGetDisplay == EGL10.EGL_NO_DISPLAY) {
+            if (j21.a) {
+                f10.w(this.b, new StringBuilder("eglGetDisplay failed "));
+            }
+            finish();
+        } else {
+            if (this.b.eglInitialize(eglGetDisplay, new int[2])) {
+                int[] iArr = new int[1];
+                EGLConfig[] eGLConfigArr = new EGLConfig[1];
+                if (this.b.eglChooseConfig(this.c, new int[]{12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12326, 0, 12344}, eGLConfigArr, 1, iArr)) {
+                    if (iArr[0] > 0) {
+                        EGLConfig eGLConfig = eGLConfigArr[0];
+                        int[] iArr2 = {12440, 2, 12344};
+                        if (wm0Var != null) {
+                            synchronized (wm0Var.f) {
+                                eGLContext = wm0Var.g;
+                                if (eGLContext == null) {
+                                    eGLContext = EGL10.EGL_NO_CONTEXT;
+                                }
+                            }
+                        } else {
+                            eGLContext = EGL10.EGL_NO_CONTEXT;
+                        }
+                        EGLContext eglCreateContext = this.b.eglCreateContext(this.c, eGLConfig, eGLContext, iArr2);
+                        this.d = eglCreateContext;
+                        if (eglCreateContext == null) {
+                            if (j21.a) {
+                                f10.w(this.b, new StringBuilder("eglCreateContext failed "));
+                            }
+                            finish();
+                        } else {
+                            if (wm0Var != null) {
+                                wm0Var.a(eglCreateContext);
+                                wm0Var.e.add(this.y);
+                            }
+                            if (surfaceTexture != null) {
+                                EGLSurface eglCreateWindowSurface = this.b.eglCreateWindowSurface(this.c, eGLConfig, surfaceTexture, null);
+                                this.e = eglCreateWindowSurface;
+                                if (eglCreateWindowSurface == null || eglCreateWindowSurface == EGL10.EGL_NO_SURFACE) {
+                                    if (j21.a) {
+                                        f10.w(this.b, new StringBuilder("createWindowSurface failed "));
+                                    }
+                                    finish();
+                                } else if (this.b.eglMakeCurrent(this.c, eglCreateWindowSurface, eglCreateWindowSurface, this.d)) {
+                                    GLES20.glEnable(3042);
+                                    GLES20.glDisable(3024);
+                                    GLES20.glDisable(2960);
+                                    GLES20.glDisable(2929);
+                                    a48 a48Var = ph9Var.c;
+                                    a48Var.getClass();
+                                    Map map = wja.a;
+                                    HashMap hashMap = new HashMap();
+                                    for (Map.Entry entry : wja.a.entrySet()) {
+                                        Map map2 = (Map) entry.getValue();
+                                        String str = (String) map2.get("vertex");
+                                        String str2 = (String) map2.get("fragment");
+                                        String[] strArr = (String[]) map2.get("attributes");
+                                        String[] strArr2 = (String[]) map2.get("uniforms");
+                                        uja ujaVar = new uja();
+                                        ujaVar.b = new HashMap();
+                                        ujaVar.a = GLES20.glCreateProgram();
+                                        n79 b = uja.b(35633, str);
+                                        int i3 = b.b;
+                                        if (b.c == 0) {
+                                            if (j21.a) {
+                                                if4.d("Vertex shader compilation failed");
+                                            }
+                                            uja.c(i3, i2, ujaVar.a);
+                                        } else {
+                                            n79 b2 = uja.b(35632, str2);
+                                            int i4 = b2.b;
+                                            if (b2.c == 0) {
+                                                if (j21.a) {
+                                                    if4.d("Fragment shader compilation failed");
+                                                }
+                                                uja.c(i3, i4, ujaVar.a);
+                                            } else {
+                                                GLES20.glAttachShader(ujaVar.a, i3);
+                                                GLES20.glAttachShader(ujaVar.a, i4);
+                                                int i5 = i2;
+                                                while (true) {
+                                                    int length = strArr.length;
+                                                    i = ujaVar.a;
+                                                    if (i5 >= length) {
+                                                        break;
+                                                    }
+                                                    GLES20.glBindAttribLocation(i, i5, strArr[i5]);
+                                                    i5++;
+                                                }
+                                                GLES20.glLinkProgram(i);
+                                                int[] iArr3 = new int[1];
+                                                GLES20.glGetProgramiv(i, 35714, iArr3, i2);
+                                                if (iArr3[i2] == 0 && j21.a) {
+                                                    if4.d(GLES20.glGetProgramInfoLog(i));
+                                                }
+                                                if (iArr3[i2] == 0) {
+                                                    uja.c(i3, i4, ujaVar.a);
+                                                } else {
+                                                    int length2 = strArr2.length;
+                                                    for (int i6 = i2; i6 < length2; i6++) {
+                                                        String str3 = strArr2[i6];
+                                                        ujaVar.b.put(str3, Integer.valueOf(GLES20.glGetUniformLocation(ujaVar.a, str3)));
+                                                    }
+                                                    if (i3 != 0) {
+                                                        GLES20.glDeleteShader(i3);
+                                                    }
+                                                    if (i4 != 0) {
+                                                        GLES20.glDeleteShader(i4);
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        hashMap.put((String) entry.getKey(), ujaVar);
+                                        i2 = 0;
+                                    }
+                                    a48Var.r = DesugarCollections.unmodifiableMap(hashMap);
+                                    fua fuaVar = a48Var.g;
+                                    if (ph9Var.h.getWidth() != fuaVar.a || ph9Var.h.getHeight() != fuaVar.b) {
+                                        Bitmap createBitmap = Bitmap.createBitmap((int) fuaVar.a, (int) fuaVar.b, Bitmap.Config.ARGB_8888);
+                                        new Canvas(createBitmap).drawBitmap(ph9Var.h, (Rect) null, new RectF(0.0f, 0.0f, fuaVar.a, fuaVar.b), (Paint) null);
+                                        ph9Var.h = createBitmap;
+                                        ph9Var.r = true;
+                                    }
+                                    if (ph9Var.n != null && (r5.getWidth() != fuaVar.a || ph9Var.n.getHeight() != fuaVar.b)) {
+                                        Bitmap createBitmap2 = Bitmap.createBitmap((int) fuaVar.a, (int) fuaVar.b, Bitmap.Config.ARGB_8888);
+                                        new Canvas(createBitmap2).drawBitmap(ph9Var.n, (Rect) null, new RectF(0.0f, 0.0f, fuaVar.a, fuaVar.b), (Paint) null);
+                                        ph9Var.n = createBitmap2;
+                                        ph9Var.r = true;
+                                    }
+                                    Bitmap bitmap2 = ph9Var.h;
+                                    Bitmap bitmap3 = ph9Var.n;
+                                    if (a48Var.k == null) {
+                                        a48Var.k = new qub(bitmap2);
+                                    }
+                                    if (a48Var.D == null) {
+                                        a48Var.D = new qub(bitmap3);
+                                    }
+                                    if (a48Var.G && a48Var.l == null) {
+                                        a48Var.l = new qub(a48Var.A);
+                                    }
+                                    ebf.a();
+                                    z = true;
+                                } else {
+                                    if (j21.a) {
+                                        f10.w(this.b, new StringBuilder("eglMakeCurrent failed "));
+                                    }
+                                    finish();
+                                }
+                            } else {
+                                finish();
+                            }
+                        }
+                    } else {
+                        if (j21.a) {
+                            if4.d("eglConfig not initialized");
+                        }
+                        finish();
+                    }
+                    z = false;
+                } else {
+                    if (j21.a) {
+                        f10.w(this.b, new StringBuilder("eglChooseConfig failed "));
+                    }
+                    finish();
+                }
+            } else {
+                if (j21.a) {
+                    f10.w(this.b, new StringBuilder("eglInitialize failed "));
+                }
+                finish();
+            }
         }
-        invalidateSelf();
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationRepeat(Animator animator) {
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+        this.f = z;
+        super.run();
     }
 }

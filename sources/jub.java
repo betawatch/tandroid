@@ -1,91 +1,80 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.opengl.GLES20;
-import android.opengl.GLUtils;
-import android.os.Build;
-import java.nio.ByteBuffer;
-import java.nio.IntBuffer;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public final class jub {
-    public final Bitmap a;
+    public int a;
     public int b;
+    public int c;
+    public TLRPC.MessageEntity d;
+    public boolean e;
 
-    public jub(Bitmap bitmap) {
-        this.a = bitmap;
+    public jub(jub jubVar) {
+        this.a = jubVar.a;
+        this.b = jubVar.b;
+        this.c = jubVar.c;
+        this.d = jubVar.d;
+        this.e = jubVar.e;
     }
 
-    public static int b(sta staVar) {
-        int i = (int) staVar.a;
-        int i2 = (int) staVar.b;
-        int[] iArr = new int[1];
-        GLES20.glGenTextures(1, iArr, 0);
-        int i3 = iArr[0];
-        GLES20.glBindTexture(3553, i3);
-        GLES20.glTexParameteri(3553, 10242, 33071);
-        GLES20.glTexParameteri(3553, 10243, 33071);
-        GLES20.glTexParameteri(3553, 10240, 9729);
-        GLES20.glTexParameteri(3553, 10241, 9729);
-        GLES20.glTexImage2D(3553, 0, 6408, i, i2, 0, 6408, 5121, null);
-        return i3;
-    }
-
-    public final void a(boolean z) {
-        Bitmap bitmap;
-        int i = this.b;
-        if (i != 0) {
-            GLES20.glDeleteTextures(1, new int[]{i}, 0);
-            this.b = 0;
-            if (!z || (bitmap = this.a) == null || bitmap.isRecycled()) {
-                return;
-            }
-            bitmap.recycle();
+    public final void a(TextPaint textPaint) {
+        Typeface b = b();
+        if (b != null) {
+            textPaint.setTypeface(b);
+        }
+        if ((this.a & 16) != 0) {
+            textPaint.setFlags(textPaint.getFlags() | 8);
+        } else {
+            textPaint.setFlags(textPaint.getFlags() & (-9));
+        }
+        int i = this.a;
+        if ((i & 8) == 0 && (i & TLObject.FLAG_13) == 0) {
+            textPaint.setFlags(textPaint.getFlags() & (-17));
+        } else {
+            textPaint.setFlags(textPaint.getFlags() | 16);
+        }
+        if ((this.a & 512) != 0) {
+            textPaint.bgColor = svb.x0(null, svb.R9, false);
+        }
+        int i2 = this.a;
+        if ((i2 & TLObject.FLAG_13) != 0) {
+            textPaint.setColor(svb.x0(null, svb.q7, false));
+        } else if ((i2 & TLObject.FLAG_12) != 0) {
+            textPaint.setColor(svb.x0(null, svb.Di, false));
         }
     }
 
-    public final int c() {
-        int i = this.b;
-        if (i != 0) {
-            return i;
+    public final Typeface b() {
+        boolean z = this.e;
+        int i = this.a;
+        if (z) {
+            return (i & 2) != 0 ? ul.p1("fonts/mw_bolditalic.ttf") : ul.p1("fonts/mw_bold.ttf");
         }
-        Bitmap bitmap = this.a;
-        if (bitmap == null || bitmap.isRecycled()) {
-            return 0;
+        if ((i & 4) != 0 || (i & 2048) != 0) {
+            return Typeface.MONOSPACE;
         }
-        int[] iArr = new int[1];
-        GLES20.glGenTextures(1, iArr, 0);
-        int i2 = iArr[0];
-        this.b = i2;
-        GLES20.glBindTexture(3553, i2);
-        GLES20.glTexParameteri(3553, 10242, 33071);
-        GLES20.glTexParameteri(3553, 10243, 33071);
-        GLES20.glTexParameteri(3553, 10240, 9729);
-        GLES20.glTexParameteri(3553, 10241, 9729);
-        try {
-            GLUtils.texImage2D(3553, 0, 6408, this.a, 5121, 0);
-        } catch (Exception e) {
-            ef4.g(e, true);
-            int width = bitmap.getWidth();
-            int height = bitmap.getHeight();
-            int i3 = width * height;
-            int[] iArr2 = new int[i3];
-            this.a.getPixels(iArr2, 0, width, 0, 0, width, height);
-            for (int i4 = 0; i4 < i3; i4++) {
-                int i5 = iArr2[i4];
-                iArr2[i4] = (i5 & (-16711936)) | ((i5 & rt7.d4) << 16) | ((i5 >> 16) & rt7.d4);
-            }
-            GLES20.glTexImage2D(3553, 0, 6408, width, height, 0, 6408, 5121, IntBuffer.wrap(iArr2));
+        int i2 = i & 1;
+        int i3 = i & 2;
+        if (i2 != 0) {
+            return i3 != 0 ? ul.p1("fonts/rmediumitalic.ttf") : ul.o();
         }
-        if (!bitmap.isRecycled() && Build.VERSION.SDK_INT <= 28) {
-            int pixel = bitmap.getPixel(0, 0);
-            int i6 = ((-16711936) & pixel) | ((pixel & rt7.d4) << 16) | ((pixel >> 16) & rt7.d4);
-            ByteBuffer allocateDirect = ByteBuffer.allocateDirect(4);
-            allocateDirect.putInt(i6).position(0);
-            GLES20.glTexSubImage2D(3553, 0, 0, 0, 1, 1, 6408, 5121, allocateDirect);
+        if (i3 != 0) {
+            return ul.p1("fonts/ritalic.ttf");
         }
-        yaf.a();
-        return this.b;
+        return null;
+    }
+
+    public final void c(jub jubVar) {
+        TLRPC.MessageEntity messageEntity;
+        this.a |= jubVar.a;
+        if (this.d != null || (messageEntity = jubVar.d) == null) {
+            return;
+        }
+        this.d = messageEntity;
     }
 }

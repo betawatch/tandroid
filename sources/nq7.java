@@ -1,30 +1,34 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nq7 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lr7 b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class nq7 extends fu5 {
+    public static final Pattern e = Pattern.compile(" *$");
 
-    public /* synthetic */ nq7(lr7 lr7Var, byte b) {
-        this.a = b;
-        this.b = lr7Var;
+    @Override // fu5
+    public final pn6 b() {
+        this.d++;
+        pn6 pn6Var = (pn6) this.b.d;
+        if (pn6Var instanceof isb) {
+            isb isbVar = (isb) pn6Var;
+            if (isbVar.g.endsWith(" ")) {
+                String str = isbVar.g;
+                Matcher matcher = e.matcher(str);
+                int end = matcher.find() ? matcher.end() - matcher.start() : 0;
+                if (end > 0) {
+                    isbVar.g = gu2.m(end, 0, str);
+                }
+                return end >= 2 ? new x44((byte) 1) : new x44((byte) 2);
+            }
+        }
+        return new x44((byte) 2);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        lr7 lr7Var = this.b;
-        switch (b) {
-            case 0:
-                lr7Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lr7Var.Z1();
-                break;
-            default:
-                lr7Var.k1();
-                break;
-        }
+    @Override // fu5
+    public final char c() {
+        return '\n';
     }
 }

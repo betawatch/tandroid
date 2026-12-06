@@ -1,15 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.UUID;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public interface qt3 {
-    void I(int i, d47 d47Var);
+    UUID a();
 
-    void N(int i, d47 d47Var, gl2 gl2Var);
+    boolean b();
 
-    void a(int i, d47 d47Var, Exception exc);
+    void c(tt3 tt3Var);
 
-    void n(int i, d47 d47Var, int i2);
+    void d(tt3 tt3Var);
 
-    void y(int i, d47 d47Var);
+    int e();
+
+    boolean f(String str);
+
+    pt3 g();
+
+    tu4 h();
 }

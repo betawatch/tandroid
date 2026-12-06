@@ -1,126 +1,74 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class di4 extends la {
-    public final /* synthetic */ ei4 d;
+public final class di4 extends FrameLayout {
+    public final TextView a;
+    public final ImageView b;
+    public boolean c;
 
-    public di4(ei4 ei4Var) {
-        this.d = ei4Var;
-    }
-
-    @Override // sd9
-    public final boolean D(ue9 ue9Var) {
-        int i = ue9Var.f;
-        return i == 8 || i == 7;
-    }
-
-    public final yd9 F() {
-        return this.d.j1.getAdapter();
-    }
-
-    @Override // yd9
-    public final int b() {
-        return this.d.V1.size();
-    }
-
-    @Override // yd9
-    public final int d(int i) {
-        return ((ii4) this.d.V1.get(i)).a;
-    }
-
-    @Override // yd9
-    public final void f() {
-        F().f();
-    }
-
-    @Override // yd9
-    public final void g(int i) {
-        F().g(i + 1);
-    }
-
-    @Override // yd9
-    public final void j(int i, int i2) {
-        F().j(i + 1, i2);
-    }
-
-    @Override // yd9
-    public final void m(int i, int i2) {
-        F().m(i + 1, i2);
-    }
-
-    @Override // yd9
-    public final void n(int i, int i2, Object obj) {
-        F().n(i + 1, i2, obj);
-    }
-
-    @Override // yd9
-    public final void p(int i, int i2) {
-        F().p(i + 1, i2);
-    }
-
-    @Override // yd9
-    public final void q(int i, int i2) {
-        F().q(i + 1, i2);
-    }
-
-    @Override // yd9
-    public final void t(ue9 ue9Var, int i) {
+    public di4(Context context) {
+        super(context);
+        int i;
         int i2;
-        int i3 = ue9Var.f;
-        View view = ue9Var.a;
-        ArrayList arrayList = this.d.V1;
-        ii4 ii4Var = (ii4) arrayList.get(i);
-        int i4 = i + 1;
-        boolean z = (i4 >= arrayList.size() || (i2 = ((ii4) arrayList.get(i4)).a) == 3 || i2 == 6) ? false : true;
-        if (i3 == 7) {
-            ((li4) view).e(ii4Var.m, z);
-            return;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        qwb.X(textView, svb.q6, null);
+        gu2.q(16.0f, 1, 2131751671, textView, null);
+        textView.setGravity(fg6.a0 ? 5 : 3);
+        if (fg6.a0) {
+            i2 = 16;
+            i = 0;
+        } else {
+            i = 16;
+            i2 = 0;
         }
-        if (i3 == 6 || i3 == 3) {
-            tsb tsbVar = (tsb) view;
-            if (i3 == 6) {
-                tsbVar.setFixedSize(0);
-                tsbVar.setText(ii4Var.d);
-                return;
-            } else {
-                tsbVar.setFixedSize(12);
-                tsbVar.setText("");
-                return;
-            }
-        }
-        if (i3 == 0 || i3 != 8) {
-            return;
-        }
-        zh4 zh4Var = (zh4) view;
-        zh4Var.a.setText(ag6.M0(2131751671, null));
-        if (zh4Var.c != z) {
-            zh4Var.c = z;
-            zh4Var.setWillNotDraw(!z);
+        textView.setPadding(i2, 0, i, 0);
+        boolean z = fg6.a0;
+        addView(textView, n0f.d(-1, -2.0f, 23, z ? 0.0f : 64.0f, 0.0f, z ? 64.0f : 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        Drawable drawable = context.getResources().getDrawable(R.drawable.poll_add_circle);
+        Drawable drawable2 = context.getResources().getDrawable(R.drawable.poll_add_plus);
+        int i3 = svb.Di;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        qwb.x(this, drawable, i3, null, mode);
+        qwb.x(this, drawable2, svb.k7, null, mode);
+        imageView.setImageDrawable(new uo2(drawable, drawable2));
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        boolean z2 = fg6.a0;
+        addView(imageView, n0f.d(32, 32.0f, (z2 ? 5 : 3) | 16, z2 ? 0.0f : 16.0f, 0.0f, z2 ? 16.0f : 0.0f, 0.0f));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c) {
+            TextView textView = this.a;
+            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), svb.j0);
         }
     }
 
-    @Override // yd9
-    public final ue9 x(ViewGroup viewGroup, int i) {
-        View tsbVar;
-        ei4 ei4Var = this.d;
-        if (i == 8) {
-            tsbVar = new zh4(ei4Var.getContext());
-            jwb.h(lvb.h5, null, tsbVar);
-        } else if (i == 7) {
-            ci4 ci4Var = new ci4(this, ei4Var.getContext(), ei4Var.a, ei4Var.P1.a);
-            jwb.h(lvb.h5, null, ci4Var);
-            tsbVar = ci4Var;
-        } else if (i == 6 || i == 3) {
-            tsbVar = new tsb(ei4Var.getContext());
-            jwb.h(lvb.a7, null, tsbVar);
-        } else {
-            tsbVar = new hd(ei4Var, ei4Var.getContext());
-        }
-        return new dd9(tsbVar);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ul.M(45.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final void setEnabled(boolean z) {
+        super.setEnabled(z);
+        this.a.setAlpha(z ? 1.0f : 0.5f);
+        this.b.setAlpha(z ? 1.0f : 0.5f);
     }
 }

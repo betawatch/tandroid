@@ -1,53 +1,37 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class itb extends FrameLayout {
-    public final ImageView a;
-    public final gta b;
-    public final hvb c;
-    public boolean d;
+public final class itb extends uw3 {
+    public final /* synthetic */ ktb i2;
 
-    public itb(Context context, hvb hvbVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public itb(ktb ktbVar, Context context) {
         super(context);
-        this.c = hvbVar;
-        gta gtaVar = new gta(context);
-        this.b = gtaVar;
-        jwb.W(gtaVar, lvb.j5, hvbVar);
-        gtaVar.setTextSize(16);
-        gtaVar.setGravity(19);
-        addView(gtaVar, j0f.d(-1, 48.0f, 16, 22.0f, 0.0f, 56.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        jwb.s(imageView, lvb.C6, hvbVar, PorterDuff.Mode.SRC_IN);
-        addView(imageView, j0f.d(24, 24.0f, 8388629, 0.0f, 0.0f, 16.0f, 0.0f));
-        int i = lvb.h5;
-        int i2 = dvb.a;
-        int w0 = lvb.w0(null, i, false);
-        setBackground(dvb.d(w0, dvb.b(w0), new float[0]));
+        this.i2 = ktbVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.d) {
-            hvb hvbVar = this.c;
-            Paint e = hvbVar != null ? hvbVar.e("paintDivider") : null;
-            if (e == null) {
-                e = lvb.j0;
-            }
-            canvas.drawLine(pl.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, e);
+    @Override // jw3, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        m64 m64Var = this.i2.J;
+        if (m64Var == null || m64Var.getVisibility() != 0) {
+            return false;
         }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public void setDivider(boolean z) {
-        this.d = z;
+    @Override // jw3, android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.i2.m();
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.i2.m();
     }
 }

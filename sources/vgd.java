@@ -1,37 +1,62 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class vgd implements ko {
-    public static final vgd c;
-    public final boolean a;
-    public final String b;
+public final class vgd extends c45 {
+    public final Bundle F;
 
-    static {
-        dkb dkbVar = new dkb((byte) 12, false);
-        dkbVar.b = Boolean.FALSE;
-        c = new vgd(dkbVar);
+    public vgd(ng4 ng4Var, j45 j45Var, k45 k45Var, Context context, Looper looper) {
+        super(212, ng4Var, j45Var, k45Var, context, looper);
+        this.F = new Bundle();
     }
 
-    public vgd(dkb dkbVar) {
-        this.a = ((Boolean) dkbVar.b).booleanValue();
-        this.b = (String) dkbVar.c;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // kh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        if (!(obj instanceof vgd)) {
-            return false;
-        }
-        vgd vgdVar = (vgd) obj;
-        return k3f.a(null, null) && this.a == vgdVar.a && k3f.a(this.b, vgdVar.b);
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
+        return queryLocalInterface instanceof phd ? (phd) queryLocalInterface : new phd(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
+    @Override // kh0
+    public final eb4[] f() {
+        return jrd.b;
+    }
+
+    @Override // kh0
+    public final Bundle h() {
+        return this.F;
+    }
+
+    @Override // kh0
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override // kh0
+    public final String l() {
+        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
+    }
+
+    @Override // kh0
+    public final String n() {
+        return "com.google.android.gms.auth.api.identity.service.signin.START";
+    }
+
+    @Override // kh0
+    public final boolean p() {
+        return true;
+    }
+
+    @Override // kh0
+    public final boolean x() {
+        return true;
     }
 }

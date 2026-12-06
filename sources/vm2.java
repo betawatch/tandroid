@@ -1,64 +1,78 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.widget.FrameLayout;
+import android.text.TextUtils;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class vm2 extends FrameLayout {
-    public final uw a;
-    public rm2 b;
-    public fkc c;
-    public float d;
-    public boolean e;
-    public ValueAnimator f;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class vm2 {
+    public static ArrayList f;
+    public final String a;
+    public final int b;
+    public final int c;
+    public final int[] d;
+    public final ArrayList e = new ArrayList();
 
-    public vm2(Activity activity, tn4 tn4Var) {
-        super(activity);
-        uw uwVar = new uw(this, activity);
-        this.a = uwVar;
-        uwVar.setAdapter(new tm2(this, activity, tn4Var, (byte) 0));
-        uwVar.setLayoutManager(new g96(0, false));
-        uwVar.setClipToPadding(false);
-        uwVar.setVisibility(8);
-        uwVar.setWillNotDraw(false);
-        uwVar.setOnItemClickListener(new u(this, (byte) 14));
-        addView(uwVar, j0f.c(56.0f, -1));
+    public vm2(String str) {
+        str = str == null ? "." : str;
+        this.a = str;
+        String[] split = str.split("/");
+        int length = split.length;
+        this.c = length;
+        this.d = new int[length];
+        int i = 0;
+        for (int i2 = 0; i2 < split.length; i2++) {
+            this.d[i2] = split[i2].length();
+            i = Math.max(i, split[i2].length());
+        }
+        this.b = i;
+        for (int i3 = 0; i3 < split.length; i3++) {
+            for (int i4 = 0; i4 < split[i3].length(); i4++) {
+                this.e.add(new um2(this, i4, i3));
+            }
+        }
     }
 
-    public final void a(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+    public static ArrayList a() {
+        if (f == null) {
+            ArrayList arrayList = new ArrayList();
+            f = arrayList;
+            arrayList.add(new vm2("./."));
+            f.add(new vm2(".."));
+            f.add(new vm2("../."));
+            f.add(new vm2("./.."));
+            f.add(new vm2("././."));
+            f.add(new vm2("..."));
+            f.add(new vm2("../.."));
+            f.add(new vm2("./../.."));
+            f.add(new vm2("../../."));
+            f.add(new vm2("../../.."));
+            boolean z = j21.a;
         }
-        if (this.e == z) {
-            return;
-        }
-        this.e = z;
-        uw uwVar = this.a;
-        if (!z2) {
-            this.d = z ? 1.0f : 0.0f;
-            uwVar.invalidate();
-            uwVar.setVisibility(z ? 0 : 8);
-            return;
-        }
-        uwVar.setVisibility(0);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f);
-        this.f = ofFloat;
-        ofFloat.addUpdateListener(new gt1(this, (byte) 16));
-        this.f.addListener(new z7((byte) 21, (Object) this, z));
-        this.f.setInterpolator(j63.h);
-        this.f.setDuration(340L);
-        this.f.start();
+        return f;
     }
 
-    public void setOnLayoutClick(fkc fkcVar) {
-        this.c = fkcVar;
+    public static int b() {
+        ArrayList a = a();
+        int size = a.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = a.get(i2);
+            i2++;
+            i = Math.max(i, ((vm2) obj).e.size());
+        }
+        return i;
     }
 
-    public void setSelected(rm2 rm2Var) {
-        this.b = rm2Var;
-        pl.X3(this.a);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof vm2)) {
+            return false;
+        }
+        return TextUtils.equals(this.a, ((vm2) obj).a);
+    }
+
+    public final String toString() {
+        return this.a;
     }
 }

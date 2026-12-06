@@ -1,11 +1,38 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public interface e19 {
-    void D();
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class e19 extends qy0 {
+    public long h1;
 
-    void f(int i, Serializable serializable);
+    public e19(Context context, long j, TL_stars.SavedStarGift savedStarGift, nvb nvbVar, ekc ekcVar) {
+        super(1, nvbVar, context, false);
+        this.h1 = 0L;
+        F();
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        TextView b = s8f.b(context, 20.0f, svb.G6, true, nvbVar);
+        b.setText(fg6.M0(2131749820, null));
+        linearLayout.addView(b, n0f.k(22.0f, 12.0f, 22.0f, 0.0f, -1, -2));
+        TextView b2 = s8f.b(context, 14.0f, svb.y6, false, nvbVar);
+        b2.setText(fg6.M0(2131749821, null));
+        linearLayout.addView(b2, n0f.k(22.0f, 4.33f, 22.0f, 10.0f, -1, -2));
+        g61 g61Var = new g61(nvbVar, context, true);
+        o4b D = x4b.v(this.a, false).D(j, true);
+        d19 d19Var = new d19(context, this.a, 0, false, new ff7(this, D, (byte) 9), new bf8(this, g61Var, (byte) 15), null, nvbVar);
+        d19Var.setSpanCount(3);
+        d19Var.setOverScrollMode(2);
+        d19Var.setScrollEnabled(false);
+        linearLayout.addView(d19Var, n0f.k(11.0f, 0.0f, 11.0f, 0.0f, -1, -2));
+        g61Var.i(fg6.M0(2131749822, null), false, true);
+        linearLayout.addView(g61Var, n0f.k(22.0f, 9.0f, 22.0f, 9.0f, -1, 48));
+        g61Var.setEnabled(false);
+        g61Var.setOnClickListener(new qg((Object) this, (Object) D, (Object) savedStarGift, (Object) ekcVar, (byte) 16));
+        this.N = linearLayout;
+    }
 }

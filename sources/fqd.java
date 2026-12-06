@@ -1,144 +1,171 @@
 // default package
 
-import android.os.SystemClock;
-import java.net.DatagramPacket;
-import java.net.DatagramSocket;
-import java.net.InetAddress;
-import java.net.SocketTimeoutException;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class fqd {
-    public static final Object a = new Object();
-    public static final Object b = new Object();
-    public static boolean c;
-    public static long d;
+    public static final int[] a = {1769172845, 1769172786, 1769172787, 1769172788, 1769172789, 1769172790, 1769172793, 1635148593, 1752589105, 1751479857, 1635135537, 1836069937, 1836069938, 862401121, 862401122, 862417462, 862417718, 862414134, 862414646, 1295275552, 1295270176, 1714714144, 1801741417, 1295275600, 1903435808, 1297305174, 1684175153, 1769172332, 1885955686};
 
-    public static void a() {
-        synchronized (b) {
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:85:0x014c  */
+    /* JADX WARN: Removed duplicated region for block: B:89:0x0146 A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static iva a(ja4 ja4Var, boolean z) {
+        iva ivaVar;
+        boolean z2;
+        int i;
+        long j;
+        int i2;
+        int i3;
+        long j2;
+        boolean z3;
+        int[] iArr;
+        long length = ja4Var.getLength();
+        long j3 = -1;
+        long j4 = 4096;
+        if (length != -1 && length <= 4096) {
+            j4 = length;
         }
-    }
-
-    public static long b() {
-        byte b2;
-        SocketTimeoutException socketTimeoutException;
-        byte[] bArr;
-        DatagramSocket datagramSocket = new DatagramSocket();
-        try {
-            synchronized (b) {
+        int i4 = (int) j4;
+        r48 r48Var = new r48(64);
+        int i5 = 0;
+        int i6 = 0;
+        boolean z4 = false;
+        while (i6 < i4) {
+            r48Var.K(8);
+            if (!ja4Var.d(r48Var.a, i5, 8, true)) {
+                break;
             }
-            datagramSocket.setSoTimeout(1000);
-            a();
-            InetAddress[] allByName = InetAddress.getAllByName("time.android.com");
-            int length = allByName.length;
-            byte b3 = 0;
-            SocketTimeoutException socketTimeoutException2 = null;
-            int i = 0;
-            int i2 = 0;
-            while (i < length) {
-                byte[] bArr2 = new byte[48];
-                DatagramPacket datagramPacket = new DatagramPacket(bArr2, 48, allByName[i], 123);
-                bArr2[b3] = 27;
-                long currentTimeMillis = System.currentTimeMillis();
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                if (currentTimeMillis == 0) {
-                    Arrays.fill(bArr2, 40, 48, b3);
-                    b2 = b3;
-                    socketTimeoutException = socketTimeoutException2;
-                    bArr = bArr2;
-                } else {
-                    long j = currentTimeMillis / 1000;
-                    Long.signum(j);
-                    long j2 = currentTimeMillis - (j * 1000);
-                    b2 = b3;
-                    socketTimeoutException = socketTimeoutException2;
-                    long j3 = j + 2208988800L;
-                    bArr = bArr2;
-                    bArr[40] = (byte) (j3 >> 24);
-                    bArr[41] = (byte) (j3 >> 16);
-                    bArr[42] = (byte) (j3 >> 8);
-                    bArr[43] = (byte) j3;
-                    long j4 = (j2 * 4294967296L) / 1000;
-                    bArr[44] = (byte) (j4 >> 24);
-                    bArr[45] = (byte) (j4 >> 16);
-                    bArr[46] = (byte) (j4 >> 8);
-                    bArr[47] = (byte) (Math.random() * 255.0d);
+            long C = r48Var.C();
+            int m = r48Var.m();
+            if (C == 1) {
+                ja4Var.b(8, 8, r48Var.a);
+                i2 = 16;
+                r48Var.M(16);
+                i = i6;
+                j = r48Var.u();
+            } else {
+                if (C == 0) {
+                    long length2 = ja4Var.getLength();
+                    if (length2 != j3) {
+                        C = (length2 - ja4Var.f()) + 8;
+                    }
                 }
-                datagramSocket.send(datagramPacket);
-                byte[] bArr3 = bArr;
-                try {
-                    datagramSocket.receive(new DatagramPacket(bArr3, 48));
-                    long elapsedRealtime2 = SystemClock.elapsedRealtime();
-                    long j5 = (elapsedRealtime2 - elapsedRealtime) + currentTimeMillis;
-                    byte b4 = bArr3[b2];
-                    byte b5 = (byte) ((b4 >> 6) & 3);
-                    byte b6 = (byte) (b4 & 7);
-                    int i3 = bArr3[1] & 255;
-                    long d2 = d(24, bArr3);
-                    long d3 = d(32, bArr3);
-                    long d4 = d(40, bArr3);
-                    if (b5 == 3) {
-                        zt3.d("SNTP: Unsynchronized server");
-                    } else if (b6 != 4 && b6 != 5) {
-                        zt3.d(io9.j(b6, "SNTP: Untrusted mode: "));
-                    } else if (i3 == 0 || i3 > 15) {
-                        zt3.d(io9.j(i3, "SNTP: Untrusted stratum: "));
-                    } else if (d4 == 0) {
-                        zt3.d("SNTP: Zero transmitTime");
-                    }
-                    long j6 = (j5 + (((d4 - j5) + (d3 - d2)) / 2)) - elapsedRealtime2;
-                    datagramSocket.close();
-                    return j6;
-                } catch (SocketTimeoutException e) {
-                    if (socketTimeoutException == null) {
-                        socketTimeoutException2 = e;
-                    } else {
-                        SocketTimeoutException socketTimeoutException3 = socketTimeoutException;
-                        socketTimeoutException3.addSuppressed(e);
-                        socketTimeoutException2 = socketTimeoutException3;
-                    }
-                    int i4 = i2 + 1;
-                    if (i2 >= 10) {
-                        break;
-                    }
-                    i++;
-                    i2 = i4;
-                    b3 = b2;
-                }
+                i = i6;
+                j = C;
+                i2 = 8;
             }
-            socketTimeoutException2.getClass();
-            throw socketTimeoutException2;
-        } finally {
+            long j5 = i2;
+            if (j < j5) {
+                ivaVar = null;
+                if (m != 1718773093 || i2 != 8) {
+                    return new py(m, j, i2);
+                }
+                j = j5;
+            } else {
+                ivaVar = null;
+            }
+            int i7 = i + i2;
+            if (m == 1836019574 || m == 1970628964) {
+                i4 += (int) j;
+                i3 = m;
+                if (length != -1 && i4 > length) {
+                    i4 = (int) length;
+                }
+                if (i3 == 1836019574) {
+                    i6 = i7;
+                    j3 = -1;
+                    i5 = 0;
+                }
+            } else {
+                i3 = m;
+            }
+            if (i3 != 1953653099 && i3 != 1835297121 && i3 != 1835626086) {
+                if (i3 == 1836019558 || i3 == 1836475768) {
+                    z2 = true;
+                    break;
+                }
+                if (i3 == 1835295092) {
+                    z4 = true;
+                }
+                if (i3 == 1937007212 && j > 1000000) {
+                    break;
+                }
+                j2 = length;
+                if ((i7 + j) - j5 >= i4) {
+                    break;
+                }
+                int i8 = (int) (j - j5);
+                i6 = i7 + i8;
+                if (i3 == 1718909296) {
+                    if (i8 < 8) {
+                        return new py(i3, i8, 8);
+                    }
+                    r48Var.K(i8);
+                    int i9 = 0;
+                    ja4Var.b(0, i8, r48Var.a);
+                    int m2 = r48Var.m();
+                    int i10 = m2 >>> 8;
+                    int[] iArr2 = a;
+                    if (i10 != 3368816) {
+                        for (int i11 = 0; i11 < 29; i11++) {
+                            if (iArr2[i11] != m2) {
+                            }
+                        }
+                        r48Var.O(4);
+                        int a2 = r48Var.a() / 4;
+                        if (!z4 || a2 <= 0) {
+                            z3 = z4;
+                            iArr = ivaVar;
+                        } else {
+                            int[] iArr3 = new int[a2];
+                            int i12 = 0;
+                            while (i12 < a2) {
+                                int m3 = r48Var.m();
+                                iArr3[i12] = m3;
+                                if ((m3 >>> 8) != 3368816) {
+                                    for (int i13 = i9; i13 < 29; i13++) {
+                                        if (iArr2[i13] != m3) {
+                                        }
+                                    }
+                                    i12++;
+                                    i9 = 0;
+                                }
+                                iArr = iArr3;
+                                z3 = true;
+                                break;
+                            }
+                            iArr = iArr3;
+                            z3 = z4;
+                        }
+                        if (z3) {
+                            return new rd(iArr, m2);
+                        }
+                        z4 = z3;
+                    }
+                    z4 = true;
+                    r48Var.O(4);
+                    int a22 = r48Var.a() / 4;
+                    if (z4) {
+                    }
+                    z3 = z4;
+                    iArr = ivaVar;
+                    if (z3) {
+                    }
+                } else if (i8 != 0) {
+                    ja4Var.g(i8);
+                }
+            } else {
+                j2 = length;
+                i6 = i7;
+            }
+            length = j2;
+            j3 = -1;
+            i5 = 0;
         }
-    }
-
-    public static long c(int i, byte[] bArr) {
-        int i2 = bArr[i];
-        int i3 = bArr[i + 1];
-        int i4 = bArr[i + 2];
-        int i5 = bArr[i + 3];
-        if ((i2 & 128) == 128) {
-            i2 = (i2 & rt7.K1) + 128;
-        }
-        if ((i3 & 128) == 128) {
-            i3 = (i3 & rt7.K1) + 128;
-        }
-        if ((i4 & 128) == 128) {
-            i4 = (i4 & rt7.K1) + 128;
-        }
-        if ((i5 & 128) == 128) {
-            i5 = (i5 & rt7.K1) + 128;
-        }
-        return (i2 << 24) + (i3 << 16) + (i4 << 8) + i5;
-    }
-
-    public static long d(int i, byte[] bArr) {
-        long c2 = c(i, bArr);
-        long c3 = c(i + 4, bArr);
-        if (c2 == 0 && c3 == 0) {
-            return 0L;
-        }
-        return ((c3 * 1000) / 4294967296L) + ((c2 - 2208988800L) * 1000);
+        ivaVar = null;
+        z2 = false;
+        return !z4 ? rif.d : z != z2 ? z2 ? st5.c : st5.d : ivaVar;
     }
 }

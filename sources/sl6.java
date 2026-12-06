@@ -1,56 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sl6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cm6 b;
+import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
 
-    public /* synthetic */ sl6(cm6 cm6Var, byte b) {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class sl6 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wl6 b;
+
+    public /* synthetic */ sl6(wl6 wl6Var, byte b) {
         this.a = b;
-        this.b = cm6Var;
+        this.b = wl6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        cm6 cm6Var = this.b;
+        wl6 wl6Var = this.b;
         switch (b) {
             case 0:
-                zl6 zl6Var = cm6Var.a;
-                dm6 dm6Var = cm6Var.h0;
-                zl6 zl6Var2 = cm6Var.b;
-                if (zl6Var2 != null) {
-                    if (dm6Var.d0) {
-                        zl6Var.clearFocus();
-                        zl6Var2.clearFocus();
-                    } else if (zl6Var.length() != 0) {
-                        zl6Var2.requestFocus();
-                        if (!cm6Var.U) {
-                            zl6Var2.setSelection(zl6Var2.length());
-                        }
-                        dm6Var.M1(zl6Var2);
-                    } else {
-                        zl6Var.requestFocus();
-                        dm6Var.M1(zl6Var);
-                    }
-                }
-                if (dm6Var.G == 0) {
-                    cm6Var.s();
-                    break;
-                }
-                break;
-            case 1:
-                cm6Var.postDelayed(new sl6(cm6Var, (byte) 2), 200L);
-                break;
-            case 2:
-                cm6Var.h(null);
-                break;
-            case 3:
-                cm6Var.t(true);
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wl6Var.d.setAlpha(floatValue);
+                wl6Var.e.setAlpha(floatValue);
+                wl6Var.f.setProgress(floatValue);
+                FrameLayout frameLayout = wl6Var.x;
+                frameLayout.setAlpha(floatValue);
+                float f = (floatValue * 0.5f) + 0.5f;
+                frameLayout.setScaleX(f);
+                frameLayout.setScaleY(f);
                 break;
             default:
-                cm6Var.h0.M1(cm6Var.b);
+                wl6Var.getClass();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wl6Var.f.setProgress(floatValue2);
+                wl6Var.d.setAlpha(floatValue2);
+                wl6Var.e.setAlpha(floatValue2);
+                FrameLayout frameLayout2 = wl6Var.x;
+                frameLayout2.setAlpha(floatValue2);
+                float f2 = (floatValue2 * 0.5f) + 0.5f;
+                frameLayout2.setScaleX(f2);
+                frameLayout2.setScaleY(f2);
                 break;
         }
     }

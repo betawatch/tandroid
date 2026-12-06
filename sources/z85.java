@@ -1,55 +1,82 @@
 // default package
 
-import android.util.Base64;
-import org.json.JSONObject;
-import org.telegram.ui.Wallet.WalletEngine2;
+import java.util.Arrays;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class z85 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final long e;
-    public final boolean f;
+public final /* synthetic */ class z85 implements mkc {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public z85(JSONObject jSONObject) {
-        String string = jSONObject.getString("address");
-        this.a = string;
-        if (string.contains(":") || !WalletEngine2.isValidAddress(string)) {
-            zf6.i("Expected a friendly destination address");
-            throw null;
-        }
-        this.f = (Base64.decode(string.replace('-', '+').replace('_', '/'), 2)[0] & Byte.MAX_VALUE) == 17;
-        Object obj = jSONObject.get("amount");
-        if (obj instanceof String) {
-            String str = (String) obj;
-            if (str.matches("[0-9]+")) {
-                long parseLong = Long.parseLong(str);
-                this.e = parseLong;
-                if (jSONObject.has("extra_currency") && jSONObject.getJSONObject("extra_currency").length() != 0) {
-                    zf6.i("Extra currencies are not supported");
-                    throw null;
-                }
-                if (parseLong < 0) {
-                    zf6.i("Transfer amount must not be negative");
-                    throw null;
-                }
-                String string2 = jSONObject.has("payload") ? jSONObject.getString("payload") : null;
-                this.b = string2;
-                String string3 = jSONObject.has("stateInit") ? jSONObject.getString("stateInit") : null;
-                this.c = string3;
-                if ((string2 == null || WalletEngine2.isValidCellBoc(string2)) && (string3 == null || WalletEngine2.isValidCellBoc(string3))) {
-                    this.d = WalletEngine2.textCommentFromBody(string2);
-                    return;
+    public /* synthetic */ z85(h95 h95Var, d95 d95Var, j75 j75Var, boolean z, b75 b75Var) {
+        this.c = h95Var;
+        this.d = d95Var;
+        this.e = j75Var;
+        this.b = z;
+        this.f = b75Var;
+    }
+
+    @Override // mkc
+    public final void a(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        Object obj5 = this.c;
+        switch (b) {
+            case 0:
+                h95 h95Var = (h95) obj5;
+                d95 d95Var = (d95) obj4;
+                j75 j75Var = (j75) obj3;
+                b75 b75Var = (b75) obj2;
+                byte[] bArr = (byte[]) obj;
+                if (!h95Var.i(d95Var) && h95Var.A(d95Var)) {
+                    TL_wallet.tonConnectClaimRequest tonconnectclaimrequest = new TL_wallet.tonConnectClaimRequest();
+                    tonconnectclaimrequest.session_id = d95Var.a.id;
+                    tonconnectclaimrequest.msg_id = d95Var.b;
+                    tonconnectclaimrequest.app_request_id = d95Var.d;
+                    boolean z = this.b;
+                    tonconnectclaimrequest.declined = z;
+                    tonconnectclaimrequest.challenge_answer = bArr;
+                    h95Var.f.sendRequestTyped(tonconnectclaimrequest, new sc((byte) 0), new y85(h95Var, bArr, d95Var, j75Var, z, b75Var));
+                    break;
                 } else {
-                    zf6.i("Invalid transaction cell");
-                    throw null;
+                    if (bArr != null) {
+                        Arrays.fill(bArr, (byte) 0);
+                    }
+                    j75Var.a("Request expired or wallet changed");
+                    break;
                 }
-            }
+            default:
+                m2b m2bVar = (m2b) obj5;
+                p11 p11Var = (p11) obj4;
+                Runnable runnable = (Runnable) obj3;
+                wd wdVar = (wd) obj2;
+                if (!((Boolean) obj).booleanValue()) {
+                    p11Var.c(false);
+                    wdVar.dismiss();
+                    runnable.run();
+                    break;
+                } else {
+                    uic h = uic.h(m2bVar.a);
+                    h.y = null;
+                    h.u(false);
+                    m2bVar.U1(this.b, p11Var, runnable);
+                    break;
+                }
         }
-        zf6.i("Invalid transfer amount");
-        throw null;
+    }
+
+    public /* synthetic */ z85(m2b m2bVar, boolean z, p11 p11Var, Runnable runnable, wd wdVar) {
+        this.c = m2bVar;
+        this.b = z;
+        this.d = p11Var;
+        this.e = runnable;
+        this.f = wdVar;
     }
 }

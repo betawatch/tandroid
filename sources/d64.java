@@ -1,23 +1,26 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.text.InputFilter;
+import android.text.Spanned;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class d64 extends yt5 {
-    public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class d64 extends InputFilter.LengthFilter {
+    public final /* synthetic */ f64 a;
 
-    @Override // yt5
-    public final jn6 b() {
-        String a = a(e);
-        if (a != null) {
-            return e(gm5.a(a));
-        }
-        return null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d64(f64 f64Var) {
+        super(128);
+        this.a = f64Var;
     }
 
-    @Override // yt5
-    public final char c() {
-        return '&';
+    @Override // android.text.InputFilter.LengthFilter, android.text.InputFilter
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
+        if (filter != null && filter.length() == 0) {
+            ul.B3(this.a.a);
+            by0.E.a();
+        }
+        return filter;
     }
 }

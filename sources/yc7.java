@@ -1,189 +1,78 @@
 // default package
 
-import android.util.SparseIntArray;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yc7 implements Runnable {
+public final /* synthetic */ class yc7 implements fkc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kh7 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ TLRPC.TL_messages_peerDialogs f;
-    public final /* synthetic */ lm6 h;
-    public final /* synthetic */ TLRPC.TL_messages_dialogs n;
+    public final /* synthetic */ qh7 b;
 
-    public /* synthetic */ yc7(kh7 kh7Var, int i, ArrayList arrayList, boolean z, TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs, lm6 lm6Var, TLRPC.TL_messages_dialogs tL_messages_dialogs, byte b) {
+    public /* synthetic */ yc7(qh7 qh7Var, byte b) {
         this.a = b;
-        this.b = kh7Var;
-        this.c = i;
-        this.d = arrayList;
-        this.e = z;
-        this.f = tL_messages_peerDialogs;
-        this.h = lm6Var;
-        this.n = tL_messages_dialogs;
+        this.b = qh7Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0075  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x0165  */
-    /* JADX WARN: Removed duplicated region for block: B:69:0x0162  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        boolean z;
-        int i;
-        int i2;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        int i3;
-        switch (this.a) {
+    @Override // fkc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        int i = 0;
+        qh7 qh7Var = this.b;
+        switch (b) {
             case 0:
-                pl.e3(new yc7(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1));
+                ul.e3(new id7(qh7Var, (TL_account.TL_webBrowserSettings) obj2, (byte) 1));
+                break;
+            case 1:
+                TL_account.WebBrowserSettings webBrowserSettings = (TL_account.WebBrowserSettings) obj;
+                if (webBrowserSettings instanceof TL_account.TL_webBrowserSettings) {
+                    qh7Var.f5((TL_account.TL_webBrowserSettings) webBrowserSettings);
+                    break;
+                }
+                break;
+            case 2:
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                if (updates != null) {
+                    qh7Var.Z3(updates, false);
+                }
+                ul.e3(new ed7(qh7Var, (byte) 29));
+                break;
+            case 3:
+                TLRPC.Updates updates2 = (TLRPC.Updates) obj;
+                if (updates2 != null) {
+                    qh7Var.Z3(updates2, false);
+                }
+                ul.e3(new ef7(qh7Var, (byte) 2));
+                break;
+            case 4:
+                TL_account.WebBrowserSettings webBrowserSettings2 = (TL_account.WebBrowserSettings) obj;
+                if (webBrowserSettings2 instanceof TL_account.TL_webBrowserSettings) {
+                    qh7Var.f5((TL_account.TL_webBrowserSettings) webBrowserSettings2);
+                    break;
+                }
+                break;
+            case 5:
+                TLRPC.EmojiGameInfo emojiGameInfo = (TLRPC.EmojiGameInfo) obj;
+                if (emojiGameInfo != null) {
+                    qh7Var.q5 = emojiGameInfo;
+                }
+                ArrayList arrayList = qh7Var.p5;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj3 = arrayList.get(i);
+                    i++;
+                    ((mkc) obj3).a(Boolean.valueOf(qh7Var.q5 instanceof TLRPC.TL_emojiGameDiceInfo));
+                }
+                qh7Var.p5 = null;
                 break;
             default:
-                kh7 kh7Var = this.b;
-                ArrayList arrayList3 = kh7Var.y;
-                lm6 lm6Var = kh7Var.T;
-                SparseIntArray sparseIntArray = kh7Var.j2;
-                int i4 = this.c;
-                sparseIntArray.delete(i4);
-                ArrayList arrayList4 = this.d;
-                kh7Var.n(arrayList4);
-                ArrayList W0 = kh7Var.W0(i4);
-                int i5 = 0;
-                int i6 = 0;
-                boolean z2 = false;
-                int i7 = this.e;
-                while (i5 < W0.size()) {
-                    TLRPC.Dialog dialog = (TLRPC.Dialog) W0.get(i5);
-                    if (!(dialog instanceof TLRPC.TL_dialogFolder)) {
-                        if (uh3.B(dialog.id)) {
-                            if (i7 < arrayList4.size()) {
-                                arrayList4.add(i7, dialog);
-                            } else {
-                                arrayList4.add(dialog);
-                            }
-                            i7++;
-                        } else if (dialog.pinned) {
-                            i6 = Math.max(dialog.pinnedNum, i6);
-                            dialog.pinned = false;
-                            dialog.pinnedNum = 0;
-                            i7++;
-                            z2 = true;
-                        } else if (dialog.id != kh7Var.u2) {
-                            ArrayList arrayList5 = new ArrayList();
-                            if (arrayList4.isEmpty()) {
-                                TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = this.f;
-                                kh7Var.k4(tL_messages_peerDialogs.users, false);
-                                kh7Var.d4(tL_messages_peerDialogs.chats, false);
-                                ArrayList arrayList6 = new ArrayList();
-                                ArrayList arrayList7 = new ArrayList();
-                                int size = arrayList4.size();
-                                int i8 = 0;
-                                z = false;
-                                ArrayList arrayList8 = arrayList4;
-                                while (i8 < size) {
-                                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) arrayList8.get(i8);
-                                    dialog2.pinnedNum = (size - i8) + i6;
-                                    ArrayList arrayList9 = arrayList7;
-                                    arrayList5.add(Long.valueOf(dialog2.id));
-                                    TLRPC.Dialog dialog3 = (TLRPC.Dialog) lm6Var.f(dialog2.id);
-                                    if (dialog3 != null) {
-                                        dialog3.pinned = true;
-                                        dialog3.pinnedNum = dialog2.pinnedNum;
-                                        arrayList6.add(Long.valueOf(dialog2.id));
-                                        arrayList7 = arrayList9;
-                                        arrayList7.add(Integer.valueOf(dialog2.pinnedNum));
-                                        arrayList = arrayList8;
-                                        i = size;
-                                        i2 = i8;
-                                    } else {
-                                        i = size;
-                                        arrayList7 = arrayList9;
-                                        i2 = i8;
-                                        lm6Var.k(dialog2.id, dialog2);
-                                        ArrayList arrayList10 = (ArrayList) this.h.f(dialog2.id);
-                                        kh7Var.U.k(dialog2.id, arrayList10);
-                                        if (arrayList10 != null) {
-                                            int i9 = 0;
-                                            arrayList8 = arrayList8;
-                                            while (i9 < arrayList10.size()) {
-                                                e97 e97Var = (e97) arrayList10.get(i9);
-                                                if (e97Var != null) {
-                                                    i3 = i9;
-                                                    if (e97Var.k.peer_id.channel_id == 0) {
-                                                        kh7Var.X.put(e97Var.f1(), e97Var);
-                                                        kh7Var.O = Math.min(kh7Var.O, e97Var.k.date);
-                                                        long j = e97Var.k.random_id;
-                                                        if (j != 0) {
-                                                            arrayList2 = arrayList8;
-                                                            kh7Var.V.k(j, e97Var);
-                                                        }
-                                                    }
-                                                    arrayList2 = arrayList8;
-                                                } else {
-                                                    arrayList2 = arrayList8;
-                                                    i3 = i9;
-                                                }
-                                                i9 = i3 + 1;
-                                                arrayList8 = arrayList2;
-                                            }
-                                        }
-                                        arrayList = arrayList8;
-                                        kh7Var.l4.d(dialog2.id);
-                                        z = true;
-                                    }
-                                    i8 = i2 + 1;
-                                    size = i;
-                                    arrayList8 = arrayList;
-                                    z2 = true;
-                                }
-                                ak7 messagesStorage = kh7Var.getMessagesStorage();
-                                messagesStorage.a.b(new ti7(messagesStorage, arrayList6, arrayList7, (byte) 1));
-                            } else {
-                                z = false;
-                            }
-                            if (z2) {
-                                if (z) {
-                                    arrayList3.clear();
-                                    int m = lm6Var.m();
-                                    for (int i10 = 0; i10 < m; i10++) {
-                                        TLRPC.Dialog dialog4 = (TLRPC.Dialog) lm6Var.n(i10);
-                                        if (kh7Var.w0.h(dialog4.id) < 0) {
-                                            arrayList3.add(dialog4);
-                                        }
-                                    }
-                                }
-                                kh7Var.i5(null);
-                                kh7Var.getNotificationCenter().k(3, new Object[0]);
-                            }
-                            ak7 messagesStorage2 = kh7Var.getMessagesStorage();
-                            messagesStorage2.a.b(new vi7(messagesStorage2, arrayList5, i4));
-                            kh7Var.getMessagesStorage().f1(this.n, 1);
-                            kh7Var.getUserConfig().x(i4, true);
-                            kh7Var.getUserConfig().u(false);
-                            break;
-                        }
-                    }
-                    i5++;
-                    i7 = i7;
+                TLRPC.Updates updates3 = (TLRPC.Updates) obj;
+                if (updates3 != null) {
+                    qh7Var.Z3(updates3, false);
+                    break;
                 }
-                ArrayList arrayList52 = new ArrayList();
-                if (arrayList4.isEmpty()) {
-                }
-                if (z2) {
-                }
-                ak7 messagesStorage22 = kh7Var.getMessagesStorage();
-                messagesStorage22.a.b(new vi7(messagesStorage22, arrayList52, i4));
-                kh7Var.getMessagesStorage().f1(this.n, 1);
-                kh7Var.getUserConfig().x(i4, true);
-                kh7Var.getUserConfig().u(false);
+                break;
         }
     }
 }

@@ -1,10 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class xb5 extends pw7 {
-    @Override // pw7
-    public final CharSequence d(int i) {
-        return ag6.G(i, "Hours", new Object[0]);
+public final class xb5 {
+    public final /* synthetic */ td5 a;
+
+    public xb5(td5 td5Var) {
+        this.a = td5Var;
     }
 }

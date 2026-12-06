@@ -1,38 +1,42 @@
 // default package
 
-import android.content.DialogInterface;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ExternalActionActivity;
-import org.telegram.ui.LaunchActivity;
+import java.util.Collections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class aa4 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int[] c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class aa4 {
+    public static volatile aa4 a;
+    public static final aa4 b;
 
-    public /* synthetic */ aa4(byte b, int i, int[] iArr) {
-        this.a = b;
-        this.b = i;
-        this.c = iArr;
+    static {
+        aa4 aa4Var = new aa4();
+        Map map = Collections.EMPTY_MAP;
+        b = aa4Var;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int[] iArr = this.c;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = ExternalActionActivity.y;
-                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
-                break;
-            default:
-                String str = LaunchActivity.C1;
-                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
-                break;
+    public static aa4 a() {
+        aa4 aa4Var;
+        o39 o39Var = o39.c;
+        aa4 aa4Var2 = a;
+        if (aa4Var2 != null) {
+            return aa4Var2;
         }
+        synchronized (aa4.class) {
+            aa4Var = a;
+            if (aa4Var == null) {
+                Class cls = z94.a;
+                aa4 aa4Var3 = null;
+                if (cls != null) {
+                    try {
+                        aa4Var3 = (aa4) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
+                    } catch (Exception unused) {
+                    }
+                }
+                aa4Var = aa4Var3 != null ? aa4Var3 : b;
+                a = aa4Var;
+            }
+        }
+        return aa4Var;
     }
 }

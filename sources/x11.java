@@ -1,150 +1,17 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class x11 implements gwc {
-    public Object a = a21.p;
-    public wb1 b;
-    public final /* synthetic */ y11 c;
-
-    public x11(y11 y11Var) {
-        this.c = y11Var;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class x11 extends z11 {
+    @Override // z11
+    public final int b() {
+        return -47814;
     }
 
-    @Override // gwc
-    public final void a(a6a a6aVar, int i) {
-        wb1 wb1Var = this.b;
-        if (wb1Var != null) {
-            wb1Var.a(a6aVar, i);
-        }
-    }
-
-    public final Object b(qp4 qp4Var) {
-        rk1 rk1Var;
-        rk1 rk1Var2;
-        Object obj = this.a;
-        boolean z = true;
-        if (obj == a21.p || obj == a21.l) {
-            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = y11.f;
-            y11 y11Var = this.c;
-            rk1 rk1Var3 = (rk1) atomicReferenceFieldUpdater.get(y11Var);
-            while (true) {
-                if (y11Var.s()) {
-                    this.a = a21.l;
-                    Throwable k = y11Var.k();
-                    if (k != null) {
-                        int i = qxa.a;
-                        throw k;
-                    }
-                    z = false;
-                } else {
-                    long andIncrement = y11.c.getAndIncrement(y11Var);
-                    long j = a21.b;
-                    long j2 = andIncrement / j;
-                    int i2 = (int) (andIncrement % j);
-                    if (rk1Var3.d != j2) {
-                        rk1 h = y11Var.h(j2, rk1Var3);
-                        if (h != null) {
-                            rk1Var = h;
-                        } else {
-                            continue;
-                        }
-                    } else {
-                        rk1Var = rk1Var3;
-                    }
-                    Object C = y11Var.C(rk1Var, i2, andIncrement, null);
-                    ct8 ct8Var = a21.m;
-                    if (C == ct8Var) {
-                        xob.c("unreachable");
-                        return null;
-                    }
-                    ct8 ct8Var2 = a21.o;
-                    if (C == ct8Var2) {
-                        if (andIncrement < y11Var.o()) {
-                            rk1Var.b();
-                        }
-                        rk1Var3 = rk1Var;
-                    } else {
-                        if (C == a21.n) {
-                            wb1 a = q3e.a(hye.a(qp4Var));
-                            try {
-                                this.b = a;
-                                Object C2 = y11Var.C(rk1Var, i2, andIncrement, this);
-                                if (C2 == ct8Var) {
-                                    a(rk1Var, i2);
-                                } else {
-                                    if (C2 == ct8Var2) {
-                                        if (andIncrement < y11Var.o()) {
-                                            rk1Var.b();
-                                        }
-                                        rk1 rk1Var4 = (rk1) y11.f.get(y11Var);
-                                        while (true) {
-                                            if (y11Var.s()) {
-                                                wb1 wb1Var = this.b;
-                                                wb1Var.getClass();
-                                                this.b = null;
-                                                this.a = a21.l;
-                                                Throwable k2 = y11Var.k();
-                                                if (k2 == null) {
-                                                    wb1Var.resumeWith(Boolean.FALSE);
-                                                } else {
-                                                    wb1Var.resumeWith(new xk9(k2));
-                                                }
-                                            } else {
-                                                long andIncrement2 = y11.c.getAndIncrement(y11Var);
-                                                long j3 = a21.b;
-                                                long j4 = andIncrement2 / j3;
-                                                int i3 = (int) (andIncrement2 % j3);
-                                                if (rk1Var4.d != j4) {
-                                                    rk1 h2 = y11Var.h(j4, rk1Var4);
-                                                    if (h2 != null) {
-                                                        rk1Var2 = h2;
-                                                    } else {
-                                                        continue;
-                                                    }
-                                                } else {
-                                                    rk1Var2 = rk1Var4;
-                                                }
-                                                C2 = y11Var.C(rk1Var2, i3, andIncrement2, this);
-                                                rk1 rk1Var5 = rk1Var2;
-                                                if (C2 == a21.m) {
-                                                    a(rk1Var5, i3);
-                                                    break;
-                                                }
-                                                if (C2 == a21.o) {
-                                                    if (andIncrement2 < y11Var.o()) {
-                                                        rk1Var5.b();
-                                                    }
-                                                    rk1Var4 = rk1Var5;
-                                                } else {
-                                                    if (C2 == a21.n) {
-                                                        throw new IllegalStateException("unexpected");
-                                                    }
-                                                    rk1Var5.b();
-                                                }
-                                            }
-                                        }
-                                    } else {
-                                        rk1Var.b();
-                                    }
-                                    this.a = C2;
-                                    this.b = null;
-                                    a.A(Boolean.TRUE, null);
-                                }
-                                return a.q();
-                            } catch (Throwable th) {
-                                a.z();
-                                throw th;
-                            }
-                        }
-                        rk1Var.b();
-                        this.a = C;
-                    }
-                }
-            }
-        }
-        return Boolean.valueOf(z);
+    @Override // z11
+    public final int d() {
+        return R.raw.photo_pen;
     }
 }

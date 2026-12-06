@@ -1,68 +1,56 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sv2 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dw2 b;
+    public final /* synthetic */ TLRPC.User c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ sv2(yv2 yv2Var, TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
-        this.c = yv2Var;
-        this.d = fileLocation;
-        this.f = inputFile;
-        this.h = tLObject;
-        this.e = fileLocation2;
-        this.b = i;
+    public /* synthetic */ sv2(dw2 dw2Var, TLRPC.User user, byte b) {
+        this.a = b;
+        this.b = dw2Var;
+        this.c = user;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        String str;
         byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.c;
+        TLRPC.User user = this.c;
+        dw2 dw2Var = this.b;
         switch (b) {
             case 0:
-                ((yv2) obj5).g0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
-                break;
-            default:
-                sw6 sw6Var = (sw6) obj5;
-                boolean[] zArr = (boolean[]) obj4;
-                ArrayList arrayList = (ArrayList) obj3;
-                Context context = (Context) obj2;
-                e eVar = (e) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        sw6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
+                if (user != null && dw2Var.N == null && dw2Var.O == null) {
+                    if (user.phone == null && (str = dw2Var.M) != null) {
+                        user.phone = ud8.i(str, false);
                     }
+                    dw2Var.b.setText(user.first_name);
+                    gw3 gw3Var = dw2Var.b.d;
+                    gw3Var.setSelection(gw3Var.length());
+                    dw2Var.c.setText(user.last_name);
+                }
+                TLRPC.UserFull Y1 = dw2Var.getMessagesController().Y1(dw2Var.I);
+                if (Y1 != null) {
+                    TLRPC.TL_textWithEntities tL_textWithEntities = Y1.note;
+                    hw3 hw3Var = dw2Var.d;
+                    if (tL_textWithEntities != null) {
+                        hw3Var.setText(tL_textWithEntities);
+                    } else {
+                        hw3Var.setText("");
+                    }
+                }
+                if (dw2Var.K) {
+                    dw2Var.d.d.requestFocus();
+                    ul.G3(dw2Var.d.d);
                     break;
                 }
                 break;
+            default:
+                dw2Var.d0(user);
+                break;
         }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ sv2(sw6 sw6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
-        this.c = sw6Var;
-        this.d = zArr;
-        this.e = arrayList;
-        this.f = context;
-        this.h = eVar;
-        this.b = i;
     }
 }

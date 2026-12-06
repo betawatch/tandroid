@@ -1,82 +1,55 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.KeyEvent;
+import android.util.Property;
 import android.view.View;
-import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class wy1 implements View.OnKeyListener {
-    public final /* synthetic */ ChatActivityEnterView a;
+public final class wy1 extends Property {
+    public final /* synthetic */ byte a;
 
-    public wy1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ wy1(Class cls, String str, byte b) {
+        super(cls, str);
+        this.a = b;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x00d3, code lost:
-    
-        if (r7.getAction() != 0) goto L70;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x00d7, code lost:
-    
-        if (r4.O2 != null) goto L70;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:66:0x00d9, code lost:
-    
-        r4.D1();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:67:0x00dc, code lost:
-    
-        return true;
-     */
-    @Override // android.view.View.OnKeyListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        if (keyEvent != null) {
-            chatActivityEnterView.E0 = keyEvent.isShiftPressed();
-            chatActivityEnterView.D0 = keyEvent.isCtrlPressed();
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        switch (this.a) {
+            case 0:
+                return Integer.valueOf(Math.round(((View) obj).getTranslationY()));
+            case 1:
+                return Float.valueOf(((qd2) obj).yd);
+            case 2:
+                return Float.valueOf(((ck8) obj).a);
+            case 3:
+                return Float.valueOf(((ib9) obj).w);
+            default:
+                return Float.valueOf(((nyb) obj).h);
         }
-        if (i == 4 && !chatActivityEnterView.o3 && chatActivityEnterView.T0() && keyEvent.getAction() == 1) {
-            if (oy2.g0 != null && oy2.e().E) {
-                oy2.e().c();
-                return true;
-            }
-            if (chatActivityEnterView.U2 != 1 || chatActivityEnterView.b3 == null) {
-                if (keyEvent.getAction() == 1) {
-                    if (chatActivityEnterView.U2 == 1 && chatActivityEnterView.b3 != null) {
-                        kh7.s1(chatActivityEnterView.R).a4.edit().putInt("hidekeyboard_" + chatActivityEnterView.F3, chatActivityEnterView.b3.f1()).commit();
-                    }
-                    if (chatActivityEnterView.G2 != 0) {
-                        chatActivityEnterView.Y1(0, true);
-                        oz1 oz1Var = chatActivityEnterView.V0;
-                        if (oz1Var != null) {
-                            oz1Var.r(true);
-                        }
-                        chatActivityEnterView.F0.requestFocus();
-                        return true;
-                    }
-                    if (chatActivityEnterView.o4) {
-                        chatActivityEnterView.Z1(false, true, false, true);
-                        return true;
-                    }
-                    if (chatActivityEnterView.q4 == null) {
-                        if (chatActivityEnterView.b3 != null && chatActivityEnterView.U2 != 1 && TextUtils.isEmpty(chatActivityEnterView.F0.getTextToUse())) {
-                            chatActivityEnterView.h2(1, 1, true, true);
-                            return true;
-                        }
-                        chatActivityEnterView.h2(0, 0, true, false);
-                    }
-                }
-                return true;
-            }
-        } else if (i == 66 && !keyEvent.isShiftPressed()) {
-            if (chatActivityEnterView.q3) {
-            }
+    }
+
+    @Override // android.util.Property
+    public final void set(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                ((View) obj).setTranslationY(((Integer) obj2).intValue());
+                break;
+            case 1:
+                ((qd2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
+                break;
+            case 2:
+                ((ck8) obj).b(((Float) obj2).floatValue());
+                break;
+            case 3:
+                ((ib9) obj).setTransitionProgress(((Float) obj2).floatValue());
+                break;
+            default:
+                nyb nybVar = (nyb) obj;
+                nybVar.h = ((Float) obj2).floatValue();
+                nybVar.invalidate();
+                break;
         }
-        return false;
     }
 }

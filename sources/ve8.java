@@ -1,56 +1,89 @@
 // default package
 
-import android.animation.AnimatorSet;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.drawable.BitmapDrawable;
+import android.net.Uri;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ve8 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public xe8 c;
-    public AnimatorSet d;
-    public k97 e;
+public final class ve8 extends e {
+    public Bitmap a;
+    public BitmapDrawable b;
+    public is5 c;
+    public ue8 d;
+    public boolean e;
+    public boolean f;
 
-    public final void a(String str, int i, float f) {
-        TextView textView = this.a;
-        TextView textView2 = this.b;
-        AnimatorSet animatorSet = this.d;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.d = null;
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        this.actionBar.setBackgroundColor(-13421773);
+        this.actionBar.K(-12763843, false);
+        this.actionBar.setTitleColor(-1);
+        this.actionBar.L(-1, false);
+        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.actionBar.setAllowOverlayTitle(true);
+        this.actionBar.setTitle(fg6.M0(2131751656, null));
+        this.actionBar.setActionBarMenuOnItemClick(new mw5(this, (byte) 19));
+        this.actionBar.x().h(1, R.drawable.ic_ab_done, ul.M(56.0f), fg6.M0(2131751312, null));
+        ue8 ue8Var = new ue8(this, context);
+        this.d = ue8Var;
+        this.fragmentView = ue8Var;
+        ue8Var.H = getArguments().getBoolean("freeform", false);
+        this.fragmentView.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
+        return this.fragmentView;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        int max;
+        if (this.a == null) {
+            String string = getArguments().getString("photoPath");
+            Uri uri = (Uri) getArguments().getParcelable("photoUri");
+            if (string == null) {
+                if (uri == null) {
+                    return false;
+                }
+            } else if (!iq1.u(string)) {
+                return false;
+            }
+            if (ul.Q1()) {
+                max = ul.M(520.0f);
+            } else {
+                Point point = ul.q;
+                max = Math.max(point.x, point.y);
+            }
+            float f = max;
+            Bitmap H = rr5.H(string, uri, f, f, true);
+            this.a = H;
+            if (H == null) {
+                return false;
+            }
         }
-        pl.r(this.e);
-        textView2.setTag(null);
-        textView.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
-        if (f > 0.0f) {
-            textView2.setText("+" + ((int) f));
-        } else {
-            textView2.setText(String.valueOf((int) f));
+        this.b = new BitmapDrawable(this.a);
+        super.onFragmentCreate();
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        Bitmap bitmap = this.a;
+        if (bitmap != null && !this.e) {
+            bitmap.recycle();
+            this.a = null;
         }
-        textView2.setAlpha(0.0f);
-        textView.setAlpha(1.0f);
-        xe8 xe8Var = this.c;
-        xe8Var.h = i;
-        xe8Var.n = (byte) 100;
-        xe8Var.a((int) f, false);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(40.0f), TLObject.FLAG_30));
-    }
-
-    public void setSeekBarDelegate(we8 we8Var) {
-        this.c.setDelegate(new ue8((Object) this, (Object) we8Var, (byte) 0));
-    }
-
-    @Override // android.view.View
-    public void setTag(Object obj) {
-        super.setTag(obj);
-        this.c.setTag(obj);
+        this.b = null;
     }
 }

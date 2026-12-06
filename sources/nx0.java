@@ -1,93 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.view.MotionEvent;
+import android.animation.ValueAnimator;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class nx0 extends pw0 {
-    public final /* synthetic */ byte U0;
-    public final /* synthetic */ Object V0;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class nx0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ ay0 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ nx0(Object obj, Context context, hvb hvbVar, int i, byte b) {
-        super(i, hvbVar, context, true);
-        this.U0 = b;
-        this.V0 = obj;
+    public nx0(ay0 ay0Var, boolean z, float f, float f2, float f3, float f4) {
+        this.f = ay0Var;
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
     }
 
-    @Override // pw0
-    public final void B(boolean z, String str) {
-        switch (this.U0) {
-            case 0:
-                vx0 vx0Var = (vx0) this.V0;
-                Paint paint = vx0Var.R;
-                if (z) {
-                    vx0Var.j();
-                    vx0Var.Z0.a(vx0Var.o() ? vx0Var.x0.e : bjc.r(kh7.s1(vx0Var.I).X1(Long.valueOf(vx0Var.J))), str);
-                    vx0Var.Z0.b(pl.B(paint.getColor()) <= 0.721f, false);
-                    vx0Var.Z0.setBackgroundColor(paint.getColor());
-                    vx0Var.Y0 = str;
-                }
-                pw pwVar = vx0Var.Z0;
-                vx0Var.X0 = z;
-                pl.V3(pwVar, z, 1.0f, true, false);
-                invalidate();
-                break;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        ay0 ay0Var = this.f;
+        sx0 sx0Var = ay0Var.E;
+        xx0 xx0Var = ay0Var.Y;
+        rx0 rx0Var = ay0Var.x;
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        ay0Var.i0 = floatValue;
+        if (!this.a) {
+            floatValue = 1.0f - floatValue;
         }
-    }
-
-    @Override // pw0
-    public final void H(lw0 lw0Var) {
-        byte b = this.U0;
-        Object obj = this.V0;
-        switch (b) {
-            case 0:
-                vx0 vx0Var = (vx0) obj;
-                vx0Var.x.setWebView(lw0Var);
-                vs0 vs0Var = vx0Var.D0;
-                if (vs0Var != null) {
-                    vs0Var.k = lw0Var;
-                }
-                vx0Var.o0.setWebView(lw0Var);
-                vx0Var.K();
-                break;
-            default:
-                ((r32) obj).U.setWebView(lw0Var);
-                break;
-        }
-    }
-
-    @Override // pw0
-    public final void I(lw0 lw0Var) {
-        switch (this.U0) {
-            case 0:
-                vx0 vx0Var = (vx0) this.V0;
-                vs0 vs0Var = vx0Var.D0;
-                if (vs0Var != null && vs0Var.k == lw0Var) {
-                    vs0Var.k = null;
-                    vs0Var.b();
-                }
-                vx0Var.o0.setWebView(null);
-                break;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.U0) {
-            case 1:
-                if (motionEvent.getAction() == 0) {
-                    r32 r32Var = (r32) this.V0;
-                    if (!r32Var.c0) {
-                        r32Var.c0 = true;
-                        r32Var.J.O();
-                    }
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-        }
+        ay0Var.h0 = floatValue;
+        xx0Var.setAlpha(1.0f - floatValue);
+        xx0Var.setTranslationY((-a.getCurrentActionBarHeight()) * ay0Var.h0);
+        float f = this.b;
+        float f2 = ay0Var.i0;
+        float f3 = this.c;
+        rx0Var.setTranslationY(ul.T1(f, f3, f2));
+        rx0Var.setTranslationX(ul.T1(this.d, 0.0f, ay0Var.i0));
+        ay0Var.n0.setTranslationX(ul.T1(this.e, 0.0f, ay0Var.i0));
+        ay0Var.o0.setAlpha(ay0Var.h0);
+        ay0Var.f.invalidate();
+        sx0Var.setViewPortHeightOffset(rx0Var.getTranslationY() - f3);
+        sx0Var.l(false, false);
+        ay0Var.H();
     }
 }

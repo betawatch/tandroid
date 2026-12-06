@@ -1,73 +1,147 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
-import java.math.BigDecimal;
+import android.text.TextUtils;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bx1 implements InputFilter {
-    public final /* synthetic */ byte a;
+public final /* synthetic */ class bx1 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ bx1(byte b) {
-        this.a = b;
+    public /* synthetic */ bx1(gk7 gk7Var, long j, ArrayList arrayList, boolean z, int i, int i2) {
+        this.f = gk7Var;
+        this.b = j;
+        this.h = arrayList;
+        this.c = z;
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override // android.text.InputFilter
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        StringBuilder sb = null;
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = null;
+        Object obj = this.h;
+        Object obj2 = this.f;
+        switch (b) {
             case 0:
-                int i5 = ChatActivityEnterView.Y7;
-                for (int i6 = i; i6 < i2; i6++) {
-                    char charAt = charSequence.charAt(i6);
-                    if (charAt == '\n' || charAt == '\r') {
-                        sb = new StringBuilder(i2 - i);
-                        while (i < i2) {
-                            char charAt2 = charSequence.charAt(i);
-                            if (charAt2 != '\n' && charAt2 != '\r') {
-                                sb.append(charAt2);
-                            }
-                            i++;
-                        }
-                        return sb;
-                    }
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj2;
+                CharSequence charSequence = (CharSequence) obj;
+                int i = ChatActivityEnterView.W7;
+                chatActivityEnterView.g0 = null;
+                chatActivityEnterView.Q0(true);
+                az1 az1Var = chatActivityEnterView.F0;
+                if (az1Var != null) {
+                    az1Var.setText("");
                 }
-                return sb;
+                e02 e02Var = chatActivityEnterView.O3;
+                if (e02Var != null) {
+                    e02Var.v(charSequence, this.c, this.d, this.e, this.b);
+                    break;
+                }
+                break;
+            case 1:
+                ((gk7) obj2).R0(this.d, this.e, this.b, (ArrayList) obj, this.c);
+                break;
             default:
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(spanned.subSequence(0, i3).toString());
-                sb2.append((Object) charSequence.subSequence(i, i2));
-                sb2.append((Object) spanned.subSequence(i4, spanned.length()));
-                String sb3 = sb2.toString();
-                int max = Math.max(sb3.indexOf(46), sb3.indexOf(44));
-                if (max >= 0 && (sb3.length() - max) - 1 > 9) {
-                    return spanned.subSequence(i3, i4);
-                }
-                if (n2d.l0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
-                    return spanned.subSequence(i3, i4);
-                }
-                if (i == i2) {
-                    return null;
-                }
-                boolean z = false;
-                for (int i7 = 0; i7 < sb3.length(); i7++) {
-                    char charAt3 = sb3.charAt(i7);
-                    if (charAt3 == '.' || charAt3 == ',') {
-                        if (z) {
-                            return spanned.subSequence(i3, i4);
-                        }
-                        z = true;
+                TLObject tLObject = (TLObject) obj2;
+                String str = (String) obj;
+                boolean z = tLObject instanceof TL_stars.TL_payments_uniqueStarGift;
+                int i2 = this.d;
+                if (z) {
+                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
+                    qh7.s1(i2).k4(tL_payments_uniqueStarGift.users, false);
+                    qh7.s1(i2).d4(tL_payments_uniqueStarGift.chats, false);
+                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
+                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                        tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
                     }
                 }
-                if (i3 == 0 && (sb3.startsWith(".") || sb3.startsWith(","))) {
-                    return "0" + ((Object) charSequence.subSequence(i, i2));
+                boolean z2 = this.c;
+                long j = this.b;
+                if (tL_starGiftUnique == null || wz7.o(tL_starGiftUnique) != z2 || (z2 && j != 0 && tL_starGiftUnique.getResellAmount(dk.b).b != j)) {
+                    int i3 = this.e + 1;
+                    if (i3 < wz7.b.length) {
+                        ul.f3(new ax1(i2, i3, j, str, z2), r0[i3]);
+                        break;
+                    }
                 }
-                if (sb3.startsWith("00")) {
-                    return spanned.subSequence(i3, i4);
+                if (tL_starGiftUnique != null) {
+                    c.D(i2).B().i(tL_starGiftUnique);
+                    x4b.v(i2, false).b0(tL_starGiftUnique);
+                    ArrayList arrayList = pk9.c0;
+                    if (!TextUtils.isEmpty(tL_starGiftUnique.slug)) {
+                        boolean o = wz7.o(tL_starGiftUnique);
+                        ArrayList arrayList2 = new ArrayList(arrayList);
+                        int size = arrayList2.size();
+                        int i4 = 0;
+                        while (i4 < size) {
+                            Object obj3 = arrayList2.get(i4);
+                            i4++;
+                            WeakReference weakReference = (WeakReference) obj3;
+                            gk9 gk9Var = (gk9) weakReference.get();
+                            if (gk9Var == null) {
+                                arrayList.remove(weakReference);
+                            } else {
+                                ArrayList arrayList3 = gk9Var.e;
+                                if (gk9Var.a == i2) {
+                                    if (gk9Var.b.contains(Long.valueOf(tL_starGiftUnique.gift_id))) {
+                                        int i5 = 0;
+                                        while (true) {
+                                            if (i5 < arrayList3.size()) {
+                                                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = (TL_stars.TL_starGiftUnique) arrayList3.get(i5);
+                                                if (!tL_starGiftUnique.slug.equals(tL_starGiftUnique2.slug)) {
+                                                    i5++;
+                                                } else if (wz7.o(tL_starGiftUnique2)) {
+                                                    if (o) {
+                                                        arrayList3.set(i5, tL_starGiftUnique);
+                                                        mkc mkcVar = gk9Var.d;
+                                                        if (mkcVar != null) {
+                                                            mkcVar.a(Boolean.FALSE);
+                                                        }
+                                                    } else {
+                                                        gk9Var.q(tL_starGiftUnique2);
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        break;
+                    }
                 }
-                return null;
+                break;
         }
+    }
+
+    public /* synthetic */ bx1(TLObject tLObject, int i, boolean z, long j, int i2, String str) {
+        this.f = tLObject;
+        this.d = i;
+        this.c = z;
+        this.b = j;
+        this.e = i2;
+        this.h = str;
+    }
+
+    public /* synthetic */ bx1(ChatActivityEnterView chatActivityEnterView, CharSequence charSequence, boolean z, int i, int i2, long j) {
+        this.f = chatActivityEnterView;
+        this.h = charSequence;
+        this.c = z;
+        this.d = i;
+        this.e = i2;
+        this.b = j;
     }
 }

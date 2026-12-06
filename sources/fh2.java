@@ -1,39 +1,89 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class fh2 extends yd3 {
-    public final co F = new co((int[]) null);
-    public final /* synthetic */ rh2 G;
+public final class fh2 implements if2 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean[] e;
+    public final /* synthetic */ wh2 f;
 
-    public fh2(rh2 rh2Var) {
-        this.G = rh2Var;
+    public fh2(wh2 wh2Var, int i, long j, int i2, boolean z, boolean[] zArr) {
+        this.f = wh2Var;
+        this.a = i;
+        this.b = j;
+        this.c = i2;
+        this.d = z;
+        this.e = zArr;
     }
 
-    @Override // yd3
-    public final void N() {
-        this.F.e();
+    @Override // if2
+    public final void a(TLRPC.User user) {
+        this.f.w0(user);
     }
 
-    @Override // yd3
-    public final void O() {
-        this.G.c.invalidate();
-    }
-
-    @Override // yd3
-    public final void P(ue9 ue9Var) {
-        this.G.c.invalidate();
-    }
-
-    @Override // yd3, de9
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.s.isEmpty();
-        boolean isEmpty4 = this.q.isEmpty();
-        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
-            this.F.d();
+    @Override // if2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        wh2 wh2Var = this.f;
+        ArrayList arrayList = wh2Var.F;
+        long j = this.b;
+        int i2 = this.a;
+        if (i2 != 0) {
+            if (i2 == 1 && i == 0) {
+                wh2Var.z0(j);
+                return;
+            }
+            return;
         }
-        super.m();
+        int i3 = 0;
+        while (true) {
+            if (i3 >= arrayList.size()) {
+                break;
+            }
+            TLObject tLObject = (TLObject) arrayList.get(i3);
+            if (tLObject instanceof TLRPC.ChannelParticipant) {
+                if (k97.C1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
+                    TLRPC.ChannelParticipant tL_channelParticipantAdmin = i == 1 ? new TLRPC.TL_channelParticipantAdmin() : new TLRPC.TL_channelParticipant();
+                    tL_channelParticipantAdmin.admin_rights = tL_chatAdminRights;
+                    tL_channelParticipantAdmin.banned_rights = tL_chatBannedRights;
+                    tL_channelParticipantAdmin.inviter_id = wh2Var.getUserConfig().e();
+                    if (j > 0) {
+                        TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                        tL_channelParticipantAdmin.peer = tL_peerUser;
+                        tL_peerUser.user_id = j;
+                    } else {
+                        TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
+                        tL_channelParticipantAdmin.peer = tL_peerChannel;
+                        tL_peerChannel.channel_id = -j;
+                    }
+                    tL_channelParticipantAdmin.date = this.c;
+                    tL_channelParticipantAdmin.flags |= 4;
+                    tL_channelParticipantAdmin.rank = str;
+                    arrayList.set(i3, tL_channelParticipantAdmin);
+                }
+            } else if (tLObject instanceof TLRPC.ChatParticipant) {
+                TLRPC.ChatParticipant chatParticipant = (TLRPC.ChatParticipant) tLObject;
+                TLRPC.ChatParticipant tL_chatParticipantAdmin = i == 1 ? new TLRPC.TL_chatParticipantAdmin() : new TLRPC.TL_chatParticipant();
+                tL_chatParticipantAdmin.user_id = chatParticipant.user_id;
+                tL_chatParticipantAdmin.date = chatParticipant.date;
+                tL_chatParticipantAdmin.inviter_id = chatParticipant.inviter_id;
+                int indexOf = wh2Var.r.participants.participants.indexOf(chatParticipant);
+                if (indexOf >= 0) {
+                    wh2Var.r.participants.participants.set(indexOf, tL_chatParticipantAdmin);
+                }
+                wh2Var.u0();
+            }
+            i3++;
+        }
+        if (i != 1 || this.d) {
+            return;
+        }
+        this.e[0] = true;
     }
 }

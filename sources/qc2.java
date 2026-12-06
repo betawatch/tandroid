@@ -1,64 +1,46 @@
 // default package
 
-import android.content.Context;
+import android.animation.ValueAnimator;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class qc2 extends FrameLayout implements evb {
-    public final fu a;
-    public final RadialProgressView b;
-    public final hvb c;
-    public float d;
-    public int e;
+public final class qc2 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ uc2 c;
+    public final /* synthetic */ View d;
 
-    public qc2(Context context, hvb hvbVar) {
-        super(context);
-        this.c = hvbVar;
-        fu fuVar = new fu(this, context);
-        this.a = fuVar;
-        fuVar.setWillNotDraw(false);
-        addView(fuVar, j0f.e(36, 36, 17));
-        RadialProgressView radialProgressView = new RadialProgressView(context, hvbVar);
-        this.b = radialProgressView;
-        radialProgressView.setSize(pl.M(28.0f));
-        radialProgressView.setProgressColor(lvb.v0(lvb.g1(hvbVar) ? lvb.Ka : lvb.Zc, hvbVar));
-        fuVar.addView(radialProgressView, j0f.e(32, 32, 17));
+    public /* synthetic */ qc2(uc2 uc2Var, View view, float f, byte b) {
+        this.a = b;
+        this.c = uc2Var;
+        this.d = view;
+        this.b = f;
     }
 
-    public final void a(float f, int i) {
-        if (this.d != f) {
-            invalidate();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.b;
+        View view = this.d;
+        uc2 uc2Var = this.c;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float measuredHeight = uc2Var.G.getMeasuredHeight();
+                gw1 gw1Var = uc2Var.F;
+                hr0 hr0Var = (hr0) view;
+                float measuredHeight2 = ((((measuredHeight - gw1Var.R9) - gw1Var.ab) / 2.0f) - (hr0Var.getMeasuredHeight() / 2.0f)) + gw1Var.R9;
+                hr0Var.setTranslationY(((((float) hr0Var.getTop()) > measuredHeight2 ? measuredHeight2 - hr0Var.getTop() : 0.0f) * floatValue) + ((1.0f - floatValue) * f));
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float measuredHeight3 = uc2Var.G.getMeasuredHeight();
+                gw1 gw1Var2 = uc2Var.F;
+                cjc cjcVar = (cjc) view;
+                float measuredHeight4 = ((((measuredHeight3 - gw1Var2.R9) - gw1Var2.ab) / 2.0f) - (cjcVar.getMeasuredHeight() / 2.0f)) + gw1Var2.R9;
+                cjcVar.setTranslationY(((((float) cjcVar.getTop()) > measuredHeight4 ? measuredHeight4 - cjcVar.getTop() : 0.0f) * floatValue2) + ((1.0f - floatValue2) * f));
+                break;
         }
-        this.d = f;
-        this.e = i;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(44.0f), TLObject.FLAG_30));
-    }
-
-    public void setProgressVisible(boolean z) {
-        this.a.setVisibility(z ? 0 : 4);
-    }
-
-    @Override // evb
-    public final void updateColors() {
-        hvb hvbVar = this.c;
-        try {
-            this.b.setProgressColor(lvb.v0(lvb.g1(hvbVar) ? lvb.Ka : lvb.Zc, hvbVar));
-            invalidate();
-        } catch (Exception e) {
-            ef4.g(e, true);
-        }
-    }
-
-    @Override // evb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

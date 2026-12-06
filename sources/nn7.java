@@ -1,478 +1,496 @@
 // default package
 
-import java.io.Closeable;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.nio.channels.FileLock;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.text.Layout;
+import android.view.Choreographer;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class nn7 implements rv5 {
-    public static final aje j = new aje();
-    public final jz2 a;
-    public final File b;
-    public final kj1 c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final ko7 g;
-    public final cob h;
-    public final cob i;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class nn7 implements Choreographer.FrameCallback {
+    public static final LinearGradient E;
+    public static final Matrix F = new Matrix();
+    public static final Paint y;
+    public final Choreographer a = Choreographer.getInstance();
+    public ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public int d = 0;
+    public int e = 0;
+    public float f = 0.0f;
+    public boolean h = false;
+    public boolean n = true;
+    public long r = 0;
+    public float s = ul.M(40.0f);
+    public View w;
+    public dd2 x;
 
-    public nn7(jz2 jz2Var, File file) {
-        jz2Var.getClass();
-        this.a = jz2Var;
-        this.b = file;
-        Object obj = qn7.b;
-        this.c = new kj1(new z93(file, null, (byte) 1), y44.a, -2, w11.a, (byte) 0);
-        this.d = ".lock";
-        this.e = ".version";
-        this.f = "fcntl failed: EAGAIN";
-        this.g = new ko7();
-        this.h = new cob(new kn7(this, (byte) 1));
-        this.i = new cob(new kn7(this, (byte) 0));
+    static {
+        Paint paint = new Paint(1);
+        y = paint;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, -1, 16777215, Shader.TileMode.CLAMP);
+        E = linearGradient;
+        paint.setShader(linearGradient);
     }
 
-    public static void f(File file) {
-        File parentFile = file.getCanonicalFile().getParentFile();
-        if (parentFile != null) {
-            parentFile.mkdirs();
-            if (!parentFile.isDirectory()) {
-                jg.e(file, "Unable to create parent directories of ");
+    public static void b(Canvas canvas, Layout layout, int i, float f, mn7 mn7Var) {
+        if (layout != null) {
+            int lineCount = layout.getLineCount();
+            if (i < 0 || i >= lineCount) {
                 return;
             }
+            mn7 sq6Var = mn7Var != null ? mn7Var : new sq6(layout, (byte) 13);
+            int width = layout.getWidth();
+            layout.getHeight();
+            int lineTop = layout.getLineTop(i);
+            int lineBottom = layout.getLineBottom(i);
+            if (lineTop > 0) {
+                canvas.save();
+                canvas.clipRect(0.0f, 0.0f, width, lineTop);
+                sq6Var.a(canvas);
+                canvas.restore();
+            }
+            float lineLeft = layout.getLineLeft(i);
+            float lineRight = layout.getLineRight(i);
+            float min = Math.min(lineLeft, lineRight);
+            float max = Math.max(lineLeft, lineRight);
+            if (max > min) {
+                int paragraphDirection = layout.getParagraphDirection(i);
+                float f2 = max - min;
+                float a = t1f.a(f, 0.0f, f2);
+                float f3 = a / f2;
+                if (a > 0.0f) {
+                    if (a >= f2) {
+                        canvas.save();
+                        canvas.clipRect(0.0f, lineTop, width, lineBottom);
+                        sq6Var.a(canvas);
+                        canvas.restore();
+                        return;
+                    }
+                    float T1 = ul.T1(-ul.M(50.0f), f2, f3);
+                    float f4 = lineTop;
+                    float f5 = lineBottom;
+                    int saveLayer = canvas.saveLayer(min, f4, max, f5, null);
+                    canvas.save();
+                    canvas.clipRect(min, f4, max, f5);
+                    sq6Var.a(canvas);
+                    canvas.restore();
+                    Matrix matrix = F;
+                    matrix.reset();
+                    if (paragraphDirection >= 0) {
+                        matrix.setScale(ul.M(50.0f), 1.0f);
+                        matrix.postTranslate(T1, 0.0f);
+                    } else {
+                        matrix.setScale(-ul.M(50.0f), 1.0f);
+                        matrix.postTranslate(f2 - T1, 0.0f);
+                    }
+                    E.setLocalMatrix(matrix);
+                    canvas.drawRect(min, f4, max, f5, y);
+                    canvas.restoreToCount(saveLayer);
+                }
+            }
         }
-        if (file.exists()) {
-            return;
-        }
-        file.createNewFile();
     }
 
-    @Override // rv5
-    public final Object a(ma3 ma3Var) {
-        if (this.i.b == tj5.d) {
-            return z2e.c(this.a, new jn7(this, null, (byte) 1), ma3Var);
-        }
-        return new Integer(ula.b.nativeIncrementAndGetCounterValue(((ula) this.i.getValue()).a));
+    public static float h(Layout layout, int i) {
+        float lineRight = layout.getLineRight(i) - layout.getLineLeft(i);
+        return lineRight >= 0.0f ? lineRight : -lineRight;
     }
 
-    @Override // rv5
-    public final Object b(wy2 wy2Var) {
-        if (this.i.b == tj5.d) {
-            return z2e.c(this.a, new jn7(this, null, (byte) 0), wy2Var);
+    public final void a(float f) {
+        int size = this.b.size();
+        View view = null;
+        int i = 0;
+        while (i < size) {
+            ln7 ln7Var = (ln7) this.b.get(i);
+            float f2 = (this.n || i <= this.d) ? 1.0f : 0.0f;
+            ArrayList arrayList = this.c;
+            float floatValue = i < arrayList.size() ? ((Float) arrayList.get(i)).floatValue() : f2;
+            if (floatValue == f2) {
+                f2 = floatValue;
+            } else if (f > 0.0f && !ln7Var.e()) {
+                float f3 = f / 0.2f;
+                f2 = f2 > floatValue ? Math.min(f2, f3 + floatValue) : Math.max(f2, floatValue - f3);
+            }
+            if (i < arrayList.size() && f2 != floatValue) {
+                arrayList.set(i, Float.valueOf(f2));
+            }
+            View f4 = ln7Var.f();
+            if (f4 != null && f4 != view) {
+                if (f4.getAlpha() != f2) {
+                    f4.setAlpha(f2);
+                }
+                view = f4;
+            }
+            i++;
         }
-        return new Integer(ula.b.nativeGetCounterValue(((ula) this.i.getValue()).a));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x0078, code lost:
-    
-        if (r10.d(r0) != r6) goto L26;
-     */
-    /* JADX WARN: Finally extract failed */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x00b4 A[Catch: all -> 0x00d8, TRY_ENTER, TRY_LEAVE, TryCatch #3 {all -> 0x00d8, blocks: (B:16:0x00b4, B:30:0x00d4, B:31:0x00d7), top: B:7:0x0022, outer: #0 }] */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00d4 A[Catch: all -> 0x00d8, TRY_ENTER, TryCatch #3 {all -> 0x00d8, blocks: (B:16:0x00b4, B:30:0x00d4, B:31:0x00d7), top: B:7:0x0022, outer: #0 }] */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00ae  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x0097  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x0067  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0024  */
-    /* JADX WARN: Type inference failed for: r8v21, types: [io7] */
-    /* JADX WARN: Type inference failed for: r9v0, types: [java.io.Closeable, java.lang.Object, vu4] */
-    @Override // rv5
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object c(vu4 vu4Var, wy2 wy2Var) {
-        ln7 ln7Var;
-        Object obj;
-        int i;
-        sz2 sz2Var;
-        ko7 ko7Var;
-        vu4 vu4Var2;
-        Throwable th;
-        Object i2;
-        io7 io7Var;
-        vu4 vu4Var3;
-        Closeable closeable;
-        FileLock fileLock;
-        FileLock fileLock2;
-        Object invoke;
-        io7 io7Var2;
-        try {
-            try {
-                try {
-                    if (wy2Var instanceof ln7) {
-                        ln7Var = (ln7) wy2Var;
-                        int i3 = ln7Var.f;
-                        if ((i3 & TLObject.FLAG_31) != 0) {
-                            ln7Var.f = i3 - TLObject.FLAG_31;
-                            obj = ln7Var.d;
-                            i = ln7Var.f;
-                            sz2Var = sz2.a;
-                            if (i != 0) {
-                                e6f.b(obj);
-                                ln7Var.a = this;
-                                ln7Var.b = vu4Var;
-                                ko7Var = this.g;
-                                ln7Var.c = ko7Var;
-                                ln7Var.f = 1;
-                                vu4Var2 = vu4Var;
+    public final float c(ln7 ln7Var) {
+        int d = d(ln7Var);
+        if (d < 0) {
+            return 1.0f;
+        }
+        ArrayList arrayList = this.c;
+        if (d < arrayList.size()) {
+            return ((Float) arrayList.get(d)).floatValue();
+        }
+        return 1.0f;
+    }
+
+    public final int d(ln7 ln7Var) {
+        int size = this.b.size();
+        for (int i = 0; i < size; i++) {
+            if (this.b.get(i) == ln7Var) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override // android.view.Choreographer.FrameCallback
+    public final void doFrame(long j) {
+        if (this.h) {
+            float f = 0.0f;
+            if (this.r != 0) {
+                float f2 = (j - r0) * 1.0E-9f;
+                if (this.b.isEmpty() || f2 <= 0.0f) {
+                    this.n = this.b.isEmpty();
+                } else {
+                    float f3 = this.s * f2;
+                    while (true) {
+                        if (f3 <= 0.0f) {
+                            break;
+                        }
+                        if (this.d >= this.b.size()) {
+                            this.n = true;
+                            break;
+                        }
+                        ln7 ln7Var = (ln7) this.b.get(this.d);
+                        Layout a = ln7Var.a();
+                        if (a != null && a.getLineCount() != 0 && !ln7Var.e()) {
+                            if (this.e >= a.getLineCount()) {
+                                int lineCount = a.getLineCount() - 1;
+                                this.e = lineCount;
+                                this.f = h(a, lineCount);
+                            }
+                            float h = h(a, this.e);
+                            if (h <= 0.001f) {
+                                if (j(a)) {
+                                    break;
+                                }
                             } else {
-                                if (i != 1) {
-                                    if (i != 2) {
-                                        if (i != 3) {
-                                            xob.c("call to 'resume' before 'invoke' with coroutine");
-                                            return null;
-                                        }
-                                        fileLock = (FileLock) ln7Var.c;
-                                        closeable = (Closeable) ln7Var.b;
-                                        io7Var2 = (io7) ln7Var.a;
-                                        try {
-                                            e6f.b(obj);
-                                            if (fileLock != null) {
-                                                fileLock.release();
-                                            }
-                                            try {
-                                                o4e.a(closeable, null);
-                                                ((ko7) io7Var2).f(null);
-                                                return obj;
-                                            } catch (Throwable th2) {
-                                                th = th2;
-                                                obj = io7Var2;
-                                                ((ko7) obj).f(null);
-                                                throw th;
-                                            }
-                                        } catch (Throwable th3) {
-                                            th = th3;
-                                            if (fileLock != null) {
-                                            }
-                                            throw th;
-                                        }
+                                float f4 = this.f;
+                                float f5 = h - f4;
+                                if (f5 <= 0.001f) {
+                                    if (j(a)) {
+                                        break;
                                     }
-                                    closeable = (Closeable) ln7Var.c;
-                                    io7Var = (io7) ln7Var.b;
-                                    vu4Var3 = (vu4) ln7Var.a;
-                                    try {
-                                        e6f.b(obj);
-                                        fileLock2 = (FileLock) obj;
-                                        try {
-                                            ln7Var.a = io7Var;
-                                            ln7Var.b = closeable;
-                                            ln7Var.c = fileLock2;
-                                            ln7Var.f = 3;
-                                            invoke = vu4Var3.invoke(ln7Var);
-                                            if (invoke != sz2Var) {
-                                                io7Var2 = io7Var;
-                                                fileLock = fileLock2;
-                                                obj = invoke;
-                                                if (fileLock != null) {
-                                                }
-                                                o4e.a(closeable, null);
-                                                ((ko7) io7Var2).f(null);
-                                                return obj;
-                                            }
-                                            return sz2Var;
-                                        } catch (Throwable th4) {
-                                            fileLock = fileLock2;
-                                            th = th4;
-                                            if (fileLock != null) {
-                                                fileLock.release();
-                                            }
-                                            throw th;
-                                        }
-                                    } catch (Throwable th5) {
-                                        th = th5;
-                                        fileLock = null;
-                                        if (fileLock != null) {
-                                        }
-                                        throw th;
+                                } else {
+                                    if (f3 < f5) {
+                                        f5 = f3;
+                                    }
+                                    float f6 = f4 + f5;
+                                    this.f = f6;
+                                    f3 -= f5;
+                                    if (h - f6 <= 0.001f && !j(a)) {
+                                        f3 = 0.0f;
                                     }
                                 }
-                                ?? r8 = (io7) ln7Var.c;
-                                vu4 vu4Var4 = (vu4) ln7Var.b;
-                                nn7 nn7Var = (nn7) ln7Var.a;
-                                e6f.b(obj);
-                                ko7Var = r8;
-                                this = nn7Var;
-                                vu4Var2 = vu4Var4;
-                            }
-                            FileOutputStream fileOutputStream = new FileOutputStream((File) this.h.getValue());
-                            aje ajeVar = j;
-                            ln7Var.a = vu4Var2;
-                            ln7Var.b = ko7Var;
-                            ln7Var.c = fileOutputStream;
-                            ln7Var.f = 2;
-                            i2 = ajeVar.i(fileOutputStream, ln7Var);
-                            if (i2 != sz2Var) {
-                                ko7 ko7Var2 = ko7Var;
-                                obj = i2;
-                                io7Var = ko7Var2;
-                                vu4Var3 = vu4Var2;
-                                closeable = fileOutputStream;
-                                fileLock2 = (FileLock) obj;
-                                ln7Var.a = io7Var;
-                                ln7Var.b = closeable;
-                                ln7Var.c = fileLock2;
-                                ln7Var.f = 3;
-                                invoke = vu4Var3.invoke(ln7Var);
-                                if (invoke != sz2Var) {
-                                }
-                            }
-                            return sz2Var;
-                        }
-                    }
-                    aje ajeVar2 = j;
-                    ln7Var.a = vu4Var2;
-                    ln7Var.b = ko7Var;
-                    ln7Var.c = fileOutputStream;
-                    ln7Var.f = 2;
-                    i2 = ajeVar2.i(fileOutputStream, ln7Var);
-                    if (i2 != sz2Var) {
-                    }
-                    return sz2Var;
-                } catch (Throwable th6) {
-                    th = th6;
-                    fileLock = null;
-                    if (fileLock != null) {
-                    }
-                    throw th;
-                }
-                if (i != 0) {
-                }
-                FileOutputStream fileOutputStream2 = new FileOutputStream((File) this.h.getValue());
-            } catch (Throwable th7) {
-                th = th7;
-            }
-        } catch (Throwable th8) {
-            obj = ln7Var;
-            try {
-                throw th8;
-            } catch (Throwable th9) {
-                o4e.a(vu4Var, th8);
-                throw th9;
-            }
-        }
-        ln7Var = new ln7(this, wy2Var);
-        obj = ln7Var.d;
-        i = ln7Var.f;
-        sz2Var = sz2.a;
-    }
-
-    @Override // rv5
-    public final op4 d() {
-        return this.c;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00d4 A[Catch: all -> 0x00f0, TRY_ENTER, TRY_LEAVE, TryCatch #1 {all -> 0x00f0, blocks: (B:15:0x00d4, B:31:0x00ec, B:32:0x00ef), top: B:7:0x0025 }] */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x00dc  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0103  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00ec A[Catch: all -> 0x00f0, TRY_ENTER, TryCatch #1 {all -> 0x00f0, blocks: (B:15:0x00d4, B:31:0x00ec, B:32:0x00ef), top: B:7:0x0025 }] */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x006b  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x004c  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0027  */
-    /* JADX WARN: Type inference failed for: r18v0, types: [jv4] */
-    /* JADX WARN: Type inference failed for: r1v13 */
-    /* JADX WARN: Type inference failed for: r1v17 */
-    /* JADX WARN: Type inference failed for: r1v18, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r1v2 */
-    /* JADX WARN: Type inference failed for: r1v20 */
-    /* JADX WARN: Type inference failed for: r1v3 */
-    /* JADX WARN: Type inference failed for: r1v4 */
-    /* JADX WARN: Type inference failed for: r1v5 */
-    /* JADX WARN: Type inference failed for: r3v11 */
-    /* JADX WARN: Type inference failed for: r3v12 */
-    /* JADX WARN: Type inference failed for: r3v13 */
-    /* JADX WARN: Type inference failed for: r3v2, types: [java.lang.Object, mn7] */
-    /* JADX WARN: Type inference failed for: r3v3 */
-    /* JADX WARN: Type inference failed for: r3v6 */
-    /* JADX WARN: Type inference failed for: r3v7, types: [ko7] */
-    /* JADX WARN: Type inference failed for: r4v0, types: [int, java.io.Closeable] */
-    @Override // rv5
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object e(jv4 jv4Var, wy2 wy2Var) {
-        ?? r3;
-        ?? r4;
-        ?? r1;
-        ko7 ko7Var;
-        FileLock fileLock;
-        FileLock fileLock2;
-        FileInputStream fileInputStream;
-        boolean z;
-        try {
-            if (wy2Var instanceof mn7) {
-                mn7 mn7Var = (mn7) wy2Var;
-                int i = mn7Var.h;
-                if ((i & TLObject.FLAG_31) != 0) {
-                    mn7Var.h = i - TLObject.FLAG_31;
-                    r3 = mn7Var;
-                    Object obj = r3.e;
-                    r4 = r3.h;
-                    if (r4 == 0) {
-                        if (r4 == 1) {
-                            r1 = r3.d;
-                            ko7Var = r3.a;
-                            try {
-                                e6f.b(obj);
-                                z = r1;
-                                if (z) {
-                                    ko7Var.f(null);
-                                }
-                                return obj;
-                            } catch (Throwable th) {
-                                th = th;
-                                if (r1 != 0) {
-                                }
-                                throw th;
-                            }
-                        }
-                        if (r4 != 2) {
-                            xob.c("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        boolean z2 = r3.d;
-                        fileLock2 = r3.c;
-                        fileInputStream = r3.b;
-                        ko7 ko7Var2 = r3.a;
-                        try {
-                            e6f.b(obj);
-                            r1 = z2;
-                            r3 = ko7Var2;
-                            if (fileLock2 != null) {
-                                fileLock2.release();
-                            }
-                            try {
-                                o4e.a(fileInputStream, null);
-                                if (r1 != 0) {
-                                    r3.f(null);
-                                }
-                                return obj;
-                            } catch (Throwable th2) {
-                                th = th2;
-                                ko7Var = r3;
-                                if (r1 != 0) {
-                                    ko7Var.f(null);
-                                }
-                                throw th;
-                            }
-                        } catch (Throwable th3) {
-                            th = th3;
-                            if (fileLock2 != null) {
-                            }
-                            throw th;
-                        }
-                    }
-                    e6f.b(obj);
-                    ko7 ko7Var3 = this.g;
-                    boolean e = ko7Var3.e();
-                    sz2 sz2Var = sz2.a;
-                    try {
-                        if (e) {
-                            FileInputStream fileInputStream2 = new FileInputStream((File) this.h.getValue());
-                            try {
-                                try {
-                                    fileLock = fileInputStream2.getChannel().tryLock(0L, Long.MAX_VALUE, true);
-                                } catch (Throwable th4) {
-                                    th = th4;
-                                    fileLock2 = null;
-                                    if (fileLock2 != null) {
-                                    }
-                                    throw th;
-                                }
-                            } catch (IOException e2) {
-                                String message = e2.getMessage();
-                                if (message != null) {
-                                    String str = this.f;
-                                    str.getClass();
-                                    if (message.startsWith(str)) {
-                                        fileLock = null;
-                                    }
-                                }
-                                String message2 = e2.getMessage();
-                                if (message2 == null || !message2.startsWith("Resource deadlock would occur")) {
-                                    throw e2;
-                                }
-                                fileLock = null;
-                            }
-                            try {
-                                Boolean valueOf = Boolean.valueOf(fileLock != null);
-                                r3.a = ko7Var3;
-                                r3.b = fileInputStream2;
-                                r3.c = fileLock;
-                                r3.d = e;
-                                r3.h = 2;
-                                obj = jv4Var.invoke(valueOf, r3);
-                                if (obj != sz2Var) {
-                                    fileLock2 = fileLock;
-                                    r3 = ko7Var3;
-                                    r1 = e;
-                                    fileInputStream = fileInputStream2;
-                                    if (fileLock2 != null) {
-                                    }
-                                    o4e.a(fileInputStream, null);
-                                    if (r1 != 0) {
-                                    }
-                                    return obj;
-                                }
-                            } catch (Throwable th5) {
-                                th = th5;
-                                fileLock2 = fileLock;
-                                if (fileLock2 != null) {
-                                    fileLock2.release();
-                                }
-                                throw th;
                             }
                         } else {
-                            Boolean bool = Boolean.FALSE;
-                            r3.a = ko7Var3;
-                            r3.d = e;
-                            r3.h = 1;
-                            obj = jv4Var.invoke(bool, r3);
-                            if (obj != sz2Var) {
-                                ko7Var = ko7Var3;
-                                z = e;
-                                if (z) {
-                                }
-                                return obj;
-                            }
+                            this.d++;
+                            this.e = 0;
+                            this.f = 0.0f;
                         }
-                        return sz2Var;
-                    } catch (Throwable th6) {
-                        th = th6;
-                        ko7Var = ko7Var3;
-                        r1 = e;
-                        if (r1 != 0) {
-                        }
-                        throw th;
                     }
+                    this.n = f();
+                }
+                f = f2;
+            }
+            this.r = j;
+            a(f);
+            e();
+            if (!this.n) {
+                this.a.postFrameCallback(this);
+                return;
+            }
+            this.h = false;
+            ArrayList arrayList = this.c;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                arrayList.set(i, Float.valueOf(1.0f));
+            }
+            int size2 = this.b.size();
+            View view = null;
+            for (int i2 = 0; i2 < size2; i2++) {
+                View f7 = ((ln7) this.b.get(i2)).f();
+                if (f7 != null && f7 != view) {
+                    if (f7.getAlpha() != 1.0f) {
+                        f7.setAlpha(1.0f);
+                    }
+                    view = f7;
                 }
             }
-            if (r4 == 0) {
+            dd2 dd2Var = this.x;
+            if (dd2Var != null) {
+                dd2Var.run();
+                this.x = null;
             }
-        } catch (Throwable th7) {
-            try {
-                throw th7;
-            } catch (Throwable th8) {
-                try {
-                    o4e.a(r4, th7);
-                    throw th8;
-                } catch (Throwable th9) {
-                    th = th9;
-                    r1 = this;
-                    ko7Var = r3;
-                    if (r1 != 0) {
+        }
+    }
+
+    public final void e() {
+        ln7 ln7Var;
+        int i = this.d;
+        View f = (i < 0 || i >= this.b.size() || (ln7Var = (ln7) this.b.get(this.d)) == null) ? null : ln7Var.f();
+        if (f != null) {
+            f.invalidate();
+            View view = this.w;
+            if (view != null && view != f) {
+                view.invalidate();
+            }
+            this.w = f;
+        }
+    }
+
+    public final boolean f() {
+        if (!this.b.isEmpty()) {
+            int size = this.b.size() - 1;
+            Layout layout = null;
+            while (size >= 0 && (((ln7) this.b.get(size)).e() || (layout = ((ln7) this.b.get(size)).a()) == null || layout.getLineCount() <= 0)) {
+                size--;
+            }
+            if (size >= 0 && layout != null) {
+                int i = this.d;
+                if (i < size) {
+                    return false;
+                }
+                if (i <= size) {
+                    int lineCount = layout.getLineCount() - 1;
+                    float h = h(layout, lineCount);
+                    if (this.e < lineCount || this.f < h - 0.001f) {
+                        return false;
                     }
-                    throw th;
                 }
             }
         }
-        r3 = new mn7(this, wy2Var);
-        Object obj2 = r3.e;
-        r4 = r3.h;
+        return true;
+    }
+
+    public final boolean g(ln7 ln7Var) {
+        Layout a;
+        return d(ln7Var) == this.d && !ln7Var.e() && (a = ln7Var.a()) != null && this.e < a.getLineCount();
+    }
+
+    public final boolean i(ln7 ln7Var) {
+        int d = d(ln7Var);
+        if (d < 0 || this.b.isEmpty()) {
+            return false;
+        }
+        int i = this.d;
+        return d < i || d <= i;
+    }
+
+    public final boolean j(Layout layout) {
+        int i = this.e + 1;
+        this.e = i;
+        this.f = 0.0f;
+        if (i >= layout.getLineCount()) {
+            int i2 = this.d + 1;
+            this.d = i2;
+            this.e = 0;
+            this.f = 0.0f;
+            if (i2 >= this.b.size()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:28:0x0084  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x008d  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x00fa  */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x016a  */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x018b A[LOOP:2: B:68:0x017d->B:70:0x018b, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x018f A[EDGE_INSN: B:71:0x018f->B:72:0x018f BREAK  A[LOOP:2: B:68:0x017d->B:70:0x018b], SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:75:0x019d  */
+    /* JADX WARN: Removed duplicated region for block: B:83:0x01b1 A[EDGE_INSN: B:83:0x01b1->B:84:0x01b1 BREAK  A[LOOP:3: B:73:0x0193->B:80:0x01a7], SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:90:0x01c1  */
+    /* JADX WARN: Removed duplicated region for block: B:95:0x016d  */
+    /* JADX WARN: Removed duplicated region for block: B:96:0x00fc  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void k(ArrayList arrayList) {
+        String str;
+        int i;
+        float f;
+        Layout a;
+        ArrayList arrayList2;
+        int size;
+        int size2;
+        boolean z;
+        boolean z2;
+        if (!this.b.isEmpty() && this.d >= this.b.size()) {
+            int size3 = this.b.size() - 1;
+            this.d = size3;
+            Layout a2 = ((ln7) this.b.get(size3)).a();
+            int max = Math.max(0, a2 == null ? 0 : a2.getLineCount() - 1);
+            this.e = max;
+            this.f = a2 == null ? 0.0f : a2.getLineWidth(max);
+        }
+        int i2 = this.d;
+        if (i2 < 0 || i2 >= this.b.size()) {
+            str = null;
+        } else {
+            str = ((ln7) this.b.get(this.d)).g();
+            if (str != null) {
+                int i3 = this.d;
+                while (i3 > 0 && str.equals(((ln7) this.b.get(i3 - 1)).g())) {
+                    i3--;
+                }
+                i = this.d - i3;
+                if (arrayList == null) {
+                    arrayList = new ArrayList();
+                }
+                this.b = arrayList;
+                if (str != null) {
+                    int size4 = arrayList.size();
+                    int i4 = -1;
+                    int i5 = -1;
+                    for (int i6 = 0; i6 < size4; i6++) {
+                        if (!str.equals(((ln7) this.b.get(i6)).g())) {
+                            if (i4 >= 0) {
+                                break;
+                            }
+                        } else {
+                            if (i4 < 0) {
+                                i4 = i6;
+                            }
+                            i5 = i6 + 1;
+                        }
+                    }
+                    if (i4 >= 0) {
+                        int i7 = i4 + i;
+                        if (i7 >= i5) {
+                            this.d = i5;
+                            this.e = 0;
+                            this.f = 0.0f;
+                        } else if (i7 != this.d) {
+                            this.d = i7;
+                            Layout a3 = ((ln7) this.b.get(i7)).a();
+                            int lineCount = a3 == null ? 0 : a3.getLineCount();
+                            if (this.e >= lineCount) {
+                                int max2 = Math.max(0, lineCount - 1);
+                                this.e = max2;
+                                this.f = lineCount == 0 ? 0.0f : h(a3, max2);
+                            }
+                        }
+                    }
+                }
+                if (this.b.isEmpty()) {
+                    int i8 = this.d;
+                    f = 0.0f;
+                    while (i8 < this.b.size()) {
+                        if (!((ln7) this.b.get(i8)).e() && (a = ((ln7) this.b.get(i8)).a()) != null) {
+                            int min = i8 == this.d ? Math.min(Math.max(this.e, 0), Math.max(0, a.getLineCount() - 1)) : 0;
+                            for (int i9 = min; i9 < a.getLineCount(); i9++) {
+                                float h = h(a, i9);
+                                if (h > 0.001f) {
+                                    if (i8 == this.d && i9 == min) {
+                                        h -= this.f;
+                                        if (h <= 0.001f) {
+                                        }
+                                    }
+                                    f += h;
+                                }
+                            }
+                        }
+                        i8++;
+                    }
+                } else {
+                    f = 0.0f;
+                }
+                float M = ul.M(40.0f);
+                if (f > 0.001f) {
+                    this.s = M;
+                } else {
+                    this.s = Math.max(M, f / 1.05f);
+                }
+                this.n = f();
+                while (true) {
+                    arrayList2 = this.c;
+                    if (arrayList2.size() > this.b.size()) {
+                        break;
+                    } else {
+                        xg4.v(1, arrayList2);
+                    }
+                }
+                size = arrayList2.size();
+                while (true) {
+                    size2 = this.b.size();
+                    z = this.n;
+                    if (size < size2) {
+                        break;
+                    }
+                    arrayList2.add(Float.valueOf((z || size <= this.d) ? 1.0f : 0.0f));
+                    size++;
+                }
+                if (!z && !(z2 = this.h) && !z2) {
+                    this.h = true;
+                    if (f()) {
+                        this.n = true;
+                    }
+                    this.r = 0L;
+                    this.a.postFrameCallback(this);
+                }
+                a(0.0f);
+                e();
+            }
+        }
+        i = 0;
+        if (arrayList == null) {
+        }
+        this.b = arrayList;
+        if (str != null) {
+        }
+        if (this.b.isEmpty()) {
+        }
+        float M2 = ul.M(40.0f);
+        if (f > 0.001f) {
+        }
+        this.n = f();
+        while (true) {
+            arrayList2 = this.c;
+            if (arrayList2.size() > this.b.size()) {
+            }
+            xg4.v(1, arrayList2);
+        }
+        size = arrayList2.size();
+        while (true) {
+            size2 = this.b.size();
+            z = this.n;
+            if (size < size2) {
+            }
+            arrayList2.add(Float.valueOf((z || size <= this.d) ? 1.0f : 0.0f));
+            size++;
+        }
+        if (!z) {
+            this.h = true;
+            if (f()) {
+            }
+            this.r = 0L;
+            this.a.postFrameCallback(this);
+        }
+        a(0.0f);
+        e();
     }
 }

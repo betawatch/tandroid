@@ -1,82 +1,128 @@
 // default package
 
-import java.lang.ref.Reference;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.Semaphore;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ff9 implements Iterator {
-    public int a;
-    public Object b;
-    public final /* synthetic */ gf9 c;
+public final class ff9 extends r4 {
+    public final /* synthetic */ byte d = 1;
+    public final Object e;
 
     public ff9(gf9 gf9Var) {
-        this.c = gf9Var;
-        this.a = gf9Var.b.size();
+        this.e = gf9Var;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        Object obj;
-        int i;
-        synchronized (this.c.b) {
-            this.b = null;
-            while (true) {
-                obj = this.b;
-                if (obj != null || (i = this.a) <= 0) {
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x0022, code lost:
+    
+        if (r1.b() <= 1) goto L10;
+     */
+    @Override // r4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(View view, AccessibilityEvent accessibilityEvent) {
+        boolean z;
+        h18 h18Var;
+        switch (this.d) {
+            case 1:
+                cqc cqcVar = (cqc) this.e;
+                super.b(view, accessibilityEvent);
+                accessibilityEvent.setClassName(cqc.class.getName());
+                h18 h18Var2 = cqcVar.e;
+                if (h18Var2 != null) {
+                    z = true;
                     break;
                 }
-                ArrayList arrayList = this.c.b;
-                int i2 = i - 1;
-                this.a = i2;
-                Reference reference = (Reference) arrayList.get(i2);
-                Object obj2 = reference.get();
-                if (obj2 != null && !this.c.c.contains(reference)) {
-                    this.b = obj2;
-                    obj = obj2;
+                z = false;
+                accessibilityEvent.setScrollable(z);
+                if (accessibilityEvent.getEventType() == 4096 && (h18Var = cqcVar.e) != null) {
+                    accessibilityEvent.setItemCount(h18Var.b());
+                    accessibilityEvent.setFromIndex(cqcVar.f);
+                    accessibilityEvent.setToIndex(cqcVar.f);
                     break;
                 }
-            }
-            if (obj == null) {
-                gf9 gf9Var = this.c;
-                if (gf9Var.a) {
-                    ArrayList arrayList2 = gf9Var.b;
-                    ArrayList arrayList3 = gf9Var.d;
-                    ArrayList arrayList4 = gf9Var.c;
-                    if (!gf9Var.e) {
-                        throw new IllegalStateException();
-                    }
-                    gf9Var.e = false;
-                    if (!arrayList4.isEmpty()) {
-                        arrayList2.removeAll(arrayList4);
-                        arrayList4.clear();
-                    }
-                    if (!arrayList3.isEmpty()) {
-                        arrayList2.addAll(arrayList3);
-                        arrayList3.clear();
-                    }
+                break;
+            default:
+                super.b(view, accessibilityEvent);
+                break;
+        }
+    }
+
+    @Override // r4
+    public final void c(View view, v4 v4Var) {
+        byte b = this.d;
+        Object obj = this.e;
+        View.AccessibilityDelegate accessibilityDelegate = this.a;
+        switch (b) {
+            case 0:
+                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, v4Var.a);
+                gf9 gf9Var = (gf9) obj;
+                boolean e = gf9Var.e();
+                RecyclerView recyclerView = gf9Var.d;
+                if (!e && recyclerView.getLayoutManager() != null) {
+                    recyclerView.getLayoutManager().T(view, v4Var);
+                    break;
                 }
-            }
+                break;
+            default:
+                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
+                v4Var.i(cqc.class.getName());
+                cqc cqcVar = (cqc) obj;
+                h18 h18Var = cqcVar.e;
+                accessibilityNodeInfo.setScrollable(h18Var != null && h18Var.b() > 1);
+                if (cqcVar.canScrollHorizontally(1)) {
+                    v4Var.a(TLObject.FLAG_12);
+                }
+                if (cqcVar.canScrollHorizontally(-1)) {
+                    v4Var.a(TLObject.FLAG_13);
+                    break;
+                }
+                break;
         }
-        if (this.b != null) {
-            return true;
-        }
-        Semaphore semaphore = this.c.f;
-        if (semaphore != null) {
-            semaphore.release();
+    }
+
+    @Override // r4
+    public final boolean d(View view, int i, Bundle bundle) {
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                gf9 gf9Var = (gf9) obj;
+                if (!super.d(view, i, bundle)) {
+                    boolean e = gf9Var.e();
+                    RecyclerView recyclerView = gf9Var.d;
+                    if (!e && recyclerView.getLayoutManager() != null) {
+                        ij2 ij2Var = recyclerView.getLayoutManager().b.b;
+                    }
+                    break;
+                }
+                break;
+            default:
+                cqc cqcVar = (cqc) obj;
+                if (!super.d(view, i, bundle)) {
+                    if (i == 4096) {
+                        if (cqcVar.canScrollHorizontally(1)) {
+                            cqcVar.setCurrentItem(cqcVar.f + 1);
+                            break;
+                        }
+                    } else if (i == 8192 && cqcVar.canScrollHorizontally(-1)) {
+                        cqcVar.setCurrentItem(cqcVar.f - 1);
+                        break;
+                    }
+                    break;
+                }
+                break;
         }
         return false;
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        Object obj = this.b;
-        if (obj != null) {
-            return obj;
-        }
-        ea5.o();
-        return null;
+    public ff9(cqc cqcVar) {
+        this.e = cqcVar;
     }
 }

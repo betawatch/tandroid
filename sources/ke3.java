@@ -1,202 +1,161 @@
 // default package
 
-import java.io.EOFException;
+import android.graphics.SurfaceTexture;
+import android.util.Log;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class ke3 implements sx7 {
-    public final rx7 a;
-    public final long b;
-    public final long c;
-    public final ekb d;
-    public byte e;
-    public long f;
-    public long h;
-    public long n;
-    public long r;
-    public long s;
-    public long w;
-    public long x;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class ke3 implements yq6 {
+    public static ke3 h;
+    public boolean a;
+    public boolean b;
+    public final Object c;
+    public final Object d;
+    public Object e;
+    public Object f;
 
-    public ke3(ekb ekbVar, long j, long j2, long j3, long j4, boolean z) {
-        q4f.f(j >= 0 && j2 > j);
-        this.d = ekbVar;
-        this.b = j;
-        this.c = j2;
-        if (j3 == j2 - j || z) {
-            this.f = j4;
-            this.e = (byte) 4;
-        } else {
-            this.e = (byte) 0;
-        }
-        this.a = new rx7();
+    public ke3() {
+        this.c = new ArrayList();
+        this.d = new ArrayList();
+        this.e = new pob(this);
     }
 
-    @Override // sx7
-    public final s5a D() {
-        if (this.f != 0) {
-            return new je3(this);
+    public static ke3 b() {
+        ke3 ke3Var = h;
+        if (ke3Var != null) {
+            return ke3Var;
+        }
+        ke3 ke3Var2 = new ke3();
+        h = ke3Var2;
+        return ke3Var2;
+    }
+
+    public static void e(String str) {
+        Log.d("PIP_DEBUG", "[utils.pip] ".concat(str));
+    }
+
+    public final gl8 a() {
+        ArrayList arrayList = (ArrayList) this.c;
+        for (int i = 0; i < arrayList.size(); i++) {
+            gl8 gl8Var = (gl8) arrayList.get(i);
+            if (gl8Var.g()) {
+                return gl8Var;
+            }
         }
         return null;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x00cd A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00ce  */
-    /* JADX WARN: Type inference failed for: r14v0 */
-    /* JADX WARN: Type inference failed for: r14v1, types: [boolean, int, short] */
-    /* JADX WARN: Type inference failed for: r14v3 */
-    @Override // sx7
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final long o(bd3 bd3Var) {
-        long j;
-        rx7 rx7Var;
-        ?? r14;
-        long j2;
-        long j3;
-        rx7 rx7Var2;
-        long j4;
-        long j5;
-        byte b = this.e;
-        long j6 = this.c;
-        rx7 rx7Var3 = this.a;
-        if (b == 0) {
-            j = 0;
-            rx7Var = rx7Var3;
-            long j7 = bd3Var.d;
-            this.h = j7;
-            this.e = (byte) 1;
-            long j8 = j6 - 65307;
-            if (j8 > j7) {
-                return j8;
-            }
-            r14 = 0;
-        } else if (b != 1) {
-            if (b == 2) {
-                long j9 = this.r;
-                long j10 = this.s;
-                if (j9 == j10) {
-                    rx7Var2 = rx7Var3;
-                    j5 = -1;
-                    j4 = -1;
-                } else {
-                    long j11 = bd3Var.d;
-                    if (rx7Var3.b(bd3Var, j10)) {
-                        rx7Var3.a(bd3Var, false);
-                        bd3Var.f = 0;
-                        long j12 = this.n;
-                        long j13 = rx7Var3.b;
-                        long j14 = j12 - j13;
-                        j3 = 2;
-                        int i = rx7Var3.d + rx7Var3.e;
-                        if (0 > j14 || j14 >= 72000) {
-                            if (j14 < 0) {
-                                this.s = j11;
-                                this.x = j13;
-                            } else {
-                                this.r = bd3Var.d + i;
-                                this.w = j13;
-                            }
-                            long j15 = this.s;
-                            long j16 = this.r;
-                            if (j15 - j16 < 100000) {
-                                this.s = j16;
-                                rx7Var2 = rx7Var3;
-                                j4 = -1;
-                                j5 = j16;
-                            } else {
-                                rx7Var2 = rx7Var3;
-                                j4 = -1;
-                                j5 = wjc.j((((j15 - j16) * j14) / (this.x - this.w)) + (bd3Var.d - (i * (j14 <= 0 ? 2L : 1L))), j16, j15 - 1);
-                            }
-                        } else {
-                            rx7Var2 = rx7Var3;
-                            j5 = -1;
-                            j4 = -1;
-                        }
-                        if (j5 == j4) {
-                            return j5;
-                        }
-                        this.e = (byte) 3;
-                    } else {
-                        j5 = this.r;
-                        if (j5 == j11) {
-                            zt3.d("No ogg page can be found.");
-                            return 0L;
-                        }
-                        rx7Var2 = rx7Var3;
-                        j4 = -1;
-                    }
-                }
-                j3 = 2;
-                if (j5 == j4) {
-                }
-            } else {
-                if (b != 3) {
-                    if (b == 4) {
-                        return -1L;
-                    }
-                    xob.b();
-                    return 0L;
-                }
-                rx7Var2 = rx7Var3;
-                j4 = -1;
-                j3 = 2;
-            }
-            rx7 rx7Var4 = rx7Var2;
-            long j17 = j4;
-            while (true) {
-                rx7Var4.b(bd3Var, j17);
-                rx7Var4.a(bd3Var, false);
-                if (rx7Var4.b > this.n) {
-                    bd3Var.f = 0;
-                    this.e = (byte) 4;
-                    return -(this.w + j3);
-                }
-                bd3Var.l(rx7Var4.d + rx7Var4.e, false);
-                this.r = bd3Var.d;
-                this.w = rx7Var4.b;
-                j17 = -1;
-            }
-        } else {
-            j = 0;
-            rx7Var = rx7Var3;
-            r14 = 0;
+    @Override // yq6
+    public final void c(im8 im8Var) {
+        yq6 yq6Var = (yq6) this.f;
+        if (yq6Var != null) {
+            yq6Var.c(im8Var);
+            im8Var = ((yq6) this.f).j();
         }
-        rx7Var.a = r14;
-        rx7Var.b = j;
-        rx7Var.c = r14;
-        rx7Var.d = r14;
-        rx7Var.e = r14;
-        if (!rx7Var.b(bd3Var, -1L)) {
-            throw new EOFException();
-        }
-        rx7Var.a(bd3Var, r14);
-        bd3Var.l(rx7Var.d + rx7Var.e, r14);
-        while (true) {
-            j2 = rx7Var.b;
-            if ((rx7Var.a & 4) == 4 || !rx7Var.b(bd3Var, -1L) || bd3Var.d >= j6 || !rx7Var.a(bd3Var, true)) {
-                break;
-            }
-            try {
-                bd3Var.l(rx7Var.d + rx7Var.e, false);
-            } catch (EOFException unused) {
-            }
-        }
-        this.f = j2;
-        this.e = (byte) 4;
-        return this.h;
+        ((ug2) this.c).c(im8Var);
     }
 
-    @Override // sx7
-    public final void p0(long j) {
-        this.n = wjc.j(j, 0L, this.f - 1);
-        this.e = (byte) 2;
-        this.r = this.b;
-        this.s = this.c;
-        this.w = 0L;
-        this.x = this.f;
+    public final void d() {
+        ((pob) this.e).j();
+    }
+
+    public final void f(yh0 yh0Var) {
+        yq6 yq6Var;
+        yq6 h2 = yh0Var.h();
+        if (h2 == null || h2 == (yq6Var = (yq6) this.f)) {
+            return;
+        }
+        if (yq6Var != null) {
+            throw new j84(2, new IllegalStateException("Multiple renderer media clocks enabled."), 1000);
+        }
+        this.f = h2;
+        this.e = yh0Var;
+        h2.c((im8) ((ug2) this.c).e);
+    }
+
+    public final void g(gl8 gl8Var, int i) {
+        e("dismissed, prevState=" + i);
+        ((ArrayList) this.c).remove(gl8Var);
+        pob pobVar = (pob) this.e;
+        if (gl8Var == pobVar.e) {
+            pobVar.e = null;
+        }
+        if (gl8Var == pobVar.f) {
+            hl8 hl8Var = pobVar.g;
+            View view = pobVar.h;
+            pobVar.f = null;
+            pobVar.g = null;
+            pobVar.h = null;
+            sob sobVar = pobVar.c;
+            if (sobVar != null) {
+                sobVar.a(null, null);
+            }
+            if (hl8Var != null) {
+                SurfaceTexture surfaceTexture = hl8Var.a;
+                hl8Var.a = null;
+                if (surfaceTexture != null) {
+                    surfaceTexture.release();
+                }
+            }
+            if (view != null) {
+                gl8Var.a.P(view);
+            }
+            LaunchActivity launchActivity = pobVar.b;
+            if (launchActivity != null && pobVar.i && ul.H1(launchActivity)) {
+                pobVar.b.moveTaskToBack(false);
+            }
+            pobVar.i = false;
+            q66 q66Var = pobVar.d;
+            if (q66Var != null) {
+                q66Var.b(false);
+            }
+        }
+        d();
+    }
+
+    public final gl8 h(dl8 dl8Var) {
+        gl8 gl8Var = new gl8(this, dl8Var);
+        ((ArrayList) this.c).add(gl8Var);
+        e("register " + dl8Var);
+        d();
+        return gl8Var;
+    }
+
+    @Override // yq6
+    public final im8 j() {
+        yq6 yq6Var = (yq6) this.f;
+        return yq6Var != null ? yq6Var.j() : (im8) ((ug2) this.c).e;
+    }
+
+    @Override // yq6
+    public final long k() {
+        if (this.a) {
+            return ((ug2) this.c).k();
+        }
+        yq6 yq6Var = (yq6) this.f;
+        yq6Var.getClass();
+        return yq6Var.k();
+    }
+
+    @Override // yq6
+    public final boolean l() {
+        if (this.a) {
+            return false;
+        }
+        yq6 yq6Var = (yq6) this.f;
+        yq6Var.getClass();
+        return yq6Var.l();
+    }
+
+    public ke3(h94 h94Var, mob mobVar) {
+        this.d = h94Var;
+        ug2 ug2Var = new ug2();
+        ug2Var.d = mobVar;
+        ug2Var.e = im8.d;
+        this.c = ug2Var;
+        this.a = true;
     }
 }

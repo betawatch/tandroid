@@ -1,71 +1,81 @@
 // default package
 
-import android.app.Activity;
-import android.text.SpannableString;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
+import android.text.SpannableStringBuilder;
+import android.view.KeyEvent;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class fa2 extends g8a {
-    public boolean f2;
-    public final /* synthetic */ ha2 g2;
+public final /* synthetic */ class fa2 implements mkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ma2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fa2(ha2 ha2Var, ha2 ha2Var2, Activity activity, hvb hvbVar, int i) {
-        super(ha2Var2, activity, false, null, 6, false, hvbVar, 16, i);
-        this.g2 = ha2Var;
-        this.f2 = true;
-        setDrawBackground(false);
+    public /* synthetic */ fa2(ma2 ma2Var, byte b) {
+        this.a = b;
+        this.b = ma2Var;
     }
 
-    @Override // g8a
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        ha2 ha2Var = this.g2;
-        int i = ha2Var.O;
-        ArrayList arrayList = ha2Var.J;
-        LinkedHashMap linkedHashMap = ha2Var.I;
-        if (linkedHashMap.containsKey(l)) {
-            arrayList.remove(l);
-            pm pmVar = (pm) linkedHashMap.remove(l);
-            pmVar.setRemoved(new fz1(this, pmVar, (byte) 23));
-            ha2Var.c0(pmVar);
-            ha2Var.b.x(l, true);
-            ha2Var.e0(false);
-            return;
-        }
-        if (linkedHashMap.size() - (linkedHashMap.containsKey(-1L) ? 1 : 0) >= i) {
-            c41.b0(ha2Var).t(ag6.G(i, "ReactionMaxCountError", new Object[0]), null).j();
-            return;
-        }
-        try {
-            int editTextSelectionEnd = ha2Var.h.getEditTextSelectionEnd();
-            SpannableString spannableString = new SpannableString("b");
-            pm e = qb9.e(document, l, ha2Var.h.getFontMetricsInt());
-            e.cacheType = em.f();
-            e.setAdded();
-            arrayList.add(p1f.b(editTextSelectionEnd, 0, arrayList.size()), l);
-            linkedHashMap.put(l, e);
-            spannableString.setSpan(e, 0, spannableString.length(), 33);
-            ha2Var.h.getText().insert(editTextSelectionEnd, spannableString);
-            ha2Var.h.setSelection(editTextSelectionEnd + spannableString.length());
-            ha2Var.b.x(l, true);
-            ha2Var.e0(true);
-            ha2Var.c0(e);
-        } catch (Exception e2) {
-            ef4.g(e2, true);
-        }
-    }
-
-    @Override // g8a, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.f2) {
-            this.f2 = false;
-            this.g2.b.r(null);
+    @Override // mkc
+    public final void a(Object obj) {
+        osb osbVar;
+        byte b = this.a;
+        ma2 ma2Var = this.b;
+        switch (b) {
+            case 0:
+                ma2Var.X = (TL_stories.TL_premium_boostsStatus) obj;
+                if (!ma2Var.I.keySet().equals(ma2Var.K.keySet())) {
+                    ma2Var.e0(false);
+                    break;
+                }
+                break;
+            case 1:
+                Boolean bool = (Boolean) obj;
+                ea2 ea2Var = ma2Var.b0;
+                if (!ma2Var.g0()) {
+                    int editTextSelectionEnd = ma2Var.h.getEditTextSelectionEnd();
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ma2Var.h.getText());
+                    for (um umVar : (um[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), um.class)) {
+                        if (spannableStringBuilder.getSpanEnd(umVar) == editTextSelectionEnd) {
+                            ma2Var.I.remove(Long.valueOf(umVar.documentId));
+                            ma2Var.J.remove(Long.valueOf(umVar.documentId));
+                            ma2Var.b.A(Long.valueOf(umVar.documentId));
+                            if (umVar.documentId == -1 && (osbVar = ma2Var.r) != null) {
+                                osbVar.setChecked(false);
+                                ma2Var.h.setMaxLength(ma2Var.O);
+                            }
+                            if (bool.booleanValue()) {
+                                ma2Var.h.dispatchKeyEvent(new KeyEvent(0, 67));
+                                ul.r(ea2Var);
+                                ul.f3(ea2Var, 350L);
+                                break;
+                            } else {
+                                umVar.setRemoved(new wj7((Object) ma2Var, (Object) umVar, editTextSelectionEnd, (byte) 17));
+                                ma2Var.c0(umVar);
+                                ma2Var.e0(false);
+                                break;
+                            }
+                        }
+                    }
+                    break;
+                }
+                break;
+            case 2:
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
+                if (!ma2Var.isFinishing()) {
+                    ma2Var.s.setLoading(false);
+                    if (tL_error.text.equals("CHAT_NOT_MODIFIED")) {
+                        ma2Var.finishFragment();
+                        break;
+                    } else {
+                        ul.f3(new kz1(ma2Var, tL_error, (byte) 22), ma2Var.X == null ? 200L : 0L);
+                        break;
+                    }
+                }
+                break;
+            default:
+                ma2Var.V = ((Integer) obj).intValue();
+                break;
         }
     }
 }

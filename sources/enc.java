@@ -1,35 +1,49 @@
 // default package
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
+import android.net.Uri;
+import java.util.Map;
+import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class enc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoPlayerHolderBase b;
-    public final /* synthetic */ float c;
+public final class enc implements l93 {
+    public final ExtendedDefaultDataSource a;
+    public final long b;
 
-    public /* synthetic */ enc(VideoPlayerHolderBase videoPlayerHolderBase, float f, byte b) {
-        this.a = b;
-        this.b = videoPlayerHolderBase;
-        this.c = f;
+    public enc(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
+        this.a = extendedDefaultDataSource;
+        this.b = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        float f = this.c;
-        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
-        switch (b) {
-            case 0:
-                videoPlayerHolderBase.lambda$setSpeed$5(f);
-                break;
-            case 1:
-                videoPlayerHolderBase.lambda$play$7(f);
-                break;
-            default:
-                videoPlayerHolderBase.lambda$setVolume$10(f);
-                break;
-        }
+    @Override // l93
+    public final void addTransferListener(nac nacVar) {
+        this.a.addTransferListener(nacVar);
+    }
+
+    @Override // l93
+    public final void close() {
+        this.a.close();
+    }
+
+    @Override // l93
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
+
+    @Override // l93
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override // l93
+    public final long open(r93 r93Var) {
+        q93 a = r93Var.a();
+        a.e = r93Var.e + this.b;
+        return this.a.open(a.a());
+    }
+
+    @Override // d93
+    public final int read(byte[] bArr, int i, int i2) {
+        return this.a.read(bArr, i, i2);
     }
 }

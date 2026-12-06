@@ -1,28 +1,38 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public abstract class ir0 {
-    public static void a(e eVar, int i, TLRPC.User user) {
-        if (eVar == null || user == null) {
-            return;
+public final class ir0 {
+    public final ArrayList a = new ArrayList();
+    public int b;
+
+    public final void a() {
+        this.a.add(new jr0[]{new lr0(4, 2131753051, 0)});
+    }
+
+    public final void b(rd rdVar) {
+        if (rdVar != null) {
+            jr0[][] jr0VarArr = (jr0[][]) rdVar.c;
+            int length = jr0VarArr.length;
+            for (int i = 0; i < length; i++) {
+                int length2 = jr0VarArr[i].length;
+                jr0[] jr0VarArr2 = new jr0[length2];
+                for (int i2 = 0; i2 < length2; i2++) {
+                    jr0VarArr2[i2] = jr0VarArr[i][i2];
+                }
+                ArrayList arrayList = this.a;
+                arrayList.add(jr0VarArr2);
+                if ((rdVar.b & (1 << i)) != 0 && !arrayList.isEmpty()) {
+                    this.b |= 1 << (arrayList.size() - 1);
+                }
+            }
         }
-        String r = bjc.r(user);
-        if (!user.bot || !user.bot_can_edit) {
-            c41.b0(eVar).t(pl.U2(ag6.a0(null, null, 2131753037, r)), null).j();
-            return;
-        }
-        String M0 = ag6.M0(2131753036, null);
-        String M02 = ag6.M0(2131748920, null);
-        hr0 hr0Var = new hr0(i, user, (byte) 0);
-        t05 t05Var = t05.o2;
-        p05 p05Var = new p05();
-        p05Var.a = M0;
-        p05Var.b = M02;
-        p05Var.c = hr0Var;
-        t05.Z0(eVar, false, null, p05Var);
+    }
+
+    public final rd c() {
+        ArrayList arrayList = this.a;
+        return new rd((jr0[][]) arrayList.toArray(new jr0[arrayList.size()][]), this.b, (byte) 2);
     }
 }

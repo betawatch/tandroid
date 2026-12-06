@@ -1,23 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class oy4 extends p43 {
-    public final Context e;
-    public f43 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final n33 i;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public interface oy4 {
+    void A();
 
-    public oy4(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new n33(this, new Handler(Looper.getMainLooper()), (byte) 4);
-    }
+    boolean onDown(MotionEvent motionEvent);
+
+    boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2);
+
+    void onLongPress(MotionEvent motionEvent);
+
+    boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2);
+
+    boolean onSingleTapUp(MotionEvent motionEvent);
 }

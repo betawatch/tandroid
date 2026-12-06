@@ -1,16 +1,8 @@
 // default package
 
-import android.media.MediaDescription;
-import android.net.Uri;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class uw6 {
-    public static Uri a(MediaDescription mediaDescription) {
-        return mediaDescription.getMediaUri();
-    }
-
-    public static void b(MediaDescription.Builder builder, Uri uri) {
-        builder.setMediaUri(uri);
-    }
+public final class uw6 {
+    public String a;
+    public String b;
 }

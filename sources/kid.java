@@ -1,53 +1,36 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class kid extends acd {
-    public final /* synthetic */ byte b;
-    public final TaskCompletionSource c;
+public final class kid implements IInterface {
+    public final IBinder a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kid(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 14);
-        this.b = b;
-        this.c = taskCompletionSource;
+    public kid(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    @Override // acd
-    public final void Q(Status status, boolean z) {
-        switch (this.b) {
-            case 1:
-                i8f.a(status, Boolean.valueOf(z), this.c);
-                break;
+    public final void a(r0e r0eVar, ez4 ez4Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
+            obtain.writeStrongBinder(r0eVar);
+            obtain.writeInt(1);
+            fdf.a(ez4Var, obtain, 0);
+            this.a.transact(46, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
         }
     }
 
-    @Override // acd
-    public final void R(Status status, d88 d88Var) {
-        switch (this.b) {
-            case 0:
-                int i = l80.b;
-                boolean b = status.b();
-                TaskCompletionSource taskCompletionSource = this.c;
-                if (!b) {
-                    taskCompletionSource.setException(gzd.a(status));
-                    break;
-                } else {
-                    taskCompletionSource.setResult(d88Var);
-                    break;
-                }
-        }
-    }
-
-    @Override // acd
-    public final void S(int i, boolean z) {
-        switch (this.b) {
-            case 1:
-                i8f.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
-                break;
-        }
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

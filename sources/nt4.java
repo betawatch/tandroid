@@ -1,36 +1,26 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class nt4 implements Parcelable {
-    public static final Parcelable.Creator<nt4> CREATOR = new f41((byte) 19);
-    public ArrayList a;
-    public ArrayList b;
-    public je0[] c;
-    public int d;
-    public String e;
-    public ArrayList f;
-    public ArrayList h;
-    public ArrayList n;
+public final class nt4 implements mt4 {
+    public final int a;
+    public final /* synthetic */ pt4 b;
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+    public nt4(pt4 pt4Var, int i) {
+        this.b = pt4Var;
+        this.a = i;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeStringList(this.a);
-        parcel.writeStringList(this.b);
-        parcel.writeTypedArray(this.c, i);
-        parcel.writeInt(this.d);
-        parcel.writeString(this.e);
-        parcel.writeStringList(this.f);
-        parcel.writeTypedList(this.h);
-        parcel.writeTypedList(this.n);
+    @Override // mt4
+    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
+        pt4 pt4Var = this.b;
+        ks4 ks4Var = pt4Var.z;
+        int i = this.a;
+        if (ks4Var == null || i >= 0 || !ks4Var.l().T(-1, 0)) {
+            return pt4Var.U(arrayList, arrayList2, i, 1);
+        }
+        return false;
     }
 }

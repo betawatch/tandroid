@@ -1,34 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class zdd extends ned {
-    public final /* synthetic */ byte b = 0;
-    public final /* synthetic */ Object c;
+public final class zdd extends vdd {
+    public final /* synthetic */ TaskCompletionSource h;
+    public final /* synthetic */ vdd n;
+    public final /* synthetic */ kcd r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zdd(aed aedVar, aed aedVar2) {
-        super(aedVar2);
-        this.c = aedVar;
+    public zdd(kcd kcdVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, vdd vddVar) {
+        super(taskCompletionSource);
+        this.h = taskCompletionSource2;
+        this.n = vddVar;
+        this.r = kcdVar;
     }
 
-    @Override // ned
-    public final void a() {
-        byte b = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ((aed) obj).G0(1);
-                break;
-            default:
-                ((eh0) obj).a(new su2(16, null, null));
-                break;
+    @Override // vdd
+    public final void b() {
+        synchronized (this.r.f) {
+            kcd kcdVar = this.r;
+            TaskCompletionSource taskCompletionSource = this.h;
+            kcdVar.e.add(taskCompletionSource);
+            taskCompletionSource.getTask().addOnCompleteListener(new cxa(kcdVar, taskCompletionSource, (byte) 9));
+            if (this.r.l.getAndIncrement() > 0) {
+                this.r.b.b("Already connected to the service.", new Object[0]);
+            }
+            kcd.b(this.r, this.n);
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zdd(ded dedVar, med medVar, eh0 eh0Var) {
-        super(medVar);
-        this.c = eh0Var;
     }
 }

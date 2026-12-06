@@ -2,139 +2,687 @@
 
 import android.app.Activity;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.content.res.Resources;
+import android.os.BadParcelableException;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_fragment;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public abstract class cu4 {
-    public static void a(Activity activity, int i, String str, TLObject tLObject, TL_fragment.TL_collectibleInfo tL_collectibleInfo, hvb hvbVar) {
-        int i2;
-        int i3;
-        String f;
-        String str2;
-        String str3;
-        ly0 ly0Var = new ly0(1, hvbVar, (Context) activity, false);
-        ly0Var.H(lvb.h5);
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(pl.M(16.0f), 0, pl.M(16.0f), 0);
-        FrameLayout frameLayout = new FrameLayout(activity);
-        int M = pl.M(80.0f);
-        int i4 = lvb.Fi;
-        ShapeDrawable K = lvb.K(M, lvb.v0(i4, hvbVar));
-        fwb M2 = jwb.M(i4);
-        frameLayout.setBackground(K);
-        jwb.j(frameLayout, K, M2, null, hvbVar);
-        linearLayout.addView(frameLayout, j0f.t(80, 80, 1, 0, 16, 0, 16));
-        x89 x89Var = new x89(activity);
-        x89Var.setScaleType(ImageView.ScaleType.CENTER);
-        if (i == 0) {
-            i2 = 70;
-            i3 = R.raw.fragment_username;
-        } else {
-            i2 = 78;
-            i3 = R.raw.fragment;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class cu4 {
+    public final et4 a;
+    public final zfa b;
+    public final ks4 c;
+    public boolean d = false;
+    public int e = -1;
+
+    public cu4(et4 et4Var, zfa zfaVar, ClassLoader classLoader, it4 it4Var, Bundle bundle) {
+        this.a = et4Var;
+        this.b = zfaVar;
+        bu4 bu4Var = (bu4) bundle.getParcelable("state");
+        ks4 a = it4Var.a(bu4Var.a);
+        a.e = bu4Var.b;
+        a.E = bu4Var.c;
+        a.G = bu4Var.d;
+        a.H = true;
+        a.O = bu4Var.e;
+        a.P = bu4Var.f;
+        a.Q = bu4Var.h;
+        a.T = bu4Var.n;
+        a.x = bu4Var.r;
+        a.S = bu4Var.s;
+        a.R = bu4Var.w;
+        a.d0 = l76.values()[bu4Var.x];
+        a.n = bu4Var.y;
+        a.r = bu4Var.E;
+        a.Y = bu4Var.F;
+        this.c = a;
+        a.b = bundle;
+        Bundle bundle2 = bundle.getBundle("arguments");
+        if (bundle2 != null) {
+            bundle2.setClassLoader(classLoader);
         }
-        x89Var.f(i3, i2, i2, null);
-        x89Var.d();
-        x89Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        if (i == 0) {
-            x89Var.setScaleX(0.86f);
-            x89Var.setScaleY(0.86f);
-        } else {
-            x89Var.setTranslationY(pl.M(2.0f));
+        a.N(bundle2);
+        if (pt4.K(2)) {
+            Log.v("FragmentManager", "Instantiated fragment " + a);
         }
-        frameLayout.addView(x89Var, j0f.r(-1, -1, 17));
-        String r = tLObject instanceof TLRPC.User ? bjc.r((TLRPC.User) tLObject) : tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : "";
-        String e = bj0.h().e(tL_collectibleInfo.amount, tL_collectibleInfo.currency);
-        String str4 = r;
-        String e2 = bj0.h().e(tL_collectibleInfo.crypto_amount, tL_collectibleInfo.crypto_currency);
-        if (i == 0) {
-            String a0 = ag6.a0(null, null, 2131750465, a10.i("@", str));
-            str2 = ag6.a0(null, null, 2131750467, ag6.Q(tL_collectibleInfo.purchase_date), e2, TextUtils.isEmpty(e) ? "" : wx6.o("(", e, ")"));
-            f = wx6.p(kh7.s1(nic.t0).P2, "/", str, new StringBuilder());
-            str3 = a0;
+    }
+
+    public final void a() {
+        boolean K = pt4.K(3);
+        ks4 ks4Var = this.c;
+        if (K) {
+            Log.d("FragmentManager", "moveto ACTIVITY_CREATED: " + ks4Var);
+        }
+        Bundle bundle = ks4Var.b;
+        if (bundle != null) {
+            bundle.getBundle("savedInstanceState");
+        }
+        ks4Var.M.R();
+        ks4Var.a = 3;
+        ks4Var.V = false;
+        ks4Var.w();
+        if (!ks4Var.V) {
+            ql4.f(ks4Var, " did not call through to super.onActivityCreated()");
+            return;
+        }
+        if (pt4.K(3)) {
+            Log.d("FragmentManager", "moveto RESTORE_VIEW_STATE: " + ks4Var);
+        }
+        ks4Var.b = null;
+        qt4 qt4Var = ks4Var.M;
+        qt4Var.H = false;
+        qt4Var.I = false;
+        qt4Var.O.g = false;
+        qt4Var.u(4);
+        this.a.h(ks4Var, false);
+    }
+
+    public final void b() {
+        boolean K = pt4.K(3);
+        ks4 ks4Var = this.c;
+        if (K) {
+            Log.d("FragmentManager", "moveto ATTACHED: " + ks4Var);
+        }
+        ks4 ks4Var2 = ks4Var.h;
+        cu4 cu4Var = null;
+        zfa zfaVar = this.b;
+        if (ks4Var2 != null) {
+            cu4 cu4Var2 = (cu4) ((HashMap) zfaVar.b).get(ks4Var2.e);
+            if (cu4Var2 == null) {
+                StringBuilder sb = new StringBuilder("Fragment ");
+                sb.append(ks4Var);
+                ks4 ks4Var3 = ks4Var.h;
+                sb.append(" declared target fragment ");
+                sb.append(ks4Var3);
+                sb.append(" that does not belong to this FragmentManager!");
+                throw new IllegalStateException(sb.toString());
+            }
+            ks4Var.n = ks4Var.h.e;
+            ks4Var.h = null;
+            cu4Var = cu4Var2;
         } else {
-            if (i != 1) {
+            String str = ks4Var.n;
+            if (str != null && (cu4Var = (cu4) ((HashMap) zfaVar.b).get(str)) == null) {
+                StringBuilder sb2 = new StringBuilder("Fragment ");
+                sb2.append(ks4Var);
+                sb2.append(" declared target fragment ");
+                fpb.c(f10.k(sb2, ks4Var.n, " that does not belong to this FragmentManager!"));
                 return;
             }
-            String a02 = ag6.a0(null, null, 2131750469, nd8.g().f("+" + str));
-            String a03 = ag6.a0(null, null, 2131750470, ag6.Q(tL_collectibleInfo.purchase_date), e2, TextUtils.isEmpty(e) ? "" : wx6.o("(", e, ")"));
-            f = nd8.g().f("+" + str);
-            str2 = a03;
-            str3 = a02;
         }
-        tg tgVar = f != null ? new tg(f, i, ly0Var, hvbVar) : null;
-        SpannableStringBuilder P2 = pl.P2(str3, -1, 0, tgVar, null);
-        SpannableString spannableString = new SpannableString("TON");
-        no2 no2Var = new no2(R.drawable.mini_gram_16, 0);
-        no2Var.d = false;
-        no2Var.F = pl.M(13.0f);
-        spannableString.setSpan(no2Var, 0, spannableString.length(), 33);
-        SpannableStringBuilder I2 = pl.I2(pl.U2(str2), spannableString, "TON");
-        ya6 ya6Var = new ya6(activity, null);
-        ya6Var.setTypeface(pl.o());
-        ya6Var.setGravity(17);
-        int i5 = lvb.j5;
-        jwb.X(ya6Var, i5, hvbVar);
-        jwb.G(ya6Var, lvb.o6, hvbVar);
-        ya6Var.setTextSize(1, 16.0f);
-        ya6Var.setText(P2);
-        linearLayout.addView(ya6Var, j0f.t(-1, -2, 1, 42, 0, 42, 0));
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        int M3 = pl.M(28.0f);
-        int M4 = pl.M(28.0f);
-        int i6 = lvb.Ti;
-        ShapeDrawable c0 = lvb.c0(M3, M4, lvb.v0(i6, hvbVar));
-        fwb M5 = jwb.M(i6);
-        frameLayout2.setBackground(c0);
-        jwb.j(frameLayout2, c0, M5, null, hvbVar);
-        bf0 bf0Var = new bf0(activity);
-        bf0Var.setRoundRadius(pl.M(28.0f));
-        pc0 pc0Var = new pc0((hvb) null);
-        pc0Var.k(tLObject);
-        bf0Var.g(tLObject, pc0Var);
-        frameLayout2.addView(bf0Var, j0f.e(28, 28, 51));
-        TextView textView = new TextView(activity);
-        jwb.X(textView, i5, hvbVar);
-        textView.setTextSize(1, 13.0f);
-        textView.setSingleLine();
-        textView.setText(ux3.m(str4, textView.getPaint().getFontMetricsInt(), false, null, 0));
-        frameLayout2.addView(textView, j0f.d(-2, -2.0f, 19, 37.0f, 0.0f, 10.0f, 0.0f));
-        linearLayout.addView(frameLayout2, j0f.t(-2, 28, 1, 42, 10, 42, 18));
-        TextView textView2 = new TextView(activity);
-        textView2.setGravity(17);
-        jwb.X(textView2, i5, hvbVar);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setText(I2);
-        linearLayout.addView(textView2, j0f.t(-1, -2, 1, 32, 0, 32, 19));
-        b61 b61Var = new b61(hvbVar, activity, true);
-        b61Var.setRoundRadius(24);
-        b61Var.i(ag6.M0(2131750466, null), false, true);
-        b61Var.setOnClickListener(new ig3(activity, tL_collectibleInfo, (byte) 16));
-        linearLayout.addView(b61Var, j0f.k(6.0f, 0.0f, 6.0f, 0.0f, -1, 48));
-        if (tgVar != null) {
-            b61 b61Var2 = new b61(hvbVar, activity, true);
-            b61Var2.setRoundRadius(24);
-            b61Var2.e();
-            b61Var2.i(ag6.M0(i == 0 ? 2131750468 : 2131750471, null), false, true);
-            b61Var2.setOnClickListener(new ig3(tgVar, ly0Var, (byte) 17));
-            linearLayout.addView(b61Var2, j0f.k(6.0f, 6.0f, 6.0f, 0.0f, -1, 48));
+        if (cu4Var != null) {
+            cu4Var.j();
         }
-        ly0Var.N = linearLayout;
-        ly0Var.show();
+        pt4 pt4Var = ks4Var.K;
+        ks4Var.L = pt4Var.w;
+        ks4Var.N = pt4Var.y;
+        et4 et4Var = this.a;
+        et4Var.o(ks4Var, false);
+        ArrayList arrayList = ks4Var.i0;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((hs4) obj).a();
+        }
+        arrayList.clear();
+        ks4Var.M.b(ks4Var.L, ks4Var.h(), ks4Var);
+        ks4Var.a = 0;
+        ks4Var.V = false;
+        ks4Var.y(ks4Var.L.b);
+        if (!ks4Var.V) {
+            ql4.f(ks4Var, " did not call through to super.onAttach()");
+            return;
+        }
+        Iterator it = ks4Var.K.p.iterator();
+        while (it.hasNext()) {
+            ((tt4) it.next()).a();
+        }
+        qt4 qt4Var = ks4Var.M;
+        qt4Var.H = false;
+        qt4Var.I = false;
+        qt4Var.O.g = false;
+        qt4Var.u(0);
+        et4Var.i(ks4Var, false);
+    }
+
+    public final int c() {
+        ye3 ye3Var;
+        ks4 ks4Var = this.c;
+        if (ks4Var.K == null) {
+            return ks4Var.a;
+        }
+        int i = this.e;
+        int ordinal = ks4Var.d0.ordinal();
+        if (ordinal == 1) {
+            i = Math.min(i, 0);
+        } else if (ordinal == 2) {
+            i = Math.min(i, 1);
+        } else if (ordinal == 3) {
+            i = Math.min(i, 5);
+        } else if (ordinal != 4) {
+            i = Math.min(i, -1);
+        }
+        if (ks4Var.E) {
+            boolean z = ks4Var.F;
+            int i2 = this.e;
+            i = z ? Math.max(i2, 2) : i2 < 4 ? Math.min(i, ks4Var.a) : Math.min(i, 1);
+        }
+        if (ks4Var.G && ks4Var.W == null) {
+            i = Math.min(i, 4);
+        }
+        if (!ks4Var.w) {
+            i = Math.min(i, 1);
+        }
+        ViewGroup viewGroup = ks4Var.W;
+        if (viewGroup != null) {
+            ks4Var.p().I().getClass();
+            Object tag = viewGroup.getTag(R.id.special_effects_controller_view_tag);
+            if (tag instanceof ye3) {
+                ye3Var = (ye3) tag;
+            } else {
+                ye3Var = new ye3(viewGroup);
+                viewGroup.setTag(R.id.special_effects_controller_view_tag, ye3Var);
+            }
+            Iterator it = ye3Var.b.iterator();
+            if (it.hasNext()) {
+                throw null;
+            }
+            Iterator it2 = ye3Var.c.iterator();
+            if (it2.hasNext()) {
+                throw null;
+            }
+        }
+        if (ks4Var.x) {
+            i = ks4Var.v() ? Math.min(i, 1) : Math.min(i, -1);
+        }
+        if (ks4Var.X && ks4Var.a < 5) {
+            i = Math.min(i, 4);
+        }
+        if (ks4Var.y) {
+            i = Math.max(i, 3);
+        }
+        if (pt4.K(2)) {
+            Log.v("FragmentManager", "computeExpectedState() of " + i + " for " + ks4Var);
+        }
+        return i;
+    }
+
+    public final void d() {
+        boolean K = pt4.K(3);
+        ks4 ks4Var = this.c;
+        if (K) {
+            Log.d("FragmentManager", "moveto CREATED: " + ks4Var);
+        }
+        Bundle bundle = ks4Var.b;
+        Bundle bundle2 = bundle != null ? bundle.getBundle("savedInstanceState") : null;
+        if (ks4Var.b0) {
+            ks4Var.a = 1;
+            ks4Var.L();
+            return;
+        }
+        et4 et4Var = this.a;
+        et4Var.q(ks4Var, false);
+        ks4Var.M.R();
+        ks4Var.a = 1;
+        ks4Var.V = false;
+        ks4Var.e0.a(new is4());
+        ks4Var.z(bundle2);
+        ks4Var.b0 = true;
+        if (!ks4Var.V) {
+            ql4.f(ks4Var, " did not call through to super.onCreate()");
+        } else {
+            ks4Var.e0.e(k76.ON_CREATE);
+            et4Var.j(ks4Var, false);
+        }
+    }
+
+    public final void e() {
+        String str;
+        ks4 ks4Var = this.c;
+        if (ks4Var.E) {
+            return;
+        }
+        if (pt4.K(3)) {
+            Log.d("FragmentManager", "moveto CREATE_VIEW: " + ks4Var);
+        }
+        Bundle bundle = ks4Var.b;
+        ViewGroup viewGroup = null;
+        Bundle bundle2 = bundle != null ? bundle.getBundle("savedInstanceState") : null;
+        LayoutInflater D = ks4Var.D(bundle2);
+        ViewGroup viewGroup2 = ks4Var.W;
+        if (viewGroup2 != null) {
+            viewGroup = viewGroup2;
+        } else {
+            int i = ks4Var.P;
+            if (i != 0) {
+                if (i == -1) {
+                    throw new IllegalArgumentException("Cannot create fragment " + ks4Var + " for a container view with no id");
+                }
+                viewGroup = (ViewGroup) ks4Var.K.x.b(i);
+                if (viewGroup == null) {
+                    if (!ks4Var.H && !ks4Var.G) {
+                        try {
+                            str = ks4Var.K().getResources().getResourceName(ks4Var.P);
+                        } catch (Resources.NotFoundException unused) {
+                            str = "unknown";
+                        }
+                        throw new IllegalArgumentException("No view found for id 0x" + Integer.toHexString(ks4Var.P) + " (" + str + ") for fragment " + ks4Var);
+                    }
+                } else if (!(viewGroup instanceof os4)) {
+                    du4 du4Var = eu4.a;
+                    eu4.b(new ut4(ks4Var, "Attempting to add fragment " + ks4Var + " to container " + viewGroup + " which is not a FragmentContainerView"));
+                    eu4.a(ks4Var).getClass();
+                }
+            }
+        }
+        ks4Var.W = viewGroup;
+        ks4Var.J(D, viewGroup, bundle2);
+        ks4Var.a = 2;
+    }
+
+    public final void f() {
+        ks4 m;
+        boolean K = pt4.K(3);
+        ks4 ks4Var = this.c;
+        if (K) {
+            Log.d("FragmentManager", "movefrom CREATED: " + ks4Var);
+        }
+        boolean z = true;
+        int i = 0;
+        boolean z2 = ks4Var.x && !ks4Var.v();
+        zfa zfaVar = this.b;
+        if (z2) {
+            zfaVar.I(ks4Var.e, null);
+        } else {
+            st4 st4Var = (st4) zfaVar.d;
+            if (!((st4Var.b.containsKey(ks4Var.e) && st4Var.e) ? st4Var.f : true)) {
+                String str = ks4Var.n;
+                if (str != null && (m = zfaVar.m(str)) != null && m.T) {
+                    ks4Var.h = m;
+                }
+                ks4Var.a = 0;
+                return;
+            }
+        }
+        ms4 ms4Var = ks4Var.L;
+        if (ms4Var != null) {
+            z = ((st4) zfaVar.d).f;
+        } else {
+            Context context = ms4Var.b;
+            if (context instanceof Activity) {
+                z = true ^ ((Activity) context).isChangingConfigurations();
+            }
+        }
+        if (z2 || z) {
+            ((st4) zfaVar.d).c(ks4Var, false);
+        }
+        ks4Var.M.l();
+        ks4Var.e0.e(k76.ON_DESTROY);
+        ks4Var.a = 0;
+        ks4Var.V = false;
+        ks4Var.b0 = false;
+        ks4Var.A();
+        if (!ks4Var.V) {
+            ql4.f(ks4Var, " did not call through to super.onDestroy()");
+            return;
+        }
+        this.a.k(ks4Var, false);
+        ArrayList q = zfaVar.q();
+        int size = q.size();
+        while (i < size) {
+            Object obj = q.get(i);
+            i++;
+            cu4 cu4Var = (cu4) obj;
+            if (cu4Var != null) {
+                ks4 ks4Var2 = cu4Var.c;
+                if (ks4Var.e.equals(ks4Var2.n)) {
+                    ks4Var2.h = ks4Var;
+                    ks4Var2.n = null;
+                }
+            }
+        }
+        String str2 = ks4Var.n;
+        if (str2 != null) {
+            ks4Var.h = zfaVar.m(str2);
+        }
+        zfaVar.z(this);
+    }
+
+    public final void g() {
+        boolean K = pt4.K(3);
+        ks4 ks4Var = this.c;
+        if (K) {
+            Log.d("FragmentManager", "movefrom CREATE_VIEW: " + ks4Var);
+        }
+        ks4Var.M.u(1);
+        ks4Var.a = 1;
+        ks4Var.V = false;
+        ks4Var.B();
+        if (!ks4Var.V) {
+            ql4.f(ks4Var, " did not call through to super.onDestroyView()");
+            return;
+        }
+        yva yvaVar = ((jf6) new sg9(ks4Var.f(), jf6.d).i(jf6.class)).b;
+        int i = yvaVar.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            ((if6) yvaVar.b[i2]).j();
+        }
+        ks4Var.I = false;
+        this.a.z(ks4Var, false);
+        ks4Var.W = null;
+        ks4Var.f0.i(null);
+        ks4Var.F = false;
+    }
+
+    public final void h() {
+        boolean K = pt4.K(3);
+        ks4 ks4Var = this.c;
+        if (K) {
+            Log.d("FragmentManager", "movefrom ATTACHED: " + ks4Var);
+        }
+        ks4Var.a = -1;
+        ks4Var.V = false;
+        ks4Var.C();
+        if (!ks4Var.V) {
+            ql4.f(ks4Var, " did not call through to super.onDetach()");
+            return;
+        }
+        qt4 qt4Var = ks4Var.M;
+        if (!qt4Var.J) {
+            qt4Var.l();
+            ks4Var.M = new qt4();
+        }
+        this.a.l(ks4Var, false);
+        ks4Var.a = -1;
+        ks4Var.L = null;
+        ks4Var.N = null;
+        ks4Var.K = null;
+        if (!ks4Var.x || ks4Var.v()) {
+            st4 st4Var = (st4) this.b.d;
+            if (!((st4Var.b.containsKey(ks4Var.e) && st4Var.e) ? st4Var.f : true)) {
+                return;
+            }
+        }
+        if (pt4.K(3)) {
+            Log.d("FragmentManager", "initState called for fragment: " + ks4Var);
+        }
+        ks4Var.s();
+    }
+
+    public final void i() {
+        ks4 ks4Var = this.c;
+        if (ks4Var.E && ks4Var.F && !ks4Var.I) {
+            if (pt4.K(3)) {
+                Log.d("FragmentManager", "moveto CREATE_VIEW: " + ks4Var);
+            }
+            Bundle bundle = ks4Var.b;
+            Bundle bundle2 = bundle != null ? bundle.getBundle("savedInstanceState") : null;
+            ks4Var.J(ks4Var.D(bundle2), null, bundle2);
+        }
+    }
+
+    public final void j() {
+        zfa zfaVar = this.b;
+        boolean z = this.d;
+        ks4 ks4Var = this.c;
+        if (z) {
+            if (pt4.K(2)) {
+                Log.v("FragmentManager", "Ignoring re-entrant call to moveToExpectedState() for " + ks4Var);
+                return;
+            }
+            return;
+        }
+        try {
+            this.d = true;
+            boolean z2 = false;
+            while (true) {
+                int c = c();
+                int i = ks4Var.a;
+                if (c == i) {
+                    if (!z2 && i == -1 && ks4Var.x && !ks4Var.v()) {
+                        if (pt4.K(3)) {
+                            Log.d("FragmentManager", "Cleaning up state of never attached fragment: " + ks4Var);
+                        }
+                        ((st4) zfaVar.d).c(ks4Var, true);
+                        zfaVar.z(this);
+                        if (pt4.K(3)) {
+                            Log.d("FragmentManager", "initState called for fragment: " + ks4Var);
+                        }
+                        ks4Var.s();
+                    }
+                    if (ks4Var.a0) {
+                        pt4 pt4Var = ks4Var.K;
+                        if (pt4Var != null && ks4Var.w && pt4.L(ks4Var)) {
+                            pt4Var.G = true;
+                        }
+                        ks4Var.a0 = false;
+                        ks4Var.M.o();
+                    }
+                    return;
+                }
+                if (c <= i) {
+                    switch (i - 1) {
+                        case -1:
+                            h();
+                            break;
+                        case 0:
+                            f();
+                            break;
+                        case 1:
+                            g();
+                            ks4Var.a = 1;
+                            break;
+                        case 2:
+                            ks4Var.F = false;
+                            ks4Var.a = 2;
+                            break;
+                        case 3:
+                            if (pt4.K(3)) {
+                                Log.d("FragmentManager", "movefrom ACTIVITY_CREATED: " + ks4Var);
+                            }
+                            ks4Var.a = 3;
+                            break;
+                        case 4:
+                            o();
+                            break;
+                        case 5:
+                            ks4Var.a = 5;
+                            break;
+                        case 6:
+                            k();
+                            break;
+                    }
+                } else {
+                    switch (i + 1) {
+                        case 0:
+                            b();
+                            break;
+                        case 1:
+                            d();
+                            break;
+                        case 2:
+                            i();
+                            e();
+                            break;
+                        case 3:
+                            a();
+                            break;
+                        case 4:
+                            ks4Var.a = 4;
+                            break;
+                        case 5:
+                            n();
+                            break;
+                        case 6:
+                            ks4Var.a = 6;
+                            break;
+                        case 7:
+                            m();
+                            break;
+                    }
+                }
+                z2 = true;
+            }
+        } finally {
+            this.d = false;
+        }
+    }
+
+    public final void k() {
+        boolean K = pt4.K(3);
+        ks4 ks4Var = this.c;
+        if (K) {
+            Log.d("FragmentManager", "movefrom RESUMED: " + ks4Var);
+        }
+        ks4Var.M.u(5);
+        ks4Var.e0.e(k76.ON_PAUSE);
+        ks4Var.a = 6;
+        ks4Var.V = false;
+        ks4Var.E();
+        if (ks4Var.V) {
+            this.a.n(ks4Var, false);
+        } else {
+            ql4.f(ks4Var, " did not call through to super.onPause()");
+        }
+    }
+
+    public final void l(ClassLoader classLoader) {
+        ks4 ks4Var = this.c;
+        Bundle bundle = ks4Var.b;
+        if (bundle != null) {
+            bundle.setClassLoader(classLoader);
+            if (ks4Var.b.getBundle("savedInstanceState") == null) {
+                ks4Var.b.putBundle("savedInstanceState", new Bundle());
+            }
+            try {
+                ks4Var.c = ks4Var.b.getSparseParcelableArray("viewState");
+                ks4Var.d = ks4Var.b.getBundle("viewRegistryState");
+                bu4 bu4Var = (bu4) ks4Var.b.getParcelable("state");
+                if (bu4Var != null) {
+                    ks4Var.n = bu4Var.y;
+                    ks4Var.r = bu4Var.E;
+                    ks4Var.Y = bu4Var.F;
+                }
+                if (ks4Var.Y) {
+                    return;
+                }
+                ks4Var.X = true;
+            } catch (BadParcelableException e) {
+                throw new IllegalStateException("Failed to restore view hierarchy state for fragment " + ks4Var, e);
+            }
+        }
+    }
+
+    public final void m() {
+        boolean K = pt4.K(3);
+        ks4 ks4Var = this.c;
+        if (K) {
+            Log.d("FragmentManager", "moveto RESUMED: " + ks4Var);
+        }
+        js4 js4Var = ks4Var.Z;
+        View view = js4Var == null ? null : js4Var.i;
+        if (view != null) {
+            for (ViewParent parent = view.getParent(); parent != null; parent = parent.getParent()) {
+            }
+        }
+        ks4Var.j().i = null;
+        ks4Var.M.R();
+        ks4Var.M.A(true);
+        ks4Var.a = 7;
+        ks4Var.V = false;
+        ks4Var.F();
+        if (!ks4Var.V) {
+            ql4.f(ks4Var, " did not call through to super.onResume()");
+            return;
+        }
+        ks4Var.e0.e(k76.ON_RESUME);
+        qt4 qt4Var = ks4Var.M;
+        qt4Var.H = false;
+        qt4Var.I = false;
+        qt4Var.O.g = false;
+        qt4Var.u(7);
+        this.a.r(ks4Var, false);
+        this.b.I(ks4Var.e, null);
+        ks4Var.b = null;
+        ks4Var.c = null;
+        ks4Var.d = null;
+    }
+
+    public final void n() {
+        boolean K = pt4.K(3);
+        ks4 ks4Var = this.c;
+        if (K) {
+            Log.d("FragmentManager", "moveto STARTED: " + ks4Var);
+        }
+        ks4Var.M.R();
+        ks4Var.M.A(true);
+        ks4Var.a = 5;
+        ks4Var.V = false;
+        ks4Var.H();
+        if (!ks4Var.V) {
+            ql4.f(ks4Var, " did not call through to super.onStart()");
+            return;
+        }
+        ks4Var.e0.e(k76.ON_START);
+        qt4 qt4Var = ks4Var.M;
+        qt4Var.H = false;
+        qt4Var.I = false;
+        qt4Var.O.g = false;
+        qt4Var.u(5);
+        this.a.w(ks4Var, false);
+    }
+
+    public final void o() {
+        boolean K = pt4.K(3);
+        ks4 ks4Var = this.c;
+        if (K) {
+            Log.d("FragmentManager", "movefrom STARTED: " + ks4Var);
+        }
+        qt4 qt4Var = ks4Var.M;
+        qt4Var.I = true;
+        qt4Var.O.g = true;
+        qt4Var.u(4);
+        ks4Var.e0.e(k76.ON_STOP);
+        ks4Var.a = 4;
+        ks4Var.V = false;
+        ks4Var.I();
+        if (ks4Var.V) {
+            this.a.x(ks4Var, false);
+        } else {
+            ql4.f(ks4Var, " did not call through to super.onStop()");
+        }
+    }
+
+    public cu4(et4 et4Var, zfa zfaVar, ks4 ks4Var) {
+        this.a = et4Var;
+        this.b = zfaVar;
+        this.c = ks4Var;
+    }
+
+    public cu4(et4 et4Var, zfa zfaVar, ks4 ks4Var, Bundle bundle) {
+        this.a = et4Var;
+        this.b = zfaVar;
+        this.c = ks4Var;
+        ks4Var.c = null;
+        ks4Var.d = null;
+        ks4Var.J = 0;
+        ks4Var.F = false;
+        ks4Var.w = false;
+        ks4 ks4Var2 = ks4Var.h;
+        ks4Var.n = ks4Var2 != null ? ks4Var2.e : null;
+        ks4Var.h = null;
+        ks4Var.b = bundle;
+        ks4Var.f = bundle.getBundle("arguments");
     }
 }

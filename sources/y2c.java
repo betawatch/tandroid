@@ -1,35 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public enum y2c extends f4c {
+public enum y2c extends m4c {
     public y2c() {
-        super("AfterAttributeValue_quoted", 40);
+        super("AttributeName", 34);
     }
 
-    @Override // f4c
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        char d = jl1Var.d();
-        q2c q2cVar = f4c.X;
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            p1cVar.c = q2cVar;
+    @Override // m4c
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        String h = pl1Var.h(m4c.H0);
+        r1c r1cVar = w1cVar.i;
+        String str = r1cVar.g;
+        if (str != null) {
+            h = str.concat(h);
+        }
+        r1cVar.g = h;
+        char d = pl1Var.d();
+        if (d == 0) {
+            w1cVar.m(this);
+            w1cVar.i.u((char) 65533);
             return;
         }
-        if (d == '/') {
-            p1cVar.c = f4c.f0;
+        if (d != ' ') {
+            if (d != '\"' && d != '\'') {
+                if (d == '/') {
+                    w1cVar.c = m4c.f0;
+                    return;
+                }
+                h2c h2cVar = m4c.a;
+                if (d == 65535) {
+                    w1cVar.l(this);
+                    w1cVar.c = h2cVar;
+                    return;
+                }
+                if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                    switch (d) {
+                        case yt7.w0 /* 60 */:
+                            break;
+                        case yt7.x0 /* 61 */:
+                            w1cVar.c = m4c.a0;
+                            break;
+                        case yt7.y0 /* 62 */:
+                            w1cVar.k();
+                            w1cVar.c = h2cVar;
+                            break;
+                        default:
+                            w1cVar.i.u(d);
+                            break;
+                    }
+                    return;
+                }
+            }
+            w1cVar.m(this);
+            w1cVar.i.u(d);
             return;
         }
-        a2c a2cVar = f4c.a;
-        if (d == '>') {
-            p1cVar.k();
-            p1cVar.c = a2cVar;
-        } else if (d == 65535) {
-            p1cVar.l(this);
-            p1cVar.c = a2cVar;
-        } else {
-            p1cVar.m(this);
-            jl1Var.q();
-            p1cVar.c = q2cVar;
-        }
+        w1cVar.c = m4c.Z;
     }
 }

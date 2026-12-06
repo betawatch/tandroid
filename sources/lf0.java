@@ -1,22 +1,150 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class lf0 extends c4 {
-    public static final Parcelable.Creator<lf0> CREATOR = new shd((byte) 0);
-    public int a;
-    public String[] b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class lf0 extends LinearLayout implements ut7 {
+    public final int a;
+    public final nvb b;
+    public final TextView c;
+    public final db6 d;
+    public dk e;
+    public final ro2[] f;
+    public boolean h;
+    public boolean n;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        int i2 = this.a;
-        q6f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        q6f.m(parcel, 3, this.b);
-        q6f.s(parcel, r);
+    public lf0(Context context, int i, dk dkVar, nvb nvbVar) {
+        super(context);
+        this.f = new ro2[1];
+        this.a = i;
+        this.b = nvbVar;
+        this.e = dkVar;
+        setOrientation(1);
+        setPadding(ul.M(18.0f), ul.M(9.0f), ul.M(18.0f), ul.M(9.0f));
+        int M = ul.M(24.0f);
+        int i2 = svb.uj;
+        Drawable b0 = svb.b0(M, svb.w0(i2, nvbVar));
+        mwb M2 = qwb.M(i2);
+        setBackground(b0);
+        qwb.j(this, b0, M2, null, nvbVar);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 13.0f);
+        qwb.X(textView, svb.wj, nvbVar);
+        textView.setGravity(17);
+        addView(textView, n0f.q(-2, -2, 0.0f, 17, 0, 0, 0, 0));
+        db6 db6Var = new db6(context, nvbVar);
+        this.d = db6Var;
+        db6Var.setTextSize(1, 12.0f);
+        db6Var.setText(ul.G2(ul.P2(fg6.M0(2131750067, null), -1, 0, new kf0(context, nvbVar, (byte) 0), null), true, ul.M(2.6666667f), ul.M(1.0f)));
+        db6Var.setGravity(17);
+        addView(db6Var, n0f.q(-2, -2, 0.0f, 17, 0, 1, 0, 0));
+        b();
+    }
+
+    public final void a() {
+        this.h = true;
+        this.e = dk.b;
+        setPadding(ul.M(14.0f), ul.M(7.0f), ul.M(12.0f), ul.M(7.0f));
+        int M = ul.M(18.0f);
+        int i = svb.h5;
+        nvb nvbVar = this.b;
+        ShapeDrawable b0 = svb.b0(M, svb.w0(i, nvbVar));
+        mwb M2 = qwb.M(i);
+        setBackground(b0);
+        qwb.j(this, b0, M2, null, nvbVar);
+        setElevation(ul.M(2.0f));
+        int i2 = svb.G6;
+        TextView textView = this.c;
+        qwb.X(textView, i2, nvbVar);
+        textView.setTextSize(1, 14.0f);
+        this.d.setVisibility(8);
+        int i3 = this.a;
+        if (c.D(i3).A() == 0) {
+            c.D(i3).M();
+        }
+        b();
+    }
+
+    public final void b() {
+        dk dkVar = dk.b;
+        ck j = (this.h || (this.n && this.e == dkVar)) ? ck.j(c.D(this.a).A(), dkVar) : x4b.u(this.a, this.e).p();
+        if (this.h) {
+            this.c.setText(ul.G2(c7b.b1(true, fg6.a0(null, null, 2131749564, "⭐️ ".concat(j.o(2).d())), 0.85f, this.f), true, ul.M(2.0f), ul.M(0.5f)));
+            return;
+        }
+        dk dkVar2 = this.e;
+        if (dkVar2 == dk.a) {
+            this.c.setText(c7b.b1(false, fg6.a0(null, null, 2131750068, fg6.E(j.a(), ',')), 0.6f, null));
+            db6 db6Var = this.d;
+            int i = svb.vj;
+            qwb.X(db6Var, i, this.b);
+            qwb.G(this.d, i, this.b);
+            this.d.setText(ul.G2(ul.P2(fg6.M0(2131750067, null), -1, 0, new k00(this, (byte) 9), null), true, ul.M(2.6666667f), ul.M(1.0f)));
+            return;
+        }
+        if (dkVar2 == dkVar) {
+            this.c.setText(c7b.b1(true, ul.U2(fg6.a0(null, null, 2131750066, this.n ? j.o(2).d() : j.b())), 0.6f, this.f));
+            this.f[0].a(svb.vj);
+            StringBuilder sb = new StringBuilder(10);
+            sb.append('~');
+            gj0.h();
+            sb.append(gj0.f("USD", 2, (long) (j.c() * qh7.s1(this.a).n4.k.i * 100.0d), false));
+            db6 db6Var2 = this.d;
+            int i2 = svb.wj;
+            int i3 = svb.uj;
+            pwb pwbVar = qwb.a;
+            qwb.m(db6Var2, i2, i3, 3, 0.33f, this.b);
+            qwb.n(this.d, 2, i2, i3, 3, 0.33f, this.b);
+            this.d.setText(sb);
+        }
+    }
+
+    @Override // ut7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i != yt7.B3) {
+            if (i != yt7.e4) {
+                return;
+            }
+            if (!this.h && !this.n) {
+                return;
+            }
+        }
+        b();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return isEnabled() && super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        b();
+        int i = this.a;
+        yt7.f(i).b(this, yt7.B3);
+        yt7.f(i).b(this, yt7.F3);
+        yt7.f(i).b(this, yt7.e4);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = this.a;
+        yt7.f(i).n(this, yt7.B3);
+        yt7.f(i).n(this, yt7.F3);
+        yt7.f(i).n(this, yt7.e4);
+    }
+
+    public lf0(int i, nvb nvbVar, Context context) {
+        this(context, i, dk.a, nvbVar);
     }
 }

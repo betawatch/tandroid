@@ -1,67 +1,86 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.ObjectAnimator;
-import android.transition.Fade;
-import android.transition.TransitionValues;
-import android.view.View;
-import android.view.ViewGroup;
+import android.R;
+import android.net.Uri;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class ti8 extends Fade {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ti8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ PhotoViewer d;
+    public final /* synthetic */ r41 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ti8(PhotoViewer photoViewer, boolean z, boolean z2, byte b) {
-        super(1);
+    public /* synthetic */ ti8(r41 r41Var, byte b) {
         this.a = b;
+        this.b = r41Var;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x005b, code lost:
+    
+        if (r1 != 7) goto L28;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        wn2 wn2Var;
+        byte b = this.a;
+        r41 r41Var = this.b;
         switch (b) {
-            case 1:
-                this.d = photoViewer;
-                this.b = z;
-                this.c = z2;
-                super(2);
-                break;
-            default:
-                this.d = photoViewer;
-                this.b = z;
-                this.c = z2;
-                break;
-        }
-    }
-
-    @Override // android.transition.Fade, android.transition.Visibility
-    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
             case 0:
-                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-                if (this.b && !this.c && view == this.d.R1) {
-                    onAppear.addListener(new e58(this, (byte) 13));
-                    ((ObjectAnimator) onAppear).addUpdateListener(new pd6(this, (byte) 11));
+                PhotoViewer photoViewer = (PhotoViewer) r41Var.c;
+                rj8 rj8Var = photoViewer.F2;
+                if (rj8Var != null) {
+                    inc incVar = photoViewer.G2;
+                    if (rj8Var.e != incVar) {
+                        rj8Var.c = false;
+                        rj8Var.d = false;
+                        if (rj8Var.b) {
+                            rj8Var.a++;
+                            rj8Var.b = false;
+                        }
+                        rj8Var.setImageResource(R.color.transparent);
+                    }
+                    if (incVar != null) {
+                        x84 x84Var = incVar.d;
+                        if (x84Var != null) {
+                            try {
+                                x84Var.y1();
+                                or4 or4Var = x84Var.S;
+                                if (or4Var != null && (wn2Var = or4Var.L) != null) {
+                                    int i = wn2Var.c;
+                                    if (i != 6) {
+                                        break;
+                                    }
+                                }
+                            } catch (Exception unused) {
+                            }
+                        }
+                        long U = incVar.U() - incVar.S();
+                        if (!rj8Var.c && !rj8Var.d && !rj8Var.b && U < 5250.0f) {
+                            Uri uri = incVar.G;
+                            int i2 = rj8Var.a + 1;
+                            rj8Var.a = i2;
+                            Utilities.e.b(new ta5((Object) rj8Var, (Object) uri, i2, (byte) 24));
+                            rj8Var.b = true;
+                        }
+                    }
+                    rj8Var.e = incVar;
+                    break;
                 }
-                return onAppear;
-            default:
-                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-        }
-    }
-
-    @Override // android.transition.Fade, android.transition.Visibility
-    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
+                break;
             case 1:
-                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
-                if (!this.b && this.c && view == this.d.R1) {
-                    onDisappear.addListener(new e58(this, (byte) 14));
-                    ((ObjectAnimator) onDisappear).addUpdateListener(new pd6(this, (byte) 12));
-                }
-                return onDisappear;
+                rj8 rj8Var2 = ((PhotoViewer) r41Var.c).F2;
+                int i3 = rj8.r;
+                rj8Var2.a();
+                break;
             default:
-                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                rj8 rj8Var3 = ((PhotoViewer) r41Var.c).F2;
+                int i4 = rj8.r;
+                rj8Var3.a();
+                break;
         }
     }
 }

@@ -1,33 +1,41 @@
 // default package
 
-import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class it0 extends rl3 {
-    public final /* synthetic */ p J4;
-    public final /* synthetic */ kt0 K4;
+public final class it0 implements ut7 {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ ut7[] b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ft0 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public it0(kt0 kt0Var, Bundle bundle, p pVar) {
-        super(bundle);
-        this.K4 = kt0Var;
-        this.J4 = pVar;
+    public it0(long j, ut7[] ut7VarArr, int i, ft0 ft0Var) {
+        this.a = j;
+        this.b = ut7VarArr;
+        this.c = i;
+        this.d = ft0Var;
     }
 
-    @Override // rl3
-    public final boolean e3() {
-        return true;
-    }
-
-    @Override // rl3, org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        kt0 kt0Var = this.K4;
-        if (kt0Var.T1) {
+    @Override // ut7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        qm6 qm6Var;
+        int i3 = yt7.y0;
+        if (i != i3 || (qm6Var = (qm6) objArr[0]) == null) {
             return;
         }
-        kt0Var.T1 = true;
-        this.J4.a("USER_DECLINED", null);
+        long j = this.a;
+        if (qm6Var.d(j)) {
+            TLRPC.WebPage webPage = (TLRPC.WebPage) qm6Var.f(j);
+            ut7[] ut7VarArr = this.b;
+            if (ut7VarArr[0] != null) {
+                yt7.f(this.c).n(ut7VarArr[0], i3);
+                ut7VarArr[0] = null;
+            }
+            if (!(webPage instanceof TLRPC.TL_webPage)) {
+                webPage = null;
+            }
+            this.d.a(webPage);
+        }
     }
 }

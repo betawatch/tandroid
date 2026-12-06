@@ -1,107 +1,58 @@
 // default package
 
-import android.content.DialogInterface;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zn1 implements Runnable {
+public final /* synthetic */ class zn1 implements pv2 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bw1 b;
-    public final /* synthetic */ qd[] c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ gw1 b;
 
-    public /* synthetic */ zn1(bw1 bw1Var, qd[] qdVarArr, int i, byte b) {
+    public /* synthetic */ zn1(gw1 gw1Var, byte b) {
         this.a = b;
-        this.b = bw1Var;
-        this.c = qdVarArr;
-        this.d = i;
+        this.b = gw1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        final int i = this.d;
-        qd[] qdVarArr = this.c;
-        final bw1 bw1Var = this.b;
-        final byte b2 = 0;
-        switch (b) {
+    @Override // pv2
+    public final void accept(Object obj) {
+        switch (this.a) {
             case 0:
-                qd qdVar = qdVarArr[0];
-                if (qdVar != null) {
-                    final byte b3 = 1;
-                    qdVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: io1
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b4 = b3;
-                            int i2 = i;
-                            bw1 bw1Var2 = bw1Var;
-                            switch (b4) {
-                                case 0:
-                                    bw1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                case 1:
-                                    bw1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                default:
-                                    bw1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                            }
-                        }
-                    });
-                    bw1Var.showDialog(qdVarArr[0]);
+                Integer num = (Integer) obj;
+                int intValue = num.intValue();
+                gw1 gw1Var = this.b;
+                if (intValue != 0) {
+                    gw1Var.ld(true);
+                    gw1Var.k(num.intValue(), 0, false, 0, true, 0);
+                    break;
+                } else {
+                    gw1Var.A1 = 0;
+                    gw1Var.ld(true);
+                    gw1Var.getMessagesController().B3(gw1Var.l6, gw1Var.c());
                     break;
                 }
-                break;
             case 1:
-                qd qdVar2 = qdVarArr[0];
-                if (qdVar2 != null) {
-                    qdVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: io1
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b4 = b2;
-                            int i2 = i;
-                            bw1 bw1Var2 = bw1Var;
-                            switch (b4) {
-                                case 0:
-                                    bw1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                case 1:
-                                    bw1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                default:
-                                    bw1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                            }
-                        }
-                    });
-                    bw1Var.showDialog(qdVarArr[0]);
+                Integer num2 = (Integer) obj;
+                int intValue2 = num2.intValue();
+                gw1 gw1Var2 = this.b;
+                if (intValue2 != 0) {
+                    int i = gw1Var2.B1 - 1;
+                    gw1Var2.B1 = i;
+                    if (i <= 0) {
+                        gw1Var2.getMessagesController().A3(gw1Var2.l6, gw1Var2.c());
+                    }
+                    gw1Var2.kd(true);
+                    gw1Var2.k(num2.intValue(), 0, false, 0, true, 0);
+                    break;
+                } else {
+                    gw1Var2.B1 = 0;
+                    gw1Var2.kd(true);
+                    gw1Var2.getMessagesController().A3(gw1Var2.l6, gw1Var2.c());
                     break;
                 }
-                break;
             default:
-                qd qdVar3 = qdVarArr[0];
-                if (qdVar3 != null) {
-                    final byte b4 = 2;
-                    qdVar3.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: io1
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b42 = b4;
-                            int i2 = i;
-                            bw1 bw1Var2 = bw1Var;
-                            switch (b42) {
-                                case 0:
-                                    bw1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                case 1:
-                                    bw1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                default:
-                                    bw1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                            }
-                        }
-                    });
-                    bw1Var.showDialog(qdVarArr[0]);
+                boolean booleanValue = ((Boolean) obj).booleanValue();
+                gw1 gw1Var3 = this.b;
+                gw1Var3.x7 = booleanValue;
+                if (!booleanValue) {
+                    gw1Var3.N6();
                     break;
                 }
                 break;

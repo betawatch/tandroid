@@ -1,67 +1,22 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u96 implements pj, nd, dua {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ea6 b;
+public final class u96 extends md0 {
+    public final /* synthetic */ g91 e;
 
-    public /* synthetic */ u96(ea6 ea6Var, byte b) {
-        this.a = b;
-        this.b = ea6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u96(g91 g91Var, Context context) {
+        super(context, false);
+        this.e = g91Var;
     }
 
-    @Override // dua
-    public final void l(int i) {
-        byte b = this.a;
-        ea6 ea6Var = this.b;
-        switch (b) {
-            case 2:
-                if (i >= ea6Var.P.size()) {
-                    ea6Var.x.setText("");
-                    break;
-                } else {
-                    ea6Var.x.setText(ag6.s(ea6Var.getConnectionsManager().getCurrentTime() + ((Integer) r0.get(i)).intValue(), false));
-                    break;
-                }
-            default:
-                ea6Var.G.clearFocus();
-                ea6Var.O = true;
-                ArrayList arrayList = ea6Var.R;
-                int size = arrayList.size();
-                z96 z96Var = ea6Var.G;
-                if (i < size) {
-                    z96Var.setText(((Integer) arrayList.get(i)).toString());
-                } else {
-                    z96Var.setText("");
-                }
-                ea6Var.O = false;
-                break;
-        }
-    }
-
-    @Override // nd
-    public final void n(qd qdVar, int i) {
-        ea6 ea6Var = this.b;
-        ea6Var.T.a(ea6Var.e);
-        ea6Var.finishFragment();
-    }
-
-    @Override // dua
-    public final void p() {
-        byte b = this.a;
-    }
-
-    @Override // pj
-    public final void y(int i, int i2, boolean z) {
-        this.b.a0(i);
-    }
-
-    private final void a() {
-    }
-
-    private final void b() {
+    @Override // md0, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ul.M(Math.min(3, ((w96) this.e.d).x) == 0 ? 0 : iq1.j(r4, 1, 20, 32)), TLObject.FLAG_30), i2);
     }
 }

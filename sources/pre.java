@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class pre implements gx7 {
+public final class pre implements nx7 {
     public static final pre a = new pre();
+    public static final yd4 b = new yd4("durationMs", f10.n(pvb.p(kvd.class, new ftd(1))));
+    public static final yd4 c = new yd4("errorCode", f10.n(pvb.p(kvd.class, new ftd(2))));
+    public static final yd4 d = new yd4("isColdCall", f10.n(pvb.p(kvd.class, new ftd(3))));
+    public static final yd4 e = new yd4("autoManageModelOnBackground", f10.n(pvb.p(kvd.class, new ftd(4))));
+    public static final yd4 f = new yd4("autoManageModelOnLowMemory", f10.n(pvb.p(kvd.class, new ftd(5))));
+    public static final yd4 g = new yd4("isNnApiEnabled", f10.n(pvb.p(kvd.class, new ftd(6))));
+    public static final yd4 h = new yd4("eventsCount", f10.n(pvb.p(kvd.class, new ftd(7))));
+    public static final yd4 i = new yd4("otherErrors", f10.n(pvb.p(kvd.class, new ftd(8))));
+    public static final yd4 j = new yd4("remoteConfigValueForAcceleration", f10.n(pvb.p(kvd.class, new ftd(9))));
+    public static final yd4 k = new yd4("isAccelerated", f10.n(pvb.p(kvd.class, new ftd(10))));
 
-    static {
-        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // t54
+    public final void a(Object obj, Object obj2) {
+        ehf ehfVar = (ehf) obj;
+        ox7 ox7Var = (ox7) obj2;
+        ox7Var.a(b, ehfVar.a);
+        ox7Var.a(c, ehfVar.b);
+        ox7Var.a(d, ehfVar.c);
+        ox7Var.a(e, null);
+        ox7Var.a(f, null);
+        ox7Var.a(g, null);
+        ox7Var.a(h, null);
+        ox7Var.a(i, null);
+        ox7Var.a(j, null);
+        ox7Var.a(k, null);
     }
 }

@@ -1,31 +1,24 @@
 // default package
 
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
-import android.os.Parcelable;
-import com.google.android.gms.common.data.DataHolder;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpReceiver;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class wy9 extends c4 {
-    public static final Parcelable.Creator<wy9> CREATOR = new oue((byte) 8);
-    public String a;
-    public DataHolder b;
-    public ParcelFileDescriptor c;
-    public long d;
-    public byte[] e;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class wy9 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeDisposer {
+    public final /* synthetic */ RtpReceiver a;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.l(parcel, 2, this.a);
-        q6f.k(parcel, 3, this.b, i);
-        q6f.k(parcel, 4, this.c, i);
-        long j = this.d;
-        q6f.q(parcel, 5, 8);
-        parcel.writeLong(j);
-        q6f.c(parcel, 6, this.e);
-        q6f.s(parcel, r);
-        this.c = null;
+    public /* synthetic */ wy9(RtpReceiver rtpReceiver) {
+        this.a = rtpReceiver;
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        this.a.lambda$dispose$2(j);
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        this.a.lambda$SetObserver$3(j);
     }
 }

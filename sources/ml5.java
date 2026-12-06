@@ -1,91 +1,42 @@
 // default package
 
-import android.net.Uri;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ml5 extends nl5 {
-    public static final ml5 o;
-    public final List d;
-    public final List e;
-    public final List f;
-    public final List g;
-    public final List h;
-    public final List i;
-    public final mr4 j;
-    public final List k;
-    public final Map l;
-    public final List m;
-    public final nm4 n;
+public abstract class ml5 implements Comparable {
+    public final String a;
+    public final ll5 b;
+    public final long c;
+    public final int d;
+    public final long e;
+    public final ot3 f;
+    public final String h;
+    public final String n;
+    public final long r;
+    public final long s;
+    public final boolean w;
 
-    static {
-        List list = Collections.EMPTY_LIST;
-        o = new ml5("", list, list, list, list, list, list, null, list, false, Collections.EMPTY_MAP, list, null);
+    public ml5(String str, ll5 ll5Var, long j, int i, long j2, ot3 ot3Var, String str2, String str3, long j3, long j4, boolean z) {
+        this.a = str;
+        this.b = ll5Var;
+        this.c = j;
+        this.d = i;
+        this.e = j2;
+        this.f = ot3Var;
+        this.h = str2;
+        this.n = str3;
+        this.r = j3;
+        this.s = j4;
+        this.w = z;
     }
 
-    public ml5(String str, List list, List list2, List list3, List list4, List list5, List list6, mr4 mr4Var, List list7, boolean z, Map map, List list8, nm4 nm4Var) {
-        super(str, list, z);
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < list2.size(); i++) {
-            Uri uri = ((ll5) list2.get(i)).a;
-            if (!arrayList.contains(uri)) {
-                arrayList.add(uri);
-            }
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        Long l = (Long) obj;
+        long longValue = l.longValue();
+        long j = this.e;
+        if (j > longValue) {
+            return 1;
         }
-        b(arrayList, list3);
-        b(arrayList, list4);
-        b(arrayList, list5);
-        b(arrayList, list6);
-        this.d = DesugarCollections.unmodifiableList(arrayList);
-        this.e = DesugarCollections.unmodifiableList(list2);
-        this.f = DesugarCollections.unmodifiableList(list3);
-        this.g = DesugarCollections.unmodifiableList(list4);
-        this.h = DesugarCollections.unmodifiableList(list5);
-        this.i = DesugarCollections.unmodifiableList(list6);
-        this.j = mr4Var;
-        this.k = list7 != null ? DesugarCollections.unmodifiableList(list7) : null;
-        this.l = DesugarCollections.unmodifiableMap(map);
-        this.m = DesugarCollections.unmodifiableList(list8);
-        this.n = nm4Var;
-    }
-
-    public static void b(ArrayList arrayList, List list) {
-        for (int i = 0; i < list.size(); i++) {
-            Uri uri = ((kl5) list.get(i)).a;
-            if (!arrayList.contains(uri)) {
-                arrayList.add(uri);
-            }
-        }
-    }
-
-    public static ArrayList c(List list, int i, List list2) {
-        ArrayList arrayList = new ArrayList(list2.size());
-        for (int i2 = 0; i2 < list.size(); i2++) {
-            Object obj = list.get(i2);
-            int i3 = 0;
-            while (true) {
-                if (i3 < list2.size()) {
-                    bkb bkbVar = (bkb) list2.get(i3);
-                    if (bkbVar.b == i && bkbVar.c == i2) {
-                        arrayList.add(obj);
-                        break;
-                    }
-                    i3++;
-                }
-            }
-        }
-        return arrayList;
-    }
-
-    @Override // lj4
-    public final Object a(List list) {
-        ArrayList c = c(this.e, 0, list);
-        List list2 = Collections.EMPTY_LIST;
-        return new ml5(this.a, this.b, c, list2, c(this.g, 1, list), c(this.h, 2, list), list2, this.j, this.k, this.c, this.l, this.m, this.n);
+        return j < l.longValue() ? -1 : 0;
     }
 }

@@ -1,24 +1,23 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.WallpapersListActivity;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class y3d implements nd, byb {
-    public final /* synthetic */ WallpapersListActivity a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class y3d {
+    public final zkc a;
+    public int b;
+    public Bitmap c;
 
-    public /* synthetic */ y3d(WallpapersListActivity wallpapersListActivity) {
-        this.a = wallpapersListActivity;
-    }
-
-    @Override // byb
-    public final void a(TLRPC.WallPaper wallPaper) {
-        this.a.removeSelfFromStack();
-    }
-
-    @Override // nd
-    public final void n(qd qdVar, int i) {
-        this.a.C0();
+    public y3d(byte b) {
+        switch (b) {
+            case 1:
+                this.a = new zkc();
+                break;
+            default:
+                this.a = new zkc();
+                this.b = -1;
+                break;
+        }
     }
 }

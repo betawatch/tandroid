@@ -1,103 +1,44 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class qo9 implements fq9 {
-    public final /* synthetic */ y47 a;
-    public final /* synthetic */ kl0 b;
-    public final /* synthetic */ dp9 c;
+public final /* synthetic */ class qo9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ en9 b;
+    public final /* synthetic */ int c;
 
-    public qo9(dp9 dp9Var, y47 y47Var, kl0 kl0Var) {
-        this.c = dp9Var;
-        this.a = y47Var;
-        this.b = kl0Var;
+    public /* synthetic */ qo9(en9 en9Var, int i, byte b) {
+        this.a = b;
+        this.b = en9Var;
+        this.c = i;
     }
 
-    @Override // fq9
-    public final void a() {
-        y47 y47Var = this.a;
-        y47Var.a = (byte) 3;
-        dp9 dp9Var = this.c;
-        dp9Var.h4.remove(y47Var);
-        dp9Var.x4(this.b, y47Var);
-        dp9Var.p3.onContentChanged();
-    }
-
-    @Override // fq9
-    public final void b(int i, int i2) {
-        if (i > 0 && i2 > 0) {
-            y47 y47Var = this.a;
-            y47Var.j = i;
-            y47Var.k = i2;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        en9 en9Var = this.b;
+        switch (b) {
+            case 0:
+                en9Var.P();
+                en9Var.setSelection(Math.max(0, Math.min(i, en9Var.length())));
+                break;
+            case 1:
+                en9Var.P();
+                en9Var.setSelection(Math.max(0, Math.min(i, en9Var.length())));
+                break;
+            case 2:
+                en9Var.P();
+                en9Var.setSelection(Math.max(0, Math.min(i, en9Var.length())));
+                break;
+            case 3:
+                en9Var.P();
+                en9Var.setSelection(Math.min(i, en9Var.length()));
+                break;
+            default:
+                en9Var.P();
+                en9Var.setSelection(Math.max(0, Math.min(i, en9Var.length())));
+                break;
         }
-        View I1 = this.c.I1(this.b);
-        if (I1 instanceof aq9) {
-            I1.requestLayout();
-            I1.invalidate();
-        }
-    }
-
-    @Override // fq9
-    public final void c(TLRPC.Photo photo) {
-        int i;
-        int i2;
-        y47 y47Var = this.a;
-        y47Var.g = photo;
-        y47Var.a = (byte) 2;
-        TLRPC.PhotoSize x = ze4.x(photo.sizes, pl.Z0(false), false, null, false);
-        if (x != null && (i = x.w) > 0 && (i2 = x.h) > 0) {
-            y47Var.j = i;
-            y47Var.k = i2;
-        }
-        kl0 kl0Var = this.b;
-        TL_iv.PageBlock P3 = dp9.P3(kl0Var, y47Var);
-        if (P3 instanceof TL_iv.pageBlockPhoto) {
-            ((TL_iv.pageBlockPhoto) P3).photo_id = photo.id;
-        }
-        dp9 dp9Var = this.c;
-        dp9Var.h4.remove(y47Var);
-        dp9Var.u4(kl0Var);
-        dp9Var.p3.onContentChanged();
-    }
-
-    @Override // fq9
-    public final void d(TLRPC.Document document) {
-        y47 y47Var = this.a;
-        y47Var.h = document;
-        y47Var.a = (byte) 2;
-        kl0 kl0Var = this.b;
-        TL_iv.PageBlock P3 = dp9.P3(kl0Var, y47Var);
-        if (P3 instanceof TL_iv.pageBlockVideo) {
-            ((TL_iv.pageBlockVideo) P3).video_id = document.id;
-        }
-        dp9 dp9Var = this.c;
-        dp9Var.h4.remove(y47Var);
-        dp9Var.u4(kl0Var);
-        dp9Var.p3.onContentChanged();
-    }
-
-    @Override // fq9
-    public final void g(float f) {
-        this.a.f = f;
-        kl0 kl0Var = this.b;
-        dp9 dp9Var = this.c;
-        View I1 = dp9Var.I1(kl0Var);
-        if (I1 instanceof aq9) {
-            I1.requestLayout();
-            I1.invalidate();
-        }
-        dp9Var.p3.onContentChanged();
-    }
-
-    @Override // fq9
-    public final void e(TLRPC.Document document) {
-    }
-
-    @Override // fq9
-    public final void f(TLRPC.Document document) {
     }
 }

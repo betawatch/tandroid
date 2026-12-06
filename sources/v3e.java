@@ -1,75 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public abstract class v3e {
-    public static void a(long j, l48 l48Var, j9c[] j9cVarArr) {
-        int i;
-        while (true) {
-            if (l48Var.a() <= 1) {
-                return;
-            }
-            int i2 = 0;
-            while (true) {
-                if (l48Var.a() == 0) {
-                    i = -1;
-                    break;
-                }
-                int A = l48Var.A();
-                i2 += A;
-                if (A != 255) {
-                    i = i2;
-                    break;
-                }
-            }
-            int i3 = 0;
-            while (true) {
-                if (l48Var.a() == 0) {
-                    i3 = -1;
-                    break;
-                }
-                int A2 = l48Var.A();
-                i3 += A2;
-                if (A2 != 255) {
-                    break;
-                }
-            }
-            int i4 = l48Var.b + i3;
-            if (i3 == -1 || i3 > l48Var.a()) {
-                qnd.f("CeaUtil", "Skipping remainder of malformed SEI NAL unit.");
-                i4 = l48Var.c;
-            } else if (i == 4 && i3 >= 8) {
-                int A3 = l48Var.A();
-                int H = l48Var.H();
-                int m = H == 49 ? l48Var.m() : 0;
-                int A4 = l48Var.A();
-                if (H == 47) {
-                    l48Var.O(1);
-                }
-                boolean z = A3 == 181 && (H == 49 || H == 47) && A4 == 3;
-                if (H == 49) {
-                    z &= m == 1195456820;
-                }
-                if (z) {
-                    b(j, l48Var, j9cVarArr);
-                }
-            }
-            l48Var.N(i4);
-        }
-    }
+import sun.misc.Unsafe;
 
-    public static void b(long j, l48 l48Var, j9c[] j9cVarArr) {
-        int A = l48Var.A();
-        if ((A & 64) != 0) {
-            l48Var.O(1);
-            int i = (A & 31) * 3;
-            int i2 = l48Var.b;
-            for (j9c j9cVar : j9cVarArr) {
-                l48Var.N(i2);
-                j9cVar.e(i, l48Var);
-                q4f.p(j != -9223372036854775807L);
-                j9cVar.a(j, 1, i, 0, null);
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public abstract class v3e {
+    public static final bc1 a(bz2 bz2Var) {
+        Unsafe unsafe;
+        bc1 bc1Var;
+        bc1 bc1Var2;
+        if (!(bz2Var instanceof fr3)) {
+            return new bc1(1, bz2Var);
+        }
+        fr3 fr3Var = (fr3) bz2Var;
+        long j = fr3.n;
+        loop0: while (true) {
+            unsafe = wx.a;
+            Object objectVolatile = unsafe.getObjectVolatile(fr3Var, j);
+            bc1Var = null;
+            xu5 xu5Var = nfc.b;
+            if (objectVolatile == null) {
+                unsafe.putObjectVolatile(fr3Var, j, xu5Var);
+                bc1Var2 = null;
+                break;
+            }
+            if (objectVolatile instanceof bc1) {
+                do {
+                    unsafe = wx.a;
+                    if (unsafe.compareAndSwapObject(fr3Var, fr3.n, objectVolatile, xu5Var)) {
+                        bc1Var2 = (bc1) objectVolatile;
+                        break loop0;
+                    }
+                } while (unsafe.getObjectVolatile(fr3Var, j) == objectVolatile);
+            } else if (objectVolatile != xu5Var && !(objectVolatile instanceof Throwable)) {
+                ka5.i(objectVolatile, "Inconsistent state ");
+                return null;
             }
         }
+        if (bc1Var2 != null) {
+            long j2 = bc1.n;
+            Object objectVolatile2 = unsafe.getObjectVolatile(bc1Var2, j2);
+            if (!(objectVolatile2 instanceof rr2) || ((rr2) objectVolatile2).d == null) {
+                unsafe.putIntVolatile(bc1Var2, bc1.f, 536870911);
+                unsafe.putObjectVolatile(bc1Var2, j2, j9.a);
+                bc1Var = bc1Var2;
+            } else {
+                bc1Var2.n();
+            }
+            if (bc1Var != null) {
+                return bc1Var;
+            }
+        }
+        return new bc1(2, bz2Var);
     }
 }

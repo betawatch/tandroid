@@ -1,69 +1,98 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.Rect;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class em6 extends View implements evb {
-    public final TextPaint a;
-    public final Paint b;
-    public final String c;
-    public final Rect d;
-    public View e;
+public final class em6 extends AnimatedPhoneNumberEditText {
+    public final /* synthetic */ byte d2;
+    public final /* synthetic */ hm6 e2;
 
-    public em6(Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ em6(hm6 hm6Var, Context context, byte b) {
         super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = new Paint(1);
-        this.d = new Rect();
-        this.c = ag6.M0(2131748470, null);
-        textPaint.setTextSize(pl.M(14.0f));
-        updateColors();
+        this.d2 = b;
+        this.e2 = hm6Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        View view = this.e;
-        Rect rect = this.d;
-        float width = view != null ? ((((getWidth() - rect.width()) - pl.M(8.0f)) - this.e.getPaddingLeft()) - this.e.getPaddingRight()) / 2.0f : pl.M(64.0f);
-        Paint paint = this.b;
-        canvas.drawLine((((getWidth() - rect.width()) / 2.0f) - pl.M(8.0f)) - width, getHeight() / 2.0f, ((getWidth() - rect.width()) / 2.0f) - pl.M(8.0f), getHeight() / 2.0f, paint);
-        canvas.drawLine(((rect.width() + getWidth()) / 2.0f) + pl.M(8.0f), getHeight() / 2.0f, ((rect.width() + getWidth()) / 2.0f) + pl.M(8.0f) + width, getHeight() / 2.0f, paint);
-        canvas.drawText(this.c, (getWidth() - rect.width()) / 2.0f, (rect.height() + getHeight()) / 2.0f, this.a);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        View view = this.e;
-        if (view != null) {
-            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(view.getMeasuredWidth()), TLObject.FLAG_30);
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        byte b = this.d2;
+        float f = 1.0f;
+        hm6 hm6Var = this.e2;
+        switch (b) {
+            case 0:
+                super.onFocusChanged(z, i, rect);
+                x08 x08Var = hm6Var.f;
+                if (!z && !hm6Var.b.isFocused()) {
+                    f = 0.0f;
+                }
+                x08Var.b(f, f, true);
+                if (z) {
+                    hm6Var.h0.c.setEditText(this);
+                    break;
+                }
+                break;
+            default:
+                super.onFocusChanged(z, i, rect);
+                im6 im6Var = hm6Var.h0;
+                x08 x08Var2 = hm6Var.f;
+                if (!z && !hm6Var.a.isFocused()) {
+                    f = 0.0f;
+                }
+                x08Var2.b(f, f, true);
+                if (!z) {
+                    if (hm6Var.F == 2) {
+                        hm6Var.setCountryButtonText(null);
+                        break;
+                    }
+                } else {
+                    im6Var.c.setEditText(this);
+                    im6Var.c.setDispatchBackWhenEmpty(true);
+                    if (hm6Var.F == 2) {
+                        hm6Var.setCountryButtonText(fg6.M0(2131742359, null));
+                        break;
+                    }
+                }
+                break;
         }
-        super.onMeasure(i, i2);
-        String str = this.c;
-        this.a.getTextBounds(str, 0, str.length(), this.d);
     }
 
-    public void setMeasureAfter(View view) {
-        this.e = view;
+    @Override // android.widget.TextView, android.view.View, android.view.KeyEvent.Callback
+    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
+        switch (this.d2) {
+            case 1:
+                hm6 hm6Var = this.e2;
+                em6 em6Var = hm6Var.a;
+                if (i == 67 && hm6Var.b.length() == 0) {
+                    em6Var.requestFocus();
+                    em6Var.setSelection(em6Var.length());
+                    em6Var.dispatchKeyEvent(keyEvent);
+                }
+                return super.onKeyDown(i, keyEvent);
+            default:
+                return super.onKeyDown(i, keyEvent);
+        }
     }
 
-    @Override // evb
-    public final void updateColors() {
-        this.a.setColor(lvb.w0(null, lvb.y6, false));
-        this.b.setColor(lvb.w0(null, lvb.zj, false));
-        invalidate();
-    }
-
-    @Override // evb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.d2) {
+            case 1:
+                if (motionEvent.getAction() == 0) {
+                    im6 im6Var = this.e2.h0;
+                    short s = im6.A0;
+                    if (!im6Var.M1(this)) {
+                        clearFocus();
+                        requestFocus();
+                    }
+                }
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

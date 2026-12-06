@@ -1,87 +1,110 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.ShapeDrawable;
+import android.text.Editable;
 import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.text.TextWatcher;
+import android.view.ViewGroup;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class o5d extends FrameLayout implements evb {
-    public final ImageView a;
-    public final TextView b;
-    public final dy0 c;
-    public em d;
-    public String e;
-    public boolean f;
-    public ShapeDrawable h;
+public final class o5d implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ViewGroup b;
 
-    public o5d(Context context) {
-        super(context);
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        addView(imageView, j0f.d(32, 32.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        jwb.X(textView, lvb.G6, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setMaxLines(1);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        addView(textView, j0f.d(-1, -2.0f, 55, 68.0f, 7.0f, 54.0f, 0.0f));
-        dy0 dy0Var = new dy0((byte) 12, context, this);
-        this.c = dy0Var;
-        jwb.X(dy0Var, lvb.y6, null);
-        dy0Var.setTextSize(1, 13.0f);
-        dy0Var.setMaxLines(1);
-        dy0Var.setEllipsize(truncateAt);
-        dy0Var.setPivotX(0.0f);
-        addView(dy0Var, j0f.d(-1, -2.0f, 55, 68.0f, 30.0f, 54.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        imageView2.setImageResource(R.drawable.ic_ab_other);
-        jwb.s(imageView2, lvb.A6, null, PorterDuff.Mode.SRC_IN);
-        addView(imageView2, j0f.d(32, 32.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+    public /* synthetic */ o5d(ViewGroup viewGroup, byte b) {
+        this.a = b;
+        this.b = viewGroup;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.f) {
-            canvas.drawRect(pl.M(64.0f), getHeight() - 1, getWidth(), getHeight(), lvb.j0);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(56.0f), TLObject.FLAG_30));
-    }
-
-    @Override // evb
-    public final void updateColors() {
-        try {
-            ShapeDrawable shapeDrawable = this.h;
-            if (shapeDrawable != null) {
-                lvb.A1(lvb.p1(0.1f, lvb.w0(null, lvb.G6, false)), shapeDrawable);
-                ImageView imageView = this.a;
-                if (imageView != null) {
-                    imageView.invalidate();
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        switch (this.a) {
+            case 0:
+                ou ouVar = (ou) this.b;
+                ul.R3(ouVar.K, editable.length() > 0 && ouVar.U, true);
+                String obj = editable.toString();
+                o oVar = ouVar.C0;
+                String lowerCase = obj.toLowerCase();
+                wj7 wj7Var = oVar.X0;
+                if (wj7Var != null) {
+                    ul.r(wj7Var);
+                    oVar.X0 = null;
                 }
-            }
-        } catch (Exception e) {
-            ef4.g(e, true);
+                byte b = 7;
+                if (!TextUtils.isEmpty(lowerCase)) {
+                    int i = oVar.Y0 + 1;
+                    oVar.Y0 = i;
+                    if (!oVar.v0[0].e()) {
+                        wj7 wj7Var2 = new wj7((Object) oVar, (Object) lowerCase, i, (byte) 3);
+                        oVar.X0 = wj7Var2;
+                        ul.f3(wj7Var2, 400L);
+                        break;
+                    } else {
+                        oVar.b0(true);
+                        if (oVar.v0[0].getWebView() != null) {
+                            qw0 webView = oVar.v0[0].getWebView();
+                            webView.J = new qt(oVar, b);
+                            webView.findAllAsync(lowerCase);
+                            oVar.f0();
+                            break;
+                        }
+                    }
+                } else {
+                    oVar.F.clear();
+                    oVar.G = lowerCase;
+                    oVar.v0[0].c.E.clear();
+                    oVar.b0(false);
+                    boolean e = oVar.v0[0].e();
+                    m[] mVarArr = oVar.v0;
+                    if (!e) {
+                        mVarArr[0].b.m1();
+                        oVar.U(0);
+                    } else if (mVarArr[0].getWebView() != null) {
+                        qw0 webView2 = oVar.v0[0].getWebView();
+                        webView2.J = new qt(oVar, b);
+                        webView2.findAllAsync("");
+                        oVar.f0();
+                    }
+                    oVar.Y0 = -1;
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // evb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                ll6 ll6Var = (ll6) this.b;
+                yk6 yk6Var = ll6Var.u0;
+                if (ll6Var.t0) {
+                    ll6Var.removeCallbacks(yk6Var);
+                    yk6Var.run();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

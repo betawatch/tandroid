@@ -1,61 +1,204 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.style.ImageSpan;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ka7 {
-    public SpannableStringBuilder a;
-    public int b;
-    public Drawable c;
-    public float d;
-    public final int e;
-    public final int f;
-    public int g = -1;
-    public int h = -1;
-    public float i = 4.66f;
+public final class ka7 extends View implements kvb {
+    public final ArrayList a;
+    public float b;
+    public final nvb c;
+    public final Paint d;
+    public int e;
+    public int f;
+    public Drawable h;
+    public float n;
+    public float r;
+    public final RectF s;
+    public mkc w;
 
-    public ka7(int i, int i2) {
-        this.e = i;
-        this.f = i2;
+    public ka7(Context context, nvb nvbVar) {
+        super(context);
+        this.a = new ArrayList();
+        this.d = new Paint(1);
+        this.n = ul.M(14.0f);
+        this.r = ul.M(0.0f);
+        this.s = new RectF();
+        this.c = nvbVar;
+        b();
     }
 
-    public final CharSequence a(Context context, hvb hvbVar) {
-        SpannableStringBuilder spannableStringBuilder = this.a;
-        int i = this.f;
-        if (spannableStringBuilder != null && this.c != null && pl.p == this.d) {
-            if (this.b != lvb.v0(i, hvbVar)) {
-                Drawable drawable = this.c;
-                int v0 = lvb.v0(i, hvbVar);
-                this.b = v0;
-                drawable.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+    public final void a(int i, String str) {
+        this.a.add(new ja7(i, str));
+    }
+
+    @Override // kvb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(svb.Ee));
+    }
+
+    public final void b() {
+        int[] iArr;
+        boolean o = svb.I.o();
+        Paint paint = this.d;
+        if (o) {
+            this.e = -1862270977;
+            this.f = -1325400065;
+            paint.setColor(285212671);
+            return;
+        }
+        int i = svb.Ee;
+        nvb nvbVar = this.c;
+        int w0 = svb.w0(i, nvbVar);
+        if ((nvbVar instanceof ew1) && (((ew1) nvbVar).m() instanceof em7) && (iArr = ((em7) ((ew1) nvbVar).m()).a) != null) {
+            w0 = ul.x0(ul.x0(iArr[0], iArr[1]), ul.x0(iArr[2], iArr[3]));
+        }
+        this.e = svb.b(-1606201797, w0);
+        this.f = svb.b(-448573893, w0);
+        paint.setColor(svb.b(814980216, w0));
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        ArrayList arrayList = this.a;
+        if (arrayList.size() > 1) {
+            float f = this.b;
+            double d = f;
+            int floor = (int) Math.floor(d);
+            boolean z = floor >= 0 && floor < arrayList.size();
+            int ceil = (int) Math.ceil(d);
+            boolean z2 = ceil >= 0 && ceil < arrayList.size();
+            RectF rectF = this.s;
+            if (z) {
+                if (z2) {
+                    ul.X1(f - floor, ((ja7) arrayList.get(floor)).c, ((ja7) arrayList.get(ceil)).c, rectF);
+                } else {
+                    rectF.set(((ja7) arrayList.get(floor)).c);
+                }
+            } else if (z2) {
+                rectF.set(((ja7) arrayList.get(ceil)).c);
             }
-            return this.a;
+            Drawable drawable = this.h;
+            if (drawable != null) {
+                drawable.draw(canvas);
+            }
+            if (z || z2) {
+                canvas.drawRoundRect(rectF, ul.M(13.0f), ul.M(13.0f), this.d);
+            }
+            for (int i = 0; i < arrayList.size(); i++) {
+                ja7 ja7Var = (ja7) arrayList.get(i);
+                ja7Var.b.c(ja7Var.c.left + this.n, getMeasuredHeight() / 2.0f, 1.0f, qo2.f(1.0f - Math.abs(f - i), this.e, this.f), canvas);
+            }
         }
-        if (context == null) {
-            return null;
+    }
+
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        byte b;
+        mkc mkcVar;
+        ArrayList arrayList = this.a;
+        if (arrayList.size() > 1) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            int i = 0;
+            while (true) {
+                if (i >= arrayList.size()) {
+                    b = -1;
+                    break;
+                }
+                if (((ja7) arrayList.get(i)).d.contains(x, y)) {
+                    b = ((ja7) arrayList.get(i)).a;
+                    break;
+                }
+                i++;
+            }
+            if (motionEvent.getAction() == 0) {
+                if (b != -1) {
+                    return true;
+                }
+            } else if (motionEvent.getAction() == 1 && b != -1 && (mkcVar = this.w) != null) {
+                mkcVar.a(Integer.valueOf(b));
+            }
         }
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("v ");
-        this.d = pl.p;
-        Drawable mutate = context.getResources().getDrawable(this.e).mutate();
-        this.c = mutate;
-        int v02 = lvb.v0(i, hvbVar);
-        this.b = v02;
-        mutate.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
-        int i2 = this.g;
-        int intrinsicWidth = i2 <= 0 ? this.c.getIntrinsicWidth() : pl.M(i2);
-        int i3 = this.h;
-        int intrinsicHeight = i3 <= 0 ? this.c.getIntrinsicHeight() : pl.M(i3);
-        int M = pl.M(this.i);
-        this.c.setBounds(0, M, intrinsicWidth, intrinsicHeight + M);
-        spannableStringBuilder2.setSpan(new ImageSpan(this.c, 2), 0, 1, 33);
-        spannableStringBuilder2.setSpan(new kh3(pl.M(2.0f)), 1, 2, 33);
-        this.a = spannableStringBuilder2;
-        return spannableStringBuilder2;
+        return false;
+    }
+
+    public int getColor() {
+        return this.e;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        ArrayList arrayList;
+        super.onMeasure(i, i2);
+        this.n = ul.M(14.0f);
+        float f = 0.0f;
+        this.r = ul.M(0.0f);
+        int i3 = 0;
+        while (true) {
+            arrayList = this.a;
+            if (i3 >= arrayList.size()) {
+                break;
+            }
+            if (i3 > 0) {
+                f += this.r;
+            }
+            f += ((ja7) arrayList.get(i3)).b.j() + this.n + this.n;
+            i3++;
+        }
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        float M = (measuredHeight - ul.M(26.0f)) / 2.0f;
+        float M2 = (ul.M(26.0f) + measuredHeight) / 2.0f;
+        float f2 = measuredWidth;
+        float f3 = (f2 - f) / 2.0f;
+        float f4 = f3;
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            float j = ((ja7) arrayList.get(i4)).b.j() + this.n + this.n;
+            ((ja7) arrayList.get(i4)).c.set(f4, M, f4 + j, M2);
+            ((ja7) arrayList.get(i4)).d.set(((ja7) arrayList.get(i4)).c);
+            ((ja7) arrayList.get(i4)).d.inset((-this.r) / 2.0f, -M);
+            f4 += j + this.r;
+        }
+        Drawable drawable = this.h;
+        if (drawable != null) {
+            Rect rect = ul.Q;
+            drawable.getPadding(rect);
+            int i5 = measuredHeight / 2;
+            this.h.setBounds((((int) f3) - ul.M(3.0f)) - rect.left, (i5 - ul.M(16.0f)) - rect.top, ul.M(3.0f) + ((int) ((f2 + f) / 2.0f)) + rect.right, ul.M(16.0f) + i5 + rect.bottom);
+        }
+    }
+
+    @Override // android.view.View
+    public void setBackground(Drawable drawable) {
+        this.h = drawable;
+    }
+
+    public void setOnTabClick(mkc mkcVar) {
+        this.w = mkcVar;
+    }
+
+    public void setSelectedTab(float f) {
+        this.b = f;
+        invalidate();
+    }
+
+    @Override // kvb
+    public final void updateColors() {
+        try {
+            b();
+            invalidate();
+        } catch (Exception e) {
+            if4.g(e, true);
+        }
     }
 }

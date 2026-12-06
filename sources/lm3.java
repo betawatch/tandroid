@@ -1,118 +1,72 @@
 // default package
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public abstract class lm3 extends ahc {
-    public final int Q;
-    public final int R;
-    public final ArrayList S;
-    public final ArrayList T;
-    public final ArrayList U;
-    public final ArrayList V;
-    public boolean W;
-    public boolean X;
-    public final ArrayList Y;
-    public boolean Z;
-    public boolean a0;
-    public boolean b0;
-    public int c0;
-    public int d0;
-    public String e0;
-    public final bf3 f0;
+public final /* synthetic */ class lm3 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
 
-    public lm3(td9 td9Var, Activity activity, int i, int i2) {
-        super(td9Var, activity, i, 0, false, null, null);
-        this.S = new ArrayList();
-        this.T = new ArrayList();
-        this.U = new ArrayList();
-        this.V = new ArrayList();
-        this.Y = new ArrayList();
-        b4a b4aVar = (b4a) this;
-        this.f0 = new bf3(b4aVar, (byte) 12);
-        this.w = new ba2(b4aVar, (byte) 20);
-        this.Q = i;
-        this.R = i2;
-        O(false);
+    public /* synthetic */ lm3(int i, String str, VoIPService voIPService, boolean z) {
+        this.a = (byte) 4;
+        this.e = voIPService;
+        this.b = i;
+        this.d = z;
+        this.c = str;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0079  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0083  */
-    /* JADX WARN: Removed duplicated region for block: B:19:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x007c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void W(boolean z) {
-        this.Z = true;
-        int i = this.d0 + 1;
-        this.d0 = i;
-        TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal = new TLRPC.TL_messages_searchGlobal();
-        tL_messages_searchGlobal.broadcasts_only = true;
-        int i2 = this.R;
-        if (i2 != 0) {
-            tL_messages_searchGlobal.flags |= 1;
-            tL_messages_searchGlobal.folder_id = i2;
-        }
-        tL_messages_searchGlobal.q = this.e0;
-        tL_messages_searchGlobal.limit = 25;
-        tL_messages_searchGlobal.filter = new TLRPC.TL_inputMessagesFilterEmpty();
-        int i3 = this.Q;
-        if (z) {
-            ArrayList arrayList = this.S;
-            if (!arrayList.isEmpty()) {
-                e97 e97Var = (e97) a10.g(1, arrayList);
-                tL_messages_searchGlobal.offset_rate = this.c0;
-                tL_messages_searchGlobal.offset_id = e97Var.f1();
-                if (e97Var.k.peer_id == null) {
-                    tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
-                } else {
-                    tL_messages_searchGlobal.offset_peer = kh7.s1(i3).m1(e97Var.k.peer_id);
-                }
-                pl.f3(new qt1(this, i, tL_messages_searchGlobal, z, (byte) 4), !z ? 800L : 0L);
-                if (z) {
-                    this.a0 = true;
-                    TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
-                    tL_contacts_search.limit = 20;
-                    tL_contacts_search.broadcasts = true;
-                    tL_contacts_search.q = this.e0;
-                    ConnectionsManager.getInstance(i3).sendRequestTyped(tL_contacts_search, new qc((byte) 0), new gg2(this, tL_contacts_search, (byte) 12));
-                    return;
-                }
-                return;
-            }
-        }
-        tL_messages_searchGlobal.offset_rate = 0;
-        tL_messages_searchGlobal.offset_id = 0;
-        tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
-        pl.f3(new qt1(this, i, tL_messages_searchGlobal, z, (byte) 4), !z ? 800L : 0L);
-        if (z) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.e;
+        switch (b) {
+            case 0:
+                ul.e3(new jm3((pm3) obj2, this.b, (TLRPC.TL_messages_searchGlobal) obj, this.d, tLObject, (byte) 0));
+                break;
+            case 1:
+                ul.e3(new jm3((rm3) obj2, this.b, (TLRPC.TL_messages_searchGlobal) obj, this.d, tLObject, (byte) 1));
+                break;
+            case 2:
+                ul.e3(new jm3((vea) obj2, tLObject, (hea) obj, this.d, this.b));
+                break;
+            case 3:
+                ul.e3(new jm3((o4b) obj2, (int[]) obj, tLObject, this.b, this.d));
+                break;
+            default:
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$57(this.b, this.d, (String) obj, tLObject, tL_error);
+                break;
         }
     }
 
-    public final void X() {
-        ArrayList arrayList = new ArrayList();
-        int i = this.Q;
-        ArrayList arrayList2 = kh7.s1(i).y;
-        int size = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            TLRPC.Chat M0 = kh7.s1(i).M0(Long.valueOf(-((TLRPC.Dialog) obj).id));
-            if (M0 != null && ne2.V(M0) && ne2.t0(M0) && !ne2.r0(M0)) {
-                arrayList.add(M0);
-                if (arrayList.size() >= 100) {
-                    break;
-                }
-            }
-        }
-        ArrayList arrayList3 = this.Y;
-        arrayList3.clear();
-        arrayList3.addAll(arrayList);
+    public /* synthetic */ lm3(vea veaVar, hea heaVar, boolean z, int i) {
+        this.a = (byte) 2;
+        this.e = veaVar;
+        this.c = heaVar;
+        this.d = z;
+        this.b = i;
+    }
+
+    public /* synthetic */ lm3(o4b o4bVar, int[] iArr, int i, boolean z) {
+        this.a = (byte) 3;
+        this.e = o4bVar;
+        this.c = iArr;
+        this.b = i;
+        this.d = z;
+    }
+
+    public /* synthetic */ lm3(hhc hhcVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, byte b) {
+        this.a = b;
+        this.e = hhcVar;
+        this.b = i;
+        this.c = tL_messages_searchGlobal;
+        this.d = z;
     }
 }

@@ -1,99 +1,40 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RectShape;
-import android.graphics.drawable.shapes.RoundRectShape;
-import android.util.StateSet;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public abstract class dvb {
-    public static final int a = lvb.d6;
-    public static float[] b;
+public final class dvb extends Drawable {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
 
-    public static float[] a(float... fArr) {
-        return fArr.length == 0 ? new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f} : fArr.length == 1 ? new float[]{pl.M(fArr[0]), pl.M(fArr[0]), pl.M(fArr[0]), pl.M(fArr[0]), pl.M(fArr[0]), pl.M(fArr[0]), pl.M(fArr[0]), pl.M(fArr[0])} : fArr.length == 2 ? new float[]{pl.M(fArr[0]), pl.M(fArr[0]), pl.M(fArr[0]), pl.M(fArr[0]), pl.M(fArr[1]), pl.M(fArr[1]), pl.M(fArr[1]), pl.M(fArr[1])} : fArr.length == 3 ? new float[]{pl.M(fArr[0]), pl.M(fArr[0]), pl.M(fArr[1]), pl.M(fArr[1]), pl.M(fArr[2]), pl.M(fArr[2]), pl.M(fArr[2]), pl.M(fArr[2])} : fArr.length < 8 ? new float[]{pl.M(fArr[0]), pl.M(fArr[0]), pl.M(fArr[1]), pl.M(fArr[1]), pl.M(fArr[2]), pl.M(fArr[2]), pl.M(fArr[3]), pl.M(fArr[3])} : new float[]{pl.M(fArr[0]), pl.M(fArr[1]), pl.M(fArr[2]), pl.M(fArr[3]), pl.M(fArr[4]), pl.M(fArr[5]), pl.M(fArr[6]), pl.M(fArr[7])};
+    public dvb(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    public static int b(int i) {
-        float[] fArr = b;
-        if (fArr == null) {
-            fArr = new float[3];
-            b = fArr;
-        }
-        Color.colorToHSV(i, fArr);
-        float[] fArr2 = b;
-        float f = fArr2[1];
-        if (f > 0.01f) {
-            fArr2[1] = Math.min(1.0f, Math.max(0.0f, f + (lvb.I.o() ? 0.25f : -0.25f)));
-            float[] fArr3 = b;
-            fArr3[2] = Math.min(1.0f, Math.max(0.0f, fArr3[2] + (lvb.I.o() ? 0.05f : -0.05f)));
-        } else {
-            fArr2[2] = Math.min(1.0f, Math.max(0.0f, fArr2[2] + (lvb.I.o() ? 0.1f : -0.1f)));
-        }
-        return Color.HSVToColor(rt7.K1, b);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        int max = Math.max(bounds.width(), bounds.height()) / 2;
+        int i = this.a;
+        int i2 = this.b;
+        canvas.drawCircle((bounds.centerX() - i) + i2, bounds.centerY(), max + i + i2, svb.z);
     }
 
-    public static fg0 c(cw9 cw9Var, int i) {
-        ColorStateList colorStateList = new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i});
-        cw9 cw9Var2 = new cw9((byte) 1);
-        if (cw9.c == null) {
-            Paint paint = new Paint(1);
-            cw9.c = paint;
-            paint.setColor(-1);
-        }
-        cw9Var2.b = cw9.c;
-        return new fg0(colorStateList, cw9Var, cw9Var2);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static fg0 d(int i, int i2, float... fArr) {
-        ColorDrawable colorDrawable;
-        ShapeDrawable shapeDrawable;
-        if (i != 0) {
-            int i3 = 0;
-            while (true) {
-                if (i3 >= Math.min(8, fArr.length)) {
-                    colorDrawable = new ColorDrawable(i);
-                    break;
-                }
-                if (fArr[i3] > 0.0f) {
-                    ShapeDrawable shapeDrawable2 = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
-                    shapeDrawable2.getPaint().setColor(i);
-                    colorDrawable = shapeDrawable2;
-                    break;
-                }
-                i3++;
-            }
-        } else {
-            colorDrawable = null;
-        }
-        int i4 = 0;
-        while (true) {
-            if (i4 >= Math.min(8, fArr.length)) {
-                shapeDrawable = new ShapeDrawable(new RectShape());
-                shapeDrawable.getPaint().setColor(-1);
-                break;
-            }
-            if (fArr[i4] > 0.0f) {
-                shapeDrawable = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
-                shapeDrawable.getPaint().setColor(-1);
-                break;
-            }
-            i4++;
-        }
-        return new fg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i2}), colorDrawable, shapeDrawable);
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 
-    public static fg0 e(int i, float... fArr) {
-        return d(i, b(i), fArr);
-    }
-
-    public static fg0 f(int i, float... fArr) {
-        return e(lvb.w0(null, i, false), fArr);
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

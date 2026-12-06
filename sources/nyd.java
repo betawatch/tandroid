@@ -1,53 +1,19 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class nyd extends wud {
-    public static final nyd w = new nyd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+public final class nyd implements nx7 {
+    public static final nyd a = new nyd();
 
-    public nyd(int i, Object[] objArr) {
-        super((byte) 4);
-        this.r = objArr;
-        this.s = i;
+    static {
+        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)), 4)), 5)));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        pdf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // wud, hcd
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // hcd
-    public final int q() {
-        return this.s;
-    }
-
-    @Override // hcd
-    public final int s() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // hcd
-    public final Object[] v() {
-        return this.r;
+    @Override // t54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

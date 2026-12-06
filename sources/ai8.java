@@ -1,22 +1,19 @@
 // default package
 
-import android.view.ContextThemeWrapper;
-import org.telegram.ui.PhotoViewer;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ai8 extends iab {
-    public final /* synthetic */ PhotoViewer c;
+public final class ai8 extends cub {
+    public final /* synthetic */ byte q0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ai8(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper) {
-        super(contextThemeWrapper);
-        this.c = photoViewer;
+    public /* synthetic */ ai8(yeb yebVar, b83 b83Var, byte b) {
+        super(yebVar, b83Var);
+        this.q0 = b;
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        this.c.h0.invalidate();
+    @Override // fub
+    public final int n() {
+        byte b = this.q0;
+        return 0;
     }
 }

@@ -1,36 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class s83 {
-    public final r83 a;
-    public final r83 b;
-    public final double c;
+import org.webrtc.DataChannel;
+import org.webrtc.NativeLifecycleLock;
 
-    public s83(r83 r83Var, r83 r83Var2, double d) {
-        this.a = r83Var;
-        this.b = r83Var2;
-        this.c = d;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class s83 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ DataChannel b;
+
+    public /* synthetic */ s83(DataChannel dataChannel, byte b) {
+        this.a = b;
+        this.b = dataChannel;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
+    public final Object call() {
+        DataChannel.State lambda$state$4;
+        String lambda$label$2;
+        Integer lambda$id$3;
+        Long lambda$bufferedAmount$5;
+        byte b = this.a;
+        DataChannel dataChannel = this.b;
+        switch (b) {
+            case 1:
+                lambda$state$4 = dataChannel.lambda$state$4();
+                return lambda$state$4;
+            case 2:
+            default:
+                lambda$bufferedAmount$5 = dataChannel.lambda$bufferedAmount$5();
+                return lambda$bufferedAmount$5;
+            case 3:
+                lambda$label$2 = dataChannel.lambda$label$2();
+                return lambda$label$2;
+            case 4:
+                lambda$id$3 = dataChannel.lambda$id$3();
+                return lambda$id$3;
         }
-        if (!(obj instanceof s83)) {
-            return false;
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
+        byte b = this.a;
+        DataChannel dataChannel = this.b;
+        switch (b) {
+            case 0:
+                dataChannel.lambda$close$6();
+                break;
+            default:
+                dataChannel.lambda$unregisterObserver$1();
+                break;
         }
-        s83 s83Var = (s83) obj;
-        return this.a == s83Var.a && this.b == s83Var.b && Double.compare(this.c, s83Var.c) == 0;
-    }
-
-    public final int hashCode() {
-        int hashCode = (this.b.hashCode() + (this.a.hashCode() * 31)) * 31;
-        long doubleToLongBits = Double.doubleToLongBits(this.c);
-        return hashCode + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
-    }
-
-    public final String toString() {
-        return "DataCollectionStatus(performance=" + this.a + ", crashlytics=" + this.b + ", sessionSamplingRate=" + this.c + ')';
     }
 }

@@ -1,32 +1,33 @@
 // default package
 
-import android.os.Build;
-import java.util.HashSet;
+import android.window.BackEvent;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class ro {
-    public static final HashSet c = new HashSet();
-    public final String a;
-    public final String b;
+public final class ro {
+    public static final ro a = new ro();
 
-    public ro(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        c.add(this);
+    public final BackEvent a(float f, float f2, float f3, int i) {
+        return new BackEvent(f, f2, f3, i);
     }
 
-    public boolean a() {
-        return Build.VERSION.SDK_INT >= 33;
+    public final float b(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getProgress();
     }
 
-    public boolean b() {
-        HashSet hashSet = po.a;
-        String str = this.b;
-        if (hashSet.contains(str)) {
-            return true;
-        }
-        String str2 = Build.TYPE;
-        return ("eng".equals(str2) || "userdebug".equals(str2)) && hashSet.contains(str.concat(":dev"));
+    public final int c(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getSwipeEdge();
+    }
+
+    public final float d(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getTouchX();
+    }
+
+    public final float e(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getTouchY();
     }
 }

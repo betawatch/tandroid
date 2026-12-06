@@ -1,48 +1,50 @@
 // default package
 
-import java.io.InputStream;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class f99 extends h61 {
-    public final long d;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class f99 extends Drawable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ g99 c;
 
-    public f99(InputStream inputStream, long j, long j2) {
-        super(inputStream, j);
-        this.d = j + j2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public f99(g99 g99Var, int i, int i2) {
+        this.c = g99Var;
+        this.a = i;
+        this.b = i2;
     }
 
-    public final long e() {
-        return this.d - this.b;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect rect = ul.Q;
+        int centerX = getBounds().centerX();
+        float f = this.a;
+        int M = centerX - (ul.M(f) / 2);
+        int centerY = getBounds().centerY();
+        float f2 = this.b;
+        rect.set(M, centerY - (ul.M(f2) / 2), (ul.M(f) / 2) + getBounds().centerX(), (ul.M(f2) / 2) + getBounds().centerY());
+        g99 g99Var = this.c;
+        g99Var.c.j0(rect);
+        g99Var.c.h(canvas, null);
     }
 
-    @Override // h61, java.io.FilterInputStream, java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        long j = this.b;
-        long j2 = i2 + j;
-        long j3 = this.d;
-        if (j2 <= j3 || (i2 = (int) (j3 - j)) != 0) {
-            return super.read(bArr, i, i2);
-        }
-        return -1;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    @Override // h61, java.io.FilterInputStream, java.io.InputStream
-    public final long skip(long j) {
-        long j2 = this.b;
-        long j3 = j2 + j;
-        long j4 = this.d;
-        if (j3 > j4) {
-            j = (int) (j4 - j2);
-        }
-        return super.skip(j);
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.c.c.setAlpha(i / 255.0f);
     }
 
-    @Override // h61, java.io.FilterInputStream, java.io.InputStream
-    public final int read() {
-        if (this.b == this.d) {
-            return -1;
-        }
-        return super.read();
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.c.p1 = colorFilter;
     }
 }

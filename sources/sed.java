@@ -1,34 +1,21 @@
 // default package
 
-import java.util.Arrays;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class sed {
-    public final uo a;
-    public final ab4 b;
+public interface sed {
+    void E0(int i);
 
-    public /* synthetic */ sed(uo uoVar, ab4 ab4Var) {
-        this.a = uoVar;
-        this.b = ab4Var;
-    }
+    void G1();
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof sed)) {
-            return false;
-        }
-        sed sedVar = (sed) obj;
-        return k3f.a(this.a, sedVar.a) && k3f.a(this.b, sedVar.b);
-    }
+    void a();
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
+    mh0 c(mh0 mh0Var);
 
-    public final String toString() {
-        cq4 cq4Var = new cq4(this);
-        cq4Var.a(this.a, "key");
-        cq4Var.a(this.b, "feature");
-        return cq4Var.toString();
-    }
+    boolean f1();
+
+    void h(Bundle bundle);
+
+    void q1(wu2 wu2Var, so soVar, boolean z);
 }

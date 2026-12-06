@@ -1,47 +1,39 @@
 // default package
 
-import j$.util.Objects;
+import android.os.SystemClock;
+import java.util.List;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class al5 {
-    public final String a;
-    public final byte b;
-    public final double c;
-    public final String d;
+public final class al5 extends zh0 {
+    public int h;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public al5(int i, String str, String str2) {
-        boolean z = true;
-        if (i == 1 && !str2.startsWith("0x") && !str2.startsWith("0X")) {
-            z = false;
+    @Override // j94
+    public final void b(long j, long j2, long j3, List list, xq6[] xq6VarArr) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (a(this.h, elapsedRealtime)) {
+            for (int i = this.b - 1; i >= 0; i--) {
+                if (!a(i, elapsedRealtime)) {
+                    this.h = i;
+                    return;
+                }
+            }
+            fpb.b();
         }
-        q4f.p(z);
-        this.a = str;
-        this.b = i;
-        this.d = str2;
-        this.c = 0.0d;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof al5)) {
-            return false;
-        }
-        al5 al5Var = (al5) obj;
-        return this.b == al5Var.b && Double.compare(this.c, al5Var.c) == 0 && this.a.equals(al5Var.a) && Objects.equals(this.d, al5Var.d);
+    @Override // j94
+    public final int d() {
+        return this.h;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.b), Double.valueOf(this.c), this.d);
+    @Override // j94
+    public final int o() {
+        return 0;
     }
 
-    public al5(String str, double d) {
-        this.a = str;
-        this.b = (byte) 2;
-        this.c = d;
-        this.d = null;
+    @Override // j94
+    public final Object r() {
+        return null;
     }
 }

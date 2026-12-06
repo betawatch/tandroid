@@ -1,43 +1,57 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class i39 implements q54 {
-    public final HashMap a;
-    public final HashMap b;
+public abstract class i39 extends ya1 implements r16 {
+    public final boolean a;
 
-    public i39() {
-        this.a = new HashMap();
-        this.b = new HashMap();
+    public i39(Object obj, Class cls, String str, String str2, int i) {
+        super(obj, cls, str, str2, (i & 1) == 1);
+        this.a = false;
     }
 
-    @Override // q54
-    public final /* bridge */ /* synthetic */ q54 a(Class cls, gx7 gx7Var) {
-        this.a.put(cls, gx7Var);
-        this.b.remove(cls);
-        return this;
-    }
-
-    public final void b(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
-        HashMap hashMap = this.b;
-        HashMap hashMap2 = this.a;
-        h39 h39Var = new h39(byteArrayOutputStream, hashMap2, hashMap);
-        if (obj == null) {
-            return;
+    @Override // ya1
+    /* renamed from: b, reason: merged with bridge method [inline-methods] */
+    public final r16 getReflected() {
+        if (this.a) {
+            lec.f("Kotlin reflection is not yet supported for synthetic Java properties. Please follow/upvote https://youtrack.jetbrains.com/issue/KT-55980");
+            return null;
         }
-        gx7 gx7Var = (gx7) hashMap2.get(obj.getClass());
-        if (gx7Var != null) {
-            gx7Var.a(obj, h39Var);
-            return;
+        o16 compute = compute();
+        if (compute != this) {
+            return (r16) compute;
         }
-        throw new s54("No encoder for " + obj.getClass());
+        throw new a03("Kotlin reflection implementation is not found at runtime. Make sure you have kotlin-reflect.jar in the classpath");
     }
 
-    public i39(HashMap hashMap, HashMap hashMap2) {
-        this.a = hashMap;
-        this.b = hashMap2;
+    @Override // ya1
+    public final o16 compute() {
+        return this.a ? this : super.compute();
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof i39) {
+            i39 i39Var = (i39) obj;
+            return getOwner().equals(i39Var.getOwner()) && getName().equals(i39Var.getName()) && getSignature().equals(i39Var.getSignature()) && dw5.a(getBoundReceiver(), i39Var.getBoundReceiver());
+        }
+        if (obj instanceof r16) {
+            return obj.equals(compute());
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return getSignature().hashCode() + ((getName().hashCode() + (getOwner().hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        o16 compute = compute();
+        if (compute != this) {
+            return compute.toString();
+        }
+        return "property " + getName() + " (Kotlin reflection is not available)";
     }
 }

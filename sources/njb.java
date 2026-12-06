@@ -1,43 +1,171 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class njb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ djb b;
+public final class njb implements GestureDetector.OnGestureListener {
+    public final /* synthetic */ dkb a;
 
-    public /* synthetic */ njb(djb djbVar, byte b) {
-        this.a = b;
-        this.b = djbVar;
+    public njb(dkb dkbVar) {
+        this.a = dkbVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        djb djbVar = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                ujb ujbVar = djbVar.b;
-                il9 il9Var = ujbVar.u1;
-                if (il9Var != null) {
-                    il9Var.b();
-                    ujbVar.w.removeView(ujbVar.u1);
-                }
-                ujbVar.u1 = null;
-                ujbVar.U();
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                il9 il9Var2 = djbVar.b.u1;
-                if (il9Var2 != null) {
-                    il9Var2.a(true);
-                    break;
-                }
-                break;
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        dkb dkbVar = this.a;
+        dkbVar.g1 = false;
+        return !dkbVar.v(dkbVar.s, motionEvent.getX(), motionEvent.getY(), false);
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        dkb dkbVar = this.a;
+        if (dkbVar.a0 != 0.0f && dkbVar.u1 == null && f2 < -1000.0f && !dkbVar.b0) {
+            dkbVar.b0 = true;
+            try {
+                dkbVar.s.performHapticFeedback(3);
+            } catch (Exception unused) {
+            }
+            dkbVar.R();
         }
+        if (dkbVar.f0 != 0.0f) {
+            if (f2 < -1000.0f) {
+                dkbVar.k(true);
+            } else if (f2 > 1000.0f) {
+                dkbVar.k(false);
+            } else {
+                dkbVar.k(dkbVar.x.f > 0.5f);
+            }
+        }
+        dkbVar.g1 = true;
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        float f3;
+        z31 z31Var;
+        dkb dkbVar = this.a;
+        if (!dkbVar.k0) {
+            return false;
+        }
+        if (dkbVar.m0) {
+            dkbVar.a0 += f2;
+            float M = ul.M(200.0f);
+            if (dkbVar.a0 > M && !dkbVar.b0) {
+                dkbVar.b0 = true;
+                dkbVar.R();
+                try {
+                    dkbVar.s.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+            }
+            dkbVar.e0 = Utilities.i(dkbVar.a0 / M, 1.0f, 0.0f);
+            if (dkbVar.o0.getCurrentPeerView() != null) {
+                dkbVar.o0.getCurrentPeerView().invalidate();
+            }
+            if (dkbVar.a0 < 0.0f) {
+                dkbVar.a0 = 0.0f;
+                dkbVar.m0 = false;
+            }
+            return true;
+        }
+        if (dkbVar.d0) {
+            float f4 = dkbVar.f0;
+            if (f4 <= dkbVar.x.c || f2 <= 0.0f) {
+                dkbVar.f0 = f4 + f2;
+            } else {
+                dkbVar.f0 = (0.05f * f2) + f4;
+            }
+            rjb rjbVar = dkbVar.s;
+            z31 z31Var2 = z31.x;
+            if (z31Var2 != null && z31Var2.h == rjbVar) {
+                z31Var2.b();
+            }
+            if (dkbVar.o0.getCurrentPeerView() != null) {
+                dkbVar.o0.getCurrentPeerView().invalidate();
+            }
+            dkbVar.w.invalidate();
+            if (dkbVar.f0 < 0.0f) {
+                dkbVar.f0 = 0.0f;
+                dkbVar.d0 = false;
+            }
+            return true;
+        }
+        if (dkbVar.W > 0.8f) {
+            float f5 = -f2;
+            if ((f5 > 0.0f && dkbVar.X > 0.0f) || (f5 < 0.0f && dkbVar.X < 0.0f)) {
+                f3 = 0.3f;
+                dkbVar.X -= f2 * f3;
+                rjb rjbVar2 = dkbVar.s;
+                z31Var = z31.x;
+                if (z31Var != null && z31Var.h == rjbVar2) {
+                    z31Var.b();
+                }
+                dkbVar.V();
+                return true;
+            }
+        }
+        f3 = 0.6f;
+        dkbVar.X -= f2 * f3;
+        rjb rjbVar22 = dkbVar.s;
+        z31Var = z31.x;
+        if (z31Var != null) {
+            z31Var.b();
+        }
+        dkbVar.V();
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        dd8 currentPeerView;
+        dkb dkbVar = this.a;
+        if (dkbVar.f0 == 0.0f && dkbVar.g0) {
+            if (dkbVar.y || dkbVar.L0 || dkbVar.m1 || dkbVar.i1 || dkbVar.j1) {
+                tjb tjbVar = dkbVar.o0;
+                if (tjbVar != null && (currentPeerView = tjbVar.getCurrentPeerView()) != null) {
+                    currentPeerView.c0();
+                }
+            } else {
+                dd8 w = dkbVar.w();
+                if (w == null || !w.o1.f) {
+                    boolean z = motionEvent.getX() > ((float) dkbVar.w.getMeasuredWidth()) * 0.33f;
+                    dd8 currentPeerView2 = dkbVar.o0.getCurrentPeerView();
+                    if (currentPeerView2 != null && !currentPeerView2.T0(z)) {
+                        if (dkbVar.o0.E(z)) {
+                            tjb tjbVar2 = dkbVar.o0;
+                            tjbVar2.M0 = true;
+                            tjbVar2.onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
+                            jra jraVar = tjbVar2.N0;
+                            ul.r(jraVar);
+                            ul.f3(jraVar, 150L);
+                            return false;
+                        }
+                        if (z) {
+                            dkbVar.o(true);
+                            return false;
+                        }
+                        ckb ckbVar = dkbVar.A0;
+                        if (ckbVar != null) {
+                            ckbVar.loopBack();
+                            return false;
+                        }
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onLongPress(MotionEvent motionEvent) {
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onShowPress(MotionEvent motionEvent) {
     }
 }

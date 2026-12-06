@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class jke implements gx7 {
-    public static final jke a = new jke();
+public enum jke {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4);
 
-    static {
-        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)));
-    }
+    public final byte a;
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    /* JADX WARN: Multi-variable type inference failed */
+    jke(int i) {
+        this.a = i;
     }
 }

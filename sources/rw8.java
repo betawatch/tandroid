@@ -1,54 +1,40 @@
 // default package
 
 import android.graphics.RectF;
-import android.view.View;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class rw8 extends g96 {
-    public final /* synthetic */ ProfileActivity I;
+public final /* synthetic */ class rw8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TLRPC.User b;
 
-    public rw8(ProfileActivity profileActivity) {
-        this.I = profileActivity;
+    public /* synthetic */ rw8(TLRPC.User user, byte b) {
+        this.a = b;
+        this.b = user;
     }
 
-    @Override // g96, fe9
-    public final int n0(int i, dj2 dj2Var, re9 re9Var) {
-        ProfileActivity profileActivity = this.I;
-        View m = profileActivity.c.m(0);
-        if (m != null && !profileActivity.G0) {
-            int top = m.getTop() - profileActivity.d2();
-            if (profileActivity.p2) {
-                if (i >= top) {
-                    profileActivity.p2 = false;
-                    i = top;
-                } else if (profileActivity.a.getScrollState() == 1 && !profileActivity.q2) {
-                    i /= 2;
-                }
-            } else if (top > i) {
-                if (!profileActivity.o0.Y0.isEmpty() && profileActivity.f0.getImageReceiver().E() && !pl.C1() && ((!profileActivity.o2 && !pl.Q1()) || profileActivity.J0)) {
-                    profileActivity.p2 = profileActivity.K2 == null;
-                }
-                i = top;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.User user = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.s7;
+                ul.g("@" + ijc.p(user));
+                break;
+            case 1:
+                ws8.b1(new ArrayList(Arrays.asList(user)));
+                break;
+            case 2:
+                ws8.b1(new ArrayList(Arrays.asList(user)));
+                break;
+            default:
+                ws8.b1(new ArrayList(Arrays.asList(user)));
+                break;
         }
-        if (!profileActivity.O1 || profileActivity.a.Q0) {
-            return super.n0(i, dj2Var, re9Var);
-        }
-        return 0;
-    }
-
-    @Override // g96, fe9
-    public final boolean x0() {
-        return this.I.r0 != null;
-    }
-
-    @Override // g96
-    public final void y0(re9 re9Var, int[] iArr) {
-        super.y0(re9Var, iArr);
-        int i = iArr[0];
-        RectF rectF = ProfileActivity.a7;
-        iArr[0] = Math.max(i, this.I.c2());
     }
 }

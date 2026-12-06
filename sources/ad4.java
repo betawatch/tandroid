@@ -1,61 +1,61 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
+import android.content.Context;
 import android.text.TextUtils;
-import android.util.Pair;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.concurrent.ExecutionException;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ad4 implements Continuation, NativeLifecycleLock.NativePointerCallable, jfb {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class ad4 extends TextView implements kvb {
+    public final boolean a;
+    public final /* synthetic */ bd4 b;
 
-    public /* synthetic */ ad4(rn2 rn2Var, String str) {
-        this.a = (byte) 2;
-        this.b = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ad4(bd4 bd4Var, Context context, boolean z) {
+        super(context);
+        this.b = bd4Var;
+        this.a = z;
+        setTextSize(14.0f);
+        setTypeface(ul.o());
+        setIncludeFontPadding(false);
+        setGravity(17);
+        setSingleLine();
+        setEllipsize(TextUtils.TruncateAt.END);
+        setPadding(ul.M(14.0f), 0, ul.M(14.0f), 0);
+        setMinWidth(ul.M(72.0f));
+        b7f.b(this, 0.04f, 1.2f);
+        updateColors();
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        MediaStream lambda$createLocalMediaStream$1;
-        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
-        return lambda$createLocalMediaStream$1;
+    @Override // android.widget.TextView, android.view.View
+    public void setEnabled(boolean z) {
+        super.setEnabled(z);
+        updateColors();
     }
 
-    @Override // jfb
-    public final Bitmap f(BitmapFactory.Options options) {
-        return BitmapFactory.decodeFile(this.b, options);
-    }
-
-    @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
-        byte b = this.a;
-        String str = this.b;
-        switch (b) {
-            case 1:
-                if (!task.isSuccessful()) {
-                    throw new ExecutionException(task.getException());
-                }
-                String str2 = (String) task.getResult();
-                if (TextUtils.isEmpty(str2) || !str2.endsWith(str)) {
-                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
-                }
-                return str;
-            default:
-                return !task.isSuccessful() ? Tasks.forException(rn2.o(task)) : Tasks.forResult(new Pair((String) task.getResult(), str));
+    @Override // kvb
+    public final void updateColors() {
+        float f;
+        nvb nvbVar = this.b.a;
+        boolean z = this.a;
+        int w0 = svb.w0(z ? svb.Di : svb.n6, nvbVar);
+        int w02 = svb.w0(z ? svb.Hi : svb.n6, nvbVar);
+        setTextColor(isEnabled() ? w02 : svb.r1(0.6f, w02));
+        setBackground(svb.b0(ul.M(15.0f), z ? w0 : svb.r1(0.1f, w0)));
+        int M = ul.M(15.0f);
+        if (z) {
+            f = 0.18f;
+            w0 = w02;
+        } else {
+            f = 0.25f;
         }
+        int r1 = svb.r1(f, w0);
+        setForeground(svb.i0(M, M, M, M, 0, r1, r1));
+        invalidate();
     }
 
-    public /* synthetic */ ad4(String str, byte b) {
-        this.a = b;
-        this.b = str;
+    @Override // kvb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

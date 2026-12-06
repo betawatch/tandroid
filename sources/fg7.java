@@ -1,101 +1,122 @@
 // default package
 
+import android.content.Context;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.SecretMediaViewer;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.voip.VoIPGroupNotification;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final /* synthetic */ class fg7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kh7 b;
-    public final /* synthetic */ lm6 c;
-    public final /* synthetic */ lm6 d;
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
 
-    public /* synthetic */ fg7(kh7 kh7Var, lm6 lm6Var, lm6 lm6Var2, byte b) {
-        this.a = b;
-        this.b = kh7Var;
-        this.c = lm6Var;
-        this.d = lm6Var2;
+    public /* synthetic */ fg7(qh7 qh7Var, long j, int i, int i2, long j2, TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory, boolean z, no1 no1Var) {
+        this.h = qh7Var;
+        this.c = j;
+        this.b = i;
+        this.e = i2;
+        this.d = j2;
+        this.n = tL_messages_affectedHistory;
+        this.f = z;
+        this.r = no1Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x008b, code lost:
+    
+        if (0 == 0) goto L20;
+     */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
-        boolean z;
-        ArrayList arrayList;
-        boolean z2 = false;
-        switch (this.a) {
+        byte b = this.a;
+        Object obj = this.r;
+        Object obj2 = this.n;
+        Object obj3 = this.h;
+        switch (b) {
             case 0:
-                kh7 kh7Var = this.b;
-                lm6 lm6Var = this.c;
-                lm6 lm6Var2 = this.d;
-                if (lm6Var != null) {
-                    int i = 0;
-                    for (int m = lm6Var.m(); i < m; m = m) {
-                        ArrayList arrayList2 = (ArrayList) lm6Var.n(i);
-                        kh7Var.Y(arrayList2, null, null, lm6Var.j(i), true, 0, !arrayList2.isEmpty() && ((Integer) arrayList2.get(0)).intValue() > 0, 0L, null, 0);
-                        i++;
+                final qh7 qh7Var = (qh7) obj3;
+                final long j = this.c;
+                final int i = this.b;
+                final int i2 = this.e;
+                final TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) obj2;
+                final no1 no1Var = (no1) obj;
+                gk7 messagesStorage = qh7Var.getMessagesStorage();
+                messagesStorage.getClass();
+                final ArrayList arrayList = new ArrayList();
+                SQLiteCursor sQLiteCursor = null;
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase = messagesStorage.b;
+                        Locale locale = Locale.US;
+                        sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT mid FROM messages_v2 WHERE uid = " + j + " AND date >= " + i + " AND date <= " + i2, new Object[0]);
+                        while (sQLiteCursor.next()) {
+                            try {
+                                arrayList.add(Integer.valueOf(sQLiteCursor.intValue(0)));
+                            } catch (Exception e) {
+                                messagesStorage.p(e, true);
+                            }
+                        }
+                        sQLiteCursor.dispose();
+                    } catch (Throwable th) {
+                        if (0 != 0) {
+                            sQLiteCursor.dispose();
+                        }
+                        throw th;
                     }
+                } catch (Exception e2) {
+                    messagesStorage.p(e2, true);
+                    break;
                 }
-                if (lm6Var2 != null) {
-                    Object[] objArr = SecretMediaViewer.e() && SecretMediaViewer.d().s;
-                    e97 e97Var = objArr == true ? SecretMediaViewer.d().g0 : null;
-                    int m2 = lm6Var2.m();
-                    int i2 = 0;
-                    while (i2 < m2) {
-                        long j = lm6Var2.j(i2);
-                        ArrayList arrayList3 = (ArrayList) lm6Var2.n(i2);
-                        if (objArr == true && e97Var != null && e97Var.K1 == kh7Var.currentAccount && e97.B0(e97Var.k) == j && arrayList3.contains(Integer.valueOf(e97Var.f1()))) {
-                            int f1 = e97Var.f1();
-                            arrayList3.remove(Integer.valueOf(f1));
-                            e97Var.I0 = true;
-                            long T = kh7Var.T(f1, j);
-                            arrayList = arrayList3;
-                            kh7 kh7Var2 = kh7Var;
-                            z = z2;
-                            kh7Var = kh7Var2;
-                            SecretMediaViewer.d().o1 = new j40((pg0) kh7Var2, T, j, f1, (byte) 4);
-                            rt7 notificationCenter = kh7Var.getNotificationCenter();
-                            Object[] objArr2 = new Object[1];
-                            objArr2[z ? 1 : 0] = e97Var.k;
-                            notificationCenter.k(51, objArr2);
+                sQLiteCursor.dispose();
+                qh7Var.getMessagesStorage().Q0(j, arrayList, false, true, 0, 0);
+                qh7Var.getMessagesStorage().U1(j, 0L, arrayList, null);
+                final long j2 = this.d;
+                final boolean z = this.f;
+                ul.e3(new Runnable() { // from class: jg7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        qh7 qh7Var2 = qh7.this;
+                        yt7 notificationCenter = qh7Var2.getNotificationCenter();
+                        long j3 = j2;
+                        notificationCenter.k(yt7.v, arrayList, Long.valueOf(j3), Boolean.FALSE);
+                        int i3 = tL_messages_affectedHistory.offset;
+                        no1 no1Var2 = no1Var;
+                        if (i3 > 0) {
+                            qh7Var2.b0(j, j3, i, i2, z, no1Var2);
                         } else {
-                            z = z2;
-                            arrayList = arrayList3;
+                            no1Var2.run();
                         }
-                        if (!arrayList.isEmpty()) {
-                            ak7 messagesStorage = kh7Var.getMessagesStorage();
-                            messagesStorage.a.b(new hj7(messagesStorage, arrayList, j, (byte) 2));
-                        }
-                        i2++;
-                        z2 = z;
                     }
-                }
-                Utilities.d.b(new fg7(kh7Var, lm6Var, lm6Var2, (byte) 3));
-                break;
-            case 1:
-                kh7 kh7Var3 = this.b;
-                lm6 lm6Var3 = this.c;
-                lm6 lm6Var4 = this.d;
-                kh7Var3.Z = lm6Var3;
-                kh7Var3.a0 = lm6Var4;
-                break;
-            case 2:
-                kh7 kh7Var4 = this.b;
-                lm6 lm6Var5 = this.c;
-                lm6 lm6Var6 = this.d;
-                kh7Var4.O1 = true;
-                ak7 messagesStorage2 = kh7Var4.getMessagesStorage();
-                messagesStorage2.a.b(new wh7(messagesStorage2, lm6Var5, lm6Var6, (byte) 1));
-                break;
+                });
+                return;
             default:
-                kh7 kh7Var5 = this.b;
-                Utilities.d.b(new fg7(kh7Var5, this.c, this.d, (byte) 2));
-                kh7Var5.P1 = 0;
-                kh7Var5.Q1 = null;
-                kh7Var5.R1 = null;
-                break;
+                VoIPGroupNotification.lambda$request$0((TLObject) obj3, this.b, this.c, this.d, this.e, this.f, (Context) obj2, (String) obj);
+                return;
         }
+    }
+
+    public /* synthetic */ fg7(TLObject tLObject, int i, long j, long j2, int i2, boolean z, Context context, String str) {
+        this.h = tLObject;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.e = i2;
+        this.f = z;
+        this.n = context;
+        this.r = str;
     }
 }

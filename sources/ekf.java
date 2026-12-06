@@ -1,45 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ekf {
-    public Object a;
-    public erf b;
-    public btf c;
-    public boolean d;
+public final class ekf extends xrf {
+    private static final ekf zzb;
+    private int zzd;
+    private int zze;
 
-    public final void a(Object obj) {
-        this.d = true;
-        erf erfVar = this.b;
-        if (erfVar != null) {
-            qpf qpfVar = erfVar.b;
-            qpfVar.getClass();
-            if (obj == null) {
-                obj = vhf.h;
-            }
-            if (vhf.f.d(qpfVar, null, obj)) {
-                vhf.d(qpfVar);
-                this.a = null;
-                this.b = null;
-                this.c = null;
-            }
-        }
+    static {
+        ekf ekfVar = new ekf();
+        zzb = ekfVar;
+        xrf.e(ekf.class, ekfVar);
     }
 
-    public final void finalize() {
-        btf btfVar;
-        erf erfVar = this.b;
-        if (erfVar != null) {
-            qpf qpfVar = erfVar.b;
-            if (!qpfVar.isDone()) {
-                if (vhf.f.d(qpfVar, null, new xie(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
-                    vhf.d(qpfVar);
-                }
-            }
+    @Override // xrf
+    public final Object h(int i, xrf xrfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (this.d || (btfVar = this.c) == null) {
-            return;
+        if (i2 == 2) {
+            return new utf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", lff.s});
         }
-        btfVar.i(null);
+        if (i2 == 3) {
+            return new ekf();
+        }
+        if (i2 == 4) {
+            return new xle(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

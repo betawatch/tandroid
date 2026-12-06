@@ -1,46 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class ce6 extends de6 implements m76 {
-    public final p76 e;
-    public final /* synthetic */ do7 f;
+import android.content.Context;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ce6(do7 do7Var, p76 p76Var, jx7 jx7Var) {
-        super(do7Var, jx7Var);
-        this.f = do7Var;
-        this.e = p76Var;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class ce6 extends FrameLayout {
+    public final zd6 a;
+    public final gf0 b;
+    public final uc0 c;
+    public final ImageView d;
+    public final ae6 e;
+    public ee6 f;
+
+    public ce6(Context context) {
+        super(context);
+        b7f.a(this);
+        zd6 zd6Var = new zd6(this, context);
+        this.a = zd6Var;
+        zd6Var.setOrientation(0);
+        addView(zd6Var, n0f.d(-2, -2.0f, yt7.D1, 0.0f, 0.0f, 6.0f, 0.0f));
+        this.c = new uc0((nvb) null);
+        gf0 gf0Var = new gf0(context);
+        this.b = gf0Var;
+        gf0Var.setRoundRadius(ul.M(11.0f));
+        zd6Var.addView(gf0Var, n0f.q(22, 22, 0.0f, 51, 3, 2, 7, 2));
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setVisibility(8);
+        zd6Var.addView(imageView, n0f.t(18, 18, 19, 0, 0, 3, 0));
+        ae6 ae6Var = new ae6(context);
+        this.e = ae6Var;
+        ae6Var.setLines(1);
+        ae6Var.setSingleLine();
+        ae6Var.setTextColor(-1);
+        ae6Var.setTextSize(1, 14.0f);
+        ae6Var.setTypeface(ul.o());
+        zd6Var.addView(ae6Var, n0f.t(-2, -2, 16, 0, 0, 7, 0));
     }
 
-    @Override // m76
-    public final void b(p76 p76Var, f76 f76Var) {
-        p76 p76Var2 = this.e;
-        g76 g76Var = p76Var2.m().b;
-        if (g76Var == g76.a) {
-            this.f.h(this.a);
-            return;
+    public void set(ee6 ee6Var) {
+        this.f = ee6Var;
+        long j = ee6Var.b;
+        int i = uic.t0;
+        gf0 gf0Var = this.b;
+        uc0 uc0Var = this.c;
+        if (j >= 0) {
+            TLRPC.User X1 = qh7.s1(i).X1(Long.valueOf(ee6Var.b));
+            uc0Var.q(X1);
+            gf0Var.g(X1, uc0Var);
+        } else {
+            TLRPC.Chat M0 = qh7.s1(i).M0(Long.valueOf(-ee6Var.b));
+            uc0Var.p(M0);
+            gf0Var.g(M0, uc0Var);
         }
-        g76 g76Var2 = null;
-        while (g76Var2 != g76Var) {
-            a(e());
-            g76Var2 = g76Var;
-            g76Var = p76Var2.m().b;
+        int i2 = ee6Var.e;
+        ImageView imageView = this.d;
+        if (i2 > 0) {
+            imageView.setImageDrawable(new lf1(getContext(), ee6Var.e));
+            imageView.setVisibility(0);
+        } else {
+            imageView.setVisibility(8);
         }
-    }
-
-    @Override // de6
-    public final void c() {
-        this.e.m().b(this);
-    }
-
-    @Override // de6
-    public final boolean d(p76 p76Var) {
-        return this.e == p76Var;
-    }
-
-    @Override // de6
-    public final boolean e() {
-        return this.e.m().b.compareTo(g76.d) >= 0;
+        this.e.setText(ai3.k(uic.t0, ee6Var.b));
+        this.a.invalidate();
     }
 }

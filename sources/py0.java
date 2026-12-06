@@ -1,54 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.DrawableWrapper;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class py0 extends View implements evb {
-    public final /* synthetic */ ry0 a;
+public final class py0 extends DrawableWrapper {
+    public ColorFilter a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public py0(ry0 ry0Var, Context context) {
-        super(context);
-        this.a = ry0Var;
+    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
+    public final ColorFilter getColorFilter() {
+        return this.a;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.a.d);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), pl.n);
-        setTranslationY(pl.n);
-    }
-
-    @Override // evb
-    public final void updateColors() {
-        ry0 ry0Var = this.a;
-        Paint paint = ry0Var.d;
-        try {
-            cz0 cz0Var = ry0Var.a;
-            if (cz0Var != null) {
-                int e = cz0Var.e(lvb.w0(null, lvb.a7, false));
-                if (paint.getColor() != e) {
-                    paint.setColor(e);
-                    invalidate();
-                    pl.q3(ry0Var, e, true, null);
-                    pl.k3(ry0Var, pl.B(e) >= 0.721f);
-                }
-            }
-        } catch (Exception e2) {
-            ef4.g(e2, true);
-        }
-    }
-
-    @Override // evb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a = colorFilter;
+        super.setColorFilter(colorFilter);
     }
 }

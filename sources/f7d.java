@@ -1,48 +1,17 @@
 // default package
 
-import android.content.pm.PackageInfo;
-import android.net.Uri;
-import android.webkit.WebView;
-import java.util.Set;
-import java.util.WeakHashMap;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class f7d {
-    public static final boolean a;
-    public static final WeakHashMap b;
+public class f7d extends Exception {
+    public final int a;
 
-    static {
-        Uri.parse("*");
-        Uri.parse("");
-        a = true;
-        b = new WeakHashMap();
+    public f7d(int i, String str) {
+        super(str);
+        this.a = i;
     }
 
-    public static void a(WebView webView, String str, Set set, e7d e7dVar) {
-        if (!i7d.c.b()) {
-            ucc.f("This method is not supported by the current version of the framework and the current WebView APK");
-            return;
-        }
-        k7d c = c(webView);
-        c.a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new nz0(new vp8(e7dVar, (byte) 28)));
-    }
-
-    public static PackageInfo b() {
-        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
-    }
-
-    public static k7d c(WebView webView) {
-        if (!i7d.e.b() || !a) {
-            return new k7d(j7d.a.createWebView(webView));
-        }
-        WeakHashMap weakHashMap = b;
-        k7d k7dVar = (k7d) weakHashMap.get(webView);
-        if (k7dVar != null) {
-            return k7dVar;
-        }
-        k7d k7dVar2 = new k7d(j7d.a.createWebView(webView));
-        weakHashMap.put(webView, k7dVar2);
-        return k7dVar2;
+    public f7d(int i, String str, Throwable th) {
+        super(str, th);
+        this.a = i;
     }
 }

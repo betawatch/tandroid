@@ -1,42 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class sa2 extends dsb {
-    public final /* synthetic */ byte a0 = 0;
+public final /* synthetic */ class sa2 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ za2 b;
 
-    public sa2(my8 my8Var, Context context, hvb hvbVar) {
-        super(18, hvbVar, context, false, false);
+    public /* synthetic */ sa2(za2 za2Var, byte b) {
+        this.a = b;
+        this.b = za2Var;
     }
 
-    @Override // dsb
-    public final int e(int i) {
-        switch (this.a0) {
-            case 1:
-                RectF rectF = ProfileActivity.a7;
-                break;
-        }
-        return i;
-    }
-
-    @Override // dsb, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a0) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        za2 za2Var = this.b;
+        switch (b) {
             case 0:
-                canvas.drawLine(ag6.a0 ? 0.0f : pl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ag6.a0 ? pl.M(20.0f) : 0), getMeasuredHeight() - 1, lvb.j0);
+                ul.e3(new to1(za2Var, tL_error, tLObject, (byte) 16));
+                break;
+            case 1:
+                ul.e3(new ua2(za2Var, (byte) 1));
                 break;
             default:
-                super.onDraw(canvas);
+                za2Var.getClass();
+                ul.e3(new ua2(za2Var, (byte) 4));
                 break;
         }
-    }
-
-    public /* synthetic */ sa2(Context context) {
-        super(context);
     }
 }

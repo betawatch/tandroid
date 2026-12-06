@@ -1,143 +1,206 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.util.Log;
-import com.google.android.gms.tasks.Tasks;
 import j$.util.Objects;
-import java.util.Locale;
-import java.util.UUID;
-import java.util.concurrent.TimeUnit;
-import java.util.regex.Pattern;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class bq5 {
-    public static final Pattern g = Pattern.compile("[^\\p{Alnum}]");
-    public static final String h = "\\Q/\\E";
-    public final qu5 a;
-    public final Context b;
+public final class bq5 implements pk7 {
+    public final int a;
+    public final String b;
     public final String c;
-    public final vl4 d;
-    public final o83 e;
-    public va0 f;
+    public final String d;
+    public final boolean e;
+    public final int f;
 
-    public bq5(Context context, String str, vl4 vl4Var, o83 o83Var) {
-        if (context == null) {
-            zf6.i("appContext must not be null");
-            throw null;
-        }
-        if (str == null) {
-            zf6.i("appIdentifier must not be null");
-            throw null;
-        }
-        this.b = context;
-        this.c = str;
-        this.d = vl4Var;
-        this.e = o83Var;
-        this.a = new qu5();
+    public bq5(int i, String str, String str2, String str3, boolean z, int i2) {
+        u4f.f(i2 == -1 || i2 > 0);
+        this.a = i;
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = z;
+        this.f = i2;
     }
 
-    public final synchronized String a(String str, SharedPreferences sharedPreferences) {
-        String lowerCase;
-        lowerCase = g.matcher(UUID.randomUUID().toString()).replaceAll("").toLowerCase(Locale.US);
-        String str2 = "Created new Crashlytics installation ID: " + lowerCase + " for FID: " + str;
-        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-            Log.v("FirebaseCrashlytics", str2, null);
-        }
-        sharedPreferences.edit().putString("crashlytics.installation.id", lowerCase).putString("firebase.installation.id", str).apply();
-        return lowerCase;
-    }
-
-    /* JADX WARN: Can't wrap try/catch for region: R(11:0|1|(2:3|(1:5))|6|(7:18|19|9|10|11|12|13)|8|9|10|11|12|13) */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0072, code lost:
-    
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0073, code lost:
-    
-        android.util.Log.w("FirebaseCrashlytics", "Error getting Firebase installation id.", r0);
-     */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x004b  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x005f  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0073  */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x0087  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00a1  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x00c9  */
+    /* JADX WARN: Removed duplicated region for block: B:43:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x0096  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x007c  */
+    /* JADX WARN: Removed duplicated region for block: B:46:0x0068  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0054  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final rl4 b(boolean z) {
+    public static bq5 d(Map map) {
+        boolean z;
+        int i;
+        List list;
         String str;
-        String str2 = null;
-        if (!((Boolean) new f23(0, z17.s, g23.class, "isNotMainThread", "isNotMainThread()Z", 0, (byte) 2).invoke()).booleanValue()) {
-            String str3 = "Must not be called on a main thread, was called on " + Thread.currentThread().getName() + '.';
-            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                Log.d("FirebaseCrashlytics", str3, null);
-            }
-        }
-        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-        vl4 vl4Var = this.d;
-        if (z) {
+        List list2;
+        String str2;
+        List list3;
+        String str3;
+        List list4;
+        boolean z2;
+        List list5;
+        int i2;
+        List list6 = (List) map.get("icy-br");
+        boolean z3 = true;
+        int i3 = -1;
+        if (list6 != null) {
+            String str4 = (String) list6.get(0);
             try {
-                str = ((xa0) Tasks.await(((ul4) vl4Var).f(), 10000L, timeUnit)).a;
-            } catch (Exception e) {
-                Log.w("FirebaseCrashlytics", "Error getting Firebase authentication token.", e);
-            }
-            str2 = (String) Tasks.await(((ul4) vl4Var).e(), 10000L, timeUnit);
-            return new rl4(str2, str);
-        }
-        str = null;
-        str2 = (String) Tasks.await(((ul4) vl4Var).e(), 10000L, timeUnit);
-        return new rl4(str2, str);
-    }
-
-    public final synchronized va0 c() {
-        String str;
-        va0 va0Var = this.f;
-        if (va0Var != null && (va0Var.b != null || !this.e.a())) {
-            return this.f;
-        }
-        aje ajeVar = aje.b;
-        ajeVar.k("Determining Crashlytics installation ID...");
-        SharedPreferences sharedPreferences = this.b.getSharedPreferences("com.google.firebase.crashlytics", 0);
-        String string = sharedPreferences.getString("firebase.installation.id", null);
-        ajeVar.k("Cached Firebase Installation ID: " + string);
-        if (this.e.a()) {
-            rl4 b = b(false);
-            ajeVar.k("Fetched Firebase Installation ID: " + b.a);
-            if (b.a == null) {
-                if (string == null) {
-                    str = "SYN_" + UUID.randomUUID().toString();
+                i2 = Integer.parseInt(str4) * 1000;
+                if (i2 > 0) {
+                    z = true;
                 } else {
-                    str = string;
+                    try {
+                        vnd.f("IcyHeaders", "Invalid bitrate: " + str4);
+                        z = false;
+                        i2 = -1;
+                    } catch (NumberFormatException unused) {
+                        iq1.t("Invalid bitrate header: ", str4, "IcyHeaders");
+                        z = false;
+                        i = i2;
+                        list = (List) map.get("icy-genre");
+                        if (list == null) {
+                        }
+                        list2 = (List) map.get("icy-name");
+                        if (list2 == null) {
+                        }
+                        list3 = (List) map.get("icy-url");
+                        if (list3 == null) {
+                        }
+                        list4 = (List) map.get("icy-pub");
+                        if (list4 == null) {
+                        }
+                        list5 = (List) map.get("icy-metaint");
+                        if (list5 != null) {
+                        }
+                        int i4 = i3;
+                        if (z) {
+                        }
+                    }
                 }
-                b = new rl4(str, null);
+            } catch (NumberFormatException unused2) {
+                i2 = -1;
             }
-            if (Objects.equals(b.a, string)) {
-                this.f = new va0(sharedPreferences.getString("crashlytics.installation.id", null), b.a, b.b);
-            } else {
-                this.f = new va0(a(b.a, sharedPreferences), b.a, b.b);
-            }
-        } else if (string == null || !string.startsWith("SYN_")) {
-            this.f = new va0(a("SYN_" + UUID.randomUUID().toString(), sharedPreferences), null, null);
+            i = i2;
         } else {
-            this.f = new va0(sharedPreferences.getString("crashlytics.installation.id", null), null, null);
+            z = false;
+            i = -1;
         }
-        ajeVar.k("Install IDs: " + this.f);
-        return this.f;
+        list = (List) map.get("icy-genre");
+        if (list == null) {
+            str = (String) list.get(0);
+            z = true;
+        } else {
+            str = null;
+        }
+        list2 = (List) map.get("icy-name");
+        if (list2 == null) {
+            str2 = (String) list2.get(0);
+            z = true;
+        } else {
+            str2 = null;
+        }
+        list3 = (List) map.get("icy-url");
+        if (list3 == null) {
+            str3 = (String) list3.get(0);
+            z = true;
+        } else {
+            str3 = null;
+        }
+        list4 = (List) map.get("icy-pub");
+        if (list4 == null) {
+            z2 = ((String) list4.get(0)).equals("1");
+            z = true;
+        } else {
+            z2 = false;
+        }
+        list5 = (List) map.get("icy-metaint");
+        if (list5 != null) {
+            String str5 = (String) list5.get(0);
+            try {
+                int parseInt = Integer.parseInt(str5);
+                if (parseInt > 0) {
+                    i3 = parseInt;
+                } else {
+                    try {
+                        vnd.f("IcyHeaders", "Invalid metadata interval: " + str5);
+                        z3 = z;
+                    } catch (NumberFormatException unused3) {
+                        i3 = parseInt;
+                        iq1.t("Invalid metadata interval: ", str5, "IcyHeaders");
+                        int i42 = i3;
+                        if (z) {
+                        }
+                    }
+                }
+                z = z3;
+            } catch (NumberFormatException unused4) {
+            }
+        }
+        int i422 = i3;
+        if (z) {
+            return new bq5(i, str, str2, str3, z2, i422);
+        }
+        return null;
     }
 
-    public final String d() {
-        String str;
-        qu5 qu5Var = this.a;
-        Context context = this.b;
-        synchronized (qu5Var) {
-            String str2 = qu5Var.a;
-            if (str2 == null) {
-                String installerPackageName = context.getPackageManager().getInstallerPackageName(context.getPackageName());
-                if (installerPackageName == null) {
-                    installerPackageName = "";
-                }
-                str2 = installerPackageName;
-                qu5Var.a = str2;
-            }
-            str = "".equals(str2) ? null : qu5Var.a;
+    @Override // pk7
+    public final or4 a() {
+        return null;
+    }
+
+    @Override // pk7
+    public final void b(zx6 zx6Var) {
+        String str = this.c;
+        if (str != null) {
+            zx6Var.H = str;
         }
-        return str;
+        String str2 = this.b;
+        if (str2 != null) {
+            zx6Var.F = str2;
+        }
+    }
+
+    @Override // pk7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && bq5.class == obj.getClass()) {
+            bq5 bq5Var = (bq5) obj;
+            if (this.a == bq5Var.a && Objects.equals(this.b, bq5Var.b) && Objects.equals(this.c, bq5Var.c) && Objects.equals(this.d, bq5Var.d) && this.e == bq5Var.e && this.f == bq5Var.f) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = (527 + this.a) * 31;
+        String str = this.b;
+        int hashCode = (i + (str != null ? str.hashCode() : 0)) * 31;
+        String str2 = this.c;
+        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
+        String str3 = this.d;
+        return ((((hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31) + (this.e ? 1 : 0)) * 31) + this.f;
+    }
+
+    public final String toString() {
+        return "IcyHeaders: name=\"" + this.c + "\", genre=\"" + this.b + "\", bitrate=" + this.a + ", metadataInterval=" + this.f;
     }
 }

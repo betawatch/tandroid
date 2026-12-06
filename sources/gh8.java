@@ -1,27 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.animation.ValueAnimator;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gh8 implements fkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ph8 b;
-
-    public /* synthetic */ gh8(ph8 ph8Var, byte b) {
-        this.a = b;
-        this.b = ph8Var;
-    }
-
-    @Override // fkc
-    public final void a(Object obj) {
-        byte b = this.a;
-        ph8 ph8Var = this.b;
-        switch (b) {
-            case 0:
-                new c41(ph8Var.b.f0, null).m(b41.r, 1, -115203550, -1, null).j();
-                break;
-            default:
-                new c41(ph8Var.b.f0, null).m(b41.r, 1, -115203550, -1, null).j();
-                break;
+public final /* synthetic */ class gh8 implements ValueAnimator.AnimatorUpdateListener {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        d31 d31Var;
+        Drawable[] drawableArr = PhotoViewer.e9;
+        z31 z31Var = z31.x;
+        if (z31Var == null || (d31Var = z31Var.e) == null) {
+            return;
         }
+        d31Var.updatePosition();
     }
 }

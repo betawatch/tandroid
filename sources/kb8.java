@@ -1,100 +1,108 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class kb8 extends ae6 {
-    public final /* synthetic */ ujb i0;
-    public final /* synthetic */ wc8 j0;
+public final /* synthetic */ class kb8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dd8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kb8(wc8 wc8Var, Context context, ujb ujbVar, jjb jjbVar, View view, FrameLayout frameLayout, ujb ujbVar2) {
-        super(context, ujbVar, jjbVar, view, frameLayout);
-        this.j0 = wc8Var;
-        this.i0 = ujbVar2;
+    public /* synthetic */ kb8(dd8 dd8Var, byte b) {
+        this.a = b;
+        this.b = dd8Var;
     }
 
-    @Override // ae6
-    public final void g(long j) {
-        g18 g18Var = this.j0.S1;
-        if (g18Var != null) {
-            ArrayList arrayList = g18Var.h;
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (((f18) arrayList.get(i)).a == j) {
-                    ((f18) arrayList.get(i)).h = true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = false;
+        dd8 dd8Var = this.b;
+        switch (b) {
+            case 0:
+                dd8Var.b0(true);
+                break;
+            case 1:
+                dd8Var.R0(false);
+                qh7.e1().edit().putInt("taptostorysoundhint", qh7.e1().getInt("taptostorysoundhint", 0) + 1).apply();
+                break;
+            case 2:
+                dd8Var.J1.setVisibility(8);
+                break;
+            case 3:
+                if (!dd8Var.j0.H0) {
+                    dd8Var.Z2 = null;
+                    if (dd8Var.h0 == null) {
+                        uk5 uk5Var = new uk5(dd8Var.getContext(), 3);
+                        uk5Var.o(1.0f, -22.0f);
+                        dd8Var.h0 = uk5Var;
+                        uk5Var.i(qo2.o(qo2.f(0.13f, -16777216, -1), yt7.O3));
+                        uk5 uk5Var2 = dd8Var.h0;
+                        uk5Var2.V = false;
+                        uk5Var2.u(fg6.M0(2131746074, null));
+                        dd8Var.h0.setPadding(ul.M(8.0f), 0, ul.M(8.0f), ul.M(1.0f));
+                        dd8Var.C0.addView(dd8Var.h0, n0f.d(-1, -2.0f, 85, 0.0f, 0.0f, 0.0f, dd8Var.X1 ? 0.0f : 56.0f));
+                    }
+                    dd8Var.h0.w();
+                    fma.G(true);
+                    break;
                 }
-            }
+                break;
+            case 4:
+                dd8Var.E0();
+                break;
+            case 5:
+                ((ujb) dd8Var.q1).b(true);
+                break;
+            case 6:
+                dd8Var.B0();
+                break;
+            case 7:
+                dd8Var.k3 = 0L;
+                wb8 wb8Var = dd8Var.B1;
+                if (wb8Var != null) {
+                    wb8Var.Q(true);
+                    dd8Var.B1.H2();
+                    dd8Var.b0(true);
+                    break;
+                }
+                break;
+            case 8:
+                Activity X = ul.X(dd8Var.getContext());
+                if (X != null) {
+                    b58 b58Var = new b58(dd8Var, X, (byte) 15);
+                    dkb dkbVar = ((ujb) dd8Var.q1).d;
+                    ckb ckbVar = dkbVar.A0;
+                    if (ckbVar != null) {
+                        z = ckbVar.release(b58Var);
+                        dkbVar.A0 = null;
+                    }
+                    if (!z) {
+                        ul.f3(b58Var, 80L);
+                        break;
+                    }
+                }
+                break;
+            case 9:
+                dkb dkbVar2 = ((ujb) dd8Var.q1).d;
+                dkbVar2.i1 = false;
+                dkbVar2.U();
+                break;
+            case 10:
+                dd8Var.y0(null);
+                break;
+            case 11:
+                dkb dkbVar3 = dd8Var.j0;
+                if (dkbVar3 != null) {
+                    dkbVar3.L(new PremiumPreviewFragment(0, "noncontacts"));
+                    break;
+                }
+                break;
+            default:
+                dd8Var.t3 = true;
+                dd8Var.setActive(false);
+                break;
         }
-    }
-
-    @Override // ae6
-    public final TLRPC.Peer getDefaultSendAs() {
-        ie6 ie6Var = this.i0.B0;
-        if (ie6Var != null) {
-            return ie6Var.l();
-        }
-        return null;
-    }
-
-    @Override // ae6
-    public final void h(int i, int i2, long j) {
-        g18 g18Var = this.j0.S1;
-        if (g18Var == null) {
-            return;
-        }
-        int i3 = g18Var.a;
-        ArrayList arrayList = g18Var.h;
-        arrayList.add(new f18(g18Var, g18Var, i3, j, i2, arrayList.size() < 5));
-        g18Var.invalidate();
-    }
-
-    @Override // ae6
-    public final void i() {
-        wc8 wc8Var = this.j0;
-        wc8Var.T1.setCount((int) getStarsCount());
-        wc8Var.T1.setFilled(this.a0 != null);
-    }
-
-    @Override // ae6
-    public final void p(boolean z, boolean z2) {
-        if (!z2 || this.g0 != z) {
-            this.g0 = z;
-            ValueAnimator valueAnimator = this.f0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.f0 = null;
-            }
-            su suVar = this.c;
-            suVar.invalidate();
-            if (z2) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(suVar.getAlpha(), z ? 0.0f : 1.0f);
-                this.f0 = ofFloat;
-                ofFloat.addUpdateListener(new zb4((Object) this, (byte) 27));
-                this.f0.addListener(new ki4((byte) 11, this, z));
-                this.f0.setDuration(420L);
-                this.f0.setInterpolator(j63.h);
-                this.f0.start();
-            } else {
-                this.a.setAlpha(z ? 0.0f : 0.5f);
-                suVar.setAlpha(z ? 0.0f : 1.0f);
-            }
-            invalidate();
-        }
-        to2 to2Var = this.j0.R1;
-        if (to2Var != null) {
-            to2Var.a(z, z2);
-        }
-    }
-
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        this.j0.G0.setVisibility(i);
     }
 }

@@ -1,53 +1,84 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class vd6 extends TextView {
-    public int a;
-    public final oo3 b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class vd6 extends ReplacementSpan {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final Paint c;
+    public final hsb d;
 
-    public vd6(Context context) {
-        super(context);
-        this.a = -1;
-        this.b = new oo3((byte) 8);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i = this.a;
-        if (i < 0) {
-            i = getLayout() == null ? 0 : (int) getLayout().getLineWidth(0);
-            this.a = i;
+    public vd6(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new RectF();
+                this.c = new Paint(1);
+                this.d = new hsb(fg6.M0(2131748569, null), 9.0f, ul.o());
+                break;
+            default:
+                this.b = new RectF();
+                this.c = new Paint(1);
+                this.d = new hsb(fg6.M0(2131748569, null), 8.0f, ul.o());
+                break;
         }
-        if (i <= pl.M(100.0f)) {
-            super.onDraw(canvas);
-            return;
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        hsb hsbVar = this.d;
+        Object obj = this.b;
+        Paint paint2 = this.c;
+        switch (b) {
+            case 0:
+                float M = ((i3 + i5) / 2.0f) + ul.M(0.0f);
+                RectF rectF = (RectF) obj;
+                rectF.set(f, M - ul.M(6.0f), hsbVar.j() + f + ul.M(8.0f), ul.M(6.0f) + M);
+                paint2.setColor(-572850);
+                canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint2);
+                this.d.c(ul.M(4.0f) + f, M, 1.0f, -1, canvas);
+                break;
+            case 1:
+                float M2 = ((i3 + i5) / 2.0f) + ul.M(1.33f);
+                RectF rectF2 = (RectF) obj;
+                rectF2.set(f, M2 - ul.M(7.0f), hsbVar.j() + f + ul.M(12.0f), ul.M(7.0f) + M2);
+                paint2.setColor(-572850);
+                canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint2);
+                this.d.c(ul.M(6.0f) + f, M2, 1.0f, -1, canvas);
+                break;
+            default:
+                float M3 = ((i3 + i5) / 2.0f) + ul.M(1.0f);
+                paint2.setColor(svb.w0(svb.Di, (nvb) obj));
+                RectF rectF3 = ul.P;
+                rectF3.set(f, M3 - ul.M(9.0f), ul.M(16.0f) + f + hsbVar.c, ul.M(9.0f) + M3);
+                canvas.drawRoundRect(rectF3, ul.M(9.0f), ul.M(9.0f), paint2);
+                this.d.c(f + ul.M(8.0f), M3, 1.0f, -1, canvas);
+                break;
         }
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), rt7.d4, 31);
-        super.onDraw(canvas);
-        canvas.save();
-        RectF rectF = pl.P;
-        rectF.set(getWidth() - pl.M(15.0f), 0.0f, getWidth(), getHeight());
-        this.b.r(canvas, rectF, 2, 1.0f);
-        canvas.restore();
-        canvas.restore();
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pl.M(100.0f), TLObject.FLAG_31), i2);
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return (int) (this.d.j() + ul.M(8.0f));
+            case 1:
+                return (int) (this.d.j() + ul.M(12.0f));
+            default:
+                return (int) (ul.M(16.0f) + this.d.c);
+        }
     }
 
-    @Override // android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        this.a = -1;
+    public vd6(nvb nvbVar) {
+        this.a = (byte) 2;
+        this.b = nvbVar;
+        this.d = new hsb(fg6.M0(2131744836, null), 12.0f, ul.o());
+        this.c = new Paint(1);
     }
 }

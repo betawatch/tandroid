@@ -2,60 +2,75 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.os.SystemClock;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class dp8 extends td9 {
-    public final g55 f3;
-    public long g3;
-    public final /* synthetic */ jp8 h3;
+public final class dp8 extends qd2 {
+    private final Path Nd;
+    public final Paint Od;
+    public final /* synthetic */ byte[] Pd;
+    public final /* synthetic */ int Qd;
+    public final /* synthetic */ int Rd;
+    public final /* synthetic */ fp8 Sd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dp8(jp8 jp8Var, Context context) {
-        super(context, null);
-        this.h3 = jp8Var;
-        this.f3 = new g55(8);
+    public dp8(fp8 fp8Var, Context context, int i, nvb nvbVar, byte[] bArr, int i2, int i3) {
+        super(context, i, false, null, nvbVar);
+        this.Sd = fp8Var;
+        this.Pd = bArr;
+        this.Qd = i2;
+        this.Rd = i3;
+        this.Nd = new Path();
+        this.Od = new Paint(1);
     }
 
-    @Override // td9
-    public final boolean I0(float f) {
-        return f >= ((float) (this.h3.u1 + pl.m));
+    @Override // qd2
+    public final void i1(Canvas canvas) {
+        this.U4 = 0;
+        this.V4 = this.S4.size() - 1;
+        this.W4 = (-ul.M(7.0f)) * this.Sd.E;
+        super.i1(canvas);
     }
 
-    @Override // td9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        jp8 jp8Var = this.h3;
-        if (jp8Var.B1) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long abs = Math.abs(this.g3 - elapsedRealtime);
-            if (abs > 17) {
-                abs = 16;
-            }
-            this.g3 = elapsedRealtime;
-            jp8Var.z1 = wx6.d(abs, jp8Var.A1, 1800.0f, jp8Var.z1);
-            while (true) {
-                f = jp8Var.z1;
-                float f2 = jp8Var.A1 * 2.0f;
-                if (f < f2) {
-                    break;
-                } else {
-                    jp8Var.z1 = f - f2;
-                }
-            }
-            jp8Var.y1.setTranslate(f, 0.0f);
-            jp8Var.x1.setLocalMatrix(jp8Var.y1);
-            l1();
-            invalidate();
+    @Override // qd2, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        int X1 = X1(this.Pd);
+        float W1 = W1(X1);
+        float V1 = V1(X1);
+        RectF rectF = ul.P;
+        rectF.set(getPollButtonsLeft(), W1, getPollButtonsRight(), V1);
+        float f = rectF.top;
+        float M = ul.M(3.0f);
+        fp8 fp8Var = this.Sd;
+        rectF.top = ul.T1(M, fp8Var.W ? -ul.M(3.0f) : 0.0f, fp8Var.E) + f;
+        float f2 = rectF.bottom;
+        boolean z = fp8Var.W;
+        float M2 = ul.M(3.0f);
+        if (!z) {
+            M2 = ul.T1(M2, 0.0f, fp8Var.E);
         }
-        super.dispatchDraw(canvas);
-        int measuredHeight = getMeasuredHeight() - pl.n;
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight2 = getMeasuredHeight();
-        g55 g55Var = this.f3;
-        g55Var.setBounds(0, measuredHeight, measuredWidth, measuredHeight2);
-        g55Var.b(lvb.v0(lvb.i5, this.o2));
-        g55Var.draw(canvas);
+        rectF.bottom = f2 + M2;
+        this.Nd.rewind();
+        this.Nd.addRoundRect(rectF, ul.M(8.0f), ul.M(8.0f), Path.Direction.CW);
+        Paint paint = this.Od;
+        paint.setColor(0);
+        paint.setShadowLayer(ul.M(2.0f), 0.0f, ul.M(0.66f), svb.r1(fp8Var.E * 0.2f, -16777216));
+        canvas.drawRoundRect(rectF, ul.M(8.0f), ul.M(8.0f), paint);
+        canvas.clipPath(this.Nd);
+        c1(canvas);
+        canvas.restore();
+    }
+
+    @Override // qd2, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(this.Qd, this.Rd);
+    }
+
+    @Override // qd2, android.view.View
+    public final void setPressed(boolean z) {
     }
 }

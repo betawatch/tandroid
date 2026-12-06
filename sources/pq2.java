@@ -1,38 +1,53 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class pq2 extends ee3 {
+    public final /* synthetic */ qq2 F;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pq2 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
-
-    public /* synthetic */ pq2(int i, int i2, Object obj, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-        this.d = obj;
+    public pq2(qq2 qq2Var) {
+        this.F = qq2Var;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.d;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                ((qd[]) obj)[0] = null;
-                break;
-            default:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                ((yjc) obj).a(null, "CANCELLED");
-                break;
-        }
+    @Override // ee3
+    public final void M() {
+        qq2 qq2Var = this.F;
+        sq2 sq2Var = qq2Var.f;
+        int i = sq2.L1;
+        sq2Var.b.invalidate();
+        qq2Var.c.invalidate();
+    }
+
+    @Override // ee3
+    public final void O() {
+        qq2 qq2Var = this.F;
+        sq2 sq2Var = qq2Var.f;
+        int i = sq2.L1;
+        sq2Var.b.invalidate();
+        qq2Var.c.invalidate();
+    }
+
+    @Override // ee3
+    public final void P(ef9 ef9Var) {
+        qq2 qq2Var = this.F;
+        sq2 sq2Var = qq2Var.f;
+        int i = sq2.L1;
+        sq2Var.b.invalidate();
+        qq2Var.c.invalidate();
+        qq2Var.d.invalidate();
+    }
+
+    @Override // ee3
+    public final void Q() {
+        qq2 qq2Var = this.F;
+        sq2 sq2Var = qq2Var.f;
+        int i = sq2.L1;
+        sq2Var.b.invalidate();
+        qq2Var.c.invalidate();
+    }
+
+    @Override // rta
+    public final boolean t(ef9 ef9Var) {
+        return true;
     }
 }

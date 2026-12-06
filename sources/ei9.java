@@ -1,32 +1,48 @@
 // default package
 
 import android.app.Activity;
-import android.app.FragmentManager;
-import android.os.Build;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public abstract class ei9 {
-    /* JADX WARN: Multi-variable type inference failed */
-    public static void a(Activity activity, f76 f76Var) {
-        f76Var.getClass();
-        if (activity instanceof p76) {
-            r76 m = ((p76) activity).m();
-            if (xq8.A(m)) {
-                m.e(f76Var);
-            }
-        }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ei9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gw1 b;
+    public final /* synthetic */ Activity c;
+    public final /* synthetic */ nvb d;
+    public final /* synthetic */ k97 e;
+
+    public /* synthetic */ ei9(gw1 gw1Var, Activity activity, nvb nvbVar, k97 k97Var, byte b) {
+        this.a = b;
+        this.b = gw1Var;
+        this.c = activity;
+        this.d = nvbVar;
+        this.e = k97Var;
     }
 
-    public static void b(Activity activity) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            a.Companion.getClass();
-            fi9.a(activity);
-        }
-        FragmentManager fragmentManager = activity.getFragmentManager();
-        if (fragmentManager.findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag") == null) {
-            fragmentManager.beginTransaction().add(new gi9(), "androidx.lifecycle.LifecycleDispatcher.report_fragment_tag").commit();
-            fragmentManager.executePendingTransactions();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        k97 k97Var = this.e;
+        nvb nvbVar = this.d;
+        Activity activity = this.c;
+        gw1 gw1Var = this.b;
+        byte b2 = 2;
+        switch (b) {
+            case 0:
+                h41.b0(gw1Var).c(ul.P2(fg6.M0(2131754480, null), -1, 2, new o9(activity, (byte) 3), nvbVar)).j();
+                gw1Var.ab(k97Var);
+                gw1Var.cb(k97Var);
+                break;
+            case 1:
+                h41.b0(gw1Var).c(ul.P2(fg6.M0(2131754480, null), -1, 2, new o9(activity, b2), nvbVar)).j();
+                gw1Var.ab(k97Var);
+                gw1Var.cb(k97Var);
+                break;
+            default:
+                h41.b0(gw1Var).c(ul.P2(fg6.M0(2131754480, null), -1, 2, new o9(activity, (byte) 4), nvbVar)).j();
+                gw1Var.ab(k97Var);
+                gw1Var.cb(k97Var);
+                break;
         }
     }
 }

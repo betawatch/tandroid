@@ -1,78 +1,489 @@
 // default package
 
+import android.content.Context;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ze2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gf2 b;
+public final class ze2 extends e implements ut7 {
+    public k99 E;
+    public final ArrayList F;
+    public TLRPC.Chat a;
+    public TLRPC.ChatFull b;
+    public final long c;
+    public ArrayList d;
+    public FrameLayout e;
+    public ce9 f;
+    public ye2 h;
+    public final ArrayList n;
+    public LinearLayout r;
+    public int s;
+    public byte w;
+    public k99 x;
+    public k99 y;
 
-    public /* synthetic */ ze2(gf2 gf2Var, byte b) {
-        this.a = b;
-        this.b = gf2Var;
+    public ze2(Bundle bundle) {
+        super(bundle);
+        this.d = new ArrayList();
+        this.n = new ArrayList();
+        this.s = -1;
+        this.F = new ArrayList();
+        this.c = bundle.getLong("chat_id", 0L);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        gf2 gf2Var = this.b;
-        int i = 1;
-        switch (b) {
-            case 0:
-                TLRPC.User user = gf2Var.w;
-                df2 df2Var = gf2Var.Y0;
-                if (df2Var != null) {
-                    df2Var.b(0, gf2Var.L ? gf2Var.N : null, null, gf2Var.T);
-                }
-                Bundle l = zt2.l("scrollToTopOnResume", true);
-                l.putLong("chat_id", gf2Var.x.id);
-                if (!gf2Var.getMessagesController().C(l, gf2Var, null, null)) {
-                    gf2Var.q0(false);
+    public final void a0(int i, boolean z) {
+        if (this.s != i) {
+            this.s = i;
+            int i2 = 0;
+            while (true) {
+                ArrayList arrayList = this.F;
+                boolean z2 = true;
+                if (i2 >= arrayList.size()) {
                     break;
-                } else {
-                    bw1 bw1Var = new bw1(l);
-                    gf2Var.presentFragment(bw1Var, true);
-                    if (c41.a(bw1Var)) {
-                        if (!gf2Var.a1) {
-                            if (!gf2Var.M && gf2Var.L) {
-                                c41.C(user.first_name, bw1Var).j();
-                                break;
-                            }
-                        } else if (gf2Var.L) {
-                            String str = user.first_name;
-                            b31 b31Var = new b31(bw1Var.getParentActivity(), bw1Var.Da);
-                            b31Var.h(R.raw.ic_admin, "Shield");
-                            io9.q("UserAddedAsAdminHint", null, 2131743364, new Object[]{str}, b31Var.b);
-                            u31.g(bw1Var, b31Var, 1500).j();
-                            break;
+                }
+                k99 k99Var = (k99) arrayList.get(i2);
+                if (i != i2) {
+                    z2 = false;
+                }
+                k99Var.a(z2, z);
+                i2++;
+            }
+            ArrayList arrayList2 = this.n;
+            if (i == 1) {
+                if (z) {
+                    this.d.clear();
+                    int size = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        Object obj = arrayList2.get(i3);
+                        i3++;
+                        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) obj;
+                        if (tL_availableReaction.reaction.equals("👍") || tL_availableReaction.reaction.equals("👎")) {
+                            this.d.add(tL_availableReaction.reaction);
                         }
                     }
-                }
-                break;
-            case 1:
-                gf2Var.o0(false);
-                break;
-            default:
-                if (gf2Var.r) {
-                    long j = gf2Var.n;
-                    qd[] qdVarArr = {new qd(3, null, gf2Var.getParentActivity())};
-                    gf2Var.getMessagesController().r5(gf2Var.s, j, true, false, true, new vi0(qdVarArr, (byte) 4), new vi0(qdVarArr, (byte) 5));
-                    qdVarArr[0].q(300L);
-                }
-                df2 df2Var2 = gf2Var.Y0;
-                if (df2Var2 != null) {
-                    TLRPC.TL_chatAdminRights tL_chatAdminRights = gf2Var.N;
-                    if (!tL_chatAdminRights.change_info && !tL_chatAdminRights.post_messages && !tL_chatAdminRights.manage_direct_messages && !tL_chatAdminRights.manage_welcome_messages && !tL_chatAdminRights.edit_messages && !tL_chatAdminRights.delete_messages && !tL_chatAdminRights.ban_users && !tL_chatAdminRights.invite_users && ((!gf2Var.H || !tL_chatAdminRights.manage_topics) && !tL_chatAdminRights.pin_messages && !tL_chatAdminRights.manage_ranks && !tL_chatAdminRights.add_admins && !tL_chatAdminRights.anonymous && !tL_chatAdminRights.manage_call && ((!gf2Var.F || (!tL_chatAdminRights.post_stories && !tL_chatAdminRights.edit_stories && !tL_chatAdminRights.delete_stories)) && !tL_chatAdminRights.other))) {
-                        i = 0;
+                    if (this.d.isEmpty() && arrayList2.size() >= 2) {
+                        this.d.add(((TLRPC.TL_availableReaction) arrayList2.get(0)).reaction);
+                        this.d.add(((TLRPC.TL_availableReaction) arrayList2.get(1)).reaction);
                     }
-                    df2Var2.b(i, tL_chatAdminRights, gf2Var.P, gf2Var.T);
-                    gf2Var.finishFragment();
-                    break;
                 }
-                break;
+                ye2 ye2Var = this.h;
+                if (ye2Var != null && z) {
+                    ye2Var.p(2, arrayList2.size() + 1);
+                }
+            } else if (!this.d.isEmpty()) {
+                this.d.clear();
+                ye2 ye2Var2 = this.h;
+                if (ye2Var2 != null && z) {
+                    ye2Var2.q(2, arrayList2.size() + 1);
+                }
+            }
+            ye2 ye2Var3 = this.h;
+            if (ye2Var3 != null && z) {
+                ye2Var3.g(1);
+            }
+            ye2 ye2Var4 = this.h;
+            if (ye2Var4 == null || z) {
+                return;
+            }
+            ye2Var4.f();
         }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        final byte b = 1;
+        setHasOwnBackground(true);
+        this.simpleActionBar.setTitle(fg6.M0(2131746062, null));
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new t8(this, (byte) 26));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.n.addAll(getMediaDataController().n);
+        vj5 vj5Var = new vj5(context);
+        vj5Var.setText(fg6.M0(2131753744, null));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.r = linearLayout;
+        linearLayout.setOrientation(1);
+        this.r.setClickable(true);
+        k99 k99Var = new k99(context, null);
+        this.x = k99Var;
+        final byte b2 = 0;
+        k99Var.c(fg6.M0(2131754276, null), false, true);
+        k99 k99Var2 = new k99(context, null);
+        this.y = k99Var2;
+        k99Var2.c(fg6.M0(2131744965, null), false, true);
+        k99 k99Var3 = new k99(context, null);
+        this.E = k99Var3;
+        k99Var3.c(fg6.M0(2131747854, null), false, false);
+        this.r.addView(vj5Var, n0f.o(-1, -2));
+        this.r.addView(this.x, n0f.o(-1, -2));
+        this.r.addView(this.y, n0f.o(-1, -2));
+        this.r.addView(this.E, n0f.o(-1, -2));
+        ArrayList arrayList = this.F;
+        arrayList.clear();
+        arrayList.add(this.x);
+        arrayList.add(this.y);
+        arrayList.add(this.E);
+        this.x.setOnClickListener(new View.OnClickListener(this) { // from class: we2
+            public final /* synthetic */ ze2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                final ze2 ze2Var = this.b;
+                switch (b3) {
+                    case 0:
+                        final byte b4 = 2;
+                        ul.e3(new Runnable() { // from class: xe2
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b5 = b4;
+                                ze2 ze2Var2 = ze2Var;
+                                switch (b5) {
+                                    case 0:
+                                        ze2Var2.a0(2, true);
+                                        break;
+                                    case 1:
+                                        ze2Var2.a0(1, true);
+                                        break;
+                                    default:
+                                        ze2Var2.a0(0, true);
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    case 1:
+                        final byte b5 = 1;
+                        ul.e3(new Runnable() { // from class: xe2
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b52 = b5;
+                                ze2 ze2Var2 = ze2Var;
+                                switch (b52) {
+                                    case 0:
+                                        ze2Var2.a0(2, true);
+                                        break;
+                                    case 1:
+                                        ze2Var2.a0(1, true);
+                                        break;
+                                    default:
+                                        ze2Var2.a0(0, true);
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    default:
+                        final byte b6 = 0;
+                        ul.e3(new Runnable() { // from class: xe2
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b52 = b6;
+                                ze2 ze2Var2 = ze2Var;
+                                switch (b52) {
+                                    case 0:
+                                        ze2Var2.a0(2, true);
+                                        break;
+                                    case 1:
+                                        ze2Var2.a0(1, true);
+                                        break;
+                                    default:
+                                        ze2Var2.a0(0, true);
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                }
+            }
+        });
+        this.y.setOnClickListener(new View.OnClickListener(this) { // from class: we2
+            public final /* synthetic */ ze2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                final ze2 ze2Var = this.b;
+                switch (b3) {
+                    case 0:
+                        final byte b4 = 2;
+                        ul.e3(new Runnable() { // from class: xe2
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b52 = b4;
+                                ze2 ze2Var2 = ze2Var;
+                                switch (b52) {
+                                    case 0:
+                                        ze2Var2.a0(2, true);
+                                        break;
+                                    case 1:
+                                        ze2Var2.a0(1, true);
+                                        break;
+                                    default:
+                                        ze2Var2.a0(0, true);
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    case 1:
+                        final byte b5 = 1;
+                        ul.e3(new Runnable() { // from class: xe2
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b52 = b5;
+                                ze2 ze2Var2 = ze2Var;
+                                switch (b52) {
+                                    case 0:
+                                        ze2Var2.a0(2, true);
+                                        break;
+                                    case 1:
+                                        ze2Var2.a0(1, true);
+                                        break;
+                                    default:
+                                        ze2Var2.a0(0, true);
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    default:
+                        final byte b6 = 0;
+                        ul.e3(new Runnable() { // from class: xe2
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b52 = b6;
+                                ze2 ze2Var2 = ze2Var;
+                                switch (b52) {
+                                    case 0:
+                                        ze2Var2.a0(2, true);
+                                        break;
+                                    case 1:
+                                        ze2Var2.a0(1, true);
+                                        break;
+                                    default:
+                                        ze2Var2.a0(0, true);
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                }
+            }
+        });
+        final byte b3 = 2;
+        this.E.setOnClickListener(new View.OnClickListener(this) { // from class: we2
+            public final /* synthetic */ ze2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b3;
+                final ze2 ze2Var = this.b;
+                switch (b32) {
+                    case 0:
+                        final byte b4 = 2;
+                        ul.e3(new Runnable() { // from class: xe2
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b52 = b4;
+                                ze2 ze2Var2 = ze2Var;
+                                switch (b52) {
+                                    case 0:
+                                        ze2Var2.a0(2, true);
+                                        break;
+                                    case 1:
+                                        ze2Var2.a0(1, true);
+                                        break;
+                                    default:
+                                        ze2Var2.a0(0, true);
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    case 1:
+                        final byte b5 = 1;
+                        ul.e3(new Runnable() { // from class: xe2
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b52 = b5;
+                                ze2 ze2Var2 = ze2Var;
+                                switch (b52) {
+                                    case 0:
+                                        ze2Var2.a0(2, true);
+                                        break;
+                                    case 1:
+                                        ze2Var2.a0(1, true);
+                                        break;
+                                    default:
+                                        ze2Var2.a0(0, true);
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    default:
+                        final byte b6 = 0;
+                        ul.e3(new Runnable() { // from class: xe2
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b52 = b6;
+                                ze2 ze2Var2 = ze2Var;
+                                switch (b52) {
+                                    case 0:
+                                        ze2Var2.a0(2, true);
+                                        break;
+                                    case 1:
+                                        ze2Var2.a0(1, true);
+                                        break;
+                                    default:
+                                        ze2Var2.a0(0, true);
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                }
+            }
+        });
+        k99 k99Var4 = this.x;
+        int i = svb.d6;
+        int x0 = svb.x0(null, i, false);
+        int i2 = svb.i6;
+        qwb.R(k99Var4, svb.g0(x0, svb.x0(null, i2, false)), qwb.M(i), qwb.M(i2), null);
+        qwb.R(this.y, svb.g0(svb.x0(null, i, false), svb.x0(null, i2, false)), qwb.M(i), qwb.M(i2), null);
+        qwb.R(this.E, svb.g0(svb.x0(null, i, false), svb.x0(null, i2, false)), qwb.M(i), qwb.M(i2), null);
+        a0(this.w, false);
+        ce9 ce9Var = new ce9(context, null);
+        this.f = ce9Var;
+        ce9Var.setLayoutManager(new l96());
+        ce9 ce9Var2 = this.f;
+        ye2 ye2Var = new ye2(this, context);
+        this.h = ye2Var;
+        ce9Var2.setAdapter(ye2Var);
+        this.f.setOnItemClickListener(new u(this, (byte) 11));
+        frameLayout.addView(this.f, n0f.g());
+        this.f.y1();
+        this.f.setSectionsDrawBackground(true);
+        this.e = frameLayout;
+        this.fragmentView = frameLayout;
+        this.h.f();
+        return this.e;
+    }
+
+    @Override // ut7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i2 == this.currentAccount) {
+            if (i == yt7.a5) {
+                ArrayList arrayList = this.n;
+                arrayList.clear();
+                arrayList.addAll(getMediaDataController().n);
+                this.h.f();
+                return;
+            }
+            if (i == yt7.A1 && ((Long) objArr[0]).longValue() == (-this.c)) {
+                fp5 fp5Var = this.parentLayout;
+                if (fp5Var == null || fp5Var.getLastFragment() != this) {
+                    removeSelfFromStack();
+                } else {
+                    finishFragment();
+                }
+            }
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ce9 getListViewForSimpleGlass() {
+        return this.f;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        return r7f.a(new x10(this, (byte) 4), svb.d6, svb.G6, svb.z6, svb.i6, svb.a7, svb.B6, svb.p7, svb.f6, svb.g6, svb.O6, svb.P6, svb.Q6, svb.R6);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        qh7 messagesController = getMessagesController();
+        long j = this.c;
+        TLRPC.Chat M0 = messagesController.M0(Long.valueOf(j));
+        this.a = M0;
+        if (M0 == null) {
+            TLRPC.Chat Q = gk7.a0(this.currentAccount).Q(j);
+            this.a = Q;
+            if (Q == null) {
+                return false;
+            }
+            getMessagesController().b4(this.a, true);
+            if (this.b == null) {
+                TLRPC.ChatFull F0 = gk7.a0(this.currentAccount).F0(this.c, se2.T(this.a), new CountDownLatch(1), false, false, 0);
+                this.b = F0;
+                if (F0 == null) {
+                    return false;
+                }
+            }
+        }
+        getNotificationCenter().b(this, yt7.a5);
+        getNotificationCenter().b(this, yt7.A1);
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        qh7 messagesController = getMessagesController();
+        int i = this.s;
+        ArrayList arrayList = this.d;
+        messagesController.getClass();
+        TLRPC.TL_messages_setChatAvailableReactions tL_messages_setChatAvailableReactions = new TLRPC.TL_messages_setChatAvailableReactions();
+        long j = this.c;
+        tL_messages_setChatAvailableReactions.peer = messagesController.j1(-j);
+        if (i == 2) {
+            tL_messages_setChatAvailableReactions.available_reactions = new TLRPC.TL_chatReactionsNone();
+        } else if (i == 0) {
+            tL_messages_setChatAvailableReactions.available_reactions = new TLRPC.TL_chatReactionsAll();
+        } else {
+            TLRPC.TL_chatReactionsSome tL_chatReactionsSome = new TLRPC.TL_chatReactionsSome();
+            tL_messages_setChatAvailableReactions.available_reactions = tL_chatReactionsSome;
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                TLRPC.TL_reactionEmoji tL_reactionEmoji = new TLRPC.TL_reactionEmoji();
+                tL_reactionEmoji.emoticon = (String) arrayList.get(i2);
+                tL_chatReactionsSome.reactions.add(tL_reactionEmoji);
+            }
+        }
+        messagesController.getConnectionsManager().sendRequest(tL_messages_setChatAvailableReactions, new jd7(messagesController, j, tL_messages_setChatAvailableReactions, (byte) 5));
+        getNotificationCenter().n(this, yt7.a5);
+        getNotificationCenter().n(this, yt7.A1);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

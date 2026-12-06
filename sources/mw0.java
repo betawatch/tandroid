@@ -1,51 +1,66 @@
 // default package
 
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Build;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class mw0 {
-    public final String a;
-    public final String b;
-    public final int c;
+public final class mw0 extends WebViewClient {
+    public final /* synthetic */ WebView a;
+    public final /* synthetic */ nw0 b;
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
-    java.lang.NullPointerException
-     */
-    public mw0(JSONObject jSONObject) {
-        this.c = -1;
-        this.a = jSONObject.getString("id");
-        String string = jSONObject.getString(TeXSymbolParser.TYPE_ATTR);
-        switch (string.hashCode()) {
-            case -1829997182:
-                if (string.equals("destructive")) {
-                    this.c = lvb.q7;
-                    break;
-                }
-                break;
-            case -1367724422:
-                if (string.equals("cancel")) {
-                    this.b = ag6.M0(2131752562, null);
-                    return;
-                }
-                break;
-            case 3548:
-                if (string.equals("ok")) {
-                    this.b = ag6.M0(2131747505, null);
-                    return;
-                }
-                break;
-            case 94756344:
-                if (string.equals("close")) {
-                    this.b = ag6.M0(2131751998, null);
-                    return;
-                }
-                break;
-            case 1544803905:
-                string.equals("default");
-                break;
+    public mw0(nw0 nw0Var, WebView webView) {
+        this.b = nw0Var;
+        this.a = webView;
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
+        int i = Build.VERSION.SDK_INT;
+        qw0 qw0Var = this.b.e;
+        if (i >= 26) {
+            StringBuilder sb = new StringBuilder("newWebView.onRenderProcessGone priority=");
+            sb.append(renderProcessGoneDetail == null ? null : Integer.valueOf(renderProcessGoneDetail.rendererPriorityAtExit()));
+            sb.append(" didCrash=");
+            sb.append(renderProcessGoneDetail == null ? null : Boolean.valueOf(renderProcessGoneDetail.didCrash()));
+            qw0Var.b(sb.toString());
+        } else {
+            qw0Var.b("newWebView.onRenderProcessGone");
         }
-        this.b = jSONObject.getString("text");
+        try {
+            if (!ul.M1(qw0Var.getContext())) {
+                return true;
+            }
+            Context context = qw0Var.getContext();
+            uw0 uw0Var = qw0Var.R;
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uw0Var == null ? null : uw0Var.e, context);
+            wd wdVar = alertDialog$Builder.a;
+            wdVar.S = fg6.M0(2131752062, null);
+            wdVar.U = ul.P2(fg6.M0(2131752063, null), -1, 0, new ys0(this, (byte) 3), null);
+            alertDialog$Builder.j(fg6.M0(2131747506, null), null);
+            wdVar.setOnDismissListener(new o1(this, (byte) 8));
+            alertDialog$Builder.o();
+            return true;
+        } catch (Exception e) {
+            if4.g(e, true);
+            return false;
+        }
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
+        uw0 uw0Var = this.b.e.R;
+        if (uw0Var != null) {
+            Uri parse = Uri.parse(str);
+            boolean z = uw0.R0;
+            uw0Var.E(parse, null, !uw0Var.p0, false, false);
+            this.a.destroy();
+        }
+        return true;
     }
 }

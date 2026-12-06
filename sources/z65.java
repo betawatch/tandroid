@@ -1,795 +1,170 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextUtils;
-import java.util.Iterator;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_toncenter;
+import j$.util.DesugarCollections;
+import java.io.ByteArrayOutputStream;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
 public final class z65 {
-    public static final long[] o = {500, 1000, 3000, 5000, 10000};
-    public final int a;
-    public final String b;
-    public final String c;
-    public final v55 d;
-    public final v55 e;
-    public boolean f;
-    public int g;
-    public int h;
-    public int j;
-    public final x65 l;
-    public final x65 m;
-    public final x65 n;
-    public int i = -1;
-    public int k = -1;
+    public final String a;
+    public final long b;
+    public final byte[] c;
+    public final byte[] d;
+    public final int e;
+    public z65 f;
+    public List g;
+    public TL_wallet.WalletOnchainGiftAction h;
+    public TL_stars.StarGift i;
+    public boolean j;
+    public TL_wallet.WalletStakingAction k;
+    public long l;
+    public volatile boolean m;
 
-    /* JADX WARN: Type inference failed for: r0v1, types: [x65] */
-    /* JADX WARN: Type inference failed for: r0v2, types: [x65] */
-    /* JADX WARN: Type inference failed for: r0v3, types: [x65] */
-    public z65(int i, String str, String str2, v55 v55Var, v55 v55Var2) {
-        final byte b = 0;
-        this.l = new Runnable(this) { // from class: x65
-            public final /* synthetic */ z65 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b2 = b;
-                final byte b3 = 0;
-                final z65 z65Var = this.b;
-                final byte b4 = 1;
-                switch (b2) {
-                    case 0:
-                        int i2 = z65Var.a;
-                        if (z65Var.f) {
-                            StringBuilder l = io9.l(i2, "[gram-wallet-polling] account=", " msg_hash=");
-                            l.append(z65Var.b);
-                            l.append(" no answer in 45000 ms");
-                            ef4.b(l.toString());
-                            z65Var.g++;
-                            if (z65Var.i >= 0) {
-                                ConnectionsManager.getInstance(i2).cancelRequest(z65Var.i, true);
-                                z65Var.i = -1;
-                            }
-                            z65Var.b();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        int i3 = z65Var.a;
-                        if (z65Var.f && z65Var.k < 0) {
-                            final int i4 = z65Var.j + 1;
-                            z65Var.j = i4;
-                            TL_toncenter.performApiRequest performapirequest = new TL_toncenter.performApiRequest();
-                            performapirequest.endpoint = "/api/v3/traces";
-                            performapirequest.query = "msg_hash=" + Uri.encode(z65Var.b) + "&include_actions=false";
-                            z65Var.k = ConnectionsManager.getInstance(i3).sendRequestTyped(performapirequest, new qc(b3), new yjc() { // from class: y65
-                                @Override // yjc
-                                public final void a(Object obj, Object obj2) {
-                                    byte b5 = b4;
-                                    boolean z = false;
-                                    int i5 = i4;
-                                    z65 z65Var2 = z65Var;
-                                    switch (b5) {
-                                        case 0:
-                                            TL_wallet.walletTransactions wallettransactions = (TL_wallet.walletTransactions) obj;
-                                            TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                                            if (z65Var2.f && z65Var2.g == i5) {
-                                                z65Var2.i = -1;
-                                                pl.r(z65Var2.l);
-                                                StringBuilder sb = new StringBuilder("[gram-wallet-polling] account=");
-                                                sb.append(z65Var2.a);
-                                                sb.append(" msg_hash=");
-                                                sb.append(z65Var2.b);
-                                                sb.append(" transactions=");
-                                                sb.append(wallettransactions == null ? "none" : Integer.valueOf(wallettransactions.transactions.size()));
-                                                sb.append(" errorCode=");
-                                                sb.append(tL_error != null ? Integer.valueOf(tL_error.code) : "none");
-                                                ef4.b(sb.toString());
-                                                if (tL_error == null && wallettransactions != null) {
-                                                    v55 v55Var3 = z65Var2.d;
-                                                    c cVar = v55Var3.a;
-                                                    TL_wallet.walletTransaction wallettransaction = v55Var3.b;
-                                                    int i6 = cVar.a;
-                                                    c.o(wallettransactions.transactions);
-                                                    Iterator<TL_wallet.walletTransaction> it = wallettransactions.transactions.iterator();
-                                                    if (it.hasNext()) {
-                                                        TL_wallet.walletTransaction next = it.next();
-                                                        kh7.s1(i6).k4(wallettransactions.users, false);
-                                                        kh7.s1(i6).d4(wallettransactions.chats, false);
-                                                        cVar.c(wallettransaction, next);
-                                                        cVar.M();
-                                                        z65Var2.c();
-                                                        break;
-                                                    }
-                                                }
-                                                if (z65Var2.f && z65Var2.g == i5) {
-                                                    z65Var2.b();
-                                                    break;
-                                                }
-                                            }
-                                            break;
-                                        default:
-                                            TL_toncenter.apiResponse apiresponse = (TL_toncenter.apiResponse) obj;
-                                            TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                                            String str3 = z65Var2.b;
-                                            if (z65Var2.f && z65Var2.j == i5) {
-                                                z65Var2.k = -1;
-                                                if (apiresponse == null || apiresponse.response == null) {
-                                                    StringBuilder p = xq8.p("[gram-wallet-polling] chain: msg_hash=", str3, " errorCode=");
-                                                    p.append(tL_error2 != null ? Integer.valueOf(tL_error2.code) : "none");
-                                                    ef4.b(p.toString());
-                                                } else {
-                                                    try {
-                                                        z = z65Var2.a(new JSONObject(apiresponse.response.data));
-                                                    } catch (Exception e) {
-                                                        ef4.e("[gram-wallet-polling] chain: bad traces response for msg_hash=" + str3, e);
-                                                    }
-                                                }
-                                                if (!z) {
-                                                    x65 x65Var = z65Var2.m;
-                                                    if (z65Var2.f) {
-                                                        pl.r(x65Var);
-                                                        pl.f3(x65Var, 10000L);
-                                                        break;
-                                                    }
-                                                } else {
-                                                    z65Var2.c();
-                                                    break;
-                                                }
-                                            }
-                                            break;
-                                    }
-                                }
-                            }, kh7.s1(i3).u3, 0);
-                            break;
-                        }
-                        break;
-                    default:
-                        if (z65Var.f) {
-                            final int i5 = z65Var.g + 1;
-                            z65Var.g = i5;
-                            TL_wallet.getTransactionsByMsgHash gettransactionsbymsghash = new TL_wallet.getTransactionsByMsgHash();
-                            gettransactionsbymsghash.msg_hash.add(z65Var.b);
-                            pl.f3(z65Var.l, 45000L);
-                            z65Var.i = ConnectionsManager.getInstance(z65Var.a).sendRequestTyped(gettransactionsbymsghash, new qc(b3), new yjc() { // from class: y65
-                                @Override // yjc
-                                public final void a(Object obj, Object obj2) {
-                                    byte b5 = b3;
-                                    boolean z = false;
-                                    int i52 = i5;
-                                    z65 z65Var2 = z65Var;
-                                    switch (b5) {
-                                        case 0:
-                                            TL_wallet.walletTransactions wallettransactions = (TL_wallet.walletTransactions) obj;
-                                            TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                                            if (z65Var2.f && z65Var2.g == i52) {
-                                                z65Var2.i = -1;
-                                                pl.r(z65Var2.l);
-                                                StringBuilder sb = new StringBuilder("[gram-wallet-polling] account=");
-                                                sb.append(z65Var2.a);
-                                                sb.append(" msg_hash=");
-                                                sb.append(z65Var2.b);
-                                                sb.append(" transactions=");
-                                                sb.append(wallettransactions == null ? "none" : Integer.valueOf(wallettransactions.transactions.size()));
-                                                sb.append(" errorCode=");
-                                                sb.append(tL_error != null ? Integer.valueOf(tL_error.code) : "none");
-                                                ef4.b(sb.toString());
-                                                if (tL_error == null && wallettransactions != null) {
-                                                    v55 v55Var3 = z65Var2.d;
-                                                    c cVar = v55Var3.a;
-                                                    TL_wallet.walletTransaction wallettransaction = v55Var3.b;
-                                                    int i6 = cVar.a;
-                                                    c.o(wallettransactions.transactions);
-                                                    Iterator<TL_wallet.walletTransaction> it = wallettransactions.transactions.iterator();
-                                                    if (it.hasNext()) {
-                                                        TL_wallet.walletTransaction next = it.next();
-                                                        kh7.s1(i6).k4(wallettransactions.users, false);
-                                                        kh7.s1(i6).d4(wallettransactions.chats, false);
-                                                        cVar.c(wallettransaction, next);
-                                                        cVar.M();
-                                                        z65Var2.c();
-                                                        break;
-                                                    }
-                                                }
-                                                if (z65Var2.f && z65Var2.g == i52) {
-                                                    z65Var2.b();
-                                                    break;
-                                                }
-                                            }
-                                            break;
-                                        default:
-                                            TL_toncenter.apiResponse apiresponse = (TL_toncenter.apiResponse) obj;
-                                            TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                                            String str3 = z65Var2.b;
-                                            if (z65Var2.f && z65Var2.j == i52) {
-                                                z65Var2.k = -1;
-                                                if (apiresponse == null || apiresponse.response == null) {
-                                                    StringBuilder p = xq8.p("[gram-wallet-polling] chain: msg_hash=", str3, " errorCode=");
-                                                    p.append(tL_error2 != null ? Integer.valueOf(tL_error2.code) : "none");
-                                                    ef4.b(p.toString());
-                                                } else {
-                                                    try {
-                                                        z = z65Var2.a(new JSONObject(apiresponse.response.data));
-                                                    } catch (Exception e) {
-                                                        ef4.e("[gram-wallet-polling] chain: bad traces response for msg_hash=" + str3, e);
-                                                    }
-                                                }
-                                                if (!z) {
-                                                    x65 x65Var = z65Var2.m;
-                                                    if (z65Var2.f) {
-                                                        pl.r(x65Var);
-                                                        pl.f3(x65Var, 10000L);
-                                                        break;
-                                                    }
-                                                } else {
-                                                    z65Var2.c();
-                                                    break;
-                                                }
-                                            }
-                                            break;
-                                    }
-                                }
-                            });
-                            break;
-                        }
-                        break;
-                }
-            }
-        };
-        final byte b2 = 1;
-        this.m = new Runnable(this) { // from class: x65
-            public final /* synthetic */ z65 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b2;
-                final byte b3 = 0;
-                final z65 z65Var = this.b;
-                final byte b4 = 1;
-                switch (b22) {
-                    case 0:
-                        int i2 = z65Var.a;
-                        if (z65Var.f) {
-                            StringBuilder l = io9.l(i2, "[gram-wallet-polling] account=", " msg_hash=");
-                            l.append(z65Var.b);
-                            l.append(" no answer in 45000 ms");
-                            ef4.b(l.toString());
-                            z65Var.g++;
-                            if (z65Var.i >= 0) {
-                                ConnectionsManager.getInstance(i2).cancelRequest(z65Var.i, true);
-                                z65Var.i = -1;
-                            }
-                            z65Var.b();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        int i3 = z65Var.a;
-                        if (z65Var.f && z65Var.k < 0) {
-                            final int i4 = z65Var.j + 1;
-                            z65Var.j = i4;
-                            TL_toncenter.performApiRequest performapirequest = new TL_toncenter.performApiRequest();
-                            performapirequest.endpoint = "/api/v3/traces";
-                            performapirequest.query = "msg_hash=" + Uri.encode(z65Var.b) + "&include_actions=false";
-                            z65Var.k = ConnectionsManager.getInstance(i3).sendRequestTyped(performapirequest, new qc(b3), new yjc() { // from class: y65
-                                @Override // yjc
-                                public final void a(Object obj, Object obj2) {
-                                    byte b5 = b4;
-                                    boolean z = false;
-                                    int i52 = i4;
-                                    z65 z65Var2 = z65Var;
-                                    switch (b5) {
-                                        case 0:
-                                            TL_wallet.walletTransactions wallettransactions = (TL_wallet.walletTransactions) obj;
-                                            TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                                            if (z65Var2.f && z65Var2.g == i52) {
-                                                z65Var2.i = -1;
-                                                pl.r(z65Var2.l);
-                                                StringBuilder sb = new StringBuilder("[gram-wallet-polling] account=");
-                                                sb.append(z65Var2.a);
-                                                sb.append(" msg_hash=");
-                                                sb.append(z65Var2.b);
-                                                sb.append(" transactions=");
-                                                sb.append(wallettransactions == null ? "none" : Integer.valueOf(wallettransactions.transactions.size()));
-                                                sb.append(" errorCode=");
-                                                sb.append(tL_error != null ? Integer.valueOf(tL_error.code) : "none");
-                                                ef4.b(sb.toString());
-                                                if (tL_error == null && wallettransactions != null) {
-                                                    v55 v55Var3 = z65Var2.d;
-                                                    c cVar = v55Var3.a;
-                                                    TL_wallet.walletTransaction wallettransaction = v55Var3.b;
-                                                    int i6 = cVar.a;
-                                                    c.o(wallettransactions.transactions);
-                                                    Iterator<TL_wallet.walletTransaction> it = wallettransactions.transactions.iterator();
-                                                    if (it.hasNext()) {
-                                                        TL_wallet.walletTransaction next = it.next();
-                                                        kh7.s1(i6).k4(wallettransactions.users, false);
-                                                        kh7.s1(i6).d4(wallettransactions.chats, false);
-                                                        cVar.c(wallettransaction, next);
-                                                        cVar.M();
-                                                        z65Var2.c();
-                                                        break;
-                                                    }
-                                                }
-                                                if (z65Var2.f && z65Var2.g == i52) {
-                                                    z65Var2.b();
-                                                    break;
-                                                }
-                                            }
-                                            break;
-                                        default:
-                                            TL_toncenter.apiResponse apiresponse = (TL_toncenter.apiResponse) obj;
-                                            TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                                            String str3 = z65Var2.b;
-                                            if (z65Var2.f && z65Var2.j == i52) {
-                                                z65Var2.k = -1;
-                                                if (apiresponse == null || apiresponse.response == null) {
-                                                    StringBuilder p = xq8.p("[gram-wallet-polling] chain: msg_hash=", str3, " errorCode=");
-                                                    p.append(tL_error2 != null ? Integer.valueOf(tL_error2.code) : "none");
-                                                    ef4.b(p.toString());
-                                                } else {
-                                                    try {
-                                                        z = z65Var2.a(new JSONObject(apiresponse.response.data));
-                                                    } catch (Exception e) {
-                                                        ef4.e("[gram-wallet-polling] chain: bad traces response for msg_hash=" + str3, e);
-                                                    }
-                                                }
-                                                if (!z) {
-                                                    x65 x65Var = z65Var2.m;
-                                                    if (z65Var2.f) {
-                                                        pl.r(x65Var);
-                                                        pl.f3(x65Var, 10000L);
-                                                        break;
-                                                    }
-                                                } else {
-                                                    z65Var2.c();
-                                                    break;
-                                                }
-                                            }
-                                            break;
-                                    }
-                                }
-                            }, kh7.s1(i3).u3, 0);
-                            break;
-                        }
-                        break;
-                    default:
-                        if (z65Var.f) {
-                            final int i5 = z65Var.g + 1;
-                            z65Var.g = i5;
-                            TL_wallet.getTransactionsByMsgHash gettransactionsbymsghash = new TL_wallet.getTransactionsByMsgHash();
-                            gettransactionsbymsghash.msg_hash.add(z65Var.b);
-                            pl.f3(z65Var.l, 45000L);
-                            z65Var.i = ConnectionsManager.getInstance(z65Var.a).sendRequestTyped(gettransactionsbymsghash, new qc(b3), new yjc() { // from class: y65
-                                @Override // yjc
-                                public final void a(Object obj, Object obj2) {
-                                    byte b5 = b3;
-                                    boolean z = false;
-                                    int i52 = i5;
-                                    z65 z65Var2 = z65Var;
-                                    switch (b5) {
-                                        case 0:
-                                            TL_wallet.walletTransactions wallettransactions = (TL_wallet.walletTransactions) obj;
-                                            TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                                            if (z65Var2.f && z65Var2.g == i52) {
-                                                z65Var2.i = -1;
-                                                pl.r(z65Var2.l);
-                                                StringBuilder sb = new StringBuilder("[gram-wallet-polling] account=");
-                                                sb.append(z65Var2.a);
-                                                sb.append(" msg_hash=");
-                                                sb.append(z65Var2.b);
-                                                sb.append(" transactions=");
-                                                sb.append(wallettransactions == null ? "none" : Integer.valueOf(wallettransactions.transactions.size()));
-                                                sb.append(" errorCode=");
-                                                sb.append(tL_error != null ? Integer.valueOf(tL_error.code) : "none");
-                                                ef4.b(sb.toString());
-                                                if (tL_error == null && wallettransactions != null) {
-                                                    v55 v55Var3 = z65Var2.d;
-                                                    c cVar = v55Var3.a;
-                                                    TL_wallet.walletTransaction wallettransaction = v55Var3.b;
-                                                    int i6 = cVar.a;
-                                                    c.o(wallettransactions.transactions);
-                                                    Iterator<TL_wallet.walletTransaction> it = wallettransactions.transactions.iterator();
-                                                    if (it.hasNext()) {
-                                                        TL_wallet.walletTransaction next = it.next();
-                                                        kh7.s1(i6).k4(wallettransactions.users, false);
-                                                        kh7.s1(i6).d4(wallettransactions.chats, false);
-                                                        cVar.c(wallettransaction, next);
-                                                        cVar.M();
-                                                        z65Var2.c();
-                                                        break;
-                                                    }
-                                                }
-                                                if (z65Var2.f && z65Var2.g == i52) {
-                                                    z65Var2.b();
-                                                    break;
-                                                }
-                                            }
-                                            break;
-                                        default:
-                                            TL_toncenter.apiResponse apiresponse = (TL_toncenter.apiResponse) obj;
-                                            TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                                            String str3 = z65Var2.b;
-                                            if (z65Var2.f && z65Var2.j == i52) {
-                                                z65Var2.k = -1;
-                                                if (apiresponse == null || apiresponse.response == null) {
-                                                    StringBuilder p = xq8.p("[gram-wallet-polling] chain: msg_hash=", str3, " errorCode=");
-                                                    p.append(tL_error2 != null ? Integer.valueOf(tL_error2.code) : "none");
-                                                    ef4.b(p.toString());
-                                                } else {
-                                                    try {
-                                                        z = z65Var2.a(new JSONObject(apiresponse.response.data));
-                                                    } catch (Exception e) {
-                                                        ef4.e("[gram-wallet-polling] chain: bad traces response for msg_hash=" + str3, e);
-                                                    }
-                                                }
-                                                if (!z) {
-                                                    x65 x65Var = z65Var2.m;
-                                                    if (z65Var2.f) {
-                                                        pl.r(x65Var);
-                                                        pl.f3(x65Var, 10000L);
-                                                        break;
-                                                    }
-                                                } else {
-                                                    z65Var2.c();
-                                                    break;
-                                                }
-                                            }
-                                            break;
-                                    }
-                                }
-                            });
-                            break;
-                        }
-                        break;
-                }
-            }
-        };
-        final byte b3 = 2;
-        this.n = new Runnable(this) { // from class: x65
-            public final /* synthetic */ z65 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b3;
-                final byte b32 = 0;
-                final z65 z65Var = this.b;
-                final byte b4 = 1;
-                switch (b22) {
-                    case 0:
-                        int i2 = z65Var.a;
-                        if (z65Var.f) {
-                            StringBuilder l = io9.l(i2, "[gram-wallet-polling] account=", " msg_hash=");
-                            l.append(z65Var.b);
-                            l.append(" no answer in 45000 ms");
-                            ef4.b(l.toString());
-                            z65Var.g++;
-                            if (z65Var.i >= 0) {
-                                ConnectionsManager.getInstance(i2).cancelRequest(z65Var.i, true);
-                                z65Var.i = -1;
-                            }
-                            z65Var.b();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        int i3 = z65Var.a;
-                        if (z65Var.f && z65Var.k < 0) {
-                            final int i4 = z65Var.j + 1;
-                            z65Var.j = i4;
-                            TL_toncenter.performApiRequest performapirequest = new TL_toncenter.performApiRequest();
-                            performapirequest.endpoint = "/api/v3/traces";
-                            performapirequest.query = "msg_hash=" + Uri.encode(z65Var.b) + "&include_actions=false";
-                            z65Var.k = ConnectionsManager.getInstance(i3).sendRequestTyped(performapirequest, new qc(b32), new yjc() { // from class: y65
-                                @Override // yjc
-                                public final void a(Object obj, Object obj2) {
-                                    byte b5 = b4;
-                                    boolean z = false;
-                                    int i52 = i4;
-                                    z65 z65Var2 = z65Var;
-                                    switch (b5) {
-                                        case 0:
-                                            TL_wallet.walletTransactions wallettransactions = (TL_wallet.walletTransactions) obj;
-                                            TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                                            if (z65Var2.f && z65Var2.g == i52) {
-                                                z65Var2.i = -1;
-                                                pl.r(z65Var2.l);
-                                                StringBuilder sb = new StringBuilder("[gram-wallet-polling] account=");
-                                                sb.append(z65Var2.a);
-                                                sb.append(" msg_hash=");
-                                                sb.append(z65Var2.b);
-                                                sb.append(" transactions=");
-                                                sb.append(wallettransactions == null ? "none" : Integer.valueOf(wallettransactions.transactions.size()));
-                                                sb.append(" errorCode=");
-                                                sb.append(tL_error != null ? Integer.valueOf(tL_error.code) : "none");
-                                                ef4.b(sb.toString());
-                                                if (tL_error == null && wallettransactions != null) {
-                                                    v55 v55Var3 = z65Var2.d;
-                                                    c cVar = v55Var3.a;
-                                                    TL_wallet.walletTransaction wallettransaction = v55Var3.b;
-                                                    int i6 = cVar.a;
-                                                    c.o(wallettransactions.transactions);
-                                                    Iterator<TL_wallet.walletTransaction> it = wallettransactions.transactions.iterator();
-                                                    if (it.hasNext()) {
-                                                        TL_wallet.walletTransaction next = it.next();
-                                                        kh7.s1(i6).k4(wallettransactions.users, false);
-                                                        kh7.s1(i6).d4(wallettransactions.chats, false);
-                                                        cVar.c(wallettransaction, next);
-                                                        cVar.M();
-                                                        z65Var2.c();
-                                                        break;
-                                                    }
-                                                }
-                                                if (z65Var2.f && z65Var2.g == i52) {
-                                                    z65Var2.b();
-                                                    break;
-                                                }
-                                            }
-                                            break;
-                                        default:
-                                            TL_toncenter.apiResponse apiresponse = (TL_toncenter.apiResponse) obj;
-                                            TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                                            String str3 = z65Var2.b;
-                                            if (z65Var2.f && z65Var2.j == i52) {
-                                                z65Var2.k = -1;
-                                                if (apiresponse == null || apiresponse.response == null) {
-                                                    StringBuilder p = xq8.p("[gram-wallet-polling] chain: msg_hash=", str3, " errorCode=");
-                                                    p.append(tL_error2 != null ? Integer.valueOf(tL_error2.code) : "none");
-                                                    ef4.b(p.toString());
-                                                } else {
-                                                    try {
-                                                        z = z65Var2.a(new JSONObject(apiresponse.response.data));
-                                                    } catch (Exception e) {
-                                                        ef4.e("[gram-wallet-polling] chain: bad traces response for msg_hash=" + str3, e);
-                                                    }
-                                                }
-                                                if (!z) {
-                                                    x65 x65Var = z65Var2.m;
-                                                    if (z65Var2.f) {
-                                                        pl.r(x65Var);
-                                                        pl.f3(x65Var, 10000L);
-                                                        break;
-                                                    }
-                                                } else {
-                                                    z65Var2.c();
-                                                    break;
-                                                }
-                                            }
-                                            break;
-                                    }
-                                }
-                            }, kh7.s1(i3).u3, 0);
-                            break;
-                        }
-                        break;
-                    default:
-                        if (z65Var.f) {
-                            final int i5 = z65Var.g + 1;
-                            z65Var.g = i5;
-                            TL_wallet.getTransactionsByMsgHash gettransactionsbymsghash = new TL_wallet.getTransactionsByMsgHash();
-                            gettransactionsbymsghash.msg_hash.add(z65Var.b);
-                            pl.f3(z65Var.l, 45000L);
-                            z65Var.i = ConnectionsManager.getInstance(z65Var.a).sendRequestTyped(gettransactionsbymsghash, new qc(b32), new yjc() { // from class: y65
-                                @Override // yjc
-                                public final void a(Object obj, Object obj2) {
-                                    byte b5 = b32;
-                                    boolean z = false;
-                                    int i52 = i5;
-                                    z65 z65Var2 = z65Var;
-                                    switch (b5) {
-                                        case 0:
-                                            TL_wallet.walletTransactions wallettransactions = (TL_wallet.walletTransactions) obj;
-                                            TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                                            if (z65Var2.f && z65Var2.g == i52) {
-                                                z65Var2.i = -1;
-                                                pl.r(z65Var2.l);
-                                                StringBuilder sb = new StringBuilder("[gram-wallet-polling] account=");
-                                                sb.append(z65Var2.a);
-                                                sb.append(" msg_hash=");
-                                                sb.append(z65Var2.b);
-                                                sb.append(" transactions=");
-                                                sb.append(wallettransactions == null ? "none" : Integer.valueOf(wallettransactions.transactions.size()));
-                                                sb.append(" errorCode=");
-                                                sb.append(tL_error != null ? Integer.valueOf(tL_error.code) : "none");
-                                                ef4.b(sb.toString());
-                                                if (tL_error == null && wallettransactions != null) {
-                                                    v55 v55Var3 = z65Var2.d;
-                                                    c cVar = v55Var3.a;
-                                                    TL_wallet.walletTransaction wallettransaction = v55Var3.b;
-                                                    int i6 = cVar.a;
-                                                    c.o(wallettransactions.transactions);
-                                                    Iterator<TL_wallet.walletTransaction> it = wallettransactions.transactions.iterator();
-                                                    if (it.hasNext()) {
-                                                        TL_wallet.walletTransaction next = it.next();
-                                                        kh7.s1(i6).k4(wallettransactions.users, false);
-                                                        kh7.s1(i6).d4(wallettransactions.chats, false);
-                                                        cVar.c(wallettransaction, next);
-                                                        cVar.M();
-                                                        z65Var2.c();
-                                                        break;
-                                                    }
-                                                }
-                                                if (z65Var2.f && z65Var2.g == i52) {
-                                                    z65Var2.b();
-                                                    break;
-                                                }
-                                            }
-                                            break;
-                                        default:
-                                            TL_toncenter.apiResponse apiresponse = (TL_toncenter.apiResponse) obj;
-                                            TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                                            String str3 = z65Var2.b;
-                                            if (z65Var2.f && z65Var2.j == i52) {
-                                                z65Var2.k = -1;
-                                                if (apiresponse == null || apiresponse.response == null) {
-                                                    StringBuilder p = xq8.p("[gram-wallet-polling] chain: msg_hash=", str3, " errorCode=");
-                                                    p.append(tL_error2 != null ? Integer.valueOf(tL_error2.code) : "none");
-                                                    ef4.b(p.toString());
-                                                } else {
-                                                    try {
-                                                        z = z65Var2.a(new JSONObject(apiresponse.response.data));
-                                                    } catch (Exception e) {
-                                                        ef4.e("[gram-wallet-polling] chain: bad traces response for msg_hash=" + str3, e);
-                                                    }
-                                                }
-                                                if (!z) {
-                                                    x65 x65Var = z65Var2.m;
-                                                    if (z65Var2.f) {
-                                                        pl.r(x65Var);
-                                                        pl.f3(x65Var, 10000L);
-                                                        break;
-                                                    }
-                                                } else {
-                                                    z65Var2.c();
-                                                    break;
-                                                }
-                                            }
-                                            break;
-                                    }
-                                }
-                            });
-                            break;
-                        }
-                        break;
-                }
-            }
-        };
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = v55Var;
-        this.e = v55Var2;
+    public z65(String str, long j, byte[] bArr, byte[] bArr2, int i) {
+        this.a = str;
+        this.b = j;
+        this.c = bArr;
+        this.d = bArr2;
+        this.e = i;
     }
 
-    public final boolean a(JSONObject jSONObject) {
-        JSONObject jSONObject2;
-        JSONObject optJSONObject;
-        q65 q65Var;
-        JSONArray optJSONArray = jSONObject.optJSONArray("traces");
-        JSONObject jSONObject3 = null;
-        JSONObject optJSONObject2 = optJSONArray == null ? null : optJSONArray.optJSONObject(0);
-        String str = this.b;
-        if (optJSONObject2 == null) {
-            ef4.b("[gram-wallet-polling] chain: msg_hash=" + str + " not on chain yet");
-            return false;
+    public static z65 a(ArrayList arrayList) {
+        if (arrayList == null || arrayList.isEmpty() || arrayList.size() > 255) {
+            eg6.i("Invalid prepared message count");
+            return null;
         }
-        JSONObject optJSONObject3 = optJSONObject2.optJSONObject("trace_info");
-        String optString = optJSONObject3 == null ? "" : optJSONObject3.optString("trace_state");
-        boolean z = !optJSONObject2.optBoolean("is_incomplete", true) && "complete".equals(optString) && (optJSONObject3 == null || optJSONObject3.optInt("pending_messages", 0) == 0);
-        JSONObject optJSONObject4 = optJSONObject2.optJSONObject("transactions");
-        JSONArray optJSONArray2 = optJSONObject2.optJSONArray("transactions_order");
-        if (optJSONObject4 == null || optJSONArray2 == null) {
-            jSONObject2 = null;
+        if (arrayList.size() == 1) {
+            return b((TL_stars.TL_payments_starGiftOnchainOfferTxMessage) arrayList.get(0));
+        }
+        ArrayList arrayList2 = new ArrayList(arrayList.size());
+        int size = arrayList.size();
+        long j = 0;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            z65 b = b((TL_stars.TL_payments_starGiftOnchainOfferTxMessage) obj);
+            arrayList2.add(b);
+            j += b.b;
+        }
+        z65 z65Var = (z65) arrayList2.get(0);
+        z65 z65Var2 = new z65(z65Var.a, j, z65Var.c, z65Var.d, z65Var.e);
+        z65Var2.g = DesugarCollections.unmodifiableList(arrayList2);
+        return z65Var2;
+    }
+
+    public static z65 b(TL_stars.TL_payments_starGiftOnchainOfferTxMessage tL_payments_starGiftOnchainOfferTxMessage) {
+        byte[] bArr;
+        int[] iArr;
+        TL_stars.TL_payments_starGiftOnchainOfferTxInitState tL_payments_starGiftOnchainOfferTxInitState = tL_payments_starGiftOnchainOfferTxMessage.init_state;
+        rd rdVar = null;
+        if (tL_payments_starGiftOnchainOfferTxInitState != null) {
+            byte[] bArr2 = tL_payments_starGiftOnchainOfferTxInitState.code;
+            byte[] bArr3 = tL_payments_starGiftOnchainOfferTxInitState.data;
+            rd b = (bArr2 == null || bArr2.length <= 0) ? null : d9f.b(bArr2);
+            if (bArr3 != null && bArr3.length > 0) {
+                rdVar = d9f.b(bArr3);
+            }
+            ArrayList arrayList = new ArrayList();
+            o4c o4cVar = new o4c();
+            arrayList.add(o4cVar);
+            ArrayList arrayList2 = new ArrayList();
+            if (b != null) {
+                arrayList2.add(Integer.valueOf(d9f.a(arrayList, b)));
+            }
+            if (rdVar != null) {
+                arrayList2.add(Integer.valueOf(d9f.a(arrayList, rdVar)));
+            }
+            o4cVar.c = new byte[]{(byte) ((((b != null ? 4 : 0) | (rdVar != null ? 2 : 0)) << 3) | 4)};
+            o4cVar.d = new int[arrayList2.size()];
+            int i = 0;
+            while (true) {
+                iArr = o4cVar.d;
+                if (i >= iArr.length) {
+                    break;
+                }
+                iArr[i] = ((Integer) arrayList2.get(i)).intValue();
+                i++;
+            }
+            o4cVar.a = iArr.length;
+            o4cVar.b = 1;
+            int size = arrayList.size();
+            int i2 = 1;
+            while (i2 < 4 && (size >>> (i2 << 3)) != 0) {
+                i2++;
+            }
+            int size2 = arrayList.size();
+            int i3 = 0;
+            int i4 = 0;
+            while (i4 < size2) {
+                Object obj = arrayList.get(i4);
+                i4++;
+                o4c o4cVar2 = (o4c) obj;
+                i3 += (o4cVar2.d.length * i2) + o4cVar2.c.length + 2;
+            }
+            int i5 = 1;
+            while (i5 < 4 && (i3 >>> (i5 << 3)) != 0) {
+                i5++;
+            }
+            int max = Math.max(1, i5);
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            d9f.d(byteArrayOutputStream, -1242653582, 4);
+            byteArrayOutputStream.write(i2 | 64);
+            byteArrayOutputStream.write(max);
+            d9f.d(byteArrayOutputStream, arrayList.size(), i2);
+            d9f.d(byteArrayOutputStream, 1, i2);
+            d9f.d(byteArrayOutputStream, 0, i2);
+            d9f.d(byteArrayOutputStream, i3, max);
+            d9f.d(byteArrayOutputStream, 0, i2);
+            int size3 = arrayList.size();
+            int i6 = 0;
+            while (i6 < size3) {
+                Object obj2 = arrayList.get(i6);
+                i6++;
+                o4c o4cVar3 = (o4c) obj2;
+                byteArrayOutputStream.write(o4cVar3.a);
+                byteArrayOutputStream.write(o4cVar3.b);
+                byte[] bArr4 = o4cVar3.c;
+                byteArrayOutputStream.write(bArr4, 0, bArr4.length);
+                for (int i7 : o4cVar3.d) {
+                    d9f.d(byteArrayOutputStream, i7, i2);
+                }
+            }
+            byte[] byteArray = byteArrayOutputStream.toByteArray();
+            if (d9f.a == null) {
+                int[] iArr2 = new int[256];
+                for (int i8 = 0; i8 < 256; i8++) {
+                    int i9 = i8;
+                    for (int i10 = 0; i10 < 8; i10++) {
+                        int i11 = i9 & 1;
+                        i9 >>>= 1;
+                        if (i11 != 0) {
+                            i9 ^= -2097792136;
+                        }
+                    }
+                    iArr2[i8] = i9;
+                }
+                d9f.a = iArr2;
+            }
+            int i12 = -1;
+            for (byte b2 : byteArray) {
+                i12 = (i12 >>> 8) ^ d9f.a[(b2 ^ i12) & yt7.d4];
+            }
+            int i13 = ~i12;
+            byte[] bArr5 = new byte[byteArray.length + 4];
+            System.arraycopy(byteArray, 0, bArr5, 0, byteArray.length);
+            bArr5[byteArray.length] = (byte) i13;
+            bArr5[byteArray.length + 1] = (byte) (i13 >>> 8);
+            bArr5[byteArray.length + 2] = (byte) (i13 >>> 16);
+            bArr5[byteArray.length + 3] = (byte) (i13 >>> 24);
+            bArr = bArr5;
         } else {
-            jSONObject2 = null;
-            for (int i = 0; i < optJSONArray2.length() && jSONObject2 == null; i++) {
-                JSONObject optJSONObject5 = optJSONObject4.optJSONObject(optJSONArray2.optString(i));
-                if (optJSONObject5 != null && c.b(optJSONObject5.optString("account"), this.c)) {
-                    jSONObject2 = optJSONObject5;
-                }
-            }
+            bArr = null;
         }
-        if (jSONObject2 == null) {
-            StringBuilder p = xq8.p("[gram-wallet-polling] chain: msg_hash=", str, " trace=");
-            p.append(optJSONObject2.optString("trace_id"));
-            p.append(" state=");
-            p.append(optString);
-            io9.r(", no transaction of the wallet yet", p);
-            return false;
-        }
-        JSONObject optJSONObject6 = jSONObject2.optJSONObject("description");
-        if (optJSONObject6 == null) {
-            optJSONObject = null;
-        } else {
-            optJSONObject = optJSONObject6.optJSONObject("compute_ph");
-            jSONObject3 = optJSONObject6.optJSONObject("action");
-        }
-        boolean z2 = (optJSONObject6 == null || optJSONObject6.optBoolean("aborted", false) || (optJSONObject != null && !optJSONObject.optBoolean("success", true)) || (jSONObject3 != null && !jSONObject3.optBoolean("success", true))) ? false : true;
-        JSONObject optJSONObject7 = jSONObject2.optJSONObject("in_msg");
-        String optString2 = jSONObject2.optString("hash");
-        String str2 = jSONObject2.optString("lt") + ":" + optString2;
-        StringBuilder p2 = xq8.p("[gram-wallet-polling] chain: expected msg_hash=", str, ", trace=");
-        p2.append(optJSONObject2.optString("trace_id"));
-        p2.append(" (external ");
-        p2.append(optJSONObject2.optString("external_hash"));
-        p2.append(") state=");
-        p2.append(optString);
-        p2.append(" complete=");
-        p2.append(z);
-        xq8.z(", wallet tx id=", str2, " in_msg=", p2);
-        p2.append(optJSONObject7 == null ? "none" : optJSONObject7.optString("hash"));
-        p2.append(" success=");
-        p2.append(z2);
-        ef4.b(p2.toString());
-        if (!z || TextUtils.isEmpty(optString2)) {
-            return false;
-        }
-        v55 v55Var = this.e;
-        c cVar = v55Var.a;
-        TL_wallet.walletTransaction wallettransaction = v55Var.b;
-        if (!wallettransaction.pending) {
-            return true;
-        }
-        StringBuilder sb = new StringBuilder("send completed by the chain: msg_hash=");
-        wx6.v(sb, wallettransaction.messageHash, ", id=", str2, ", success=");
-        sb.append(z2);
-        c.S(sb.toString());
-        wallettransaction.id = str2;
-        cVar.g(wallettransaction, z2, optString2);
-        if (wallettransaction.nft != null && (q65Var = cVar.o) != null) {
-            q65Var.h(wallettransaction);
-            cVar.o.d();
-        }
-        cVar.M();
-        return true;
-    }
-
-    public final void b() {
-        if (this.f) {
-            int i = this.h;
-            long j = o[i];
-            if (i < 4) {
-                this.h = i + 1;
-            }
-            pl.f3(this.n, j);
-        }
-    }
-
-    public final void c() {
-        this.f = false;
-        this.g++;
-        this.j++;
-        pl.r(this.n);
-        pl.r(this.l);
-        pl.r(this.m);
-        int i = this.i;
-        int i2 = this.a;
-        if (i >= 0) {
-            ConnectionsManager.getInstance(i2).cancelRequest(this.i, true);
-            this.i = -1;
-        }
-        if (this.k >= 0) {
-            ConnectionsManager.getInstance(i2).cancelRequest(this.k, true);
-            this.k = -1;
-        }
+        return new z65(tL_payments_starGiftOnchainOfferTxMessage.destination, tL_payments_starGiftOnchainOfferTxMessage.value, tL_payments_starGiftOnchainOfferTxMessage.body, bArr, tL_payments_starGiftOnchainOfferTxMessage.mode);
     }
 }

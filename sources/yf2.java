@@ -2,43 +2,33 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class yf2 implements uxb {
-    public final /* synthetic */ eg2 a;
+public final /* synthetic */ class yf2 implements iyb {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b32 b;
+    public final /* synthetic */ hi1 c;
 
-    public yf2(eg2 eg2Var) {
-        this.a = eg2Var;
+    public /* synthetic */ yf2(b32 b32Var, hi1 hi1Var, byte b) {
+        this.a = b;
+        this.b = b32Var;
+        this.c = hi1Var;
     }
 
-    @Override // uxb
-    public final void K(boolean z) {
-        eg2 eg2Var = this.a;
-        bw1 bw1Var = eg2Var.q1;
-        eg2Var.C1 = !eg2Var.C1;
-        if (eg2Var.B1 != null) {
-            eg2Var.E1 = true;
-            bw1Var.w7 = true;
-            TLRPC.WallPaper wallPaper = eg2Var.E0() ? null : eg2Var.n1.g;
-            i14 i14Var = eg2Var.B1.a;
-            boolean z2 = i14Var.a;
-            zv1 zv1Var = eg2Var.n1;
-            if (z2) {
-                zv1Var.q(null, wallPaper, z, Boolean.valueOf(eg2Var.C1), false);
-            } else {
-                zv1Var.q(i14Var, wallPaper, z, Boolean.valueOf(eg2Var.C1), false);
-            }
-            bw1Var.w7 = false;
+    @Override // iyb
+    public final void a(TLRPC.WallPaper wallPaper) {
+        byte b = this.a;
+        hi1 hi1Var = this.c;
+        b32 b32Var = this.b;
+        switch (b) {
+            case 0:
+                b32Var.d();
+                hi1Var.a(wallPaper);
+                break;
+            default:
+                b32Var.d();
+                hi1Var.a(wallPaper);
+                break;
         }
-    }
-
-    @Override // uxb
-    public final boolean b() {
-        return this.a.C1;
-    }
-
-    @Override // uxb
-    public final boolean z() {
-        return true;
     }
 }

@@ -1,34 +1,14 @@
 // default package
 
-import android.util.SparseArray;
-import j$.util.Comparator$-CC;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class gg6 {
-    public SparseArray a;
+public abstract class gg6 {
+    public static final /* synthetic */ int a = 0;
 
-    public final void a(HashMap hashMap) {
-        if (this.a != null) {
-            for (Map.Entry entry : hashMap.entrySet()) {
-                this.a.put(((String) entry.getKey()).hashCode(), (String) entry.getValue());
-            }
-            return;
-        }
-        this.a = new SparseArray(hashMap.size());
-        ArrayList arrayList = new ArrayList(hashMap.entrySet());
-        Collections.sort(arrayList, Comparator$-CC.comparingInt(new vm((byte) 6)));
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Map.Entry entry2 = (Map.Entry) obj;
-            this.a.append(((String) entry2.getKey()).hashCode(), (String) entry2.getValue());
-        }
+    static {
+        new Locale("en", "XA");
+        new Locale("ar", "XB");
     }
 }

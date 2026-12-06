@@ -1,26 +1,62 @@
 // default package
 
-import android.app.Activity;
-import java.util.ArrayList;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class u3a extends jm3 {
-    public final /* synthetic */ yk3 l0;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class u3a implements TextWatcher {
+    public final u20 a;
+    public final n7 b;
+    public String c;
+    public boolean d;
+    public boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u3a(yk3 yk3Var, td9 td9Var, Activity activity, int i, int i2) {
-        super(td9Var, activity, i, i2, false, null);
-        this.l0 = yk3Var;
+    public u3a(n7 n7Var, u20 u20Var) {
+        this.a = u20Var;
+        this.b = n7Var;
     }
 
-    @Override // ahc
-    public final void O(boolean z) {
-        ArrayList arrayList;
-        super.O(z);
-        t3a t3aVar = this.l0.o0;
-        t3aVar.e(this.c0 || this.d0 || (arrayList = this.W) == null || !arrayList.isEmpty(), z);
-        t3aVar.d.setText(ag6.M0(2131747845, null));
-        t3aVar.e.setVisibility(8);
+    public final void a() {
+        this.e = true;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        String obj = editable.toString();
+        boolean isEmpty = TextUtils.isEmpty(this.c);
+        boolean isEmpty2 = TextUtils.isEmpty(obj);
+        if (isEmpty && !isEmpty2) {
+            b(true);
+        }
+        this.c = obj;
+        this.a.l(this.b);
+        if (isEmpty || !isEmpty2 || this.e) {
+            return;
+        }
+        b(false);
+    }
+
+    public final void b(boolean z) {
+        if (this.d != z) {
+            u20 u20Var = this.a;
+            if (u20Var.c()) {
+                if (z) {
+                    u20Var.i();
+                } else {
+                    u20Var.h();
+                }
+                this.d = z;
+            }
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

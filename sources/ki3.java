@@ -1,25 +1,57 @@
 // default package
 
-import j$.util.Objects;
+import android.os.Bundle;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ki3 extends ka {
-    public final long c;
+public final /* synthetic */ class ki3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mk3 b;
 
-    public ki3(long j) {
-        super(0, false);
-        this.c = j;
+    public /* synthetic */ ki3(mk3 mk3Var, byte b) {
+        this.a = b;
+        this.b = mk3Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        int i2;
+        byte b = this.a;
+        mk3 mk3Var = this.b;
+        switch (b) {
+            case 0:
+                xl3 xl3Var = mk3Var.P0;
+                if (!xl3Var.M || !xl3Var.u3().H()) {
+                    xl3Var.R4(true, true);
+                    break;
+                } else {
+                    xl3Var.F0.h();
+                    break;
+                }
+                break;
+            case 1:
+                mk3Var.P0.F0.j(0L);
+                break;
+            case 2:
+                Bundle bundle = new Bundle();
+                xl3 xl3Var2 = mk3Var.P0;
+                i = ((e) xl3Var2).currentAccount;
+                bundle.putLong("dialog_id", uic.h(i).e());
+                bundle.putInt(TeXSymbolParser.TYPE_ATTR, 1);
+                bundle.putInt("start_from", 9);
+                xl3Var2.presentFragment(new vq6(bundle, null));
+                break;
+            default:
+                Bundle bundle2 = new Bundle();
+                xl3 xl3Var3 = mk3Var.P0;
+                i2 = ((e) xl3Var3).currentAccount;
+                bundle2.putLong("dialog_id", uic.h(i2).e());
+                bundle2.putInt(TeXSymbolParser.TYPE_ATTR, 1);
+                xl3Var3.presentFragment(new vq6(bundle2, null));
+                break;
         }
-        return (obj instanceof ki3) && this.c == ((ki3) obj).c;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.c));
     }
 }

@@ -1,176 +1,119 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.RectF;
+import android.content.Context;
 import android.text.TextUtils;
-import android.view.ViewGroup;
+import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fq2 implements yjc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ nt7 c;
+public final class fq2 extends LinearLayout implements kvb {
+    public final nvb a;
+    public final ha7 b;
+    public final FrameLayout c;
+    public final ImageView d;
+    public final TextView e;
+    public final TextView f;
+    public final boolean h;
+    public boolean n;
 
-    public /* synthetic */ fq2(nt7 nt7Var, boolean z, byte b) {
-        this.a = b;
-        this.c = nt7Var;
-        this.b = z;
+    public fq2(nvb nvbVar, Context context, boolean z) {
+        super(context);
+        this.a = nvbVar;
+        this.h = z;
+        setOrientation(0);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        ha7 ha7Var = new ha7((byte) 1);
+        this.b = ha7Var;
+        frameLayout.setBackground(ha7Var);
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        frameLayout.addView(imageView, n0f.e(24, 24, 17));
+        LinearLayout j = to9.j(context, 1);
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView m = er8.m(j, textView, n0f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
+        this.f = m;
+        m.setGravity(17);
+        m.setMinWidth(ul.M(20.66f));
+        m.setPadding(ul.M(6.33f), 0, ul.M(6.33f), 0);
+        m.setTextSize(1, 16.0f);
+        if (fg6.a0) {
+            addView(m, n0f.j(13.33f, 0.0f));
+            addView(j, n0f.q(0, -2, 1.0f, 23, 20, 0, z ? 12 : 16, 0));
+            addView(frameLayout, n0f.t(28, 28, 21, 0, 0, z ? 9 : 14, 0));
+        } else {
+            addView(frameLayout, n0f.t(28, 28, 19, z ? 9 : 14, 0, 0, 0));
+            addView(j, n0f.q(0, -2, 1.0f, 23, z ? 12 : 16, 0, 20, 0));
+            addView(m, n0f.j(0.0f, 13.33f));
+        }
+        updateColors();
+        setUnreadMode(true);
     }
 
-    @Override // yjc
-    public final void a(Object obj, Object obj2) {
-        sta staVar;
-        TLRPC.PhotoSize x;
-        byte b = this.a;
-        int i = 0;
-        boolean z = this.b;
-        nt7 nt7Var = this.c;
-        switch (b) {
-            case 0:
-                oq2 oq2Var = (oq2) nt7Var;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error == null) {
-                    xq2.f(new c41((FrameLayout) oq2Var.b, oq2Var.H0), 1, z);
-                    oq2Var.j1.D(0);
-                    break;
-                } else {
-                    boolean equals = TextUtils.equals("COMMUNITY_REQUEST_CREATED", tL_error.text);
-                    ViewGroup viewGroup = oq2Var.b;
-                    if (!equals) {
-                        xq8.u((FrameLayout) viewGroup, oq2Var.H0, tL_error, false);
-                        break;
-                    } else {
-                        xq2.f(new c41((FrameLayout) viewGroup, oq2Var.H0), 2, z);
-                        oq2Var.j1.D(0);
-                        break;
-                    }
-                }
-            case 1:
-                ProfileActivity profileActivity = (ProfileActivity) nt7Var;
-                Integer num = (Integer) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                RectF rectF = ProfileActivity.a7;
-                if (!profileActivity.V1()) {
-                    if (c41.a(profileActivity)) {
-                        if (num.intValue() == 1) {
-                            c41.l(null, profileActivity, z).j();
-                        } else if (num.intValue() == 2) {
-                            c41.l(uh3.s(profileActivity.e1), profileActivity, z).j();
-                        } else if (tL_error2 != null) {
-                            c41.e0(tL_error2);
-                        }
-                    }
-                    g54 g54Var = profileActivity.Y1;
-                    if (g54Var != null) {
-                        g54Var.i();
-                        break;
-                    }
-                }
-                break;
-            default:
-                bjb bjbVar = (bjb) nt7Var;
-                Bitmap bitmap = (Bitmap) obj2;
-                int i2 = bjbVar.c;
-                if (obj != null && bjbVar.q2 == null && !bjbVar.X && bjbVar.I()) {
-                    if (!z) {
-                        bjbVar.i0(false, true);
-                        bjbVar.R0.a(bjbVar.P1);
-                        lc9 lc9Var = bjbVar.P0;
-                        boolean z2 = bjbVar.P1 == 1;
-                        lc9Var.o0 = -1.0f;
-                        lc9Var.p0 = z2;
-                        lc9Var.invalidate();
-                        bjbVar.d(false);
-                        boolean z3 = obj instanceof ws6;
-                        if (!z3) {
-                            if (obj instanceof lfb) {
-                                lfb lfbVar = (lfb) obj;
-                                if (lfbVar.L == null && !lfbVar.v()) {
-                                    bjbVar.f1.c("Failed to load draft");
-                                    kh7.s1(i2).O1().w.b(lfbVar);
-                                    break;
-                                } else {
-                                    lfbVar.J0 = bjbVar.w0;
-                                    lfbVar.K0 = bjbVar.x0;
-                                    bjbVar.P1 = lfbVar.K ? 1 : 0;
-                                    lfbVar.M0 = bitmap;
-                                    bjbVar.M1 = false;
-                                    bjbVar.B0.n(lfbVar);
-                                    bjbVar.L1 = lfbVar;
-                                    if (z3) {
-                                        hhb.a(i2, lfbVar);
-                                    }
-                                    bjbVar.J(1, true);
-                                }
-                            }
-                        } else {
-                            ws6 ws6Var = (ws6) obj;
-                            if (ws6Var.b && !ws6Var.d()) {
-                                i = 1;
-                            }
-                            bjbVar.P1 = i;
-                            lfb l = lfb.l(ws6Var);
-                            l.M0 = bitmap;
-                            l.J0 = bjbVar.w0;
-                            l.K0 = bjbVar.x0;
-                            l.z();
-                            bjbVar.M1 = true;
-                            if (bjbVar.B0.i()) {
-                                bjbVar.H1 = null;
-                                l.P = 1.0f;
-                                if (bjbVar.B0.l(l)) {
-                                    bjbVar.L1 = lfb.a(bjbVar.B0.getLayout(), bjbVar.B0.getContent());
-                                }
-                                bjbVar.m0(true);
-                            } else {
-                                l.A();
-                                bjbVar.L1 = l;
-                                if (z3) {
-                                    hhb.a(i2, l);
-                                }
-                                bjbVar.J(1, true);
-                            }
-                        }
-                    } else if (bjbVar.L1 != null) {
-                        bjbVar.t();
-                        bjbVar.L1.j = true;
-                        if (obj instanceof ws6) {
-                            fib fibVar = bjbVar.w1;
-                            fibVar.c0(fibVar.j0(((ws6) obj).I, false));
-                        } else if (obj instanceof TLObject) {
-                            fib fibVar2 = bjbVar.w1;
-                            TLObject tLObject = (TLObject) obj;
-                            fibVar2.j2 = true;
-                            e38 e38Var = fibVar2.L0;
-                            float f = (!(tLObject instanceof TLRPC.Photo) || (x = ze4.x(((TLRPC.Photo) tLObject).sizes, 1000, false, null, false)) == null) ? 1.0f : x.w / x.h;
-                            if (f > 1.0f) {
-                                float floor = (float) Math.floor(Math.max(fibVar2.L1, e38Var.getMeasuredWidth()) * 0.5d);
-                                staVar = new sta(floor, floor / f);
-                            } else {
-                                float floor2 = (float) Math.floor(Math.max(fibVar2.M1, e38Var.getMeasuredHeight()) * 0.5d);
-                                staVar = new sta(f * floor2, floor2);
-                            }
-                            eg8 eg8Var = new eg8(fibVar2.getContext(), fibVar2.d0(), staVar, tLObject);
-                            eg8Var.setDelegate(fibVar2);
-                            e38Var.addView(eg8Var);
-                            fibVar2.e0();
-                            fibVar2.c0(eg8Var);
-                        }
-                        bjbVar.d(false);
-                    }
-                    jx4 jx4Var = bjbVar.N0;
-                    if (jx4Var != null) {
-                        bjbVar.m2 = jx4Var.e.d0();
-                        bjbVar.n2 = bjbVar.N0.getSelectedAlbum();
-                        break;
-                    }
-                }
-                break;
+    public final void a(int i, int i2, int i3, CharSequence charSequence, CharSequence charSequence2, boolean z) {
+        this.c.setVisibility(i3 != 0 ? 0 : 8);
+        this.e.setTranslationX(i3 == 0 ? ul.M(2.0f) : 0.0f);
+        this.b.b(i, i2);
+        this.d.setImageResource(i3);
+        setTitle(charSequence);
+        setValue(charSequence2);
+        setUnreadMode(z);
+    }
+
+    @Override // kvb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(svb.G6));
+        hashSet.add(Integer.valueOf(svb.U8));
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ul.M(this.h ? 44.0f : 50.0f), TLObject.FLAG_30));
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        this.e.setText(charSequence);
+    }
+
+    public void setUnreadMode(boolean z) {
+        if (this.n != z) {
+            this.n = z;
+            float f = z ? 13.0f : 16.0f;
+            TextView textView = this.f;
+            textView.setTextSize(1, f);
+            textView.setTypeface(z ? ul.o() : null);
+            int i = z ? svb.W8 : svb.n6;
+            nvb nvbVar = this.a;
+            qwb.X(textView, i, nvbVar);
+            textView.setBackground(z ? svb.b0(ul.M(10.33f), svb.w0(svb.U8, nvbVar)) : null);
         }
+    }
+
+    public void setValue(CharSequence charSequence) {
+        int i = !TextUtils.isEmpty(charSequence) ? 0 : 8;
+        TextView textView = this.f;
+        textView.setVisibility(i);
+        textView.setText(charSequence);
+    }
+
+    @Override // kvb
+    public final void updateColors() {
+        int i = svb.G6;
+        nvb nvbVar = this.a;
+        this.e.setTextColor(svb.w0(i, nvbVar));
+        int w0 = svb.w0(this.n ? svb.W8 : svb.n6, nvbVar);
+        TextView textView = this.f;
+        textView.setTextColor(w0);
+        textView.setBackground(this.n ? svb.b0(ul.M(10.33f), svb.w0(svb.U8, nvbVar)) : null);
+        this.b.b = nvbVar != null ? nvbVar.b() : svb.I.o();
     }
 }

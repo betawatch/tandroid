@@ -1,40 +1,127 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
 import android.view.View;
-import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class h1b extends FrameLayout {
-    public final int[] a;
-    public final /* synthetic */ i1b b;
+public final class h1b extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final RadialGradient[] d;
+    public final Matrix e;
+    public final zm f;
+    public final RadialGradient h;
+    private final Path n;
+    public int r;
+    public int s;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h1b(i1b i1bVar, Context context) {
+    public h1b(Context context) {
         super(context);
-        this.b = i1bVar;
-        this.a = new int[2];
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new RadialGradient[2];
+        this.e = new Matrix();
+        this.f = new zm(1.0f, this, 0L, 420L, n63.h);
+        this.h = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{0, -1, -1, 0}, new float[]{0.15f, 0.35f, 0.65f, 0.88f}, Shader.TileMode.CLAMP);
+        this.n = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        FrameLayout frameLayout;
-        super.onLayout(z, i, i2, i3, i4);
-        i1b i1bVar = this.b;
-        cm5 cm5Var = i1bVar.i;
-        if (cm5Var == null || cm5Var.d.getChildCount() < 2 || i1bVar.u == null || (frameLayout = i1bVar.n) == null) {
+    public final void a(int i, int i2) {
+        if (this.r == i && this.s == i2) {
             return;
         }
-        int[] iArr = this.a;
-        frameLayout.getLocationInWindow(iArr);
-        float translationX = iArr[0] - i1bVar.n.getTranslationX();
-        float translationY = iArr[1] - i1bVar.n.getTranslationY();
-        View childAt = cm5Var.d.getChildAt(1);
-        childAt.getLocationInWindow(iArr);
-        float translationX2 = iArr[0] - childAt.getTranslationX();
-        float translationY2 = iArr[1] - childAt.getTranslationY();
-        i1bVar.u.setTranslationY(((translationY2 - translationY) - r8.getMeasuredHeight()) - cm5Var.getMeasuredHeight());
-        i1bVar.u.p(0.0f, ((childAt.getMeasuredWidth() / 2.0f) + (translationX2 - translationX)) - pl.M(12.0f));
+        RadialGradient[] radialGradientArr = this.d;
+        radialGradientArr[0] = radialGradientArr[1];
+        this.r = i;
+        this.s = i2;
+        radialGradientArr[1] = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        this.f.e(true, 0.0f);
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2 = 1.0f;
+        float e = this.f.e(false, 1.0f);
+        float currentTimeMillis = ((System.currentTimeMillis() % 15000) / 15000.0f) * 360.0f;
+        if (getAlpha() > 0.0f) {
+            invalidate();
+        }
+        Paint.Style style = Paint.Style.STROKE;
+        Paint paint = this.b;
+        paint.setStyle(style);
+        paint.setStrokeWidth(ul.M(2.0f));
+        this.n.rewind();
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float min = Math.min(getWidth(), getHeight()) / 2.0f;
+        for (int i = 0; i < 6; i++) {
+            float g = gu2.g(i, 60.0f, 12.5f, currentTimeMillis);
+            this.n.moveTo(width, height);
+            double d = ((g - 12.5f) / 180.0f) * 3.141592653589793d;
+            this.n.lineTo((((float) Math.cos(d)) * min) + width, (((float) Math.sin(d)) * min) + height);
+            double d2 = ((g + 12.5f) / 180.0f) * 3.141592653589793d;
+            this.n.lineTo((((float) Math.cos(d2)) * min) + width, (((float) Math.sin(d2)) * min) + height);
+            this.n.lineTo(width, height);
+        }
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), yt7.d4, 31);
+        int i2 = 0;
+        while (true) {
+            RadialGradient[] radialGradientArr = this.d;
+            int length = radialGradientArr.length;
+            Matrix matrix = this.e;
+            if (i2 >= length) {
+                matrix.reset();
+                float f3 = min / 100.0f;
+                matrix.postScale(f3, f3);
+                matrix.postTranslate(width, height);
+                RadialGradient radialGradient = this.h;
+                radialGradient.setLocalMatrix(matrix);
+                Paint paint2 = this.c;
+                paint2.setShader(radialGradient);
+                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint2);
+                canvas.restore();
+                return;
+            }
+            if (radialGradientArr[i2] == null) {
+                f = e;
+            } else {
+                f = e;
+                float pow = (float) Math.pow(f2 - Math.abs(i2 - e), 0.5d);
+                if (pow > 0.0f) {
+                    matrix.reset();
+                    float f4 = min / 100.0f;
+                    matrix.postScale(f4, f4);
+                    matrix.postTranslate(width, height);
+                    radialGradientArr[i2].setLocalMatrix(matrix);
+                    RadialGradient radialGradient2 = radialGradientArr[i2];
+                    Paint paint3 = this.a;
+                    paint3.setShader(radialGradient2);
+                    float f5 = pow * 255.0f;
+                    paint3.setAlpha((int) (0.3f * f5));
+                    paint.setShader(radialGradientArr[i2]);
+                    paint.setAlpha((int) f5);
+                    canvas.drawPath(this.n, paint3);
+                    canvas.drawPath(this.n, paint);
+                }
+            }
+            i2++;
+            e = f;
+            f2 = 1.0f;
+        }
     }
 }

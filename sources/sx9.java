@@ -1,31 +1,29 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class sx9 extends hm0 {
-    public final RectF j0;
+public final /* synthetic */ class sx9 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hy9 b;
 
-    public sx9(tx9 tx9Var) {
-        super(tx9Var, tx9Var, tx9Var);
-        this.j0 = new RectF();
+    public /* synthetic */ sx9(hy9 hy9Var, byte b) {
+        this.a = b;
+        this.b = hy9Var;
     }
 
-    @Override // hm0, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        Rect rect = this.S.m;
-        if (rect.isEmpty() || this.c == 0) {
-            return;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        hy9 hy9Var = this.b;
+        switch (b) {
+            case 0:
+                hy9Var.K0 = null;
+                break;
+            default:
+                hy9Var.dismiss();
+                break;
         }
-        RectF rectF = this.j0;
-        rectF.set(rect);
-        canvas.save();
-        canvas.clipPath(m());
-        y59.c(canvas, rectF, 0.0f, this.c / 255.0f);
-        canvas.restore();
     }
 }

@@ -1,68 +1,42 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class gj4 {
-    public int a;
-    public CharSequence b;
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public final /* synthetic */ kj4 h;
+public final class gj4 extends m96 {
+    public final /* synthetic */ jh2 r;
 
-    public gj4(kj4 kj4Var, int i, CharSequence charSequence, boolean z) {
-        this.h = kj4Var;
-        this.a = i;
-        this.b = charSequence;
-        this.g = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gj4(jh2 jh2Var, Context context) {
+        super(context);
+        this.r = jh2Var;
     }
 
-    public final int a(boolean z) {
-        int i;
-        int i2;
-        CharSequence charSequence = this.b;
-        kj4 kj4Var = this.h;
-        int ceil = (int) Math.ceil(ok5.h(charSequence, kj4Var.b));
-        this.c = ceil;
-        int i3 = 0;
-        if (z) {
-            i = kj4Var.K.m(this.a);
-            if (i < 0) {
-                i = 0;
-            }
-            if (z) {
-                this.d = i;
-            }
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
+    
+        if ((ul.M(21.0f) + r6.getRight()) > ((nj4) r5.r.J).getMeasuredWidth()) goto L12;
+     */
+    @Override // m96, af9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, ze9 ze9Var) {
+        int j = j(o(), view);
+        if (j > 0 || (j == 0 && view.getLeft() - ul.M(21.0f) < 0)) {
+            j += ul.M(60.0f);
         } else {
-            i = this.d;
-        }
-        if (i > 0) {
-            i2 = pl.M(-2.0f) + pl.M(10.0f) + Math.max(pl.M(7.333f), (int) Math.ceil(kj4Var.c.measureText(String.format("%d", Integer.valueOf(i)))));
-        } else {
-            if (!this.e && kj4Var.n) {
-                i3 = pl.M(12.333f);
+            if (j >= 0) {
+                if (j == 0) {
+                }
             }
-            i2 = i3;
+            j -= ul.M(60.0f);
         }
-        return Math.max(pl.M(16.0f), ceil + i2);
-    }
-
-    public final void b(String str) {
-        TextPaint textPaint = this.h.b;
-        if (TextUtils.equals(this.b, str)) {
-            return;
+        int k = k(p(), view);
+        int max = Math.max(yt7.J2, m((int) Math.sqrt((k * k) + (j * j))));
+        if (max > 0) {
+            ze9Var.b(-j, -k, max, this.j);
         }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
-        this.b = spannableStringBuilder;
-        CharSequence m = ux3.m(spannableStringBuilder, textPaint.getFontMetricsInt(), false, null, 0);
-        this.b = m;
-        this.b = e97.C5(m, null, textPaint.getFontMetricsInt(), false);
-        this.g = false;
     }
 }

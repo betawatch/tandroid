@@ -1,62 +1,67 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.app.Activity;
-import android.text.style.CharacterStyle;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class mt1 extends UndoView {
-    public final /* synthetic */ byte k0 = 0;
-    public final /* synthetic */ Object l0;
+public final class mt1 extends ib9 {
+    public final int[] n1;
+    public ValueAnimator o1;
+    public boolean p1;
+    public final /* synthetic */ gw1 q1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mt1(bw1 bw1Var, Activity activity, bw1 bw1Var2, hvb hvbVar) {
-        super(activity, bw1Var2, true, hvbVar);
-        this.l0 = bw1Var;
+    public mt1(gw1 gw1Var, gw1 gw1Var2, Activity activity, int i, nvb nvbVar) {
+        super(3, i, nvbVar, activity, gw1Var2);
+        this.q1 = gw1Var;
+        this.n1 = new int[2];
+        this.p1 = true;
     }
 
-    @Override // org.telegram.ui.Components.UndoView
-    public final void b(CharacterStyle characterStyle) {
-        switch (this.k0) {
-            case 0:
-                ((bw1) this.l0).m6(characterStyle, false, null, null);
-                break;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        a aVar;
+        super.onLayout(z, i, i2, i3, i4);
+        aVar = ((e) this.q1).actionBar;
+        t7 j = aVar.u(null).j(28);
+        if (j != null) {
+            int[] iArr = this.n1;
+            getLocationInWindow(iArr);
+            float x = getX();
+            float width = getWidth() + x;
+            j.getLocationInWindow(iArr);
+            float width2 = (j.getWidth() / 2.0f) + iArr[0];
+            int M = ul.M(20.0f);
+            boolean z2 = fg6.a0;
+            float f = width2 + (M * (z2 ? -1 : 1));
+            boolean z3 = this.p1;
+            if (z2) {
+                q(!z3, f - x);
+            } else {
+                q(!z3, f - width);
+            }
+            this.p1 = false;
         }
     }
 
-    @Override // org.telegram.ui.Components.UndoView, android.view.View
-    public final void invalidate() {
-        switch (this.k0) {
-            case 1:
-                super.invalidate();
-                ((ib5) this.l0).invalidate();
-                break;
-            default:
-                super.invalidate();
-                break;
+    public final void q(boolean z, float f) {
+        ValueAnimator valueAnimator = this.o1;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.o1 = null;
         }
-    }
-
-    @Override // org.telegram.ui.Components.UndoView
-    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
-        int i2;
-        switch (this.k0) {
-            case 0:
-                hs1 hs1Var = ((bw1) this.l0).m2;
-                setAdditionalTranslationY((hs1Var == null || !(((i2 = hs1Var.U) == 1 || i2 == 3) && hs1Var.T)) ? 0.0f : pl.M(hs1Var.getStyleHeight()));
-                super.k(j, i, obj, obj2, runnable, runnable2);
-                break;
-            default:
-                super.k(j, i, obj, obj2, runnable, runnable2);
-                break;
+        if (!z) {
+            setBubbleOffset(f);
+            return;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mt1(ib5 ib5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.l0 = ib5Var;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.V0, f);
+        this.o1 = ofFloat;
+        ofFloat.addUpdateListener(new lt1(this, (byte) 0));
+        this.o1.setInterpolator(n63.h);
+        this.o1.setDuration(420L);
+        this.o1.start();
     }
 }

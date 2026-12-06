@@ -1,49 +1,43 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public abstract class vu0 implements nt7, yg0, cz0 {
-    public static void l(int i, long j) {
-        TL_bots.BotInfo botInfo;
-        TLRPC.UserFull Y1 = kh7.s1(i).Y1(j);
-        if (Y1 == null || (botInfo = Y1.bot_info) == null) {
-            return;
+public final /* synthetic */ class vu0 implements View.OnFocusChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ EditTextBoldCursor c;
+
+    public /* synthetic */ vu0(Object obj, EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = editTextBoldCursor;
+    }
+
+    @Override // android.view.View.OnFocusChangeListener
+    public final void onFocusChange(View view, boolean z) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((x08) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                break;
+            case 1:
+                ((x08) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                break;
+            case 2:
+                ((x08) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                break;
+            default:
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                passcodeActivity.w.setEditText((jm2) editTextBoldCursor);
+                passcodeActivity.w.setDispatchBackWhenEmpty(true);
+                break;
         }
-        String str = botInfo.privacy_policy_url;
-        if (str == null && str == null) {
-            ArrayList<TLRPC.BotCommand> arrayList = botInfo.commands;
-            int size = arrayList.size();
-            int i2 = 0;
-            while (true) {
-                if (i2 >= size) {
-                    str = ag6.M0(2131753083, null);
-                    break;
-                }
-                TLRPC.BotCommand botCommand = arrayList.get(i2);
-                i2++;
-                if ("privacy".equals(botCommand.command)) {
-                    break;
-                }
-            }
-        }
-        if (str != null) {
-            l11.u(a.b, str);
-            return;
-        }
-        e S = LaunchActivity.S();
-        if (S == null) {
-            return;
-        }
-        if (!(S instanceof bw1) || ((bw1) S).a() != j) {
-            S.presentFragment(bw1.ga(j));
-        }
-        pl.f3(new ym0(i, j, (byte) 1), 150L);
     }
 }

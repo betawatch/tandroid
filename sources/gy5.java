@@ -1,31 +1,72 @@
 // default package
 
 import android.view.View;
-import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class gy5 extends n8 {
-    public final /* synthetic */ ViewGroup p;
-    public final /* synthetic */ ny5 q;
+public final /* synthetic */ class gy5 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sy5 b;
+    public final /* synthetic */ Runnable c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gy5(ny5 ny5Var, View view, ViewGroup viewGroup) {
-        super(view, -2, -2);
-        this.q = ny5Var;
-        this.p = viewGroup;
+    public /* synthetic */ gy5(sy5 sy5Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = sy5Var;
+        this.c = runnable;
     }
 
-    @Override // n8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        ViewGroup viewGroup = this.p;
-        ny5 ny5Var = this.q;
-        ny5Var.w(viewGroup);
-        Runnable runnable = ny5Var.p;
-        if (runnable != null) {
-            runnable.run();
-            ny5Var.p = null;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        sy5 sy5Var = this.b;
+        switch (b) {
+            case 0:
+                runnable.run();
+                if (sy5Var.Q) {
+                    sy5Var.v();
+                    break;
+                }
+                break;
+            case 1:
+                sy5Var.v();
+                runnable.run();
+                break;
+            case 2:
+                if (runnable != null) {
+                    int i = -sy5Var.R;
+                    sy5Var.R = i;
+                    ul.C3(i, view, null);
+                    by0.E.a();
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 3:
+                runnable.run();
+                if (sy5Var.Q) {
+                    sy5Var.v();
+                    break;
+                }
+                break;
+            case 4:
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (sy5Var.Q) {
+                    sy5Var.v();
+                    break;
+                }
+                break;
+            default:
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (sy5Var.Q) {
+                    sy5Var.v();
+                    break;
+                }
+                break;
         }
     }
 }

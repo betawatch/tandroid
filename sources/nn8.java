@@ -1,23 +1,31 @@
 // default package
 
-import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class nn8 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ on8 a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class nn8 implements yu4 {
+    public final /* synthetic */ byte a = 1;
 
-    public nn8(on8 on8Var) {
-        this.a = on8Var;
+    public /* synthetic */ nn8() {
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        this.a.c.e();
+    @Override // yu4
+    public final Object invoke() {
+        tfa[] tfaVarArr;
+        switch (this.a) {
+            case 0:
+                ArrayList arrayList = new ArrayList(0);
+                if (arrayList.isEmpty()) {
+                    arrayList = null;
+                }
+                return (arrayList == null || (tfaVarArr = (tfa[]) arrayList.toArray(new tfa[0])) == null) ? hpd.a : tfaVarArr;
+            default:
+                skb skbVar = skb.a;
+                return new ib6(dv8.a);
+        }
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        this.a.c.f();
+    public /* synthetic */ nn8(on8 on8Var) {
     }
 }

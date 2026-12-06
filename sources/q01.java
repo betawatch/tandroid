@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class q01 {
-    public long a;
-    public long b;
-    public int c;
-    public int d;
-    public Object e;
+public interface q01 {
+    void a(String str);
 
-    public q01(s01 s01Var, long j, int i) {
-        this.a = s01Var.a;
-        this.b = j;
-        this.c = i;
-        this.d = s01Var.e;
-        this.e = s01Var;
-    }
+    void b(float f);
+
+    void c(x01 x01Var);
+
+    void d(long j);
+
+    void e(h01 h01Var);
+
+    void f();
+
+    void g(long j, int i, long j2);
+
+    long h();
+
+    kh i(u01 u01Var, t01 t01Var);
+
+    p01 j(Runnable runnable, long j);
 }

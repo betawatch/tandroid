@@ -1,35 +1,66 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.widget.FrameLayout;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class r88 implements h98 {
-    public final /* synthetic */ p a;
+public final /* synthetic */ class r88 implements OnCompleteListener, td, l03 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p b;
 
-    public r88(p pVar) {
-        this.a = pVar;
+    public /* synthetic */ r88(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
     }
 
-    @Override // h98
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        return false;
+    @Override // l03
+    public final void C(i03 i03Var) {
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 2:
+                pVar.B0 = i03Var;
+                pVar.f[4].setText(i03Var.a);
+                break;
+            default:
+                pVar.B0 = i03Var;
+                pVar.f[4].setText(i03Var.a);
+                pVar.C0 = i03Var.d;
+                break;
+        }
     }
 
-    @Override // h98
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
-        p pVar = this.a;
-        pVar.J0 = tL_payments_validateRequestedInfo;
-        pVar.H0(tL_payments_validateRequestedInfo.info);
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final void onComplete(Task task) {
+        if (!task.isSuccessful()) {
+            if4.e("isReadyToPay failed", task.getException());
+            return;
+        }
+        FrameLayout frameLayout = this.b.P;
+        if (frameLayout != null) {
+            frameLayout.setVisibility(0);
+        }
     }
 
-    @Override // h98
-    public final void a(TL_account.Password password) {
-    }
-
-    @Override // h98
-    public final void b() {
+    @Override // td
+    public final void r(wd wdVar, int i) {
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 1:
+                pVar.O0(pVar.S0[0]);
+                break;
+            case 2:
+            default:
+                pVar.J0(true);
+                pVar.E0();
+                break;
+            case 3:
+                pVar.G0(true);
+                break;
+        }
     }
 }

@@ -1,105 +1,136 @@
 // default package
 
-import android.R;
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class jn8 extends yn8 implements sa4 {
-    public final dn0 d;
-    public final int[] e;
-    public final Drawable f;
-    public final TextPaint h;
-    public StaticLayout n;
-    public int r;
-    public int s;
+public final class jn8 extends s9b {
+    public boolean a = false;
+    public final Paint b = new Paint(1);
+    public final int c = uic.t0;
+    public long d = 0;
+    public boolean e = false;
+    public final RectF f = new RectF();
+    public float g;
+    public final boolean h;
+    public final nvb i;
 
-    public jn8(Context context, hvb hvbVar) {
-        super(hvbVar);
-        this.d = new dn0(0, this, j63.h, 320L, false);
-        this.e = new int[]{R.attr.state_enabled, R.attr.state_pressed};
-        this.f = a10.e(context, org.telegram.messenger.beta.R.drawable.outline_poll_add_24);
-        this.h = new TextPaint(lvb.P2);
-        int v0 = lvb.v0(lvb.i6, hvbVar);
-        if (this.b != v0) {
-            lvb.F1(this.a, v0, false);
-            this.b = v0;
-        }
-        b();
-        c();
+    public jn8(nvb nvbVar, boolean z) {
+        this.h = z;
+        this.i = nvbVar;
     }
 
-    @Override // sa4
-    public final void A(int i, float f, float f2, ta4 ta4Var) {
-        b();
-        c();
+    @Override // s9b
+    public final void c(boolean z) {
+        this.a = z;
+    }
+
+    @Override // s9b
+    public final void d() {
+        this.d = System.currentTimeMillis();
+        this.e = true;
         invalidateSelf();
-    }
-
-    @Override // yn8
-    public final void a(int i) {
-        this.a.setAlpha(i);
-        b();
-        c();
-    }
-
-    public final void b() {
-        this.f.setAlpha((int) ((1.0f - this.d.e) * this.c));
-    }
-
-    public final void c() {
-        this.h.setAlpha((int) ((1.0f - this.d.e) * this.c));
-    }
-
-    public final void d(boolean z, boolean z2) {
-        this.d.a(z, z2);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        this.a.draw(canvas);
-        et3.b(canvas, this.f, 1.0f - this.d.e);
-        if (this.n != null) {
-            canvas.save();
-            canvas.translate(pl.M(44.0f) + bounds.left, pl.M(13.66f) + bounds.top);
-            this.n.draw(canvas);
-            canvas.restore();
+        int M = ul.M(10.0f);
+        int M2 = ((ul.M(18.0f) - M) / 2) + getBounds().top;
+        if (!this.a) {
+            M2 += ul.M(1.0f);
+        }
+        int i = M2;
+        boolean z = this.h;
+        int w0 = svb.w0(z ? svb.p9 : svb.pa, this.i);
+        Paint paint = this.b;
+        paint.setColor(w0);
+        RectF rectF = this.f;
+        rectF.set(0.0f, i, M, i + M);
+        float f = this.g;
+        float f2 = 0.5f;
+        int e = (int) (f < 0.5f ? to9.e(f, 0.5f, 1.0f, 35.0f) : ((f - 0.5f) * 35.0f) / 0.5f);
+        int i2 = 0;
+        while (i2 < 3) {
+            float M3 = ul.M(9.2f) + (ul.M(5.0f) * i2);
+            float M4 = ul.M(5.0f);
+            float f3 = f2;
+            float f4 = this.g;
+            float f5 = M3 - (M4 * f4);
+            if (i2 == 2) {
+                paint.setAlpha(Math.min(yt7.d4, (int) ((f4 * 255.0f) / f3)));
+            } else if (i2 != 0) {
+                paint.setAlpha(yt7.d4);
+            } else if (f4 > f3) {
+                paint.setAlpha((int) ((1.0f - ((f4 - f3) / f3)) * 255.0f));
+            } else {
+                paint.setAlpha(yt7.d4);
+            }
+            canvas.drawCircle(f5, (M / 2) + i, ul.M(1.2f), paint);
+            i2++;
+            f2 = f3;
+        }
+        paint.setAlpha(yt7.d4);
+        canvas.drawArc(rectF, e, 360 - (e << 1), true, paint);
+        paint.setColor(svb.x0(null, z ? svb.d6 : svb.s8, false));
+        canvas.drawCircle(ul.M(4.0f), ((M / 2) + i) - ul.M(2.0f), ul.M(1.0f), paint);
+        f();
+    }
+
+    @Override // s9b
+    public final void e() {
+        this.g = 0.0f;
+        this.e = false;
+    }
+
+    public final void f() {
+        if (this.e) {
+            if (yt7.f(this.c).g()) {
+                ul.f3(new dk8(this, (byte) 7), 100L);
+                return;
+            }
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.d;
+            this.d = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            float f = this.g;
+            if (f >= 1.0f) {
+                f = 0.0f;
+                this.g = 0.0f;
+            }
+            float f2 = (j / 300.0f) + f;
+            this.g = f2;
+            if (f2 > 1.0f) {
+                this.g = 1.0f;
+            }
+            a();
         }
     }
 
-    public final void e(int i) {
-        if (this.s != i) {
-            this.s = i;
-            this.h.setColor(i);
-            this.f.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-            c();
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return ul.M(18.0f);
     }
 
-    @Override // yn8, android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        float exactCenterY = rect.exactCenterY();
-        float M = pl.M(22.33f) + rect.left;
-        pl.M(27.0f);
-        et3.d(this.f, M, exactCenterY, 17);
-        int width = rect.width() - pl.M(56.0f);
-        if (this.n == null || this.r != width) {
-            this.r = width;
-            this.n = new StaticLayout(ag6.M0(2131746858, null), this.h, width, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return ul.M(20.0f);
     }
 
-    @Override // sa4
-    public final void J(float f, int i) {
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

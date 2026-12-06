@@ -1,23 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class qm2 {
-    public final rm2 a;
-    public final int b;
-    public final int c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public abstract class qm2 {
+    public int a;
+    public fg0 b;
 
-    public qm2(rm2 rm2Var, int i, int i2) {
-        this.a = rm2Var;
-        this.b = i;
-        this.c = i2;
-    }
+    public abstract void a(int i);
 
-    public final float a(float f) {
-        return (f / this.a.d[this.c]) * this.b;
-    }
+    public abstract int b();
 
-    public final float b(float f) {
-        return (f / this.a.d[this.c]) * (this.b + 1);
+    public abstract boolean c();
+
+    public abstract void d(int i);
+
+    public abstract int e(int i);
+
+    public abstract boolean f();
+
+    public abstract r61 g();
+
+    public abstract double h();
+
+    public abstract int i();
+
+    public abstract int j();
+
+    public abstract long k();
+
+    public abstract float l();
+
+    public abstract int m();
+
+    public abstract long n();
+
+    public abstract int o();
+
+    public abstract long p();
+
+    public abstract int q();
+
+    public abstract long r();
+
+    public abstract String s();
+
+    public abstract String t();
+
+    public abstract int u();
+
+    public abstract int v();
+
+    public abstract long w();
+
+    public abstract boolean x(int i);
+
+    public final void y() {
+        int u;
+        do {
+            u = u();
+            if (u == 0) {
+                return;
+            }
+            int i = this.a;
+            if (i >= 100) {
+                throw new kw5("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+            }
+            this.a = i + 1;
+            this.a--;
+        } while (x(u));
     }
 }

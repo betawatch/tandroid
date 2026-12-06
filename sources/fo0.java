@@ -1,31 +1,15 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fo0 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fkc b;
-    public final /* synthetic */ fkc c;
+public final class fo0 {
+    public final /* synthetic */ dp0 a;
+    public final /* synthetic */ nvb b;
+    public final /* synthetic */ go0 c;
 
-    public /* synthetic */ fo0(fkc fkcVar, fkc fkcVar2, byte b) {
-        this.a = b;
-        this.b = fkcVar;
-        this.c = fkcVar2;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                pl.e3(new lw6(tL_error, this.b, this.c));
-                break;
-            default:
-                pl.e3(new ed7(tL_error, this.b, tLObject, this.c, (byte) 9));
-                break;
-        }
+    public fo0(go0 go0Var, dp0 dp0Var, nvb nvbVar) {
+        this.c = go0Var;
+        this.a = dp0Var;
+        this.b = nvbVar;
     }
 }

@@ -1,42 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class jde {
-    public static final ude a;
+public final class jde implements nx7 {
+    public static final jde a = new jde();
 
     static {
-        a = (sce.f && sce.e) ? new ude((byte) 1) : new ude((byte) 0);
+        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)), 4)));
     }
 
-    public static int a(int i, int i2, byte[] bArr) {
-        int i3;
-        int i4 = bArr[i - 1];
-        int i5 = i2 - i;
-        if (i5 == 0) {
-            if (i4 > -12) {
-                return -1;
-            }
-            return i4;
+    @Override // t54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i5 == 1) {
-            int i6 = bArr[i];
-            if (i4 > -12 || i6 > -65) {
-                return -1;
-            }
-            i3 = i6 << 8;
-        } else {
-            if (i5 != 2) {
-                ea5.h();
-                return 0;
-            }
-            int i7 = bArr[i];
-            int i8 = bArr[i + 1];
-            if (i4 > -12 || i7 > -65 || i8 > -65) {
-                return -1;
-            }
-            i4 ^= i7 << 8;
-            i3 = i8 << 16;
-        }
-        return i4 ^ i3;
+        throw null;
     }
 }

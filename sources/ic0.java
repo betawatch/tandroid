@@ -1,100 +1,21 @@
 // default package
 
 import android.app.Activity;
-import android.view.View;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ic0 extends td9 {
-    public final ArrayList f3;
-    public final int g3;
-    public int h3;
-    public final wr i3;
-    public hc0 j3;
-    public final /* synthetic */ mc0 k3;
+public final class ic0 extends qc0 {
+    public final /* synthetic */ hc0 H;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ic0(mc0 mc0Var, Activity activity) {
-        super(activity, null);
-        byte b;
-        this.k3 = mc0Var;
-        this.f3 = new ArrayList();
-        this.g3 = rt7.d3;
-        this.h3 = -1;
-        g96 g96Var = new g96();
-        g96Var.i1(0);
-        setLayoutManager(g96Var);
-        int i = 0;
-        while (true) {
-            b = 1;
-            if (i >= 7) {
-                break;
-            }
-            hc0 hc0Var = new hc0();
-            int i2 = this.g3;
-            this.g3 = i2 + 1;
-            hc0Var.a = i2;
-            int[] iArr = mc0.d0[i];
-            hc0Var.c = iArr[0];
-            hc0Var.d = iArr[1];
-            hc0Var.e = iArr[2];
-            hc0Var.f = iArr[3];
-            this.f3.add(hc0Var);
-            i++;
-        }
-        for (int i3 = 0; i3 < 30; i3++) {
-            hc0 hc0Var2 = new hc0();
-            int i4 = this.g3;
-            this.g3 = i4 + 1;
-            hc0Var2.a = i4;
-            int[] iArr2 = mc0.e0[i3];
-            hc0Var2.c = iArr2[0];
-            hc0Var2.d = iArr2[1];
-            hc0Var2.e = 0;
-            hc0Var2.f = 0;
-            hc0Var2.b = true;
-            this.f3.add(hc0Var2);
-        }
-        setPadding(pl.M(4.0f), 0, pl.M(4.0f), 0);
-        setClipToPadding(false);
-        this.g1 = true;
-        setOnItemClickListener(new u(this, (byte) 6));
-        wr wrVar = new wr(this, b);
-        this.i3 = wrVar;
-        setAdapter(wrVar);
-        setOverScrollMode(1);
+    public ic0(rc0 rc0Var, Activity activity, hc0 hc0Var) {
+        super(rc0Var, activity);
+        this.H = hc0Var;
     }
 
-    public final void F1(hc0 hc0Var) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.f3;
-            if (i >= arrayList.size()) {
-                this.j3 = hc0Var;
-                this.h3 = 1;
-                break;
-            } else {
-                if (((hc0) arrayList.get(i)).equals(hc0Var)) {
-                    this.h3 = ((hc0) arrayList.get(i)).a;
-                    break;
-                }
-                i++;
-            }
-        }
-        this.i3.f();
-    }
-
-    @Override // td9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i) / this.i3.b();
-        mc0 mc0Var = this.k3;
-        mc0Var.Q = size;
-        if (size < pl.M(39.0f)) {
-            mc0Var.Q = pl.M(39.0f);
-        } else if (mc0Var.Q > pl.M(150.0f)) {
-            mc0Var.Q = pl.M(48.0f);
-        }
-        super.onMeasure(i, i2);
+    @Override // qc0, android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.H.invalidate();
     }
 }

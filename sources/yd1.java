@@ -1,46 +1,6 @@
 // default package
 
-import androidx.car.app.model.CarIconSpan;
-import androidx.car.app.model.CarText;
-import androidx.car.app.model.ClickableSpan;
-import androidx.car.app.model.DistanceSpan;
-import androidx.car.app.model.DurationSpan;
-import androidx.car.app.model.ForegroundCarColorSpan;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class yd1 {
-    public static final yd1 b;
-    public final HashSet a;
-
-    static {
-        new yd1(Collections.EMPTY_LIST);
-        new yd1(Arrays.asList(CarIconSpan.class, ClickableSpan.class, DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class));
-        new yd1(Arrays.asList(ClickableSpan.class, DistanceSpan.class, DurationSpan.class));
-        new yd1(Arrays.asList(ForegroundCarColorSpan.class));
-        b = new yd1(Arrays.asList(DistanceSpan.class, DurationSpan.class));
-        new yd1(Arrays.asList(DistanceSpan.class, DurationSpan.class, CarIconSpan.class));
-        new yd1(Arrays.asList(DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class));
-        new yd1(Arrays.asList(DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class, CarIconSpan.class));
-    }
-
-    public yd1(List list) {
-        this.a = new HashSet(list);
-    }
-
-    public final void a(List list) {
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            Class<?> cls = ((CarText.SpanWrapper) it.next()).getCarSpan().getClass();
-            if (!this.a.contains(cls)) {
-                zf6.i("CarSpan type is not allowed: ".concat(cls.getSimpleName()));
-                return;
-            }
-        }
-    }
+public abstract class yd1 {
 }

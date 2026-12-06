@@ -1,91 +1,73 @@
 // default package
 
-import android.content.Context;
-import android.util.SparseArray;
-import android.util.SparseIntArray;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
 import android.view.View;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class kq1 extends a18 {
-    public final /* synthetic */ int c;
-    public final /* synthetic */ SparseArray d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ List f;
-    public final /* synthetic */ e97 g;
-    public final /* synthetic */ u99 h;
-    public final /* synthetic */ e97 i;
-    public final /* synthetic */ SparseIntArray j;
-    public final /* synthetic */ int k;
-    public final /* synthetic */ vpc l;
-    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout m;
-    public final /* synthetic */ int[] n;
-    public final /* synthetic */ int o;
-    public final /* synthetic */ bw1 p;
+public final class kq1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ gf0 c;
+    public final /* synthetic */ fw1 d;
+    public final /* synthetic */ tta e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ uv1 h;
+    public final /* synthetic */ gw1 n;
 
-    public kq1(bw1 bw1Var, int i, SparseArray sparseArray, boolean z, List list, e97 e97Var, u99 u99Var, e97 e97Var2, SparseIntArray sparseIntArray, int i2, vpc vpcVar, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr, int i3) {
-        this.p = bw1Var;
-        this.c = i;
-        this.d = sparseArray;
-        this.e = z;
-        this.f = list;
-        this.g = e97Var;
-        this.h = u99Var;
-        this.i = e97Var2;
-        this.j = sparseIntArray;
-        this.k = i2;
-        this.l = vpcVar;
-        this.m = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.n = iArr;
-        this.o = i3;
+    public kq1(gw1 gw1Var, boolean z, boolean z2, gf0 gf0Var, fw1 fw1Var, tta ttaVar, boolean z3, uv1 uv1Var) {
+        this.n = gw1Var;
+        this.a = z;
+        this.b = z2;
+        this.c = gf0Var;
+        this.d = fw1Var;
+        this.e = ttaVar;
+        this.f = z3;
+        this.h = uv1Var;
     }
 
-    @Override // a18
-    public final void a(vpc vpcVar, Object obj) {
-        vpcVar.removeView((View) obj);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        gw1 gw1Var = this.n;
+        gw1Var.W2[1] = null;
+        gw1Var.Q2[1].setTranslationY(0.0f);
     }
 
-    @Override // a18
-    public final int b() {
-        return this.c;
-    }
-
-    @Override // a18
-    public final Object e(vpc vpcVar, int i) {
-        int i2;
-        SparseArray sparseArray = this.d;
-        View view = (View) sparseArray.get(i);
-        if (view != null) {
-            vpcVar.addView(view);
-            return view;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        AnimatorSet[] animatorSetArr = this.n.W2;
+        if (animator.equals(animatorSetArr[1])) {
+            gf0 gf0Var = this.c;
+            boolean z = this.b;
+            boolean z2 = this.a;
+            if (!z2 && !z && gf0Var == null) {
+                animatorSetArr[1] = null;
+                return;
+            }
+            animatorSetArr[1] = new AnimatorSet();
+            animatorSetArr[1].setInterpolator(n63.h);
+            animatorSetArr[1].setDuration(360L);
+            ArrayList arrayList = new ArrayList();
+            if (z2) {
+                arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<fw1, Float>) View.TRANSLATION_Y, 0.0f));
+            }
+            if (z) {
+                arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<tta, Float>) View.TRANSLATION_Y, 0.0f));
+            }
+            if (this.f) {
+                arrayList.add(ObjectAnimator.ofFloat(this.h, (Property<uv1, Float>) View.TRANSLATION_Y, 0.0f));
+            }
+            if (gf0Var != null) {
+                arrayList.add(ObjectAnimator.ofFloat(gf0Var, (Property<gf0, Float>) View.TRANSLATION_Y, 0.0f));
+            }
+            animatorSetArr[1].addListener(new f91((Object) this, (byte) 7));
+            animatorSetArr[1].playTogether(arrayList);
+            animatorSetArr[1].start();
         }
-        int i3 = this.e ? i - 1 : i;
-        TLRPC.ReactionCount reactionCount = i3 >= 0 ? (TLRPC.ReactionCount) this.f.get(i3) : null;
-        Context context = vpcVar.getContext();
-        bw1 bw1Var = this.p;
-        zv1 zv1Var = bw1Var.Da;
-        i2 = ((e) bw1Var).currentAccount;
-        ga9 ga9Var = new ga9(context, zv1Var, i2, this.g, reactionCount, true);
-        u99 u99Var = this.h;
-        ga9Var.d(u99Var.getSeenUsers());
-        ga9Var.H = new se1(this, (byte) 7);
-        ga9Var.F = new g11(this, this.i, (byte) 16);
-        ga9Var.E = new on0(this.j, i, this.k, this.l, this.m, this.n);
-        if (i3 < 0) {
-            ga9Var.setPredictiveCount(this.o);
-            u99Var.setSeenCallback(new tw(ga9Var, (byte) 3));
-        }
-        vpcVar.addView(ga9Var);
-        sparseArray.put(i, ga9Var);
-        return ga9Var;
-    }
-
-    @Override // a18
-    public final boolean f(View view, Object obj) {
-        return view == obj;
     }
 }

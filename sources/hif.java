@@ -1,56 +1,42 @@
 // default package
 
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hif {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ky6 b;
-
-    public /* synthetic */ hif(ky6 ky6Var, byte b) {
-        this.a = b;
-        this.b = ky6Var;
+public final class hif extends c45 {
+    @Override // kh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastService");
+        return queryLocalInterface instanceof skd ? (skd) queryLocalInterface : new skd(iBinder, "com.google.android.gms.cast.internal.ICastService", (byte) 3);
     }
 
-    public final void a(zk9 zk9Var) {
-        byte b = this.a;
-        ky6 ky6Var = this.b;
-        xpd xpdVar = (xpd) zk9Var;
-        switch (b) {
-            case 0:
-                Status a = xpdVar.a();
-                int i = a.a;
-                if (i != 0) {
-                    ui6 ui6Var = ky6Var.a;
-                    Log.w(ui6Var.a, ui6Var.d("Error fetching queue item ids, statusCode=" + i + ", statusMessage=" + a.b, new Object[0]));
-                }
-                ky6Var.l = null;
-                if (!ky6Var.h.isEmpty()) {
-                    qf9 qf9Var = ky6Var.i;
-                    az3 az3Var = ky6Var.j;
-                    qf9Var.removeCallbacks(az3Var);
-                    qf9Var.postDelayed(az3Var, 500L);
-                    break;
-                }
-                break;
-            default:
-                Status a2 = xpdVar.a();
-                int i2 = a2.a;
-                if (i2 != 0) {
-                    ui6 ui6Var2 = ky6Var.a;
-                    Log.w(ui6Var2.a, ui6Var2.d("Error fetching queue items, statusCode=" + i2 + ", statusMessage=" + a2.b, new Object[0]));
-                }
-                ky6Var.k = null;
-                if (!ky6Var.h.isEmpty()) {
-                    qf9 qf9Var2 = ky6Var.i;
-                    az3 az3Var2 = ky6Var.j;
-                    qf9Var2.removeCallbacks(az3Var2);
-                    qf9Var2.postDelayed(az3Var2, 500L);
-                    break;
-                }
-                break;
-        }
+    @Override // kh0
+    public final eb4[] f() {
+        return qrd.e;
+    }
+
+    @Override // kh0
+    public final int i() {
+        return 12451000;
+    }
+
+    @Override // kh0
+    public final String l() {
+        return "com.google.android.gms.cast.internal.ICastService";
+    }
+
+    @Override // kh0
+    public final String n() {
+        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
+    }
+
+    @Override // kh0
+    public final boolean x() {
+        return true;
     }
 }

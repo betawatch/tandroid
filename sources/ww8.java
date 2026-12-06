@@ -1,48 +1,52 @@
 // default package
 
+import android.graphics.RectF;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ww8 implements df2 {
-    public final /* synthetic */ TLRPC.Chat a;
-    public final /* synthetic */ gf2 b;
-    public final /* synthetic */ ProfileActivity c;
+public final class ww8 implements q7, c80 {
+    public final /* synthetic */ ProfileActivity a;
 
-    public ww8(ProfileActivity profileActivity, TLRPC.Chat chat, gf2 gf2Var) {
-        this.c = profileActivity;
-        this.a = chat;
-        this.b = gf2Var;
+    public /* synthetic */ ww8(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
-    @Override // df2
-    public final void a(TLRPC.User user) {
-        ProfileActivity profileActivity = this.c;
-        profileActivity.M.m(-profileActivity.f1, user, profileActivity.F2.megagroup ? 10 : 9);
+    @Override // q7
+    public final void Q() {
+        RectF rectF = ProfileActivity.s7;
+        o1a.d(new hp8(this.a, (byte) 5));
     }
 
-    @Override // df2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.Chat chat;
-        ProfileActivity profileActivity = this.c;
-        profileActivity.removeSelfFromStack();
-        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1));
-        if (X1 == null || (chat = this.a) == null || profileActivity.e1 == 0) {
+    @Override // c80
+    public final void dismiss() {
+        this.a.T0.U(null, null);
+    }
+
+    @Override // c80
+    public final void p(int i, int i2) {
+        RectF rectF = ProfileActivity.s7;
+        ProfileActivity profileActivity = this.a;
+        long a = profileActivity.a();
+        profileActivity.getMessagesController().W4(i, a);
+        if (profileActivity.w2 == null && profileActivity.v2 == null) {
             return;
         }
-        gf2 gf2Var = this.b;
-        if (!gf2Var.R || gf2Var.getParentLayout() == null) {
-            return;
-        }
-        for (e eVar : gf2Var.getParentLayout().getFragmentStack()) {
-            if (eVar instanceof xg1) {
-                xg1 xg1Var = (xg1) eVar;
-                xg1Var.Z0();
-                pl.e3(new bc8(xg1Var, X1, chat, (byte) 15));
-                return;
-            }
-        }
+        UndoView undoView = profileActivity.M;
+        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(a));
+        TLRPC.UserFull userFull = profileActivity.w2;
+        undoView.k(a, i2, X1, Integer.valueOf(userFull != null ? userFull.ttl_period : profileActivity.v2.ttl_period), null, null);
+    }
+
+    @Override // c80
+    public final void x() {
+        this.a.presentFragment(new z70());
+        dismiss();
+    }
+
+    @Override // q7
+    public final void n() {
     }
 }

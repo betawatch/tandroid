@@ -1,79 +1,71 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
+import android.os.Build;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class lka implements TextWatcher {
+public final /* synthetic */ class lka implements p25, by7, m8, q25 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fla b;
+    public final /* synthetic */ qla b;
 
-    public /* synthetic */ lka(fla flaVar, byte b) {
+    public /* synthetic */ lka(qla qlaVar, byte b) {
         this.a = b;
-        this.b = flaVar;
+        this.b = qlaVar;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        switch (this.a) {
-            case 0:
-                pl.e3(new ax9(this, (byte) 27));
+    @Override // q25
+    public final int i() {
+        return svb.w0(svb.d6, this.b.H0);
+    }
+
+    @Override // p25
+    public final void j(int i) {
+        qla qlaVar = this.b;
+        at3 at3Var = qlaVar.F2;
+        if (Build.VERSION.SDK_INT < 31 || at3Var == null) {
+            return;
+        }
+        if (v1e.a(i, 4)) {
+            at3Var.h(qlaVar.V0.e());
+        }
+        at3Var.e(qlaVar.K2, qlaVar.b.getWidth(), qlaVar.b.getHeight());
+    }
+
+    @Override // m8
+    public final void l(KeyEvent keyEvent) {
+        o8 o8Var;
+        o8 o8Var2;
+        byte b = this.a;
+        qla qlaVar = this.b;
+        switch (b) {
+            case 2:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = qlaVar.A2) != null && o8Var.isShowing()) {
+                    qlaVar.A2.d(true);
+                    break;
+                }
                 break;
             default:
-                fla flaVar = this.b;
-                yka ykaVar = flaVar.B1;
-                gab gabVar = flaVar.H1;
-                st4 st4Var = flaVar.p2;
-                if (!TextUtils.isEmpty(st4Var.r.getText())) {
-                    flaVar.y0(false);
-                }
-                if (flaVar.r2) {
-                    String obj = st4Var.r.getText().toString();
-                    if (obj.length() != 0) {
-                        if (gabVar != null) {
-                            gabVar.d.setText(ag6.M0(2131747845, null));
-                        }
-                    } else if (flaVar.w1.getAdapter() != ykaVar) {
-                        int C0 = flaVar.C0();
-                        gabVar.d.setText(ag6.M0(2131747845, null));
-                        gabVar.e(false, true);
-                        flaVar.y0(false);
-                        ykaVar.f();
-                        if (C0 > 0) {
-                            flaVar.y1.g1(0, -C0);
-                        }
-                    }
-                    cla claVar = flaVar.D1;
-                    if (claVar != null) {
-                        claVar.E(obj);
-                        break;
-                    }
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var2 = qlaVar.A2) != null && o8Var2.isShowing()) {
+                    qlaVar.A2.d(true);
+                    break;
                 }
                 break;
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // by7
+    public final zad w0(View view, zad zadVar) {
+        WindowInsets g = zadVar.g();
+        qla qlaVar = this.b;
+        qlaVar.m0(g);
+        uu5 f = zadVar.a.f(519);
+        if (!qlaVar.x2.equals(f)) {
+            qlaVar.x2 = f;
+            qlaVar.c.requestLayout();
+        }
+        return zad.b;
     }
 }

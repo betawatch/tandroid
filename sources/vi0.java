@@ -1,82 +1,39 @@
 // default package
 
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vi0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qd[] b;
+public final class vi0 {
+    public static final byte[] e = new byte[1792];
+    public final CharSequence a;
+    public final int b;
+    public int c;
+    public char d;
 
-    public /* synthetic */ vi0(qd[] qdVarArr, byte b) {
-        this.a = b;
-        this.b = qdVarArr;
+    static {
+        for (int i = 0; i < 1792; i++) {
+            e[i] = Character.getDirectionality(i);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qd[] qdVarArr = this.b;
-        switch (b) {
-            case 0:
-                qd qdVar = new qd(3, null, a.b);
-                qdVarArr[0] = qdVar;
-                qdVar.q(500L);
-                break;
-            case 1:
-                qd qdVar2 = qdVarArr[0];
-                if (qdVar2 != null) {
-                    qdVar2.dismiss();
-                    break;
-                }
-                break;
-            case 2:
-                try {
-                    qdVarArr[0].dismiss();
-                } catch (Throwable unused) {
-                }
-                qdVarArr[0] = null;
-                break;
-            case 3:
-                try {
-                    qdVarArr[0].dismiss();
-                } catch (Throwable unused2) {
-                }
-                qdVarArr[0] = null;
-                break;
-            case 4:
-                pl.e3(new vi0(qdVarArr, (byte) 6));
-                break;
-            case 5:
-                pl.e3(new vi0(qdVarArr, (byte) 7));
-                break;
-            case 6:
-                qdVarArr[0].dismiss();
-                break;
-            case 7:
-                qdVarArr[0].dismiss();
-                break;
-            case 8:
-                qd qdVar3 = qdVarArr[0];
-                if (qdVar3 != null) {
-                    qdVar3.dismiss();
-                    break;
-                }
-                break;
-            case 9:
-                try {
-                    qdVarArr[0].dismiss();
-                } catch (Throwable unused3) {
-                }
-                qdVarArr[0] = null;
-                break;
-            default:
-                try {
-                    qdVarArr[0].dismiss();
-                } catch (Throwable unused4) {
-                }
-                qdVarArr[0] = null;
-                break;
+    public vi0(CharSequence charSequence) {
+        this.a = charSequence;
+        this.b = charSequence.length();
+    }
+
+    public final byte a() {
+        int i = this.c - 1;
+        CharSequence charSequence = this.a;
+        char charAt = charSequence.charAt(i);
+        this.d = charAt;
+        boolean isLowSurrogate = Character.isLowSurrogate(charAt);
+        int i2 = this.c;
+        if (isLowSurrogate) {
+            int codePointBefore = Character.codePointBefore(charSequence, i2);
+            this.c -= Character.charCount(codePointBefore);
+            return Character.getDirectionality(codePointBefore);
         }
+        this.c = i2 - 1;
+        char c = this.d;
+        return c < 1792 ? e[c] : Character.getDirectionality(c);
     }
 }

@@ -1,47 +1,49 @@
 // default package
 
-/* JADX WARN: Enum visitor error
-jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r4v1 t64, still in use, count: 1, list:
-  (r4v1 t64) from 0x0033: FILLED_NEW_ARRAY (r1v1 t64), (r0v0 t64), (r5v1 t64), (r4v1 t64) A[WRAPPED] (LINE:52) elemType: t64
-	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
-	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
-	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
-	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
-	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
-	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
- */
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.AbstractMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
+import org.telegram.tgnet.tl.TL_update;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class t64 {
-    b(1),
-    c(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(3),
-    d(2);
+    public final r64 a = new r64();
+    public final r64 b = new r64();
+    public final s64 c = new s64();
+    public final s64 d = new s64();
+    public final s64 e = new s64();
 
-    public static final t64[] e;
-    public final byte a;
-
-    static {
-        t64 t64Var = b;
-        t64 t64Var2 = c;
-        t64 t64Var3 = d;
-        e = new t64[]{t64Var2, t64Var, t64Var3, r4};
+    public final void a(TL_update.TL_updateEditEphemeralMessage tL_updateEditEphemeralMessage, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
+        TL_ephemeral.EphemeralMessage ephemeralMessage = tL_updateEditEphemeralMessage.message;
+        if (ephemeralMessage.anchor_msg_id != 0) {
+            this.e.a.add(ephemeralMessage);
+            return;
+        }
+        if (!ephemeralMessage.welcome) {
+            this.d.a.add(ephemeralMessage);
+            return;
+        }
+        TLRPC.TL_message b = u64.b(ephemeralMessage);
+        k97 k97Var = new k97(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true);
+        b.edit_date = ConnectionsManager.getInstance(i).getCurrentTime();
+        b.flags |= 32768;
+        this.b.a(ephemeralMessage, b, k97Var);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public t64(int i) {
-        this.a = i;
-    }
-
-    public static t64 valueOf(String str) {
-        return (t64) Enum.valueOf(t64.class, str);
-    }
-
-    public static t64[] values() {
-        return (t64[]) f.clone();
+    public final void b(TL_update.TL_updateNewEphemeralMessage tL_updateNewEphemeralMessage, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
+        TL_ephemeral.EphemeralMessage ephemeralMessage = tL_updateNewEphemeralMessage.message;
+        if (ephemeralMessage.anchor_msg_id != 0) {
+            this.e.a.add(ephemeralMessage);
+        } else {
+            if (!ephemeralMessage.welcome) {
+                this.c.a.add(ephemeralMessage);
+                return;
+            }
+            TLRPC.TL_message b = u64.b(ephemeralMessage);
+            this.a.a(ephemeralMessage, b, new k97(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true));
+        }
     }
 }

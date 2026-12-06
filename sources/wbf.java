@@ -1,25 +1,27 @@
 // default package
 
-import org.xmlpull.v1.XmlPullParser;
+import android.content.Context;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class wbf {
-    public static String a(XmlPullParser xmlPullParser, String str) {
-        int attributeCount = xmlPullParser.getAttributeCount();
-        for (int i = 0; i < attributeCount; i++) {
-            if (xmlPullParser.getAttributeName(i).equals(str)) {
-                return xmlPullParser.getAttributeValue(i);
-            }
+public final class wbf implements saf {
+    public final u66 a;
+    public final j9f b;
+
+    public wbf(Context context, j9f j9fVar) {
+        this.b = j9fVar;
+        u61 u61Var = u61.e;
+        adc.b(context);
+        ycc c = adc.a().c(u61Var);
+        if (u61.d.contains(new v54("json"))) {
+            new u66(new mbf(c, (byte) 0));
         }
-        return null;
+        this.a = new u66(new mbf(c, (byte) 1));
     }
 
-    public static boolean b(XmlPullParser xmlPullParser, String str) {
-        return xmlPullParser.getEventType() == 3 && xmlPullParser.getName().equals(str);
-    }
-
-    public static boolean c(XmlPullParser xmlPullParser, String str) {
-        return xmlPullParser.getEventType() == 2 && xmlPullParser.getName().equals(str);
+    @Override // saf
+    public final void a(jy jyVar) {
+        this.b.getClass();
+        ((zcc) this.a.get()).a(jyVar.b ? sa0.a(jyVar.k()) : new sa0(null, jyVar.k(), mt8.b, null), new fpb((byte) 26));
     }
 }

@@ -1,135 +1,97 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.text.SpannableString;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import android.widget.LinearLayout;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class g6b extends LinearLayout implements nt7 {
-    public long a;
-    public final int b;
-    public final gi2 c;
-    public SpannableString d;
-    public long e;
-    public ValueAnimator f;
+public final class g6b implements TextWatcher {
+    public boolean a;
+    public int b = 2;
+    public final /* synthetic */ EditTextBoldCursor c;
+    public final /* synthetic */ x08 d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ g61 h;
+    public final /* synthetic */ TextView n;
 
-    public g6b(int i, hvb hvbVar, Context context) {
-        super(context);
-        this.e = -1L;
-        this.b = i;
-        this.a = nic.h(i).e();
-        setOrientation(1);
-        setGravity(21);
-        TextView textView = new TextView(context);
-        int i2 = lvb.G6;
-        jwb.X(textView, i2, hvbVar);
-        zt2.q(13.0f, 1, 2131744753, textView, null);
-        textView.setGravity(5);
-        textView.setTypeface(pl.o());
-        addView(textView, j0f.r(-2, -2, 5));
-        gi2 gi2Var = new gi2(this, context, context.getResources().getDrawable(R.drawable.star_small_inner).mutate());
-        this.c = gi2Var;
-        gi2Var.n = true;
-        gi2Var.getDrawable().r(false, true);
-        gi2Var.setTypeface(pl.o());
-        jwb.U(gi2Var, i2, hvbVar);
-        gi2Var.setTextSize(pl.M(13.0f));
-        gi2Var.setGravity(5);
-        gi2Var.setPadding(pl.M(19.0f), 0, 0, 0);
-        addView(gi2Var, j0f.t(-2, 20, 5, 0, -2, 0, 0));
-        a(false);
-        setPadding(pl.M(15.0f), pl.M(4.0f), pl.M(15.0f), pl.M(4.0f));
+    public g6b(EditTextBoldCursor editTextBoldCursor, x08 x08Var, long j, boolean z, g61 g61Var, TextView textView) {
+        this.c = editTextBoldCursor;
+        this.d = x08Var;
+        this.e = j;
+        this.f = z;
+        this.h = g61Var;
+        this.n = textView;
     }
 
-    public final void a(boolean z) {
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0086  */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x00ac  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00be  */
+    @Override // android.text.TextWatcher
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void afterTextChanged(Editable editable) {
         long j;
-        boolean z2;
-        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
-        int i = this.b;
-        o4b v = o4b.v(i, false);
-        gi2 gi2Var = this.c;
-        gi2Var.a();
-        if (this.a == nic.h(i).e()) {
-            z2 = !v.e;
-            j = v.m().amount;
-        } else {
-            TLRPC.TL_payments_starsRevenueStats h = ju0.g(i).h(this.a, false);
-            boolean z3 = h == null || h.status == null;
-            j = (h == null || (tL_starsRevenueStatus = h.status) == null) ? 0L : tL_starsRevenueStatus.current_balance.amount;
-            z2 = z3;
-        }
-        long j2 = this.e;
-        if (j > j2 && j2 != -1) {
-            ValueAnimator valueAnimator = this.f;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.9f, 1.0f);
-            this.f = ofFloat;
-            ofFloat.addUpdateListener(new saa(this, (byte) 15));
-            this.f.addListener(new x49(this, (byte) 25));
-            this.f.setDuration(320L);
-            this.f.setInterpolator(new OvershootInterpolator());
-            this.f.start();
-        }
-        if (!z2) {
-            gi2Var.setText(ag6.E(j, ' '));
-            this.e = j;
+        if (this.a) {
             return;
         }
-        if (this.d == null) {
-            SpannableString spannableString = new SpannableString("x");
-            this.d = spannableString;
-            spannableString.setSpan(new jf6(pl.M(48.0f), gi2Var), 0, this.d.length(), 33);
+        try {
+            j = TextUtils.isEmpty(editable) ? 0L : Long.parseLong(editable.toString());
+            try {
+                if (j > qh7.s1(uic.t0).n4.C2.f()) {
+                    this.a = true;
+                    EditTextBoldCursor editTextBoldCursor = this.c;
+                    j = qh7.s1(uic.t0).n4.C2.f();
+                    editTextBoldCursor.setText(Long.toString(j));
+                    EditTextBoldCursor editTextBoldCursor2 = this.c;
+                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                    x08 x08Var = this.d;
+                    int i = -this.b;
+                    this.b = i;
+                    ul.C3(i, x08Var, null);
+                }
+            } catch (Exception unused) {
+                this.a = true;
+                EditTextBoldCursor editTextBoldCursor3 = this.c;
+                long j2 = this.e;
+                editTextBoldCursor3.setText(j2 <= 0 ? "" : Long.toString(j2));
+                EditTextBoldCursor editTextBoldCursor4 = this.c;
+                editTextBoldCursor4.setSelection(editTextBoldCursor4.getText().length());
+                this.a = false;
+                if (!this.f) {
+                }
+                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+                TextView textView = this.n;
+                if (j != 0) {
+                }
+            }
+        } catch (Exception unused2) {
+            j = 0;
         }
-        gi2Var.c(this.d, z, true);
-        this.e = -1L;
-    }
-
-    @Override // nt7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == rt7.B3) {
-            a(true);
-        } else if (i == rt7.F3 && ((Long) objArr[0]).longValue() == this.a) {
-            a(true);
+        this.a = false;
+        if (!this.f) {
+            this.h.setEnabled(j > 0);
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a(false);
-        int i = this.b;
-        rt7.f(i).b(this, rt7.B3);
-        rt7.f(i).b(this, rt7.F3);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = this.b;
-        rt7.f(i).n(this, rt7.B3);
-        rt7.f(i).n(this, rt7.F3);
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), TLObject.FLAG_30));
-    }
-
-    public void setDialogId(long j) {
-        if (this.a != j) {
-            this.a = j;
-            a(true);
+        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+        TextView textView2 = this.n;
+        if (j != 0) {
+            textView2.animate().alpha(0.0f).start();
+            this.n.setText("");
+            return;
         }
+        textView2.animate().alpha(1.0f).start();
+        this.n.setText("≈" + gj0.h().e((long) ((j / 1000.0d) * qh7.s1(uic.t0).n4.D3.i), "USD"));
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

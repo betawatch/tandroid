@@ -1,30 +1,17 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public final class tl1 {
-    public final byte a;
-    public int b;
-    public float c;
-    public float d;
-    public ValueAnimator e;
-    public float f = 0.0f;
-    public final /* synthetic */ vl1 g;
+    public final int a;
+    public final int b;
+    public final int c;
+    public int d;
+    public int e = yt7.d4;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public tl1(vl1 vl1Var, int i) {
-        this.g = vl1Var;
+    public tl1(int i, int i2, int i3) {
         this.a = i;
-    }
-
-    public final void a() {
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.e = ofFloat;
-        ofFloat.setDuration(600L);
-        this.e.setInterpolator(ng0.D1);
-        this.e.addUpdateListener(new g0(this, (byte) 28));
-        this.e.start();
+        this.b = i2;
+        this.c = i3;
     }
 }

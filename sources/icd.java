@@ -1,80 +1,41 @@
 // default package
 
-import java.util.ListIterator;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class icd extends khc implements ListIterator {
-    public final int b;
-    public int c;
-    public final kcd d;
+public final class icd extends vdd {
+    public final /* synthetic */ IBinder h;
+    public final /* synthetic */ yfa n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public icd(kcd kcdVar, int i) {
-        super((byte) 1);
-        int size = kcdVar.size();
-        if (i < 0 || i > size) {
-            zt3.g(ybf.c(i, size, "index"));
-            throw null;
+    public icd(yfa yfaVar, IBinder iBinder) {
+        this.h = iBinder;
+        this.n = yfaVar;
+    }
+
+    @Override // vdd
+    public final void b() {
+        kcd kcdVar = (kcd) this.n.b;
+        kcdVar.n = (IInterface) kcdVar.i.a(this.h);
+        tdd tddVar = kcdVar.b;
+        int i = 0;
+        tddVar.b("linkToDeath", new Object[0]);
+        try {
+            kcdVar.n.asBinder().linkToDeath(kcdVar.k, 0);
+        } catch (RemoteException e) {
+            tddVar.a(e, "linkToDeath failed", new Object[0]);
         }
-        this.b = size;
-        this.c = i;
-        this.d = kcdVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            ea5.o();
-            return null;
+        kcdVar.g = false;
+        ArrayList arrayList = kcdVar.d;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            ea5.o();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        kcdVar.d.clear();
     }
 }

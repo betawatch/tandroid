@@ -1,14 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class df8 implements zlc, ze8, bf8 {
-    public final /* synthetic */ kf8 a;
-
-    @Override // zlc
-    public final void a(vi4 vi4Var) {
-        kf8 kf8Var = this.a;
-        kf8Var.m0 = vi4Var;
-        vi4Var.c(kf8Var);
-    }
+public interface df8 {
+    void i(int i, int i2);
 }

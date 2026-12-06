@@ -1,35 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.AbstractList;
+import java.util.ArrayList;
+
 /* loaded from: classes.dex */
-public final class c7e extends x7e {
-    public final int d;
+public final class c7e extends jnd {
+    public static final c7e c;
+    public final ArrayList b;
 
-    public c7e(int i, byte[] bArr) {
-        super(bArr);
-        x7e.k(0, i, bArr.length);
-        this.d = i;
+    static {
+        c7e c7eVar = new c7e(new ArrayList(10));
+        c = c7eVar;
+        c7eVar.a = false;
     }
 
-    @Override // x7e
-    public final byte h(int i) {
-        int i2 = this.d;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[i];
+    public c7e(ArrayList arrayList) {
+        this.b = arrayList;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final void add(int i, Object obj) {
+        h();
+        this.b.add(i, obj);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // qxd
+    public final qxd f(int i) {
+        ArrayList arrayList = this.b;
+        if (i < arrayList.size()) {
+            hb8.i();
+            return null;
         }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(io9.j(i, "Index < 0: "));
-        }
-        throw new ArrayIndexOutOfBoundsException(a10.h(i, i2, "Index > length: ", ", "));
+        ArrayList arrayList2 = new ArrayList(i);
+        arrayList2.addAll(arrayList);
+        return new c7e(arrayList2);
     }
 
-    @Override // x7e
-    public final byte i(int i) {
-        return this.b[i];
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        return this.b.get(i);
     }
 
-    @Override // x7e
-    public final int j() {
-        return this.d;
+    @Override // java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        h();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        return remove;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        h();
+        Object obj2 = this.b.set(i, obj);
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.b.size();
     }
 }

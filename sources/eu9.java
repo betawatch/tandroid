@@ -1,111 +1,100 @@
 // default package
 
-import android.hardware.camera2.CameraDevice;
-import android.os.HandlerThread;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class eu9 extends CameraDevice.StateCallback {
-    public final CameraDevice.StateCallback a;
-    public final boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public final /* synthetic */ fu9 f;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class eu9 extends s9b {
+    public float d;
+    public final Paint f;
+    public boolean a = false;
+    public long b = 0;
+    public boolean c = false;
+    public int e = 1;
 
-    public eu9(fu9 fu9Var, CameraDevice.StateCallback stateCallback, boolean z) {
-        this.f = fu9Var;
-        this.a = stateCallback;
-        this.b = z;
-        fu9Var.y0++;
-    }
-
-    public final void a() {
-        boolean z = this.b;
-        fu9 fu9Var = this.f;
+    public eu9(boolean z) {
         if (z) {
-            if (fu9Var.x0 == this) {
-                fu9Var.x0 = null;
-            }
-        } else if (fu9Var.w0 == this) {
-            fu9Var.w0 = null;
+            this.f = new Paint(1);
         }
     }
 
-    public final boolean b() {
-        if (this.f.v0) {
-            return false;
+    @Override // s9b
+    public final void b(int i) {
+        Paint paint = this.f;
+        if (paint != null) {
+            paint.setColor(i);
         }
-        boolean z = this.b;
-        fu9 fu9Var = this.f;
-        return (z ? fu9Var.x0 : fu9Var.w0) == this;
     }
 
-    public final void c() {
-        if (this.c) {
-            return;
-        }
+    @Override // s9b
+    public final void c(boolean z) {
+        this.a = z;
+    }
+
+    @Override // s9b
+    public final void d() {
+        this.b = System.currentTimeMillis();
         this.c = true;
-        fu9 fu9Var = this.f;
-        int i = fu9Var.y0 - 1;
-        fu9Var.y0 = i;
-        HandlerThread handlerThread = fu9Var.z0;
-        if (i > 0 || handlerThread == null) {
-            return;
-        }
-        fu9Var.z0 = null;
-        fu9Var.j.b("camera open results settled after release; quitting thread");
-        handlerThread.quitSafely();
+        invalidateSelf();
     }
 
-    @Override // android.hardware.camera2.CameraDevice.StateCallback
-    public final void onClosed(CameraDevice cameraDevice) {
-        if (!this.e || this.f.v0) {
-            return;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = this.f;
+        if (paint == null) {
+            paint = svb.c2;
         }
-        this.a.onClosed(cameraDevice);
-    }
-
-    @Override // android.hardware.camera2.CameraDevice.StateCallback
-    public final void onDisconnected(CameraDevice cameraDevice) {
-        boolean b = b();
-        c();
-        if (this.f.v0 || !(this.d || b)) {
-            cameraDevice.close();
-            return;
-        }
-        a();
-        this.e = true;
-        this.a.onDisconnected(cameraDevice);
-    }
-
-    @Override // android.hardware.camera2.CameraDevice.StateCallback
-    public final void onError(CameraDevice cameraDevice, int i) {
-        boolean b = b();
-        c();
-        if (!this.f.v0 && (this.d || b)) {
+        paint.setAlpha(((int) (this.d * 200.0f)) + 55);
+        canvas.drawCircle(ul.M(6.0f), ul.M(this.a ? 8.0f : 9.0f), ul.M(4.0f), paint);
+        if (this.c) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.b;
+            this.b = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            float f = this.d;
+            int i = this.e;
+            float f2 = ((i * j) / 400.0f) + f;
+            this.d = f2;
+            if (i > 0 && f2 >= 1.0f) {
+                this.e = -1;
+                this.d = 1.0f;
+            } else if (i < 0 && f2 <= 0.0f) {
+                this.e = 1;
+                this.d = 0.0f;
+            }
             a();
-            this.e = true;
-            this.a.onError(cameraDevice, i);
-            return;
         }
-        this.f.j.b("stale camera error ignored: id=" + cameraDevice.getId() + ", error=" + fu9.e(i) + ", warm=" + this.b);
-        cameraDevice.close();
     }
 
-    @Override // android.hardware.camera2.CameraDevice.StateCallback
-    public final void onOpened(CameraDevice cameraDevice) {
-        boolean b = b();
-        a();
-        c();
-        if (b) {
-            this.d = true;
-            this.e = true;
-            this.f.t0.add(cameraDevice);
-            this.a.onOpened(cameraDevice);
-            return;
-        }
-        this.f.j.b("stale camera open closed: id=" + cameraDevice.getId() + ", warm=" + this.b + ", released=" + this.f.v0);
-        cameraDevice.close();
+    @Override // s9b
+    public final void e() {
+        this.c = false;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return ul.M(10.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return ul.M(12.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

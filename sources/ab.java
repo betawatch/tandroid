@@ -1,70 +1,62 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class ab extends Drawable {
-    public final /* synthetic */ byte a;
-    public final asb b;
-    public final /* synthetic */ cb c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class ab extends FrameLayout {
+    public final ImageView a;
+    public final TextView b;
+    public final ImageView c;
+    public final Paint d;
+    public boolean e;
 
-    public ab(cb cbVar, String str, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.c = cbVar;
-                this.b = new asb(str, 14.0f, pl.o());
-                break;
-            default:
-                this.c = cbVar;
-                this.b = new asb(str, 14.0f, pl.o());
-                break;
+    public ab(Context context) {
+        super(context);
+        this.d = new Paint(1);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setImageResource(R.drawable.menu_clear_recent);
+        addView(imageView, n0f.d(32, 32.0f, 19, 10.0f, 8.0f, 8.0f, 8.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 16.0f);
+        addView(textView, n0f.d(-1, -2.0f, 19, 64.0f, 8.0f, 64.0f, 8.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        imageView2.setScaleType(scaleType);
+        imageView2.setImageResource(R.drawable.menu_browser_arrowup);
+        addView(imageView2, n0f.d(32, 32.0f, 21, 8.0f, 8.0f, 10.0f, 8.0f));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.e) {
+            canvas.drawRect(ul.M(64.0f), getHeight() - Math.max(ul.M(0.66f), 1), getWidth(), getHeight(), this.d);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        cb cbVar = this.c;
-        asb asbVar = this.b;
-        switch (b) {
-            case 0:
-                this.b.c(getBounds().centerX() - (asbVar.c / 2.0f), getBounds().centerY(), 1.0f, cbVar.s, canvas);
-                break;
-            default:
-                this.b.c(getBounds().centerX() - (asbVar.c / 2.0f), getBounds().centerY(), 1.0f, cbVar.s, canvas);
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        byte b = this.a;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(int i) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
+    public void setAsShowMore(hb hbVar) {
+        ImageView imageView = this.a;
+        imageView.setImageResource(R.drawable.arrow_more);
+        imageView.setColorFilter(new PorterDuffColorFilter(hbVar.I, PorterDuff.Mode.SRC_IN));
     }
 }

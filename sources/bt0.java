@@ -1,84 +1,147 @@
 // default package
 
-import android.content.DialogInterface;
-import android.view.View;
-import com.google.android.gms.tasks.CancellationTokenSource;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.web.HttpGetFileTask;
+import android.app.Activity;
+import android.content.Context;
+import java.util.HashSet;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bt0 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final /* synthetic */ class bt0 implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ bt0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public /* synthetic */ bt0(int i, wd wdVar, Context context, long j, nvb nvbVar, fv0 fv0Var, p pVar) {
+        this.b = i;
+        this.d = wdVar;
+        this.e = context;
+        this.c = j;
+        this.f = nvbVar;
+        this.g = fv0Var;
+        this.h = pVar;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        Object obj = this.b;
+        int i = this.b;
+        Object obj = this.h;
+        Object obj2 = this.g;
+        Object obj3 = this.e;
+        Object obj4 = this.f;
+        Object obj5 = this.d;
         switch (b) {
             case 0:
-                ((qj7) obj).run();
+                ul.e3(new et0(tLObject, this.b, (wd) obj5, (Context) obj3, this.c, (nvb) obj4, (fv0) obj2, (p) obj));
                 break;
             case 1:
-                ((HttpGetFileTask) obj).cancel(true);
+                ul.e3(new et0(this.b, tL_error, (ut0) obj5, (TLRPC.TL_inputCheckPasswordSRP) obj3, (TwoStepVerificationActivity) obj4, (a00) obj2, (e) obj, this.c));
                 break;
             case 2:
-                bw1 bw1Var = (bw1) obj;
-                bw1Var.v9 = true;
-                bw1Var.t9 = 0;
-                bw1Var.oc = 0;
-                bw1Var.b5 = 0;
-                bw1Var.P7();
-                bw1Var.pc(false);
+                td5 td5Var = (td5) obj5;
+                HashSet hashSet = (HashSet) obj3;
+                AtomicInteger atomicInteger = (AtomicInteger) obj4;
+                qe2 qe2Var = (qe2) obj2;
+                String str = (String) obj;
+                boolean z = tLObject instanceof TLRPC.Updates;
+                long j = this.c;
+                if (z) {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    qh7.s1(td5Var.a).Z3(updates, false);
+                    ul.e3(new pg2(td5Var, updates, j, (byte) 24));
+                } else {
+                    td5Var.getClass();
+                    if (tL_error != null && "USER_PRIVACY_RESTRICTED".equalsIgnoreCase(tL_error.text)) {
+                        hashSet.add(Long.valueOf(j));
+                    }
+                }
+                if (atomicInteger.incrementAndGet() == i && !hashSet.isEmpty()) {
+                    ul.e3(new oa5(td5Var, hashSet, qe2Var, str, (byte) 1));
+                    break;
+                }
                 break;
             case 3:
-                ((w22) obj).D0();
-                break;
-            case 4:
-                ((View) obj).setTag(null);
-                break;
-            case 5:
-                ((o82) obj).d.D0();
-                break;
-            case 6:
-                ua2 ua2Var = (ua2) obj;
-                ua2Var.N0 = false;
-                ua2Var.b = null;
-                ua2Var.O0 = false;
-                break;
-            case 7:
-                ((cc2) obj).n = null;
-                break;
-            case 8:
-                wq2 wq2Var = (wq2) obj;
-                ConnectionsManager.getInstance(wq2Var.d).cancelRequest(wq2Var.r, true);
-                wq2Var.q = null;
-                wq2Var.r = 0;
-                break;
-            case 9:
-                ((a63) obj).J = false;
-                break;
-            case 10:
-                ((r75) obj).c("AUTH_CANCELED");
-                break;
-            case 11:
-                ((na6) obj).b();
-                break;
-            case 12:
-                ((CancellationTokenSource) obj).cancel();
-                break;
-            case 13:
-                ((ss6) obj).f = true;
+                String str2 = LaunchActivity.C1;
+                ul.e3(new et0((LaunchActivity) obj5, tLObject, this.b, (String) obj3, (String) obj4, (TLRPC.User) obj2, (String) obj, this.c));
                 break;
             default:
-                ((ixc) obj).run();
+                Activity activity = (Activity) obj5;
+                nvb nvbVar = (nvb) obj4;
+                byte[] bArr = (byte[]) obj3;
+                gw1 gw1Var = (gw1) obj2;
+                k97 k97Var = (k97) obj;
+                if (tLObject == null) {
+                    if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                        ul.f3(new ei9(gw1Var, activity, nvbVar, k97Var, (byte) 1), 200L);
+                        break;
+                    }
+                } else if (!(tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption)) {
+                    if (!(tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported)) {
+                        if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
+                            ul.f3(new bn1(gw1Var, i, k97Var), 200L);
+                            break;
+                        }
+                    } else {
+                        ul.f3(new ei9(gw1Var, activity, nvbVar, k97Var, (byte) 0), 200L);
+                        break;
+                    }
+                } else {
+                    ul.e3(new hu6(tLObject, (Object) activity, (Object) nvbVar, this.c, (Object) bArr, (Object) gw1Var, (Object) k97Var, (byte) 4));
+                    break;
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ bt0(int i, ut0 ut0Var, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, a00 a00Var, e eVar, long j) {
+        this.b = i;
+        this.d = ut0Var;
+        this.e = tL_inputCheckPasswordSRP;
+        this.f = twoStepVerificationActivity;
+        this.g = a00Var;
+        this.h = eVar;
+        this.c = j;
+    }
+
+    public /* synthetic */ bt0(td5 td5Var, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, qe2 qe2Var, String str) {
+        this.d = td5Var;
+        this.c = j;
+        this.e = hashSet;
+        this.f = atomicInteger;
+        this.b = i;
+        this.g = qe2Var;
+        this.h = str;
+    }
+
+    public /* synthetic */ bt0(Activity activity, nvb nvbVar, long j, byte[] bArr, gw1 gw1Var, k97 k97Var, int i) {
+        this.d = activity;
+        this.f = nvbVar;
+        this.c = j;
+        this.e = bArr;
+        this.g = gw1Var;
+        this.h = k97Var;
+        this.b = i;
+    }
+
+    public /* synthetic */ bt0(LaunchActivity launchActivity, int i, String str, String str2, TLRPC.User user, String str3, long j) {
+        this.d = launchActivity;
+        this.b = i;
+        this.e = str;
+        this.f = str2;
+        this.g = user;
+        this.h = str3;
+        this.c = j;
     }
 }

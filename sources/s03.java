@@ -1,65 +1,41 @@
 // default package
 
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.tasks.Tasks;
-import java.io.File;
-import java.io.IOException;
-import java.util.concurrent.Callable;
-import java.util.concurrent.atomic.AtomicReference;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class s03 implements Callable {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ Throwable b;
-    public final /* synthetic */ Thread c;
-    public final /* synthetic */ hd1 d;
-    public final /* synthetic */ u03 e;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class s03 extends xfc {
+    public static final /* synthetic */ int b = 0;
 
-    public s03(u03 u03Var, long j, Throwable th, Thread thread, hd1 hd1Var) {
-        this.e = u03Var;
-        this.a = j;
-        this.b = th;
-        this.c = thread;
-        this.d = hd1Var;
+    static {
+        xfc.h(new s03());
     }
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        long j = this.a;
-        long j2 = j / 1000;
-        u03 u03Var = this.e;
-        String e = u03Var.e();
-        if (e == null) {
-            Log.e("FirebaseCrashlytics", "Tried to write a fatal exception while no session was open.", null);
-            return Tasks.forResult(null);
-        }
-        u03Var.c.A();
-        zga zgaVar = u03Var.m;
-        String concat = "Persisting fatal event for session ".concat(e);
-        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-            Log.v("FirebaseCrashlytics", concat, null);
-        }
-        zgaVar.g(this.b, this.c, "crash", new h74(e, j2, c54.a), true);
-        try {
-            if (!new File((File) u03Var.g.c, ".ae" + j).createNewFile()) {
-                throw new IOException("Create new file failed.");
-            }
-        } catch (IOException e2) {
-            Log.w("FirebaseCrashlytics", "Could not create app exception marker file.", e2);
-        }
-        hd1 hd1Var = this.d;
-        u03Var.a(false, hd1Var, false);
-        u03Var.b(new q61().a, Boolean.FALSE);
-        if (!u03Var.b.a()) {
-            return Tasks.forResult(null);
-        }
-        Task task = ((TaskCompletionSource) ((AtomicReference) hd1Var.h).get()).getTask();
-        e23 e23Var = (e23) u03Var.e.b;
-        ghd ghdVar = new ghd();
-        ghdVar.a = this;
-        return task.onSuccessTask(e23Var, ghdVar);
+    @Override // xfc
+    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
+        y9a y9aVar = (y9a) view;
+        y9aVar.w = (TLRPC.TL_help_country) yfcVar.H;
+        y9aVar.f();
+        y9aVar.setDivider(z);
+        y9aVar.c(yfcVar.e, false);
+    }
+
+    @Override // xfc
+    public final boolean c(yfc yfcVar, yfc yfcVar2) {
+        return yfcVar.J(yfcVar2);
+    }
+
+    @Override // xfc
+    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        y9a y9aVar = new y9a(context, nvbVar);
+        y9aVar.setBackground(null);
+        return y9aVar;
+    }
+
+    @Override // xfc
+    public final boolean e(yfc yfcVar, yfc yfcVar2) {
+        return yfcVar.K(yfcVar2);
     }
 }

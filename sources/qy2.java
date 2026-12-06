@@ -1,134 +1,66 @@
 // default package
 
-import android.text.TextUtils;
-import java.io.File;
-import org.telegram.messenger.Utilities;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class qy2 implements Runnable {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ sy2 b;
+public final class qy2 extends be9 {
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ ty2 d;
 
-    public qy2(sy2 sy2Var, boolean z) {
-        this.b = sy2Var;
-        this.a = z;
+    public qy2(ty2 ty2Var, ArrayList arrayList) {
+        this.d = ty2Var;
+        this.c = arrayList;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:14:0x00fa  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        File file;
-        File file2;
-        String str;
-        String s;
-        File K;
-        TLRPC.Document document;
-        sy2 sy2Var = this.b;
-        int i = sy2Var.d;
-        byte b = sy2Var.Q;
-        String str2 = null;
-        if (b == 5 || b == 3) {
-            TLRPC.Document document2 = sy2Var.M;
-            if (document2 != null) {
-                str2 = ze4.s(null, document2);
-                ze4.H(i);
-                file = ze4.K(sy2Var.M);
-            } else {
-                if (sy2Var.K.content instanceof TLRPC.TL_webDocument) {
-                    StringBuilder sb = new StringBuilder();
-                    sb.append(Utilities.a(sy2Var.K.content.url));
-                    sb.append(".");
-                    sb.append(kr5.x(sy2Var.K.content.url, sy2Var.Q == 5 ? "mp3" : "ogg"));
-                    str2 = sb.toString();
-                    file = new File(ze4.A(4), str2);
-                }
-                str = null;
-                file2 = null;
-            }
-            file2 = file;
-            str = str2;
-        } else {
-            if (sy2Var.R) {
-                TLRPC.BotInlineResult botInlineResult = sy2Var.K;
-                if (botInlineResult != null) {
-                    TLRPC.Document document3 = botInlineResult.document;
-                    if (document3 instanceof TLRPC.TL_document) {
-                        s = ze4.s(null, document3);
-                        ze4.H(i);
-                        K = ze4.K(sy2Var.K.document);
-                    } else {
-                        TLRPC.Photo photo = botInlineResult.photo;
-                        if (photo instanceof TLRPC.TL_photo) {
-                            TLRPC.PhotoSize x = ze4.x(photo.sizes, pl.Z0(false), true, null, false);
-                            sy2Var.P = x;
-                            s = ze4.s(null, x);
-                            ze4.H(i);
-                            K = ze4.K(sy2Var.P);
-                        } else if (botInlineResult.content instanceof TLRPC.TL_webDocument) {
-                            StringBuilder sb2 = new StringBuilder();
-                            sb2.append(Utilities.a(sy2Var.K.content.url));
-                            sb2.append(".");
-                            TLRPC.WebDocument webDocument = sy2Var.K.content;
-                            sb2.append(kr5.x(webDocument.url, ze4.I(webDocument.mime_type)));
-                            s = sb2.toString();
-                            K = new File(ze4.A(4), s);
-                            if (sy2Var.Q == 2) {
-                                TLRPC.WebDocument webDocument2 = sy2Var.K.thumb;
-                                if ((webDocument2 instanceof TLRPC.TL_webDocument) && "video/mp4".equals(webDocument2.mime_type)) {
-                                    s = null;
-                                }
-                            }
-                        } else {
-                            if (botInlineResult.thumb instanceof TLRPC.TL_webDocument) {
-                                StringBuilder sb3 = new StringBuilder();
-                                sb3.append(Utilities.a(sy2Var.K.thumb.url));
-                                sb3.append(".");
-                                TLRPC.WebDocument webDocument3 = sy2Var.K.thumb;
-                                sb3.append(kr5.x(webDocument3.url, ze4.I(webDocument3.mime_type)));
-                                s = sb3.toString();
-                                K = new File(ze4.A(4), s);
-                            }
-                            K = null;
-                            s = null;
-                        }
-                    }
-                    document = sy2Var.M;
-                    if (document == null && sy2Var.Q == 2 && e97.K0(document) != null) {
-                        file2 = K;
-                        str = str2;
-                    } else {
-                        file2 = K;
-                        str = s;
-                    }
-                } else {
-                    TLRPC.Document document4 = sy2Var.M;
-                    if (document4 != null) {
-                        s = ze4.s(null, document4);
-                        ze4.H(i);
-                        K = ze4.K(sy2Var.M);
-                        document = sy2Var.M;
-                        if (document == null) {
-                        }
-                        file2 = K;
-                        str = s;
-                    }
-                    K = null;
-                    s = null;
-                    document = sy2Var.M;
-                    if (document == null) {
-                    }
-                    file2 = K;
-                    str = s;
-                }
-            }
-            str = null;
-            file2 = null;
+    @Override // be9
+    public final boolean D(ef9 ef9Var) {
+        return true;
+    }
+
+    @Override // ie9
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override // ie9
+    public final void t(ef9 ef9Var, int i) {
+        sy2 sy2Var = (sy2) ef9Var.a;
+        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) this.c.get(i);
+        gf0 gf0Var = sy2Var.a;
+        sy2Var.d = stickerSetCovered;
+        boolean z = stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered;
+        tta ttaVar = sy2Var.b;
+        if (z) {
+            ttaVar.l(fg6.M0(2131748006, null), false);
+            gf0Var.setImageResource(R.drawable.msg_addbot);
+            return;
         }
-        pl.e3(new cb1(this, str, file2, !TextUtils.isEmpty(str) && file2.exists(), this.a));
+        ttaVar.l(stickerSetCovered.set.title, false);
+        TLRPC.Document document = stickerSetCovered.cover;
+        if (document == null) {
+            gf0Var.k(null, null, null, null, null, 0);
+            return;
+        }
+        TLRPC.PhotoSize x = df4.x(document.thumbs, 90, false, null, false);
+        xnb f = sr3.f(stickerSetCovered.cover, svb.a7, 1.0f, sy2Var.c);
+        TLRPC.Document document2 = stickerSetCovered.cover;
+        if (f == null) {
+            gf0Var.o(sr5.c(x, document2), null, "webp", null, stickerSetCovered);
+        } else if (x != null) {
+            gf0Var.o(sr5.c(x, document2), null, "webp", f, stickerSetCovered);
+        } else {
+            gf0Var.o(sr5.b(document2), null, "webp", f, stickerSetCovered);
+        }
+    }
+
+    @Override // ie9
+    public final ef9 x(ViewGroup viewGroup, int i) {
+        sy2 sy2Var = new sy2(viewGroup.getContext(), this.d.c0);
+        sy2Var.setLayoutParams(new qe9(-2, ul.M(48.0f)));
+        return new md9(sy2Var);
     }
 }

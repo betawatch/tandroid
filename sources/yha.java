@@ -1,57 +1,34 @@
 // default package
 
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.SortedSet;
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class yha extends xha implements SortedSet {
-    @Override // java.util.SortedSet
-    public final Comparator comparator() {
-        return ((SortedSet) this.a).comparator();
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class yha extends UndoView {
+    public final /* synthetic */ SessionsActivity k0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yha(SessionsActivity sessionsActivity, Context context) {
+        super(context);
+        this.k0 = sessionsActivity;
     }
 
-    @Override // java.util.SortedSet
-    public final Object first() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        eq8 eq8Var = this.b;
-        eq8Var.getClass();
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (eq8Var.apply(next)) {
-                return next;
-            }
+    @Override // org.telegram.ui.Components.UndoView
+    public final void d(int i, boolean z) {
+        int i2;
+        if (!z && getCurrentInfoObject() != null) {
+            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
+            TL_account.resetAuthorization resetauthorization = new TL_account.resetAuthorization();
+            resetauthorization.hash = tL_authorization.hash;
+            i2 = ((e) this.k0).currentAccount;
+            ConnectionsManager.getInstance(i2).sendRequest(resetauthorization, new iq7(this, tL_authorization, (byte) 22));
         }
-        ea5.o();
-        return null;
-    }
-
-    @Override // java.util.SortedSet
-    public final SortedSet headSet(Object obj) {
-        return new yha(((SortedSet) this.a).headSet(obj), this.b);
-    }
-
-    @Override // java.util.SortedSet
-    public final Object last() {
-        SortedSet sortedSet = (SortedSet) this.a;
-        while (true) {
-            Object last = sortedSet.last();
-            if (this.b.apply(last)) {
-                return last;
-            }
-            sortedSet = sortedSet.headSet(last);
-        }
-    }
-
-    @Override // java.util.SortedSet
-    public final SortedSet subSet(Object obj, Object obj2) {
-        return new yha(((SortedSet) this.a).subSet(obj, obj2), this.b);
-    }
-
-    @Override // java.util.SortedSet
-    public final SortedSet tailSet(Object obj) {
-        return new yha(((SortedSet) this.a).tailSet(obj), this.b);
+        super.d(i, z);
     }
 }

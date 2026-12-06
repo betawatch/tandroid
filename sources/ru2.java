@@ -1,53 +1,66 @@
 // default package
 
-import android.os.Bundle;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ru2 {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public final int a;
-    public final int b;
-    public final String c;
-    public final int d;
-    public final Bundle e;
+public final /* synthetic */ class ru2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m27 b;
+    public final /* synthetic */ l17 c;
 
-    static {
-        String str = wjc.a;
-        f = "0";
-        g = "1";
-        h = "2";
-        i = "3";
-        j = "4";
-        k = "5";
+    public /* synthetic */ ru2(m27 m27Var, l17 l17Var, byte b) {
+        this.a = b;
+        this.b = m27Var;
+        this.c = l17Var;
     }
 
-    public ru2(int i2, int i3, String str, int i4, Bundle bundle, int i5) {
-        this.a = i2;
-        this.b = i3;
-        this.c = str;
-        this.d = i4;
-        this.e = bundle;
-    }
-
-    public static ru2 a(Bundle bundle) {
-        int i2 = bundle.getInt(f, 0);
-        int i3 = bundle.getInt(j, 0);
-        String string = bundle.getString(g);
-        string.getClass();
-        String str = h;
-        q4f.f(bundle.containsKey(str));
-        int i4 = bundle.getInt(str);
-        Bundle bundle2 = bundle.getBundle(i);
-        int i5 = bundle.getInt(k, 0);
-        if (bundle2 == null) {
-            bundle2 = Bundle.EMPTY;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        l17 l17Var = this.c;
+        m27 m27Var = this.b;
+        switch (b) {
+            case 0:
+                if (!m27Var.i()) {
+                    if (m27Var.x) {
+                        if (!m27.j(l17Var)) {
+                            if (m27Var.h(l17Var)) {
+                                m27Var.x = false;
+                            }
+                        }
+                    }
+                    m27Var.e.getClass();
+                    break;
+                }
+                break;
+            case 1:
+                m27Var.g.S(l17Var, TLObject.FLAG_31, 1, g47.X(new s37((byte) 7)));
+                break;
+            case 2:
+                m27Var.g.S(l17Var, TLObject.FLAG_31, 9, g47.X(new s37((byte) 12)));
+                break;
+            case 3:
+                m27Var.g.S(l17Var, TLObject.FLAG_31, 7, g47.X(new s37((byte) 9)));
+                break;
+            case 4:
+                m27Var.g.S(l17Var, TLObject.FLAG_31, 12, g47.X(new s37((byte) 11)));
+                break;
+            case 5:
+                m27Var.g.S(l17Var, TLObject.FLAG_31, 11, g47.X(new s37((byte) 8)));
+                break;
+            case 6:
+                m27Var.g.S(l17Var, TLObject.FLAG_31, 3, g47.X(new s37((byte) 13)));
+                break;
+            case 7:
+                m27Var.g.S(l17Var, TLObject.FLAG_31, 1, g47.X(new s37((byte) 7)));
+                break;
+            case 8:
+                m27Var.g.Q(l17Var, TLObject.FLAG_31);
+                break;
+            default:
+                m27Var.g.Q(l17Var, TLObject.FLAG_31);
+                break;
         }
-        return new ru2(i2, i3, string, i4, bundle2, i5);
     }
 }

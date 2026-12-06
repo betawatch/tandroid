@@ -1,26 +1,101 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class w6e extends c4 {
-    public static final Parcelable.Creator<w6e> CREATOR = new p2e((byte) 20);
-    public final int a;
-    public final String b;
+public final class w6e {
+    public static final w6e c = new w6e();
+    public final m1e a;
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
 
-    public w6e(int i, String str) {
-        this.a = i;
-        this.b = str;
+    public w6e() {
+        String[] strArr = {"com.google.protobuf.AndroidProto3SchemaFactory"};
+        m1e m1eVar = null;
+        for (int i = 0; i <= 0; i++) {
+            try {
+                m1eVar = (m1e) Class.forName(strArr[0]).getConstructor(null).newInstance(null);
+            } catch (Throwable unused) {
+                m1eVar = null;
+            }
+            if (m1eVar != null) {
+                break;
+            }
+        }
+        this.a = m1eVar == null ? new m1e() : m1eVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        q6f.l(parcel, 3, this.b);
-        q6f.s(parcel, r);
+    public final y7e a(Class cls) {
+        r5e r5eVar;
+        wzd wzdVar;
+        mbe mbeVar;
+        osd osdVar;
+        b3e b3eVar;
+        y7e n;
+        Class cls2;
+        Charset charset = iwd.a;
+        if (cls == null) {
+            i8d.i("messageType");
+            return null;
+        }
+        ConcurrentHashMap concurrentHashMap = this.b;
+        y7e y7eVar = (y7e) concurrentHashMap.get(cls);
+        if (y7eVar != null) {
+            return y7eVar;
+        }
+        m1e m1eVar = this.a;
+        m1eVar.getClass();
+        Class cls3 = j8e.a;
+        if (!zvd.class.isAssignableFrom(cls) && (cls2 = j8e.a) != null && !cls2.isAssignableFrom(cls)) {
+            eg6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+            return null;
+        }
+        i7e zzb = m1eVar.a.zzb(cls);
+        if (!((zzb.b.d & 2) == 2)) {
+            if (zvd.class.isAssignableFrom(cls)) {
+                int i = zzb.b.d & 1;
+                r5eVar = y5e.b;
+                if (i == 1) {
+                    wzdVar = wzd.b;
+                    mbeVar = j8e.d;
+                    osdVar = xsd.a;
+                } else {
+                    wzdVar = wzd.b;
+                    mbeVar = j8e.d;
+                    osdVar = null;
+                }
+                b3eVar = h3e.b;
+            } else {
+                if ((zzb.b.d & 1) == 1) {
+                    r5eVar = y5e.a;
+                    wzdVar = wzd.a;
+                    mbeVar = j8e.b;
+                    osdVar = xsd.b;
+                    if (osdVar == null) {
+                        fpb.c("Protobuf runtime is not correctly loaded.");
+                        return null;
+                    }
+                } else {
+                    r5eVar = y5e.a;
+                    wzdVar = wzd.a;
+                    mbeVar = j8e.c;
+                    osdVar = null;
+                }
+                b3eVar = h3e.a;
+            }
+            n = p4e.n(zzb, r5eVar, wzdVar, mbeVar, osdVar, b3eVar);
+        } else if (zvd.class.isAssignableFrom(cls)) {
+            n = new b5e(j8e.d, xsd.a, zzb.a);
+        } else {
+            mbe mbeVar2 = j8e.b;
+            osd osdVar2 = xsd.b;
+            if (osdVar2 == null) {
+                fpb.c("Protobuf runtime is not correctly loaded.");
+                return null;
+            }
+            n = new b5e(mbeVar2, osdVar2, zzb.a);
+        }
+        y7e y7eVar2 = (y7e) concurrentHashMap.putIfAbsent(cls, n);
+        return y7eVar2 != null ? y7eVar2 : n;
     }
 }

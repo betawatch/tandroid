@@ -1,32 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class nf6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yw5 b;
-    public final /* synthetic */ wf6 c;
+import j$.util.Objects;
 
-    public /* synthetic */ nf6(yw5 yw5Var, wf6 wf6Var, byte b) {
-        this.a = b;
-        this.b = yw5Var;
-        this.c = wf6Var;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class nf6 {
+    public final long a;
+    public final float b;
+    public final long c;
+
+    public nf6(mf6 mf6Var) {
+        this.a = mf6Var.a;
+        this.b = mf6Var.b;
+        this.c = mf6Var.c;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wf6 wf6Var = this.c;
-        yw5 yw5Var = this.b;
-        switch (b) {
-            case 0:
-                yw5Var.run();
-                wf6Var.a();
-                break;
-            default:
-                yw5Var.run();
-                wf6Var.a();
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof nf6)) {
+            return false;
+        }
+        nf6 nf6Var = (nf6) obj;
+        return this.a == nf6Var.a && this.b == nf6Var.b && this.c == nf6Var.c;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Float.valueOf(this.b), Long.valueOf(this.c));
     }
 }

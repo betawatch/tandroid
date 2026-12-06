@@ -1,47 +1,46 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class r9a extends AnimatorListenerAdapter {
+public final /* synthetic */ class r9a implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ s9a c;
+    public final /* synthetic */ w9a b;
 
-    public /* synthetic */ r9a(s9a s9aVar, ArrayList arrayList, byte b) {
+    public /* synthetic */ r9a(w9a w9aVar, byte b) {
         this.a = b;
-        this.c = s9aVar;
-        this.b = arrayList;
+        this.b = w9aVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        s9a s9aVar = this.c;
-        ArrayList arrayList = this.b;
+        w9a w9aVar = this.b;
         switch (b) {
             case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    s9aVar.removeView((View) arrayList.get(i));
-                }
-                s9aVar.getClass();
-                s9aVar.h.clear();
-                s9aVar.b = null;
-                s9aVar.c = false;
-                ((t9a) s9aVar.n).b.setAllowDrawCursor(true);
+                w9aVar.Y0(true);
+                break;
+            case 1:
+                w9aVar.d1(true, false);
+                break;
+            case 2:
+                w9aVar.T0();
+                break;
+            case 3:
+                w9aVar.d1(true, false);
+                break;
+            case 4:
+                w9aVar.d1(true, false);
+                break;
+            case 5:
+                w9aVar.d1(true, false);
+                break;
+            case 6:
+                w9aVar.V1.clear();
+                w9aVar.W1.clear();
+                w9aVar.dismiss();
                 break;
             default:
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    s9aVar.removeView((View) arrayList.get(i2));
-                }
-                s9aVar.h.clear();
-                s9aVar.b = null;
-                s9aVar.c = false;
-                ((t9a) s9aVar.n).b.setAllowDrawCursor(true);
+                w9aVar.dismiss();
                 break;
         }
     }

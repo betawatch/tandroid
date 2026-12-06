@@ -1,51 +1,35 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class du1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e97 b;
+public final class du1 extends z15 {
+    public final /* synthetic */ gw1 i1;
 
-    public /* synthetic */ du1(kea keaVar, e97 e97Var) {
-        this.a = (byte) 2;
-        this.b = e97Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public du1(gw1 gw1Var, Activity activity, e eVar) {
+        super(activity, eVar);
+        this.i1 = gw1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        TLRPC.Message message;
-        byte b = this.a;
-        e97 e97Var = this.b;
-        switch (b) {
-            case 0:
-                e97Var.q = false;
-                break;
-            case 1:
-                gac.f(e97Var);
-                break;
-            case 2:
-                if (e97Var != null && (message = e97Var.k) != null) {
-                    message.reqId = 0;
-                    break;
-                }
-                break;
-            case 3:
-                m50 m50Var = (m50) lvb.e5.remove(e97Var);
-                if (m50Var != null) {
-                    m50Var.i = null;
-                    break;
-                }
-                break;
-            default:
-                rt7.f(e97Var.K1).k(rt7.C1, e97Var);
-                break;
+    @Override // z15
+    public final void y0() {
+        gw1 gw1Var = this.i1;
+        gw1Var.i6();
+        UndoView undoView = gw1Var.N3;
+        if (undoView == null) {
+            return;
         }
+        undoView.j(75, 0L, null);
+        gw1Var.getMessagesController().w4(gw1Var.l6, "CONVERT_GIGAGROUP");
     }
 
-    public /* synthetic */ du1(e97 e97Var, byte b) {
-        this.a = b;
-        this.b = e97Var;
+    @Override // z15
+    public final void z0() {
+        gw1 gw1Var = this.i1;
+        gw1Var.getMessagesController().Q(gw1Var.getParentActivity(), gw1Var.e, gw1Var, new gf1(this, (byte) 9));
     }
 }

@@ -1,208 +1,234 @@
 // default package
 
-import android.text.Editable;
-import android.text.Spannable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.text.style.CharacterStyle;
-import android.text.style.ParagraphStyle;
-import android.text.style.SuggestionSpan;
-import android.util.Pair;
-import java.util.HashMap;
-import java.util.Map;
-import org.telegram.messenger.Utilities;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Point;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class oi implements TextWatcher {
-    public final /* synthetic */ byte a = 2;
-    public int b;
-    public boolean c;
+public final class oi extends LinearLayout {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final Object c;
     public Object d;
+    public final /* synthetic */ ww7 e;
 
-    public oi(dw3 dw3Var, int i, boolean z) {
-        this.d = dw3Var;
-        this.b = i;
-        this.c = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oi(Activity activity, ni niVar) {
+        super(activity);
+        this.a = (byte) 0;
+        this.e = niVar;
+        this.c = new hsb(":", 18.0f, null);
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        hsb hsbVar;
         switch (this.a) {
             case 0:
-                qj qjVar = (qj) this.d;
-                if (!this.c) {
-                    int length = editable.length();
-                    int i = this.b;
-                    if (length > i) {
-                        this.c = true;
-                        editable.delete(i, editable.length());
-                        pl.B3(qjVar);
-                        try {
-                            qjVar.performHapticFeedback(3, 2);
-                        } catch (Exception unused) {
-                        }
-                        this.c = false;
-                        break;
+                Object obj = this.c;
+                int i = svb.G6;
+                ((hsb) obj).c((getWidth() - ((hsb) obj).c) / 2.0f, getHeight() / 2.0f, 1.0f, svb.x0(null, i, false), canvas);
+                if (!fg6.c0) {
+                    boolean z = ((ni) this.e).getValue() % 24 < 12;
+                    if (this.b != z || (hsbVar = (hsb) this.d) == null) {
+                        this.b = z;
+                        hsbVar = new hsb(z ? "AM" : "PM", 18.0f, null);
+                        this.d = hsbVar;
                     }
+                    hsbVar.c((getWidth() / 2.0f) + ul.M(43.0f), (getHeight() / 2.0f) + ul.M(1.0f), 1.0f, svb.x0(null, i, false), canvas);
                 }
-                break;
-            case 1:
-                int i2 = this.b;
-                dw3 dw3Var = (dw3) this.d;
-                cw3 cw3Var = dw3Var.d;
-                if (!dw3Var.c) {
-                    if (i2 > 0 && editable != null && editable.length() > i2) {
-                        dw3Var.c = true;
-                        cw3Var.setText(editable.subSequence(0, i2));
-                        cw3Var.setSelection(cw3Var.length());
-                        dw3Var.c = false;
-                    }
-                    dw3Var.b(editable);
-                }
-                if (!this.c) {
-                    while (true) {
-                        int indexOf = editable.toString().indexOf("\n");
-                        if (indexOf < 0) {
-                            break;
-                        } else {
-                            editable.delete(indexOf, indexOf + 1);
-                        }
-                    }
-                }
-                break;
-            case 2:
+                super.dispatchDraw(canvas);
                 break;
             default:
-                fk6 fk6Var = (fk6) this.d;
-                m7 m7Var = fk6Var.c;
-                if (!this.c) {
-                    fk6Var.p(true);
-                    pl.r(fk6Var.W);
-                    fk6Var.n(false);
-                    if (TextUtils.isEmpty(editable)) {
-                        fk6Var.E = false;
-                    }
-                    if (!fk6Var.o(editable.toString())) {
-                        fk6Var.r(true);
-                        this.c = true;
-                        boolean z = m7Var.getSelectionEnd() >= m7Var.getText().length();
-                        if (!fk6Var.E) {
-                            String str = fk6Var.L;
-                            m7Var.setText(str.substring(0, Utilities.j(this.b, str.length(), 0)));
-                            if (z) {
-                                m7Var.setSelection(m7Var.getText().length());
-                            }
-                        }
-                        this.c = false;
-                        break;
-                    }
-                }
+                super.dispatchDraw(canvas);
                 break;
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                break;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        byte b = this.a;
+        Object obj = this.c;
+        ww7 ww7Var = this.e;
+        switch (b) {
             case 1:
-                dw3 dw3Var = (dw3) this.d;
-                if (!dw3Var.c) {
-                    dw3Var.r = false;
+                si siVar = (si) ww7Var;
+                ri riVar = (ri) this.d;
+                ww7 ww7Var2 = (ww7) obj;
+                this.b = true;
+                Point point = ul.q;
+                i3 = point.x > point.y ? 3 : 5;
+                ww7Var2.setItemCount(i3);
+                riVar.setItemCount(i3);
+                siVar.setItemCount(i3);
+                ww7Var2.getLayoutParams().height = ul.M(42.0f) * i3;
+                riVar.getLayoutParams().height = ul.M(42.0f) * i3;
+                siVar.getLayoutParams().height = ul.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                break;
+            case 2:
+                vi viVar = (vi) ww7Var;
+                ti tiVar = (ti) this.d;
+                ww7 ww7Var3 = (ww7) obj;
+                this.b = true;
+                Point point2 = ul.q;
+                i3 = point2.x > point2.y ? 3 : 5;
+                ww7Var3.setItemCount(i3);
+                tiVar.setItemCount(i3);
+                viVar.setItemCount(i3);
+                ww7Var3.getLayoutParams().height = ul.M(42.0f) * i3;
+                tiVar.getLayoutParams().height = ul.M(42.0f) * i3;
+                viVar.getLayoutParams().height = ul.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                break;
+            case 3:
+                aj ajVar = (aj) ww7Var;
+                zi ziVar = (zi) this.d;
+                ww7 ww7Var4 = (ww7) obj;
+                this.b = true;
+                Point point3 = ul.q;
+                i3 = point3.x > point3.y ? 3 : 5;
+                ww7Var4.setItemCount(i3);
+                ziVar.setItemCount(i3);
+                ajVar.setItemCount(i3);
+                ww7Var4.getLayoutParams().height = ul.M(42.0f) * i3;
+                ziVar.getLayoutParams().height = ul.M(42.0f) * i3;
+                ajVar.getLayoutParams().height = ul.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                break;
+            case 4:
+                dj djVar = (dj) ww7Var;
+                cj cjVar = (cj) this.d;
+                ww7 ww7Var5 = (ww7) obj;
+                this.b = true;
+                Point point4 = ul.q;
+                i3 = point4.x > point4.y ? 3 : 5;
+                ww7Var5.setItemCount(i3);
+                cjVar.setItemCount(i3);
+                djVar.setItemCount(i3);
+                ww7Var5.getLayoutParams().height = ul.M(42.0f) * i3;
+                cjVar.getLayoutParams().height = ul.M(42.0f) * i3;
+                djVar.getLayoutParams().height = ul.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                break;
+            case 5:
+                ij ijVar = (ij) this.d;
+                hj hjVar = (hj) obj;
+                this.b = true;
+                Point point5 = ul.q;
+                i3 = point5.x > point5.y ? 3 : 5;
+                hjVar.setItemCount(i3);
+                hjVar.getLayoutParams().height = ul.M(42.0f) * i3;
+                ijVar.setItemCount(i3);
+                ijVar.getLayoutParams().height = ul.M(42.0f) * i3;
+                ww7Var.setItemCount(i3);
+                ww7Var.getLayoutParams().height = ul.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                break;
+            case 6:
+                ww7 ww7Var6 = (ww7) this.d;
+                ww7 ww7Var7 = (ww7) obj;
+                this.b = true;
+                Point point6 = ul.q;
+                i3 = point6.x > point6.y ? 3 : 5;
+                ww7Var7.setItemCount(i3);
+                ww7Var6.setItemCount(i3);
+                ww7Var.setItemCount(i3);
+                ww7Var7.getLayoutParams().height = ul.M(42.0f) * i3;
+                ww7Var6.getLayoutParams().height = ul.M(42.0f) * i3;
+                ww7Var.getLayoutParams().height = ul.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                break;
+            case 7:
+                qj qjVar = (qj) ww7Var;
+                pj pjVar = (pj) this.d;
+                ww7 ww7Var8 = (ww7) obj;
+                this.b = true;
+                Point point7 = ul.q;
+                i3 = point7.x > point7.y ? 3 : 5;
+                ww7Var8.setItemCount(i3);
+                pjVar.setItemCount(i3);
+                qjVar.setItemCount(i3);
+                ww7Var8.getLayoutParams().height = ul.M(42.0f) * i3;
+                pjVar.getLayoutParams().height = ul.M(42.0f) * i3;
+                qjVar.getLayoutParams().height = ul.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        switch (this.a) {
+            case 1:
+                if (!this.b) {
+                    super.requestLayout();
                     break;
                 }
                 break;
             case 2:
-                if (!this.c) {
-                    HashMap hashMap = new HashMap();
-                    boolean z = charSequence instanceof Spannable;
-                    if (z) {
-                        Spannable spannable = (Spannable) charSequence;
-                        CharacterStyle[] characterStyleArr = (CharacterStyle[]) spannable.getSpans(0, spannable.length(), CharacterStyle.class);
-                        ParagraphStyle[] paragraphStyleArr = (ParagraphStyle[]) spannable.getSpans(0, spannable.length(), ParagraphStyle.class);
-                        if (characterStyleArr != null && characterStyleArr.length > 0) {
-                            for (CharacterStyle characterStyle : characterStyleArr) {
-                                if (characterStyle != null && !(characterStyle instanceof SuggestionSpan)) {
-                                    hashMap.put(characterStyle, new Pair(Integer.valueOf(spannable.getSpanStart(characterStyle)), Integer.valueOf(spannable.getSpanEnd(characterStyle))));
-                                }
-                            }
-                        }
-                        if (paragraphStyleArr != null && paragraphStyleArr.length > 0) {
-                            for (ParagraphStyle paragraphStyle : paragraphStyleArr) {
-                                if (paragraphStyle != null && !(paragraphStyle instanceof SuggestionSpan)) {
-                                    hashMap.put(paragraphStyle, new Pair(Integer.valueOf(spannable.getSpanStart(paragraphStyle)), Integer.valueOf(spannable.getSpanEnd(paragraphStyle))));
-                                }
-                            }
-                        }
-                    }
-                    this.d = hashMap;
-                    this.b = z ? ((SuggestionSpan[]) ((Spannable) charSequence).getSpans(0, charSequence.length(), SuggestionSpan.class)).length : 0;
+                if (!this.b) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
+            case 3:
+                if (!this.b) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
+            case 4:
+                if (!this.b) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
+            case 5:
+                if (!this.b) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
+            case 6:
+                if (!this.b) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
+            case 7:
+                if (!this.b) {
+                    super.requestLayout();
                     break;
                 }
                 break;
             default:
-                if (!this.c && charSequence != null && ((fk6) this.d).L != null) {
-                    this.b = fk6.s(charSequence.toString()).length();
-                    break;
-                }
+                super.requestLayout();
                 break;
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 2:
-                if (!this.c) {
-                    boolean z = charSequence instanceof Spannable;
-                    int length = z ? ((SuggestionSpan[]) ((Spannable) charSequence).getSpans(0, charSequence.length(), SuggestionSpan.class)).length : 0;
-                    HashMap hashMap = (HashMap) this.d;
-                    if (hashMap != null) {
-                        if ((length > 0 || this.b > 0) && i == 0 && i2 == i3) {
-                            this.c = true;
-                            if (z) {
-                                Spannable spannable = (Spannable) charSequence;
-                                for (Map.Entry entry : hashMap.entrySet()) {
-                                    if (spannable.getSpanStart(entry.getKey()) == -1) {
-                                        spannable.setSpan(entry.getKey(), ((Integer) ((Pair) entry.getValue()).first).intValue(), ((Integer) ((Pair) entry.getValue()).second).intValue(), 33);
-                                    }
-                                }
-                            }
-                            this.c = false;
-                            break;
-                        }
-                    }
-                }
-                break;
-        }
-    }
-
-    public /* synthetic */ oi() {
-    }
-
-    public oi(int i, qj qjVar) {
-        this.b = i;
-        this.d = qjVar;
-    }
-
-    public oi(fk6 fk6Var) {
-        this.d = fk6Var;
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ oi(Context context, ww7 ww7Var, ww7 ww7Var2, ww7 ww7Var3, byte b) {
+        super(context);
+        this.a = b;
+        this.c = ww7Var;
+        this.d = ww7Var2;
+        this.e = ww7Var3;
+        this.b = false;
     }
 }

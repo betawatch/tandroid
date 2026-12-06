@@ -1,9 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public interface gy0 {
-    void a();
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.r;
 
-    boolean b();
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gy0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ gy0(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int i;
+        byte b = this.a;
+        int i2 = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                ((qy0) obj).s0(i2, intValue, intValue);
+                break;
+            case 1:
+                tw3 tw3Var = (tw3) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tw3Var.d.setTranslationY(floatValue);
+                float f = 1.0f - (floatValue / i2);
+                tw3Var.V = f;
+                if (i2 > 0 && ((i = tw3Var.L) == 2 || i == 3)) {
+                    tw3Var.d.setAlpha(f);
+                }
+                tw3Var.c();
+                break;
+            case 2:
+                r rVar = (r) obj;
+                if (i2 == rVar.v0) {
+                    float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                    if (floatValue2 >= 0.5f) {
+                        floatValue2 -= 1.0f;
+                    }
+                    rVar.y.setRotationY(floatValue2 * 180.0f);
+                    break;
+                }
+                break;
+            case 3:
+                Float f2 = (Float) valueAnimator.getAnimatedValue();
+                gd9 gd9Var = (gd9) ((e52) obj).d;
+                gd9Var.b.put(i2, f2);
+                gd9Var.d = true;
+                gd9Var.a.invalidate();
+                break;
+            case 4:
+                axa axaVar = (axa) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                axaVar.n = floatValue3;
+                axaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
+                axaVar.p = true;
+                axaVar.invalidateSelf();
+                break;
+            default:
+                qd2 qd2Var = (qd2) obj;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (qd2Var.getMessageObject() != null && qd2Var.getMessageObject().f1() == i2) {
+                    qd2Var.setSelectedBackgroundProgress(floatValue4);
+                    break;
+                }
+                break;
+        }
+    }
 }

@@ -5,7 +5,7 @@ import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class zzvm {
     protected static final Charset zza = StandardCharsets.UTF_16;
@@ -20,7 +20,7 @@ public final class zzvm {
         int i;
         int[] iArr;
         if (bArr.length != 32) {
-            ab8.i();
+            hb8.i();
             throw null;
         }
         this.zze = bArr;
@@ -102,7 +102,7 @@ public final class zzvm {
 
     public final byte[] zzd(byte[] bArr) {
         if (this.zzg != 1) {
-            xob.b();
+            fpb.b();
             return null;
         }
         int length = bArr.length;
@@ -128,10 +128,10 @@ public final class zzvm {
             for (int i3 = 0; i3 < 16; i3++) {
                 int i4 = this.zzb[i3];
                 int i5 = i3 << 2;
-                bArr3[i5] = (byte) (i4 & rt7.d4);
-                bArr3[i5 + 1] = (byte) ((i4 >> 8) & rt7.d4);
-                bArr3[i5 + 2] = (byte) ((i4 >> 16) & rt7.d4);
-                bArr3[i5 + 3] = (byte) ((i4 >> 24) & rt7.d4);
+                bArr3[i5] = (byte) (i4 & yt7.d4);
+                bArr3[i5 + 1] = (byte) ((i4 >> 8) & yt7.d4);
+                bArr3[i5 + 2] = (byte) ((i4 >> 16) & yt7.d4);
+                bArr3[i5 + 3] = (byte) ((i4 >> 24) & yt7.d4);
             }
             for (int i6 = 0; i6 < Math.min(64, length); i6++) {
                 int i7 = i + i6;

@@ -1,34 +1,78 @@
 // default package
 
-import android.hardware.biometrics.BiometricPrompt;
-import java.security.Signature;
-import javax.crypto.Cipher;
-import javax.crypto.Mac;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public abstract class h63 {
-    public static BiometricPrompt.CryptoObject a(Signature signature) {
-        return new BiometricPrompt.CryptoObject(signature);
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class h63 extends Drawable {
+    public final Drawable a;
+    public final Drawable b;
+    public float c;
+    public float d = 255.0f;
+
+    public h63(Drawable drawable, Drawable drawable2) {
+        this.a = drawable;
+        this.b = drawable2;
+        if (drawable != null) {
+            drawable.setCallback(new g63(this, (byte) 0));
+        }
+        if (drawable2 != null) {
+            drawable2.setCallback(new g63(this, (byte) 1));
+        }
     }
 
-    public static BiometricPrompt.CryptoObject b(Cipher cipher) {
-        return new BiometricPrompt.CryptoObject(cipher);
+    public final void a(float f) {
+        this.c = f;
+        invalidateSelf();
     }
 
-    public static BiometricPrompt.CryptoObject c(Mac mac) {
-        return new BiometricPrompt.CryptoObject(mac);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int i = (int) ((1.0f - this.c) * this.d);
+        Drawable drawable = this.a;
+        drawable.setAlpha(i);
+        int i2 = (int) (this.d * this.c);
+        Drawable drawable2 = this.b;
+        drawable2.setAlpha(i2);
+        if (i > 0) {
+            drawable.draw(canvas);
+        }
+        if (i2 > 0) {
+            drawable2.draw(canvas);
+        }
     }
 
-    public static Cipher d(BiometricPrompt.CryptoObject cryptoObject) {
-        return cryptoObject.getCipher();
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.a.getIntrinsicHeight();
     }
 
-    public static Mac e(BiometricPrompt.CryptoObject cryptoObject) {
-        return cryptoObject.getMac();
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.a.getIntrinsicWidth();
     }
 
-    public static Signature f(BiometricPrompt.CryptoObject cryptoObject) {
-        return cryptoObject.getSignature();
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        this.a.setBounds(rect);
+        this.b.setBounds(rect);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

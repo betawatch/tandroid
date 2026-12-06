@@ -1,117 +1,154 @@
 // default package
 
-import android.os.Looper;
-import java.util.Locale;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import android.util.Log;
+import com.google.android.gms.cast.CastDevice;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class vmd {
-    public static final Object i = new Object();
-    public final ui6 a;
-    public final int b;
-    public final String c;
-    public gmd g;
-    public wqa h;
-    public long e = -1;
-    public long f = 0;
-    public final qf9 d = new qf9(Looper.getMainLooper(), (byte) 3);
+public final class vmd extends s07 {
+    public static final zi6 b = new zi6("MediaRouterCallback", null);
+    public final pld a;
 
-    public vmd(long j, String str) {
-        this.b = (int) j;
-        this.c = str;
-        this.a = new ui6("RequestTracker", str);
+    public vmd(pld pldVar) {
+        r4f.h(pldVar);
+        this.a = pldVar;
     }
 
-    public final void a(long j, gmd gmdVar) {
-        gmd gmdVar2;
-        long j2;
-        long j3;
-        long currentTimeMillis = System.currentTimeMillis();
-        Object obj = i;
-        synchronized (obj) {
-            gmdVar2 = this.g;
-            j2 = this.e;
-            j3 = this.f;
-            this.e = j;
-            this.g = gmdVar;
-            this.f = currentTimeMillis;
-        }
-        if (gmdVar2 != null) {
-            gmdVar2.i(this.c, j2, j3, currentTimeMillis);
-        }
-        synchronized (obj) {
-            wqa wqaVar = this.h;
-            if (wqaVar != null) {
-                this.d.removeCallbacks(wqaVar);
-            }
-            wqa wqaVar2 = new wqa((Object) this, (byte) 29);
-            this.h = wqaVar2;
-            this.d.postDelayed(wqaVar2, this.b);
+    @Override // s07
+    public final void d(x07 x07Var) {
+        try {
+            pld pldVar = this.a;
+            String str = x07Var.c;
+            Bundle bundle = x07Var.s;
+            Parcel R = pldVar.R();
+            R.writeString(str);
+            ntd.c(R, bundle);
+            pldVar.V(R, 1);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "onRouteAdded", pld.class.getSimpleName());
         }
     }
 
-    public final void b(long j, int i2, rld rldVar) {
-        synchronized (i) {
-            if (c(j)) {
-                Locale locale = Locale.ROOT;
-                e(i2, rldVar, "request " + j + " completed");
-            }
+    @Override // s07
+    public final void e(x07 x07Var) {
+        try {
+            pld pldVar = this.a;
+            String str = x07Var.c;
+            Bundle bundle = x07Var.s;
+            Parcel R = pldVar.R();
+            R.writeString(str);
+            ntd.c(R, bundle);
+            pldVar.V(R, 2);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "onRouteChanged", pld.class.getSimpleName());
         }
     }
 
-    public final boolean c(long j) {
-        boolean z;
-        synchronized (i) {
-            long j2 = this.e;
-            z = false;
-            if (j2 != -1 && j2 == j) {
-                z = true;
-            }
+    @Override // s07
+    public final void f(x07 x07Var) {
+        try {
+            pld pldVar = this.a;
+            String str = x07Var.c;
+            Bundle bundle = x07Var.s;
+            Parcel R = pldVar.R();
+            R.writeString(str);
+            ntd.c(R, bundle);
+            pldVar.V(R, 3);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "onRouteRemoved", pld.class.getSimpleName());
         }
-        return z;
     }
 
-    public final boolean d() {
-        boolean z;
-        synchronized (i) {
-            z = this.e != -1;
+    @Override // s07
+    public final void h(z07 z07Var, x07 x07Var, int i) {
+        CastDevice b2;
+        String str;
+        CastDevice b3;
+        pld pldVar = this.a;
+        Integer valueOf = Integer.valueOf(i);
+        String str2 = x07Var.c;
+        zi6 zi6Var = b;
+        Log.i(zi6Var.a, zi6Var.d("onRouteSelected with reason = %d, routeId = %s", valueOf, str2));
+        if (x07Var.l != 1) {
+            return;
         }
-        return z;
-    }
-
-    public final void e(int i2, rld rldVar, String str) {
-        this.a.b(str, new Object[0]);
-        Object obj = i;
-        synchronized (obj) {
-            if (this.g != null) {
-                long currentTimeMillis = System.currentTimeMillis();
-                gmd gmdVar = this.g;
-                n4f.h(gmdVar);
-                gmdVar.f(this.c, this.e, i2, rldVar, this.f, currentTimeMillis);
-            }
-            this.e = -1L;
-            this.g = null;
-            synchronized (obj) {
-                try {
-                    wqa wqaVar = this.h;
-                    if (wqaVar != null) {
-                        this.d.removeCallbacks(wqaVar);
-                        this.h = null;
+        if (str2 != null) {
+            try {
+                if (str2.endsWith("-groupRoute") && (b2 = CastDevice.b(x07Var.s)) != null) {
+                    String str3 = b2.a;
+                    if (str3.startsWith("__cast_nearby__")) {
+                        str3 = str3.substring(16);
                     }
-                } finally {
+                    z07.b();
+                    ArrayList arrayList = z07.c().j;
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        x07 x07Var2 = (x07) obj;
+                        str = x07Var2.c;
+                        if (str != null && !str.endsWith("-groupRoute") && (b3 = CastDevice.b(x07Var2.s)) != null) {
+                            String str4 = b3.a;
+                            if (str4.startsWith("__cast_nearby__")) {
+                                str4 = str4.substring(16);
+                            }
+                            if (TextUtils.equals(str4, str3)) {
+                                zi6Var.b("routeId is changed from %s to %s", str2, str);
+                                break;
+                            }
+                        }
+                    }
                 }
+            } catch (RemoteException e) {
+                zi6Var.a(e, "Unable to call %s on %s.", "onRouteSelected", pld.class.getSimpleName());
+                return;
             }
         }
+        str = str2;
+        Parcel T = pldVar.T(pldVar.R(), 7);
+        int readInt = T.readInt();
+        T.recycle();
+        Bundle bundle = x07Var.s;
+        if (readInt < 220400000) {
+            Parcel R = pldVar.R();
+            R.writeString(str);
+            ntd.c(R, bundle);
+            pldVar.V(R, 4);
+            return;
+        }
+        Parcel R2 = pldVar.R();
+        R2.writeString(str);
+        R2.writeString(str2);
+        ntd.c(R2, bundle);
+        pldVar.V(R2, 8);
     }
 
-    public final boolean f(int i2) {
-        synchronized (i) {
-            if (!d()) {
-                return false;
-            }
-            Locale locale = Locale.ROOT;
-            e(i2, null, "clearing request " + this.e);
-            return true;
+    @Override // s07
+    public final void j(z07 z07Var, x07 x07Var, int i) {
+        Integer valueOf = Integer.valueOf(i);
+        String str = x07Var.c;
+        zi6 zi6Var = b;
+        Log.i(zi6Var.a, zi6Var.d("onRouteUnselected with reason = %d, routeId = %s", valueOf, str));
+        if (x07Var.l != 1) {
+            zi6Var.b("skip route unselection for non-cast route", new Object[0]);
+            return;
+        }
+        try {
+            pld pldVar = this.a;
+            Bundle bundle = x07Var.s;
+            Parcel R = pldVar.R();
+            R.writeString(str);
+            ntd.c(R, bundle);
+            R.writeInt(i);
+            pldVar.V(R, 6);
+        } catch (RemoteException e) {
+            zi6Var.a(e, "Unable to call %s on %s.", "onRouteUnselected", pld.class.getSimpleName());
         }
     }
 }

@@ -1,72 +1,49 @@
 // default package
 
-import org.json.JSONObject;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class av0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pw0 b;
-
-    public /* synthetic */ av0(pw0 pw0Var, byte b) {
-        this.a = b;
-        this.b = pw0Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = false;
-        pw0 pw0Var = this.b;
-        switch (b) {
-            case 0:
-                tv0 tv0Var = pw0Var.c;
-                if (tv0Var != null) {
-                    tv0Var.b();
-                }
-                LaunchActivity.K();
-                break;
-            case 1:
-                if (pw0Var.T) {
-                    pw0Var.T = false;
-                    tv0 tv0Var2 = pw0Var.c;
-                    if (tv0Var2 != null) {
-                        tv0Var2.t(false);
-                    }
-                }
-                pw0Var.a();
-                pw0Var.O = false;
-                pw0Var.Q = 0L;
-                pw0Var.U = false;
-                lw0 lw0Var = pw0Var.a;
-                if (lw0Var != null) {
-                    lw0Var.onResume();
-                    pw0Var.a.reload();
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public abstract class av0 implements ut7, dh0, hz0 {
+    public static void l(int i, long j) {
+        TL_bots.BotInfo botInfo;
+        TLRPC.UserFull Y1 = qh7.s1(i).Y1(j);
+        if (Y1 == null || (botInfo = Y1.bot_info) == null) {
+            return;
+        }
+        String str = botInfo.privacy_policy_url;
+        if (str == null && str == null) {
+            ArrayList<TLRPC.BotCommand> arrayList = botInfo.commands;
+            int size = arrayList.size();
+            int i2 = 0;
+            while (true) {
+                if (i2 >= size) {
+                    str = fg6.M0(2131753084, null);
                     break;
                 }
-                break;
-            default:
-                nw0 nw0Var = pw0Var.K0;
-                rr0 rr0Var = pw0Var.l0;
-                rr0Var.getClass();
-                JSONObject jSONObject = new JSONObject();
-                try {
-                    jSONObject.put("available", rr0Var.c());
-                    if (rr0Var.c()) {
-                        jSONObject.put("access_requested", rr0Var.d);
-                        if (rr0Var.d) {
-                            if (rr0Var.e && rr0Var.a()) {
-                                z = true;
-                            }
-                            jSONObject.put("access_granted", z);
-                        }
-                    }
-                } catch (Exception e) {
-                    ef4.g(e, true);
+                TLRPC.BotCommand botCommand = arrayList.get(i2);
+                i2++;
+                if ("privacy".equals(botCommand.command)) {
+                    break;
                 }
-                pw0Var.u(nw0Var, "location_checked", jSONObject);
-                break;
+            }
         }
+        if (str != null) {
+            q11.u(a.b, str);
+            return;
+        }
+        e S = LaunchActivity.S();
+        if (S == null) {
+            return;
+        }
+        if (!(S instanceof gw1) || ((gw1) S).a() != j) {
+            S.presentFragment(gw1.ga(j));
+        }
+        ul.f3(new dn0(i, j, (byte) 1), 150L);
     }
 }

@@ -1,85 +1,64 @@
 // default package
 
-import android.view.TextureView;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class zm2 extends VideoPlayerHolderBase {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class zm2 extends FrameLayout {
+    public final zw a;
+    public vm2 b;
+    public mkc c;
+    public float d;
+    public boolean e;
+    public ValueAnimator f;
 
-    public /* synthetic */ zm2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public zm2(Activity activity, un4 un4Var) {
+        super(activity);
+        zw zwVar = new zw(this, activity);
+        this.a = zwVar;
+        zwVar.setAdapter(new xm2(this, activity, un4Var, (byte) 0));
+        zwVar.setLayoutManager(new l96(0, false));
+        zwVar.setClipToPadding(false);
+        zwVar.setVisibility(8);
+        zwVar.setWillNotDraw(false);
+        zwVar.setOnItemClickListener(new u(this, (byte) 14));
+        addView(zwVar, n0f.c(56.0f, -1));
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final boolean needRepeat() {
-        switch (this.a) {
-            case 0:
-                return !((an2) this.b).p.o0;
-            default:
-                return super.needRepeat();
+    public final void a(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
+        if (this.e == z) {
+            return;
+        }
+        this.e = z;
+        zw zwVar = this.a;
+        if (!z2) {
+            this.d = z ? 1.0f : 0.0f;
+            zwVar.invalidate();
+            zwVar.setVisibility(z ? 0 : 8);
+            return;
+        }
+        zwVar.setVisibility(0);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f);
+        this.f = ofFloat;
+        ofFloat.addUpdateListener(new lt1(this, (byte) 16));
+        this.f.addListener(new a8((byte) 21, (Object) this, z));
+        this.f.setInterpolator(n63.h);
+        this.f.setDuration(340L);
+        this.f.start();
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final void onRenderedFirstFrame() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                an2 an2Var = (an2) obj;
-                an2Var.f = true;
-                an2Var.p.invalidate();
-                break;
-            default:
-                qnc qncVar = (qnc) obj;
-                TextureView textureView = qncVar.K;
-                if (textureView != null && !qncVar.G) {
-                    textureView.setAlpha(0.0f);
-                    textureView.animate().alpha(1.0f).setListener(new kcb(this, (byte) 21)).setDuration(200L);
-                    break;
-                }
-                break;
-        }
+    public void setOnLayoutClick(mkc mkcVar) {
+        this.c = mkcVar;
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final void onStateChanged(boolean z, int i) {
-        switch (this.a) {
-            case 1:
-                qnc qncVar = (qnc) this.b;
-                zm2 zm2Var = qncVar.I;
-                if (zm2Var != null) {
-                    if (i != 4) {
-                        if (i == 1) {
-                            zm2Var.play();
-                            break;
-                        }
-                    } else {
-                        zm2Var.seekTo(0L);
-                        qncVar.I.play();
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.onStateChanged(z, i);
-                break;
-        }
-    }
-
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        switch (this.a) {
-            case 0:
-                pl.e3(new ym2(this, i, i2, i3, (byte) 0));
-                break;
-            default:
-                super.onVideoSizeChanged(i, i2, i3, f);
-                break;
-        }
+    public void setSelected(vm2 vm2Var) {
+        this.b = vm2Var;
+        ul.X3(this.a);
     }
 }

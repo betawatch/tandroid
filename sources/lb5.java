@@ -1,49 +1,20 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.voip.VoIPService;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class lb5 implements gy0 {
-    public final /* synthetic */ nd5 a;
+public final class lb5 extends ee3 {
+    public final /* synthetic */ td5 F;
 
-    public lb5(nd5 nd5Var) {
-        this.a = nd5Var;
+    public lb5(td5 td5Var) {
+        this.F = td5Var;
     }
 
-    @Override // gy0
-    public final void a() {
-        CountDownLatch groupCallBottomSheetLatch;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && (groupCallBottomSheetLatch = sharedInstance.getGroupCallBottomSheetLatch()) != null) {
-            groupCallBottomSheetLatch.countDown();
-        }
-        nd5 nd5Var = this.a;
-        if (nd5Var.v3 == 6) {
-            SharedPreferences e1 = kh7.e1();
-            if (e1.getBoolean("reminderhint", false)) {
-                return;
-            }
-            e1.edit().putBoolean("reminderhint", true).commit();
-            if (nd5Var.c2 == null) {
-                pk5 pk5Var = new pk5(nd5Var.getContext(), 8);
-                nd5Var.c2 = pk5Var;
-                pk5Var.setAlpha(0.0f);
-                nd5Var.c2.setVisibility(4);
-                nd5Var.c2.setShowingDuration(4000L);
-                nd5Var.b.addView(nd5Var.c2, j0f.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
-                nd5Var.c2.setText(ag6.M0(2131743031, null));
-                nd5Var.c2.b();
-            }
-            nd5Var.c2.setExtraTranslationY(-pl.m);
-            nd5Var.c2.c(nd5Var.r1);
-        }
-    }
-
-    @Override // gy0
-    public final boolean b() {
-        return true;
+    @Override // ee3
+    public final void P(ef9 ef9Var) {
+        td5 td5Var = this.F;
+        td5Var.F1.invalidate();
+        td5Var.P3.invalidate();
+        td5Var.b.invalidate();
+        td5Var.A1();
     }
 }

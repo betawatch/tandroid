@@ -1,27 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public abstract class lrd {
-    public static final ab4 a;
-    public static final ab4 b;
-    public static final ab4 c;
-    public static final ab4 d;
-    public static final ab4[] e;
+import java.util.Iterator;
 
-    static {
-        ab4 ab4Var = new ab4("client_side_logging", 1L);
-        ab4 ab4Var2 = new ab4("cxless_client_minimal", 1L);
-        a = ab4Var2;
-        ab4 ab4Var3 = new ab4("cxless_caf_control", 1L);
-        ab4 ab4Var4 = new ab4("module_flag_control", 1L);
-        b = ab4Var4;
-        ab4 ab4Var5 = new ab4("discovery_hint_supply", 1L);
-        ab4 ab4Var6 = new ab4("relay_casting_set_active_account", 1L);
-        ab4 ab4Var7 = new ab4("analytics_proto_enum_translation", 1L);
-        c = ab4Var7;
-        ab4 ab4Var8 = new ab4("integer_to_integer_map", 1L);
-        d = ab4Var8;
-        e = new ab4[]{ab4Var, ab4Var2, ab4Var3, ab4Var4, ab4Var5, ab4Var6, ab4Var7, ab4Var8, new ab4("relay_casting_set_remote_casting_mode", 1L), new ab4("get_relay_access_token", 1L), new ab4("get_cast_settings", 1L), new ab4("set_bundle_setting", 1L), new ab4("get_client_updated_info", 1L)};
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class lrd extends bod {
+    public final transient rrd h;
+    public final transient ord n;
+
+    public lrd(rrd rrdVar, ord ordVar) {
+        super((byte) 0);
+        this.h = rrdVar;
+        this.n = ordVar;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.h.get(obj) != null;
+    }
+
+    @Override // dmd
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

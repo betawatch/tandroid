@@ -1,11 +1,11 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class zzhz implements tu4 {
+public final class zzhz implements yu4 {
     public static final zzhz zza = new zzhz();
 
-    @Override // tu4
+    @Override // yu4
     public final Object invoke() {
         int i = zzby.zza;
         Object zzb = zzbx.zza().zzb(915034677);

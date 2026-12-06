@@ -1,41 +1,47 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final /* synthetic */ class pe4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ze4 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ df4 a;
+    public final /* synthetic */ ne4[] b;
+    public final /* synthetic */ TLRPC.Document c;
+    public final /* synthetic */ sr5 d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ oe4 h;
+    public final /* synthetic */ long n;
+    public final /* synthetic */ boolean r;
+    public final /* synthetic */ int s;
+    public final /* synthetic */ CountDownLatch w;
 
-    public /* synthetic */ pe4(ze4 ze4Var, String str, byte b) {
-        this.a = b;
-        this.b = ze4Var;
-        this.c = str;
+    public /* synthetic */ pe4(df4 df4Var, ne4[] ne4VarArr, TLRPC.Document document, sr5 sr5Var, Object obj, int i, oe4 oe4Var, long j, boolean z, int i2, CountDownLatch countDownLatch) {
+        this.a = df4Var;
+        this.b = ne4VarArr;
+        this.c = document;
+        this.d = sr5Var;
+        this.e = obj;
+        this.f = i;
+        this.h = oe4Var;
+        this.n = j;
+        this.r = z;
+        this.s = i2;
+        this.w = countDownLatch;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = 7;
-        switch (this.a) {
-            case 0:
-                ze4 ze4Var = this.b;
-                je4 je4Var = (je4) ze4Var.w.remove(this.c);
-                if (je4Var != null && ((ArrayList) je4Var.e1.d).remove(je4Var)) {
-                    Utilities.d.b(new zd4(je4Var, b));
-                    break;
-                }
-                break;
-            default:
-                ze4 ze4Var2 = this.b;
-                je4 je4Var2 = (je4) ze4Var2.w.remove(this.c);
-                if (je4Var2 != null && ((ArrayList) je4Var2.e1.d).remove(je4Var2)) {
-                    Utilities.d.b(new zd4(je4Var2, b));
-                    break;
-                }
-                break;
+        TLRPC.Document document = this.c;
+        sr5 sr5Var = this.d;
+        String str = null;
+        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = (document != null || sr5Var == null) ? null : sr5Var.f;
+        if (document == null && sr5Var != null) {
+            str = "mp4";
         }
+        this.b[0] = this.a.a0(document, null, null, tL_fileLocationToBeDeprecated, sr5Var, this.e, str, (document != null || sr5Var == null) ? 0L : sr5Var.r, this.f, this.h, this.n, this.r, this.s);
+        this.w.countDown();
     }
 }

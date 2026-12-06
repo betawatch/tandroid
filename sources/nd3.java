@@ -1,110 +1,68 @@
 // default package
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class nd3 extends mve implements Map {
-    public final Map b;
+public final class nd3 implements arc {
+    public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
+    public boolean a;
+    public byte b;
+    public Object c;
 
-    public nd3(Map map) {
-        this.b = map;
-    }
-
-    @Override // java.util.Map
-    public final void clear() {
-        this.b.clear();
-    }
-
-    @Override // java.util.Map
-    public final boolean containsKey(Object obj) {
-        return obj != null && this.b.containsKey(obj);
-    }
-
-    @Override // java.util.Map
-    public final boolean containsValue(Object obj) {
-        bp6 bp6Var = new bp6(entrySet().iterator());
-        if (obj == null) {
-            while (bp6Var.hasNext()) {
-                if (bp6Var.next() == null) {
-                    return true;
-                }
-            }
-            return false;
-        }
-        while (bp6Var.hasNext()) {
-            if (obj.equals(bp6Var.next())) {
-                return true;
+    public static void d(int i, ArrayList arrayList) {
+        int i2 = 0;
+        while (true) {
+            if (i2 >= 7) {
+                i2 = -1;
+                break;
+            } else if (d[i2] == i) {
+                break;
+            } else {
+                i2++;
             }
         }
-        return false;
-    }
-
-    @Override // mve
-    public final Object d() {
-        return this.b;
-    }
-
-    @Override // java.util.Map
-    public final Set entrySet() {
-        return f7f.b(this.b.entrySet(), new md3((byte) 0));
-    }
-
-    @Override // java.util.Map
-    public final boolean equals(Object obj) {
-        return obj != null && k1f.b(this, obj);
-    }
-
-    @Override // java.util.Map
-    public final Object get(Object obj) {
-        if (obj == null) {
-            return null;
+        if (i2 == -1 || arrayList.contains(Integer.valueOf(i))) {
+            return;
         }
-        return (List) this.b.get(obj);
+        arrayList.add(Integer.valueOf(i));
     }
 
-    @Override // java.util.Map
-    public final int hashCode() {
-        return f7f.c(entrySet());
+    @Override // arc
+    public final void a() {
+        this.a = true;
     }
 
-    @Override // java.util.Map
-    public final boolean isEmpty() {
-        Map map = this.b;
-        return map.isEmpty() || (map.size() == 1 && map.containsKey(null));
+    @Override // arc
+    public final void b() {
+        super/*android.view.ViewGroup*/.setVisibility(0);
+        this.a = false;
     }
 
-    @Override // java.util.Map
-    public final Set keySet() {
-        return f7f.b(this.b.keySet(), new md3((byte) 1));
+    @Override // arc
+    public final void c() {
+        if (this.a) {
+            return;
+        }
+        ActionBarContextView actionBarContextView = (ActionBarContextView) this.c;
+        actionBarContextView.f = null;
+        super/*android.view.ViewGroup*/.setVisibility(this.b);
     }
 
-    @Override // java.util.Map
-    public final Object put(Object obj, Object obj2) {
-        return this.b.put(obj, obj2);
-    }
-
-    @Override // java.util.Map
-    public final void putAll(Map map) {
-        this.b.putAll(map);
-    }
-
-    @Override // java.util.Map
-    public final Object remove(Object obj) {
-        return this.b.remove(obj);
-    }
-
-    @Override // java.util.Map
-    public final int size() {
-        Map map = this.b;
-        return map.size() - (map.containsKey(null) ? 1 : 0);
-    }
-
-    @Override // java.util.Map
-    public final Collection values() {
-        return this.b.values();
+    public final or4 e(or4 or4Var) {
+        if (!this.a || !((grf) this.c).j(or4Var)) {
+            return or4Var;
+        }
+        nr4 a = or4Var.a();
+        String str = or4Var.l;
+        a.s = al7.n("application/x-media3-cues");
+        a.T = ((grf) this.c).y(or4Var);
+        StringBuilder sb = new StringBuilder();
+        sb.append(or4Var.t);
+        sb.append(str != null ? " ".concat(str) : "");
+        a.k = sb.toString();
+        a.x = Long.MAX_VALUE;
+        return new or4(a);
     }
 }

@@ -1,11 +1,35 @@
 // default package
 
-import android.os.IInterface;
+import android.os.Bundle;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public interface e5f extends IInterface {
-    void t(uie uieVar);
+public final class e5f extends qjd {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ TaskCompletionSource d;
 
-    void zze();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ e5f(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 0);
+        this.c = b;
+        this.d = taskCompletionSource;
+    }
+
+    @Override // qjd
+    public final void U(Bundle bundle) {
+        byte b = this.c;
+        TaskCompletionSource taskCompletionSource = this.d;
+        switch (b) {
+            case 0:
+                taskCompletionSource.setResult(bundle);
+                break;
+            case 1:
+                taskCompletionSource.setResult(bundle);
+                break;
+            default:
+                taskCompletionSource.setResult(bundle);
+                break;
+        }
+    }
 }

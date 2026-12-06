@@ -1,23 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public enum bk7 implements c39 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF23(2);
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_feed;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    bk7(int i) {
-        this.a = i;
-    }
-
-    @Override // c39
-    public final int a() {
-        return this.a;
-    }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class bk7 {
+    public final ArrayList a = new ArrayList();
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public TL_feed.FeedPosition d;
+    public TL_feed.FeedPosition e;
 }

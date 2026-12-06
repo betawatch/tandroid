@@ -1,20 +1,24 @@
 // default package
 
-import java.util.Arrays;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class m36 {
-    public static final m36 a = new m36();
+public abstract class m36 implements yv4, Serializable {
+    public final byte a;
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            return (obj instanceof m36) && k3f.a(null, null) && k3f.a(null, null);
-        }
-        return true;
+    /* JADX WARN: Multi-variable type inference failed */
+    public m36(int i) {
+        this.a = i;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, null});
+    @Override // yv4
+    public final int getArity() {
+        return this.a;
+    }
+
+    public final String toString() {
+        rf9.a.getClass();
+        return sf9.a(this);
     }
 }

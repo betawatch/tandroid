@@ -1,30 +1,26 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class c4e {
-    public static y11 a(int i, w11 w11Var, int i2) {
-        int i3 = i2 & 2;
-        w11 w11Var2 = w11.a;
-        if (i3 != 0) {
-            w11Var = w11Var2;
-        }
-        if (i == -2) {
-            if (w11Var != w11Var2) {
-                return new lu2(1, w11Var);
-            }
-            yf1.p.getClass();
-            return new y11(xf1.b);
-        }
-        if (i != -1) {
-            return i != 0 ? i != Integer.MAX_VALUE ? w11Var == w11Var2 ? new y11(i) : new lu2(i, w11Var) : new y11(ConnectionsManager.DEFAULT_DATACENTER_ID) : w11Var == w11Var2 ? new y11(0) : new lu2(1, w11Var);
-        }
-        if (w11Var == w11Var2) {
-            return new lu2(1, w11.b);
-        }
-        zf6.i("CONFLATED capacity cannot be used with non-default onBufferOverflow");
-        return null;
+public final class c4e extends c4 {
+    public static final Parcelable.Creator<c4e> CREATOR = new u2e((byte) 3);
+    public final int a;
+    public final uld b;
+
+    public c4e(int i, uld uldVar) {
+        this.a = i;
+        this.b = uldVar;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u6f.k(parcel, 3, this.b, i);
+        u6f.s(parcel, r);
     }
 }

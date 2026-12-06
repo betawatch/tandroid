@@ -1,367 +1,134 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.RippleDrawable;
-import android.text.SpannableStringBuilder;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class o24 implements my2 {
-    public final /* synthetic */ s44 a;
+public final class o24 implements aqc {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ w44 b;
 
-    public o24(s44 s44Var) {
-        this.a = s44Var;
+    public o24(w44 w44Var, boolean z) {
+        this.b = w44Var;
+        this.a = z;
     }
 
-    @Override // my2
-    public final boolean A() {
-        return true;
-    }
-
-    @Override // my2
-    public final boolean B(TLRPC.Document document) {
-        return true;
-    }
-
-    @Override // my2
-    public final void D(TLRPC.Document document) {
-        TLRPC.TL_stickers_removeStickerFromSet tL_stickers_removeStickerFromSet = new TLRPC.TL_stickers_removeStickerFromSet();
-        tL_stickers_removeStickerFromSet.sticker = sw6.c0(document, "").document;
-        ConnectionsManager.getInstance(this.a.d1).sendRequest(tL_stickers_removeStickerFromSet, new gf(this, (byte) 23));
-    }
-
-    @Override // my2
-    public final String E(boolean z) {
-        s44 s44Var = this.a;
-        if (z) {
-            yd9 adapter = s44Var.i0.getAdapter();
-            x34 x34Var = s44Var.k0;
-            if (adapter == x34Var) {
-                return x34Var.x;
-            }
-            return null;
-        }
-        yd9 adapter2 = s44Var.Q.getAdapter();
-        s34 s34Var = s44Var.T;
-        if (adapter2 == s34Var) {
-            return s34Var.w;
-        }
-        return null;
-    }
-
-    @Override // my2
-    public final void H(TLRPC.Document document) {
-        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(e97.U(document));
-        valueOf.setSpan(new pm(document, (Paint.FontMetricsInt) null), 0, valueOf.length(), 33);
-        if (pl.g(valueOf)) {
-            s44 s44Var = this.a;
-            e eVar = s44Var.Z1;
-            (eVar != null ? c41.b0(eVar) : new c41(s44Var.r, s44Var.a2)).i(ag6.M0(2131751141, null)).j();
-        }
-    }
-
-    @Override // my2
-    public final boolean I() {
-        return false;
-    }
-
-    @Override // my2
-    public final ny5 J(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override // my2
-    public final void L(Object obj, Object obj2) {
-        s44 s44Var = this.a;
-        v14 v14Var = s44Var.i0;
-        if (v14Var.getAdapter() == s44Var.o0 || v14Var.getAdapter() == s44Var.k0) {
-            s44Var.u1.e(obj, obj2);
-        }
-    }
-
-    @Override // my2
-    public final boolean M() {
-        return false;
-    }
-
-    @Override // my2
-    public final void P() {
-        this.a.X();
-    }
-
-    @Override // my2
-    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-        if (inputStickerSet == null) {
-            return;
-        }
-        this.a.u1.d(null, inputStickerSet, false);
-    }
-
-    @Override // my2
-    public final boolean R(TLRPC.Document document) {
-        if (document == null) {
-            return false;
-        }
-        ArrayList arrayList = ux3.i;
-        StringBuilder sb = new StringBuilder("animated_");
-        sb.append(document.id);
-        return arrayList.contains(sb.toString());
-    }
-
-    @Override // my2
-    public final Boolean T(TLRPC.Document document) {
-        TLRPC.User f;
-        if (!nic.h(nic.t0).p() || (f = nic.h(nic.t0).f()) == null) {
-            return null;
-        }
-        Long i = bjc.i(f);
-        return Boolean.valueOf(document != null && (i == null || i.longValue() != document.id));
-    }
-
-    @Override // my2
-    public final boolean U() {
-        return true;
-    }
-
-    @Override // my2
-    public final long a() {
-        return this.a.u1.a();
-    }
-
-    @Override // my2
-    public final boolean b() {
-        return this.a.u1.b();
-    }
-
-    @Override // my2
-    public final boolean c() {
-        return this.a.u1.c();
-    }
-
-    @Override // my2
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    @Override // my2
-    public final boolean e(TLRPC.Document document) {
-        return this.a.u1.k();
-    }
-
-    @Override // my2
-    public final boolean f() {
-        return false;
-    }
-
-    @Override // my2
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override // my2
-    public final boolean h() {
-        s44 s44Var = this.a;
-        return (s44Var.Z1 == null && s44Var.v0) ? false : true;
-    }
-
-    @Override // my2
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // my2
-    public final boolean j(int i) {
-        e eVar = this.a.Z1;
-        if (i != 2) {
-            return true;
-        }
-        if (!(eVar instanceof bw1) || !((bw1) eVar).N4()) {
-            return false;
-        }
-        if (nic.h(nic.t0).p()) {
-            return true;
-        }
-        return ((bw1) eVar).h() != null && bjc.D(((bw1) eVar).h());
-    }
-
-    @Override // my2
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
-        this.a.u1.x(null, document, str, obj, null, z, i);
-    }
-
-    @Override // my2
-    public final void m(TLRPC.Document document) {
-        TLRPC.InputStickerSet inputStickerSet;
-        int i = 0;
-        while (true) {
-            if (i >= document.attributes.size()) {
-                inputStickerSet = null;
-                break;
-            }
-            TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i);
-            if ((documentAttribute instanceof TLRPC.TL_documentAttributeSticker) && (inputStickerSet = documentAttribute.stickerset) != null) {
-                break;
-            } else {
-                i++;
+    @Override // aqc
+    public final void a(int i) {
+        w44 w44Var = this.b;
+        l24 l24Var = w44Var.h;
+        boolean z = false;
+        if (l24Var != null) {
+            int currentItem = l24Var.getCurrentItem();
+            int i2 = currentItem == 2 ? 1 : currentItem == 1 ? 2 : 0;
+            if (w44Var.B1 != i2) {
+                w44Var.B1 = i2;
+                qh7.d1().edit().putInt("selected_page", i2).commit();
             }
         }
-        s44 s44Var = this.a;
-        zbb.B0(s44Var.Z1, sw6.d0(s44Var.d1).n0(inputStickerSet, true), document);
-    }
-
-    @Override // my2
-    public final boolean n() {
-        return false;
-    }
-
-    @Override // my2
-    public final void o(TLRPC.Document document) {
-        if (document != null) {
-            String str = "animated_" + document.id;
-            HashMap hashMap = ux3.h;
-            hashMap.remove(str);
-            ArrayList arrayList = ux3.i;
-            arrayList.remove(str);
-            if (hashMap.isEmpty() || arrayList.isEmpty()) {
-                ux3.a(ux3.o[0]);
-            }
-            c34 c34Var = this.a.S;
-            if (c34Var != null) {
-                c34Var.F(false);
-            }
+        w44Var.L(i == 0, true);
+        if (i == 2 && (this.a || w44Var.w0)) {
+            z = true;
         }
-    }
-
-    @Override // my2
-    public final void q() {
-        f34 f34Var = this.a.Q;
-        if (f34Var == null || f34Var.m3 == null) {
-            return;
-        }
-        while (f34Var.m3.size() > 0) {
-            e34 e34Var = (e34) f34Var.m3.valueAt(0);
-            f34Var.m3.removeAt(0);
-            if (e34Var != null) {
-                if (e34Var.d.getBackground() instanceof RippleDrawable) {
-                    e34Var.d.getBackground().setState(new int[0]);
+        w44Var.Q(z, true);
+        if (w44Var.u1.z()) {
+            if (i == 0) {
+                w14 w14Var = w44Var.W;
+                if (w14Var != null) {
+                    w14Var.d.requestFocus();
+                    return;
                 }
-                e34Var.d.setPressed(false);
+                return;
+            }
+            if (i == 1) {
+                b24 b24Var = w44Var.p0;
+                if (b24Var != null) {
+                    b24Var.d.requestFocus();
+                    return;
+                }
+                return;
+            }
+            i24 i24Var = w44Var.H0;
+            if (i24Var != null) {
+                i24Var.d.requestFocus();
             }
         }
     }
 
-    @Override // my2
-    public final void r(TLRPC.Document document) {
-        TLRPC.EmojiStatus emojiStatus;
-        s44 s44Var = this.a;
-        FrameLayout frameLayout = s44Var.r;
-        e eVar = s44Var.Z1;
-        hvb hvbVar = s44Var.a2;
-        if (document == null) {
-            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
-        } else {
-            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-            tL_emojiStatus.document_id = document.id;
-            emojiStatus = tL_emojiStatus;
+    @Override // aqc
+    public final void b(float f, int i, int i2) {
+        w44 w44Var = this.b;
+        k44 k44Var = w44Var.H0;
+        k44 k44Var2 = w44Var.p0;
+        k44 k44Var3 = w44Var.W;
+        k24 k24Var = w44Var.D0;
+        e24 e24Var = w44Var.E0;
+        e34 e34Var = w44Var.q0;
+        z14 z14Var = w44Var.i0;
+        j34 j34Var = w44Var.Q;
+        boolean z = true;
+        if (w44Var.y0 != null && w44Var.h0 != null) {
+            if (i == 0) {
+                j34Var.setVisibility(0);
+                z14Var.setVisibility(f == 0.0f ? 8 : 0);
+                e34Var.setVisibility(f == 0.0f ? 8 : 0);
+                e24Var.setVisibility(8);
+                if (k24Var != null) {
+                    k24Var.setVisibility(8);
+                }
+            } else if (i == 1) {
+                j34Var.setVisibility(8);
+                z14Var.setVisibility(0);
+                e34Var.setVisibility(0);
+                e24Var.setVisibility(f == 0.0f ? 8 : 0);
+                if (k24Var != null) {
+                    k24Var.setVisibility(f != 0.0f ? 0 : 8);
+                }
+            } else if (i == 2) {
+                j34Var.setVisibility(8);
+                z14Var.setVisibility(8);
+                e34Var.setVisibility(8);
+                e24Var.setVisibility(0);
+                if (k24Var != null) {
+                    k24Var.setVisibility(0);
+                }
+            }
         }
-        TLRPC.User f = nic.h(nic.t0).f();
-        Object tL_emojiStatusEmpty = f == null ? new TLRPC.TL_emojiStatusEmpty() : f.emoji_status;
-        kh7.s1(s44Var.d1).w5(emojiStatus, null);
-        d24 d24Var = new d24(this, tL_emojiStatusEmpty, (byte) 0);
-        if (document != null) {
-            (eVar != null ? c41.b0(eVar) : new c41(frameLayout, hvbVar)).r(document, ag6.M0(2131745217, null), ag6.M0(2131743481, null), d24Var).j();
-            return;
+        w44Var.getMeasuredWidth();
+        w44Var.getPaddingLeft();
+        w44Var.getPaddingRight();
+        x34 x34Var = w44Var.u1;
+        if (x34Var != null) {
+            if (i == 1) {
+                x34Var.r(i2 == 0 ? 0 : 2);
+            } else if (i == 2) {
+                x34Var.r(3);
+            } else {
+                x34Var.r(0);
+            }
         }
-        m31 m31Var = new m31(s44Var.getContext(), hvbVar);
-        m31Var.b.setText(ag6.M0(2131745961, null));
-        ImageView imageView = m31Var.a;
-        imageView.setImageResource(R.drawable.msg_settings_premium);
-        imageView.setScaleX(0.8f);
-        imageView.setScaleY(0.8f);
-        jwb.s(imageView, lvb.z9, hvbVar, PorterDuff.Mode.MULTIPLY);
-        s31 s31Var = new s31(hvbVar, s44Var.getContext(), true);
-        s31Var.b = d24Var;
-        m31Var.setButton(s31Var);
-        if (eVar != null) {
-            u31.g(eVar, m31Var, 1500).j();
-        } else {
-            u31.f(frameLayout, m31Var, 1500).j();
+        w44Var.M(true);
+        int currentItem = w44Var.h.getCurrentItem();
+        k44 k44Var4 = currentItem == 0 ? k44Var3 : currentItem == 1 ? k44Var2 : k44Var;
+        String obj = k44Var4.d.getText().toString();
+        int i3 = 0;
+        while (i3 < 3) {
+            k44 k44Var5 = i3 == 0 ? k44Var3 : i3 == 1 ? k44Var2 : k44Var;
+            if (k44Var5 != null) {
+                i44 i44Var = k44Var5.d;
+                if (k44Var5 != k44Var4 && i44Var != null && !i44Var.getText().toString().equals(obj)) {
+                    i44Var.setText(obj);
+                    i44Var.setSelection(obj.length());
+                }
+            }
+            i3++;
         }
-    }
-
-    @Override // my2
-    public final boolean t() {
-        return true;
-    }
-
-    @Override // my2
-    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
-        s44 s44Var = this.a;
-        v14 v14Var = s44Var.i0;
-        if (v14Var.getAdapter() == s44Var.o0) {
-            s44Var.u1.u(null, obj, null, obj2, z, i, i2);
-        } else if (v14Var.getAdapter() == s44Var.k0) {
-            s44Var.u1.u(null, obj, null, obj2, z, i, i2);
+        if ((i != 0 || f <= 0.0f) && i != 1) {
+            z = false;
         }
+        w44Var.R(z);
+        w44Var.Z();
     }
 
-    @Override // my2
-    public final e97 x() {
-        return null;
-    }
-
-    @Override // my2
-    public final boolean y() {
-        return false;
-    }
-
-    @Override // my2
-    public final void z(TLRPC.Document document) {
-        e eVar = this.a.Z1;
-        if (eVar instanceof bw1) {
-            ((bw1) eVar).yb(document);
-        }
-    }
-
-    @Override // my2
-    public final void K(dea deaVar) {
-    }
-
-    @Override // my2
-    public final void N() {
-    }
-
-    @Override // my2
-    public final void S(String str) {
-    }
-
-    @Override // my2
-    public final void l(String str) {
-    }
-
-    @Override // my2
-    public final void p() {
-    }
-
-    @Override // my2
-    public final void w(String str) {
-    }
-
-    @Override // my2
-    public final void s(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override // my2
-    public final void F(CharSequence charSequence, String str, ty1 ty1Var) {
+    @Override // aqc
+    public final void c(int i) {
     }
 }

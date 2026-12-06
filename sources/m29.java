@@ -1,23 +1,33 @@
 // default package
 
-import android.graphics.Paint;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class m29 {
-    public Paint a;
-    public Paint b;
-    public float c;
-    public int d;
-    public int e;
-    public float f;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class m29 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
+    public final /* synthetic */ TL_wallet.card c;
 
-    public final void a(float f) {
-        this.c = f;
-        if (f < 0.0f) {
-            this.c = 0.0f;
-        } else if (f > 1.0f) {
-            this.c = 1.0f;
+    public /* synthetic */ m29(e eVar, TL_wallet.card cardVar, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = cardVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TL_wallet.card cardVar = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(new e2d(eVar.getCurrentAccount(), cardVar.address));
+                break;
+            default:
+                eVar.presentFragment(new e2d(eVar.getCurrentAccount(), cardVar.address));
+                break;
         }
     }
 }

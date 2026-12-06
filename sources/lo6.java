@@ -1,33 +1,84 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class lo6 implements q96 {
-    public final /* synthetic */ r96 a;
-    public final /* synthetic */ mo6 b;
+public final class lo6 extends mre {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public final SparseIntArray h = new SparseIntArray();
+    public final SparseIntArray i = new SparseIntArray();
+    public final ArrayList j = new ArrayList();
+    public final ArrayList k = new ArrayList();
+    public final /* synthetic */ to6 l;
 
-    public lo6(mo6 mo6Var, r96 r96Var) {
-        this.b = mo6Var;
-        this.a = r96Var;
+    public lo6(to6 to6Var) {
+        this.l = to6Var;
     }
 
-    @Override // q96
-    public final void e() {
-        this.b.d.k0();
+    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
+        if (i2 >= 0) {
+            sparseIntArray.put(i2, i);
+        }
     }
 
-    @Override // q96
-    public final void f() {
-        no6 no6Var = this.b.d;
-        no6Var.m0 = new gx5(this.a.getContext(), no6Var.e, no6Var.d, no6Var.l0, no6Var, no6Var.n, true, no6Var.h);
-        no6Var.m0.show();
+    @Override // mre
+    public final boolean a(int i, int i2) {
+        return b(i, i2);
     }
 
-    @Override // q96
-    public final void a() {
+    @Override // mre
+    public final boolean b(int i, int i2) {
+        int i3;
+        int i4;
+        int i5 = this.b;
+        to6 to6Var = this.l;
+        if (((i >= i5 && i < this.c) || (i >= this.d && i < this.e)) && ((i2 >= (i4 = to6Var.E) && i2 < to6Var.F) || (i2 >= to6Var.I && i2 < to6Var.J))) {
+            TLRPC.TL_chatInviteExported tL_chatInviteExported = (i2 < i4 || i2 >= to6Var.F) ? (TLRPC.TL_chatInviteExported) to6Var.k0.get(i2 - to6Var.I) : (TLRPC.TL_chatInviteExported) to6Var.j0.get(i2 - i4);
+            int i6 = this.b;
+            return ((i < i6 || i >= this.c) ? (TLRPC.TL_chatInviteExported) this.k.get(i - this.d) : (TLRPC.TL_chatInviteExported) this.j.get(i - i6)).link.equals(tL_chatInviteExported.link);
+        }
+        int i7 = this.f;
+        if (i >= i7 && i < this.g && i2 >= (i3 = to6Var.V) && i2 < to6Var.W) {
+            return i - i7 == i2 - i3;
+        }
+        int i8 = this.h.get(i, -1);
+        return i8 >= 0 && i8 == this.i.get(i2, -1);
     }
 
-    @Override // q96
-    public final void h() {
+    @Override // mre
+    public final int c() {
+        return this.l.Y;
+    }
+
+    @Override // mre
+    public final int d() {
+        return this.a;
+    }
+
+    public final void e(SparseIntArray sparseIntArray) {
+        sparseIntArray.clear();
+        to6 to6Var = this.l;
+        f(1, to6Var.r, sparseIntArray);
+        f(2, to6Var.s, sparseIntArray);
+        f(3, to6Var.w, sparseIntArray);
+        f(4, to6Var.x, sparseIntArray);
+        f(5, to6Var.y, sparseIntArray);
+        f(6, to6Var.M, sparseIntArray);
+        f(7, to6Var.O, sparseIntArray);
+        f(8, to6Var.P, sparseIntArray);
+        f(9, to6Var.R, sparseIntArray);
+        f(10, to6Var.S, sparseIntArray);
+        f(11, to6Var.T, sparseIntArray);
+        f(12, to6Var.Q, sparseIntArray);
+        f(13, to6Var.G, sparseIntArray);
     }
 }

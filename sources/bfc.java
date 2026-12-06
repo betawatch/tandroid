@@ -1,50 +1,82 @@
 // default package
 
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class bfc extends d6 {
-    public final /* synthetic */ efc a;
+public final /* synthetic */ class bfc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lfc b;
 
-    public bfc(efc efcVar) {
-        this.a = efcVar;
+    public /* synthetic */ bfc(lfc lfcVar, byte b) {
+        this.a = b;
+        this.b = lfcVar;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        zo5 zo5Var;
-        efc efcVar = this.a;
-        if (i == -1) {
-            if (efcVar.H >= 0) {
-                zo5Var = ((e) efcVar).parentLayout;
-                if (zo5Var.getFragmentStack().size() == 1) {
-                    efcVar.N0();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        lfc lfcVar = this.b;
+        switch (b) {
+            case 0:
+                break;
+            case 1:
+                EditTextBoldCursor editTextBoldCursor = lfcVar.n;
+                if (editTextBoldCursor != null) {
+                    if (editTextBoldCursor.length() == 0) {
+                        lfcVar.K0(true);
+                        return;
+                    }
+                    lfcVar.g0[2].L(49);
+                    lfcVar.g0[2].P(false, 0.0f);
+                    lfcVar.a.d();
                     return;
                 }
-            }
-            efcVar.finishFragment();
-            return;
+                return;
+            case 2:
+                EditTextBoldCursor editTextBoldCursor2 = lfcVar.n;
+                if (editTextBoldCursor2 == null || editTextBoldCursor2.getVisibility() != 0) {
+                    return;
+                }
+                lfcVar.n.requestFocus();
+                ul.G3(lfcVar.n);
+                return;
+            case 3:
+                tj6 tj6Var = lfcVar.x;
+                if (tj6Var == null || tj6Var.getVisibility() != 0) {
+                    return;
+                }
+                lfcVar.x.f[0].requestFocus();
+                return;
+            case 4:
+                if (lfcVar.h0 != null) {
+                    lfcVar.K0(false);
+                    return;
+                }
+                return;
+            case 5:
+                lfcVar.v0();
+                return;
+            case 6:
+                ul.f3(new bfc(lfcVar, (byte) 7), 150L);
+                return;
+            default:
+                jm2[] jm2VarArr = lfcVar.x.f;
+                int length = jm2VarArr.length;
+                while (i < length) {
+                    jm2VarArr[i].B(0.0f);
+                    i++;
+                }
+                return;
         }
-        if (i == 1) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(efcVar.getParentActivity());
-            TL_account.Password password = efcVar.V;
-            String M0 = (password == null || !password.has_password) ? ag6.M0(2131752551, null) : ag6.M0(2131752559, null);
-            String M02 = ag6.M0(2131752558, null);
-            String M03 = ag6.M0(2131754946, null);
-            qd qdVar = alertDialog$Builder.a;
-            qdVar.U = M0;
-            qdVar.S = M02;
-            alertDialog$Builder.j(M03, new t0c(this, (byte) 3));
-            alertDialog$Builder.g(ag6.M0(2131752562, null), null);
-            efcVar.showDialog(qdVar);
-            TextView textView = (TextView) qdVar.c(-1);
-            if (textView != null) {
-                jwb.X(textView, lvb.q7, null);
+        while (true) {
+            jm2[] jm2VarArr2 = lfcVar.x.f;
+            if (i >= jm2VarArr2.length) {
+                return;
             }
+            jm2VarArr2[i].B(0.0f);
+            i++;
         }
     }
 }

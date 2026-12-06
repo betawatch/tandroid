@@ -1,41 +1,33 @@
 // default package
 
-import android.view.MotionEvent;
+import android.util.SparseArray;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public abstract class ndc {
-    public String[] a = new String[0];
+public final class ndc extends qp {
+    public final /* synthetic */ vdc c;
 
-    public boolean a() {
-        return false;
+    public ndc(vdc vdcVar) {
+        this.c = vdcVar;
     }
 
-    public String[] b() {
-        return this.a;
-    }
-
-    public boolean c() {
-        return false;
-    }
-
-    public boolean d(gdc gdcVar, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public boolean e(gdc gdcVar, la9 la9Var, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public abstract void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z);
-
-    public abstract void h(TLRPC.StickerSetCovered stickerSetCovered);
-
-    public void i(String[] strArr) {
-        this.a = strArr;
-    }
-
-    public void f(int i, Object obj, TLRPC.Document document, boolean z) {
+    @Override // qp
+    public final int i(int i) {
+        vdc vdcVar = this.c;
+        ie9 adapter = vdcVar.n.getAdapter();
+        udc udcVar = vdcVar.s;
+        if (adapter == udcVar) {
+            if ((udcVar.d.get(i) instanceof Integer) || i >= udcVar.x) {
+                return udcVar.w;
+            }
+            return 1;
+        }
+        pcb pcbVar = vdcVar.w;
+        SparseArray sparseArray = pcbVar.s;
+        if (i == pcbVar.E || !(sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
+            return pcbVar.e.a();
+        }
+        return 1;
     }
 }

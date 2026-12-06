@@ -1,32 +1,19 @@
 // default package
 
-import android.os.Bundle;
+import android.app.Notification;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class nu7 {
-    public eu7 a;
-    public CharSequence b;
-    public CharSequence c;
-    public boolean d = false;
-
-    public void a(Bundle bundle) {
-        if (this.d) {
-            bundle.putCharSequence("android.summaryText", this.c);
-        }
-        CharSequence charSequence = this.b;
-        if (charSequence != null) {
-            bundle.putCharSequence("android.title.big", charSequence);
-        }
-        String c = c();
-        if (c != null) {
-            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
-        }
+    public static Notification.MessagingStyle a(Notification.MessagingStyle messagingStyle, Notification.MessagingStyle.Message message) {
+        return messagingStyle.addMessage(message);
     }
 
-    public abstract void b(p41 p41Var);
+    public static Notification.MessagingStyle b(CharSequence charSequence) {
+        return new Notification.MessagingStyle(charSequence);
+    }
 
-    public String c() {
-        return null;
+    public static Notification.MessagingStyle c(Notification.MessagingStyle messagingStyle, CharSequence charSequence) {
+        return messagingStyle.setConversationTitle(charSequence);
     }
 }

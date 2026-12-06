@@ -1,102 +1,134 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Typeface;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class u1b extends FrameLayout {
-    public final uya a;
-    public final t1b b;
-    public final t1b c;
-    public final t1b d;
-    public boolean e;
-    public final oo3 f;
-    public final RectF h;
+public final class u1b {
+    public final Runnable a;
+    public t1b b;
+    public t1b c;
+    public t1b d;
+    public int e;
+    public float f;
+    public final ArrayList g;
+    public final t1b h;
+    public final t1b i;
+    public final float j;
+    public final byte k;
+    public int l;
+    public final zm m;
+    public int n = -1;
 
-    public u1b(Context context, hvb hvbVar, uya uyaVar) {
-        super(context);
-        this.f = new oo3((byte) 8);
-        this.h = new RectF();
-        this.a = uyaVar;
-        t1b t1bVar = new t1b(context, hvbVar);
+    /* JADX WARN: Multi-variable type inference failed */
+    public u1b(Runnable runnable, ArrayList arrayList, t1b t1bVar, t1b t1bVar2, float f, int i) {
+        this.f = 0.0f;
+        this.a = runnable;
+        this.g = arrayList;
+        this.h = t1bVar;
+        this.i = t1bVar2;
+        this.j = f;
+        this.k = i;
+        zm zmVar = new zm(runnable, 300L, n63.h);
+        this.m = zmVar;
+        zmVar.a(true);
+        this.f = -0.5f;
+        this.e = 1;
+        this.l = i;
         this.b = t1bVar;
-        t1b t1bVar2 = new t1b(context, hvbVar);
-        this.c = t1bVar2;
-        t1b t1bVar3 = new t1b(context, hvbVar);
-        this.d = t1bVar3;
-        addView(t1bVar, j0f.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
-        addView(t1bVar2, j0f.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
-        addView(t1bVar3, j0f.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
+        this.c = d(false);
+        this.d = d(false);
     }
 
-    public final void a(k1b k1bVar, float f, boolean z, k1b k1bVar2, float f2, boolean z2, k1b k1bVar3, float f3, boolean z3) {
-        uya uyaVar = this.a;
-        t1b t1bVar = this.b;
-        if (k1bVar != null) {
-            if (z) {
-                f = Math.max(0.5f, f);
+    public final void a() {
+        this.h.a();
+        this.i.a();
+    }
+
+    public final boolean b(float f) {
+        return this.c == this.i && this.f + f >= ((float) this.e) + 0.5f;
+    }
+
+    public final boolean c() {
+        return this.c == this.i && this.f >= ((float) this.e) + 0.5f;
+    }
+
+    public final t1b d(boolean z) {
+        ArrayList arrayList;
+        if (z) {
+            t1b t1bVar = this.i;
+            if (t1bVar.b()) {
+                int i = this.l;
+                if (i <= 0) {
+                    return t1bVar;
+                }
+                this.l = i - 1;
             }
-            t1bVar.setVisibility(0);
-            t1bVar.e(k1bVar.a, k1bVar.b, uyaVar);
-            t1bVar.setTranslationY(pl.M(36.0f) * ((f - 0.5f) / 1.5f));
-        } else {
-            t1bVar.setVisibility(4);
         }
-        t1b t1bVar2 = this.c;
-        if (k1bVar2 != null) {
-            float max = ((z2 ? Math.max(0.5f, f2) : f2) - 0.5f) / 1.5f;
-            t1bVar2.setVisibility(0);
-            t1bVar2.e(k1bVar2.a, k1bVar2.b, uyaVar);
-            t1bVar2.setTranslationY(pl.M(36.0f) * max);
-            if (z2 && max <= 0.0f && !this.e) {
-                this.e = true;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.addUpdateListener(new wk(t1bVar2, (byte) 1));
-                ofFloat.setDuration(180L);
-                ofFloat.start();
+        ArrayList arrayList2 = new ArrayList();
+        int i2 = 0;
+        while (true) {
+            arrayList = this.g;
+            if (i2 >= arrayList.size()) {
+                break;
             }
+            if (i2 != this.n && ((t1b) arrayList.get(i2)).b()) {
+                arrayList2.add(Integer.valueOf(i2));
+            }
+            i2++;
+        }
+        if (arrayList2.isEmpty()) {
+            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                if (((t1b) arrayList.get(i3)).b()) {
+                    arrayList2.add(Integer.valueOf(i3));
+                }
+            }
+            if (arrayList2.isEmpty()) {
+                return this.h;
+            }
+        }
+        Typeface typeface = ul.a;
+        int intValue = ((Integer) (arrayList2.isEmpty() ? null : arrayList2.get(Math.abs(((int) Utilities.c.nextLong()) % arrayList2.size())))).intValue();
+        this.n = intValue;
+        return (t1b) arrayList.get(intValue);
+    }
+
+    public final void e() {
+        this.b = this.c;
+        this.c = this.i;
+        this.d = null;
+        int i = this.e + 1;
+        this.e = i;
+        this.f = i + 0.5f;
+    }
+
+    public final float f(boolean z, float f) {
+        long j;
+        t1b t1bVar;
+        int i = this.l;
+        byte b = this.k;
+        if (i >= b) {
+            j = 450;
         } else {
-            t1bVar2.setVisibility(4);
+            j = b == 3 ? 4500 : 2500;
         }
-        t1b t1bVar3 = this.d;
-        if (k1bVar3 == null) {
-            t1bVar3.setVisibility(4);
-            return;
+        zm zmVar = this.m;
+        zmVar.g = j;
+        float T1 = (f * ul.T1(b == 3 ? 0.75f : 2.0f, 7.5f, zmVar.d(i >= b)) * this.j) + this.f;
+        this.f = T1;
+        t1b t1bVar2 = this.i;
+        if (T1 >= 0.0f) {
+            double d = T1;
+            if (Math.floor(d) + 1.0d > this.e && (t1bVar = this.c) != t1bVar2) {
+                this.b = t1bVar;
+                t1b t1bVar3 = this.d;
+                this.c = t1bVar3;
+                this.d = t1bVar3 == t1bVar2 ? null : d(z);
+                this.e = ((int) Math.floor(d)) + 1;
+            }
         }
-        float f4 = f3;
-        if (z3) {
-            f4 = Math.max(0.5f, f4);
-        }
-        t1bVar3.setVisibility(0);
-        t1bVar3.e(k1bVar3.a, k1bVar3.b, uyaVar);
-        t1bVar3.setTranslationY(pl.M(36.0f) * ((f4 - 0.5f) / 1.5f));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), rt7.d4, 31);
-        super.dispatchDraw(canvas);
-        canvas.save();
-        float width = getWidth();
-        float M = pl.M(8.0f);
-        RectF rectF = this.h;
-        rectF.set(0.0f, 0.0f, width, M);
-        oo3 oo3Var = this.f;
-        oo3Var.r(canvas, rectF, 1, 1.0f);
-        rectF.set(0.0f, getHeight() - pl.M(8.0f), getWidth(), getHeight());
-        oo3Var.r(canvas, rectF, 3, 1.0f);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(37.66f), TLObject.FLAG_30));
+        return this.c == t1bVar2 ? Math.min(T1, this.e + 0.5f) : T1;
     }
 }

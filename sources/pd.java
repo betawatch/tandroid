@@ -1,65 +1,70 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import java.util.HashSet;
+import android.view.ViewTreeObserver;
+import android.widget.PopupWindow;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class pd extends Drawable implements evb {
-    public final x89 a;
-    public final GradientDrawable b;
-    public final int c;
-    public final int d;
-    public final hvb e;
+public final /* synthetic */ class pd implements ViewTreeObserver.OnScrollChangedListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public pd(x89 x89Var, int i, int i2, int i3, hvb hvbVar) {
-        this.a = x89Var;
-        this.c = i2;
-        this.d = i3;
-        this.e = hvbVar;
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        this.b = gradientDrawable;
-        gradientDrawable.setColor(i);
-        gradientDrawable.setCornerRadius(pl.M(128.0f));
+    public /* synthetic */ pd(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int width = this.a.getWidth();
-        int i = this.c;
-        GradientDrawable gradientDrawable = this.b;
-        gradientDrawable.setBounds((int) ((width - i) / 2.0f), (int) ((r0.getHeight() - i) / 2.0f), (int) ((r0.getWidth() + i) / 2.0f), (int) ((r0.getHeight() + i) / 2.0f));
-        gradientDrawable.draw(canvas);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return this.b.getOpacity();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
-    }
-
-    @Override // evb
-    public final void updateColors() {
-        int i = this.d;
-        if (i >= 0) {
-            this.b.setColor(lvb.v0(i, this.e));
-            invalidateSelf();
+    @Override // android.view.ViewTreeObserver.OnScrollChangedListener
+    public final void onScrollChanged() {
+        ly5 ly5Var;
+        byte b = this.a;
+        boolean z = false;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                wd wdVar = ((qd) obj).f;
+                wdVar.l(0, wdVar.f != null && wdVar.w.getScrollY() > wdVar.x.getTop());
+                if (wdVar.u0 != null) {
+                    if (wdVar.w.getHeight() + wdVar.w.getScrollY() < wdVar.x.getBottom()) {
+                        z = true;
+                    }
+                }
+                wdVar.l(1, z);
+                wdVar.w.invalidate();
+                break;
+            case 1:
+                ((ei4) obj).run();
+                break;
+            case 2:
+                sy5 sy5Var = (sy5) obj;
+                if (sy5Var.x0 != null && (ly5Var = sy5Var.m) != null && ly5Var.isShowing()) {
+                    int[] iArr = new int[2];
+                    sy5Var.x0.getLocationOnScreen(iArr);
+                    int i = iArr[0];
+                    int[] iArr2 = sy5Var.A0;
+                    if (i != iArr2[0] || iArr[1] != iArr2[1]) {
+                        iArr2[0] = i;
+                        iArr2[1] = iArr[1];
+                        sy5Var.R();
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                a1d a1dVar = (a1d) obj;
+                if (a1dVar.i1) {
+                    a1dVar.h0();
+                    break;
+                }
+                break;
+            default:
+                i3d i3dVar = (i3d) obj;
+                PopupWindow popupWindow = i3dVar.s;
+                if (popupWindow != null && popupWindow.isShowing()) {
+                    i3dVar.c();
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // evb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

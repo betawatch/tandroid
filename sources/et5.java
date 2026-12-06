@@ -1,25 +1,41 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Collection;
+import java.util.Map;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class et5 extends c4 {
-    public static final Parcelable.Creator<et5> CREATOR = new f41((byte) 22);
-    public final Bundle a;
+public final class et5 extends ss5 {
+    public final zs5 b;
 
-    public et5(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
+    public et5(zs5 zs5Var) {
+        this.b = zs5Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = q6f.r(parcel, 20293);
-        q6f.b(parcel, 1, this.a);
-        q6f.s(parcel, r);
+    @Override // ss5, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            Collection collection = (Collection) this.b.a().get(key);
+            if (collection != null && collection.contains(value)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+    /* renamed from: n */
+    public final rhc iterator() {
+        zs5 zs5Var = this.b;
+        zs5Var.getClass();
+        return new dt5(zs5Var);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final int size() {
+        return this.b.f;
     }
 }

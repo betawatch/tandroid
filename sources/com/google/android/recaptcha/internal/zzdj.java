@@ -2,11 +2,11 @@ package com.google.android.recaptcha.internal;
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class zzdj {
     private Object zza;
-    private final io7 zzb = new ko7();
+    private final oo7 zzb = new qo7();
 
     public zzdj(Object obj) {
         this.zza = obj;
@@ -15,53 +15,53 @@ public final class zzdj {
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Removed duplicated region for block: B:21:0x0034  */
     /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
-    /* JADX WARN: Type inference failed for: r5v3, types: [io7] */
+    /* JADX WARN: Type inference failed for: r5v3, types: [oo7] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object zza(Object obj, wy2 wy2Var) {
+    public final Object zza(Object obj, bz2 bz2Var) {
         zzdg zzdgVar;
         int i;
-        ko7 ko7Var;
+        qo7 qo7Var;
         try {
-            if (wy2Var instanceof zzdg) {
-                zzdgVar = (zzdg) wy2Var;
+            if (bz2Var instanceof zzdg) {
+                zzdgVar = (zzdg) bz2Var;
                 int i2 = zzdgVar.zzd;
                 if ((i2 & TLObject.FLAG_31) != 0) {
                     zzdgVar.zzd = i2 - TLObject.FLAG_31;
                     Object obj2 = zzdgVar.zzb;
                     i = zzdgVar.zzd;
                     if (i != 0) {
-                        e6f.b(obj2);
-                        io7 io7Var = this.zzb;
+                        i6f.b(obj2);
+                        oo7 oo7Var = this.zzb;
                         zzdgVar.zze = (zzmc) obj;
-                        zzdgVar.zza = io7Var;
+                        zzdgVar.zza = oo7Var;
                         zzdgVar.zzd = 1;
-                        ko7Var = (ko7) io7Var;
-                        Object d = ko7Var.d(zzdgVar);
-                        sz2 sz2Var = sz2.a;
-                        if (d == sz2Var) {
-                            return sz2Var;
+                        qo7Var = (qo7) oo7Var;
+                        Object d = qo7Var.d(zzdgVar);
+                        xz2 xz2Var = xz2.a;
+                        if (d == xz2Var) {
+                            return xz2Var;
                         }
                     } else {
                         if (i != 1) {
-                            xob.c("call to 'resume' before 'invoke' with coroutine");
+                            fpb.c("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        ?? r5 = (io7) zzdgVar.zza;
+                        ?? r5 = (oo7) zzdgVar.zza;
                         zzmc zzmcVar = zzdgVar.zze;
-                        e6f.b(obj2);
-                        ko7Var = r5;
+                        i6f.b(obj2);
+                        qo7Var = r5;
                         obj = zzmcVar;
                     }
-                    return Boolean.valueOf(yv5.a(this.zza, obj));
+                    return Boolean.valueOf(dw5.a(this.zza, obj));
                 }
             }
-            return Boolean.valueOf(yv5.a(this.zza, obj));
+            return Boolean.valueOf(dw5.a(this.zza, obj));
         } finally {
-            ko7Var.f(null);
+            qo7Var.f(null);
         }
-        zzdgVar = new zzdg(this, wy2Var);
+        zzdgVar = new zzdg(this, bz2Var);
         Object obj22 = zzdgVar.zzb;
         i = zzdgVar.zzd;
         if (i != 0) {
@@ -71,53 +71,53 @@ public final class zzdj {
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Removed duplicated region for block: B:21:0x0034  */
     /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
-    /* JADX WARN: Type inference failed for: r5v3, types: [io7] */
+    /* JADX WARN: Type inference failed for: r5v3, types: [oo7] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object zzb(Object[] objArr, wy2 wy2Var) {
+    public final Object zzb(Object[] objArr, bz2 bz2Var) {
         zzdh zzdhVar;
         int i;
-        ko7 ko7Var;
+        qo7 qo7Var;
         try {
-            if (wy2Var instanceof zzdh) {
-                zzdhVar = (zzdh) wy2Var;
+            if (bz2Var instanceof zzdh) {
+                zzdhVar = (zzdh) bz2Var;
                 int i2 = zzdhVar.zzd;
                 if ((i2 & TLObject.FLAG_31) != 0) {
                     zzdhVar.zzd = i2 - TLObject.FLAG_31;
                     Object obj = zzdhVar.zzb;
                     i = zzdhVar.zzd;
                     if (i != 0) {
-                        e6f.b(obj);
-                        io7 io7Var = this.zzb;
+                        i6f.b(obj);
+                        oo7 oo7Var = this.zzb;
                         zzdhVar.zze = (zzmc[]) objArr;
-                        zzdhVar.zza = io7Var;
+                        zzdhVar.zza = oo7Var;
                         zzdhVar.zzd = 1;
-                        ko7Var = (ko7) io7Var;
-                        Object d = ko7Var.d(zzdhVar);
-                        sz2 sz2Var = sz2.a;
-                        if (d == sz2Var) {
-                            return sz2Var;
+                        qo7Var = (qo7) oo7Var;
+                        Object d = qo7Var.d(zzdhVar);
+                        xz2 xz2Var = xz2.a;
+                        if (d == xz2Var) {
+                            return xz2Var;
                         }
                     } else {
                         if (i != 1) {
-                            xob.c("call to 'resume' before 'invoke' with coroutine");
+                            fpb.c("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        ?? r5 = (io7) zzdhVar.zza;
+                        ?? r5 = (oo7) zzdhVar.zza;
                         zzmc[] zzmcVarArr = zzdhVar.zze;
-                        e6f.b(obj);
-                        ko7Var = r5;
+                        i6f.b(obj);
+                        qo7Var = r5;
                         objArr = zzmcVarArr;
                     }
-                    return Boolean.valueOf(ft.a(objArr, this.zza));
+                    return Boolean.valueOf(lt.a(objArr, this.zza));
                 }
             }
-            return Boolean.valueOf(ft.a(objArr, this.zza));
+            return Boolean.valueOf(lt.a(objArr, this.zza));
         } finally {
-            ko7Var.f(null);
+            qo7Var.f(null);
         }
-        zzdhVar = new zzdh(this, wy2Var);
+        zzdhVar = new zzdh(this, bz2Var);
         Object obj2 = zzdhVar.zzb;
         i = zzdhVar.zzd;
         if (i != 0) {
@@ -127,58 +127,58 @@ public final class zzdj {
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Removed duplicated region for block: B:21:0x0034  */
     /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
-    /* JADX WARN: Type inference failed for: r5v3, types: [io7] */
+    /* JADX WARN: Type inference failed for: r5v3, types: [oo7] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object zzc(Object obj, wy2 wy2Var) {
+    public final Object zzc(Object obj, bz2 bz2Var) {
         zzdi zzdiVar;
         int i;
-        ko7 ko7Var;
+        qo7 qo7Var;
         try {
-            if (wy2Var instanceof zzdi) {
-                zzdiVar = (zzdi) wy2Var;
+            if (bz2Var instanceof zzdi) {
+                zzdiVar = (zzdi) bz2Var;
                 int i2 = zzdiVar.zzd;
                 if ((i2 & TLObject.FLAG_31) != 0) {
                     zzdiVar.zzd = i2 - TLObject.FLAG_31;
                     Object obj2 = zzdiVar.zzb;
                     i = zzdiVar.zzd;
                     if (i != 0) {
-                        e6f.b(obj2);
-                        io7 io7Var = this.zzb;
+                        i6f.b(obj2);
+                        oo7 oo7Var = this.zzb;
                         zzdiVar.zze = (zzmc) obj;
-                        zzdiVar.zza = io7Var;
+                        zzdiVar.zza = oo7Var;
                         zzdiVar.zzd = 1;
-                        ko7Var = (ko7) io7Var;
-                        Object d = ko7Var.d(zzdiVar);
-                        sz2 sz2Var = sz2.a;
-                        if (d == sz2Var) {
-                            return sz2Var;
+                        qo7Var = (qo7) oo7Var;
+                        Object d = qo7Var.d(zzdiVar);
+                        xz2 xz2Var = xz2.a;
+                        if (d == xz2Var) {
+                            return xz2Var;
                         }
                     } else {
                         if (i != 1) {
-                            xob.c("call to 'resume' before 'invoke' with coroutine");
+                            fpb.c("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        ?? r5 = (io7) zzdiVar.zza;
+                        ?? r5 = (oo7) zzdiVar.zza;
                         zzmc zzmcVar = zzdiVar.zze;
-                        e6f.b(obj2);
-                        ko7Var = r5;
+                        i6f.b(obj2);
+                        qo7Var = r5;
                         obj = zzmcVar;
                     }
                     this.zza = obj;
-                    ko7Var.f(null);
-                    return vgc.a;
+                    qo7Var.f(null);
+                    return chc.a;
                 }
             }
             this.zza = obj;
-            ko7Var.f(null);
-            return vgc.a;
+            qo7Var.f(null);
+            return chc.a;
         } catch (Throwable th) {
-            ko7Var.f(null);
+            qo7Var.f(null);
             throw th;
         }
-        zzdiVar = new zzdi(this, wy2Var);
+        zzdiVar = new zzdi(this, bz2Var);
         Object obj22 = zzdiVar.zzb;
         i = zzdiVar.zzd;
         if (i != 0) {

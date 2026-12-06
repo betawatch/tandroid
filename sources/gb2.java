@@ -1,42 +1,34 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.ScrollView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class gb2 implements hd9 {
-    public final /* synthetic */ ib2 a;
+public final class gb2 extends q5a {
+    public final /* synthetic */ ob2 O;
 
-    public gb2(ib2 ib2Var) {
-        this.a = ib2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gb2(ob2 ob2Var, Context context, u1 u1Var, nvb nvbVar) {
+        super(context, u1Var, nvbVar, false);
+        this.O = ob2Var;
     }
 
-    @Override // hd9
-    public final void c(int i, View view) {
-        TLRPC.TL_username tL_username;
-        ib2 ib2Var = this.a;
-        jb2 jb2Var = ib2Var.i3;
-        if (!(view instanceof sf1) || (tL_username = ((sf1) view).w) == null) {
-            return;
-        }
-        if (tL_username.editable) {
-            if (jb2Var.fragmentView instanceof ScrollView) {
-                jb2Var.a.smoothScrollTo(0, jb2Var.E.getTop() - pl.M(128.0f));
-            }
-            jb2Var.b.requestFocus();
-            pl.G3(jb2Var.b);
-            return;
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, jb2Var.getResourceProvider(), ib2Var.getContext());
-        String M0 = ag6.M0(tL_username.active ? 2131743260 : 2131743267, null);
-        qd qdVar = alertDialog$Builder.a;
-        qdVar.S = M0;
-        qdVar.U = ag6.M0(tL_username.active ? 2131743259 : 2131743266, null);
-        alertDialog$Builder.j(ag6.M0(tL_username.active ? 2131749071 : 2131745025, null), new qe((Object) this, (Object) tL_username, (Object) view, (byte) 27));
-        alertDialog$Builder.g(ag6.M0(2131752562, null), new k32((byte) 9));
-        alertDialog$Builder.o();
+    @Override // android.widget.ScrollView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return !this.O.M && super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.ScrollView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return motionEvent.getAction() != 0 ? super.onTouchEvent(motionEvent) : !this.O.M && super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        rect.bottom = ul.M(60.0f) + rect.bottom;
+        return super.requestChildRectangleOnScreen(view, rect, z);
     }
 }

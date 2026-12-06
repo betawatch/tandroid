@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 final class zzpj extends zzoz implements Serializable {
     private final MessageDigest zza;
@@ -24,7 +24,7 @@ final class zzpj extends zzoz implements Serializable {
         try {
             return MessageDigest.getInstance(str);
         } catch (NoSuchAlgorithmException e) {
-            m37.b(e);
+            s37.b(e);
             return null;
         }
     }

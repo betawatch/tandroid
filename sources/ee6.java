@@ -1,97 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Typeface;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class ee6 extends View {
-    public final Drawable a;
-    public final Paint b;
-    public final Paint c;
-    public final um d;
-    public boolean e;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class ee6 {
+    public int a;
+    public long b;
+    public int c;
+    public long d;
+    public int e;
+    public ArrayList f;
 
-    public ee6(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        this.d = new um(this, 0L, 320L, j63.h);
-        x6f.a(this);
-        this.a = context.getResources().getDrawable(R.drawable.media_live_on).mutate();
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        paint2.setColor(-65536);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint.setStyle(style);
-        paint.setColor(-1);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (this.e == z) {
-            return;
-        }
-        this.e = z;
-        if (!z2) {
-            this.d.a(z);
-        }
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.d.d(!this.e);
-        int width = getWidth();
-        Drawable drawable = this.a;
-        drawable.setBounds((width - drawable.getIntrinsicWidth()) / 2, (getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + getWidth()) / 2, (drawable.getIntrinsicHeight() + getHeight()) / 2);
-        Rect bounds = drawable.getBounds();
-        float width2 = (bounds.width() * 0.325f) + bounds.left;
-        float height = (bounds.height() * 0.152f) + bounds.top;
-        float height2 = bounds.bottom - (bounds.height() * 0.152f);
-        float width3 = bounds.right - (bounds.width() * 0.101f);
-        if (d > 0.0f) {
-            float M = pl.M(4.0f);
-            Paint paint = this.c;
-            paint.setStrokeWidth(M);
-            canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, rt7.d4, 31);
-            drawable.draw(canvas);
-            if (this.e) {
-                canvas.drawLine(width3 - pl.M(4.0f), height2 - pl.M(4.0f), pl.T1(width3 - pl.M(4.0f), pl.M(4.0f) + width2, d), pl.T1(height2 - pl.M(4.0f), pl.M(4.0f) + height, d), paint);
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.drawLine(width2 + pl.M(4.0f), height + pl.M(4.0f), pl.T1(pl.M(4.0f) + width2, width3 - pl.M(4.0f), d), pl.T1(pl.M(4.0f) + height, height2 - pl.M(4.0f), d), paint);
-            }
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
-            drawable.draw(canvas2);
-        }
-        if (d > 0.0f) {
-            float M2 = pl.M(2.0f);
-            Paint paint2 = this.b;
-            paint2.setStrokeWidth(M2);
-            if (!this.e) {
-                canvas.drawLine(width2, height, pl.T1(width2, width3, d), pl.T1(height, height2, d), paint2);
-            } else {
-                canvas2.drawLine(width3, height2, pl.T1(width3, width2, d), pl.T1(height2, height, d), paint2);
+    public final float a() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = currentTime;
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            de6 de6Var = (de6) obj;
+            if (de6Var.g > 0) {
+                i = Math.min(i, de6Var.d);
+                i2 = Math.max(i2, nk5.b(this.a, (int) de6Var.g, 0) + de6Var.d);
             }
         }
+        Typeface typeface = ul.a;
+        return (currentTime - i2) / (i - i2);
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pl.M(45.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(45.0f), TLObject.FLAG_30));
+    public final int b() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            de6 de6Var = (de6) obj;
+            long j = de6Var.g;
+            if (j > 0 && currentTime - de6Var.d <= nk5.b(this.a, (int) j, 0)) {
+                i += (int) de6Var.g;
+            }
+        }
+        this.d = Math.max(this.d, i);
+        return i;
+    }
+
+    public final void c() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            de6 de6Var = (de6) obj;
+            if (de6Var.g > 0) {
+                currentTime = Math.min(currentTime, de6Var.d);
+            }
+        }
+        this.c = currentTime;
     }
 }

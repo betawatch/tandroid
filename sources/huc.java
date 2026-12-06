@@ -1,55 +1,138 @@
 // default package
 
-import android.graphics.Point;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.webrtc.RendererCommon;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class huc {
-    public float a;
-    public float b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class huc extends View {
+    public StaticLayout a;
+    public final RectF b;
+    public final Paint c;
+    public final Paint d;
+    public String e;
+    public final TextPaint f;
+    public int h;
+    public boolean n;
+    public final Drawable r;
+    public final unc s;
 
-    public static float a(RendererCommon.ScalingType scalingType) {
-        int i = guc.a[scalingType.ordinal()];
-        if (i == 1) {
-            return 1.0f;
-        }
-        if (i == 2) {
-            return 0.0f;
-        }
-        if (i == 3) {
-            return 0.5625f;
-        }
-        ab8.i();
-        return 0.0f;
+    public huc(Activity activity) {
+        super(activity);
+        this.b = new RectF();
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        TextPaint textPaint = new TextPaint(1);
+        this.f = textPaint;
+        this.h = 4;
+        this.n = false;
+        this.s = new unc(this, (byte) 15);
+        textPaint.setTextSize(ul.M(15.0f));
+        textPaint.setColor(-1);
+        paint.setColor(qo2.o(-1, yt7.F3));
+        paint2.setColor(qo2.o(-1, yt7.m1));
+        Drawable drawable = activity.getDrawable(R.drawable.calls_decline);
+        this.r = drawable;
+        drawable.setBounds(0, 0, ul.M(24.0f), ul.M(24.0f));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0050, code lost:
-    
-        if ((r11 > 1.0f) == (r12 > 1.0f)) goto L31;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Point b(boolean z, int i, int i2, int i3, int i4) {
-        int defaultSize = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i);
-        int defaultSize2 = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i2);
-        if (i3 == 0 || i4 == 0 || defaultSize == 0 || defaultSize2 == 0) {
-            return new Point(defaultSize, defaultSize2);
+    public final void a() {
+        unc uncVar = this.s;
+        removeCallbacks(uncVar);
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null) {
+            return;
         }
-        float f = i3 / i4;
-        float f2 = defaultSize / defaultSize2;
-        Point displaySize = RendererCommon.getDisplaySize(((f > 1.0f ? 1 : (f == 1.0f ? 0 : -1)) > 0) == ((f2 > 1.0f ? 1 : (f2 == 1.0f ? 0 : -1)) > 0) ? this.a : this.b, f, defaultSize, defaultSize2);
-        if (!z) {
-            if (View.MeasureSpec.getMode(i) == 1073741824) {
-                displaySize.x = defaultSize;
+        String h0 = ul.h0((int) (sharedInstance.getCallDuration() / 1000), true, false);
+        String str = this.e;
+        if (str == null || !str.equals(h0)) {
+            this.e = h0;
+            if (this.a == null) {
+                requestLayout();
             }
-            if (View.MeasureSpec.getMode(i2) != 1073741824) {
-            }
-            displaySize.y = defaultSize2;
+            String str2 = this.e;
+            TextPaint textPaint = this.f;
+            this.a = new StaticLayout(str2, textPaint, (int) textPaint.measureText(str2), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
         }
-        return displaySize;
+        postDelayed(uncVar, 300L);
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        StaticLayout staticLayout = this.a;
+        int i = 0;
+        int M = staticLayout == null ? 0 : ul.M(21.0f) + staticLayout.getWidth();
+        canvas.save();
+        canvas.translate((getMeasuredWidth() - M) / 2.0f, 0.0f);
+        canvas.save();
+        if (this.n) {
+            canvas.translate(-ul.M(7.0f), -ul.M(3.0f));
+            this.r.draw(canvas);
+        } else {
+            canvas.translate(0.0f, (getMeasuredHeight() - ul.M(11.0f)) / 2.0f);
+            while (i < 4) {
+                int i2 = i + 1;
+                Paint paint = i2 > this.h ? this.d : this.c;
+                float f = i;
+                float O = ul.O(4.16f) * f;
+                float O2 = ul.O(2.75f) * (3 - i);
+                float O3 = ul.O(2.75f) + (ul.O(4.16f) * f);
+                float M2 = ul.M(11.0f);
+                RectF rectF = this.b;
+                rectF.set(O, O2, O3, M2);
+                canvas.drawRoundRect(rectF, ul.O(0.7f), ul.O(0.7f), paint);
+                i = i2;
+            }
+        }
+        canvas.restore();
+        if (staticLayout != null) {
+            canvas.translate(ul.M(21.0f), 0.0f);
+            staticLayout.draw(canvas);
+        }
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        StaticLayout staticLayout = this.a;
+        if (staticLayout != null) {
+            setMeasuredDimension(View.MeasureSpec.getSize(i), staticLayout.getHeight());
+        } else {
+            setMeasuredDimension(View.MeasureSpec.getSize(i), ul.M(15.0f));
+        }
+    }
+
+    public void setSignalBarCount(int i) {
+        this.h = i;
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public void setVisibility(int i) {
+        if (getVisibility() != i) {
+            if (i == 0) {
+                this.e = "00:00";
+                String str = this.e;
+                TextPaint textPaint = this.f;
+                this.a = new StaticLayout(str, textPaint, (int) textPaint.measureText(str), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                a();
+            } else {
+                this.e = null;
+                this.a = null;
+            }
+        }
+        super.setVisibility(i);
     }
 }

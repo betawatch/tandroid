@@ -1,132 +1,64 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import java.util.HashMap;
+import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class adb extends fdb {
-    public final String C;
-    public final String D;
-    public final TL_stories.MediaArea E;
-    public final ArrayList F;
-    public boolean G;
-    public String H;
-    public int I;
-    public int J;
+public final /* synthetic */ class adb implements mkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vdb b;
 
-    public adb(int i, String str, String str2) {
-        super(i, 0L, 3, -1, null);
-        this.F = new ArrayList();
-        this.H = "";
-        this.C = str2;
-        this.D = str;
-        this.E = null;
+    public /* synthetic */ adb(vdb vdbVar, byte b) {
+        this.a = b;
+        this.b = vdbVar;
     }
 
-    @Override // fdb
-    public final e97 f(int i) {
-        if (i < 0) {
-            return null;
+    @Override // mkc
+    public final void a(Object obj) {
+        byte b = this.a;
+        vdb vdbVar = this.b;
+        switch (b) {
+            case 0:
+                odb odbVar = (odb) obj;
+                HashMap hashMap = vdbVar.H;
+                byte b2 = odbVar.e;
+                int i = odbVar.f;
+                long j = odbVar.d;
+                if (b2 == 0 && i > 0) {
+                    HashMap hashMap2 = (HashMap) hashMap.get(Long.valueOf(j));
+                    if (hashMap2 != null) {
+                        hashMap2.remove(Integer.valueOf(i));
+                        if (hashMap2.isEmpty()) {
+                            hashMap.remove(Long.valueOf(j));
+                            break;
+                        }
+                    }
+                } else {
+                    HashMap hashMap3 = vdbVar.G[b2];
+                    if (hashMap3 != null) {
+                        hashMap3.remove(Long.valueOf(j));
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                vdbVar.f = (LongSparseIntArray) obj;
+                break;
+            default:
+                TL_stories.TL_stories_allStories tL_stories_allStories = (TL_stories.TL_stories_allStories) obj;
+                vdbVar.n = false;
+                if (tL_stories_allStories == null) {
+                    vdbVar.p();
+                    vdbVar.V();
+                    break;
+                } else {
+                    vdbVar.a0(tL_stories_allStories, false, true, false);
+                    vdbVar.S(false);
+                    vdbVar.S(true);
+                    break;
+                }
         }
-        ArrayList arrayList = this.i;
-        if (i < arrayList.size()) {
-            return (e97) arrayList.get(i);
-        }
-        return null;
-    }
-
-    @Override // fdb
-    public final int g() {
-        return this.J;
-    }
-
-    @Override // fdb
-    public final ArrayList h() {
-        return this.F;
-    }
-
-    @Override // fdb
-    public final int i() {
-        return this.i.size();
-    }
-
-    @Override // fdb
-    public final boolean k() {
-        return this.G;
-    }
-
-    @Override // fdb
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // fdb
-    public final boolean q(int i, List list, boolean z) {
-        if (this.G || this.H == null) {
-            return false;
-        }
-        TL_stories.TL_stories_searchPosts tL_stories_searchPosts = new TL_stories.TL_stories_searchPosts();
-        tL_stories_searchPosts.offset = this.H;
-        tL_stories_searchPosts.limit = i;
-        String str = this.C;
-        if (str != null) {
-            tL_stories_searchPosts.flags |= 1;
-            tL_stories_searchPosts.hashtag = str;
-        }
-        TL_stories.MediaArea mediaArea = this.E;
-        if (mediaArea != null) {
-            tL_stories_searchPosts.flags |= 2;
-            tL_stories_searchPosts.area = mediaArea;
-        }
-        this.G = true;
-        String str2 = this.D;
-        boolean isEmpty = TextUtils.isEmpty(str2);
-        TLObject tLObject = null;
-        int i2 = this.c;
-        if (!isEmpty) {
-            TLObject c2 = kh7.s1(i2).c2(str2);
-            if (c2 == null) {
-                kh7.s1(i2).a2().a(str2, null, new o42(this, z, i, list));
-                return true;
-            }
-            tLObject = c2;
-        }
-        if (tLObject != null) {
-            tL_stories_searchPosts.flags |= 4;
-            tL_stories_searchPosts.peer = kh7.k1(tLObject);
-        }
-        this.I = ConnectionsManager.getInstance(i2).sendRequest(tL_stories_searchPosts, new lt9(this, (byte) 12));
-        return true;
-    }
-
-    @Override // fdb
-    public final boolean r(int i) {
-        return false;
-    }
-
-    public adb(int i, TL_stories.MediaArea mediaArea) {
-        super(i, 0L, 3, -1, null);
-        this.F = new ArrayList();
-        this.H = "";
-        this.C = null;
-        this.D = null;
-        this.E = mediaArea;
-    }
-
-    @Override // fdb
-    public final void j() {
-    }
-
-    @Override // fdb
-    public final void s() {
-    }
-
-    @Override // fdb
-    public final void x() {
     }
 }

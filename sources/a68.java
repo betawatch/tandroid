@@ -1,123 +1,70 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.MotionEvent;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a68 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k78 b;
+public final class a68 extends xfc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ a68(k78 k78Var, byte b) {
-        this.a = b;
-        this.b = k78Var;
+    static {
+        xfc.h(new a68());
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        k78 k78Var = this.b;
-        switch (b) {
-            case 0:
-                if (i != 5) {
-                    if (i != 6) {
-                        break;
-                    } else {
-                        k78Var.M.callOnClick();
-                        break;
-                    }
-                } else {
-                    k78Var.Z[2].requestFocus();
-                    break;
-                }
-            case 1:
-                if (i != 5) {
-                    break;
-                } else {
-                    int intValue = ((Integer) textView.getTag()).intValue() + 1;
-                    EditTextBoldCursor[] editTextBoldCursorArr = k78Var.Z;
-                    if (intValue < editTextBoldCursorArr.length) {
-                        boolean isFocusable = editTextBoldCursorArr[intValue].isFocusable();
-                        EditTextBoldCursor[] editTextBoldCursorArr2 = k78Var.Z;
-                        if (!isFocusable) {
-                            editTextBoldCursorArr2[intValue].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                            textView.clearFocus();
-                            pl.v1(textView);
-                            break;
-                        } else {
-                            editTextBoldCursorArr2[intValue].requestFocus();
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 2:
-                if (i != 5) {
-                    break;
-                } else {
-                    int intValue2 = ((Integer) textView.getTag()).intValue() + 1;
-                    EditTextBoldCursor[] editTextBoldCursorArr3 = k78Var.b0;
-                    if (intValue2 < editTextBoldCursorArr3.length) {
-                        boolean isFocusable2 = editTextBoldCursorArr3[intValue2].isFocusable();
-                        EditTextBoldCursor[] editTextBoldCursorArr4 = k78Var.b0;
-                        if (!isFocusable2) {
-                            editTextBoldCursorArr4[intValue2].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                            textView.clearFocus();
-                            pl.v1(textView);
-                            break;
-                        } else {
-                            editTextBoldCursorArr4[intValue2].requestFocus();
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 3:
-                if (i != 6 && i != 5) {
-                    break;
-                } else {
-                    k78Var.M.callOnClick();
-                    break;
-                }
-            case 4:
-                if (i != 5) {
-                    break;
-                } else {
-                    int intValue3 = ((Integer) textView.getTag()).intValue() + 1;
-                    EditTextBoldCursor[] editTextBoldCursorArr5 = k78Var.Z;
-                    if (intValue3 < editTextBoldCursorArr5.length) {
-                        boolean isFocusable3 = editTextBoldCursorArr5[intValue3].isFocusable();
-                        EditTextBoldCursor[] editTextBoldCursorArr6 = k78Var.Z;
-                        if (!isFocusable3) {
-                            editTextBoldCursorArr6[intValue3].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                            textView.clearFocus();
-                            pl.v1(textView);
-                            break;
-                        } else {
-                            editTextBoldCursorArr6[intValue3].requestFocus();
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 5:
-                if (i != 5 && i != 6) {
-                    break;
-                } else {
-                    k78Var.M.callOnClick();
-                    break;
-                }
-            default:
-                if (i != 6 && i != 5) {
-                    break;
-                } else {
-                    k78Var.M.callOnClick();
-                    break;
-                }
+    @Override // xfc
+    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
+        b68 b68Var = (b68) view;
+        TL_account.Passkey passkey = (TL_account.Passkey) yfcVar.H;
+        View.OnClickListener onClickListener = yfcVar.E;
+        nvb nvbVar = b68Var.d;
+        FrameLayout frameLayout = b68Var.e;
+        gf0 gf0Var = b68Var.f;
+        b68Var.w = passkey.id;
+        long j = passkey.software_emoji_id;
+        if (j != 0) {
+            gf0Var.setAnimatedEmojiDrawable(jm.m(b68Var.c, j, null, 3));
+            frameLayout.setBackground(null);
+            gf0Var.setColorFilter(null);
+            b68Var.a = false;
+            gf0Var.setScaleX(1.0f);
+            gf0Var.setScaleY(1.0f);
+        } else {
+            int M = ul.M(4.0f);
+            int i = svb.G6;
+            qwb.B(frameLayout, svb.b0(M, svb.r1(0.04f, svb.w0(i, nvbVar))), qwb.K(0.04f, i), nvbVar);
+            b68Var.a();
+            gf0Var.setImageResource(R.drawable.msg2_permissions);
+            gf0Var.setScaleX(0.666f);
+            gf0Var.setScaleY(0.666f);
+            gf0Var.setAnimatedEmojiDrawable(null);
         }
-        return true;
+        boolean isEmpty = TextUtils.isEmpty(passkey.name);
+        TextView textView = b68Var.h;
+        if (isEmpty) {
+            textView.setText(fg6.M0(2131747303, null));
+        } else {
+            textView.setText(passkey.name);
+        }
+        int i2 = passkey.last_usage_date;
+        TextView textView2 = b68Var.n;
+        if (i2 != 0) {
+            textView2.setText(fg6.a0(null, null, 2131747309, fg6.x(i2, false)));
+        } else {
+            textView2.setText(fg6.a0(null, null, 2131747322, fg6.x(passkey.date, false)));
+        }
+        b68Var.r.setOnClickListener(onClickListener);
+        b68Var.s = z;
+        b68Var.setWillNotDraw(!z);
+    }
+
+    @Override // xfc
+    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        return new b68(i, nvbVar, context);
     }
 }

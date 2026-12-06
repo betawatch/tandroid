@@ -1,46 +1,31 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kjc implements mkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pjc b;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public enum kjc implements Parcelable {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7("required"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF17("preferred"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF27("discouraged");
-
-    public static final Parcelable.Creator<kjc> CREATOR = new kmd((byte) 21);
-    public final String a;
-
-    kjc(String str) {
-        this.a = str;
+    public /* synthetic */ kjc(pjc pjcVar, byte b) {
+        this.a = b;
+        this.b = pjcVar;
     }
 
-    public static kjc a(String str) {
-        for (kjc kjcVar : values()) {
-            if (str.equals(kjcVar.a)) {
-                return kjcVar;
-            }
+    @Override // mkc
+    public final void a(Object obj) {
+        byte b = this.a;
+        pjc pjcVar = this.b;
+        switch (b) {
+            case 0:
+                ((Boolean) obj).getClass();
+                pjcVar.dismiss();
+                break;
+            default:
+                pjcVar.e2 = (String) obj;
+                jra jraVar = pjcVar.l2;
+                ul.r(jraVar);
+                ul.f3(jraVar, 350L);
+                break;
         }
-        throw new fpd(wx6.o("User verification requirement ", str, " not supported"));
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
     }
 }

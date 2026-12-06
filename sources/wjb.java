@@ -1,94 +1,43 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stories;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class wjb extends vjb {
-    public final ihb a;
-    public final TL_stories.TL_mediaAreaSuggestedReaction b;
-    public final ha9 c;
-    public final /* synthetic */ zjb d;
+public final class wjb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mjb b;
 
-    public wjb(zjb zjbVar, TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction) {
-        this.d = zjbVar;
-        ihb ihbVar = new ihb(null);
-        this.a = ihbVar;
-        ha9 ha9Var = new ha9(null);
-        this.c = ha9Var;
-        this.b = tL_mediaAreaSuggestedReaction;
-        if (tL_mediaAreaSuggestedReaction.flipped) {
-            ihbVar.b(true, false);
-        }
-        if (tL_mediaAreaSuggestedReaction.dark) {
-            ihbVar.a();
-        }
-        ha9Var.i = true;
-        ha9Var.e(nb9.d(tL_mediaAreaSuggestedReaction.reaction));
+    public /* synthetic */ wjb(mjb mjbVar, byte b) {
+        this.a = b;
+        this.b = mjbVar;
     }
 
-    @Override // vjb
-    public final void a(Canvas canvas, float f) {
-        ha9 ha9Var = this.c;
-        em emVar = ha9Var.b;
-        ImageReceiver imageReceiver = emVar != null ? emVar.k : ha9Var.a;
-        if (imageReceiver != null && imageReceiver.D() && imageReceiver.C()) {
-            u89 y = imageReceiver.y();
-            if (y == null || !y.u()) {
-                zjb zjbVar = this.d;
-                double d = zjbVar.b;
-                double d2 = zjbVar.d;
-                TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction = this.b;
-                TL_stories.MediaAreaCoordinates mediaAreaCoordinates = tL_mediaAreaSuggestedReaction.coordinates;
-                float f2 = (float) (((mediaAreaCoordinates.x * d2) / 100.0d) + d);
-                double d3 = zjbVar.c;
-                double d4 = zjbVar.e;
-                float f3 = (float) (((mediaAreaCoordinates.y * d4) / 100.0d) + d3);
-                float f4 = ((float) ((d2 * mediaAreaCoordinates.w) / 100.0d)) / 2.0f;
-                float f5 = ((float) ((d4 * mediaAreaCoordinates.h) / 100.0d)) / 2.0f;
-                ihb ihbVar = this.a;
-                ihbVar.setBounds((int) (f2 - f4), (int) (f3 - f5), (int) (f4 + f2), (int) (f5 + f3));
-                ihbVar.e = (int) (255.0f * f);
-                canvas.save();
-                double d5 = tL_mediaAreaSuggestedReaction.coordinates.rotation;
-                if (d5 != 0.0d) {
-                    canvas.rotate((float) d5, f2, f3);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        mjb mjbVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                dkb dkbVar = mjbVar.b;
+                tl9 tl9Var = dkbVar.u1;
+                if (tl9Var != null) {
+                    tl9Var.b();
+                    dkbVar.w.removeView(dkbVar.u1);
                 }
-                Rect rect = pl.Q;
-                float height = (ihbVar.getBounds().height() * 0.61f) / 2.0f;
-                rect.set((int) (ihbVar.getBounds().centerX() - height), (int) (ihbVar.getBounds().centerY() - height), (int) (ihbVar.getBounds().centerX() + height), (int) (ihbVar.getBounds().centerY() + height));
-                ihbVar.c(1.0f);
-                ihbVar.draw(canvas);
-                ha9Var.c(rect);
-                ha9Var.h = f;
-                ha9Var.d(ihbVar.a == 1 ? -1 : -16777216);
-                ha9Var.a(canvas);
-                canvas.restore();
-            }
+                dkbVar.u1 = null;
+                dkbVar.U();
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                tl9 tl9Var2 = mjbVar.b.u1;
+                if (tl9Var2 != null) {
+                    tl9Var2.a(true);
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // vjb
-    public final void b(boolean z) {
-        this.c.b(z);
-    }
-
-    @Override // vjb
-    public final void c(View view) {
-        ha9 ha9Var = this.c;
-        if (ha9Var.f == view) {
-            return;
-        }
-        if (!ha9Var.g) {
-            ha9Var.f = view;
-            return;
-        }
-        ha9Var.b(false);
-        ha9Var.f = view;
-        ha9Var.b(true);
     }
 }

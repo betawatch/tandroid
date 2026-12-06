@@ -4,21 +4,21 @@ import android.app.Service;
 import android.content.Intent;
 import android.os.IBinder;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public class AuthenticatorService extends Service {
-    public static d60 a;
+    public static i60 a;
 
     @Override // android.app.Service
     public final IBinder onBind(Intent intent) {
         if (!intent.getAction().equals("android.accounts.AccountAuthenticator")) {
             return null;
         }
-        d60 d60Var = a;
-        if (d60Var == null) {
-            d60Var = new d60(this);
-            a = d60Var;
+        i60 i60Var = a;
+        if (i60Var == null) {
+            i60Var = new i60(this);
+            a = i60Var;
         }
-        return d60Var.getIBinder();
+        return i60Var.getIBinder();
     }
 }

@@ -1,45 +1,34 @@
 // default package
 
-import android.app.Dialog;
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class qh3 extends qve {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ is4 b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class qh3 extends ReplacementSpan {
+    public final int a;
 
-    public qh3(rh3 rh3Var, qh3 qh3Var) {
-        this.b = rh3Var;
+    public qh3(int i) {
+        this.a = i;
     }
 
-    @Override // qve
-    public final View b(int i) {
-        byte b = this.a;
-        is4 is4Var = this.b;
-        switch (b) {
-            case 0:
-                Dialog dialog = ((rh3) is4Var).w0;
-                if (dialog != null) {
-                    return dialog.findViewById(i);
-                }
-                return null;
-            default:
-                throw new IllegalStateException("Fragment " + is4Var + " does not have a view");
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt == null) {
+            fontMetricsInt = paint.getFontMetricsInt();
         }
-    }
-
-    @Override // qve
-    public final boolean c() {
-        switch (this.a) {
-            case 0:
-                return ((rh3) this.b).A0;
-            default:
-                return false;
+        if (fontMetricsInt != null) {
+            int i3 = 1 - (fontMetricsInt.descent - fontMetricsInt.ascent);
+            fontMetricsInt.descent = i3;
+            fontMetricsInt.bottom = i3;
+            fontMetricsInt.ascent = -1;
+            fontMetricsInt.top = -1;
         }
+        return this.a;
     }
 
-    public qh3(is4 is4Var) {
-        this.b = is4Var;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

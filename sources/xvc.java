@@ -2,30 +2,34 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.animation.ValueAnimator;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public final class xvc extends AnimatorListenerAdapter {
-    public final /* synthetic */ yvc a;
+    public final /* synthetic */ qd2 a;
+    public final /* synthetic */ l87 b;
+    public final /* synthetic */ yvc c;
 
-    public xvc(yvc yvcVar) {
-        this.a = yvcVar;
+    public xvc(yvc yvcVar, qd2 qd2Var, l87 l87Var) {
+        this.c = yvcVar;
+        this.a = qd2Var;
+        this.b = l87Var;
     }
 
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator, boolean z) {
-        yvc yvcVar = this.a;
-        yvcVar.e = yvcVar.c;
-        yvcVar.f = yvcVar.d;
-        SecureRandom secureRandom = Utilities.b;
-        yvcVar.c = pl.M(12.0f) + secureRandom.nextInt(pl.M(16.0f));
-        yvcVar.d = pl.M(12.0f) + secureRandom.nextInt(pl.M(16.0f));
-        ValueAnimator valueAnimator = yvcVar.b;
-        if (valueAnimator != null) {
-            valueAnimator.start();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        this.a.setEnterTransitionInProgress(false);
+        l87 l87Var = this.b;
+        ArrayList arrayList = l87Var.a;
+        yvc yvcVar = this.c;
+        arrayList.remove(yvcVar);
+        l87Var.a();
+        l87Var.c.invalidate();
+        ChatActivityEnterView.RecordCircle recordCircle = yvcVar.g;
+        if (recordCircle != null) {
+            recordCircle.O = false;
         }
     }
 }

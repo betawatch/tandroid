@@ -1,64 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class mja extends View {
-    public int a;
-    public final int b;
-    public boolean c;
-    public boolean d;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class mja implements mkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cv0 b;
+    public final /* synthetic */ TLRPC.Document c;
 
-    public mja(Context context, io9 io9Var) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.a = 12;
-        int i = this.b;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
-        }
+    public /* synthetic */ mja(cv0 cv0Var, TLRPC.Document document, byte b) {
+        this.a = b;
+        this.b = cv0Var;
+        this.c = document;
     }
 
-    private int getBackgroundResId() {
-        boolean z = this.c;
-        boolean z2 = this.d;
-        return z ? z2 ? R.drawable.greydivider : R.drawable.greydivider_bottom : z2 ? R.drawable.greydivider_top : R.drawable.transparent;
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(this.a), TLObject.FLAG_30));
-    }
-
-    public void setSize(int i) {
-        this.a = i;
-    }
-
-    public mja(Context context, Object obj) {
-        this(context, (io9) null);
-    }
-
-    public mja(Context context) {
-        this(context, (io9) null);
-    }
-
-    public mja(Context context, int i, int i2) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.b = i;
-        this.a = 12;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
+    @Override // mkc
+    public final void a(Object obj) {
+        byte b = this.a;
+        TLRPC.Document document = this.c;
+        cv0 cv0Var = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                cv0Var.a(str, document);
+                break;
+            default:
+                cv0Var.a(str, document);
+                break;
         }
     }
 }

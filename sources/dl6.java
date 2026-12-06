@@ -1,30 +1,32 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class dl6 extends ql2 {
-    public final /* synthetic */ byte h;
-    public final /* synthetic */ gl6 n;
+public final /* synthetic */ class dl6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ll6 b;
+    public final /* synthetic */ int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ dl6(gl6 gl6Var, Context context, byte b) {
-        super(context);
-        this.h = b;
-        this.n = gl6Var;
+    public /* synthetic */ dl6(ll6 ll6Var, int i, byte b) {
+        this.a = b;
+        this.b = ll6Var;
+        this.c = i;
     }
 
-    @Override // ql2
-    public final void a() {
-        byte b = this.h;
-        gl6 gl6Var = this.n;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        ll6 ll6Var = this.b;
         switch (b) {
             case 0:
-                gl6Var.h(null);
+                ul.e3(new dl6(ll6Var, i, (byte) 1));
+                break;
+            case 1:
+                ll6Var.z(i);
                 break;
             default:
-                gl6Var.h(null);
+                ll6Var.f.f[i].E(1.0f);
                 break;
         }
     }

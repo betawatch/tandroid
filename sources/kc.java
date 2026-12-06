@@ -1,10 +1,30 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public abstract class kc {
-    public static final PorterDuffXfermode a = new PorterDuffXfermode(PorterDuff.Mode.SRC);
+public final class kc extends gc {
+    public final vja n;
+    public int r;
+
+    public kc(String str) {
+        super(str);
+        this.n = new vja(Shader.TileMode.CLAMP);
+        this.r = -1;
+    }
+
+    @Override // c4d
+    public final void B(Canvas canvas, q3d q3dVar) {
+        d(q3dVar);
+        c("shaderGradient", this.n, q3dVar.h, q3dVar.c, b(q3dVar));
+        int alpha = Color.alpha(q3dVar.l);
+        if (alpha != this.r) {
+            this.r = alpha;
+            this.b.setFloatUniform("strength", alpha / 255.0f);
+        }
+        a(canvas, q3dVar);
+    }
 }

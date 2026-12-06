@@ -1,39 +1,64 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ra0 extends g94 {
-    public final byte[] a;
-    public final byte[] b;
+public final class ra0 extends c43 {
+    public final Context a;
+    public final jl2 b;
+    public final jl2 c;
+    public final String d;
 
-    public ra0(byte[] bArr, byte[] bArr2) {
-        this.a = bArr;
-        this.b = bArr2;
+    public ra0(Context context, jl2 jl2Var, jl2 jl2Var2, String str) {
+        if (context == null) {
+            i8d.i("Null applicationContext");
+            throw null;
+        }
+        this.a = context;
+        if (jl2Var == null) {
+            i8d.i("Null wallClock");
+            throw null;
+        }
+        this.b = jl2Var;
+        if (jl2Var2 == null) {
+            i8d.i("Null monotonicClock");
+            throw null;
+        }
+        this.c = jl2Var2;
+        if (str != null) {
+            this.d = str;
+        } else {
+            i8d.i("Null backendName");
+            throw null;
+        }
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof g94) {
-            g94 g94Var = (g94) obj;
-            boolean z = g94Var instanceof ra0;
-            if (Arrays.equals(this.a, ((ra0) g94Var).a)) {
-                if (Arrays.equals(this.b, ((ra0) g94Var).b)) {
-                    return true;
-                }
+        if (obj instanceof c43) {
+            ra0 ra0Var = (ra0) ((c43) obj);
+            if (this.a.equals(ra0Var.a) && this.b.equals(ra0Var.b) && this.c.equals(ra0Var.c) && this.d.equals(ra0Var.d)) {
+                return true;
             }
         }
         return false;
     }
 
     public final int hashCode() {
-        return ((Arrays.hashCode(this.a) ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode();
     }
 
     public final String toString() {
-        return "ExperimentIds{clearBlob=" + Arrays.toString(this.a) + ", encryptedBlob=" + Arrays.toString(this.b) + "}";
+        StringBuilder sb = new StringBuilder("CreationContext{applicationContext=");
+        sb.append(this.a);
+        sb.append(", wallClock=");
+        sb.append(this.b);
+        sb.append(", monotonicClock=");
+        sb.append(this.c);
+        sb.append(", backendName=");
+        return f10.k(sb, this.d, "}");
     }
 }

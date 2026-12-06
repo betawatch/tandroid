@@ -1,55 +1,62 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.messenger.voip.GroupCallMessagesController;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public abstract class ae5 extends yd9 implements GroupCallMessagesController.CallMessageListener {
-    public List c;
-    public boolean d;
-    public int e;
-    public TLRPC.InputGroupCall f;
+public abstract class ae5 extends FrameLayout {
+    public int a;
+    public bg5 b;
+    public te5 c;
+    public re2 d;
+    public boolean e;
+    public final boolean f;
 
-    @Override // yd9
-    public final int b() {
-        List list = this.c;
-        if (list != null) {
-            return list.size();
-        }
-        return 0;
+    public ae5(Context context, boolean z) {
+        super(context);
+        this.f = z;
     }
 
-    @Override // org.telegram.messenger.voip.GroupCallMessagesController.CallMessageListener
-    public final void onNewGroupCallMessage(long j, GroupCallMessage groupCallMessage) {
-        if (this.c == null) {
-            this.c = new ArrayList();
-        }
-        this.c.add(0, groupCallMessage);
-        i(0);
+    public float getItemHeight() {
+        return this.b != null ? r0.F() : getMeasuredHeight();
     }
 
-    @Override // org.telegram.messenger.voip.GroupCallMessagesController.CallMessageListener
-    public final void onPopGroupCallMessage() {
-        List list = this.c;
-        if (list == null || list.isEmpty()) {
-            return;
-        }
-        int size = this.c.size() - 1;
-        this.c.remove(size);
-        s(size);
+    public re2 getParticipant() {
+        return this.d;
     }
 
-    @Override // yd9
-    public final void t(ue9 ue9Var, int i) {
-        yd5 yd5Var = (yd5) ue9Var;
-        List list = this.c;
-        if (list == null || list.size() <= i) {
-            return;
+    public te5 getRenderer() {
+        return this.c;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = true;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e = false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.f) {
+            ((View) getParent()).getMeasuredWidth();
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.F(), TLObject.FLAG_30));
+        } else {
+            float f = td5.q5 ? 3.0f : 2.0f;
+            float M = (ul.q.x - (ul.M(14.0f) << 1)) + (td5.q5 ? -ul.M(90.0f) : 0);
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) ((td5.r5 ? M / 2.0f : M / f) + ul.M(4.0f)), TLObject.FLAG_30));
         }
-        ((zd5) yd5Var.a).set((GroupCallMessage) this.c.get(i));
+    }
+
+    public void setRenderer(te5 te5Var) {
+        this.c = te5Var;
     }
 }

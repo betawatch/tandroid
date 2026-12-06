@@ -1,116 +1,104 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class yr0 extends v95 {
-    public final /* synthetic */ byte Q;
-    public final /* synthetic */ KeyEvent.Callback R;
+public final /* synthetic */ class yr0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b32 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yr0(zbb zbbVar) {
-        super(5);
-        this.Q = (byte) 4;
-        this.R = zbbVar;
+    public /* synthetic */ yr0(b32 b32Var, byte b) {
+        this.a = b;
+        this.b = b32Var;
     }
 
-    @Override // g96
-    public final boolean X0() {
-        switch (this.Q) {
-            case 4:
-                return ((zbb) this.R).M1 != null && ag6.a0;
-            default:
-                return super.X0();
-        }
-    }
-
-    @Override // v95, g96, fe9
-    public final void a0(dj2 dj2Var, re9 re9Var) {
-        switch (this.Q) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        p22 p22Var;
+        u72 u72Var;
+        byte b = this.a;
+        boolean z = false;
+        b32 b32Var = this.b;
+        switch (b) {
+            case 0:
+                b32Var.hide();
+                break;
+            case 1:
+                tw3 tw3Var = b32Var.h1 ? b32Var.Y1 : b32Var.N1;
+                b32Var.Z0(tw3Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(tw3Var.getText().toString().trim()));
+                break;
+            case 2:
+                b32Var.s1(false);
+                break;
             case 3:
-                super.a0(dj2Var, re9Var);
-                cx4 cx4Var = (cx4) this.R;
-                if (cx4Var.V) {
-                    cx4Var.V = false;
-                    cx4Var.a();
+                b32Var.s1(true);
+                break;
+            case 4:
+                b32Var.s3 = false;
+                b32Var.i1();
+                break;
+            case 5:
+                b32Var.y = null;
+                b32Var.E = (byte) 0;
+                b32Var.d();
+                break;
+            case 6:
+                b32 b32Var2 = this.b;
+                vy1 vy1Var = b32Var2.m1;
+                long i = vy1Var != null ? vy1Var.i() : 0L;
+                d22 d22Var = b32Var2.R1;
+                b32Var2.W1 = i;
+                d22Var.setEffect(i);
+                p22 p22Var2 = b32Var2.H1;
+                if (p22Var2 == b32Var2.p1 || p22Var2 == b32Var2.w1) {
+                    z = b32Var2.R0(false, 0, 0, i, b32Var2.w0());
+                } else if (!p22Var2.W(false, 0, 0, i, b32Var2.w0())) {
+                    b32Var2.dismiss();
+                }
+                vy1 vy1Var2 = b32Var2.m1;
+                if (vy1Var2 != null) {
+                    vy1Var2.f(!z);
+                    b32Var2.m1 = null;
                     break;
                 }
                 break;
-            default:
-                super.a0(dj2Var, re9Var);
-                break;
-        }
-    }
-
-    @Override // g96, fe9
-    public final boolean e() {
-        switch (this.Q) {
-            case 2:
-                return !((ChatAttachAlertPhotoLayout) this.R).b1 && super.e();
-            default:
-                return super.e();
-        }
-    }
-
-    @Override // v95, g96, fe9
-    public final int n0(int i, dj2 dj2Var, re9 re9Var) {
-        switch (this.Q) {
-            case 0:
-                if (((es0) this.R).b) {
-                    i = 0;
+            case 7:
+                b32Var.z2 = null;
+                p22 p22Var3 = b32Var.H1;
+                if (p22Var3 != b32Var.p1 && (p22Var = b32Var.I1) != (u72Var = b32Var.w1) && p22Var3 != p22Var && p22Var3 != u72Var) {
+                    b32Var.d.removeView(p22Var3);
                 }
-                return super.n0(i, dj2Var, re9Var);
-            default:
-                return super.n0(i, dj2Var, re9Var);
-        }
-    }
-
-    @Override // fe9
-    public final void u0(RecyclerView recyclerView, re9 re9Var, int i) {
-        switch (this.Q) {
-            case 1:
-                s32 s32Var = new s32(this, recyclerView.getContext());
-                s32Var.a = i;
-                v0(s32Var);
+                b32Var.H1.setVisibility(8);
+                b32Var.H1.B();
+                b32Var.I1.U();
+                p22 p22Var4 = b32Var.I1;
+                b32Var.H1 = p22Var4;
+                b32Var.I1 = null;
+                int[] iArr = b32Var.f3.b;
+                iArr[0] = iArr[1];
+                if (b32Var.A3 == null && b32Var.z3 != b32.j1(p22Var4)) {
+                    b32Var.B(b32Var.H1);
+                }
+                b32Var.M0();
+                b32Var.p1(b32Var.H1);
+                b32Var.T0(b32Var.h1, false);
+                b32Var.E(true);
+                b32Var.V();
+                b32Var.Y3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                b32Var.q1(b32Var.H1, 0);
                 break;
-            case 2:
-                z62 z62Var = new z62(this, recyclerView.getContext());
-                z62Var.a = i;
-                v0(z62Var);
-                break;
             default:
-                super.u0(recyclerView, re9Var, i);
+                b32Var.W(true);
+                e eVar = b32Var.k1;
+                if (eVar != null) {
+                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
+                    break;
+                }
                 break;
         }
-    }
-
-    @Override // v95, g96, fe9
-    public final boolean x0() {
-        switch (this.Q) {
-            case 0:
-            case 1:
-            case 2:
-                return false;
-            default:
-                return super.x0();
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yr0(FrameLayout frameLayout, byte b) {
-        super(3);
-        this.Q = b;
-        this.R = frameLayout;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yr0(k22 k22Var, int i, byte b) {
-        super(i);
-        this.Q = b;
-        this.R = k22Var;
     }
 }

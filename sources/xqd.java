@@ -1,33 +1,46 @@
 // default package
 
-import java.util.AbstractMap;
+import java.io.ByteArrayOutputStream;
+import java.util.zip.CRC32;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class xqd extends bnd {
-    public final /* synthetic */ crd h;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public abstract class xqd {
+    public static final byte[] a = {-119, 80, 78, 71, 13, 10, 26, 10};
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xqd(crd crdVar) {
-        super((byte) 0);
-        this.h = crdVar;
+    public static long a(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
     }
 
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        crd crdVar = this.h;
-        xff.a(i, crdVar.r ? 1 : 0);
-        Object[] objArr = crdVar.n;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    public static void b(long j, byte[] bArr, int i) {
+        bArr[i] = (byte) (j >>> 24);
+        bArr[i + 1] = (byte) (j >>> 16);
+        bArr[i + 2] = (byte) (j >>> 8);
+        bArr[i + 3] = (byte) j;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    public static boolean c(int i, String str, byte[] bArr) {
+        for (int i2 = 0; i2 < 4; i2++) {
+            if (bArr[i + i2] != str.charAt(i2)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void d(ByteArrayOutputStream byteArrayOutputStream, String str, byte[] bArr, CRC32 crc32) {
+        byte[] bArr2 = new byte[8];
+        b(bArr.length, bArr2, 0);
+        for (int i = 0; i < 4; i++) {
+            bArr2[i + 4] = (byte) str.charAt(i);
+        }
+        byteArrayOutputStream.write(bArr2, 0, 8);
+        byteArrayOutputStream.write(bArr, 0, bArr.length);
+        crc32.reset();
+        crc32.update(bArr2, 4, 4);
+        crc32.update(bArr, 0, bArr.length);
+        byte[] bArr3 = new byte[4];
+        b(crc32.getValue(), bArr3, 0);
+        byteArrayOutputStream.write(bArr3, 0, 4);
     }
 }

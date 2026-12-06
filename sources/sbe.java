@@ -1,67 +1,31 @@
 // default package
 
-import android.os.Bundle;
 import android.os.IBinder;
 import android.os.IInterface;
-import android.os.RemoteException;
-import android.util.Log;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class sbe extends lhd {
-    public final IBinder g;
-    public final /* synthetic */ gh0 h;
+public final class sbe implements IInterface {
+    public final IBinder a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sbe(gh0 gh0Var, int i, IBinder iBinder, Bundle bundle) {
-        super(gh0Var, i, bundle);
-        this.h = gh0Var;
-        this.g = iBinder;
+    public sbe(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    @Override // lhd
-    public final boolean a() {
-        IBinder iBinder = this.g;
+    public final void a(Parcel parcel, int i) {
+        Parcel obtain = Parcel.obtain();
         try {
-            n4f.h(iBinder);
-            String interfaceDescriptor = iBinder.getInterfaceDescriptor();
-            gh0 gh0Var = this.h;
-            String l = gh0Var.l();
-            e59 e59Var = gh0Var.t;
-            if (!l.equals(interfaceDescriptor)) {
-                String l2 = gh0Var.l();
-                StringBuilder sb = new StringBuilder(l2.length() + 34 + String.valueOf(interfaceDescriptor).length());
-                sb.append("service descriptor mismatch: ");
-                sb.append(l2);
-                sb.append(" vs. ");
-                sb.append(interfaceDescriptor);
-                Log.w("GmsClient", sb.toString());
-                return false;
-            }
-            IInterface b = gh0Var.b(iBinder);
-            if (b == null || !(gh0Var.y(2, 4, b) || gh0Var.y(3, 4, b))) {
-                return false;
-            }
-            gh0Var.z = null;
-            Bundle g = gh0Var.g();
-            if (e59Var == null) {
-                return true;
-            }
-            ((d45) e59Var.b).onConnected(g);
-            return true;
-        } catch (RemoteException unused) {
-            Log.w("GmsClient", "service probably died");
-            return false;
+            this.a.transact(i, parcel, obtain, 0);
+            obtain.readException();
+        } finally {
+            parcel.recycle();
+            obtain.recycle();
         }
     }
 
-    @Override // lhd
-    public final void b(su2 su2Var) {
-        gh0 gh0Var = this.h;
-        ct8 ct8Var = gh0Var.u;
-        if (ct8Var != null) {
-            ((e45) ct8Var.b).onConnectionFailed(su2Var);
-        }
-        gh0Var.s(su2Var);
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

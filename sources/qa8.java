@@ -1,113 +1,169 @@
 // default package
 
-import java.util.List;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.RtcCertificatePem;
-import org.webrtc.SessionDescription;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class qa8 implements NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PeerConnection b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class qa8 extends Drawable {
+    public static final /* synthetic */ int j = 0;
+    public float a = ul.O(10.6665f);
+    public final boolean b;
+    public Paint c;
+    public final Paint d;
+    public final Paint e;
+    public final Paint f;
+    private final Path g;
+    private final Path h;
+    public final hm i;
 
-    public /* synthetic */ qa8(PeerConnection peerConnection, byte b) {
-        this.a = b;
-        this.b = peerConnection;
+    public qa8(int i, int i2, int i3, long j2) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        Paint paint3 = new Paint(1);
+        this.f = paint3;
+        this.g = new Path();
+        this.h = new Path();
+        this.b = i3 != i;
+        paint.setColor(i);
+        paint2.setColor(i2);
+        paint3.setColor(i3);
+        d();
+        hm hmVar = new hm(ul.M(14.0f), null);
+        this.i = hmVar;
+        hmVar.j(j2, false);
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
-    public final Object call() {
-        PeerConnection.PeerConnectionState lambda$connectionState$43;
-        PeerConnection.IceConnectionState lambda$iceConnectionState$42;
-        SessionDescription lambda$getRemoteDescription$1;
-        Long lambda$getNativePeerConnection$49;
-        List lambda$getSenders$21;
-        PeerConnection.SignalingState lambda$signalingState$41;
-        List lambda$getTransceivers$23;
-        PeerConnection.IceGatheringState lambda$iceGatheringState$44;
-        List lambda$getReceivers$22;
-        SessionDescription lambda$getLocalDescription$0;
-        RtcCertificatePem lambda$getCertificate$2;
-        byte b = this.a;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                lambda$connectionState$43 = peerConnection.lambda$connectionState$43();
-                return lambda$connectionState$43;
-            case 1:
-            case 2:
-            case 6:
-            case 7:
-            default:
-                lambda$getCertificate$2 = peerConnection.lambda$getCertificate$2();
-                return lambda$getCertificate$2;
-            case 3:
-                lambda$iceConnectionState$42 = peerConnection.lambda$iceConnectionState$42();
-                return lambda$iceConnectionState$42;
-            case 4:
-                lambda$getRemoteDescription$1 = peerConnection.lambda$getRemoteDescription$1();
-                return lambda$getRemoteDescription$1;
-            case 5:
-                lambda$getNativePeerConnection$49 = peerConnection.lambda$getNativePeerConnection$49();
-                return lambda$getNativePeerConnection$49;
-            case 8:
-                lambda$getSenders$21 = peerConnection.lambda$getSenders$21();
-                return lambda$getSenders$21;
-            case 9:
-                lambda$signalingState$41 = peerConnection.lambda$signalingState$41();
-                return lambda$signalingState$41;
-            case 10:
-                lambda$getTransceivers$23 = peerConnection.lambda$getTransceivers$23();
-                return lambda$getTransceivers$23;
-            case 11:
-                lambda$iceGatheringState$44 = peerConnection.lambda$iceGatheringState$44();
-                return lambda$iceGatheringState$44;
-            case 12:
-                lambda$getReceivers$22 = peerConnection.lambda$getReceivers$22();
-                return lambda$getReceivers$22;
-            case 13:
-                lambda$getLocalDescription$0 = peerConnection.lambda$getLocalDescription$0();
-                return lambda$getLocalDescription$0;
+    public static qa8 a(int i, int i2) {
+        if (i2 < 7) {
+            int[] iArr = svb.r8;
+            return new qa8(svb.x0(null, iArr[i2], false), svb.x0(null, iArr[i2], false), svb.x0(null, iArr[i2], false));
+        }
+        hh7 hh7Var = qh7.s1(i).H3;
+        return b(hh7Var != null ? hh7Var.d(i2) : null, false);
+    }
+
+    public static qa8 b(gh7 gh7Var, boolean z) {
+        if (gh7Var == null) {
+            return new qa8(0, 0, 0);
+        }
+        return new qa8(gh7Var.f(), (!z || gh7Var.o(svb.I.o())) ? gh7Var.g() : gh7Var.f(), z ? gh7Var.f() : gh7Var.i());
+    }
+
+    public static qa8 c(int i, int i2) {
+        hh7 hh7Var = qh7.s1(i).I3;
+        return b(hh7Var == null ? null : hh7Var.d(i2), true);
+    }
+
+    public final void d() {
+        this.h.rewind();
+        Path path = this.h;
+        float f = this.a;
+        path.addCircle(f, f, f, Path.Direction.CW);
+        this.g.rewind();
+        this.g.moveTo(this.a * 2.0f, 0.0f);
+        Path path2 = this.g;
+        float f2 = this.a;
+        path2.lineTo(f2 * 2.0f, f2 * 2.0f);
+        this.g.lineTo(0.0f, this.a * 2.0f);
+        this.g.close();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(getBounds().centerX() - this.a, getBounds().centerY() - this.a);
+        Paint paint = this.c;
+        if (paint != null) {
+            float f = this.a;
+            canvas.drawCircle(f, f, f, paint);
+        }
+        canvas.clipPath(this.h);
+        canvas.drawPaint(this.d);
+        canvas.drawPath(this.g, this.e);
+        if (this.b) {
+            RectF rectF = ul.P;
+            rectF.set(this.a - ul.M(3.66f), this.a - ul.M(3.66f), this.a + ul.M(3.66f), this.a + ul.M(3.66f));
+            float f2 = this.a;
+            canvas.rotate(45.0f, f2, f2);
+            canvas.drawRoundRect(rectF, ul.M(2.33f), ul.M(2.33f), this.f);
+        }
+        canvas.restore();
+        hm hmVar = this.i;
+        if (hmVar != null) {
+            int M = ul.M(14.0f) / 2;
+            hmVar.setBounds(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
+            hmVar.draw(canvas);
         }
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        byte b = this.a;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 1:
-                peerConnection.lambda$stopRtcEventLog$40();
-                break;
-            case 6:
-                peerConnection.lambda$close$45();
-                break;
-            default:
-                peerConnection.lambda$restartIce$9();
-                break;
+    public final void e(View view) {
+        hm hmVar = this.i;
+        if (view != null) {
+            if (hmVar != null) {
+                hmVar.l(view);
+            }
+            view.addOnAttachStateChangeListener(new jd(this, (byte) 13));
+        } else if (hmVar != null) {
+            hmVar.b();
+            hmVar.l(null);
         }
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        byte b = this.a;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 14:
-                peerConnection.lambda$dispose$46(j);
-                break;
-            default:
-                peerConnection.lambda$removeStream$18(j);
-                break;
+    public final void f(float f, int i) {
+        if (this.c == null) {
+            Paint paint = new Paint(1);
+            this.c = paint;
+            paint.setStyle(Paint.Style.STROKE);
         }
+        this.c.setStrokeWidth(f);
+        this.c.setColor(i);
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$removeTrack$26;
-        lambda$removeTrack$26 = this.b.lambda$removeTrack$26(j);
-        return lambda$removeTrack$26;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return (int) (this.a * 2.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return (int) (this.a * 2.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    public qa8(int i, int i2, int i3) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        Paint paint3 = new Paint(1);
+        this.f = paint3;
+        this.g = new Path();
+        this.h = new Path();
+        this.b = i3 != i;
+        paint.setColor(i);
+        paint2.setColor(i2);
+        paint3.setColor(i3);
+        this.i = null;
+        d();
     }
 }

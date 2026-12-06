@@ -1,37 +1,19 @@
 // default package
 
-import org.telegram.utils.twidget.z;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class y8d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z8d b;
+public final class y8d {
+    public final int a;
+    public final long b;
+    public final long c;
+    public long d;
+    public int f;
+    public int e = 30;
+    public final p5d g = new p5d(this, (byte) 6);
 
-    public /* synthetic */ y8d(z8d z8dVar, byte b) {
-        this.a = b;
-        this.b = z8dVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        z8d z8dVar = this.b;
-        switch (b) {
-            case 0:
-                z zVar = z8dVar.e;
-                if (zVar != null) {
-                    zVar.f(z8dVar.w);
-                    break;
-                }
-                break;
-            default:
-                z zVar2 = z8dVar.e;
-                if (zVar2 != null) {
-                    zVar2.f(z8dVar.w);
-                    break;
-                }
-                break;
-        }
+    public y8d(long j, int i, long j2) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
     }
 }

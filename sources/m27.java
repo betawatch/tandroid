@@ -1,60 +1,468 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class m27 implements x27 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y27 b;
-    public final /* synthetic */ int c;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Process;
+import android.os.RemoteException;
+import android.view.KeyEvent;
+import j$.util.Objects;
+import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-    public /* synthetic */ m27(y27 y27Var, int i, byte b) {
-        this.a = b;
-        this.b = y27Var;
-        this.c = i;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class m27 {
+    public static final lha B = new lha(1);
+    public static final dnb C = g8f.a(new o50((byte) 5));
+    public final Bundle A;
+    public final Object a = new Object();
+    public final Uri b;
+    public final k27 c;
+    public final j27 d;
+    public final esf e;
+    public final Context f;
+    public final g47 g;
+    public final e37 h;
+    public final String i;
+    public final pha j;
+    public final n17 k;
+    public final Handler l;
+    public final cl0 m;
+    public final g27 n;
+    public final Handler o;
+    public final boolean p;
+    public final boolean q;
+    public final ig9 r;
+    public en8 s;
+    public in8 t;
+    public zs6 u;
+    public boolean v;
+    public final short w;
+    public boolean x;
+    public final ig9 y;
+    public final ig9 z;
+
+    public m27(n17 n17Var, Context context, String str, xm8 xm8Var, ig9 ig9Var, ig9 ig9Var2, ig9 ig9Var3, esf esfVar, Bundle bundle, Bundle bundle2, cl0 cl0Var) {
+        vnd.e("MediaSessionImpl", "Init " + Integer.toHexString(System.identityHashCode(this)) + " [AndroidXMedia3/1.11.1] [" + dkc.a + "]");
+        this.k = n17Var;
+        this.f = context;
+        this.i = str;
+        this.y = ig9Var;
+        this.z = ig9Var2;
+        this.r = ig9Var3;
+        this.e = esfVar;
+        this.A = bundle2;
+        this.m = cl0Var;
+        this.p = true;
+        this.q = true;
+        g47 g47Var = new g47(this);
+        this.g = g47Var;
+        this.o = new Handler(Looper.getMainLooper());
+        Looper B0 = xm8Var.B0();
+        Handler handler = new Handler(B0);
+        this.l = handler;
+        this.s = en8.H;
+        this.c = new k27(this, B0);
+        this.d = new j27(this, B0);
+        Uri build = new Uri.Builder().scheme("androidx").authority("media3.session").appendPath(str).build();
+        this.b = build;
+        e37 e37Var = new e37(this, build, handler, bundle, ig9Var, ig9Var2, j17.f, j17.h, bundle2);
+        this.h = e37Var;
+        this.j = new pha(Process.myUid(), context.getPackageName(), g47Var, bundle, ((u17) e37Var.p.b).c.b);
+        in8 in8Var = new in8(xm8Var);
+        this.t = in8Var;
+        dkc.X(handler, new qq6((Object) this, (Object) in8Var, (byte) 14));
+        this.w = (short) 3000;
+        this.n = new g27(this, (byte) 1);
+        dkc.X(handler, new g27(this, (byte) 2));
     }
 
-    @Override // x27
-    public final void a(f17 f17Var) {
-        byte b = this.a;
-        int i = 0;
-        r0 = false;
-        boolean z = false;
-        i = 0;
-        i = 0;
-        int i2 = this.c;
-        y27 y27Var = this.b;
-        switch (b) {
-            case 0:
-                g27 g27Var = y27Var.j;
-                g27Var.t();
-                bn8 bn8Var = g27Var.t;
-                int i3 = u66.a;
-                if (i2 != -1 && i2 != 0) {
-                    if (i2 == 1) {
-                        i = 1;
-                    } else if (i2 == 2 || i2 == 3) {
-                        i = 2;
-                    } else {
-                        qnd.f("LegacyConversions", "Unrecognized PlaybackStateCompat.RepeatMode: " + i2 + " was converted to `Player.REPEAT_MODE_OFF`");
-                    }
-                }
-                bn8Var.n0(i);
-                break;
-            default:
-                g27 g27Var2 = y27Var.j;
-                g27Var2.t();
-                bn8 bn8Var2 = g27Var2.t;
-                int i4 = u66.a;
-                if (i2 != -1 && i2 != 0) {
-                    if (i2 != 1 && i2 != 2) {
-                        zf6.i(io9.j(i2, "Unrecognized ShuffleMode: "));
-                        break;
-                    } else {
-                        z = true;
-                    }
-                }
-                bn8Var2.v(z);
-                break;
+    public static boolean j(l17 l17Var) {
+        return l17Var != null && Objects.equals(l17Var.a.a.a, "com.android.systemui");
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:19:0x007e  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean a(KeyEvent keyEvent, boolean z, boolean z2) {
+        ru2 ru2Var;
+        m27 m27Var;
+        l17 e = this.k.a.e();
+        if (e == null) {
+            return false;
         }
+        int keyCode = keyEvent.getKeyCode();
+        if ((keyCode == 85 || keyCode == 79) && z) {
+            keyCode = 87;
+        }
+        byte b = 1;
+        if (keyCode != 79) {
+            if (keyCode == 126) {
+                ru2Var = new ru2(this, e, (byte) 9);
+            } else if (keyCode != 127) {
+                if (keyCode != 272) {
+                    if (keyCode != 273) {
+                        switch (keyCode) {
+                            case yt7.V0 /* 85 */:
+                                break;
+                            case yt7.W0 /* 86 */:
+                                ru2Var = new ru2(this, e, (byte) 6);
+                                break;
+                            case yt7.X0 /* 87 */:
+                                break;
+                            case yt7.Y0 /* 88 */:
+                                break;
+                            case yt7.Z0 /* 89 */:
+                                ru2Var = new ru2(this, e, (byte) 5);
+                                break;
+                            case yt7.a1 /* 90 */:
+                                ru2Var = new ru2(this, e, (byte) 4);
+                                break;
+                            default:
+                                return false;
+                        }
+                    }
+                    ru2Var = new ru2(this, e, (byte) 3);
+                }
+                ru2Var = new ru2(this, e, (byte) 2);
+            } else {
+                ru2Var = new ru2(this, e, b);
+            }
+            if (z2) {
+                sq6 sq6Var = new sq6(new mga("androidx.media3.session.NOTIFICATION_DISMISSED_EVENT_KEY", Bundle.EMPTY));
+                Handler handler = this.l;
+                if (handler.getLooper() != Looper.myLooper()) {
+                    m27Var = this;
+                    dkc.X(handler, new oa5(m27Var, new uk9(), e, sq6Var, (byte) 29));
+                    ru2Var.run();
+                    m27Var.g.b.G(e);
+                    return true;
+                }
+                b(e, sq6Var);
+            }
+            m27Var = this;
+            ru2Var.run();
+            m27Var.g.b.G(e);
+            return true;
+        }
+        t();
+        ru2Var = this.t.s() ? new ru2(this, e, (byte) 7) : new ru2(this, e, (byte) 8);
+        if (z2) {
+        }
+        m27Var = this;
+        ru2Var.run();
+        m27Var.g.b.G(e);
+        return true;
+    }
+
+    public final lc6 b(l17 l17Var, sq6 sq6Var) {
+        int i;
+        lc6 lc6Var;
+        g47 g47Var = this.g;
+        try {
+            zz0 S = g47Var.b.S(l17Var);
+            if (S != null) {
+                ofa a = S.a(B);
+                i = a.n;
+                lc6Var = a;
+            } else {
+                if (!g(l17Var)) {
+                    return yve.c(new lha(-100));
+                }
+                i = 0;
+                lc6Var = yve.c(new lha(0));
+            }
+            k17 k17Var = l17Var.e;
+            if (k17Var != null) {
+                mga mgaVar = (mga) sq6Var.b;
+                Bundle bundle = Bundle.EMPTY;
+                k17Var.a(i, mgaVar);
+            }
+            return lc6Var;
+        } catch (DeadObjectException unused) {
+            g47Var.b.j0(l17Var);
+            return yve.c(new lha(-100));
+        } catch (RemoteException e) {
+            vnd.g("MediaSessionImpl", "Exception in " + l17Var, e);
+            return yve.c(new lha(-1));
+        }
+    }
+
+    public final void c(l17 l17Var, l27 l27Var) {
+        int i;
+        g47 g47Var = this.g;
+        try {
+            zz0 S = g47Var.b.S(l17Var);
+            if (S != null) {
+                i = S.d();
+            } else if (!g(l17Var)) {
+                return;
+            } else {
+                i = 0;
+            }
+            k17 k17Var = l17Var.e;
+            if (k17Var != null) {
+                l27Var.b(k17Var, i);
+            }
+        } catch (DeadObjectException unused) {
+            g47Var.b.j0(l17Var);
+        } catch (RemoteException e) {
+            vnd.g("MediaSessionImpl", "Exception in " + l17Var, e);
+        }
+    }
+
+    public final void d(l27 l27Var) {
+        ys5 M = this.g.b.M();
+        for (int i = 0; i < M.size(); i++) {
+            c((l17) M.get(i), l27Var);
+        }
+        try {
+            l27Var.b(this.h.l, 0);
+        } catch (RemoteException e) {
+            vnd.d("MediaSessionImpl", "Exception in using media1 API", e);
+        }
+    }
+
+    public final l17 e() {
+        t();
+        ys5 M = this.g.b.M();
+        for (int i = 0; i < M.size(); i++) {
+            l17 l17Var = (l17) M.get(i);
+            if (h(l17Var)) {
+                return l17Var;
+            }
+        }
+        return null;
+    }
+
+    public final void f(tm8 tm8Var) {
+        this.c.a(false, false);
+        d(new sq6(tm8Var, (byte) 4));
+        try {
+            d80 d80Var = this.h.l;
+            bh3 bh3Var = this.s.s;
+            d80Var.n();
+        } catch (RemoteException e) {
+            vnd.d("MediaSessionImpl", "Exception in using media1 API", e);
+        }
+    }
+
+    public final boolean g(l17 l17Var) {
+        return this.g.b.Y(l17Var) || this.h.g.Y(l17Var);
+    }
+
+    public final boolean h(l17 l17Var) {
+        return Objects.equals(l17Var.a.a.a, this.f.getPackageName()) && l17Var.b != 0 && new Bundle(l17Var.f).getBoolean("androidx.media3.session.MediaNotificationManager", false);
+    }
+
+    public final boolean i() {
+        boolean z;
+        synchronized (this.a) {
+            z = this.v;
+        }
+        return z;
+    }
+
+    public final lc6 k(l17 l17Var, ig9 ig9Var) {
+        q(l17Var);
+        this.e.getClass();
+        return esf.H(ig9Var);
+    }
+
+    public final lc6 l(l17 l17Var) {
+        nga ngaVar;
+        tm8 tm8Var;
+        ys5 q;
+        ys5 ys5Var;
+        if (this.x && j(l17Var)) {
+            e37 e37Var = this.h;
+            e37Var.getClass();
+            nga ngaVar2 = nga.b;
+            tm8 tm8Var2 = tm8.b;
+            nga ngaVar3 = e37Var.z;
+            ngaVar3.getClass();
+            tm8 tm8Var3 = e37Var.A;
+            tm8Var3.getClass();
+            if (e37Var.y.isEmpty()) {
+                ys5 ys5Var2 = e37Var.x;
+                q = ys5Var2 == null ? null : ys5.q(ys5Var2);
+                ys5Var = null;
+            } else {
+                ys5 ys5Var3 = e37Var.y;
+                ys5Var = ys5Var3 == null ? null : ys5.q(ys5Var3);
+                q = null;
+            }
+            return yve.c(new j17(ngaVar3, tm8Var3, q, ys5Var, null));
+        }
+        this.e.getClass();
+        Object obj = n17.c;
+        n17 n17Var = this.k;
+        j17 j17Var = n17Var.b;
+        byte b = 1;
+        if (j17Var == null) {
+            Bundle k = gu2.k("androidx.media3.session.CALLBACK_NOT_IMPLEMENTED", true);
+            nga ngaVar4 = nga.b;
+            tm8 tm8Var4 = tm8.b;
+            nga ngaVar5 = nga.b;
+            ngaVar5.getClass();
+            tm8 tm8Var5 = tm8.b;
+            tm8Var5.getClass();
+            j17 j17Var2 = new j17(ngaVar5, tm8Var5, null, null, k);
+            n17Var.b = j17Var2;
+            j17Var = j17Var2;
+        }
+        Bundle bundle = j17Var.e;
+        if (bundle == null || !bundle.getBoolean("androidx.media3.session.CALLBACK_NOT_IMPLEMENTED", false)) {
+            s(l17Var, j17Var);
+            return yve.c(j17Var);
+        }
+        if (l17Var.d) {
+            ngaVar = j17.f;
+            tm8Var = j17.h;
+        } else {
+            ngaVar = j17.g;
+            tm8Var = j17.i;
+        }
+        return dkc.h0(yve.c(new j17(ngaVar, tm8Var, null, null, null)), new ir6(this, l17Var, b));
+    }
+
+    public final ms5 m(l17 l17Var) {
+        q(l17Var);
+        this.e.getClass();
+        return yve.c(new lha(-6));
+    }
+
+    public final void n(l17 l17Var) {
+        q(l17Var);
+        this.e.getClass();
+    }
+
+    public final lia o(l17 l17Var, ig9 ig9Var, final int i, final long j) {
+        q(l17Var);
+        this.e.getClass();
+        return dkc.h0(esf.H(ig9Var), new fy() { // from class: i17
+            @Override // fy
+            public final lc6 apply(Object obj) {
+                return yve.c(new m17((List) obj, i, j));
+            }
+        });
+    }
+
+    public final void p() {
+        boolean z;
+        vnd.e("MediaSessionImpl", "Release " + Integer.toHexString(System.identityHashCode(this)) + " [AndroidXMedia3/1.11.1] [" + dkc.a + "] [" + ux6.b() + "]");
+        synchronized (this.a) {
+            if (this.v) {
+                return;
+            }
+            this.v = true;
+            j27 j27Var = this.d;
+            ql6 ql6Var = j27Var.a;
+            if (ql6Var != null) {
+                j27Var.removeCallbacks(ql6Var);
+                j27Var.a = null;
+            }
+            this.l.removeCallbacksAndMessages(null);
+            AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+            try {
+            } catch (Exception e) {
+                vnd.g("MediaSessionImpl", "Exception thrown while closing", e);
+            }
+            if (this.l.getLooper().getThread().isAlive()) {
+                CountDownLatch countDownLatch = new CountDownLatch(1);
+                dkc.X(this.l, new ql6(this, atomicBoolean, countDownLatch, (byte) 10));
+                z = countDownLatch.await(1000L, TimeUnit.MILLISECONDS);
+                if (z && atomicBoolean.compareAndSet(false, true)) {
+                    try {
+                        this.h.n0();
+                        this.g.T();
+                        return;
+                    } catch (RuntimeException e2) {
+                        vnd.g("MediaSessionImpl", "Exception thrown during emergency main thread release fallback", e2);
+                        return;
+                    }
+                }
+            }
+            z = false;
+            if (z) {
+            }
+        }
+    }
+
+    public final l17 q(l17 l17Var) {
+        l17 e;
+        return (this.x && j(l17Var) && (e = e()) != null) ? e : l17Var;
+    }
+
+    public final void r() {
+        long j = this.w;
+        Handler handler = this.l;
+        g27 g27Var = this.n;
+        handler.removeCallbacks(g27Var);
+        if (!this.q || j <= 0) {
+            return;
+        }
+        if (this.t.g() || this.t.e()) {
+            handler.postDelayed(g27Var, j);
+        }
+    }
+
+    public final void s(l17 l17Var, j17 j17Var) {
+        if (h(l17Var)) {
+            j17Var.getClass();
+            this.x = true;
+            ys5 ys5Var = j17Var.d;
+            n17 n17Var = this.k;
+            if (ys5Var == null) {
+                m27 m27Var = n17Var.a;
+                m27Var.t();
+                ys5Var = m27Var.z;
+            }
+            boolean isEmpty = ys5Var.isEmpty();
+            e37 e37Var = this.h;
+            if (isEmpty) {
+                ys5 ys5Var2 = j17Var.c;
+                if (ys5Var2 == null) {
+                    m27 m27Var2 = n17Var.a;
+                    m27Var2.t();
+                    ys5Var2 = m27Var2.y;
+                }
+                e37Var.x = ys5Var2;
+            } else {
+                e37Var.y = ys5Var;
+                e37Var.p0();
+            }
+            nga ngaVar = j17Var.a;
+            tm8 tm8Var = j17Var.b;
+            byte b = 0;
+            boolean z = e37Var.A.a(17) != tm8Var.a(17);
+            e37Var.z = ngaVar;
+            e37Var.A = tm8Var;
+            if (!e37Var.y.isEmpty()) {
+                e37Var.p0();
+            }
+            m27 m27Var3 = e37Var.j;
+            if (z) {
+                m27Var3.t();
+                e37Var.m0(new y27(e37Var, m27Var3.t, b));
+            } else {
+                m27Var3.t();
+                e37Var.q0(m27Var3.t);
+            }
+        }
+    }
+
+    public final void t() {
+        if (Looper.myLooper() == this.l.getLooper()) {
+            return;
+        }
+        fpb.c("Player callback method is called from a wrong thread. See javadoc of MediaSession for details.");
     }
 }

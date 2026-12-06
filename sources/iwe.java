@@ -1,33 +1,59 @@
 // default package
 
-import com.google.android.recaptcha.internal.zzqv;
-import java.util.ArrayList;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class iwe {
-    public static int a(int i, int i2, int i3) {
-        return jwe.t(i) + i2 + i3;
-    }
+public final class iwe extends bid {
+    public tde b;
 
-    public static int b(int i, int i2, int i3, int i4) {
-        return jwe.t(i) + i2 + i3 + i4;
-    }
-
-    public static int c(int i, int i2, long j, ArrayList arrayList) {
-        arrayList.add(Long.valueOf(j));
-        return i + i2;
-    }
-
-    public static int d(int i, int i2, int i3) {
-        return (jwe.m(i) * i2) + i3;
-    }
-
-    public static int e(int i, int i2, int i3) {
-        return zzqv.zzA(i) + i2 + i3;
-    }
-
-    public static int f(int i, int i2, int i3) {
-        return drf.o(i) + i2 + i3;
+    @Override // bid
+    public final void T(gqe gqeVar) {
+        String str;
+        int i = gqeVar.a;
+        switch (i) {
+            case 4000:
+                str = "TARGET_NODE_NOT_CONNECTED";
+                break;
+            case 4001:
+                str = "DUPLICATE_LISTENER";
+                break;
+            case 4002:
+                str = "UNKNOWN_LISTENER";
+                break;
+            case 4003:
+                str = "DATA_ITEM_TOO_LARGE";
+                break;
+            case 4004:
+                str = "INVALID_TARGET_NODE";
+                break;
+            case 4005:
+                str = "ASSET_UNAVAILABLE";
+                break;
+            case 4006:
+                str = "DUPLICATE_CAPABILITY";
+                break;
+            case 4007:
+                str = "UNKNOWN_CAPABILITY";
+                break;
+            case 4008:
+                str = "WIFI_CREDENTIAL_SYNC_NO_CREDENTIAL_FETCHED";
+                break;
+            case 4009:
+                str = "UNSUPPORTED_BY_TARGET";
+                break;
+            case 4010:
+                str = "ACCOUNT_KEY_CREATION_FAILED";
+                break;
+            default:
+                str = c6e.a(i);
+                break;
+        }
+        pfe pfeVar = new pfe(new Status(i, str, null, null), gqeVar.b);
+        tde tdeVar = this.b;
+        if (tdeVar != null) {
+            tdeVar.a(pfeVar);
+            this.b = null;
+        }
     }
 }

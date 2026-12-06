@@ -1,31 +1,42 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
+import android.text.style.ClickableSpan;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class as8 implements Runnable {
+public final /* synthetic */ class as8 implements cb6 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ PremiumPreviewFragment b;
+    public final /* synthetic */ rz0 b;
 
-    public /* synthetic */ as8(PremiumPreviewFragment premiumPreviewFragment, byte b) {
+    public /* synthetic */ as8(rz0 rz0Var, byte b) {
         this.a = b;
-        this.b = premiumPreviewFragment;
+        this.b = rz0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // cb6
+    public final void a(ClickableSpan clickableSpan) {
         byte b = this.a;
-        PremiumPreviewFragment premiumPreviewFragment = this.b;
+        rz0 rz0Var = this.b;
         switch (b) {
             case 0:
-                premiumPreviewFragment.a.postOnAnimation(new as8(premiumPreviewFragment, (byte) 2));
-                break;
-            case 1:
-                premiumPreviewFragment.getMediaDataController().U0(false);
+                gs8 gs8Var = (gs8) rz0Var;
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(gs8Var.t2);
+                uv0 uv0Var = new uv0(gs8Var, (byte) 10);
+                e eVar = gs8Var.k2;
+                if (eVar != null) {
+                    uv0Var.setParentFragment(eVar);
+                }
+                new ds8(gs8Var, uv0Var, gs8Var.getContext(), gs8Var.H0, arrayList).show();
                 break;
             default:
-                premiumPreviewFragment.n0();
+                tbc tbcVar = (tbc) rz0Var;
+                if (clickableSpan != null) {
+                    clickableSpan.onClick(tbcVar.b);
+                    break;
+                }
                 break;
         }
     }

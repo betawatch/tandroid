@@ -1,121 +1,24 @@
 // default package
 
 import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public final class q51 {
-    public static volatile q51[] e = new q51[4];
-    public static final Object[] f = new Object[4];
-    public final int a;
-    public final ArrayList b = new ArrayList();
-    public boolean c = false;
-    public boolean d = false;
+    public TL_account.TL_businessChatLink a;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-            f[i] = new Object();
+    public final boolean equals(Object obj) {
+        TL_account.TL_businessChatLink tL_businessChatLink = this.a;
+        if (this == obj) {
+            return true;
         }
-    }
-
-    public q51(int i) {
-        this.a = i;
-    }
-
-    public static q51 d(int i) {
-        q51 q51Var;
-        q51 q51Var2 = e[i];
-        if (q51Var2 != null) {
-            return q51Var2;
-        }
-        synchronized (f[i]) {
-            q51Var = e[i];
-            if (q51Var == null) {
-                q51[] q51VarArr = e;
-                q51 q51Var3 = new q51(i);
-                q51VarArr[i] = q51Var3;
-                q51Var = q51Var3;
+        if (obj != null && q51.class == obj.getClass()) {
+            TL_account.TL_businessChatLink tL_businessChatLink2 = ((q51) obj).a;
+            if (tL_businessChatLink.views == tL_businessChatLink2.views && TextUtils.equals(tL_businessChatLink.link, tL_businessChatLink2.link) && TextUtils.equals(tL_businessChatLink.title, tL_businessChatLink2.title) && TextUtils.equals(tL_businessChatLink.message, tL_businessChatLink2.message) && yw6.M(tL_businessChatLink.entities, tL_businessChatLink2.entities)) {
+                return true;
             }
         }
-        return q51Var;
-    }
-
-    public final void a(m51 m51Var, String str) {
-        TL_account.TL_businessChatLink c = c(str);
-        if (c != null) {
-            ArrayList arrayList = this.b;
-            int indexOf = arrayList.indexOf(c);
-            arrayList.remove(c);
-            rt7.f(this.a).k(rt7.L1, new Object[0]);
-            byte b = 8;
-            c41.b0(m51Var).U(ag6.M0(2131752688, null), true, new qj7(this, indexOf, c, b), new sv0(this, str, c, b)).j();
-        }
-    }
-
-    public final void b(TL_account.TL_businessChatLink tL_businessChatLink, TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink, hx1 hx1Var) {
-        TL_account.editBusinessChatLink editbusinesschatlink = new TL_account.editBusinessChatLink();
-        editbusinesschatlink.slug = tL_businessChatLink.link;
-        if (!tL_inputBusinessChatLink.entities.isEmpty()) {
-            tL_inputBusinessChatLink.flags |= 1;
-        }
-        if (!TextUtils.isEmpty(tL_inputBusinessChatLink.title)) {
-            tL_inputBusinessChatLink.flags |= 2;
-        }
-        editbusinesschatlink.link = tL_inputBusinessChatLink;
-        ConnectionsManager.getInstance(this.a).sendRequest(editbusinesschatlink, new do0((Object) this, (Object) tL_businessChatLink, (Object) hx1Var, (byte) 9));
-    }
-
-    public final TL_account.TL_businessChatLink c(String str) {
-        TL_account.TL_businessChatLink tL_businessChatLink;
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return null;
-            }
-            tL_businessChatLink = (TL_account.TL_businessChatLink) arrayList.get(i);
-            if (!TextUtils.equals(tL_businessChatLink.link, str)) {
-                if (!TextUtils.equals(tL_businessChatLink.link, "https://" + str)) {
-                    if (!TextUtils.equals(tL_businessChatLink.link, "https://t.me/m/" + str)) {
-                        if (TextUtils.equals(tL_businessChatLink.link, "tg://message?slug=" + str)) {
-                            break;
-                        }
-                        i++;
-                    } else {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-            } else {
-                break;
-            }
-        }
-        return tL_businessChatLink;
-    }
-
-    public final void e(boolean z, boolean z2) {
-        if (this.c) {
-            return;
-        }
-        if (!this.d || (z2 && !z)) {
-            this.c = true;
-            int i = this.a;
-            if (z) {
-                ak7 a0 = ak7.a0(i);
-                a0.a.b(new re7((Object) this, (Object) a0, z2, (byte) 6));
-            } else {
-                ConnectionsManager.getInstance(i).sendRequest(new TL_account.getBusinessChatLinks(), new o51(this, (byte) 0));
-            }
-        }
-    }
-
-    public final void f() {
-        ArrayList arrayList = new ArrayList(this.b);
-        ak7 a0 = ak7.a0(this.a);
-        a0.a.b(new p51(a0, arrayList, (byte) 0));
+        return false;
     }
 }

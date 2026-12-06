@@ -1,36 +1,31 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oq7 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lr7 b;
+public final /* synthetic */ class oq7 implements fd9, by7 {
+    public final /* synthetic */ rr7 a;
 
-    public /* synthetic */ oq7(lr7 lr7Var, byte b) {
-        this.a = b;
-        this.b = lr7Var;
+    public /* synthetic */ oq7(rr7 rr7Var) {
+        this.a = rr7Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        lr7 lr7Var = this.b;
-        switch (b) {
-            case 0:
-                pl.e3(new mj7(lr7Var, tLObject, (byte) 7));
-                break;
-            default:
-                if (!(tLObject instanceof TLRPC.Updates)) {
-                    lr7Var.getClass();
-                    break;
-                } else {
-                    lr7Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                    break;
-                }
-        }
+    @Override // fd9
+    public final void e() {
+        this.a.b2();
+    }
+
+    @Override // by7
+    public final zad w0(View view, zad zadVar) {
+        uu5 I0 = ul.I0(zadVar, false);
+        int i = I0.d;
+        rr7 rr7Var = this.a;
+        rr7Var.H = i;
+        rr7Var.Q = zadVar.a.f(8).d;
+        view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
+        rr7Var.W1(false);
+        view.post(new rq7(rr7Var, (byte) 2));
+        return zad.b;
     }
 }

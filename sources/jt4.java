@@ -1,26 +1,16 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class jt4 implements it4 {
-    public final int a;
-    public final /* synthetic */ lt4 b;
+public final class jt4 implements tt4 {
+    public final /* synthetic */ ks4 a;
 
-    public jt4(lt4 lt4Var, int i) {
-        this.b = lt4Var;
-        this.a = i;
+    public jt4(ks4 ks4Var) {
+        this.a = ks4Var;
     }
 
-    @Override // it4
-    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
-        lt4 lt4Var = this.b;
-        is4 is4Var = lt4Var.z;
-        int i = this.a;
-        if (is4Var == null || i >= 0 || !is4Var.l().T(-1, 0)) {
-            return lt4Var.U(arrayList, arrayList2, i, 1);
-        }
-        return false;
+    @Override // tt4
+    public final void a() {
+        this.a.getClass();
     }
 }

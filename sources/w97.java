@@ -1,60 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class w97 extends pc2 {
-    public int W;
-    public Runnable X;
-    public final /* synthetic */ aa7 Y;
+public final /* synthetic */ class w97 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ga7 b;
+    public final /* synthetic */ Context c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w97(aa7 aa7Var, su suVar, hvb hvbVar) {
-        super(null, suVar, hvbVar);
-        this.Y = aa7Var;
-        this.W = -1;
+    public /* synthetic */ w97(ga7 ga7Var, Context context, byte b) {
+        this.a = b;
+        this.b = ga7Var;
+        this.c = context;
     }
 
-    @Override // pc2, yd3
-    public final void N() {
-        super.N();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            pl.r(runnable);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Context context = this.c;
+        ga7 ga7Var = this.b;
+        switch (b) {
+            case 0:
+                ga7Var.d0.a(false);
+                ul.e3(new w97(ga7Var, context, (byte) 1));
+                break;
+            default:
+                if (ul.E1(context)) {
+                    new tr8(43, ga7Var.d0.G, context).show();
+                    break;
+                }
+                break;
         }
-        v97 v97Var = new v97(this, (byte) 0);
-        this.X = v97Var;
-        pl.e3(v97Var);
-        aa7 aa7Var = this.Y;
-        if (aa7Var.W) {
-            aa7Var.W = false;
-            pl.e3(new v97(this, (byte) 1));
-        }
-    }
-
-    @Override // pc2
-    public final void V() {
-        ga7 ga7Var = this.Y.d0;
-        pl.r(ga7Var.E);
-        ga7Var.E.run();
-        if (this.W == -1) {
-            this.W = rt7.f(ga7Var.x).p(null, this.W, false);
-        }
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            pl.r(runnable);
-            this.X = null;
-        }
-    }
-
-    @Override // pc2, yd3, de9
-    public final void g() {
-        super.g();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            pl.r(runnable);
-        }
-        v97 v97Var = new v97(this, (byte) 2);
-        this.X = v97Var;
-        pl.e3(v97Var);
     }
 }

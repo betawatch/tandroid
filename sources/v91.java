@@ -1,103 +1,67 @@
 // default package
 
-import android.view.KeyEvent;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.view.View;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ExternalActionActivity;
+import android.widget.ImageView;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v91 implements RequestDelegate {
+public final /* synthetic */ class v91 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ AtomicBoolean b;
+    public final /* synthetic */ View c;
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Object h;
 
-    public /* synthetic */ v91(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, ya6 ya6Var, ly0 ly0Var, hvb hvbVar) {
-        this.a = (byte) 0;
-        this.b = i;
-        this.c = inputGroupCall;
-        this.d = strArr;
-        this.e = frameLayout;
-        this.f = ya6Var;
-        this.g = ly0Var;
-        this.h = hvbVar;
+    public /* synthetic */ v91(View view, AtomicBoolean atomicBoolean, Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = view;
+        this.b = atomicBoolean;
+        this.d = obj;
+        this.e = obj2;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.d;
-        Object obj6 = this.c;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        AtomicBoolean atomicBoolean = this.b;
+        View view = this.c;
         switch (b) {
             case 0:
-                TLRPC.InputGroupCall inputGroupCall = (TLRPC.InputGroupCall) obj6;
-                String[] strArr = (String[]) obj5;
-                FrameLayout frameLayout = (FrameLayout) obj4;
-                ya6 ya6Var = (ya6) obj3;
-                ly0 ly0Var = (ly0) obj2;
-                hvb hvbVar = (hvb) obj;
-                boolean z = tLObject instanceof TLRPC.Updates;
-                int i = this.b;
-                if (z) {
-                    kh7.s1(i).Z3((TLRPC.Updates) tLObject, false);
-                }
-                TL_phone.exportGroupCallInvite exportgroupcallinvite = new TL_phone.exportGroupCallInvite();
-                exportgroupcallinvite.call = inputGroupCall;
-                ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new go0((Object) strArr, (Object) frameLayout, (Object) ya6Var, (Object) ly0Var, (Object) hvbVar, (byte) 2));
-                break;
-            case 1:
-                ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj6;
-                int[] iArr = (int[]) obj5;
-                qd qdVar = (qd) obj4;
-                TL_account.getAuthorizationForm getauthorizationform = (TL_account.getAuthorizationForm) obj3;
-                String str = (String) obj2;
-                String str2 = (String) obj;
-                ArrayList arrayList = ExternalActionActivity.y;
-                TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
-                if (authorizationform == null) {
-                    pl.e3(new dx2(externalActionActivity, qdVar, tL_error, (byte) 22));
-                    break;
-                } else {
-                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                    int i2 = this.b;
-                    iArr[0] = ConnectionsManager.getInstance(i2).sendRequest(getpassword, new v91(externalActionActivity, qdVar, i2, authorizationform, getauthorizationform, str, str2, (byte) 2));
+                FrameLayout frameLayout = (FrameLayout) view;
+                db6 db6Var = (db6) obj2;
+                String str = (String) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float abs = (Math.abs(floatValue - 0.5f) / 5.0f) + 0.9f;
+                frameLayout.setScaleX(abs);
+                frameLayout.setScaleY(abs);
+                if (floatValue >= 0.5f && !atomicBoolean.get()) {
+                    atomicBoolean.set(true);
+                    db6Var.setText(str);
                     break;
                 }
-            case 2:
-                String str3 = (String) obj2;
-                String str4 = (String) obj;
-                ArrayList arrayList2 = ExternalActionActivity.y;
-                pl.e3(new yk0((ExternalActionActivity) obj6, (qd) obj5, tLObject, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, str3, str4));
                 break;
             default:
-                pl.e3(new bz1((ml6) obj6, tLObject, tL_error, (kv8) obj5, this.b, (nv8) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj));
+                ImageView imageView = (ImageView) view;
+                boolean[] zArr = (boolean[]) obj2;
+                nvb nvbVar = (nvb) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float abs2 = ((Math.abs(floatValue2 - 0.5f) / 0.5f) * 0.25f) + 0.75f;
+                imageView.setScaleX(abs2);
+                imageView.setScaleY(abs2);
+                if (floatValue2 >= 0.5f && !atomicBoolean.get()) {
+                    atomicBoolean.set(true);
+                    qwb.s(imageView, zArr[0] ? svb.Di : svb.z6, nvbVar, PorterDuff.Mode.SRC_IN);
+                    imageView.setImageResource(zArr[0] ? R.drawable.wallet_comment_locked : R.drawable.wallet_comment_unlocked);
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ v91(KeyEvent.Callback callback, Object obj, int i, Object obj2, TLObject tLObject, String str, Object obj3, byte b) {
-        this.a = b;
-        this.c = callback;
-        this.d = obj;
-        this.b = i;
-        this.e = obj2;
-        this.f = tLObject;
-        this.g = str;
-        this.h = obj3;
     }
 }

@@ -1,24 +1,46 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class d39 {
-    public static final d39 a;
-    public static final /* synthetic */ d39[] b;
+public final class d39 implements i47 {
+    public final j93 a;
+    public final z58 b;
+    public final f27 c;
+    public final lff d;
+    public final int e;
 
-    static {
-        d39 d39Var = new d39("DEFAULT", 0);
-        a = d39Var;
-        b = new d39[]{d39Var, new d39("SIGNED", 1), new d39("FIXED", 2)};
+    public d39(j93 j93Var, id3 id3Var) {
+        z58 z58Var = new z58(id3Var, (byte) 21);
+        f27 f27Var = new f27();
+        lff lffVar = new lff((byte) 17);
+        this.a = j93Var;
+        this.b = z58Var;
+        this.c = f27Var;
+        this.d = lffVar;
+        this.e = TLObject.FLAG_20;
     }
 
-    public static d39 valueOf(String str) {
-        return (d39) Enum.valueOf(d39.class, str);
+    @Override // i47
+    /* renamed from: e, reason: merged with bridge method [inline-methods] */
+    public final e39 d(tx6 tx6Var) {
+        tx6Var.b.getClass();
+        return new e39(tx6Var, this.a, this.b, this.c.H(tx6Var), this.d, this.e, null);
     }
 
-    public static d39[] values() {
-        return (d39[]) b.clone();
+    @Override // i47
+    public final i47 a() {
+        return this;
+    }
+
+    @Override // i47
+    public final i47 b() {
+        return this;
+    }
+
+    @Override // i47
+    public final i47 c(grf grfVar) {
+        return this;
     }
 }

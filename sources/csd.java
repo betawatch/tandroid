@@ -1,19 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class csd implements gx7 {
-    public static final csd a = new csd();
-
-    static {
-        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
-
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+public abstract class csd {
+    public static final eb4[] a = {new eb4("app_client", 4), new eb4("carrier_auth", 1), new eb4("wear3_oem_companion", 1), new eb4("wear_consent", 2), new eb4("wear_consent_recordoptin", 1), new eb4("wear_consent_supervised", 1), new eb4("wear_fast_pair_account_key_sync", 1), new eb4("wear_get_related_configs", 1), new eb4("wear_get_node_id", 1), new eb4("wear_retry_connection", 1), new eb4("wear_set_cloud_sync_setting_by_node", 1), new eb4("wear_update_config", 1), new eb4("wear_update_connection_retry_strategy", 1), new eb4("wearable_services", 1)};
 }

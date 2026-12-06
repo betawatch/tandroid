@@ -1,27 +1,17 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public interface ifa {
-    String a();
+public final class ifa implements rp4 {
+    public final ov8 a;
 
-    boolean c();
+    public ifa(ov8 ov8Var) {
+        this.a = ov8Var;
+    }
 
-    int d(String str);
-
-    c7f e();
-
-    int f();
-
-    String g(int i);
-
-    List getAnnotations();
-
-    List h(int i);
-
-    ifa i(int i);
-
-    boolean isInline();
+    @Override // rp4
+    public final Object c(Object obj, bz2 bz2Var) {
+        Object a = this.a.e.a(bz2Var, obj);
+        return a == xz2.a ? a : chc.a;
+    }
 }

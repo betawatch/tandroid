@@ -1,27 +1,16 @@
 // default package
 
-import java.util.List;
+import android.hardware.biometrics.BiometricPrompt;
+import android.security.identity.IdentityCredential;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class m63 {
-    public static final c61 c = new c61(new o41(2), dp7.b);
-    public static final m63 d;
-    public static final String e;
-    public static final String f;
-    public final yf9 a;
-    public final long b;
-
-    static {
-        ps5 ps5Var = rs5.b;
-        d = new m63(0L, yf9.e);
-        String str = wjc.a;
-        e = "0";
-        f = "1";
+public abstract class m63 {
+    public static BiometricPrompt.CryptoObject a(IdentityCredential identityCredential) {
+        return new BiometricPrompt.CryptoObject(identityCredential);
     }
 
-    public m63(long j, List list) {
-        this.a = rs5.w(c, list);
-        this.b = j;
+    public static IdentityCredential b(BiometricPrompt.CryptoObject cryptoObject) {
+        return cryptoObject.getIdentityCredential();
     }
 }

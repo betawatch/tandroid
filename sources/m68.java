@@ -1,90 +1,41 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class m68 implements TextWatcher {
+public final /* synthetic */ class m68 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ k78 d;
+    public final /* synthetic */ r78 b;
 
-    public /* synthetic */ m68(k78 k78Var, EditTextBoldCursor editTextBoldCursor, String str, byte b) {
+    public /* synthetic */ m68(r78 r78Var, byte b) {
         this.a = b;
-        this.d = k78Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
+        this.b = r78Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        String str = this.c;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        k78 k78Var = this.d;
+        byte b2 = 5;
+        r78 r78Var = this.b;
         switch (b) {
             case 0:
-                k78Var.P0(editTextBoldCursor, str, editable, false);
+                r78Var.getClass();
+                ul.e3(new ci7((Object) r78Var, (Object) tL_error, (Object) tLObject, (byte) 23));
                 break;
             case 1:
-                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
-                int i = 0;
-                while (true) {
-                    if (i < editable.length()) {
-                        char charAt = editable.charAt(i);
-                        if ((charAt < '0' || charAt > '9') && ((charAt < 'a' || charAt > 'z') && !((charAt >= 'A' && charAt <= 'Z') || charAt == ' ' || charAt == '\'' || charAt == ',' || charAt == '.' || charAt == '&' || charAt == '-' || charAt == '/'))) {
-                            z = true;
-                        } else {
-                            i++;
-                        }
-                    } else {
-                        z = false;
-                    }
-                }
-                if (z && !k78Var.v0) {
-                    editTextBoldCursor.setErrorText(ag6.M0(2131747123, null));
-                    break;
-                } else {
-                    k78Var.u0[intValue] = z;
-                    k78Var.P0(editTextBoldCursor, str, editable, false);
-                    break;
-                }
+                r78Var.getClass();
+                ul.e3(new b58(r78Var, tL_error, (byte) 6));
+                break;
+            case 2:
+                r78Var.getClass();
+                ul.e3(new i68(r78Var, b2));
                 break;
             default:
-                k78Var.P0(editTextBoldCursor, str, editable, false);
+                ul.e3(new b58(r78Var, tLObject, b2));
                 break;
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

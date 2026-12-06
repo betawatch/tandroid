@@ -1,30 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class adc implements aua {
-    public int a;
-    public boolean b;
-    public final /* synthetic */ bdc c;
+import android.content.Context;
+import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
+import java.util.Collections;
+import java.util.Set;
+import java.util.concurrent.Executor;
 
-    public adc(bdc bdcVar) {
-        this.c = bdcVar;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class adc {
+    public static volatile y73 e;
+    public final jl2 a;
+    public final jl2 b;
+    public final we3 c;
+    public final eb0 d;
+
+    public adc(jl2 jl2Var, jl2 jl2Var2, we3 we3Var, eb0 eb0Var, zfa zfaVar) {
+        this.a = jl2Var;
+        this.b = jl2Var2;
+        this.c = we3Var;
+        this.d = eb0Var;
+        ((Executor) zfaVar.a).execute(new p5d(zfaVar, (byte) 9));
     }
 
-    @Override // aua
-    public final void M(int i, boolean z) {
-        if (this.a == i && this.b == z) {
-            return;
+    public static adc a() {
+        y73 y73Var = e;
+        if (y73Var != null) {
+            return (adc) y73Var.f.get();
         }
-        this.a = i;
-        this.b = z;
-        if (i > pl.M(20.0f)) {
-            bdc bdcVar = this.c;
-            if (bdcVar.r0) {
-                return;
+        fpb.c("Not initialized!");
+        return null;
+    }
+
+    public static void b(Context context) {
+        if (e == null) {
+            synchronized (adc.class) {
+                if (e == null) {
+                    x73 x73Var = new x73();
+                    context.getClass();
+                    x73Var.a = context;
+                    e = x73Var.a();
+                }
             }
-            bdcVar.y0.p0 = false;
-            bdcVar.r0 = true;
         }
+    }
+
+    public final ycc c(u61 u61Var) {
+        byte[] bytes;
+        Set unmodifiableSet = er8.A(u61Var) ? DesugarCollections.unmodifiableSet(u61.d) : Collections.singleton(new v54("proto"));
+        f27 a = wb0.a();
+        u61Var.getClass();
+        a.b = "cct";
+        String str = u61Var.a;
+        String str2 = u61Var.b;
+        if (str2 == null && str == null) {
+            bytes = null;
+        } else {
+            if (str2 == null) {
+                str2 = "";
+            }
+            bytes = xg4.q("1$", str, "\\", str2).getBytes(Charset.forName("UTF-8"));
+        }
+        a.c = bytes;
+        return new ycc(unmodifiableSet, a.m(), this);
     }
 }

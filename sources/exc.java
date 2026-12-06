@@ -1,48 +1,39 @@
 // default package
 
-import android.text.TextUtils;
+import android.content.Intent;
+import android.net.Uri;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class exc implements fkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b61 b;
-    public final /* synthetic */ ly0 c;
-    public final /* synthetic */ hvb d;
+public final /* synthetic */ class exc implements td, kkc, lkc {
+    public final /* synthetic */ wyc a;
 
-    public /* synthetic */ exc(b61 b61Var, ly0 ly0Var, hvb hvbVar, byte b) {
-        this.a = b;
-        this.b = b61Var;
-        this.c = ly0Var;
-        this.d = hvbVar;
+    public /* synthetic */ exc(wyc wycVar) {
+        this.a = wycVar;
     }
 
-    @Override // fkc
-    public final void a(Object obj) {
-        byte b = this.a;
-        hvb hvbVar = this.d;
-        ly0 ly0Var = this.c;
-        b61 b61Var = this.b;
-        String str = (String) obj;
-        switch (b) {
-            case 0:
-                b61Var.setLoading(false);
-                if (!TextUtils.isEmpty(str)) {
-                    new c41(ly0Var.E, hvbVar).f0(str, false);
-                    break;
-                } else {
-                    ly0Var.dismiss();
-                    break;
-                }
-            default:
-                b61Var.setLoading(false);
-                if (str == null) {
-                    ly0Var.dismiss();
-                    break;
-                } else {
-                    new c41(ly0Var.E, hvbVar).f0(str, false);
-                    break;
-                }
+    @Override // lkc
+    public final Boolean h(yfc yfcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.c0(yfcVar, view));
+    }
+
+    @Override // kkc
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.b0((yfc) obj, (View) obj2);
+    }
+
+    @Override // td
+    public final void r(wd wdVar, int i) {
+        wyc wycVar = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            wycVar.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            if4.g(e, true);
         }
     }
 }

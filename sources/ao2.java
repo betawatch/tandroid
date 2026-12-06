@@ -1,40 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.ColorPicker$RadioButton;
+import org.telegram.ui.Components.p;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ao2 extends ScrollView {
-    public final /* synthetic */ LinearLayout a;
-    public final /* synthetic */ ko2 b;
+public final class ao2 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ao2(ko2 ko2Var, Context context, LinearLayout linearLayout) {
-        super(context);
-        this.b = ko2Var;
-        this.a = linearLayout;
-        setWillNotDraw(false);
+    public /* synthetic */ ao2(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float y = this.a.getY() + pl.M(1.0f);
-        int M = pl.M(36.0f);
-        RectF rectF = pl.P;
-        rectF.set((getMeasuredWidth() - M) / 2.0f, y, (getMeasuredWidth() + M) / 2.0f, pl.M(4.0f) + y);
-        lvb.s0.setColor(-10790053);
-        canvas.drawRoundRect(rectF, pl.M(2.0f), pl.M(2.0f), lvb.s0);
-    }
-
-    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ((LinearLayout.LayoutParams) this.b.h1.getLayoutParams()).height = (int) (((View.MeasureSpec.getSize(i) - pl.M(24.0f)) * 0.8333333f) + pl.M(88.0f));
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 0:
+                if (pVar.L == pVar.M) {
+                    pVar.H.setVisibility(4);
+                }
+                pVar.E = null;
+                break;
+            default:
+                ColorPicker$RadioButton[] colorPicker$RadioButtonArr = pVar.w;
+                if (pVar.L == 1) {
+                    pVar.G.setVisibility(4);
+                }
+                for (int i = 0; i < colorPicker$RadioButtonArr.length; i++) {
+                    if (colorPicker$RadioButtonArr[i].getTag(R.id.index_tag) == null) {
+                        colorPicker$RadioButtonArr[i].setVisibility(4);
+                    }
+                }
+                pVar.E = null;
+                break;
+        }
     }
 }

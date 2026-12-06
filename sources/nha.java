@@ -1,34 +1,27 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.SessionsActivity;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class nha {
+    public static final nha a;
+    public static final nha b;
+    public static final /* synthetic */ nha[] c;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class nha extends UndoView {
-    public final /* synthetic */ SessionsActivity k0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nha(SessionsActivity sessionsActivity, Context context) {
-        super(context);
-        this.k0 = sessionsActivity;
+    static {
+        nha nhaVar = new nha("CRASHLYTICS", 0);
+        a = nhaVar;
+        nha nhaVar2 = new nha("PERFORMANCE", 1);
+        b = nhaVar2;
+        c = new nha[]{nhaVar, nhaVar2, new nha("MATT_SAYS_HI", 2)};
     }
 
-    @Override // org.telegram.ui.Components.UndoView
-    public final void d(int i, boolean z) {
-        int i2;
-        if (!z && getCurrentInfoObject() != null) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
-            TL_account.resetAuthorization resetauthorization = new TL_account.resetAuthorization();
-            resetauthorization.hash = tL_authorization.hash;
-            i2 = ((e) this.k0).currentAccount;
-            ConnectionsManager.getInstance(i2).sendRequest(resetauthorization, new cq7(this, tL_authorization, (byte) 22));
-        }
-        super.d(i, z);
+    public static nha valueOf(String str) {
+        return (nha) Enum.valueOf(nha.class, str);
+    }
+
+    public static nha[] values() {
+        return (nha[]) c.clone();
     }
 }

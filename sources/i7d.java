@@ -1,114 +1,155 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import java.io.UnsupportedEncodingException;
+import java.security.SecureRandom;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class i7d {
-    public static final qo a;
-    public static final qo b;
-    public static final qo c;
-    public static final qo d;
-    public static final qo e;
+public final class i7d {
+    public boolean a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public int e;
+    public boolean f;
+    public byte[] g;
 
-    static {
-        new qo("VISUAL_STATE_CALLBACK", "VISUAL_STATE_CALLBACK", (byte) 0);
-        new qo("OFF_SCREEN_PRERASTER", "OFF_SCREEN_PRERASTER", (byte) 0);
-        new qo("SAFE_BROWSING_ENABLE", "SAFE_BROWSING_ENABLE", (byte) 3);
-        new qo("DISABLED_ACTION_MODE_MENU_ITEMS", "DISABLED_ACTION_MODE_MENU_ITEMS", (byte) 1);
-        new qo("START_SAFE_BROWSING", "START_SAFE_BROWSING", (byte) 4);
-        new qo("SAFE_BROWSING_WHITELIST", "SAFE_BROWSING_WHITELIST", (byte) 4);
-        new qo("SAFE_BROWSING_WHITELIST", "SAFE_BROWSING_ALLOWLIST", (byte) 4);
-        new qo("SAFE_BROWSING_ALLOWLIST", "SAFE_BROWSING_WHITELIST", (byte) 4);
-        new qo("SAFE_BROWSING_ALLOWLIST", "SAFE_BROWSING_ALLOWLIST", (byte) 4);
-        new qo("SAFE_BROWSING_PRIVACY_POLICY_URL", "SAFE_BROWSING_PRIVACY_POLICY_URL", (byte) 4);
-        new qo("SERVICE_WORKER_BASIC_USAGE", "SERVICE_WORKER_BASIC_USAGE", (byte) 1);
-        new qo("SERVICE_WORKER_CACHE_MODE", "SERVICE_WORKER_CACHE_MODE", (byte) 1);
-        new qo("SERVICE_WORKER_CONTENT_ACCESS", "SERVICE_WORKER_CONTENT_ACCESS", (byte) 1);
-        new qo("SERVICE_WORKER_FILE_ACCESS", "SERVICE_WORKER_FILE_ACCESS", (byte) 1);
-        new qo("SERVICE_WORKER_BLOCK_NETWORK_LOADS", "SERVICE_WORKER_BLOCK_NETWORK_LOADS", (byte) 1);
-        new qo("SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST", "SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST", (byte) 1);
-        new qo("RECEIVE_WEB_RESOURCE_ERROR", "RECEIVE_WEB_RESOURCE_ERROR", (byte) 0);
-        new qo("RECEIVE_HTTP_ERROR", "RECEIVE_HTTP_ERROR", (byte) 0);
-        new qo("SHOULD_OVERRIDE_WITH_REDIRECTS", "SHOULD_OVERRIDE_WITH_REDIRECTS", (byte) 1);
-        new qo("SAFE_BROWSING_HIT", "SAFE_BROWSING_HIT", (byte) 4);
-        new qo("WEB_RESOURCE_REQUEST_IS_REDIRECT", "WEB_RESOURCE_REQUEST_IS_REDIRECT", (byte) 1);
-        new qo("WEB_RESOURCE_ERROR_GET_DESCRIPTION", "WEB_RESOURCE_ERROR_GET_DESCRIPTION", (byte) 0);
-        new qo("WEB_RESOURCE_ERROR_GET_CODE", "WEB_RESOURCE_ERROR_GET_CODE", (byte) 0);
-        new qo("SAFE_BROWSING_RESPONSE_BACK_TO_SAFETY", "SAFE_BROWSING_RESPONSE_BACK_TO_SAFETY", (byte) 4);
-        new qo("SAFE_BROWSING_RESPONSE_PROCEED", "SAFE_BROWSING_RESPONSE_PROCEED", (byte) 4);
-        new qo("SAFE_BROWSING_RESPONSE_SHOW_INTERSTITIAL", "SAFE_BROWSING_RESPONSE_SHOW_INTERSTITIAL", (byte) 4);
-        new qo("WEB_MESSAGE_PORT_POST_MESSAGE", "WEB_MESSAGE_PORT_POST_MESSAGE", (byte) 0);
-        new qo("WEB_MESSAGE_PORT_CLOSE", "WEB_MESSAGE_PORT_CLOSE", (byte) 0);
-        a = new qo("WEB_MESSAGE_ARRAY_BUFFER", "WEB_MESSAGE_ARRAY_BUFFER", (byte) 2);
-        new qo("WEB_MESSAGE_PORT_SET_MESSAGE_CALLBACK", "WEB_MESSAGE_PORT_SET_MESSAGE_CALLBACK", (byte) 0);
-        new qo("CREATE_WEB_MESSAGE_CHANNEL", "CREATE_WEB_MESSAGE_CHANNEL", (byte) 0);
-        new qo("POST_WEB_MESSAGE", "POST_WEB_MESSAGE", (byte) 0);
-        new qo("WEB_MESSAGE_CALLBACK_ON_MESSAGE", "WEB_MESSAGE_CALLBACK_ON_MESSAGE", (byte) 0);
-        new qo("GET_WEB_VIEW_CLIENT", "GET_WEB_VIEW_CLIENT", (byte) 3);
-        new qo("GET_WEB_CHROME_CLIENT", "GET_WEB_CHROME_CLIENT", (byte) 3);
-        new qo("GET_WEB_VIEW_RENDERER", "GET_WEB_VIEW_RENDERER", (byte) 6);
-        new qo("WEB_VIEW_RENDERER_TERMINATE", "WEB_VIEW_RENDERER_TERMINATE", (byte) 6);
-        new qo("TRACING_CONTROLLER_BASIC_USAGE", "TRACING_CONTROLLER_BASIC_USAGE", (byte) 5);
-        new m7b();
-        new m7b();
-        new m7b();
-        new qo("WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE", "WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE", (byte) 6);
-        new g7d();
-        new qo("PROXY_OVERRIDE", "PROXY_OVERRIDE:3", (byte) 2);
-        b = new qo("MULTI_PROCESS", "MULTI_PROCESS_QUERY", (byte) 2);
-        new qo("FORCE_DARK", "FORCE_DARK", (byte) 6);
-        new qo("FORCE_DARK_STRATEGY", "FORCE_DARK_BEHAVIOR", (byte) 2);
-        c = new qo("WEB_MESSAGE_LISTENER", "WEB_MESSAGE_LISTENER", (byte) 2);
-        d = new qo("DOCUMENT_START_SCRIPT", "DOCUMENT_START_SCRIPT:1", (byte) 2);
-        new qo("PROXY_OVERRIDE_REVERSE_BYPASS", "PROXY_OVERRIDE_REVERSE_BYPASS", (byte) 2);
-        new qo("GET_VARIATIONS_HEADER", "GET_VARIATIONS_HEADER", (byte) 2);
-        new qo("ENTERPRISE_AUTHENTICATION_APP_LINK_POLICY", "ENTERPRISE_AUTHENTICATION_APP_LINK_POLICY", (byte) 2);
-        new qo("GET_COOKIE_INFO", "GET_COOKIE_INFO", (byte) 2);
-        new qo("REQUESTED_WITH_HEADER_ALLOW_LIST", "REQUESTED_WITH_HEADER_ALLOW_LIST", (byte) 2);
-        new qo("USER_AGENT_METADATA", "USER_AGENT_METADATA", (byte) 2);
-        new h7d("MULTI_PROFILE", "MULTI_PROFILE", (byte) 0);
-        new qo("ATTRIBUTION_REGISTRATION_BEHAVIOR", "ATTRIBUTION_BEHAVIOR", (byte) 2);
-        new qo("WEBVIEW_MEDIA_INTEGRITY_API_STATUS", "WEBVIEW_INTEGRITY_API_STATUS", (byte) 2);
-        new qo("MUTE_AUDIO", "MUTE_AUDIO", (byte) 2);
-        new qo("WEB_AUTHENTICATION", "WEB_AUTHENTICATION", (byte) 2);
-        new qo("SPECULATIVE_LOADING_STATUS", "SPECULATIVE_LOADING", (byte) 2);
-        new qo("BACK_FORWARD_CACHE", "BACK_FORWARD_CACHE", (byte) 2);
-        new qo("DELETE_BROWSING_DATA", "WEB_STORAGE_DELETE_BROWSING_DATA", (byte) 2);
-        new h7d("PREFETCH_URL_V4", "PREFETCH_URL_V4", (byte) 1);
-        new qo("IMPLEMENTATION_ONLY_FEATURE", "ASYNC_WEBVIEW_STARTUP", (byte) 2);
-        new qo("DEFAULT_TRAFFICSTATS_TAGGING", "DEFAULT_TRAFFICSTATS_TAGGING", (byte) 2);
-        new qo("PRERENDER_URL_V2", "PRERENDER_URL_V2", (byte) 2);
-        new qo("SPECULATIVE_LOADING_CONFIG_V2", "SPECULATIVE_LOADING_CONFIG_V2", (byte) 2);
-        new qo("SAVE_STATE", "SAVE_STATE", (byte) 2);
-        new qo("WEB_VIEW_NAVIGATION_CLIENT_BASIC_USAGE", "WEB_VIEW_NAVIGATION_CLIENT_BASIC_USAGE", (byte) 2);
-        e = new qo("CACHE_PROVIDER", "PROVIDER_WEAKLY_REF_WEBVIEW", (byte) 2);
-        new qo("PAYMENT_REQUEST", "PAYMENT_REQUEST", (byte) 2);
-        new qo("WEBVIEW_BUILDER", "WEBVIEW_BUILDER", (byte) 2);
+    public static i7d a(int i, String str) {
+        i7d i7dVar = new i7d();
+        i7dVar.a = true;
+        i7dVar.e = 8;
+        byte[] bArr = {3, (byte) (i & yt7.d4)};
+        if (str == null || str.length() == 0) {
+            i7dVar.c(bArr);
+            return i7dVar;
+        }
+        byte[] a = el7.a(str);
+        byte[] bArr2 = new byte[a.length + 2];
+        System.arraycopy(bArr, 0, bArr2, 0, 2);
+        System.arraycopy(a, 0, bArr2, 2, a.length);
+        i7dVar.c(bArr2);
+        return i7dVar;
     }
 
-    public static boolean a(String str) {
-        Set<ro> unmodifiableSet = DesugarCollections.unmodifiableSet(ro.c);
-        HashSet hashSet = new HashSet();
-        for (ro roVar : unmodifiableSet) {
-            if (roVar.a.equals(str)) {
-                hashSet.add(roVar);
+    public final int b() {
+        byte[] bArr = this.g;
+        if (bArr == null || bArr.length < 2) {
+            return 1005;
+        }
+        return ((bArr[0] & 255) << 8) | (bArr[1] & 255);
+    }
+
+    public final void c(byte[] bArr) {
+        if (bArr != null && bArr.length == 0) {
+            bArr = null;
+        }
+        this.g = bArr;
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder r = xg4.r("WebSocketFrame(FIN=");
+        r.append(this.a ? "1" : "0");
+        r.append(",RSV1=");
+        r.append(this.b ? "1" : "0");
+        r.append(",RSV2=");
+        r.append(this.c ? "1" : "0");
+        r.append(",RSV3=");
+        r.append(this.d ? "1" : "0");
+        r.append(",Opcode=");
+        int i = this.e;
+        SecureRandom secureRandom = el7.a;
+        if (i == 0) {
+            str = "CONTINUATION";
+        } else if (i == 1) {
+            str = "TEXT";
+        } else if (i != 2) {
+            switch (i) {
+                case 8:
+                    str = "CLOSE";
+                    break;
+                case 9:
+                    str = "PING";
+                    break;
+                case 10:
+                    str = "PONG";
+                    break;
+                default:
+                    if (1 <= i && i <= 7) {
+                        str = String.format("DATA(0x%X)", Integer.valueOf(i));
+                        break;
+                    } else if (8 <= i && i <= 15) {
+                        str = String.format("CONTROL(0x%X)", Integer.valueOf(i));
+                        break;
+                    } else {
+                        str = String.format("0x%X", Integer.valueOf(i));
+                        break;
+                    }
+                    break;
+            }
+        } else {
+            str = "BINARY";
+        }
+        r.append(str);
+        r.append(",Length=");
+        byte[] bArr = this.g;
+        r.append(bArr == null ? 0 : bArr.length);
+        int i2 = this.e;
+        String str2 = null;
+        if (i2 == 1) {
+            r.append(",Payload=");
+            if (this.g == null) {
+                r.append("null");
+            } else if (this.b) {
+                r.append("compressed");
+            } else {
+                r.append("\"");
+                byte[] bArr2 = this.g;
+                if (bArr2 != null) {
+                    try {
+                        str2 = new String(bArr2, 0, bArr2.length, "UTF-8");
+                    } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused) {
+                    }
+                }
+                r.append(str2);
+                r.append("\"");
+            }
+        } else if (i2 == 2) {
+            r.append(",Payload=");
+            if (this.g == null) {
+                r.append("null");
+            } else if (this.b) {
+                r.append("compressed");
+            } else {
+                int i3 = 0;
+                while (true) {
+                    byte[] bArr3 = this.g;
+                    if (i3 < bArr3.length) {
+                        r.append(String.format("%02X ", Integer.valueOf(bArr3[i3] & 255)));
+                        i3++;
+                    } else if (bArr3.length != 0) {
+                        r.setLength(r.length() - 1);
+                    }
+                }
+            }
+        } else if (i2 == 8) {
+            r.append(",CloseCode=");
+            r.append(b());
+            r.append(",Reason=");
+            byte[] bArr4 = this.g;
+            if (bArr4 != null && bArr4.length >= 3) {
+                try {
+                    str2 = new String(bArr4, 2, bArr4.length - 2, "UTF-8");
+                } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused2) {
+                }
+            }
+            if (str2 == null) {
+                r.append("null");
+            } else {
+                er8.z("\"", str2, "\"", r);
             }
         }
-        if (hashSet.isEmpty()) {
-            ol4.i("Unknown feature ".concat(str));
-            return false;
-        }
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            ro roVar2 = (ro) it.next();
-            if (roVar2.a() || roVar2.b()) {
-                return true;
-            }
-        }
-        return false;
+        r.append(")");
+        return r.toString();
     }
 }

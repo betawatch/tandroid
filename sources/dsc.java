@@ -1,56 +1,22 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class dsc extends View {
-    public final Paint a;
-    public final gd0 b;
-    public asb c;
+public final class dsc implements RendererCommon.RendererEvents {
+    public final /* synthetic */ msc a;
 
-    public dsc(Activity activity) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-14538189);
-        gd0 gd0Var = new gd0(this, false);
-        this.b = gd0Var;
-        gd0Var.p = pl.M(100.0f);
-        gd0Var.o = pl.M(30.0f);
-        gd0Var.x = false;
-        gd0Var.s = pl.M(24.0f);
-        gd0Var.h(pl.M(18.0f));
-        gd0Var.t = 0.58f;
+    public dsc(msc mscVar) {
+        this.a = mscVar;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.c == null) {
-            return;
-        }
-        float M = pl.M(4.0f);
-        gd0 gd0Var = this.b;
-        float c = gd0Var.c() + M + pl.M(7.0f) + this.c.c + pl.M(13.0f);
-        float M2 = pl.M(30.0f);
-        RectF rectF = pl.P;
-        rectF.set((getWidth() - c) / 2.0f, 0.0f, (getWidth() + c) / 2.0f, getHeight());
-        float f = M2 / 2.0f;
-        canvas.drawRoundRect(rectF, f, f, this.a);
-        canvas.save();
-        canvas.translate(rectF.left + pl.M(4.0f), 0.0f);
-        gd0Var.g(canvas);
-        canvas.translate(gd0Var.A + pl.M(7.0f), 0.0f);
-        this.c.c(0.0f, f, 1.0f, -1, canvas);
-        canvas.restore();
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        ul.e3(new unc(this, (byte) 4));
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(30.0f));
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

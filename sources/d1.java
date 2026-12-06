@@ -18,51 +18,51 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.ui.PhotoViewer;
 import org.webrtc.Logging;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class d1 extends Handler {
     public final /* synthetic */ byte a;
     public final Object b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d1(py6 py6Var) {
+    public d1(uy6 uy6Var) {
         super(Looper.getMainLooper());
         this.a = (byte) 6;
-        this.b = py6Var;
+        this.b = uy6Var;
     }
 
     private final void a(Message message) {
-        gl2 gl2Var;
+        ll2 ll2Var;
         Pair pair = (Pair) message.obj;
         Object obj = pair.first;
         Object obj2 = pair.second;
         int i = message.what;
         if (i == 1) {
-            sc3 sc3Var = (sc3) this.b;
-            aj2 aj2Var = sc3Var.c;
-            if (obj == sc3Var.z) {
-                if (sc3Var.p == 2 || sc3Var.k()) {
-                    sc3Var.z = null;
+            xc3 xc3Var = (xc3) this.b;
+            fj2 fj2Var = xc3Var.c;
+            if (obj == xc3Var.z) {
+                if (xc3Var.p == 2 || xc3Var.k()) {
+                    xc3Var.z = null;
                     if (obj2 instanceof Exception) {
-                        aj2Var.L((Exception) obj2, false);
+                        fj2Var.I((Exception) obj2, false);
                         return;
                     }
                     try {
-                        sc3Var.b.p(((ww6) obj2).a);
-                        aj2Var.c = null;
-                        HashSet hashSet = (HashSet) aj2Var.b;
-                        rs5 q = rs5.q(hashSet);
+                        xc3Var.b.q(((cx6) obj2).a);
+                        fj2Var.c = null;
+                        HashSet hashSet = (HashSet) fj2Var.b;
+                        ys5 q = ys5.q(hashSet);
                         hashSet.clear();
-                        ps5 listIterator = q.listIterator(0);
+                        ws5 listIterator = q.listIterator(0);
                         while (listIterator.hasNext()) {
-                            sc3 sc3Var2 = (sc3) listIterator.next();
-                            if (sc3Var2.n()) {
-                                sc3Var2.j(true);
+                            xc3 xc3Var2 = (xc3) listIterator.next();
+                            if (xc3Var2.n()) {
+                                xc3Var2.j(true);
                             }
                         }
                         return;
                     } catch (Exception e) {
-                        aj2Var.L(e, true);
+                        fj2Var.I(e, true);
                         return;
                     }
                 }
@@ -71,69 +71,69 @@ public final class d1 extends Handler {
             return;
         }
         if (i == 2) {
-            sc3 sc3Var3 = (sc3) this.b;
-            if (obj == sc3Var3.x && sc3Var3.k()) {
-                sc3Var3.x = null;
-                synchronized (sc3Var3.o) {
-                    qj4 qj4Var = sc3Var3.y;
-                    qj4Var.getClass();
-                    gl2Var = new gl2((byte) 21);
-                    ((os5) qj4Var.b).f();
-                    sc3Var3.y = null;
+            xc3 xc3Var3 = (xc3) this.b;
+            if (obj == xc3Var3.x && xc3Var3.k()) {
+                xc3Var3.x = null;
+                synchronized (xc3Var3.o) {
+                    xu4 xu4Var = xc3Var3.y;
+                    xu4Var.getClass();
+                    ll2Var = new ll2((byte) 21);
+                    ((vs5) xu4Var.b).f();
+                    xc3Var3.y = null;
                 }
                 if ((obj2 instanceof Exception) || (obj2 instanceof NoSuchMethodError)) {
-                    sc3Var3.m((Throwable) obj2, false);
+                    xc3Var3.m((Throwable) obj2, false);
                     return;
                 }
                 try {
-                    byte[] n = sc3Var3.b.n(sc3Var3.v, ((ww6) obj2).a);
-                    if (sc3Var3.w != null && n != null && n.length != 0) {
-                        sc3Var3.w = n;
+                    byte[] o = xc3Var3.b.o(xc3Var3.v, ((cx6) obj2).a);
+                    if (xc3Var3.w != null && o != null && o.length != 0) {
+                        xc3Var3.w = o;
                     }
-                    sc3Var3.p = (byte) 4;
-                    sc3Var3.i(new dv2(gl2Var, (byte) 19));
+                    xc3Var3.p = (byte) 4;
+                    xc3Var3.i(new yv2(ll2Var, (byte) 18));
                 } catch (Exception | NoSuchMethodError e2) {
-                    sc3Var3.m(e2, true);
+                    xc3Var3.m(e2, true);
                 }
             }
         }
     }
 
     private final void b(Message message) {
-        m17 m17Var;
-        l17 l17Var;
+        s17 s17Var;
+        r17 r17Var;
         d1 d1Var;
         if (message.what == 1) {
-            synchronized (((l17) this.b).b) {
-                m17Var = (m17) ((l17) this.b).d.get();
-                l17Var = (l17) this.b;
-                d1Var = (d1) l17Var.f;
+            synchronized (((r17) this.b).b) {
+                s17Var = (s17) ((r17) this.b).d.get();
+                r17Var = (r17) this.b;
+                d1Var = (d1) r17Var.f;
             }
-            if (m17Var == null || l17Var != m17Var.b() || d1Var == null) {
+            if (s17Var == null || r17Var != s17Var.b() || d1Var == null) {
                 return;
             }
-            m17Var.e((a37) message.obj);
-            ((l17) this.b).a(m17Var, d1Var);
-            m17Var.e(null);
+            s17Var.e((g37) message.obj);
+            ((r17) this.b).a(s17Var, d1Var);
+            s17Var.e(null);
         }
     }
 
     private final void c(Message message) {
-        o17 o17Var;
-        l17 l17Var;
+        u17 u17Var;
+        r17 r17Var;
         d1 d1Var;
         if (message.what == 1) {
-            synchronized (((l17) this.b).b) {
-                o17Var = (o17) ((l17) this.b).d.get();
-                l17Var = (l17) this.b;
-                d1Var = (d1) l17Var.f;
+            synchronized (((r17) this.b).b) {
+                u17Var = (u17) ((r17) this.b).d.get();
+                r17Var = (r17) this.b;
+                d1Var = (d1) r17Var.f;
             }
-            if (o17Var == null || l17Var != o17Var.b() || d1Var == null) {
+            if (u17Var == null || r17Var != u17Var.b() || d1Var == null) {
                 return;
             }
-            o17Var.d((z27) message.obj);
-            ((l17) this.b).b(o17Var, d1Var);
-            o17Var.d(null);
+            u17Var.d((f37) message.obj);
+            ((r17) this.b).b(u17Var, d1Var);
+            u17Var.d(null);
         }
     }
 
@@ -146,7 +146,7 @@ public final class d1 extends Handler {
                     return;
                 } catch (Exception e) {
                     Logging.e("VoIPEglRenderer", "Exception on VoIPEglRenderer thread", e);
-                    ((grc) this.b).run();
+                    ((orc) this.b).run();
                     throw e;
                 }
             default:
@@ -162,13 +162,13 @@ public final class d1 extends Handler {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void handleMessage(Message message) {
-        gy gyVar;
-        gy gyVar2 = null;
-        gyVar2 = null;
-        gyVar2 = null;
-        gyVar2 = null;
-        gyVar2 = null;
-        gyVar2 = null;
+        ly lyVar;
+        ly lyVar2 = null;
+        lyVar2 = null;
+        lyVar2 = null;
+        lyVar2 = null;
+        lyVar2 = null;
+        lyVar2 = null;
         switch (this.a) {
             case 0:
                 if (message.what == 1) {
@@ -178,62 +178,62 @@ public final class d1 extends Handler {
                 }
                 return;
             case 1:
-                hy hyVar = (hy) this.b;
+                my myVar = (my) this.b;
                 int i = message.what;
                 if (i == 1) {
-                    gyVar = (gy) message.obj;
+                    lyVar = (ly) message.obj;
                     try {
-                        hyVar.a.queueInputBuffer(gyVar.a, 0, gyVar.b, gyVar.d, gyVar.e);
+                        myVar.a.queueInputBuffer(lyVar.a, 0, lyVar.b, lyVar.d, lyVar.e);
                     } catch (RuntimeException e) {
-                        AtomicReference atomicReference = hyVar.d;
+                        AtomicReference atomicReference = myVar.d;
                         while (!atomicReference.compareAndSet(null, e) && atomicReference.get() == null) {
                         }
                     }
                 } else {
                     if (i != 2) {
                         if (i == 3) {
-                            hyVar.e.e();
+                            myVar.e.e();
                         } else if (i != 4) {
-                            AtomicReference atomicReference2 = hyVar.d;
+                            AtomicReference atomicReference2 = myVar.d;
                             IllegalStateException illegalStateException = new IllegalStateException(String.valueOf(i));
                             while (!atomicReference2.compareAndSet(null, illegalStateException) && atomicReference2.get() == null) {
                             }
                         } else {
                             try {
-                                hyVar.a.setParameters((Bundle) message.obj);
+                                myVar.a.setParameters((Bundle) message.obj);
                             } catch (RuntimeException e2) {
-                                AtomicReference atomicReference3 = hyVar.d;
+                                AtomicReference atomicReference3 = myVar.d;
                                 while (!atomicReference3.compareAndSet(null, e2) && atomicReference3.get() == null) {
                                 }
                             }
                         }
-                        if (gyVar2 == null) {
-                            hy.e(gyVar2);
+                        if (lyVar2 == null) {
+                            my.e(lyVar2);
                             return;
                         }
                         return;
                     }
-                    gyVar = (gy) message.obj;
-                    int i2 = gyVar.a;
-                    MediaCodec.CryptoInfo cryptoInfo = gyVar.c;
-                    long j = gyVar.d;
-                    int i3 = gyVar.e;
+                    lyVar = (ly) message.obj;
+                    int i2 = lyVar.a;
+                    MediaCodec.CryptoInfo cryptoInfo = lyVar.c;
+                    long j = lyVar.d;
+                    int i3 = lyVar.e;
                     try {
                         if (Build.VERSION.SDK_INT >= 31) {
-                            hyVar.a.queueSecureInputBuffer(i2, 0, cryptoInfo, j, i3);
+                            myVar.a.queueSecureInputBuffer(i2, 0, cryptoInfo, j, i3);
                         } else {
-                            synchronized (hy.n) {
-                                hyVar.a.queueSecureInputBuffer(i2, 0, cryptoInfo, j, i3);
+                            synchronized (my.n) {
+                                myVar.a.queueSecureInputBuffer(i2, 0, cryptoInfo, j, i3);
                             }
                         }
                     } catch (RuntimeException e3) {
-                        AtomicReference atomicReference4 = hyVar.d;
+                        AtomicReference atomicReference4 = myVar.d;
                         while (!atomicReference4.compareAndSet(null, e3) && atomicReference4.get() == null) {
                         }
                     }
                 }
-                gyVar2 = gyVar;
-                if (gyVar2 == null) {
+                lyVar2 = lyVar;
+                if (lyVar2 == null) {
                 }
             case 2:
                 a(message);
@@ -241,18 +241,18 @@ public final class d1 extends Handler {
             case 3:
                 byte[] bArr = (byte[]) message.obj;
                 if (bArr != null) {
-                    ArrayList arrayList = ((vc3) this.b).x;
+                    ArrayList arrayList = ((bd3) this.b).x;
                     int size = arrayList.size();
                     int i4 = 0;
                     while (i4 < size) {
                         Object obj = arrayList.get(i4);
                         i4++;
-                        sc3 sc3Var = (sc3) obj;
-                        sc3Var.p();
-                        if (Arrays.equals(sc3Var.v, bArr)) {
-                            if (message.what == 2 && sc3Var.p == 4) {
-                                String str = wjc.a;
-                                sc3Var.j(false);
+                        xc3 xc3Var = (xc3) obj;
+                        xc3Var.p();
+                        if (Arrays.equals(xc3Var.v, bArr)) {
+                            if (message.what == 2 && xc3Var.p == 4) {
+                                String str = dkc.a;
+                                xc3Var.j(false);
                                 return;
                             }
                             return;
@@ -262,61 +262,61 @@ public final class d1 extends Handler {
                 }
                 return;
             case 4:
-                jy4 jy4Var = (jy4) this.b;
-                iy4 iy4Var = jy4Var.g;
+                py4 py4Var = (py4) this.b;
+                oy4 oy4Var = py4Var.g;
                 int i5 = message.what;
                 if (i5 == 1) {
-                    iy4Var.getClass();
+                    oy4Var.getClass();
                     return;
                 }
                 if (i5 == 2) {
-                    jy4Var.f.removeMessages(3);
-                    jy4Var.j = false;
-                    jy4Var.k = true;
-                    iy4Var.onLongPress(jy4Var.n);
+                    py4Var.f.removeMessages(3);
+                    py4Var.j = false;
+                    py4Var.k = true;
+                    oy4Var.onLongPress(py4Var.n);
                     return;
                 }
                 if (i5 != 3) {
-                    ucc.e(message, "Unknown message ");
+                    lec.e(message, "Unknown message ");
                     return;
                 }
-                hy4 hy4Var = jy4Var.h;
-                if (hy4Var != null) {
-                    if (jy4Var.i) {
-                        jy4Var.j = true;
+                ny4 ny4Var = py4Var.h;
+                if (ny4Var != null) {
+                    if (py4Var.i) {
+                        py4Var.j = true;
                         return;
                     } else {
-                        ((PhotoViewer) hy4Var).f1(jy4Var.n);
+                        ((PhotoViewer) ny4Var).f1(py4Var.n);
                         return;
                     }
                 }
                 return;
             case 5:
-                ky4 ky4Var = (ky4) this.b;
-                ly4 ly4Var = ky4Var.f;
+                qy4 qy4Var = (qy4) this.b;
+                ry4 ry4Var = qy4Var.f;
                 int i6 = message.what;
                 if (i6 == 1) {
-                    ly4Var.onShowPress(ky4Var.m);
+                    ry4Var.onShowPress(qy4Var.m);
                     return;
                 }
                 if (i6 == 2) {
-                    ky4Var.e.removeMessages(3);
-                    ky4Var.i = false;
-                    ky4Var.j = true;
-                    ly4Var.onLongPress(ky4Var.m);
+                    qy4Var.e.removeMessages(3);
+                    qy4Var.i = false;
+                    qy4Var.j = true;
+                    ry4Var.onLongPress(qy4Var.m);
                     return;
                 }
                 if (i6 != 3) {
-                    ucc.e(message, "Unknown message ");
+                    lec.e(message, "Unknown message ");
                     return;
                 }
-                ly4 ly4Var2 = ky4Var.g;
-                if (ly4Var2 != null) {
-                    if (ky4Var.h) {
-                        ky4Var.i = true;
+                ry4 ry4Var2 = qy4Var.g;
+                if (ry4Var2 != null) {
+                    if (qy4Var.h) {
+                        qy4Var.i = true;
                         return;
                     } else {
-                        ly4Var2.onSingleTapConfirmed(ky4Var.m);
+                        ry4Var2.onSingleTapConfirmed(qy4Var.m);
                         return;
                     }
                 }
@@ -326,34 +326,34 @@ public final class d1 extends Handler {
                 int i8 = message.arg1;
                 Object obj2 = message.obj;
                 Bundle peekData = message.peekData();
-                SparseArray sparseArray = ((py6) this.b).j;
-                rf9 rf9Var = (rf9) sparseArray.get(i8);
-                if (rf9Var == null) {
+                SparseArray sparseArray = ((uy6) this.b).j;
+                bg9 bg9Var = (bg9) sparseArray.get(i8);
+                if (bg9Var == null) {
                     Log.w("MR2Provider", "Pending callback not found for control request.");
                     return;
                 }
                 sparseArray.remove(i8);
                 if (i7 == 3) {
-                    rf9Var.b((Bundle) obj2);
+                    bg9Var.b((Bundle) obj2);
                     return;
                 } else {
                     if (i7 == 4) {
-                        rf9.a(peekData != null ? peekData.getString("error") : null, (Bundle) obj2);
+                        bg9.a(peekData != null ? peekData.getString("error") : null, (Bundle) obj2);
                         return;
                     }
                     return;
                 }
             case 7:
-                xy6 xy6Var = (xy6) this.b;
-                d1 d1Var = xy6Var.N;
+                cz6 cz6Var = (cz6) this.b;
+                d1 d1Var = cz6Var.N;
                 int i9 = message.what;
                 if (i9 == 1) {
-                    xy6Var.e((List) message.obj);
+                    cz6Var.e((List) message.obj);
                     return;
                 }
                 if (i9 == 2) {
-                    if (xy6Var.r.isEmpty()) {
-                        xy6Var.i(2);
+                    if (cz6Var.r.isEmpty()) {
+                        cz6Var.i(2);
                         d1Var.removeMessages(2);
                         d1Var.removeMessages(3);
                         d1Var.sendMessageDelayed(d1Var.obtainMessage(3), 15000L);
@@ -361,59 +361,59 @@ public final class d1 extends Handler {
                     }
                     return;
                 }
-                if (i9 == 3 && xy6Var.r.isEmpty()) {
-                    xy6Var.i(3);
+                if (i9 == 3 && cz6Var.r.isEmpty()) {
+                    cz6Var.i(3);
                     d1Var.removeMessages(2);
                     d1Var.removeMessages(3);
                     d1Var.removeMessages(1);
-                    xy6Var.f.h(xy6Var.h);
+                    cz6Var.f.h(cz6Var.h);
                     return;
                 }
                 return;
             case 8:
                 if (message.what == 1) {
-                    tz6 tz6Var = (tz6) this.b;
+                    zz6 zz6Var = (zz6) this.b;
                     List list = (List) message.obj;
-                    tz6Var.G = SystemClock.uptimeMillis();
-                    tz6Var.s.clear();
-                    tz6Var.s.addAll(list);
-                    tz6Var.w.D();
+                    zz6Var.G = SystemClock.uptimeMillis();
+                    zz6Var.s.clear();
+                    zz6Var.s.addAll(list);
+                    zz6Var.w.D();
                     return;
                 }
                 return;
             case 9:
-                e07 e07Var = (e07) this.b;
+                k07 k07Var = (k07) this.b;
                 int i10 = message.what;
                 if (i10 == 1) {
-                    e07Var.n();
+                    k07Var.n();
                     return;
                 } else {
-                    if (i10 != 2 || e07Var.N == null) {
+                    if (i10 != 2 || k07Var.N == null) {
                         return;
                     }
-                    e07Var.N = null;
-                    e07Var.o();
+                    k07Var.N = null;
+                    k07Var.o();
                     return;
                 }
             case 10:
-                j07 j07Var = (j07) this.b;
+                p07 p07Var = (p07) this.b;
                 int i11 = message.what;
                 if (i11 != 1) {
                     if (i11 == 2) {
-                        j07Var.b = false;
-                        j07Var.f((oz6) j07Var.h);
+                        p07Var.b = false;
+                        p07Var.f((uz6) p07Var.h);
                         return;
                     }
                     return;
                 }
-                j07Var.c = false;
-                yi4 yi4Var = (yi4) j07Var.f;
-                if (yi4Var != null) {
-                    hr4 hr4Var = (hr4) j07Var.n;
-                    t35 t35Var = (t35) yi4Var.b;
-                    q07 d = t35Var.d(j07Var);
+                p07Var.c = false;
+                kt4 kt4Var = (kt4) p07Var.f;
+                if (kt4Var != null) {
+                    jr4 jr4Var = (jr4) p07Var.n;
+                    z35 z35Var = (z35) kt4Var.b;
+                    w07 d = z35Var.d(p07Var);
                     if (d != null) {
-                        t35Var.m(d, hr4Var);
+                        z35Var.m(d, jr4Var);
                         return;
                     }
                     return;
@@ -426,13 +426,13 @@ public final class d1 extends Handler {
                 b(message);
                 return;
             case 13:
-                f17 f17Var = (f17) message.obj;
-                z17 z17Var = (z17) this.b;
-                if (z17Var.Y(f17Var)) {
-                    e17 e17Var = f17Var.e;
-                    e17Var.getClass();
-                    e17Var.e();
-                    z17Var.k0(f17Var);
+                l17 l17Var = (l17) message.obj;
+                f27 f27Var = (f27) this.b;
+                if (f27Var.Y(l17Var)) {
+                    k17 k17Var = l17Var.e;
+                    k17Var.getClass();
+                    k17Var.e();
+                    f27Var.j0(l17Var);
                     return;
                 }
                 return;

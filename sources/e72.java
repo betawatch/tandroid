@@ -1,32 +1,32 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import android.content.Context;
+import android.view.View;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class e72 implements qx4 {
-    public final WeakReference a;
+public final class e72 extends m96 {
+    public final /* synthetic */ ds0 r;
 
-    public e72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
-        this.a = new WeakReference(chatAttachAlertPhotoLayout);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e72(ds0 ds0Var, Context context) {
+        super(context);
+        this.r = ds0Var;
     }
 
-    @Override // qx4
-    public final void a(nx4 nx4Var, int[] iArr) {
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.a.get();
-        if (chatAttachAlertPhotoLayout == null) {
-            rx4.a().c(this);
-            return;
-        }
-        boolean z = ChatAttachAlertPhotoLayout.J1;
-        if (chatAttachAlertPhotoLayout.S != null) {
-            if (nx4Var == chatAttachAlertPhotoLayout.i1 && chatAttachAlertPhotoLayout.j1 == null) {
-                return;
-            }
-            chatAttachAlertPhotoLayout.j1 = nx4Var;
-            pl.r(chatAttachAlertPhotoLayout.k1);
-            chatAttachAlertPhotoLayout.g0();
-        }
+    @Override // m96
+    public final int k(int i, View view) {
+        int topScrollOffset;
+        int k = super.k(i, view);
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.r.R;
+        int paddingTop = chatAttachAlertPhotoLayout.Q.getPaddingTop();
+        topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
+        return k - (paddingTop - topScrollOffset);
+    }
+
+    @Override // m96
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

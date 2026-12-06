@@ -1,41 +1,29 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.util.Pair;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class gqb {
-    public static final gqb e = new gqb(false, new dqb(TLObject.FLAG_31, -2147483647), jqb.U, 0.0f);
-    public final boolean a;
-    public final dqb b;
-    public final vpb c;
-    public final float d;
+public final class gqb extends ArrayList {
+    public final Class a;
+    public final Class b;
 
-    public gqb(boolean z, dqb dqbVar, vpb vpbVar, float f) {
-        this.a = z;
-        this.b = dqbVar;
-        this.c = vpbVar;
-        this.d = f;
+    public gqb(Class cls, Class cls2) {
+        this.a = cls;
+        this.b = cls2;
     }
 
-    public final vpb a(boolean z) {
-        vpb vpbVar = jqb.U;
-        vpb vpbVar2 = this.c;
-        return vpbVar2 != vpbVar ? vpbVar2 : this.d == 0.0f ? z ? jqb.V : jqb.W : jqb.a0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final ou9 h() {
+        int size = size();
+        Object[] objArr = (Object[]) Array.newInstance((Class<?>) this.a, size);
+        Object[] objArr2 = (Object[]) Array.newInstance((Class<?>) this.b, size);
+        for (int i = 0; i < size; i++) {
+            objArr[i] = ((Pair) get(i)).first;
+            objArr2[i] = ((Pair) get(i)).second;
         }
-        if (obj == null || gqb.class != obj.getClass()) {
-            return false;
-        }
-        gqb gqbVar = (gqb) obj;
-        return this.c.equals(gqbVar.c) && this.b.equals(gqbVar.b);
-    }
-
-    public final int hashCode() {
-        return this.c.hashCode() + (this.b.hashCode() * 31);
+        return new ou9(objArr, objArr2);
     }
 }

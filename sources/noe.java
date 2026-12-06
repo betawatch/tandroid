@@ -1,19 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class noe implements gx7 {
-    public static final noe a = new noe();
+import android.hardware.biometrics.BiometricPrompt;
+import android.os.Build;
+import android.security.identity.IdentityCredential;
+import android.security.keystore.KeyGenParameterSpec;
+import android.util.Log;
+import java.io.IOException;
+import java.security.InvalidAlgorithmParameterException;
+import java.security.InvalidKeyException;
+import java.security.KeyStore;
+import java.security.KeyStoreException;
+import java.security.NoSuchAlgorithmException;
+import java.security.NoSuchProviderException;
+import java.security.Signature;
+import java.security.UnrecoverableKeyException;
+import java.security.cert.CertificateException;
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.Mac;
+import javax.crypto.NoSuchPaddingException;
+import javax.crypto.SecretKey;
 
-    static {
-        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)));
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public abstract class noe {
+    public static lk0 a() {
+        try {
+            KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
+            keyStore.load(null);
+            KeyGenParameterSpec.Builder b = k63.b("androidxBiometric", 3);
+            k63.d(b);
+            k63.e(b);
+            KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
+            k63.c(keyGenerator, k63.a(b));
+            keyGenerator.generateKey();
+            SecretKey secretKey = (SecretKey) keyStore.getKey("androidxBiometric", null);
+            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
+            cipher.init(1, secretKey);
+            return new lk0(cipher);
+        } catch (IOException | InvalidAlgorithmParameterException | InvalidKeyException | KeyStoreException | NoSuchAlgorithmException | NoSuchProviderException | UnrecoverableKeyException | CertificateException | NoSuchPaddingException e) {
+            Log.w("CryptoObjectUtils", "Failed to create fake crypto object.", e);
+            return null;
+        }
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static BiometricPrompt.CryptoObject b(lk0 lk0Var) {
+        IdentityCredential identityCredential;
+        if (lk0Var == null) {
+            return null;
         }
-        throw null;
+        Cipher cipher = lk0Var.b;
+        if (cipher != null) {
+            return l63.b(cipher);
+        }
+        Signature signature = lk0Var.a;
+        if (signature != null) {
+            return l63.a(signature);
+        }
+        Mac mac = lk0Var.c;
+        if (mac != null) {
+            return l63.c(mac);
+        }
+        if (Build.VERSION.SDK_INT < 30 || (identityCredential = lk0Var.d) == null) {
+            return null;
+        }
+        return m63.a(identityCredential);
     }
 }

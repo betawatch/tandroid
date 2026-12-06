@@ -1,68 +1,35 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class igc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jgc b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ h71 d;
-    public final /* synthetic */ TLRPC.TL_error e;
+public final class igc implements Executor {
+    public static final igc a;
+    public static final Handler b;
+    public static final /* synthetic */ igc[] c;
 
-    public /* synthetic */ igc(jgc jgcVar, TLObject tLObject, h71 h71Var, TLRPC.TL_error tL_error) {
-        this.a = (byte) 1;
-        this.b = jgcVar;
-        this.c = tLObject;
-        this.d = h71Var;
-        this.e = tL_error;
+    static {
+        igc igcVar = new igc("INSTANCE", 0);
+        a = igcVar;
+        c = new igc[]{igcVar};
+        b = new Handler(Looper.getMainLooper());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.e;
-        TLObject tLObject = this.c;
-        h71 h71Var = this.d;
-        jgc jgcVar = this.b;
-        switch (b) {
-            case 0:
-                kgc kgcVar = jgcVar.i;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
-                    kgcVar.getClass();
-                    r1 = false;
-                }
-                h71Var.a(Boolean.valueOf(r1));
-                kgcVar.getClass();
-                break;
-            case 1:
-                kgc kgcVar2 = jgcVar.i;
-                boolean z = tLObject instanceof TLRPC.Updates;
-                if (z) {
-                    kh7.s1(kgcVar2.a).Z3((TLRPC.Updates) tLObject, false);
-                }
-                x41.a(kgcVar2.a).b();
-                h71Var.a(Boolean.valueOf(z && tL_error == null));
-                break;
-            default:
-                kgc kgcVar3 = jgcVar.i;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
-                    kgcVar3.getClass();
-                    r1 = false;
-                }
-                h71Var.a(Boolean.valueOf(r1));
-                kgcVar3.getClass();
-                break;
-        }
+    public static igc valueOf(String str) {
+        return (igc) Enum.valueOf(igc.class, str);
     }
 
-    public /* synthetic */ igc(jgc jgcVar, h71 h71Var, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = jgcVar;
-        this.d = h71Var;
-        this.c = tLObject;
-        this.e = tL_error;
+    public static igc[] values() {
+        return (igc[]) c.clone();
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        b.post(runnable);
     }
 }

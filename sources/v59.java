@@ -1,116 +1,26 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class v59 extends HorizontalScrollView {
-    public ue8 a;
-    public e69 b;
-    public final zvb c;
-    public final Paint d;
-    public int e;
-    public float f;
-    public final /* synthetic */ j69 h;
+public final /* synthetic */ class v59 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ f69 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v59(j69 j69Var, Activity activity) {
-        super(activity);
-        this.h = j69Var;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.e = -1;
-        this.f = Float.NaN;
-        setHorizontalScrollBarEnabled(false);
-        setOverScrollMode(2);
-        setFillViewport(true);
-        setWillNotDraw(false);
-        zvb zvbVar = new zvb((byte) 12, activity, this);
-        this.c = zvbVar;
-        zvbVar.setOrientation(0);
-        zvbVar.setGravity(16);
-        zvbVar.setPadding(pl.M(3.0f), 0, pl.M(3.0f), 0);
-        addView(zvbVar, new FrameLayout.LayoutParams(-2, -1));
-        paint.setColor(1560281087);
+    public /* synthetic */ v59(f69 f69Var) {
+        this.b = f69Var;
     }
 
-    public final void a(int i, boolean z) {
-        if (i == this.e || i < 0) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        f69 f69Var = this.b;
+        switch (b) {
+            case 0:
+                f69Var.e();
+                break;
+            default:
+                f69Var.e();
+                break;
         }
-        zvb zvbVar = this.c;
-        if (i < zvbVar.getChildCount()) {
-            this.e = i;
-            if (!z) {
-                this.f = Float.NaN;
-            }
-            View childAt = zvbVar.getChildAt(i);
-            int left = childAt.getLeft() - pl.M(30.0f);
-            int M = pl.M(30.0f) + childAt.getRight();
-            if (left >= getScrollX()) {
-                if (M > getWidth() + getScrollX()) {
-                    if (z) {
-                        smoothScrollTo(M - getWidth(), 0);
-                    } else {
-                        scrollTo(M - getWidth(), 0);
-                    }
-                }
-            } else if (z) {
-                smoothScrollTo(left, 0);
-            } else {
-                scrollTo(left, 0);
-            }
-            zvbVar.invalidate();
-        }
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.view.View
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        ue8 ue8Var = this.a;
-        if (ue8Var != null) {
-            canvas2 = canvas;
-            ((l69) ue8Var.b).k0(canvas2, (v59) ue8Var.c, getScrollX(), getWidth() + getScrollX(), getHeight());
-        } else {
-            canvas2 = canvas;
-        }
-        super.draw(canvas2);
-        e69 e69Var = this.b;
-        if (e69Var != null) {
-            float scrollX = getScrollX();
-            float width = getWidth() + getScrollX();
-            float height = getHeight();
-            l69 l69Var = e69Var.a;
-            RectF rectF = l69Var.q0;
-            float f = l69Var.b0;
-            rectF.set(scrollX + f, 0.0f + l69Var.c0, width - f, height - l69Var.d0);
-            l69Var.p0.a(rectF.height() / 2.0f, 1.0f, 0, canvas2, rectF);
-        }
-    }
-
-    public void setSections(ArrayList<t59> arrayList) {
-        zvb zvbVar = this.c;
-        zvbVar.removeAllViews();
-        for (int i = 0; i < arrayList.size(); i++) {
-            t59 t59Var = arrayList.get(i);
-            Context context = getContext();
-            byte b = t59Var.a;
-            u59 u59Var = new u59(this.h, context, b, b == 2 ? (TLRPC.Document) t59Var.c.get(0) : null);
-            u59Var.setOnClickListener(new w0(this, i, (byte) 22));
-            u59Var.setContentDescription(t59Var.b);
-            zvbVar.addView(u59Var, new LinearLayout.LayoutParams(pl.M(34.0f), pl.M(30.0f)));
-        }
-        this.e = -1;
-        this.f = Float.NaN;
     }
 }

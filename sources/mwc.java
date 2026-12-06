@@ -1,45 +1,39 @@
 // default package
 
-import android.view.View;
+import android.util.Base64;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class mwc implements uu3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ twc b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public abstract class mwc {
+    public static final us5 a = new us5(new int[]{0, 2, 1}, 3);
+    public static final us5 b = new us5(new int[]{0, 2, 1, 3, 4}, 5);
+    public static final us5 c = new us5(new int[]{0, 2, 1, 5, 3, 4}, 6);
+    public static final us5 d = us5.c(2, 1, 6, 5, 3, 4);
+    public static final us5 e = us5.c(2, 1, 7, 5, 6, 3, 4);
 
-    public /* synthetic */ mwc(twc twcVar, byte b) {
-        this.a = b;
-        this.b = twcVar;
-    }
-
-    @Override // uu3
-    public final void a(axa axaVar, float f, float f2) {
-        byte b = this.a;
-        twc twcVar = this.b;
-        switch (b) {
-            case 0:
-                twcVar.C = f;
-                twcVar.a.invalidate();
-                break;
-            case 1:
-                twcVar.c0 = f;
-                em1 em1Var = twcVar.a;
-                em1Var.invalidate();
-                if (em1Var.getParent() instanceof View) {
-                    ((View) em1Var.getParent()).invalidate();
-                    break;
+    public static rk7 a(List list) {
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < list.size(); i++) {
+            String str = (String) list.get(i);
+            String str2 = dkc.a;
+            String[] split = str.split("=", 2);
+            if (split.length != 2) {
+                vnd.f("VorbisUtil", "Failed to parse Vorbis comment: ".concat(str));
+            } else if (split[0].equals("METADATA_BLOCK_PICTURE")) {
+                try {
+                    arrayList.add(kk8.d(new r48(Base64.decode(split[1], 0))));
+                } catch (RuntimeException e2) {
+                    vnd.g("VorbisUtil", "Failed to parse vorbis picture", e2);
                 }
-                break;
-            default:
-                twcVar.a0 = f;
-                em1 em1Var2 = twcVar.a;
-                em1Var2.invalidate();
-                if (em1Var2.getParent() instanceof View) {
-                    ((View) em1Var2.getParent()).invalidate();
-                    break;
-                }
-                break;
+            } else {
+                arrayList.add(new jwc(split[0], split[1]));
+            }
         }
+        if (arrayList.isEmpty()) {
+            return null;
+        }
+        return new rk7(arrayList);
     }
 }

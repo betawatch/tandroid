@@ -1,41 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ov9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mc9 b;
-    public final /* synthetic */ Exception c;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraView;
 
-    public /* synthetic */ ov9(mc9 mc9Var, Exception exc, byte b) {
-        this.a = b;
-        this.b = mc9Var;
-        this.c = exc;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ov9 implements CameraView.CameraViewDelegate, CameraController.VideoTakeCallback {
+    public final /* synthetic */ qv9 a;
+
+    public /* synthetic */ ov9(qv9 qv9Var) {
+        this.a = qv9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Exception exc = this.c;
-        mc9 mc9Var = this.b;
-        switch (b) {
-            case 0:
-                ((yv9) mc9Var.b).h(exc);
-                break;
-            default:
-                yv9 yv9Var = (yv9) mc9Var.b;
-                yv9Var.m.a("recording segment interrupted in state=".concat(io9.A(yv9Var.b0)), exc);
-                int i = yv9Var.b0;
-                if (i != 3) {
-                    if (i == 2) {
-                        yv9Var.E = true;
-                        break;
-                    }
-                } else {
-                    yv9Var.q();
-                    break;
-                }
-                break;
+    @Override // org.telegram.messenger.camera.CameraView.CameraViewDelegate
+    public final void onCameraInit() {
+        qv9 qv9Var = this.a;
+        pv9 pv9Var = qv9Var.a;
+        if (qv9Var.c > 0) {
+            return;
+        }
+        CameraController.getInstance().recordVideo(pv9Var.getCameraSessionObject(), qv9Var.b, false, new ov9(qv9Var), new nv9(qv9Var, (byte) 1), pv9Var, true);
+    }
+
+    @Override // org.telegram.messenger.camera.CameraController.VideoTakeCallback
+    public final void onFinishVideoRecording(String str, long j) {
+        long currentTimeMillis = System.currentTimeMillis();
+        qv9 qv9Var = this.a;
+        qv9Var.d = currentTimeMillis;
+        ul.r(qv9Var.h);
+        if (qv9Var.y) {
+            return;
+        }
+        if (j <= 1000) {
+            qv9Var.a(false);
+            return;
+        }
+        qv9Var.a.destroy(true, null);
+        tp0 tp0Var = qv9Var.n;
+        if (tp0Var != null) {
+            tp0Var.a(qv9Var.b, str, Long.valueOf(j));
         }
     }
 }

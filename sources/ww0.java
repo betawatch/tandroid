@@ -1,58 +1,297 @@
 // default package
 
-import org.telegram.ui.PasscodeActivity;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ww0 implements aua {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ww0 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ ay0 b;
 
-    public /* synthetic */ ww0(Object obj, byte b) {
+    public /* synthetic */ ww0(ay0 ay0Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = ay0Var;
     }
 
-    @Override // aua
-    public final void M(int i, boolean z) {
-        sl6 sl6Var;
-        t48 t48Var;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        Object obj = this.b;
+        final ay0 ay0Var = this.b;
         switch (b) {
             case 0:
-                mx0 mx0Var = ((vx0) obj).x;
-                if (i > pl.M(20.0f)) {
-                    mx0Var.d(mx0Var.getTopActionBarOffsetY() + (-mx0Var.getOffsetY()));
-                    break;
-                }
+                final byte b2 = 3;
+                ul.e3(new Runnable() { // from class: gx0
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        t7d t7dVar;
+                        t7d t7dVar2;
+                        t7d t7dVar3;
+                        t7d t7dVar4;
+                        t7d t7dVar5;
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ay0 ay0Var2 = ay0Var;
+                        switch (b3) {
+                            case 0:
+                                if (tL_error2 == null && (t7dVar = ay0Var2.x0) != null) {
+                                    t7dVar.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tL_error2 == null && (t7dVar2 = ay0Var2.x0) != null) {
+                                    t7dVar2.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                if (tL_error2 == null && (t7dVar3 = ay0Var2.x0) != null) {
+                                    t7dVar3.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 3:
+                                if (tL_error2 == null && (t7dVar4 = ay0Var2.x0) != null) {
+                                    t7dVar4.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tL_error2 == null && (t7dVar5 = ay0Var2.x0) != null) {
+                                    t7dVar5.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
                 break;
             case 1:
-                dm6 dm6Var = (dm6) obj;
-                if (i > pl.M(20.0f) && dm6Var.s1()) {
-                    pl.v1(dm6Var.fragmentView);
-                }
-                if (i <= pl.M(20.0f) && (sl6Var = dm6Var.U) != null) {
-                    sl6Var.run();
-                    dm6Var.U = null;
-                    break;
-                }
+                ul.e3(new c40(ay0Var, tL_error, (byte) 21));
                 break;
             case 2:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (i >= pl.M(20.0f) && (t48Var = passcodeActivity.U) != null) {
-                    t48Var.run();
-                    passcodeActivity.U = null;
-                    break;
-                }
+                final byte b3 = 1;
+                ul.e3(new Runnable() { // from class: gx0
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        t7d t7dVar;
+                        t7d t7dVar2;
+                        t7d t7dVar3;
+                        t7d t7dVar4;
+                        t7d t7dVar5;
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ay0 ay0Var2 = ay0Var;
+                        switch (b32) {
+                            case 0:
+                                if (tL_error2 == null && (t7dVar = ay0Var2.x0) != null) {
+                                    t7dVar.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tL_error2 == null && (t7dVar2 = ay0Var2.x0) != null) {
+                                    t7dVar2.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                if (tL_error2 == null && (t7dVar3 = ay0Var2.x0) != null) {
+                                    t7dVar3.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 3:
+                                if (tL_error2 == null && (t7dVar4 = ay0Var2.x0) != null) {
+                                    t7dVar4.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tL_error2 == null && (t7dVar5 = ay0Var2.x0) != null) {
+                                    t7dVar5.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 3:
+                final byte b4 = 4;
+                ul.e3(new Runnable() { // from class: gx0
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        t7d t7dVar;
+                        t7d t7dVar2;
+                        t7d t7dVar3;
+                        t7d t7dVar4;
+                        t7d t7dVar5;
+                        byte b32 = b4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ay0 ay0Var2 = ay0Var;
+                        switch (b32) {
+                            case 0:
+                                if (tL_error2 == null && (t7dVar = ay0Var2.x0) != null) {
+                                    t7dVar.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tL_error2 == null && (t7dVar2 = ay0Var2.x0) != null) {
+                                    t7dVar2.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                if (tL_error2 == null && (t7dVar3 = ay0Var2.x0) != null) {
+                                    t7dVar3.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 3:
+                                if (tL_error2 == null && (t7dVar4 = ay0Var2.x0) != null) {
+                                    t7dVar4.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tL_error2 == null && (t7dVar5 = ay0Var2.x0) != null) {
+                                    t7dVar5.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 4:
+                final byte b5 = 0;
+                ul.e3(new Runnable() { // from class: gx0
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        t7d t7dVar;
+                        t7d t7dVar2;
+                        t7d t7dVar3;
+                        t7d t7dVar4;
+                        t7d t7dVar5;
+                        byte b32 = b5;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ay0 ay0Var2 = ay0Var;
+                        switch (b32) {
+                            case 0:
+                                if (tL_error2 == null && (t7dVar = ay0Var2.x0) != null) {
+                                    t7dVar.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tL_error2 == null && (t7dVar2 = ay0Var2.x0) != null) {
+                                    t7dVar2.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                if (tL_error2 == null && (t7dVar3 = ay0Var2.x0) != null) {
+                                    t7dVar3.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 3:
+                                if (tL_error2 == null && (t7dVar4 = ay0Var2.x0) != null) {
+                                    t7dVar4.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tL_error2 == null && (t7dVar5 = ay0Var2.x0) != null) {
+                                    t7dVar5.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
                 break;
             default:
-                u2d u2dVar = (u2d) obj;
-                if (i <= pl.M(20.0f)) {
-                    i = 0;
-                }
-                u2dVar.n = i;
-                u2dVar.onInsets(u2dVar.r, u2dVar.s, u2dVar.w, u2dVar.x);
+                final byte b6 = 2;
+                ul.e3(new Runnable() { // from class: gx0
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        t7d t7dVar;
+                        t7d t7dVar2;
+                        t7d t7dVar3;
+                        t7d t7dVar4;
+                        t7d t7dVar5;
+                        byte b32 = b6;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ay0 ay0Var2 = ay0Var;
+                        switch (b32) {
+                            case 0:
+                                if (tL_error2 == null && (t7dVar = ay0Var2.x0) != null) {
+                                    t7dVar.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tL_error2 == null && (t7dVar2 = ay0Var2.x0) != null) {
+                                    t7dVar2.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                if (tL_error2 == null && (t7dVar3 = ay0Var2.x0) != null) {
+                                    t7dVar3.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 3:
+                                if (tL_error2 == null && (t7dVar4 = ay0Var2.x0) != null) {
+                                    t7dVar4.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tL_error2 == null && (t7dVar5 = ay0Var2.x0) != null) {
+                                    t7dVar5.a(tLObject2);
+                                    ay0Var2.s();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
                 break;
         }
     }

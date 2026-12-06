@@ -1,157 +1,79 @@
 // default package
 
 import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewTreeObserver;
-import android.view.WindowManager;
-import android.widget.PopupWindow;
-import java.lang.reflect.Field;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public abstract class w7a extends PopupWindow {
-    public static final Field c;
-    public static final f8 d = new f8();
-    public final ViewTreeObserver.OnScrollChangedListener a;
-    public ViewTreeObserver b;
+public final class w7a extends FrameLayout {
+    public final TextView a;
+    public final g99 b;
+    public final ImageView c;
+    public float d;
+    public ValueAnimator e;
+    public final /* synthetic */ r8a f;
 
-    static {
-        Field field = null;
-        try {
-            field = PopupWindow.class.getDeclaredField("mOnScrollChangedListener");
-            field.setAccessible(true);
-        } catch (NoSuchFieldException unused) {
-        }
-        c = field;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w7a(r8a r8aVar, Context context, boolean z) {
+        super(context);
+        this.f = r8aVar;
+        LinearLayout j = to9.j(context, 0);
+        addView(j, n0f.e(-2, -2, z ? 3 : 17));
+        g99 g99Var = new g99(context);
+        this.b = g99Var;
+        g99Var.f(R.raw.unlock_icon, 20, 20, null);
+        int i = svb.Lf;
+        nvb nvbVar = r8aVar.a1;
+        qwb.s(g99Var, i, nvbVar, PorterDuff.Mode.SRC_ATOP);
+        j.addView(g99Var, n0f.o(20, 20));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        qwb.X(textView, i, nvbVar);
+        textView.setTypeface(ul.o());
+        textView.setTextSize(1, 14.0f);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        j.addView(textView, n0f.r(-2, -2, 17));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setImageResource(R.drawable.msg_close);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        qwb.s(imageView, svb.Nf, nvbVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, n0f.e(24, 24, 21));
     }
 
-    public w7a(g8a g8aVar) {
-        super(g8aVar, -2, -2);
-        setFocusable(true);
-        setAnimationStyle(0);
-        setOutsideTouchable(true);
-        setClippingEnabled(true);
-        setInputMethodMode(0);
-        setSoftInputMode(4);
-        Field field = c;
-        if (field != null) {
-            try {
-                this.a = (ViewTreeObserver.OnScrollChangedListener) field.get(this);
-                field.set(this, d);
-            } catch (Exception unused) {
-                this.a = null;
-            }
-        }
+    public final void a(String str, boolean z) {
+        this.a.setText(str);
+        b(z);
     }
 
-    public final void a() {
-        View rootView = getContentView().getRootView();
-        WindowManager windowManager = (WindowManager) getContentView().getContext().getSystemService("window");
-        WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) rootView.getLayoutParams();
-        layoutParams.flags |= 2;
-        layoutParams.dimAmount = 0.2f;
-        windowManager.updateViewLayout(rootView, layoutParams);
-    }
-
-    public final /* synthetic */ void b() {
-        super.dismiss();
-    }
-
-    public final void c(View view) {
-        if (getContentView() instanceof g8a) {
-            ((g8a) getContentView()).r(new v7a(this, (byte) 0));
-        }
-        ViewTreeObserver.OnScrollChangedListener onScrollChangedListener = this.a;
-        if (onScrollChangedListener != null) {
-            ViewTreeObserver viewTreeObserver = view.getWindowToken() != null ? view.getViewTreeObserver() : null;
-            ViewTreeObserver viewTreeObserver2 = this.b;
-            if (viewTreeObserver != viewTreeObserver2) {
-                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
-                    this.b.removeOnScrollChangedListener(onScrollChangedListener);
-                }
-                this.b = viewTreeObserver;
-                if (viewTreeObserver != null) {
-                    viewTreeObserver.addOnScrollChangedListener(onScrollChangedListener);
-                }
-            }
-        }
-    }
-
-    @Override // android.widget.PopupWindow
-    public void dismiss() {
-        if (!(getContentView() instanceof g8a)) {
-            super.dismiss();
-            return;
-        }
-        g8a g8aVar = (g8a) getContentView();
-        byte b = 1;
-        v7a v7aVar = new v7a(this, (byte) 1);
-        Integer num = g8aVar.a2;
-        if (num != null) {
-            g8a.e2.put(num, g8aVar.s0.d0());
-        }
-        ValueAnimator valueAnimator = g8aVar.X1;
+    public final void b(boolean z) {
+        ValueAnimator valueAnimator = this.e;
         if (valueAnimator != null) {
             valueAnimator.cancel();
-            g8aVar.X1 = null;
+            this.e = null;
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        g8aVar.X1 = ofFloat;
-        ofFloat.addUpdateListener(new i6a(g8aVar, b));
-        g8aVar.X1.addListener(new ik8(g8aVar, v7aVar, (byte) 14));
-        g8aVar.X1.setDuration(200L);
-        g8aVar.X1.setInterpolator(j63.h);
-        g8aVar.X1.start();
-        x6a x6aVar = g8aVar.g0;
-        if (x6aVar != null) {
-            pl.v1(x6aVar.h);
-        }
-        View rootView = getContentView().getRootView();
-        WindowManager windowManager = (WindowManager) getContentView().getContext().getSystemService("window");
-        if (rootView.getLayoutParams() == null || !(rootView.getLayoutParams() instanceof WindowManager.LayoutParams)) {
-            return;
-        }
-        WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) rootView.getLayoutParams();
-        try {
-            int i = layoutParams.flags;
-            if ((i & 2) != 0) {
-                layoutParams.flags = i & (-3);
-                layoutParams.dimAmount = 0.0f;
-                windowManager.updateViewLayout(rootView, layoutParams);
-            }
-        } catch (Exception unused) {
-        }
+        this.d = z ? 1.0f : 0.0f;
+        float M = (1.0f - this.d) * ul.M(-8.0f);
+        g99 g99Var = this.b;
+        g99Var.setTranslationX(M);
+        this.a.setTranslationX((1.0f - this.d) * ul.M(-8.0f));
+        g99Var.setAlpha(this.d);
     }
 
-    @Override // android.widget.PopupWindow
-    public final void showAsDropDown(View view) {
-        super.showAsDropDown(view);
-        c(view);
-    }
-
-    @Override // android.widget.PopupWindow
-    public final void showAtLocation(View view, int i, int i2, int i3) {
-        ViewTreeObserver viewTreeObserver;
-        super.showAtLocation(view, i, i2, i3);
-        ViewTreeObserver.OnScrollChangedListener onScrollChangedListener = this.a;
-        if (onScrollChangedListener == null || (viewTreeObserver = this.b) == null) {
-            return;
-        }
-        if (viewTreeObserver.isAlive()) {
-            this.b.removeOnScrollChangedListener(onScrollChangedListener);
-        }
-        this.b = null;
-    }
-
-    @Override // android.widget.PopupWindow
-    public final void showAsDropDown(View view, int i, int i2) {
-        super.showAsDropDown(view, i, i2);
-        c(view);
-    }
-
-    @Override // android.widget.PopupWindow
-    public final void showAsDropDown(View view, int i, int i2, int i3) {
-        super.showAsDropDown(view, i, i2, i3);
-        c(view);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(30.0f), TLObject.FLAG_30));
     }
 }

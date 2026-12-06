@@ -1,126 +1,59 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.graphics.Paint;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class alc extends dlc {
-    public xp d;
-    public float e;
-    public xp f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public Paint.Cap l;
-    public Paint.Join m;
-    public float n;
+public final class alc extends c4 {
+    public static final Parcelable.Creator<alc> CREATOR = new u2e(7);
+    public final String a;
+    public final String b;
 
-    @Override // clc
-    public final boolean a() {
-        return this.f.n() || this.d.n();
+    public alc(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0027  */
-    @Override // clc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean b(int[] iArr) {
-        boolean z;
-        xp xpVar;
-        xp xpVar2 = this.f;
-        boolean z2 = true;
-        if (xpVar2.n()) {
-            ColorStateList colorStateList = (ColorStateList) xpVar2.d;
-            int colorForState = colorStateList.getColorForState(iArr, colorStateList.getDefaultColor());
-            if (colorForState != xpVar2.b) {
-                xpVar2.b = colorForState;
-                z = true;
-                xpVar = this.d;
-                if (xpVar.n()) {
-                    ColorStateList colorStateList2 = (ColorStateList) xpVar.d;
-                    int colorForState2 = colorStateList2.getColorForState(iArr, colorStateList2.getDefaultColor());
-                    if (colorForState2 != xpVar.b) {
-                        xpVar.b = colorForState2;
-                        return z | z2;
-                    }
-                }
-                z2 = false;
-                return z | z2;
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            String str = this.a;
+            if (str != null) {
+                jSONObject.put("adTagUrl", str);
             }
+            String str2 = this.b;
+            if (str2 != null) {
+                jSONObject.put("adsResponse", str2);
+            }
+        } catch (JSONException unused) {
         }
-        z = false;
-        xpVar = this.d;
-        if (xpVar.n()) {
+        return jSONObject;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        z2 = false;
-        return z | z2;
+        if (!(obj instanceof alc)) {
+            return false;
+        }
+        alc alcVar = (alc) obj;
+        return we1.d(this.a, alcVar.a) && we1.d(this.b, alcVar.b);
     }
 
-    public float getFillAlpha() {
-        return this.h;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
-    public int getFillColor() {
-        return this.f.b;
-    }
-
-    public float getStrokeAlpha() {
-        return this.g;
-    }
-
-    public int getStrokeColor() {
-        return this.d.b;
-    }
-
-    public float getStrokeWidth() {
-        return this.e;
-    }
-
-    public float getTrimPathEnd() {
-        return this.j;
-    }
-
-    public float getTrimPathOffset() {
-        return this.k;
-    }
-
-    public float getTrimPathStart() {
-        return this.i;
-    }
-
-    public void setFillAlpha(float f) {
-        this.h = f;
-    }
-
-    public void setFillColor(int i) {
-        this.f.b = i;
-    }
-
-    public void setStrokeAlpha(float f) {
-        this.g = f;
-    }
-
-    public void setStrokeColor(int i) {
-        this.d.b = i;
-    }
-
-    public void setStrokeWidth(float f) {
-        this.e = f;
-    }
-
-    public void setTrimPathEnd(float f) {
-        this.j = f;
-    }
-
-    public void setTrimPathOffset(float f) {
-        this.k = f;
-    }
-
-    public void setTrimPathStart(float f) {
-        this.i = f;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 2, this.a);
+        u6f.l(parcel, 3, this.b);
+        u6f.s(parcel, r);
     }
 }

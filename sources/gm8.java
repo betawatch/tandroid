@@ -1,307 +1,157 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.os.Looper;
-import android.os.Trace;
-import android.util.Pair;
-import android.view.Surface;
-import java.util.List;
-import java.util.Locale;
-import java.util.concurrent.Executor;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.AnimationUtils;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class gm8 implements xnc {
-    public rs5 a;
-    public mr4 b;
-    public long c;
-    public int d;
-    public Executor e;
-    public final /* synthetic */ km8 f;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class gm8 extends Drawable {
+    public final Paint a;
+    public final int b;
+    public boolean c;
+    public float d;
+    public long e;
+    public View f;
+    public int g = yt7.d4;
+    public float h = 300.0f;
 
-    public gm8(km8 km8Var, Context context) {
-        this.f = km8Var;
-        wjc.O(context);
-        ps5 ps5Var = rs5.b;
-        this.a = yf9.e;
-        this.e = km8.q;
+    public gm8(int i) {
+        this.b = ul.M(i);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
     }
 
-    @Override // xnc
-    public final boolean a() {
-        return false;
-    }
-
-    @Override // xnc
-    public final void b(or3 or3Var) {
-        this.e = oq3.a;
-    }
-
-    @Override // xnc
-    public final Surface c() {
-        q4f.p(false);
-        throw null;
-    }
-
-    @Override // xnc
-    public final void d(Surface surface, tta ttaVar) {
-        km8 km8Var = this.f;
-        Pair pair = km8Var.l;
-        if (pair != null && ((Surface) pair.first).equals(surface) && ((tta) km8Var.l.second).equals(ttaVar)) {
-            return;
-        }
-        km8Var.l = Pair.create(surface, ttaVar);
-        int i = ttaVar.a;
-    }
-
-    @Override // xnc
-    public final void e(float f) {
-        km8 km8Var = this.f;
-        km8Var.i.c(f);
-        km8Var.e.e(f);
-    }
-
-    @Override // xnc
-    public final void f() {
-        km8 km8Var = this.f;
-        if (km8Var.d) {
-            km8Var.e.f();
+    public final void a(boolean z, boolean z2) {
+        if (this.c != z) {
+            this.c = z;
+            if (!z2) {
+                this.d = z ? 1.0f : 0.0f;
+            }
+            this.e = AnimationUtils.currentAnimationTimeMillis();
+            invalidateSelf();
         }
     }
 
-    @Override // xnc
-    public final void g() {
-        km8 km8Var = this.f;
-        if (km8Var.d) {
-            km8Var.e.g();
-        }
-    }
-
-    @Override // xnc
-    public final void h(mr4 mr4Var, long j, int i, List list) {
-        q4f.p(false);
-        this.a = rs5.q(list);
-        this.b = mr4Var;
-        lr4 a = mr4Var.a();
-        sn2 sn2Var = mr4Var.L;
-        if (sn2Var == null || !sn2Var.d()) {
-            sn2Var = sn2.h;
-        }
-        a.K = sn2Var;
-        new mr4(a);
-        throw null;
-    }
-
-    @Override // xnc
-    public final void i(long j) {
-        this.c = j;
-    }
-
-    @Override // xnc
-    public final void j() {
-        km8 km8Var = this.f;
-        if (km8Var.o >= -9223372036854775807L) {
-            km8Var.e.j();
-        }
-    }
-
-    @Override // xnc
-    public final void k(int i) {
-        this.f.e.k(i);
-    }
-
-    @Override // xnc
-    public final void l() {
-        int i = tta.c.a;
-        this.f.l = null;
-    }
-
-    @Override // xnc
-    public final boolean m(long j, jr6 jr6Var) {
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0062  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x009e  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x00e3  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x00a8  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0067  */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
         int i;
-        q4f.p(false);
-        long j2 = j + this.c;
-        km8 km8Var = this.f;
-        lmc lmcVar = km8Var.i;
-        long j3 = lmcVar.a == -9223372036854775807L ? -9223372036854775807L : (long) (((j2 - r3) * lmcVar.c) + lmcVar.b);
-        if (j3 != -9223372036854775807L) {
-            long j4 = km8Var.h;
-            if (j4 != -9223372036854775807L && j3 < j4 && (i = this.d) < 2) {
-                this.d = i + 1;
-                mr6 mr6Var = jr6Var.c;
-                uq6 uq6Var = jr6Var.a;
-                int i2 = jr6Var.b;
-                Trace.beginSection("dropVideoBuffer");
-                uq6Var.c(i2);
-                Trace.endSection();
-                mr6Var.Y0(0, 1);
-                return true;
-            }
+        Canvas canvas2;
+        f88 f88Var;
+        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+        long j = currentAnimationTimeMillis - this.e;
+        this.e = currentAnimationTimeMillis;
+        if (j > 18) {
+            j = 16;
         }
-        int i3 = km8Var.p;
-        if (i3 == -1 || i3 != 0) {
-            return false;
-        }
-        throw null;
-    }
-
-    @Override // xnc
-    public final boolean n(mr4 mr4Var) {
-        km8 km8Var = this.f;
-        boolean z = true;
-        q4f.p(km8Var.n == 0);
-        sn2 sn2Var = mr4Var.L;
-        if (sn2Var == null || !sn2Var.d()) {
-            sn2Var = sn2.h;
-        }
-        int i = sn2Var.c;
-        if (i == 7) {
-            try {
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 < 34) {
-                    if (i2 >= 33 && zve.b("EGL_EXT_gl_colorspace_bt2020_pq")) {
-                        eob eobVar = km8Var.f;
-                        Looper myLooper = Looper.myLooper();
-                        myLooper.getClass();
-                        km8Var.k = eobVar.a(myLooper, null);
-                        km8Var.b.a();
-                        throw null;
-                    }
-                }
-            } catch (y15 e) {
-                throw new wnc(e, mr4Var);
-            }
-        }
-        if (i == 6) {
-            if (Build.VERSION.SDK_INT < 33 || !zve.b("EGL_EXT_gl_colorspace_bt2020_pq")) {
-                z = false;
-            }
-        } else if (i == 7) {
-            z = zve.b("EGL_EXT_gl_colorspace_bt2020_hlg");
-        }
-        if (!z && Build.VERSION.SDK_INT >= 29) {
-            Locale locale = Locale.US;
-            qnd.f("PlaybackVidGraphWrapper", "Color transfer " + i + " is not supported. Falling back to OpenGl tone mapping.");
-            sn2 sn2Var2 = sn2.h;
-        } else if (i == 2 || i == 10) {
-            sn2 sn2Var3 = sn2.h;
-        }
-        eob eobVar2 = km8Var.f;
-        Looper myLooper2 = Looper.myLooper();
-        myLooper2.getClass();
-        km8Var.k = eobVar2.a(myLooper2, null);
-        km8Var.b.a();
-        throw null;
-    }
-
-    @Override // xnc
-    public final void o(boolean z) {
-        vq vqVar;
-        km8 km8Var = this.f;
-        pf3 pf3Var = km8Var.e;
-        if (km8Var.n == 1) {
-            km8Var.m++;
-            pf3Var.o(z);
-            while (true) {
-                int s = km8Var.j.s();
-                vqVar = km8Var.j;
-                if (s <= 1) {
-                    break;
+        boolean z = this.c;
+        if (z) {
+            float f = this.d;
+            if (f < 1.0f) {
+                float f2 = (j / this.h) + f;
+                this.d = f2;
+                if (f2 >= 1.0f) {
+                    this.d = 1.0f;
                 } else {
-                    vqVar.l();
+                    View view = this.f;
+                    if (view != null) {
+                        view.invalidate();
+                    }
+                    invalidateSelf();
+                }
+                Rect bounds = getBounds();
+                i = this.g;
+                if (i != 255) {
+                    canvas.save();
+                    canvas2 = canvas;
+                } else {
+                    canvas2 = canvas;
+                    canvas2.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, i, 31);
+                }
+                canvas2.translate(xg4.A(1.0f, this.d, ul.M(1.0f), bounds.centerX()), bounds.centerY());
+                float f3 = this.d * 500.0f;
+                float interpolation = f3 >= 100.0f ? n63.j.getInterpolation(f3 / 100.0f) * (-5.0f) : f3 < 484.0f ? (n63.j.getInterpolation((f3 - 100.0f) / 384.0f) * 95.0f) - 5.0f : 90.0f;
+                int i2 = this.b;
+                canvas2.scale((i2 * 1.45f) / ul.M(28.0f), (i2 * 1.5f) / ul.M(28.0f));
+                canvas2.rotate(interpolation);
+                f88Var = svb.x3;
+                if (f88Var != null) {
+                    Paint paint = this.a;
+                    f88Var.b(canvas2, paint, f3);
+                    canvas2.scale(1.0f, -1.0f);
+                    svb.x3.b(canvas2, paint, f3);
+                }
+                canvas2.restore();
+            }
+        }
+        if (!z) {
+            float f4 = this.d;
+            if (f4 > 0.0f) {
+                float f5 = f4 - (j / this.h);
+                this.d = f5;
+                if (f5 <= 0.0f) {
+                    this.d = 0.0f;
+                } else {
+                    View view2 = this.f;
+                    if (view2 != null) {
+                        view2.invalidate();
+                    }
+                    invalidateSelf();
                 }
             }
-            if (vqVar.s() == 1) {
-                ((jm8) km8Var.j.l()).getClass();
-                throw null;
-            }
-            km8Var.o = -9223372036854775807L;
-            gob gobVar = km8Var.k;
-            gobVar.getClass();
-            gobVar.e(new vj8(km8Var, (byte) 5));
         }
+        Rect bounds2 = getBounds();
+        i = this.g;
+        if (i != 255) {
+        }
+        canvas2.translate(xg4.A(1.0f, this.d, ul.M(1.0f), bounds2.centerX()), bounds2.centerY());
+        float f32 = this.d * 500.0f;
+        if (f32 >= 100.0f) {
+        }
+        int i22 = this.b;
+        canvas2.scale((i22 * 1.45f) / ul.M(28.0f), (i22 * 1.5f) / ul.M(28.0f));
+        canvas2.rotate(interpolation);
+        f88Var = svb.x3;
+        if (f88Var != null) {
+        }
+        canvas2.restore();
     }
 
-    @Override // xnc
-    public final void p(List list) {
-        if (this.a.equals(list)) {
-            return;
-        }
-        this.a = rs5.q(list);
-        mr4 mr4Var = this.b;
-        if (mr4Var == null) {
-            return;
-        }
-        lr4 a = mr4Var.a();
-        sn2 sn2Var = mr4Var.L;
-        if (sn2Var == null || !sn2Var.d()) {
-            sn2Var = sn2.h;
-        }
-        a.K = sn2Var;
-        new mr4(a);
-        throw null;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.b;
     }
 
-    @Override // xnc
-    public final void q(long j, long j2) {
-        this.f.e.q(j + this.c, j2);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.b;
     }
 
-    @Override // xnc
-    public final void r(boolean z) {
-        km8 km8Var = this.f;
-        if (km8Var.d) {
-            km8Var.e.r(z);
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    @Override // xnc
-    public final void release() {
-        km8 km8Var = this.f;
-        if (km8Var.n == 2) {
-            return;
-        }
-        gob gobVar = km8Var.k;
-        if (gobVar != null) {
-            gobVar.f();
-        }
-        km8Var.l = null;
-        km8Var.n = (byte) 2;
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.g = i;
     }
 
-    @Override // xnc
-    public final boolean s(boolean z) {
-        return this.f.e.a.b(false);
-    }
-
-    @Override // xnc
-    public final void t(imc imcVar) {
-        this.f.e.k = imcVar;
-    }
-
-    @Override // xnc
-    public final boolean v() {
-        return false;
-    }
-
-    @Override // xnc
-    public final void w() {
-        km8 km8Var = this.f;
-        if (km8Var.j.s() == 0) {
-            km8Var.e.w();
-            return;
-        }
-        vq vqVar = new vq();
-        if (km8Var.j.s() <= 0) {
-            km8Var.j = vqVar;
-        } else {
-            ((jm8) km8Var.j.l()).getClass();
-            throw null;
-        }
-    }
-
-    @Override // xnc
-    public final void u() {
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

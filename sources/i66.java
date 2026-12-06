@@ -1,35 +1,20 @@
 // default package
 
-import android.window.OnBackInvokedCallback;
-import org.telegram.ui.ActionBar.ActionBarLayout;
+import j$.util.function.Consumer$-CC;
+import java.util.function.Consumer;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class i66 implements OnBackInvokedCallback {
-    public final /* synthetic */ LaunchActivity a;
-
-    public i66(LaunchActivity launchActivity) {
-        this.a = launchActivity;
+public final class i66 implements Consumer {
+    @Override // java.util.function.Consumer
+    /* renamed from: accept */
+    public final void x(Object obj) {
+        ((Boolean) obj).getClass();
+        String str = LaunchActivity.C1;
     }
 
-    public final void onBackInvoked() {
-        boolean Q1 = pl.Q1();
-        LaunchActivity launchActivity = this.a;
-        if (Q1) {
-            launchActivity.onBackPressed();
-            return;
-        }
-        if (launchActivity.d0(true)) {
-            ActionBarLayout actionBarLayout = launchActivity.p0;
-            if (actionBarLayout == null) {
-                launchActivity.onBackPressed();
-            } else if (!actionBarLayout.j1) {
-                actionBarLayout.G();
-            } else {
-                actionBarLayout.j1 = false;
-                actionBarLayout.d(false);
-            }
-        }
+    public final /* synthetic */ Consumer andThen(Consumer consumer) {
+        return Consumer$-CC.$default$andThen(this, consumer);
     }
 }

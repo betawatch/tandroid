@@ -1,25 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class w2e {
-    public static j2e a(Object obj, Object obj2) {
-        j2e j2eVar = (j2e) obj;
-        j2e j2eVar2 = (j2e) obj2;
-        if (!j2eVar2.isEmpty()) {
-            if (!j2eVar.a) {
-                if (j2eVar.isEmpty()) {
-                    j2eVar = new j2e();
-                } else {
-                    j2e j2eVar3 = new j2e(j2eVar);
-                    j2eVar3.a = true;
-                    j2eVar = j2eVar3;
-                }
-            }
-            j2eVar.b();
-            if (!j2eVar2.isEmpty()) {
-                j2eVar.putAll(j2eVar2);
-            }
+public final class w2e implements nx7 {
+    public static final w2e a = new w2e();
+
+    static {
+        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)));
+    }
+
+    @Override // t54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return j2eVar;
+        throw null;
     }
 }

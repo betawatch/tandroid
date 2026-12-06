@@ -1,47 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.nio.ByteBuffer;
+import java.nio.channels.ByteChannel;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class k61 extends m61 {
-    public final int e;
-    public final int f;
+public final class k61 implements ByteChannel {
+    public ByteBuffer a;
 
-    public k61(byte[] bArr, int i, int i2) {
-        super(bArr);
-        m61.i(i, i + i2, bArr.length);
-        this.e = i;
-        this.f = i2;
+    @Override // java.nio.channels.Channel
+    public final boolean isOpen() {
+        return true;
     }
 
-    @Override // m61
-    public final byte h(int i) {
-        int i2 = this.f;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[this.e + i];
+    @Override // java.nio.channels.ReadableByteChannel
+    public final int read(ByteBuffer byteBuffer) {
+        int remaining = byteBuffer.remaining();
+        ByteBuffer byteBuffer2 = this.a;
+        if (byteBuffer2.remaining() <= 0) {
+            return -1;
         }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(io9.j(i, "Index < 0: "));
-        }
-        throw new ArrayIndexOutOfBoundsException(a10.h(i, i2, "Index > length: ", ", "));
+        byteBuffer.put((ByteBuffer) byteBuffer2.duplicate().limit(byteBuffer.remaining() + byteBuffer2.position()));
+        byteBuffer2.position(byteBuffer2.position() + remaining);
+        return remaining;
     }
 
-    @Override // m61
-    public final void k(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.e, bArr, 0, i);
+    @Override // java.nio.channels.WritableByteChannel
+    public final int write(ByteBuffer byteBuffer) {
+        int remaining = byteBuffer.remaining();
+        this.a.put(byteBuffer);
+        return remaining;
     }
 
-    @Override // m61
-    public final int l() {
-        return this.e;
-    }
-
-    @Override // m61
-    public final byte m(int i) {
-        return this.b[this.e + i];
-    }
-
-    @Override // m61
-    public final int size() {
-        return this.f;
+    @Override // java.nio.channels.Channel, java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

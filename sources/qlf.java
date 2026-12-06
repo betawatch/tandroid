@@ -1,34 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class qlf extends rrf {
+public final class qlf extends xrf {
     private static final qlf zzb;
     private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
+    private long zze;
+    private dsf zzf;
+    private dsf zzg;
 
     static {
         qlf qlfVar = new qlf();
         zzb = qlfVar;
-        rrf.e(qlf.class, qlfVar);
+        xrf.e(qlf.class, qlfVar);
     }
 
-    @Override // rrf
-    public final Object h(int i, rrf rrfVar) {
+    public qlf() {
+        btf btfVar = btf.d;
+        this.zzf = btfVar;
+        this.zzg = btfVar;
+    }
+
+    @Override // xrf
+    public final Object h(int i, xrf xrfVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new otf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
+            return new utf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001စ\u0000\u0002\u0017\u0003\u0017", new Object[]{"zzd", "zze", "zzf", "zzg"});
         }
         if (i2 == 3) {
             return new qlf();
         }
         if (i2 == 4) {
-            return new rle(zzb);
+            return new xle(zzb);
         }
         if (i2 != 5) {
             return null;

@@ -1,45 +1,41 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.ScrollView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wbc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ncc b;
-    public final /* synthetic */ long c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class wbc extends ScrollView {
+    public Drawable a;
+    public zm b;
+    public boolean c;
 
-    public /* synthetic */ wbc(ncc nccVar, long j, byte b) {
-        this.a = b;
-        this.b = nccVar;
-        this.c = j;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float e = this.b.e(false, canScrollVertically(-1) ? 1.0f : 0.0f) * 0.5f;
+        if (e > 0.0f) {
+            Drawable drawable = this.a;
+            if (drawable == null) {
+                drawable = getContext().getResources().getDrawable(R.drawable.header_shadow);
+                this.a = drawable;
+            }
+            drawable.setBounds(0, getScrollY(), getWidth(), this.a.getIntrinsicHeight() + getScrollY());
+            this.a.setAlpha((int) (e * 255.0f));
+            this.a.draw(canvas);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        ncc nccVar = this.b;
-        switch (b) {
-            case 0:
-                rt7.f(nccVar.currentAccount).k(rt7.Q1, Long.valueOf(j));
-                break;
-            default:
-                ArrayList arrayList = (ArrayList) nccVar.n.U.f(j);
-                if (arrayList != null) {
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        e97 e97Var = (e97) arrayList.get(i);
-                        if (e97Var == null || e97Var.k == null) {
-                            arrayList2.add(null);
-                        } else {
-                            arrayList2.add(nccVar.getMessagesStorage().e0(e97Var.f1(), e97.B0(e97Var.k)));
-                        }
-                    }
-                    pl.e3(new lw6((Object) nccVar, (Object) arrayList2, (Object) arrayList, (byte) 5));
-                    break;
-                }
-                break;
+    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
+        super.onNestedScroll(view, i, i2, i3, i4);
+        boolean canScrollVertically = canScrollVertically(-1);
+        if (this.c != canScrollVertically) {
+            invalidate();
+            this.c = canScrollVertically;
         }
     }
 }

@@ -1,109 +1,96 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.Iterator;
+import java.nio.charset.Charset;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ql1 implements View.OnLayoutChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public enum ql1 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(new int[]{0, 2}, new String[0]),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF31(new int[]{1, 3}, "ISO-8859-1"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF45(4, "ISO-8859-2"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF59(5, "ISO-8859-3"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF73(6, "ISO-8859-4"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF87(7, "ISO-8859-5"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF106(8, "ISO-8859-6"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF125(9, "ISO-8859-7"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF144(10, "ISO-8859-8"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF163(11, "ISO-8859-9"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF180(12, "ISO-8859-10"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF197(13, "ISO-8859-11"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF218(15, "ISO-8859-13"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF237(16, "ISO-8859-14"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF256(17, "ISO-8859-15"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF277(18, "ISO-8859-16"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF296(20, "Shift_JIS"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF315(21, "windows-1250"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF334(22, "windows-1251"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF353(23, "windows-1252"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF372(24, "windows-1256"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF393(25, "UTF-16BE", "UnicodeBig"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF412(26, "UTF-8"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF437(new int[]{27, yt7.z2}, "US-ASCII"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF457(new int[]{28}, new String[0]),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF480(29, "GB2312", "EUC_CN", "GBK"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF499(30, "EUC-KR");
 
-    public /* synthetic */ ql1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public static final HashMap c = new HashMap();
+    public static final HashMap d = new HashMap();
+    public final int[] a;
+    public final String[] b;
+
+    static {
+        for (ql1 ql1Var : values()) {
+            if (Charset.isSupported(ql1Var.name())) {
+                for (int i : ql1Var.a) {
+                    c.put(Integer.valueOf(i), ql1Var);
+                }
+                d.put(ql1Var.name(), ql1Var);
+                for (String str : ql1Var.b) {
+                    d.put(str, ql1Var);
+                }
+            }
+        }
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                rl1 rl1Var = (rl1) obj;
-                rl1Var.c.setPivotX(r3.getMeasuredWidth() * 0.7f);
-                rl1Var.b.setPivotX(r2.getMeasuredWidth() * 0.7f);
-                break;
-            case 1:
-                view.post((ze7) obj);
-                break;
-            case 2:
-                ((bw1) obj).Sc();
-                break;
-            case 3:
-                uy uyVar = ((w22) obj).b;
-                if (uyVar != null) {
-                    if (i != i5 || i2 != i6 || i3 != i7 || i4 != i8) {
-                        uyVar.requestLayout();
-                        break;
-                    }
-                }
-                break;
-            case 4:
-                t05 t05Var = (t05) obj;
-                if (i4 - i2 != i8 - i6) {
-                    pl.e3(new i05(t05Var, (byte) 2));
-                    break;
-                }
-                break;
-            case 5:
-                ny5 ny5Var = (ny5) obj;
-                if (ny5Var.G()) {
-                    ny5Var.R();
-                    break;
-                }
-                break;
-            case 6:
-                ((x16) obj).d();
-                break;
-            case 7:
-                ((bc8) obj).run();
-                break;
-            case 8:
-                ((fu9) obj).c0();
-                break;
-            case 9:
-                ((nia) obj).p0();
-                break;
-            case 10:
-                cbb cbbVar = (cbb) obj;
-                v79 v79Var = cbbVar.h;
-                if (v79Var != null && v79Var.getLayout() != null) {
-                    cbbVar.G = v79Var.getLayout().getLineWidth(0);
-                    break;
-                }
-                break;
-            case 11:
-                t0d t0dVar = (t0d) obj;
-                if (i3 - i != i7 - i5 || i4 - i2 != i8 - i6) {
-                    Iterator it = t0dVar.f.values().iterator();
-                    while (it.hasNext()) {
-                        ((s0d) it.next()).K = false;
-                    }
-                    t0dVar.h0();
-                    break;
-                }
-                break;
-            default:
-                w0d w0dVar = (w0d) obj;
-                if (i4 - i2 < i8 - i6) {
-                    ArrayList arrayList = w0dVar.w;
-                    int size = arrayList.size();
-                    int i9 = 0;
-                    while (i9 < size) {
-                        Object obj2 = arrayList.get(i9);
-                        i9++;
-                        b3d b3dVar = (b3d) obj2;
-                        if (b3dVar.hasFocus()) {
-                            b3dVar.requestRectangleOnScreen(new Rect(0, 0, b3dVar.getWidth(), b3dVar.getHeight()), true);
-                            break;
-                        }
-                    }
-                    break;
-                }
-                break;
-        }
+    ql1(int i, String... strArr) {
+        this.a = new int[]{i};
+        this.b = strArr;
+    }
+
+    public static ql1 a(Charset charset) {
+        return (ql1) d.get(charset.name());
+    }
+
+    ql1(int[] iArr, String... strArr) {
+        this.a = iArr;
+        this.b = strArr;
     }
 }

@@ -1,99 +1,99 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class c2 extends a06 implements wy2, rz2 {
-    public final jz2 d;
+public abstract class c2 extends f06 implements bz2, wz2 {
+    public final oz2 d;
 
-    public c2(jz2 jz2Var, boolean z) {
+    public c2(oz2 oz2Var, boolean z) {
         super(z);
-        y((mz5) jz2Var.get(tj5.c));
-        this.d = jz2Var.plus(this);
+        y((rz5) oz2Var.get(zj5.c));
+        this.d = oz2Var.plus(this);
     }
 
-    @Override // a06
+    @Override // f06
     public String D() {
         return super.D();
     }
 
-    @Override // a06
+    @Override // f06
     public final void G(Object obj) {
-        if (!(obj instanceof pr2)) {
+        if (!(obj instanceof tr2)) {
             Q(obj);
         } else {
-            pr2 pr2Var = (pr2) obj;
-            P(pr2Var.a, rx.a.getIntVolatile(pr2Var, pr2.b) != 0);
+            tr2 tr2Var = (tr2) obj;
+            P(tr2Var.a, wx.a.getIntVolatile(tr2Var, tr2.b) != 0);
         }
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public final void R(uz2 uz2Var, c2 c2Var, jv4 jv4Var) {
-        int ordinal = uz2Var.ordinal();
-        vgc vgcVar = vgc.a;
+    public final void R(zz2 zz2Var, c2 c2Var, ov4 ov4Var) {
+        int ordinal = zz2Var.ordinal();
+        chc chcVar = chc.a;
         if (ordinal == 0) {
             try {
-                gfc.c(hye.a(((og0) jv4Var).create(c2Var, this)), vgcVar);
+                nfc.c(lye.a(((tg0) ov4Var).create(c2Var, this)), chcVar);
                 return;
             } finally {
-                resumeWith(new xk9(th));
+                resumeWith(new il9(th));
             }
         }
         if (ordinal != 1) {
             if (ordinal == 2) {
-                hye.a(((og0) jv4Var).create(c2Var, this)).resumeWith(vgcVar);
+                lye.a(((tg0) ov4Var).create(c2Var, this)).resumeWith(chcVar);
                 return;
             }
             if (ordinal != 3) {
-                throw new qr2();
+                throw new ur2();
             }
             try {
-                jz2 jz2Var = this.d;
-                Object c = mqd.c(jz2Var, null);
+                oz2 oz2Var = this.d;
+                Object c = qqd.c(oz2Var, null);
                 try {
-                    gfc.a(2, jv4Var);
-                    Object invoke = jv4Var.invoke(c2Var, this);
-                    if (invoke != sz2.a) {
+                    nfc.a(2, ov4Var);
+                    Object invoke = ov4Var.invoke(c2Var, this);
+                    if (invoke != xz2.a) {
                         resumeWith(invoke);
                     }
                 } finally {
-                    mqd.a(jz2Var, c);
+                    qqd.a(oz2Var, c);
                 }
             } catch (Throwable th) {
             }
         }
     }
 
-    @Override // rz2
-    public final jz2 c() {
+    @Override // wz2
+    public final oz2 c() {
         return this.d;
     }
 
-    @Override // wy2
-    public final jz2 getContext() {
+    @Override // bz2
+    public final oz2 getContext() {
         return this.d;
     }
 
-    @Override // a06
+    @Override // f06
     public final String l() {
         return getClass().getSimpleName().concat(" was cancelled");
     }
 
-    @Override // wy2
+    @Override // bz2
     public final void resumeWith(Object obj) {
-        Throwable a = yk9.a(obj);
+        Throwable a = jl9.a(obj);
         if (a != null) {
-            obj = new pr2(a, false);
+            obj = new tr2(a, false);
         }
         Object C = C(obj);
-        if (C == lnd.b) {
+        if (C == qnd.b) {
             return;
         }
         g(C);
     }
 
-    @Override // a06
-    public final void x(qr2 qr2Var) {
-        ome.a(this.d, qr2Var);
+    @Override // f06
+    public final void x(ur2 ur2Var) {
+        ume.a(this.d, ur2Var);
     }
 
     public void Q(Object obj) {

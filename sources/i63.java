@@ -1,16 +1,19 @@
 // default package
 
-import android.hardware.biometrics.BiometricPrompt;
-import android.security.identity.IdentityCredential;
+import android.media.MediaCodec;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class i63 {
-    public static BiometricPrompt.CryptoObject a(IdentityCredential identityCredential) {
-        return new BiometricPrompt.CryptoObject(identityCredential);
+public final class i63 {
+    public final MediaCodec.CryptoInfo a;
+    public final MediaCodec.CryptoInfo.Pattern b = a3.b();
+
+    public i63(MediaCodec.CryptoInfo cryptoInfo) {
+        this.a = cryptoInfo;
     }
 
-    public static IdentityCredential b(BiometricPrompt.CryptoObject cryptoObject) {
-        return cryptoObject.getIdentityCredential();
+    public final void a(int i, int i2) {
+        this.b.set(i, i2);
+        this.a.setPattern(this.b);
     }
 }

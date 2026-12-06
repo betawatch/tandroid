@@ -1,118 +1,155 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RenderNode;
-import android.os.Build;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import java.io.File;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class oib extends FrameLayout {
-    public final Rect a;
-    public final Rect b;
-    public RenderNode c;
-    public final /* synthetic */ bjb d;
+public final class oib extends q38 {
+    public boolean d2;
+    public final /* synthetic */ kjb e2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oib(bjb bjbVar, Activity activity) {
-        super(activity);
-        this.d = bjbVar;
-        this.a = new Rect();
-        this.b = new Rect();
+    public oib(kjb kjbVar, Context context, boolean z, File file, boolean z2, boolean z3, jjb jjbVar, Activity activity, int i, Bitmap bitmap, Bitmap bitmap2, int i2, ArrayList arrayList, ufb ufbVar, int i3, int i4, us6 us6Var, wm0 wm0Var, b83 b83Var, r10 r10Var, zib zibVar) {
+        super(context, z, file, z2, z3, jjbVar, activity, i, bitmap, bitmap2, i2, arrayList, ufbVar, i3, i4, us6Var, wm0Var, b83Var, r10Var, zibVar);
+        this.e2 = kjbVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        Canvas canvas2;
-        int i = Build.VERSION.SDK_INT;
-        if (i < 31 || !canvas.isHardwareAccelerated() || pl.n0) {
-            z = false;
-            canvas2 = canvas;
-        } else {
-            RenderNode renderNode = this.c;
-            if (renderNode == null) {
-                renderNode = new RenderNode("StoryRecorder.PreviewView");
-                this.c = renderNode;
-            }
-            renderNode.setPosition(0, 0, getWidth(), getHeight());
-            canvas2 = this.c.beginRecording();
-            z = true;
+    @Override // l64
+    public final void B(boolean z) {
+        kjb kjbVar = this.e2;
+        kjbVar.p1.a(true, z, kjbVar.j0);
+    }
+
+    @Override // l64
+    public final void C() {
+        kjb kjbVar = this.e2;
+        kjbVar.w1.I0(false);
+        kjbVar.d1.clearAnimation();
+        ViewPropertyAnimator duration = kjbVar.d1.animate().alpha(0.0f).setDuration(180L);
+        n63 n63Var = n63.g;
+        duration.setInterpolator(n63Var).start();
+        if (kjbVar.h0 != 2) {
+            kjbVar.Z0.clearAnimation();
+            kjbVar.Z0.animate().alpha(0.0f).setDuration(180L).setInterpolator(n63Var).start();
         }
-        super.dispatchDraw(canvas2);
-        if (!z || i < 31) {
+        P0(o(), false);
+    }
+
+    public final void P0(boolean z, boolean z2) {
+        kjb kjbVar = this.e2;
+        cdc cdcVar = kjbVar.q1;
+        if (!z) {
+            cdcVar.a(false, z2);
+            kjbVar.q1.clearAnimation();
+            kjbVar.q1.animate().alpha(0.0f).withEndAction(new p28(this, (byte) 1)).setDuration(180L).setInterpolator(n63.g).setStartDelay(z2 ? 500L : 0L).start();
+        } else {
+            cdcVar.setVisibility(0);
+            kjbVar.q1.setAlpha(0.0f);
+            kjbVar.q1.clearAnimation();
+            kjbVar.q1.animate().alpha(1.0f).setDuration(180L).setInterpolator(n63.g).start();
+        }
+    }
+
+    @Override // l64
+    public final void d(boolean z) {
+        kjb kjbVar = this.e2;
+        kjbVar.p1.b(kjbVar.d1.getText());
+        kjbVar.p1.a(false, z && this.d2, null);
+    }
+
+    @Override // l64
+    public final void e(boolean z) {
+        n64 n64Var;
+        if (!o()) {
+            z = false;
+        }
+        kjb kjbVar = this.e2;
+        kjbVar.d1.clearAnimation();
+        ViewPropertyAnimator duration = kjbVar.d1.animate().alpha(kjbVar.h0 == -1 ? 1.0f : 0.0f).setDuration(180L);
+        n63 n63Var = n63.g;
+        duration.setInterpolator(n63Var).start();
+        kjbVar.Z0.clearAnimation();
+        ViewPropertyAnimator animate = kjbVar.Z0.animate();
+        int i = kjbVar.h0;
+        animate.alpha((i == -1 || i == 2) ? 1.0f : 0.0f).setDuration(180L).setInterpolator(n63Var).start();
+        P0(false, z);
+        if (z && (n64Var = this.j0) != null) {
+            v0(n64Var);
+        }
+        N0();
+        this.P1 = true;
+        this.d2 = false;
+    }
+
+    @Override // l64
+    public final void f() {
+        this.d2 = false;
+        P0(o(), false);
+        this.e2.p1.a(false, false, null);
+    }
+
+    @Override // l64
+    public final void g() {
+        this.d2 = true;
+        this.e2.w1.I0(false);
+        P0(false, false);
+    }
+
+    @Override // q38
+    public final void i0() {
+        kjb kjbVar = this.e2;
+        kjbVar.d1.f.l();
+        kjbVar.l0(0, false, true);
+        n64 n64Var = this.j0;
+        if (!(n64Var instanceof ktb) || this.k0) {
             return;
         }
-        this.c.endRecording();
-        rm0 rm0Var = this.d.s0;
-        if (rm0Var != null) {
-            rm0Var.g(this, this.c);
+        ktb ktbVar = (ktb) n64Var;
+        if (ktbVar instanceof qd1) {
+            qd1 qd1Var = (qd1) ktbVar;
+            qd1Var.z();
+            if (qd1Var.E0 == null) {
+                return;
+            }
         }
-        canvas.drawRenderNode(this.c);
+        this.k0 = true;
+        ktbVar.q();
+        View focusedView = ktbVar.getFocusedView();
+        focusedView.requestFocus();
+        ul.G3(focusedView);
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        ValueAnimator valueAnimator = this.d.F;
-        if (valueAnimator == null || !valueAnimator.isRunning()) {
-            super.invalidate();
-        }
+    @Override // l64
+    public final void j(boolean z) {
+        this.e2.q1.a(z, false);
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (Build.VERSION.SDK_INT >= 29) {
-            int i5 = i3 - i;
-            int i6 = i4 - i2;
-            int M = i6 - pl.M(120.0f);
-            int M2 = pl.M(40.0f);
-            Rect rect = this.a;
-            rect.set(0, M, M2, i6);
-            int M3 = i5 - pl.M(40.0f);
-            int M4 = i6 - pl.M(120.0f);
-            Rect rect2 = this.b;
-            rect2.set(M3, M4, i5, i6);
-            setSystemGestureExclusionRects(Arrays.asList(rect, rect2));
+    @Override // q38
+    public final void s0(boolean z) {
+        kjb kjbVar = this.e2;
+        zib zibVar = kjbVar.Y0;
+        if (zibVar != null) {
+            zibVar.x(6, z);
+            e91 e91Var = kjbVar.k1;
+            if (e91Var != null) {
+                ((gm8) e91Var.c).a(kjbVar.Y0.j(), true);
+            }
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        bjb bjbVar = this.d;
-        cf8 cf8Var = bjbVar.G1;
-        if (cf8Var != null) {
-            float measuredWidth = cf8Var.getMeasuredWidth();
-            float measuredHeight = bjbVar.G1.getMeasuredHeight();
-            rc9 rc9Var = cf8Var.e;
-            rc9Var.a = 0.0f;
-            rc9Var.b = 0.0f;
-            rc9Var.c = measuredWidth;
-            rc9Var.d = measuredHeight;
-        }
-        af8 af8Var = bjbVar.F1;
-        if (af8Var != null) {
-            float measuredWidth2 = af8Var.getMeasuredWidth();
-            float measuredHeight2 = bjbVar.F1.getMeasuredHeight();
-            sta staVar = af8Var.d;
-            staVar.a = measuredWidth2;
-            staVar.b = measuredHeight2;
+        ajb ajbVar = kjbVar.d1;
+        if (ajbVar != null) {
+            ajbVar.e0 = z;
+            ajbVar.M.b(z);
         }
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        xib xibVar = this.d.w2;
-        if (xibVar == null) {
-            return super.onTouchEvent(motionEvent);
-        }
-        xibVar.h(motionEvent);
-        return true;
+    @Override // l64
+    public final void x() {
+        this.e2.w1.I0(false);
     }
 }

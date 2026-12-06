@@ -1,95 +1,148 @@
 // default package
 
-import android.content.Context;
-import android.media.AudioManager;
-import android.os.Handler;
-import android.os.Looper;
+import android.media.AudioDescriptor;
+import android.os.SystemClock;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class b10 {
-    public final vmb a;
-    public final Handler b;
-    public d94 c;
-    public o00 d;
-    public byte f;
-    public e10 h;
-    public float g = 1.0f;
-    public byte e = 0;
+public final /* synthetic */ class b10 implements pc6, td, nwb, owb, qm0, sw7 {
+    public final /* synthetic */ byte a;
 
-    public b10(Context context, Looper looper, d94 d94Var) {
-        this.a = b8f.a(new z00(context, (byte) 0));
-        this.c = d94Var;
-        this.b = new Handler(looper);
+    public /* synthetic */ b10(byte b) {
+        this.a = b;
     }
 
-    public final void a() {
-        byte b = this.e;
-        if (b == 1 || b == 0 || this.h == null) {
-            return;
-        }
-        h10.a((AudioManager) this.a.get(), this.h);
+    public static /* bridge */ /* synthetic */ AudioDescriptor a(Object obj) {
+        return (AudioDescriptor) obj;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b(int i) {
-        if (this.e != i) {
-            this.e = i;
-            float f = i == 4 ? 0.2f : 1.0f;
-            if (this.g != f) {
-                this.g = f;
-                d94 d94Var = this.c;
-                if (d94Var != null) {
-                    d94Var.h.h(34);
-                }
-            }
-        }
+    @Override // sw7
+    public final String d(int i) {
+        return String.valueOf(i);
     }
 
-    public final int c(int i, boolean z) {
-        byte b;
-        c10 c10Var;
-        byte b2 = 0;
-        if (i == 1 || (b = this.f) != 1) {
-            a();
-            b(0);
-            return 1;
+    @Override // owb
+    public final void e(int i, View view) {
+        ((c8) view).d(i, i);
+    }
+
+    @Override // nwb
+    public final int h(View view) {
+        c8 c8Var = (c8) view;
+        if (c8Var.getTextView() != null) {
+            return c8Var.getTextView().getCurrentTextColor();
         }
-        byte b3 = this.e;
-        if (z) {
-            if (b3 != 2) {
-                e10 e10Var = this.h;
-                if (e10Var == null) {
-                    if (e10Var == null) {
-                        c10Var = new c10();
-                        o00 o00Var = o00.i;
-                        c10Var.a = b;
+        return 0;
+    }
+
+    @Override // pc6
+    public final void invoke(Object obj) {
+        long j;
+        x40 x40Var;
+        switch (this.a) {
+            case 2:
+                lc3 lc3Var = (lc3) obj;
+                nc3 nc3Var = lc3Var.a;
+                if (lc3Var == nc3Var.j && nc3Var.n != null) {
+                    ij2 ij2Var = nc3Var.p;
+                    int i = ij2Var.b;
+                    if (i != -1) {
+                        long j2 = ((v10) ij2Var.e).f / i;
+                        n50 n50Var = nc3Var.t;
+                        n50Var.getClass();
+                        j = dkc.Z(n50Var.a.getSampleRate(), j2);
                     } else {
-                        c10 c10Var2 = new c10();
-                        c10Var2.a = e10Var.a;
-                        c10Var = c10Var2;
+                        j = -9223372036854775807L;
                     }
-                    o00 o00Var2 = this.d;
-                    boolean z2 = o00Var2 != null && o00Var2.a == 1;
-                    o00Var2.getClass();
-                    this.h = new e10(c10Var.a, new y00(this, b2), this.b, o00Var2, z2, true);
+                    nc3Var.n.J0(dkc.i0(j), ((v10) nc3Var.p.e).f, SystemClock.elapsedRealtime() - nc3Var.Z);
+                    break;
                 }
-                int i2 = h10.i((AudioManager) this.a.get(), this.h);
-                if (i2 == 1 || i2 == 2) {
-                    b(2);
-                    return 1;
+                break;
+            case 3:
+                x40 x40Var2 = ((lc3) obj).a.n;
+                if (x40Var2 != null) {
+                    x40Var2.w(new zj5((byte) 14));
+                    break;
                 }
-                b(1);
-                return -1;
-            }
-        } else {
-            if (b3 == 1) {
-                return -1;
-            }
-            if (b3 == 3) {
-                return 0;
-            }
+                break;
+            case 4:
+                lc3 lc3Var2 = (lc3) obj;
+                nc3 nc3Var2 = lc3Var2.a;
+                if (lc3Var2 == nc3Var2.j && (x40Var = nc3Var2.n) != null && nc3Var2.R) {
+                    x40Var.D0();
+                    break;
+                }
+                break;
+            case 5:
+                lc3 lc3Var3 = (lc3) obj;
+                nc3 nc3Var3 = lc3Var3.a;
+                if (lc3Var3 == nc3Var3.j && nc3Var3.P) {
+                    nc3Var3.Q = true;
+                    break;
+                }
+                break;
+            default:
+                x40 x40Var3 = ((kc3) obj).a.n;
+                if (x40Var3 != null) {
+                    x40Var3.f0();
+                    break;
+                }
+                break;
         }
-        return 1;
+    }
+
+    @Override // qm0
+    public final int l(nvb nvbVar, boolean z) {
+        switch (this.a) {
+            case 10:
+                return z ? svb.r1(0.9f, -15658735) : c2e.m(wc6.e(262144) ? 0.82f : 0.76f, svb.w0(svb.d6, nvbVar), -14145496);
+            case 11:
+                return svb.r1(wc6.e(262144) ? 0.85f : 0.76f, svb.w0(svb.d6, nvbVar));
+            case 12:
+                if (!wc6.e(256)) {
+                    return svb.x0(null, svb.G8, false);
+                }
+                return svb.r1(z ? 0.85f : 0.825f, svb.x0(null, svb.G8, false));
+            case 13:
+                return c2e.m(wc6.e(262144) ? 0.85f : 0.76f, svb.w0(svb.d6, nvbVar), svb.w0(svb.Je, nvbVar));
+            case 14:
+                return c2e.m(wc6.e(262144) ? 0.85f : 0.8f, svb.w0(svb.a7, nvbVar), svb.w0(svb.d6, nvbVar));
+            case 15:
+                return c2e.m(wc6.e(262144) ? 0.85f : 0.76f, svb.w0(svb.d6, nvbVar), svb.w0(svb.Ol, nvbVar));
+            case 16:
+                return c2e.m(wc6.e(262144) ? 0.85f : 0.76f, svb.w0(svb.d6, nvbVar), svb.w0(svb.Ol, nvbVar));
+            case 17:
+                return 855638016;
+            case 18:
+                return TLObject.FLAG_30;
+            case 19:
+                return svb.r1(0.88f, svb.w0(svb.d6, nvbVar));
+            case 20:
+                return svb.r1(wc6.e(262144) ? 0.85f : 0.76f, svb.w0(svb.uj, nvbVar));
+            case 21:
+                return svb.r1(z ? 0.82f : 0.78f, svb.w0(svb.h5, nvbVar));
+            case 22:
+                return svb.r1(0.075f, -16777216);
+            case 23:
+                return svb.r1(z ? 0.85f : 0.825f, svb.w0(svb.G8, nvbVar));
+            case 24:
+                return c2e.m(wc6.e(262144) ? 0.85f : 0.76f, svb.w0(svb.d6, nvbVar), svb.w0(svb.Nl, nvbVar));
+            case 25:
+                return svb.r1(wc6.e(262144) ? 0.85f : 0.76f, svb.w0(svb.d6, nvbVar));
+            case 26:
+                return svb.r1(0.78f, svb.w0(svb.h5, nvbVar));
+            case 27:
+                return svb.r1(0.7f, svb.w0(svb.d6, nvbVar));
+            default:
+                wc6.e(262144);
+                return 0;
+        }
+    }
+
+    @Override // td
+    public final void r(wd wdVar, int i) {
+        wdVar.dismiss();
     }
 }

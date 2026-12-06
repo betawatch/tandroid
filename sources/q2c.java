@@ -1,58 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public enum q2c extends f4c {
+public enum q2c extends m4c {
     public q2c() {
-        super("BeforeAttributeName", 33);
+        super("ScriptDataDoubleEscapeStart", 27);
     }
 
-    @Override // f4c
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        char d = jl1Var.d();
-        r2c r2cVar = f4c.Y;
-        if (d == 0) {
-            p1cVar.m(this);
-            p1cVar.i.A();
-            jl1Var.q();
-            p1cVar.c = r2cVar;
-            return;
-        }
-        if (d != ' ') {
-            if (d != '\"' && d != '\'') {
-                if (d == '/') {
-                    p1cVar.c = f4c.f0;
-                    return;
-                }
-                a2c a2cVar = f4c.a;
-                if (d == 65535) {
-                    p1cVar.l(this);
-                    p1cVar.c = a2cVar;
-                    return;
-                }
-                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                    return;
-                }
-                switch (d) {
-                    case rt7.w0 /* 60 */:
-                    case rt7.x0 /* 61 */:
-                        break;
-                    case rt7.y0 /* 62 */:
-                        p1cVar.k();
-                        p1cVar.c = a2cVar;
-                        break;
-                    default:
-                        p1cVar.i.A();
-                        jl1Var.q();
-                        p1cVar.c = r2cVar;
-                        break;
-                }
-                return;
-            }
-            p1cVar.m(this);
-            p1cVar.i.A();
-            p1cVar.i.u(d);
-            p1cVar.c = r2cVar;
-        }
+    @Override // m4c
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        m4c.a(w1cVar, pl1Var, m4c.S, m4c.L);
     }
 }

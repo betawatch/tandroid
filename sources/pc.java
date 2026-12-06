@@ -1,242 +1,197 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.text.TextUtils;
+import android.util.Base64;
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class pc extends Drawable {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+public abstract class pc {
+    public static final LongSparseArray a = new LongSparseArray();
+    public static final LongSparseArray b = new LongSparseArray();
 
-    public pc(int i, hvb hvbVar, Context context, boolean z) {
-        this.a = (byte) 3;
-        this.c = new asb(ag6.G(i, z ? "BoostLevelPlus" : "BoostLevel", new Object[0]), 12.0f, pl.o());
-        Drawable e = a10.e(context, R.drawable.mini_switch_lock);
-        this.b = e;
-        e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        this.d = new pr8(lvb.Ck, lvb.Dk, -1, -1, hvbVar);
-    }
-
-    public final void a() {
-        ((um) this.d).e(true, 0.0f);
-        invalidateSelf();
-    }
-
-    public final void c(int i) {
-        Rect rect = (Rect) this.c;
-        if (rect.left == 0 && rect.top == 0 && rect.right == 0 && rect.bottom == i) {
-            return;
+    public static TL_aicompose.AiComposeTone a(int i, TL_aicompose.InputAiComposeTone inputAiComposeTone) {
+        if (inputAiComposeTone == null) {
+            return null;
         }
-        rect.set(0, 0, 0, i);
-        onBoundsChange(getBounds());
-        invalidateSelf();
+        ArrayList arrayList = qh7.s1(i).Q1().b;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
+            if ((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneID) && (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) && ((TL_aicompose.inputAiComposeToneID) inputAiComposeTone).id == ((TL_aicompose.TL_aiComposeTone) aiComposeTone).id) {
+                return aiComposeTone;
+            }
+            if ((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneSlug) && (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) && TextUtils.equals(((TL_aicompose.inputAiComposeToneSlug) inputAiComposeTone).slug, ((TL_aicompose.TL_aiComposeTone) aiComposeTone).slug)) {
+                return aiComposeTone;
+            }
+            if ((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneDefault) && (aiComposeTone instanceof TL_aicompose.TL_aiComposeToneDefault) && TextUtils.equals(((TL_aicompose.inputAiComposeToneDefault) inputAiComposeTone).tone, ((TL_aicompose.TL_aiComposeToneDefault) aiComposeTone).tone)) {
+                return aiComposeTone;
+            }
+        }
+        return null;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                Drawable drawable = (Drawable) obj2;
-                drawable.setBounds(getBounds());
-                drawable.draw(canvas);
-                float e = ((um) obj3).e(false, 1.0f);
-                float width = (r0.width() * 0.352f) + r0.left;
-                float height = (r0.height() * 0.248f) + r0.top;
-                float width2 = r0.width() * 0.105f * ((float) (1.0d - Math.sin(pl.s(e, 0.0f, 2.0f, 1.5f) * 3.141592653589793d)));
-                float width3 = (r0.width() * 0.215f) + r0.left;
-                float height2 = (r0.height() * 0.43f) + r0.top;
-                float width4 = r0.width() * 0.09f * ((float) (1.0d - Math.sin(pl.s(e, 1.0f, 2.0f, 1.5f) * 3.141592653589793d)));
-                Drawable drawable2 = (Drawable) obj;
-                drawable2.setBounds((int) (width - width2), (int) (height - width2), (int) (width + width2), (int) (height + width2));
-                drawable2.draw(canvas);
-                drawable2.setBounds((int) (width3 - width4), (int) (height2 - width4), (int) (width3 + width4), (int) (height2 + width4));
-                drawable2.draw(canvas);
-                break;
-            case 1:
-                Paint paint = (Paint) obj2;
-                Rect rect = (Rect) obj3;
-                if (!rect.isEmpty() && paint.getAlpha() != 0 && !pl.n0) {
-                    canvas.drawRect(rect, paint);
-                    break;
+    public static oc b(int i, long j) {
+        oc ocVar;
+        if (j == 0) {
+            return null;
+        }
+        if (!ai3.B(j)) {
+            yw6 d0 = yw6.d0(i);
+            d0.k();
+            TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) d0.r1.f(j);
+            if (inputaicomposestyle != null) {
+                oc ocVar2 = new oc();
+                ocVar2.c = TextUtils.isEmpty(inputaicomposestyle.to_lang) ? null : inputaicomposestyle.to_lang;
+                TL_aicompose.InputAiComposeTone d = d(inputaicomposestyle.tone);
+                ocVar2.d = d;
+                ocVar2.b = inputaicomposestyle.emojify;
+                ocVar2.f = ocVar2.c != null ? 0 : 1;
+                TL_aicompose.AiComposeTone a2 = a(i, d);
+                String str = (a2 == null || TextUtils.isEmpty(a2.title)) ? null : a2.title;
+                String str2 = ocVar2.c;
+                if (str2 != null) {
+                    String A0 = jbc.A0(jbc.F0(str2, null, null, false));
+                    if (str != null) {
+                        A0 = xg4.y(str, " ", A0);
+                    }
+                    ocVar2.e = A0;
+                } else {
+                    if (str == null) {
+                        str = fg6.M0(2131754960, null);
+                    }
+                    ocVar2.e = str;
                 }
-                break;
-            case 2:
-                Paint paint2 = (Paint) obj3;
-                ld2 ld2Var = (ld2) obj2;
-                int v = lvb.v(lvb.v0(lvb.ra, ld2Var.gc), lvb.p1(0.5f, lvb.v0(lvb.y6, ld2Var.gc)));
-                int[] iArr = (int[]) obj;
-                if (v != iArr[0]) {
-                    int alpha = paint2.getAlpha();
-                    iArr[0] = v;
-                    paint2.setColor(v);
-                    paint2.setAlpha(alpha);
+                if (ocVar2.b) {
+                    ocVar2.e = f10.k(new StringBuilder(), ocVar2.e, " + Emoji");
                 }
-                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint2);
-                break;
-            default:
-                int i = getBounds().left;
-                int centerY = getBounds().centerY();
-                RectF rectF = pl.P;
-                float f = centerY;
-                rectF.set(i, f - (pl.M(18.33f) / 2.0f), getIntrinsicWidth() + i, (pl.M(18.33f) / 2.0f) + f);
-                pr8 pr8Var = (pr8) obj3;
-                pr8Var.e(rectF);
-                canvas.drawRoundRect(rectF, pl.M(10.0f), pl.M(10.0f), pr8Var.f);
-                Drawable drawable3 = (Drawable) obj2;
-                drawable3.setBounds(pl.M(3.33f) + i, (int) (f - ((drawable3.getIntrinsicHeight() * 0.875f) / 2.0f)), (int) ((drawable3.getIntrinsicWidth() * 0.875f) + pl.M(3.33f) + i), (int) wx6.d(drawable3.getIntrinsicHeight(), 0.875f, 2.0f, f));
-                drawable3.draw(canvas);
-                ((asb) obj).c(pl.M(3.66f) + i + (drawable3.getIntrinsicWidth() * 0.875f), f, 1.0f, -1, canvas);
-                break;
+                return ocVar2;
+            }
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        switch (this.a) {
-            case 1:
-                return ((Paint) this.b).getAlpha();
-            default:
-                return super.getAlpha();
+        LongSparseArray longSparseArray = a;
+        long j2 = (j << 3) + i;
+        LongSparseArray longSparseArray2 = b;
+        if (longSparseArray2.get(j2) != null) {
+            ocVar = (oc) longSparseArray.get(j2);
+        } else {
+            String string = a.b.getSharedPreferences("anim_ai_always", 0).getString(c(i, j), null);
+            if (string != null) {
+                try {
+                    SerializedData serializedData = new SerializedData(Base64.decode(string, 2));
+                    ocVar = new oc();
+                    serializedData.readInt32(false);
+                    ocVar.f = serializedData.readInt32(false);
+                    ocVar.a = serializedData.readBool(false);
+                    ocVar.b = serializedData.readBool(false);
+                    ocVar.c = serializedData.readBool(false) ? serializedData.readString(false) : null;
+                    ocVar.e = serializedData.readString(false);
+                    if (serializedData.readBool(false)) {
+                        ocVar.d = TL_aicompose.InputAiComposeTone.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+                    }
+                    serializedData.cleanup();
+                } catch (Throwable unused) {
+                }
+                longSparseArray.put(j2, ocVar);
+                longSparseArray2.put(j2, Boolean.TRUE);
+            }
+            ocVar = null;
+            longSparseArray.put(j2, ocVar);
+            longSparseArray2.put(j2, Boolean.TRUE);
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 0:
-                return ((Drawable) this.b).getIntrinsicHeight();
-            case 3:
-                return pl.M(18.33f);
-            default:
-                return super.getIntrinsicHeight();
+        if (ocVar == null) {
+            return null;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 0:
-                return ((Drawable) this.b).getIntrinsicWidth();
-            case 3:
-                return (int) (((asb) this.c).j() + (((Drawable) this.b).getIntrinsicWidth() * 0.875f) + pl.M(9.66f));
-            default:
-                return super.getIntrinsicWidth();
+        if (ocVar.a || ai3.B(j)) {
+            return ocVar;
         }
+        return null;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-            case 2:
-            default:
-                return -2;
-            case 1:
-                return 0;
+    public static String c(int i, long j) {
+        return i + "_" + j;
+    }
+
+    public static TL_aicompose.InputAiComposeTone d(TL_aicompose.InputAiComposeTone inputAiComposeTone) {
+        if (((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneDefault) && TextUtils.isEmpty(((TL_aicompose.inputAiComposeToneDefault) inputAiComposeTone).tone)) || (inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneSingleUse)) {
+            return null;
         }
+        return inputAiComposeTone;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        switch (this.a) {
-            case 1:
-                super.onBoundsChange(rect);
-                Rect rect2 = (Rect) this.d;
-                rect2.set(rect);
-                int i = rect2.left;
-                Rect rect3 = (Rect) this.c;
-                rect2.left = Math.max(0, rect3.left) + i;
-                rect2.top = Math.max(0, rect3.top) + rect2.top;
-                rect2.right -= Math.max(0, rect3.right);
-                rect2.bottom -= Math.max(0, rect3.bottom);
-                break;
-            default:
-                super.onBoundsChange(rect);
-                break;
+    public static void e(int i, long j, oc ocVar) {
+        TL_aicompose.inputAiComposeStyle inputaicomposestyle;
+        if (j != 0) {
+            byte b2 = 0;
+            boolean z = ocVar != null && (ocVar.a || ai3.B(j));
+            oc ocVar2 = z ? ocVar : null;
+            LongSparseArray longSparseArray = a;
+            LongSparseArray longSparseArray2 = b;
+            long j2 = (j << 3) + i;
+            if (ocVar2 != null || longSparseArray2.get(j2) == null || longSparseArray.get(j2) != null) {
+                longSparseArray.put(j2, ocVar2);
+                longSparseArray2.put(j2, Boolean.TRUE);
+                if (ocVar2 == null) {
+                    a.b.getSharedPreferences("anim_ai_always", 0).edit().remove(c(i, j)).apply();
+                } else {
+                    SerializedData serializedData = new SerializedData();
+                    serializedData.writeInt32(1);
+                    serializedData.writeInt32(ocVar2.f);
+                    serializedData.writeBool(ocVar2.a);
+                    serializedData.writeBool(ocVar2.b);
+                    serializedData.writeBool(ocVar2.c != null);
+                    String str = ocVar2.c;
+                    if (str != null) {
+                        serializedData.writeString(str);
+                    }
+                    String str2 = ocVar2.e;
+                    if (str2 == null) {
+                        str2 = "";
+                    }
+                    serializedData.writeString(str2);
+                    TL_aicompose.InputAiComposeTone d = d(ocVar2.d);
+                    serializedData.writeBool(d != null);
+                    if (d != null) {
+                        d.serializeToStream(serializedData);
+                    }
+                    a.b.getSharedPreferences("anim_ai_always", 0).edit().putString(c(i, j), Base64.encodeToString(serializedData.toByteArray(), 2)).apply();
+                    serializedData.cleanup();
+                }
+            }
+            if (ai3.B(j)) {
+                return;
+            }
+            yw6 d0 = yw6.d0(i);
+            if (ocVar == null || z) {
+                inputaicomposestyle = null;
+            } else {
+                inputaicomposestyle = new TL_aicompose.inputAiComposeStyle();
+                inputaicomposestyle.tone = d(ocVar.d);
+                inputaicomposestyle.to_lang = TextUtils.isEmpty(ocVar.c) ? null : ocVar.c;
+                inputaicomposestyle.emojify = ocVar.b;
+            }
+            if (ai3.B(j)) {
+                return;
+            }
+            TLRPC.InputPeer j1 = d0.getMessagesController().j1(j);
+            d0.k();
+            TL_aicompose.inputAiComposeStyle inputaicomposestyle2 = (TL_aicompose.inputAiComposeStyle) d0.r1.f(j);
+            TL_aicompose.inputAiComposeStyle inputaicomposestyle3 = yw6.A0(inputaicomposestyle) ? null : inputaicomposestyle;
+            if (yw6.j(inputaicomposestyle2, inputaicomposestyle3)) {
+                return;
+            }
+            d0.G1(j, inputaicomposestyle3);
+            TL_aicompose.setChatStyle setchatstyle = new TL_aicompose.setChatStyle();
+            setchatstyle.peer = j1;
+            setchatstyle.style = inputaicomposestyle3;
+            d0.getConnectionsManager().sendRequestTyped(setchatstyle, new sc(b2), new do3(d0, j, inputaicomposestyle3, inputaicomposestyle2));
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                ((Drawable) obj).setAlpha(i);
-                ((Drawable) obj2).setAlpha(i);
-                break;
-            case 1:
-                ((Paint) obj).setAlpha(i);
-                invalidateSelf();
-                break;
-            case 2:
-                ((Paint) this.d).setAlpha(lvb.p1(i / 255.0f, ((int[]) obj2)[0]));
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((Drawable) obj).setColorFilter(colorFilter);
-                ((Drawable) this.c).setColorFilter(colorFilter);
-                break;
-            case 1:
-                ((Paint) obj).setColorFilter(colorFilter);
-                break;
-            case 2:
-                ((Paint) this.d).setColorFilter(colorFilter);
-                break;
-        }
-    }
-
-    private final void b(int i) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
-    }
-
-    public pc() {
-        this.a = (byte) 1;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Rect();
-        this.d = new Rect();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
-        paint.setColor(-16777216);
-    }
-
-    public pc(ld2 ld2Var, int[] iArr, Paint paint) {
-        this.a = (byte) 2;
-        this.b = ld2Var;
-        this.c = iArr;
-        this.d = paint;
-    }
-
-    public pc(Context context) {
-        this.a = (byte) 0;
-        this.d = new um(new oc(this, (byte) 0), 1200L, j63.h, 0);
-        this.b = a10.e(context, R.drawable.input_ai);
-        this.c = a10.e(context, R.drawable.input_ai_star);
     }
 }

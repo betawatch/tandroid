@@ -1,35 +1,23 @@
 // default package
 
-import j$.util.Objects;
-import java.util.HashSet;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class cga {
-    public static final cga b = new cga(new HashSet());
-    public static final String c;
-    public final dt5 a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class cga implements View.OnClickListener {
+    public final /* synthetic */ kga a;
 
-    static {
-        String str = wjc.a;
-        c = "0";
+    public cga(kga kgaVar) {
+        this.a = kgaVar;
     }
 
-    public cga(HashSet hashSet) {
-        this.a = dt5.q(hashSet);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        g99 g99Var = this.a.j1;
+        if (g99Var.b() || g99Var.getAnimatedDrawable() == null) {
+            return;
         }
-        if (obj instanceof cga) {
-            return this.a.equals(((cga) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a);
+        g99Var.getAnimatedDrawable().I(40);
+        g99Var.d();
     }
 }

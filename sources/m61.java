@@ -1,147 +1,157 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Iterator;
-import java.util.Locale;
+import java.io.FilterInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public class m61 implements Iterable, Serializable {
-    public static final m61 c = new m61(tv5.b);
-    public static final l61 d;
-    public int a = 0;
-    public final byte[] b;
+public class m61 extends FilterInputStream {
+    public final /* synthetic */ byte a = 1;
+    public long b;
+    public long c;
 
-    static {
-        d = fk.a() ? new arf((byte) 14) : new lif((byte) 14);
+    public m61(InputStream inputStream) {
+        super(inputStream);
+        this.c = -1L;
+        this.b = 1048577L;
     }
 
-    public m61(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
+    private final synchronized void a(int i) {
+        ((FilterInputStream) this).in.mark(i);
+        this.c = this.b;
     }
 
-    public static int i(int i, int i2, int i3) {
-        int i4 = i2 - i;
-        if ((i | i2 | i4 | (i3 - i2)) >= 0) {
-            return i4;
-        }
-        if (i < 0) {
-            zt3.g(tg4.o(i, "Beginning index: ", " < 0"));
-            return 0;
-        }
-        if (i2 < i) {
-            zt3.g(a10.h(i, i2, "Beginning index larger than ending index: ", ", "));
-            return 0;
-        }
-        zt3.g(a10.h(i2, i3, "End index: ", " >= "));
-        return 0;
+    private final synchronized void b(int i) {
+        this.c = this.b;
+        super.mark(i);
     }
 
-    public static m61 j(int i, int i2, byte[] bArr) {
-        i(i, i + i2, bArr.length);
-        return new m61(d.j(i, i2, bArr));
+    private final synchronized void c() {
+        if (!((FilterInputStream) this).in.markSupported()) {
+            throw new IOException("Mark not supported");
+        }
+        if (this.c == -1) {
+            throw new IOException("Mark not set");
+        }
+        ((FilterInputStream) this).in.reset();
+        this.b = this.c;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    private final synchronized void d() {
+        super.reset();
+        this.b = this.c;
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final int available() {
+        switch (this.a) {
+            case 0:
+                return (int) Math.min(((FilterInputStream) this).in.available(), this.b);
+            default:
+                return super.available();
         }
-        if ((obj instanceof m61) && size() == ((m61) obj).size()) {
-            if (size() == 0) {
-                return true;
-            }
-            if (!(obj instanceof m61)) {
-                return obj.equals(this);
-            }
-            m61 m61Var = (m61) obj;
-            int i = this.a;
-            int i2 = m61Var.a;
-            if (i == 0 || i2 == 0 || i == i2) {
-                int size = size();
-                if (size > m61Var.size()) {
-                    b8d.c(size, size());
-                    return false;
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final synchronized void mark(int i) {
+        switch (this.a) {
+            case 0:
+                a(i);
+                break;
+            default:
+                b(i);
+                break;
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public int read(byte[] bArr, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                long j = this.b;
+                if (j == 0) {
+                    return -1;
                 }
-                if (size > m61Var.size()) {
-                    b8d.h(m61Var.size(), io9.l(size, "Ran off end of other: 0, ", ", "));
-                    return false;
+                int read = ((FilterInputStream) this).in.read(bArr, i, (int) Math.min(i2, j));
+                if (read != -1) {
+                    this.b -= read;
                 }
-                byte[] bArr = m61Var.b;
-                int l = l() + size;
-                int l2 = l();
-                int l3 = m61Var.l();
-                while (l2 < l) {
-                    if (this.b[l2] == bArr[l3]) {
-                        l2++;
-                        l3++;
-                    }
+                return read;
+            default:
+                long j2 = this.b;
+                int read2 = super.read(bArr, i, i2);
+                if (read2 > 0) {
+                    this.b = j2 + read2;
                 }
-                return true;
-            }
+                return read2;
         }
-        return false;
     }
 
-    public byte h(int i) {
-        return this.b[i];
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        if (i != 0) {
-            return i;
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final synchronized void reset() {
+        switch (this.a) {
+            case 0:
+                c();
+                break;
+            default:
+                d();
+                break;
         }
-        int size = size();
-        int l = l();
-        int i2 = size;
-        for (int i3 = l; i3 < l + size; i3++) {
-            i2 = (i2 * 31) + this.b[i3];
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public long skip(long j) {
+        switch (this.a) {
+            case 0:
+                long skip = ((FilterInputStream) this).in.skip(Math.min(j, this.b));
+                this.b -= skip;
+                return skip;
+            default:
+                long j2 = this.b;
+                long skip2 = super.skip(j);
+                this.b = j2 + skip2;
+                return skip2;
         }
-        if (i2 == 0) {
-            i2 = 1;
+    }
+
+    public m61(InputStream inputStream, long j) {
+        super(inputStream);
+        this.b = j;
+    }
+
+    public m61(FilterInputStream filterInputStream) {
+        this(filterInputStream, 0L);
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public int read() {
+        switch (this.a) {
+            case 0:
+                if (this.b == 0) {
+                    return -1;
+                }
+                int read = ((FilterInputStream) this).in.read();
+                if (read != -1) {
+                    this.b--;
+                }
+                return read;
+            default:
+                int read2 = super.read();
+                if (read2 >= 0) {
+                    this.b++;
+                }
+                return read2;
         }
-        this.a = i2;
-        return i2;
     }
 
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return new j61(this);
-    }
-
-    public void k(int i, byte[] bArr) {
-        System.arraycopy(this.b, 0, bArr, 0, i);
-    }
-
-    public int l() {
-        return 0;
-    }
-
-    public byte m(int i) {
-        return this.b[i];
-    }
-
-    public int size() {
-        return this.b.length;
-    }
-
-    public final String toString() {
-        String concat;
-        Locale locale = Locale.ROOT;
-        String hexString = Integer.toHexString(System.identityHashCode(this));
-        int size = size();
-        if (size() <= 50) {
-            concat = k8f.a(this);
-        } else {
-            int i = i(0, 47, size());
-            concat = k8f.a(i == 0 ? c : new k61(this.b, l(), i)).concat("...");
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final int read(byte[] bArr) {
+        switch (this.a) {
+            case 1:
+                return read(bArr, 0, bArr.length);
+            default:
+                return super.read(bArr);
         }
-        StringBuilder sb = new StringBuilder("<ByteString@");
-        sb.append(hexString);
-        sb.append(" size=");
-        sb.append(size);
-        sb.append(" contents=\"");
-        return a10.k(sb, concat, "\">");
     }
 }

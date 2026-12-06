@@ -1,36 +1,43 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class w5b extends ReplacementSpan {
-    public final Paint a;
-    public final asb b;
-    public final /* synthetic */ int c;
+public final /* synthetic */ class w5b implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p6b b;
 
-    public w5b(int i, String str) {
-        this.c = i;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(lvb.p1(0.1f, i));
-        this.b = new asb(str, 13.0f, pl.o());
+    public /* synthetic */ w5b(p6b p6bVar, byte b) {
+        this.a = b;
+        this.b = p6bVar;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        RectF rectF = pl.P;
-        rectF.set(f, (r12 - pl.M(20.0f)) / 2.0f, pl.M(12.0f) + f + this.b.c, (pl.M(20.0f) + r12) / 2.0f);
-        canvas.drawRoundRect(rectF, pl.M(4.0f), pl.M(4.0f), this.a);
-        int i6 = this.c;
-        this.b.c(f + pl.M(6.0f), (i3 + i5) / 2.0f, 1.0f, i6, canvas);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) (pl.M(12.0f) + this.b.c);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        e Q;
+        e Q2;
+        byte b = this.a;
+        p6b p6bVar = this.b;
+        switch (b) {
+            case 0:
+                if (p6bVar.e > 0 && (Q = LaunchActivity.Q()) != null) {
+                    eh0 eh0Var = new eh0();
+                    eh0Var.a = true;
+                    Q.showAsSheet(new c7b(), eh0Var);
+                    break;
+                }
+                break;
+            default:
+                if (p6bVar.e > 0 && (Q2 = LaunchActivity.Q()) != null) {
+                    eh0 eh0Var2 = new eh0();
+                    eh0Var2.a = true;
+                    Q2.showAsSheet(new c7b(), eh0Var2);
+                    break;
+                }
+                break;
+        }
     }
 }

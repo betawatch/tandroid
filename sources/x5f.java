@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class x5f implements gx7 {
-    public static final x5f a = new x5f();
+public final class x5f implements f7f {
+    public f7f[] a;
 
-    static {
-        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)), 5)));
+    @Override // f7f
+    public final boolean zza(Class cls) {
+        for (f7f f7fVar : this.a) {
+            if (f7fVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // f7f
+    public final u9f zzb(Class cls) {
+        for (f7f f7fVar : this.a) {
+            if (f7fVar.zza(cls)) {
+                return f7fVar.zzb(cls);
+            }
         }
-        throw null;
+        String name = cls.getName();
+        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
     }
 }

@@ -1,8 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
 public final class od4 {
-    public String a;
-    public long b;
+    public long a;
+    public int b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final ld4 j;
+    public final String k;
+    public int l;
+
+    public od4(long j, int i, long j2, int i2, int i3, int i4, int i5, ld4 ld4Var, String str) {
+        this.c = j;
+        this.e = i;
+        this.d = j2;
+        this.f = i2;
+        this.g = i3;
+        this.h = i4;
+        this.i = i5;
+        this.j = ld4Var;
+        this.k = str;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.e);
+        sb.append(" ");
+        sb.append(this.f);
+        sb.append("/");
+        sb.append(this.g);
+        sb.append("ms ");
+        sb.append(this.h);
+        sb.append("/");
+        sb.append(this.i);
+        sb.append("‰ ");
+        sb.append(this.k);
+        sb.append(" ");
+        Object obj = this.j;
+        if (obj == null) {
+            obj = "-#0 -";
+        }
+        sb.append(obj);
+        return sb.toString();
+    }
 }

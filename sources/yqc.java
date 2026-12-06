@@ -1,95 +1,43 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public class yqc {
-    public static long g;
-    public final mdb a;
-    public final int b;
-    public final long c;
-    public int d;
-    public boolean e;
-    public final nnc f = new nnc(this, (byte) 2);
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class yqc extends brc {
+    public boolean a = false;
+    public int b = 0;
+    public final /* synthetic */ zqc c;
 
-    public yqc(int i, long j, mdb mdbVar) {
-        this.b = i;
-        this.a = mdbVar;
-        this.c = j;
+    public yqc(zqc zqcVar) {
+        this.c = zqcVar;
     }
 
-    public void a(ArrayList arrayList) {
-        TL_stories.PeerStories x = this.a.x(this.c);
-        if (x == null || x.stories == null) {
+    @Override // brc, arc
+    public final void b() {
+        if (this.a) {
             return;
         }
-        int i = 0;
-        while (i < x.stories.size()) {
-            i = tg4.g(x.stories.get(i).id, i, 1, arrayList);
+        this.a = true;
+        brc brcVar = (brc) this.c.e;
+        if (brcVar != null) {
+            brcVar.b();
         }
     }
 
-    public final void b(boolean z) {
-        if (this.e == z) {
-            return;
-        }
-        if (z) {
-            this.e = true;
-            c();
-        } else {
-            this.e = false;
-            pl.r(this.f);
-            ConnectionsManager.getInstance(this.b).cancelRequest(this.d, false);
-            this.d = 0;
-        }
-    }
-
+    @Override // arc
     public final void c() {
-        if (this.e) {
-            long currentTimeMillis = 10000 - (System.currentTimeMillis() - g);
-            if (currentTimeMillis > 0) {
-                nnc nncVar = this.f;
-                pl.r(nncVar);
-                pl.f3(nncVar, currentTimeMillis);
-                return;
+        int i = this.b + 1;
+        this.b = i;
+        zqc zqcVar = this.c;
+        if (i == ((ArrayList) zqcVar.c).size()) {
+            brc brcVar = (brc) zqcVar.e;
+            if (brcVar != null) {
+                brcVar.c();
             }
-            if (this.d == 0) {
-                TL_stories.TL_stories_getStoriesViews tL_stories_getStoriesViews = new TL_stories.TL_stories_getStoriesViews();
-                a(tL_stories_getStoriesViews.id);
-                if (!tL_stories_getStoriesViews.id.isEmpty()) {
-                    int i = this.b;
-                    tL_stories_getStoriesViews.peer = kh7.s1(i).j1(this.c);
-                    this.d = ConnectionsManager.getInstance(i).sendRequest(tL_stories_getStoriesViews, new oza(this, tL_stories_getStoriesViews, (byte) 22));
-                    return;
-                }
-            }
-            this.d = 0;
-            this.e = false;
+            this.b = 0;
+            this.a = false;
+            zqcVar.b = false;
         }
-    }
-
-    public boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
-        byte b = 0;
-        if (tL_stories_storyViews != null && tL_stories_storyViews.views != null) {
-            long j = this.c;
-            mdb mdbVar = this.a;
-            TL_stories.PeerStories x = mdbVar.x(j);
-            if (x != null && !x.stories.isEmpty()) {
-                for (int i = 0; i < tL_stories_storyViews.views.size(); i++) {
-                    for (int i2 = 0; i2 < x.stories.size(); i2++) {
-                        if (x.stories.get(i2).id == ((Integer) arrayList.get(i)).intValue()) {
-                            x.stories.get(i2).views = tL_stories_storyViews.views.get(i);
-                        }
-                    }
-                }
-                ydb ydbVar = mdbVar.k;
-                ydbVar.b.a.b(new wdb(ydbVar, x, b));
-                return true;
-            }
-        }
-        return false;
     }
 }

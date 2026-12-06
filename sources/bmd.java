@@ -1,31 +1,51 @@
 // default package
 
-import java.io.Serializable;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class bmd extends n3 implements Serializable {
-    public final Object b;
-    public final m3 c;
+public final class bmd implements u54 {
+    public final /* synthetic */ byte a;
+    public final HashMap b;
+    public final HashMap c;
 
-    public bmd(Object obj, m3 m3Var) {
-        super((byte) 2, false);
-        this.b = obj;
-        this.c = m3Var;
+    public bmd(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                break;
+            case 2:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                break;
+            default:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                break;
+        }
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.c;
-    }
-
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // u54
+    public final /* bridge */ /* synthetic */ u54 a(Class cls, nx7 nx7Var) {
+        byte b = this.a;
+        HashMap hashMap = this.c;
+        HashMap hashMap2 = this.b;
+        switch (b) {
+            case 0:
+                hashMap2.put(cls, nx7Var);
+                hashMap.remove(cls);
+                break;
+            case 1:
+                hashMap2.put(cls, nx7Var);
+                hashMap.remove(cls);
+                break;
+            default:
+                hashMap2.put(cls, nx7Var);
+                hashMap.remove(cls);
+                break;
+        }
+        return this;
     }
 }

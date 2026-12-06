@@ -1,126 +1,116 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class noc {
-    public final int a;
-    public final Class b;
-    public final byte c;
-    public final byte d;
-    public final /* synthetic */ byte e;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class noc extends View {
+    public ShapeDrawable a;
+    public Drawable b;
+    public StaticLayout c;
+    public TextPaint d;
+    public long e;
+    public float f;
+    public float h;
+    public boolean n;
+    public int r;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public noc(int i, Class cls, int i2, int i3, byte b) {
-        this.e = b;
-        this.a = i;
-        this.b = cls;
-        this.d = i2;
-        this.c = i3;
+    public final void a(boolean z) {
+        this.n = z;
+        invalidate();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x0073, code lost:
-    
-        if (r0 == r1) goto L46;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x00a0, code lost:
-    
-        r2 = !r2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x009f, code lost:
-    
-        r2 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x009d, code lost:
-    
-        if (r0 == r1) goto L46;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(View view, Object obj) {
-        Object tag;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        int i = Build.VERSION.SDK_INT;
-        byte b = this.e;
-        byte b2 = this.c;
-        if (i >= b2) {
-            switch (b) {
-                case 0:
-                    uoc.f(view, ((Boolean) obj).booleanValue());
-                    break;
-                case 1:
-                    uoc.e(view, (CharSequence) obj);
-                    break;
-                default:
-                    uoc.d(view, ((Boolean) obj).booleanValue());
-                    break;
-            }
-            return;
-        }
-        int i2 = Build.VERSION.SDK_INT;
-        int i3 = this.a;
-        if (i2 >= b2) {
-            switch (b) {
-                case 0:
-                    tag = Boolean.valueOf(uoc.c(view));
-                    break;
-                case 1:
-                    tag = uoc.a(view);
-                    break;
-                default:
-                    tag = Boolean.valueOf(uoc.b(view));
-                    break;
-            }
+    public final void b() {
+        int i;
+        Drawable drawable = this.b;
+        this.d.setColor(svb.x0(null, svb.gg, false));
+        ShapeDrawable shapeDrawable = this.a;
+        if (shapeDrawable != null) {
+            i = svb.hg;
+            svb.C1(svb.x0(null, i, false), shapeDrawable);
         } else {
-            tag = view.getTag(i3);
-            if (!this.b.isInstance(tag)) {
-                tag = null;
-            }
+            int M = ul.M(5.0f);
+            i = svb.hg;
+            this.a = svb.b0(M, svb.x0(null, i, false));
         }
-        boolean z4 = false;
-        switch (b) {
-            case 0:
-                Boolean bool = (Boolean) tag;
-                Boolean bool2 = (Boolean) obj;
-                boolean z5 = bool != null && bool.booleanValue();
-                if (bool2 != null && bool2.booleanValue()) {
-                    z = true;
-                    break;
-                } else {
-                    z = false;
-                    break;
-                }
-                break;
-            case 1:
-                z2 = !TextUtils.equals((CharSequence) tag, (CharSequence) obj);
-                break;
-            default:
-                Boolean bool3 = (Boolean) tag;
-                Boolean bool4 = (Boolean) obj;
-                boolean z6 = bool3 != null && bool3.booleanValue();
-                if (bool4 != null && bool4.booleanValue()) {
-                    z3 = true;
-                    break;
-                } else {
-                    z3 = false;
-                    break;
-                }
+        int x0 = svb.x0(null, i, false);
+        if (x0 != this.r || drawable.getColorFilter() == null) {
+            this.r = x0;
+            drawable.setColorFilter(new PorterDuffColorFilter(x0, PorterDuff.Mode.MULTIPLY));
         }
-        if (z2) {
-            View.AccessibilityDelegate e = zoc.e(view);
-            r4 r4Var = e != null ? e instanceof q4 ? ((q4) e).a : new r4(e) : null;
-            if (r4Var == null) {
-                r4Var = new r4();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Drawable drawable = this.b;
+        if (this.c != null) {
+            boolean z = this.n;
+            float f = this.h;
+            if (!z) {
+                if (f != 0.0f) {
+                    float f2 = f - 0.12f;
+                    this.h = f2;
+                    if (f2 < 0.0f) {
+                        this.h = 0.0f;
+                    }
+                    invalidate();
+                }
+                if (this.h == 0.0f) {
+                    return;
+                }
+            } else if (f != 1.0f) {
+                float f3 = f + 0.12f;
+                this.h = f3;
+                if (f3 > 1.0f) {
+                    this.h = 1.0f;
+                }
+                invalidate();
             }
-            zoc.l(view, r4Var);
-            view.setTag(i3, obj);
-            zoc.h(this.d, view);
+            float f4 = this.h;
+            int i = (int) ((f4 > 0.5f ? 1.0f : f4 / 0.5f) * 255.0f);
+            canvas.save();
+            float f5 = this.h;
+            canvas.scale(f5, f5, this.f, getMeasuredHeight());
+            canvas.translate(this.f - (this.c.getWidth() / 2.0f), 0.0f);
+            this.a.setBounds(-ul.M(8.0f), 0, ul.M(8.0f) + this.c.getWidth(), (int) (ul.O(4.0f) + this.c.getHeight()));
+            drawable.setBounds(iq1.A(2, this.c.getWidth() / 2, drawable), (int) (ul.O(4.0f) + this.c.getHeight()), iq1.x(2, this.c.getWidth() / 2, drawable), drawable.getIntrinsicHeight() + ((int) (ul.O(4.0f) + this.c.getHeight())));
+            drawable.setAlpha(i);
+            this.a.setAlpha(i);
+            this.d.setAlpha(i);
+            drawable.draw(canvas);
+            this.a.draw(canvas);
+            canvas.translate(0.0f, ul.O(1.0f));
+            this.c.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.getIntrinsicHeight() + ul.M(4.0f) + this.c.getHeight(), TLObject.FLAG_30));
+    }
+
+    public void setCx(float f) {
+        this.f = f;
+        invalidate();
+    }
+
+    public void setTime(int i) {
+        long j = i;
+        if (j != this.e) {
+            this.e = j;
+            String h0 = ul.h0(i, false, false);
+            TextPaint textPaint = this.d;
+            this.c = new StaticLayout(h0, textPaint, (int) textPaint.measureText(h0), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
         }
     }
 }

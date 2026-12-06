@@ -2,56 +2,20 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public class e79 {
-    public static final e79 d;
-    public final /* synthetic */ byte a;
-    public int b;
-    public int c;
-
-    static {
-        int i = 0;
-        d = new e79(i, i, (byte) 0);
-    }
-
-    public /* synthetic */ e79(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-    }
-
-    public final int a() {
-        int i = this.c;
-        if (i == 2) {
-            return 10;
-        }
-        if (i == 5) {
-            return 11;
-        }
-        if (i == 29) {
-            return 12;
-        }
-        if (i != 42) {
-            return i != 22 ? i != 23 ? 0 : 15 : TLObject.FLAG_30;
-        }
-        return 16;
-    }
-
-    public final int b() {
-        return this.b | this.c;
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder(e79.class.getSimpleName());
-                sb.append("[position = ");
-                sb.append(this.b);
-                sb.append(", length = ");
-                return io9.k(sb, this.c, "]");
-            default:
-                return super.toString();
-        }
-    }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class e79 {
+    public final long[] a = new long[TLObject.FLAG_12];
+    public final boolean[] b = new boolean[TLObject.FLAG_12];
+    public final float[] c = new float[TLObject.FLAG_12];
+    public final float[] d = new float[TLObject.FLAG_12];
+    public final float[] e = new float[TLObject.FLAG_12];
+    public final float[] f = new float[TLObject.FLAG_12];
+    public final float[] g = new float[TLObject.FLAG_12];
+    public final float[] h = new float[TLObject.FLAG_12];
+    public final float[] i = new float[TLObject.FLAG_12];
+    public final float[] j = new float[TLObject.FLAG_12];
+    public final int[] k = new int[TLObject.FLAG_12];
+    public final int[] l = new int[TLObject.FLAG_12];
+    public int m;
 }

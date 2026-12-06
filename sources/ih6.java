@@ -1,65 +1,50 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public abstract class ih6 extends nh0 {
-    public final Context x;
-    public final hvb y;
+public final class ih6 implements TextureView.SurfaceTextureListener {
+    public final TextureView.SurfaceTextureListener a;
+    public final /* synthetic */ lh6 b;
 
-    public ih6(hvb hvbVar, Context context, boolean z, boolean z2) {
-        super(z, z2);
-        this.x = context;
-        this.y = hvbVar;
-        new vn4(context, null).setIsSingleCell(true);
+    public ih6(lh6 lh6Var, TextureView.SurfaceTextureListener surfaceTextureListener) {
+        this.b = lh6Var;
+        this.a = surfaceTextureListener;
     }
 
-    @Override // sd9
-    public final boolean D(ue9 ue9Var) {
-        return true;
-    }
-
-    public final TLRPC.TL_messageMediaVenue H(int i) {
-        int i2;
-        ArrayList arrayList = this.f;
-        if (arrayList.isEmpty() || i - 1 < 0 || i2 >= arrayList.size()) {
-            return null;
-        }
-        return (TLRPC.TL_messageMediaVenue) arrayList.get(i2);
-    }
-
-    @Override // yd9
-    public final int b() {
-        ArrayList arrayList = this.f;
-        return arrayList.isEmpty() ? this.w ? 3 : 0 : arrayList.size() + 1;
-    }
-
-    @Override // yd9
-    public final int d(int i) {
-        return (i != 0 || this.f.isEmpty()) ? 0 : 1;
-    }
-
-    @Override // yd9
-    public final void t(ue9 ue9Var, int i) {
-        int i2 = ue9Var.f;
-        View view = ue9Var.a;
-        if (i2 == 0) {
-            TLRPC.TL_messageMediaVenue H = H(i);
-            ((kh6) view).a(H, H != null ? 2 : i, i != b() - 1, false);
-        } else if (i2 == 1) {
-            ((q95) view).setText(ag6.M0(2131748495, null));
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
         }
     }
 
-    @Override // yd9
-    public final ue9 x(ViewGroup viewGroup, int i) {
-        hvb hvbVar = this.y;
-        Context context = this.x;
-        return new dd9(i == 0 ? new kh6(context, hvbVar) : new q95(context, hvbVar));
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        return surfaceTextureListener == null || surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
+        }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        t25 t25Var;
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
+        }
+        t25Var = ((e) this.b).glassEngine;
+        t25Var.g();
     }
 }

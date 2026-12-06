@@ -1,30 +1,61 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class w11 {
-    public static final w11 a;
-    public static final w11 b;
-    public static final w11 c;
-    public static final /* synthetic */ w11[] d;
+import org.telegram.messenger.beta.R;
 
-    static {
-        w11 w11Var = new w11("SUSPEND", 0);
-        a = w11Var;
-        w11 w11Var2 = new w11("DROP_OLDEST", 1);
-        b = w11Var2;
-        w11 w11Var3 = new w11("DROP_LATEST", 2);
-        c = w11Var3;
-        d = new w11[]{w11Var, w11Var2, w11Var3};
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class w11 extends z11 {
+    @Override // z11
+    public final float a() {
+        return 0.7f;
     }
 
-    public static w11 valueOf(String str) {
-        return (w11) Enum.valueOf(w11.class, str);
+    @Override // z11
+    public final int b() {
+        return -13318311;
     }
 
-    public static w11[] values() {
-        return (w11[]) d.clone();
+    @Override // z11
+    public final float c() {
+        return 0.5f;
+    }
+
+    @Override // z11
+    public final int d() {
+        return R.raw.photo_neon;
+    }
+
+    @Override // z11
+    public final float f() {
+        return 0.2f;
+    }
+
+    @Override // z11
+    public final float g() {
+        return 1.45f;
+    }
+
+    @Override // z11
+    public final String h(int i) {
+        if (i == 0) {
+            return "blitWithMaskLight";
+        }
+        if (i == 1) {
+            return "compositeWithMaskLight";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brushLight";
+    }
+
+    @Override // z11
+    public final float j() {
+        return 0.07f;
+    }
+
+    @Override // z11
+    public final int k() {
+        return R.drawable.paint_neon_brush;
     }
 }

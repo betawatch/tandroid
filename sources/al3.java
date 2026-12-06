@@ -1,146 +1,251 @@
 // default package
 
-import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class al3 {
-    public final /* synthetic */ rl3 a;
+public final class al3 extends qj8 {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ xl3 b;
 
-    public al3(rl3 rl3Var) {
-        this.a = rl3Var;
+    public al3(xl3 xl3Var, boolean[] zArr) {
+        this.b = xl3Var;
+        this.a = zArr;
     }
 
+    @Override // qj8, wj8
+    public final CharSequence B(int i) {
+        xl3 xl3Var = this.b;
+        if (i < 0 || i >= xl3Var.F2.size() || !((ct6) xl3Var.F2.get(i)).b) {
+            return xl3Var.D2();
+        }
+        return null;
+    }
+
+    @Override // qj8, wj8
+    public final void C() {
+        int i;
+        xl3 xl3Var = this.b;
+        zla zlaVar = xl3Var.I2;
+        if (zlaVar != null) {
+            i = ((e) xl3Var).currentAccount;
+            zlaVar.i(i, xl3Var.F2);
+        }
+    }
+
+    @Override // qj8, wj8
+    public final int G() {
+        ArrayList arrayList = this.b.F2;
+        if (arrayList != null) {
+            return arrayList.size();
+        }
+        return 0;
+    }
+
+    @Override // qj8, wj8
+    public final boolean H() {
+        return this.b.F2();
+    }
+
+    @Override // qj8, wj8
+    public final void L(int i, lmc lmcVar, boolean z, int i2, int i3, boolean z2) {
+        int i4;
+        ArrayList arrayList;
+        xl3 xl3Var = this.b;
+        ArrayList arrayList2 = xl3Var.K2;
+        if (xl3Var.D1 != null && (arrayList = xl3Var.F2) != null && !arrayList.isEmpty()) {
+            ct6 ct6Var = (ct6) xl3Var.F2.get(0);
+            fk3 fk3Var = xl3Var.D1;
+            CharSequence charSequence = ct6Var.a;
+            if (charSequence == null) {
+                charSequence = "";
+            }
+            fk3Var.setFieldText(charSequence);
+        }
+        zla zlaVar = xl3Var.I2;
+        if (zlaVar != null) {
+            i4 = ((e) xl3Var).currentAccount;
+            zlaVar.i(i4, xl3Var.F2);
+        }
+        if ((z && i2 == 0 && !z2) || xl3Var.E2 == null || arrayList2.isEmpty()) {
+            PhotoViewer.r0().B(true, false);
+            return;
+        }
+        xl3Var.L2 = z;
+        xl3Var.M2 = i2;
+        xl3Var.O2 = z2;
+        ArrayList arrayList3 = new ArrayList();
+        for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+            arrayList3.add(fk7.a(((Long) arrayList2.get(i5)).longValue(), 0L));
+        }
+        PhotoViewer.r0().B(true, false);
+        xl3Var.E2.s(xl3Var, arrayList3, xl3Var.D1.getFieldText(), false, z, i2, i3, null);
+    }
+
+    @Override // qj8, wj8
+    public final xj8 M(k97 k97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        xl3 xl3Var = this.b;
+        zla zlaVar = xl3Var.I2;
+        gf0 f = zlaVar != null ? zlaVar.f(i) : null;
+        if (f == null) {
+            return null;
+        }
+        int[] iArr = new int[2];
+        f.getLocationInWindow(iArr);
+        xj8 xj8Var = new xj8();
+        xj8Var.b = iArr[0];
+        xj8Var.c = iArr[1];
+        xj8Var.d = xl3Var.I2;
+        ImageReceiver imageReceiver = f.getImageReceiver();
+        xj8Var.a = imageReceiver;
+        xj8Var.e = imageReceiver.p();
+        xj8Var.k = f.getScaleX();
+        xj8Var.h = new int[]{ul.M(6.0f), ul.M(6.0f), ul.M(6.0f), ul.M(6.0f)};
+        return xj8Var;
+    }
+
+    @Override // qj8, wj8
     public final long a() {
-        rl3 rl3Var = this.a;
-        jk3 jk3Var = rl3Var.H3;
-        if (jk3Var == null || !(jk3Var.getFragment() instanceof f7c)) {
+        ArrayList arrayList = this.b.K2;
+        if (arrayList.isEmpty()) {
             return 0L;
         }
-        return -((f7c) rl3Var.H3.getFragment()).a;
+        return ((Long) arrayList.get(0)).longValue();
     }
 
-    public final void b() {
-        rl3 rl3Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(rl3Var.getParentActivity());
-        z3a z3aVar = rl3Var.D0.e0;
-        boolean z = z3aVar.O;
-        qd qdVar = alertDialog$Builder.a;
-        if (z && z3aVar.O()) {
-            qdVar.S = ag6.M0(2131752016, null);
-            z3a z3aVar2 = rl3Var.D0.e0;
-            ArrayList arrayList = z3aVar2.O ? z3aVar2.w0 : z3aVar2.v0;
-            final byte b = 0;
-            qdVar.U = ag6.G(arrayList != null ? arrayList.size() : 0, "ClearSearchAlertPartial", new Object[0]);
-            alertDialog$Builder.j(ag6.M0(2131752058, null), new nd(this) { // from class: zk3
-                public final /* synthetic */ al3 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // nd
-                public final void n(qd qdVar2, int i) {
-                    byte b2 = b;
-                    al3 al3Var = this.b;
-                    switch (b2) {
-                        case 0:
-                            al3Var.a.D0.e0.E();
-                            break;
-                        default:
-                            rl3 rl3Var2 = al3Var.a;
-                            boolean O = rl3Var2.D0.e0.O();
-                            yk3 yk3Var = rl3Var2.D0;
-                            if (!O) {
-                                z3a z3aVar3 = yk3Var.e0;
-                                z3aVar3.k0.c();
-                                z3aVar3.K.clear();
-                                z3aVar3.f();
-                                break;
-                            } else {
-                                yk3Var.e0.E();
-                                break;
-                            }
-                    }
-                }
-            });
-        } else {
-            qdVar.S = ag6.M0(2131752013, null);
-            qdVar.U = ag6.M0(2131752018, null);
-            final byte b2 = 1;
-            alertDialog$Builder.j(ag6.M0(2131752056, null), new nd(this) { // from class: zk3
-                public final /* synthetic */ al3 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // nd
-                public final void n(qd qdVar2, int i) {
-                    byte b22 = b2;
-                    al3 al3Var = this.b;
-                    switch (b22) {
-                        case 0:
-                            al3Var.a.D0.e0.E();
-                            break;
-                        default:
-                            rl3 rl3Var2 = al3Var.a;
-                            boolean O = rl3Var2.D0.e0.O();
-                            yk3 yk3Var = rl3Var2.D0;
-                            if (!O) {
-                                z3a z3aVar3 = yk3Var.e0;
-                                z3aVar3.k0.c();
-                                z3aVar3.K.clear();
-                                z3aVar3.f();
-                                break;
-                            } else {
-                                yk3Var.e0.E();
-                                break;
-                            }
-                    }
-                }
-            });
-        }
-        alertDialog$Builder.g(ag6.M0(2131752562, null), null);
-        rl3Var.showDialog(qdVar);
-        TextView textView = (TextView) qdVar.c(-1);
-        if (textView != null) {
-            jwb.X(textView, lvb.q7, rl3Var.getResourceProvider());
-        }
-    }
-
-    public final void c() {
-        yk3 yk3Var = this.a.D0;
-        if (yk3Var != null) {
-            yc9 yc9Var = yk3Var.g0;
-            int i = yk3Var.V0;
-            yc9Var.b(i > 0 ? i + 1 : 0);
-            yk3Var.V0 = yk3Var.e0.b();
-        }
-    }
-
-    public final void d(boolean z, boolean z2) {
-        rl3 rl3Var = this.a;
-        if (rl3Var.D0.c0.getVisibility() == 0) {
-            z2 = true;
-        }
-        if (rl3Var.l2 && rl3Var.m2) {
-            yk3 yk3Var = rl3Var.D0;
-            if (yk3Var.c0 != null) {
-                if (z || yk3Var.e0.b() != 0) {
-                    rl3Var.D0.c0.e(true, z2);
-                } else {
-                    rl3Var.D0.c0.e(false, z2);
+    @Override // qj8, wj8
+    public final boolean b() {
+        xl3 xl3Var = this.b;
+        ArrayList arrayList = xl3Var.K2;
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                long longValue = ((Long) obj).longValue();
+                if (!ai3.B(longValue) && xl3Var.getMessagesController().M1(longValue) <= 0) {
                 }
             }
+            return true;
         }
-        if (z && rl3Var.D0.e0.b() == 0) {
-            yk3 yk3Var2 = rl3Var.D0;
-            yk3Var2.g0.a();
-            yk3Var2.b0.invalidate();
-            yk3Var2.V0 = 0;
+        return false;
+    }
+
+    @Override // qj8, wj8
+    public final CharSequence d0(int i) {
+        xl3 xl3Var = this.b;
+        ArrayList arrayList = xl3Var.F2;
+        if (arrayList == null || arrayList.isEmpty()) {
+            return null;
         }
+        int size = xl3Var.F2.size();
+        ArrayList arrayList2 = xl3Var.F2;
+        if (size == 1) {
+            return fg6.M0(((ct6) arrayList2.get(0)).b ? 2131753918 : 2131753933, null);
+        }
+        int size2 = arrayList2.size();
+        int i2 = 0;
+        int i3 = 0;
+        int i4 = 0;
+        while (i4 < size2) {
+            Object obj = arrayList2.get(i4);
+            i4++;
+            if (((ct6) obj).b) {
+                i2++;
+            } else {
+                i3++;
+            }
+        }
+        return i2 == 0 ? fg6.G(size, "ShareSendPhotos", new Object[0]) : i3 == 0 ? fg6.G(size, "ShareSendVideos", new Object[0]) : fg6.G(size, "ShareSendItems", new Object[0]);
+    }
+
+    @Override // qj8, wj8
+    public final void f(CharSequence charSequence) {
+        xl3 xl3Var = this.b;
+        fk3 fk3Var = xl3Var.D1;
+        if (fk3Var != null) {
+            fk3Var.setFieldText(charSequence);
+        }
+        ArrayList arrayList = xl3Var.F2;
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((ct6) obj).a = charSequence;
+            }
+        }
+    }
+
+    @Override // qj8, wj8
+    public final boolean i() {
+        TLRPC.User X1;
+        xl3 xl3Var = this.b;
+        ArrayList arrayList = xl3Var.K2;
+        if (!arrayList.isEmpty()) {
+            qh7 messagesController = xl3Var.getMessagesController();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                Long l = (Long) obj;
+                if (ai3.D(l.longValue()) && (X1 = messagesController.X1(l)) != null && !X1.bot && !ijc.D(X1)) {
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    @Override // qj8, wj8
+    public final vr5 k(int i) {
+        zla zlaVar = this.b.I2;
+        gf0 f = zlaVar != null ? zlaVar.f(i) : null;
+        if (f != null) {
+            return f.getImageReceiver().p();
+        }
+        return null;
+    }
+
+    @Override // qj8, wj8
+    public final void r() {
+        fk3 fk3Var;
+        zc1 d0;
+        PhotoViewer r0 = PhotoViewer.r0();
+        CharSequence charSequence = null;
+        if (r0.V0() && (d0 = r0.d0()) != null) {
+            charSequence = d0.getText();
+        }
+        xl3 xl3Var = this.b;
+        if (charSequence != null && (fk3Var = xl3Var.D1) != null) {
+            fk3Var.setFieldText(charSequence);
+        }
+        ArrayList arrayList = xl3Var.F2;
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((ct6) obj).a = charSequence;
+            }
+        }
+    }
+
+    @Override // qj8, wj8
+    public final boolean w(int i) {
+        return this.a[i];
+    }
+
+    @Override // qj8, wj8
+    public final int D(int i, lmc lmcVar) {
+        return i;
     }
 }

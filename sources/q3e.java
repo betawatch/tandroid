@@ -1,56 +1,36 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class q3e {
-    public static final wb1 a(wy2 wy2Var) {
-        Unsafe unsafe;
-        wb1 wb1Var;
-        wb1 wb1Var2;
-        if (!(wy2Var instanceof ar3)) {
-            return new wb1(1, wy2Var);
+public final class q3e extends ffe {
+    private static final q3e zzb;
+    private int zzd;
+    private String zze = "";
+
+    static {
+        q3e q3eVar = new q3e();
+        zzb = q3eVar;
+        ffe.k(q3e.class, q3eVar);
+    }
+
+    @Override // ffe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        ar3 ar3Var = (ar3) wy2Var;
-        long j = ar3.n;
-        loop0: while (true) {
-            unsafe = rx.a;
-            Object objectVolatile = unsafe.getObjectVolatile(ar3Var, j);
-            wb1Var = null;
-            ct8 ct8Var = gfc.b;
-            if (objectVolatile == null) {
-                unsafe.putObjectVolatile(ar3Var, j, ct8Var);
-                wb1Var2 = null;
-                break;
-            }
-            if (objectVolatile instanceof wb1) {
-                do {
-                    unsafe = rx.a;
-                    if (unsafe.compareAndSwapObject(ar3Var, ar3.n, objectVolatile, ct8Var)) {
-                        wb1Var2 = (wb1) objectVolatile;
-                        break loop0;
-                    }
-                } while (unsafe.getObjectVolatile(ar3Var, j) == objectVolatile);
-            } else if (objectVolatile != ct8Var && !(objectVolatile instanceof Throwable)) {
-                ea5.i(objectVolatile, "Inconsistent state ");
-                return null;
-            }
+        if (i2 == 2) {
+            return new xne(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
         }
-        if (wb1Var2 != null) {
-            long j2 = wb1.n;
-            Object objectVolatile2 = unsafe.getObjectVolatile(wb1Var2, j2);
-            if (!(objectVolatile2 instanceof nr2) || ((nr2) objectVolatile2).d == null) {
-                unsafe.putIntVolatile(wb1Var2, wb1.f, 536870911);
-                unsafe.putObjectVolatile(wb1Var2, j2, i9.a);
-                wb1Var = wb1Var2;
-            } else {
-                wb1Var2.n();
-            }
-            if (wb1Var != null) {
-                return wb1Var;
-            }
+        if (i2 == 3) {
+            return new q3e();
         }
-        return new wb1(2, wy2Var);
+        if (i2 == 4) {
+            return new h2e(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

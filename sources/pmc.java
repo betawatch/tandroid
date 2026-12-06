@@ -1,72 +1,9 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.view.Surface;
+import android.media.MediaFormat;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class pmc {
-    public final Context a;
-    public boolean b;
-    public mmc c;
-    public boolean d;
-    public Surface e;
-    public float f;
-    public float g;
-    public float h = 1.0f;
-    public int i = 0;
-    public long j;
-    public long k;
-    public long l;
-    public long m;
-    public long n;
-    public long o;
-    public long p;
-    public long q;
-
-    public pmc(Context context) {
-        this.a = context;
-    }
-
-    public final void a() {
-        Surface surface;
-        if (Build.VERSION.SDK_INT < 30 || (surface = this.e) == null || this.i == Integer.MIN_VALUE || this.g == 0.0f || !surface.isValid()) {
-            return;
-        }
-        this.g = 0.0f;
-        jra.w(this.e, 0.0f);
-    }
-
-    public final void b() {
-        this.o = -1L;
-        this.l = -1L;
-        this.n = -9223372036854775807L;
-        this.j = 0L;
-        this.k = 0L;
-    }
-
-    public final void c(boolean z) {
-        Surface surface;
-        float f;
-        if (Build.VERSION.SDK_INT < 30 || (surface = this.e) == null || this.i == Integer.MIN_VALUE || !surface.isValid()) {
-            return;
-        }
-        if (this.d) {
-            float f2 = this.f;
-            if (f2 != -1.0f) {
-                f = f2 * this.h;
-                if (z && this.g == f) {
-                    return;
-                }
-                this.g = f;
-                jra.w(this.e, f);
-            }
-        }
-        f = 0.0f;
-        if (z) {
-        }
-        this.g = f;
-        jra.w(this.e, f);
-    }
+public interface pmc {
+    void b(long j, long j2, or4 or4Var, MediaFormat mediaFormat);
 }

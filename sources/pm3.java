@@ -1,155 +1,137 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class pm3 extends LinearLayout {
-    public float a;
-    public Runnable b;
-    public lv2 c;
-    public boolean d;
-    public ValueAnimator e;
-    public final x89 f;
-    public final TextView h;
-    public final hub n;
-    public int r;
-    public int s;
-    public final int w;
+public class pm3 extends hhc {
+    public final int Q;
+    public final int R;
+    public final boolean S;
+    public final om3 T;
+    public final ArrayList U;
+    public final ArrayList V;
+    public final ArrayList W;
+    public boolean X;
+    public boolean Y;
+    public final SpannableStringBuilder Z;
+    public int a0;
+    public int b0;
+    public boolean c0;
+    public boolean d0;
+    public boolean e0;
+    public int f0;
+    public int g0;
+    public String h0;
+    public final km3 i0;
+    public boolean j0;
+    public final cm3 k0;
 
-    public pm3(Context context) {
-        super(context);
-        this.r = -1;
-        this.w = nic.t0;
-        setGravity(17);
-        setOrientation(1);
-        setOnTouchListener(new d12((byte) 6));
-        x89 x89Var = new x89(context);
-        this.f = x89Var;
-        x89Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(x89Var, j0f.d(100, 100.0f, 17, 52.0f, 4.0f, 52.0f, 0.0f));
-        x89Var.setOnClickListener(new kj3(this, (byte) 2));
-        TextView textView = new TextView(context);
-        this.h = textView;
-        tg4.x(textView, lvb.m9, null, 1, 20.0f);
-        textView.setGravity(17);
-        addView(textView, j0f.d(-1, -2.0f, 51, 52.0f, 10.0f, 52.0f, 0.0f));
-        hub hubVar = new hub(context);
-        this.n = hubVar;
-        hubVar.setFactory(new mm3(context, (byte) 0));
-        hubVar.setInAnimation(context, R.anim.alpha_in);
-        hubVar.setOutAnimation(context, R.anim.alpha_out);
-        addView(hubVar, j0f.d(-1, -2.0f, 51, 52.0f, 7.0f, 52.0f, 0.0f));
+    public pm3(ce9 ce9Var, Context context, int i, int i2, boolean z, nvb nvbVar) {
+        super(ce9Var, context, i, 0, true, null, nvbVar);
+        this.U = new ArrayList();
+        this.V = new ArrayList();
+        this.W = new ArrayList();
+        this.i0 = new km3(this, (byte) 0);
+        this.j0 = true;
+        this.k0 = new cm3(this, (byte) 1);
+        this.w = new ga2(this, (byte) 19);
+        this.Q = i;
+        this.R = i2;
+        this.S = z;
+        this.T = new om3(i, new km3(this, (byte) 1));
+        this.Z = ul.F2(ul.P2(fg6.M0(2131754162, null), -1, 0, new kf0(this, nvbVar, context), null), true);
+        O(false);
+        yw6.d0(i).P0(true);
     }
 
-    public final void a(boolean z) {
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+    public final void W() {
+        boolean isEmpty = TextUtils.isEmpty(this.h0);
+        ce9 ce9Var = this.d;
+        if (isEmpty) {
+            if (!this.j0) {
+                if (ce9Var != null) {
+                    for (int i = 0; i < ce9Var.getChildCount(); i++) {
+                        if (!(ce9Var.getChildAt(i) instanceof wn4)) {
+                        }
+                    }
+                }
+            }
+            this.T.a();
+            break;
         }
-        this.d = true;
+        if (this.e0 && !this.c0 && ce9Var != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 >= ce9Var.getChildCount()) {
+                    break;
+                }
+                if (!(ce9Var.getChildAt(i2) instanceof wn4)) {
+                    i2++;
+                } else if (this.e0 && !this.c0 && !TextUtils.isEmpty(this.h0)) {
+                    X(true);
+                }
+            }
+        }
+        this.j0 = false;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0079  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0083  */
+    /* JADX WARN: Removed duplicated region for block: B:19:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x007c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void X(boolean z) {
+        this.c0 = true;
+        int i = this.g0 + 1;
+        this.g0 = i;
+        TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal = new TLRPC.TL_messages_searchGlobal();
+        tL_messages_searchGlobal.broadcasts_only = false;
+        int i2 = this.R;
+        if (i2 != 0) {
+            tL_messages_searchGlobal.flags |= 1;
+            tL_messages_searchGlobal.folder_id = i2;
+        }
+        tL_messages_searchGlobal.q = this.h0;
+        tL_messages_searchGlobal.limit = 25;
+        tL_messages_searchGlobal.filter = new TLRPC.TL_inputMessagesFilterEmpty();
+        int i3 = this.Q;
         if (z) {
-            String M0 = ag6.M0(2131747907, null);
-            if (pl.Q1() && !pl.P1()) {
-                M0 = M0.replace('\n', ' ');
+            ArrayList arrayList = this.W;
+            if (!arrayList.isEmpty()) {
+                k97 k97Var = (k97) f10.g(1, arrayList);
+                tL_messages_searchGlobal.offset_rate = this.f0;
+                tL_messages_searchGlobal.offset_id = k97Var.f1();
+                if (k97Var.k.peer_id == null) {
+                    tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
+                } else {
+                    tL_messages_searchGlobal.offset_peer = qh7.s1(i3).m1(k97Var.k.peer_id);
+                }
+                ul.f3(new vt1(this, i, tL_messages_searchGlobal, z, (byte) 3), !z ? 800L : 0L);
+                if (z) {
+                    this.d0 = true;
+                    TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
+                    tL_contacts_search.limit = 30;
+                    tL_contacts_search.bots = true;
+                    tL_contacts_search.q = this.h0;
+                    ConnectionsManager.getInstance(i3).sendRequestTyped(tL_contacts_search, new sc((byte) 0), new lg2(this, tL_contacts_search, (byte) 11));
+                    return;
+                }
+                return;
             }
-            this.n.a(M0, true, false);
         }
-        ValueAnimator duration = ValueAnimator.ofFloat(this.a, 1.0f).setDuration(250L);
-        this.e = duration;
-        duration.setInterpolator(hv3.d);
-        this.e.addUpdateListener(new nm3(this, (byte) 0));
-        this.e.addListener(new om3(this, (byte) 1));
-        this.e.start();
-    }
-
-    public final void b() {
-        int i;
-        int i2 = 0;
-        if ((getParent() instanceof View) && (((i = this.r) == 2 || i == 3 || i == 4) && ((View) getParent()).getPaddingTop() != 0)) {
-            i2 = 0 - (getTop() / 2);
+        tL_messages_searchGlobal.offset_rate = 0;
+        tL_messages_searchGlobal.offset_id = 0;
+        tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
+        ul.f3(new vt1(this, i, tL_messages_searchGlobal, z, (byte) 3), !z ? 800L : 0L);
+        if (z) {
         }
-        int i3 = this.r;
-        if (i3 == 0 || i3 == 1) {
-            i2 -= (int) ((1.0f - this.a) * (a.getCurrentActionBarHeight() / 2.0f));
-        }
-        float f = i2;
-        this.f.setTranslationY(f);
-        this.h.setTranslationY(f);
-        this.n.setTranslationY(f);
-    }
-
-    @Override // android.view.View
-    public final void offsetTopAndBottom(int i) {
-        super.offsetTopAndBottom(i);
-        b();
-    }
-
-    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        b();
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size;
-        int size2;
-        int i3 = this.r;
-        if (i3 == 0 || i3 == 1) {
-            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
-            if (getParent() instanceof View) {
-                View view = (View) getParent();
-                size = (view.getMeasuredHeight() - view.getPaddingTop()) - view.getPaddingBottom();
-            } else {
-                size = View.MeasureSpec.getSize(i2);
-            }
-            if (size == 0) {
-                size = (pl.q.y - a.getCurrentActionBarHeight()) - pl.m;
-            }
-            super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec((int) (((pl.M(320.0f) - size) * this.a) + size), TLObject.FLAG_30));
-            return;
-        }
-        if (i3 != 2 && i3 != 3 && i3 != 4) {
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(166.0f), TLObject.FLAG_30));
-            return;
-        }
-        if (getParent() instanceof View) {
-            View view2 = (View) getParent();
-            size2 = view2.getMeasuredHeight();
-            if (view2.getPaddingTop() != 0) {
-                size2 -= pl.m;
-            }
-        } else {
-            size2 = View.MeasureSpec.getSize(i2);
-        }
-        if (size2 == 0) {
-            size2 = (pl.q.y - a.getCurrentActionBarHeight()) - pl.m;
-        }
-        if (getParent() instanceof qm0) {
-            size2 -= ((qm0) getParent()).f3;
-        }
-        ArrayList arrayList = kh7.s1(this.w).s;
-        if (!arrayList.isEmpty()) {
-            size2 = xq8.B(50.0f, (arrayList.size() + (arrayList.size() * pl.M(72.0f))) - 1, size2);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-    }
-
-    public void setOnUtyanAnimationEndListener(Runnable runnable) {
-        this.b = runnable;
-    }
-
-    public void setOnUtyanAnimationUpdateListener(lv2 lv2Var) {
-        this.c = lv2Var;
     }
 }

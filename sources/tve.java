@@ -1,43 +1,19 @@
 // default package
 
-import java.util.concurrent.Future;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class tve {
-    public static Object a(Future future) {
-        Object obj;
-        boolean z = false;
-        if (!future.isDone()) {
-            xob.c(t7f.a("Future was expected to be done: %s", future));
-            return null;
-        }
-        while (true) {
-            try {
-                obj = future.get();
-                break;
-            } catch (InterruptedException unused) {
-                z = true;
-            } catch (Throwable th) {
-                if (z) {
-                    Thread.currentThread().interrupt();
-                }
-                throw th;
-            }
-        }
-        if (z) {
-            Thread.currentThread().interrupt();
-        }
-        return obj;
+public final class tve implements nx7 {
+    public static final tve a = new tve();
+
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)), 4)));
     }
 
-    public static es5 b(RuntimeException runtimeException) {
-        es5 es5Var = new es5();
-        es5Var.m(runtimeException);
-        return es5Var;
-    }
-
-    public static fs5 c(Object obj) {
-        return obj == null ? fs5.b : new fs5(obj);
+    @Override // t54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

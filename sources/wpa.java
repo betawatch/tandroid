@@ -1,75 +1,42 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class wpa extends yqc {
-    public final /* synthetic */ ypa h;
+public final class wpa extends qd2 {
+    public final /* synthetic */ byte Nd = 1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wpa(ypa ypaVar, mdb mdbVar, long j, int i) {
-        super(i, j, mdbVar);
-        this.h = ypaVar;
+    public /* synthetic */ wpa(Context context, int i) {
+        super(context, i);
     }
 
-    @Override // yqc
-    public final void a(ArrayList arrayList) {
-        hna hnaVar;
-        e97 messageObject;
-        ypa ypaVar = this.h;
-        bqa bqaVar = ypaVar.G;
-        int i = 0;
-        while (true) {
-            xoa[] xoaVarArr = bqaVar.n0;
-            if (i >= xoaVarArr.length) {
-                hnaVar = null;
-                break;
-            }
-            hna hnaVar2 = xoaVarArr[i].h;
-            if (hnaVar2 != null && hnaVar2.getAdapter() == ypaVar) {
-                hnaVar = bqaVar.n0[i].h;
-                break;
-            }
-            i++;
-        }
-        if (hnaVar != null) {
-            for (int i2 = 0; i2 < hnaVar.getChildCount(); i2++) {
-                View childAt = hnaVar.getChildAt(i2);
-                if ((childAt instanceof fqa) && (messageObject = ((fqa) childAt).getMessageObject()) != null && messageObject.x4()) {
-                    arrayList.add(Integer.valueOf(messageObject.l.id));
+    @Override // qd2
+    public final int getParentWidth() {
+        int i;
+        int M;
+        switch (this.Nd) {
+            case 1:
+                if (getMeasuredWidth() != 0) {
+                    i = getMeasuredWidth();
+                    M = ul.M(24.0f);
+                } else {
+                    i = ul.q.x;
+                    M = ul.M(24.0f);
                 }
-            }
+                return i - M;
+            default:
+                return super.getParentWidth();
         }
     }
 
-    @Override // yqc
-    public final boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
-        TL_stories.StoryItem storyItem;
-        fdb fdbVar = this.h.s;
-        ArrayList<TL_stories.StoryViews> arrayList2 = tL_stories_storyViews.views;
-        fdbVar.getClass();
-        if (arrayList != null && arrayList2 != null) {
-            boolean z = false;
-            for (int i = 0; i < arrayList.size(); i++) {
-                Integer num = (Integer) arrayList.get(i);
-                num.getClass();
-                if (i >= arrayList2.size()) {
-                    break;
-                }
-                TL_stories.StoryViews storyViews = arrayList2.get(i);
-                e97 e97Var = (e97) fdbVar.j.get(num);
-                if (e97Var != null && (storyItem = e97Var.l) != null) {
-                    storyItem.views = storyViews;
-                    z = true;
-                }
-            }
-            if (z) {
-                fdbVar.x();
-            }
-        }
-        return true;
+    @Override // android.view.View
+    public final boolean isPressed() {
+        byte b = this.Nd;
+        return false;
+    }
+
+    public /* synthetic */ wpa(Context context, int i, boolean z, f27 f27Var, nvb nvbVar) {
+        super(context, i, z, f27Var, nvbVar);
     }
 }

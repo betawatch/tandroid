@@ -1,32 +1,44 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class x99 {
+    public final hy4 a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class x99 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ga9 b;
-    public final /* synthetic */ TLObject c;
-
-    public /* synthetic */ x99(ga9 ga9Var, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = ga9Var;
-        this.c = tLObject;
+    public x99(hy4 hy4Var, String str, Object[] objArr) {
+        this.a = hy4Var;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
+        }
+        int i = charAt & 8191;
+        int i2 = 13;
+        int i3 = 1;
+        while (true) {
+            int i4 = i3 + 1;
+            char charAt2 = str.charAt(i3);
+            if (charAt2 < 55296) {
+                this.d = i | (charAt2 << i2);
+                return;
+            } else {
+                i |= (charAt2 & 8191) << i2;
+                i2 += 13;
+                i3 = i4;
+            }
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLObject tLObject = this.c;
-        ga9 ga9Var = this.b;
-        switch (b) {
-            case 0:
-                rt7.f(ga9Var.b).d(new x99(ga9Var, tLObject, (byte) 1));
-                break;
-            default:
-                ga9Var.b(tLObject);
-                break;
+    public final int a() {
+        int i = this.d;
+        if ((i & 1) != 0) {
+            return 1;
         }
+        return (i & 4) == 4 ? 3 : 2;
     }
 }

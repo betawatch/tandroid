@@ -1,108 +1,153 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.animation.DecelerateInterpolator;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class je0 implements Parcelable {
-    public static final Parcelable.Creator<je0> CREATOR = new f41((byte) 4);
-    public final boolean E;
-    public final int[] a;
-    public final ArrayList b;
-    public final int[] c;
-    public final int[] d;
-    public final int e;
-    public final String f;
-    public final int h;
-    public final int n;
-    public final CharSequence r;
-    public final int s;
-    public final CharSequence w;
-    public final ArrayList x;
-    public final ArrayList y;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class je0 extends Drawable {
+    public final Paint a;
+    public boolean b;
+    public long c;
+    public float d;
+    public float e;
+    public int f;
+    public final boolean g;
+    public final DecelerateInterpolator h;
+    public int i;
+    public int j;
+    public float k;
+    public short l;
 
-    public je0(ie0 ie0Var) {
-        int size = ie0Var.a.size();
-        this.a = new int[size * 6];
-        if (!ie0Var.g) {
-            xob.c("Not on back stack");
-            throw null;
+    public je0(boolean z) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.h = new DecelerateInterpolator();
+        this.i = -1;
+        this.j = -9079435;
+        this.k = 300.0f;
+        paint.setStrokeWidth(ul.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setStrokeWidth(ul.M(2.0f));
+        paint2.setColor(-65536);
+        this.g = z;
+    }
+
+    public final void a(int i) {
+        this.i = i;
+        invalidateSelf();
+    }
+
+    public final void b(int i) {
+        this.j = i;
+        invalidateSelf();
+    }
+
+    public final void c(boolean z, float f) {
+        this.c = 0L;
+        float f2 = this.e;
+        if (f2 == 1.0f) {
+            this.b = true;
+        } else if (f2 == 0.0f) {
+            this.b = false;
         }
-        this.b = new ArrayList(size);
-        this.c = new int[size];
-        this.d = new int[size];
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            bu4 bu4Var = (bu4) ie0Var.a.get(i2);
-            int i3 = i + 1;
-            this.a[i] = bu4Var.a;
-            ArrayList arrayList = this.b;
-            is4 is4Var = bu4Var.b;
-            arrayList.add(is4Var != null ? is4Var.e : null);
-            int[] iArr = this.a;
-            iArr[i3] = bu4Var.c ? 1 : 0;
-            iArr[i + 2] = bu4Var.d;
-            iArr[i + 3] = bu4Var.e;
-            int i4 = i + 5;
-            iArr[i + 4] = bu4Var.f;
-            i += 6;
-            iArr[i4] = bu4Var.g;
-            this.c[i2] = bu4Var.h.ordinal();
-            this.d[i2] = bu4Var.i.ordinal();
+        this.c = 0L;
+        if (z) {
+            float f3 = this.k;
+            if (f2 < f) {
+                this.f = (int) (f2 * f3);
+            } else {
+                this.f = (int) ((1.0f - f2) * f3);
+            }
+            this.c = System.currentTimeMillis();
+            this.d = f;
+        } else {
+            this.e = f;
+            this.d = f;
         }
-        this.e = ie0Var.f;
-        this.f = ie0Var.h;
-        this.h = ie0Var.s;
-        this.n = ie0Var.i;
-        this.r = ie0Var.j;
-        this.s = ie0Var.k;
-        this.w = ie0Var.l;
-        this.x = ie0Var.m;
-        this.y = ie0Var.n;
-        this.E = ie0Var.o;
+        invalidateSelf();
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (this.e != this.d) {
+            if (this.c != 0) {
+                int currentTimeMillis = this.f + ((int) (System.currentTimeMillis() - this.c));
+                this.f = currentTimeMillis;
+                float f = currentTimeMillis;
+                float f2 = this.k;
+                if (f >= f2) {
+                    this.e = this.d;
+                } else {
+                    float f3 = this.e;
+                    float f4 = this.d;
+                    DecelerateInterpolator decelerateInterpolator = this.h;
+                    float f5 = f / f2;
+                    if (f3 < f4) {
+                        this.e = decelerateInterpolator.getInterpolation(f5) * this.d;
+                    } else {
+                        this.e = 1.0f - decelerateInterpolator.getInterpolation(f5);
+                    }
+                }
+            }
+            this.c = System.currentTimeMillis();
+            invalidateSelf();
+        }
+        int f6 = qo2.f(this.e, this.i, this.j);
+        Paint paint = this.a;
+        paint.setColor(f6);
+        canvas.save();
+        canvas.translate(ul.M(24.0f) / 2.0f, ul.M(24.0f) / 2.0f);
+        short s = this.l;
+        if (s != 0) {
+            canvas.rotate(s);
+        }
+        float f7 = this.e;
+        canvas.translate(-ul.M(0.66f), 0.0f);
+        float f8 = this.e;
+        boolean z = this.b;
+        if (this.g) {
+            canvas.rotate((f8 * (z ? -180 : yt7.J2)) + 135.0f);
+            f7 = 1.0f;
+        } else {
+            canvas.rotate(f8 * (z ? -225 : yt7.S1));
+        }
+        float f9 = 1.0f - f7;
+        canvas.drawLine(ul.M(ul.T1(-6.75f, -8.0f, f7)), 0.0f, ul.M(8.0f) - ((paint.getStrokeWidth() / 2.0f) * f9), 0.0f, paint);
+        float M = ul.M(-0.25f);
+        float M2 = ul.M(ul.T1(7.0f, 8.0f, f7)) - ((paint.getStrokeWidth() / 4.0f) * f9);
+        float M3 = ul.M(ul.T1(-7.25f, 0.0f, f7));
+        canvas.drawLine(M3, -M, 0.0f, -M2, paint);
+        canvas.drawLine(M3, M, 0.0f, M2, paint);
+        canvas.restore();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeIntArray(this.a);
-        parcel.writeStringList(this.b);
-        parcel.writeIntArray(this.c);
-        parcel.writeIntArray(this.d);
-        parcel.writeInt(this.e);
-        parcel.writeString(this.f);
-        parcel.writeInt(this.h);
-        parcel.writeInt(this.n);
-        TextUtils.writeToParcel(this.r, parcel, 0);
-        parcel.writeInt(this.s);
-        TextUtils.writeToParcel(this.w, parcel, 0);
-        parcel.writeStringList(this.x);
-        parcel.writeStringList(this.y);
-        parcel.writeInt(this.E ? 1 : 0);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return ul.M(24.0f);
     }
 
-    public je0(Parcel parcel) {
-        this.a = parcel.createIntArray();
-        this.b = parcel.createStringArrayList();
-        this.c = parcel.createIntArray();
-        this.d = parcel.createIntArray();
-        this.e = parcel.readInt();
-        this.f = parcel.readString();
-        this.h = parcel.readInt();
-        this.n = parcel.readInt();
-        Parcelable.Creator creator = TextUtils.CHAR_SEQUENCE_CREATOR;
-        this.r = (CharSequence) creator.createFromParcel(parcel);
-        this.s = parcel.readInt();
-        this.w = (CharSequence) creator.createFromParcel(parcel);
-        this.x = parcel.createStringArrayList();
-        this.y = parcel.createStringArrayList();
-        this.E = parcel.readInt() != 0;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return ul.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

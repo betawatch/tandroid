@@ -1,151 +1,82 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class g1d extends FrameLayout {
-    public final hvb a;
-    public final FrameLayout b;
-    public final pc0 c;
-    public final bf0 d;
-    public ShapeDrawable e;
-    public final TextView f;
-    public final f1d h;
-    public final ImageView n;
-    public TLRPC.User r;
-    public String s;
+public final /* synthetic */ class g1d implements mkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j1d b;
+    public final /* synthetic */ p11 c;
 
-    public g1d(hvb hvbVar, Context context, Runnable runnable, Runnable runnable2) {
-        super(context);
-        this.c = new pc0((hvb) null);
-        this.a = hvbVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        frameLayout.setDuplicateParentStateEnabled(true);
-        frameLayout.setPivotX(0.0f);
-        frameLayout.setPivotY(0.0f);
-        addView(frameLayout, j0f.c(-1.0f, -1));
-        int i = lvb.a7;
-        int v0 = lvb.v0(i, hvbVar);
-        int v02 = lvb.v0(i, hvbVar);
-        int i2 = lvb.i6;
-        fg0 Z = lvb.Z(v0, lvb.v(v02, lvb.v0(i2, hvbVar)), pl.M(32.0f), pl.M(32.0f));
-        fwb M = jwb.M(i);
-        fwb p = jwb.p(i, i2);
-        frameLayout.setBackground(Z);
-        jwb.j(frameLayout, Z, M, p, hvbVar);
-        x6f.b(this, 0.02f, 1.2f);
-        bf0 bf0Var = new bf0(context);
-        this.d = bf0Var;
-        bf0Var.setRoundRadius(pl.M(18.0f));
-        frameLayout.addView(bf0Var, j0f.d(34, 34.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.f = textView;
-        textView.setTextSize(1, 14.0f);
-        jwb.X(textView, lvb.G6, hvbVar);
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setTypeface(pl.o());
-        frameLayout.addView(textView, j0f.d(-1, -2.0f, 51, 60.0f, 7.0f, 52.0f, 0.0f));
-        f1d f1dVar = new f1d(this, context);
-        this.h = f1dVar;
-        frameLayout.addView(f1dVar, j0f.d(-1, -2.0f, 51, 60.0f, 26.0f, 52.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.n = imageView;
-        imageView.setImageResource(R.drawable.msg2_help);
-        jwb.s(imageView, lvb.D6, hvbVar, PorterDuff.Mode.SRC_IN);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setScaleX(0.9f);
-        imageView.setScaleY(0.9f);
-        frameLayout.addView(imageView, j0f.d(24, 24.0f, 21, 0.0f, 0.0f, 14.0f, 0.0f));
-        setOnClickListener(new kg((Object) this, (Object) hvbVar, (Object) runnable, (Object) runnable2, (byte) 21));
+    public /* synthetic */ g1d(j1d j1dVar, p11 p11Var, byte b) {
+        this.a = b;
+        this.b = j1dVar;
+        this.c = p11Var;
     }
 
-    public final void a(String str, TLRPC.User user) {
-        TLRPC.User user2 = this.r;
-        boolean z = (user2 == null ? 0L : user2.id) != (user != null ? user.id : 0L);
-        this.r = user;
-        this.s = str;
-        setClickable(!TextUtils.isEmpty(str));
-        TLRPC.User user3 = this.r;
-        TextView textView = this.f;
-        ImageView imageView = this.n;
-        f1d f1dVar = this.h;
-        bf0 bf0Var = this.d;
-        if (user3 != null) {
-            setClickable(true);
-            setVisibility(0);
-            TLRPC.User user4 = this.r;
-            pc0 pc0Var = this.c;
-            pc0Var.q(user4);
-            bf0Var.g(this.r, pc0Var);
-            textView.setText(bjc.r(this.r));
-            if (TextUtils.isEmpty(str)) {
-                f1dVar.c(null, z);
-                imageView.setVisibility(8);
-                return;
-            } else {
-                f1dVar.c(str, z);
-                imageView.setVisibility(0);
-                return;
-            }
+    @Override // mkc
+    public final void a(Object obj) {
+        byte b = this.a;
+        p11 p11Var = this.c;
+        j1d j1dVar = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                p11Var.c(false);
+                if (str == null) {
+                    fp5 parentLayout = j1dVar.getParentLayout();
+                    if (parentLayout != null) {
+                        ArrayList arrayList = new ArrayList(parentLayout.getFragmentStack());
+                        int size = arrayList.size();
+                        int i = 0;
+                        while (i < size) {
+                            Object obj2 = arrayList.get(i);
+                            i++;
+                            e eVar = (e) obj2;
+                            if ((eVar instanceof m2d) || (eVar instanceof q1d) || (eVar instanceof b3d) || (eVar instanceof j1d)) {
+                                ((ActionBarLayout) parentLayout).c0(eVar, false);
+                            }
+                        }
+                        j1dVar.finishFragment();
+                        break;
+                    } else {
+                        j1dVar.finishFragment();
+                        break;
+                    }
+                } else {
+                    h41.b0(j1dVar).f0(str, false);
+                    break;
+                }
+                break;
+            default:
+                p11Var.c(false);
+                fp5 parentLayout2 = j1dVar.getParentLayout();
+                if (parentLayout2 != null) {
+                    ArrayList arrayList2 = new ArrayList(parentLayout2.getFragmentStack());
+                    int size2 = arrayList2.size();
+                    int i2 = 0;
+                    while (i2 < size2) {
+                        Object obj3 = arrayList2.get(i2);
+                        i2++;
+                        e eVar2 = (e) obj3;
+                        if ((eVar2 instanceof m2d) || (eVar2 instanceof q1d) || (eVar2 instanceof b3d)) {
+                            ((ActionBarLayout) parentLayout2).c0(eVar2, false);
+                        }
+                    }
+                }
+                if (str == null) {
+                    z31 I = h41.b0(j1dVar).I(R.raw.contact_check, fg6.M0(2131742784, null), fg6.M0(2131742782, null));
+                    I.j = 5000;
+                    I.j();
+                    break;
+                } else {
+                    h41.b0(j1dVar).f0(str, false);
+                    break;
+                }
         }
-        if (TextUtils.isEmpty(str)) {
-            setClickable(false);
-            setVisibility(8);
-            f1dVar.c(null, true);
-            return;
-        }
-        setClickable(false);
-        setVisibility(0);
-        if (this.e == null) {
-            ShapeDrawable K = lvb.K(pl.M(34.0f), -1);
-            this.e = K;
-            jwb.x(bf0Var, K, lvb.Fi, this.a, PorterDuff.Mode.SRC_IN);
-        }
-        bf0Var.setImageDrawable(new qo2(this.e, getContext().getResources().getDrawable(R.drawable.menu_gram_24).mutate()));
-        textView.setText(ag6.M0(2131742690, null));
-        f1dVar.c(str, z);
-        imageView.setVisibility(8);
-    }
-
-    public float getContentBottom() {
-        FrameLayout frameLayout = this.b;
-        return (frameLayout.getScaleY() * (frameLayout.getHeight() - frameLayout.getPivotY())) + frameLayout.getPivotY() + frameLayout.getY();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        float measuredHeight = getMeasuredHeight();
-        FrameLayout frameLayout = this.b;
-        int round = Math.round((measuredHeight - (frameLayout.getScaleY() * frameLayout.getMeasuredHeight())) / 2.0f);
-        frameLayout.layout(0, round, frameLayout.getMeasuredWidth(), frameLayout.getMeasuredHeight() + round);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.h.getLayoutParams();
-        int ceil = ((int) Math.ceil(r5.a())) + 1 + layoutParams.leftMargin + layoutParams.rightMargin;
-        setMeasuredDimension(View.resolveSize(Math.max(getMeasuredWidth(), ceil), i), getMeasuredHeight());
-        int max = Math.max(getMeasuredWidth(), ceil);
-        float measuredWidth = getMeasuredWidth() / max;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_30);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30);
-        FrameLayout frameLayout = this.b;
-        frameLayout.measure(makeMeasureSpec, makeMeasureSpec2);
-        frameLayout.setScaleX(measuredWidth);
-        frameLayout.setScaleY(measuredWidth);
     }
 }

@@ -1,43 +1,19 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class uxc implements TextWatcher {
-    public final /* synthetic */ String[] a;
-    public final /* synthetic */ umc b;
-    public final /* synthetic */ Runnable[] c;
-    public final /* synthetic */ yk0 d;
-
-    public uxc(String[] strArr, umc umcVar, Runnable[] runnableArr, yk0 yk0Var) {
-        this.a = strArr;
-        this.b = umcVar;
-        this.c = runnableArr;
-        this.d = yk0Var;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        this.a[0] = editable.toString();
-        this.b.run();
-        Runnable[] runnableArr = this.c;
-        Runnable runnable = runnableArr[0];
-        if (runnable != null) {
-            runnable.run();
-            runnableArr[0] = null;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class uxc extends qy0 {
+    @Override // qy0
+    public final void l0() {
+        super.l0();
+        try {
+            int w0 = svb.w0(svb.a7, this.H0);
+            o0(w0);
+            if (this.F0 != w0) {
+                G(w0);
+            }
+        } catch (Exception e) {
+            if4.g(e, true);
         }
-        yk0 yk0Var = this.d;
-        pl.r(yk0Var);
-        pl.f3(yk0Var, 1000L);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

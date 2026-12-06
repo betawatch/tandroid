@@ -1,26 +1,9 @@
 // default package
 
-import java.util.List;
-import java.util.Map;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public interface j16 extends i16 {
-    Object call(Object... objArr);
-
-    Object callBy(Map map);
-
-    List getParameters();
-
-    o16 getReturnType();
-
-    List getTypeParameters();
-
-    p16 getVisibility();
-
-    boolean isAbstract();
-
-    boolean isFinal();
-
-    boolean isOpen();
+public class j16 extends wfa {
+    public j16(int i) {
+        super(to9.k(i, "An unknown field for index "));
+    }
 }

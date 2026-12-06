@@ -1,38 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class r35 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s04 b;
-    public final /* synthetic */ int c;
+import android.graphics.Canvas;
 
-    public /* synthetic */ r35(s04 s04Var, int i, byte b) {
-        this.a = b;
-        this.b = s04Var;
-        this.c = i;
-    }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class r35 implements l35 {
+    public l35 a;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        s04 s04Var = this.b;
-        switch (b) {
-            case 0:
-                r07 r07Var = ((t35) ((oo3) s04Var.f).d).d;
-                if (r07Var != null) {
-                    r07Var.j(i);
-                    break;
-                }
-                break;
-            default:
-                r07 r07Var2 = ((t35) ((oo3) s04Var.f).d).d;
-                if (r07Var2 != null) {
-                    r07Var2.k(i);
-                    break;
-                }
-                break;
+    @Override // l35
+    public final void B(float f, float f2, float f3, float f4, Canvas canvas) {
+        l35 l35Var = this.a;
+        if (l35Var != null) {
+            l35Var.B(f, f2, f3, f4, canvas);
         }
     }
 }

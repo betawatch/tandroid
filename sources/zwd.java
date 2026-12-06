@@ -1,88 +1,130 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import j$.util.SortedSet;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.NavigableSet;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class zwd implements xzd {
-    public static final Object d = new Object();
-    public static final q66 e = new q66(r1e.class, (byte) 3);
-    public static final boolean f;
-    public static final def h;
-    public volatile Object a;
-    public volatile lwd b;
-    public volatile twd c;
+public abstract class zwd extends qvd implements NavigableSet, Iterable, SortedSet {
+    public final transient Comparator s;
+    public transient zwd w;
 
-    static {
-        boolean z;
-        def rwdVar;
-        Throwable th;
-        Throwable th2;
-        try {
-            z = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
-        } catch (SecurityException unused) {
-            z = false;
-        }
-        f = z;
-        String property = System.getProperty("java.runtime.name", "");
-        Throwable th3 = null;
-        if (property == null || property.contains("Android")) {
-            try {
-                rwdVar = new swd();
-            } catch (Error | Exception e2) {
-                try {
-                    rwdVar = new qwd();
-                } catch (Error | Exception e3) {
-                    th3 = e3;
-                    rwdVar = new rwd();
-                }
-                th = th3;
-                th2 = e2;
-            }
-        } else {
-            try {
-                rwdVar = new qwd();
-            } catch (NoClassDefFoundError unused2) {
-                rwdVar = new rwd();
-            }
-        }
-        th = null;
-        th2 = null;
-        h = rwdVar;
-        if (th != null) {
-            q66 q66Var = e;
-            Logger c = q66Var.c();
-            Level level = Level.SEVERE;
-            c.logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "UnsafeAtomicHelper is broken!", th2);
-            q66Var.c().logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "AtomicReferenceFieldUpdaterAtomicHelper is broken!", th);
-        }
+    public zwd(Comparator comparator) {
+        super((byte) 4);
+        this.s = comparator;
     }
 
-    public final void a(twd twdVar) {
-        twdVar.a = null;
-        while (true) {
-            twd twdVar2 = this.c;
-            if (twdVar2 != twd.c) {
-                twd twdVar3 = null;
-                while (twdVar2 != null) {
-                    twd twdVar4 = twdVar2.b;
-                    if (twdVar2.a != null) {
-                        twdVar3 = twdVar2;
-                    } else if (twdVar3 != null) {
-                        twdVar3.b = twdVar4;
-                        if (twdVar3.a == null) {
-                            break;
-                        }
-                    } else if (h.g(this, twdVar2, twdVar4)) {
-                    }
-                    twdVar2 = twdVar4;
-                }
-                return;
-            }
-            return;
+    public static bzd E(Comparator comparator) {
+        if (gyd.b == comparator) {
+            return bzd.y;
         }
+        htd htdVar = bvd.n;
+        return new bzd(syd.w, comparator);
     }
 
-    public abstract Throwable d();
+    @Override // java.util.NavigableSet
+    /* renamed from: C, reason: merged with bridge method [inline-methods] */
+    public final zwd descendingSet() {
+        zwd zwdVar = this.w;
+        if (zwdVar == null) {
+            bzd bzdVar = (bzd) this;
+            Comparator reverseOrder = Collections.reverseOrder(bzdVar.s);
+            zwdVar = bzdVar.isEmpty() ? E(reverseOrder) : new bzd(bzdVar.x.y(), reverseOrder);
+            this.w = zwdVar;
+            zwdVar.w = this;
+        }
+        return zwdVar;
+    }
+
+    @Override // java.util.NavigableSet
+    /* renamed from: D, reason: merged with bridge method [inline-methods] */
+    public final bzd subSet(Object obj, boolean z, Object obj2, boolean z2) {
+        obj.getClass();
+        obj2.getClass();
+        if (this.s.compare(obj, obj2) > 0) {
+            hb8.i();
+            return null;
+        }
+        bzd bzdVar = (bzd) this;
+        bzd H = bzdVar.H(bzdVar.G(obj, z), bzdVar.x.size());
+        return H.H(0, H.F(obj2, z2));
+    }
+
+    public final void addFirst(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    public final void addLast(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.SortedSet
+    public final Comparator comparator() {
+        return this.s;
+    }
+
+    public abstract Object first();
+
+    public final Object getFirst() {
+        return first();
+    }
+
+    public final Object getLast() {
+        return last();
+    }
+
+    @Override // java.util.NavigableSet, java.util.SortedSet
+    public final java.util.SortedSet headSet(Object obj) {
+        obj.getClass();
+        bzd bzdVar = (bzd) this;
+        return bzdVar.H(0, bzdVar.F(obj, false));
+    }
+
+    public abstract Object last();
+
+    @Override // java.util.NavigableSet
+    public final Object pollFirst() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.NavigableSet
+    public final Object pollLast() {
+        throw new UnsupportedOperationException();
+    }
+
+    public final Object removeFirst() {
+        throw new UnsupportedOperationException();
+    }
+
+    public final Object removeLast() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.NavigableSet, java.util.SortedSet
+    public final /* bridge */ /* synthetic */ java.util.SortedSet subSet(Object obj, Object obj2) {
+        return subSet(obj, true, obj2, false);
+    }
+
+    @Override // java.util.NavigableSet, java.util.SortedSet
+    public final java.util.SortedSet tailSet(Object obj) {
+        obj.getClass();
+        bzd bzdVar = (bzd) this;
+        return bzdVar.H(bzdVar.G(obj, true), bzdVar.x.size());
+    }
+
+    @Override // java.util.NavigableSet
+    public final NavigableSet headSet(Object obj, boolean z) {
+        obj.getClass();
+        bzd bzdVar = (bzd) this;
+        return bzdVar.H(0, bzdVar.F(obj, z));
+    }
+
+    @Override // java.util.NavigableSet
+    public final NavigableSet tailSet(Object obj, boolean z) {
+        obj.getClass();
+        bzd bzdVar = (bzd) this;
+        return bzdVar.H(bzdVar.G(obj, z), bzdVar.x.size());
+    }
 }

@@ -1,67 +1,35 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.ObjectAnimator;
-import android.transition.Fade;
-import android.transition.TransitionValues;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.SecretMediaViewer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class t4a extends Fade {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class t4a implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ SecretMediaViewer d;
+    public final /* synthetic */ z4a b;
+    public final /* synthetic */ TLRPC.TL_encryptedChatDiscarded c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t4a(SecretMediaViewer secretMediaViewer, boolean z, boolean z2, byte b) {
-        super(1);
+    public /* synthetic */ t4a(z4a z4aVar, TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded, byte b) {
         this.a = b;
+        this.b = z4aVar;
+        this.c = tL_encryptedChatDiscarded;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded = this.c;
+        z4a z4aVar = this.b;
         switch (b) {
-            case 1:
-                this.d = secretMediaViewer;
-                this.b = z;
-                this.c = z2;
-                super(2);
-                break;
-            default:
-                this.d = secretMediaViewer;
-                this.b = z;
-                this.c = z2;
-                break;
-        }
-    }
-
-    @Override // android.transition.Fade, android.transition.Visibility
-    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
             case 0:
-                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-                if (this.b && !this.c && view == this.d.Y) {
-                    onAppear.addListener(new x49((Object) this, (byte) 10));
-                    ((ObjectAnimator) onAppear).addUpdateListener(new e49(this, (byte) 21));
-                }
-                return onAppear;
+                z4aVar.getMessagesController().g4(tL_encryptedChatDiscarded, false);
+                z4aVar.getNotificationCenter().k(38, tL_encryptedChatDiscarded);
+                break;
             default:
-                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-        }
-    }
-
-    @Override // android.transition.Fade, android.transition.Visibility
-    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 1:
-                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
-                if (!this.b && this.c && view == this.d.Y) {
-                    onDisappear.addListener(new x49((Object) this, (byte) 11));
-                    ((ObjectAnimator) onDisappear).addUpdateListener(new e49(this, (byte) 22));
-                }
-                return onDisappear;
-            default:
-                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                z4aVar.getMessagesController().g4(tL_encryptedChatDiscarded, false);
+                z4aVar.getMessagesStorage().Y1(tL_encryptedChatDiscarded);
+                z4aVar.getNotificationCenter().k(38, tL_encryptedChatDiscarded);
+                break;
         }
     }
 }

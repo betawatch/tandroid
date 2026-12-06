@@ -1,69 +1,51 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class oy1 implements View.OnTouchListener {
-    public final /* synthetic */ byte a = 1;
-    public final Rect b = new Rect();
-    public final /* synthetic */ nt7 c;
+public final class oy1 implements vj {
+    public final /* synthetic */ ChatActivityEnterView a;
 
-    public oy1(ee8 ee8Var) {
-        this.c = ee8Var;
+    public /* synthetic */ oy1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        py1 py1Var;
-        n8 n8Var;
-        n8 n8Var2;
-        byte b = this.a;
-        nt7 nt7Var = this.c;
-        Rect rect = this.b;
-        switch (b) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) nt7Var;
-                if (motionEvent.getActionMasked() == 0 && (py1Var = chatActivityEnterView.O0) != null && py1Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        chatActivityEnterView.O0.dismiss();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                ee8 ee8Var = (ee8) nt7Var;
-                if (motionEvent.getActionMasked() == 0 && (n8Var = ee8Var.L) != null && n8Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        ee8Var.L.d(true);
-                        break;
-                    }
-                }
-                break;
-            default:
-                sf8 sf8Var = (sf8) nt7Var;
-                if (motionEvent.getActionMasked() == 0 && (n8Var2 = sf8Var.n0) != null && n8Var2.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        sf8Var.n0.d(true);
-                        break;
-                    }
-                }
-                break;
+    @Override // vj
+    public final void B(int i, int i2, boolean z) {
+        this.a.E1(z, i, i2, 0L, true);
+    }
+
+    public final void a() {
+        AnimatorSet animatorSet;
+        int i = ChatActivityEnterView.W7;
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        if (!chatActivityEnterView.C5 && (animatorSet = chatActivityEnterView.B5) != null) {
+            chatActivityEnterView.C5 = true;
+            chatActivityEnterView.B5 = null;
+            animatorSet.start();
         }
-        return false;
-    }
-
-    public oy1(sf8 sf8Var) {
-        this.c = sf8Var;
-    }
-
-    public oy1(ChatActivityEnterView chatActivityEnterView) {
-        this.c = chatActivityEnterView;
+        ValueAnimator valueAnimator = chatActivityEnterView.F5;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        chatActivityEnterView.H5 = 0.0f;
+        chatActivityEnterView.G5 = 0.0f;
+        g99 g99Var = chatActivityEnterView.h1;
+        if (g99Var != null) {
+            g99Var.setRotation(0.0f);
+            chatActivityEnterView.h1.setPivotX(r2.getWidth() / 2.0f);
+            chatActivityEnterView.h1.setPivotY(r2.getHeight() / 2.0f);
+            if (chatActivityEnterView.h1.getAnimatedDrawable() == chatActivityEnterView.D5) {
+                chatActivityEnterView.h1.setProgress(0.0f);
+            }
+        }
+        kz1 kz1Var = chatActivityEnterView.A5;
+        chatActivityEnterView.A5 = null;
+        if (kz1Var != null) {
+            kz1Var.run();
+        }
     }
 }

@@ -1,21 +1,35 @@
 // default package
 
-import android.os.Bundle;
-import org.json.JSONObject;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class r33 extends a33 {
-    public r33(String str, Bundle bundle) {
-        super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
-        if (str.length() != 0) {
-            try {
-                new JSONObject(str);
-                return;
-            } catch (Exception unused) {
-            }
+public final /* synthetic */ class r33 extends aw4 implements ov4 {
+    public final /* synthetic */ byte a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ r33(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
+        super(i, obj, cls, str, str2, i2);
+        this.a = b;
+    }
+
+    @Override // ov4
+    public final Object invoke(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                ((n43) this.receiver).getClass();
+                break;
+            case 1:
+                ((n43) this.receiver).getClass();
+                break;
+            case 2:
+                ((n43) this.receiver).getClass();
+                break;
+            case 3:
+                ((n43) this.receiver).getClass();
+                break;
+            default:
+                ((n43) this.receiver).getClass();
+                break;
         }
-        zf6.i("registrationResponseJson must not be empty, and must be a valid JSON");
-        throw null;
+        return n43.b((String) obj, (String) obj2);
     }
 }

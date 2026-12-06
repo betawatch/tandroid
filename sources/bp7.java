@@ -1,108 +1,34 @@
 // default package
 
-import java.io.ByteArrayInputStream;
-import java.io.Closeable;
-import java.io.IOException;
-import java.io.UnsupportedEncodingException;
-import java.net.ServerSocket;
-import java.net.Socket;
-import java.net.URLDecoder;
-import java.nio.charset.Charset;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class bp7 {
-    public static final Logger d;
-    public volatile ServerSocket a;
-    public Thread b;
-    public oi2 c;
+public final class bp7 {
+    public static final Pattern c = Pattern.compile("[ |\t]*([^/^ ^;^,]+/[^ ^;^,]+)", 2);
+    public static final Pattern d = Pattern.compile("[ |\t]*(charset)[ |\t]*=[ |\t]*['|\"]?([^\"^'^;^,]*)['|\"]?", 2);
+    public static final Pattern e = Pattern.compile("[ |\t]*(boundary)[ |\t]*=[ |\t]*['|\"]?([^\"^'^;^,]*)['|\"]?", 2);
+    public final String a;
+    public final String b;
 
-    static {
-        Pattern.compile("([ |\t]*Content-Disposition[ |\t]*:)(.*)", 2);
-        Pattern.compile("([ |\t]*content-type[ |\t]*:)(.*)", 2);
-        Pattern.compile("[ |\t]*([a-zA-Z]*)[ |\t]*=[ |\t]*['|\"]([^\"^']*)['|\"]");
-        d = Logger.getLogger(bp7.class.getName());
-    }
-
-    public static String a(String str) {
-        try {
-            return URLDecoder.decode(str, "UTF8");
-        } catch (UnsupportedEncodingException e) {
-            d.log(Level.WARNING, "Encoding not supported, ignored", (Throwable) e);
-            return null;
-        }
-    }
-
-    public static zo7 b(int i, String str, String str2) {
-        byte[] bArr;
-        vo7 vo7Var = new vo7(str);
-        if (str2 == null) {
-            return new zo7(i, str, new ByteArrayInputStream(new byte[0]), 0L);
-        }
-        String str3 = vo7Var.b;
-        try {
-            if (!Charset.forName(str3 == null ? "US-ASCII" : str3).newEncoder().canEncode(str2) && str3 == null) {
-                vo7Var = new vo7(str + "; charset=UTF-8");
-            }
-            String str4 = vo7Var.b;
-            bArr = str2.getBytes(str4 != null ? str4 : "US-ASCII");
-        } catch (UnsupportedEncodingException e) {
-            d.log(Level.SEVERE, "encoding problem, responding nothing", (Throwable) e);
-            bArr = new byte[0];
-        }
-        return new zo7(i, vo7Var.a, new ByteArrayInputStream(bArr), bArr.length);
-    }
-
-    public static final void c(Object obj) {
-        if (obj != null) {
-            try {
-                if (obj instanceof Closeable) {
-                    ((Closeable) obj).close();
-                } else if (obj instanceof Socket) {
-                    ((Socket) obj).close();
-                } else {
-                    if (!(obj instanceof ServerSocket)) {
-                        throw new IllegalArgumentException("Unknown object to close");
-                    }
-                    ((ServerSocket) obj).close();
-                }
-            } catch (IOException e) {
-                d.log(Level.SEVERE, "Could not close", (Throwable) e);
-            }
-        }
-    }
-
-    public static boolean f(zo7 zo7Var) {
-        String str = zo7Var.b;
+    public bp7(String str) {
+        String str2;
+        this.a = str;
+        str2 = "";
         if (str != null) {
-            return str.toLowerCase().contains("text/") || str.toLowerCase().contains("/json");
+            Matcher matcher = c.matcher(str);
+            str2 = matcher.find() ? matcher.group(1) : "";
+            Matcher matcher2 = d.matcher(str);
+            this.b = matcher2.find() ? matcher2.group(2) : null;
+        } else {
+            this.b = "UTF-8";
         }
-        return false;
-    }
-
-    public abstract zo7 d(xo7 xo7Var);
-
-    public final void e() {
-        this.a = new ServerSocket();
-        this.a.setReuseAddress(true);
-        p6 p6Var = new p6(this);
-        Thread thread = new Thread(p6Var);
-        this.b = thread;
-        thread.setDaemon(true);
-        this.b.setName("NanoHttpd Main Listener");
-        this.b.start();
-        while (!p6Var.b && ((IOException) p6Var.c) == null) {
-            try {
-                Thread.sleep(10L);
-            } catch (Throwable unused) {
+        if ("multipart/form-data".equalsIgnoreCase(str2)) {
+            Matcher matcher3 = e.matcher(str);
+            if (matcher3.find()) {
+                matcher3.group(2);
             }
-        }
-        IOException iOException = (IOException) p6Var.c;
-        if (iOException != null) {
-            throw iOException;
         }
     }
 }

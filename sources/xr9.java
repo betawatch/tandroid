@@ -1,58 +1,173 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.IdentityHashMap;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class xr9 {
-    public final vr9 a;
-    public final ArrayList b;
-    public final int c;
-    public final int d;
-    public final yr9 e;
-    public int f;
-    public int g;
-    public yr9 h;
+public final class xr9 extends wr9 {
+    public uo3 f0;
+    public z51 g0;
+    public boolean h0;
+    public boolean i0;
+    public boolean j0;
+    public boolean k0;
+    public float l0;
+    public int m0;
+    public final Drawable n0;
+    public int o0;
 
-    public xr9(vr9 vr9Var, ArrayList arrayList, int i, int i2, yr9 yr9Var, int i3, int i4, yr9 yr9Var2) {
-        this.a = vr9Var;
-        this.b = arrayList;
-        this.c = i;
-        this.d = i2;
-        this.e = yr9Var;
-        this.f = i3;
-        this.g = i4;
-        this.h = yr9Var2;
+    public xr9(gs9 gs9Var, Rect rect, int i, TL_iv.pageBlockBlockquote pageblockblockquote, SpannableStringBuilder spannableStringBuilder) {
+        super(gs9Var, rect, i, spannableStringBuilder);
+        this.n0 = f10.e(a.b, R.drawable.arrow_more);
+        boolean z = pageblockblockquote.collapsed;
+        this.j0 = z;
+        this.k0 = z;
     }
 
-    public final TL_iv.RichText a(int i) {
-        int i2 = i == this.c ? this.d : 0;
-        int i3 = i == this.f ? this.g : Integer.MAX_VALUE;
-        return (i2 == 0 && i3 == Integer.MAX_VALUE) ? (TL_iv.RichText) this.b.get(i) : b(i).b(i2, i3);
+    @Override // cr9
+    public final float A() {
+        z51 z51Var = this.g0;
+        if (z51Var != null) {
+            return z51Var.a(0.01f);
+        }
+        return 1.0f;
     }
 
-    public final yr9 b(int i) {
-        if (i == this.c) {
-            return this.e;
+    @Override // wr9, cr9
+    public final int J() {
+        if (!this.j0) {
+            return super.J();
         }
-        int i2 = this.f;
-        ArrayList arrayList = this.b;
-        vr9 vr9Var = this.a;
-        if (i != i2) {
-            TL_iv.RichText richText = (TL_iv.RichText) arrayList.get(i);
-            IdentityHashMap identityHashMap = new IdentityHashMap();
-            return new yr9(richText, identityHashMap, vr9Var.o(richText, 0, identityHashMap).length(), 0);
+        Rect rect = this.b;
+        return (int) Math.min((this.Z.b.getPaint().getTextSize() * 1.4f * 3.0f) + rect.top + this.c0 + rect.bottom, super.J());
+    }
+
+    @Override // wr9, cr9
+    public final void X(Canvas canvas) {
+        z51 z51Var = this.g0;
+        float a = z51Var != null ? z51Var.a(0.01f) : 1.0f;
+        int i = this.c;
+        if (a != 1.0f) {
+            canvas.save();
+            canvas.scale(a, a, i / 2.0f, J() / 2.0f);
         }
-        yr9 yr9Var = this.h;
-        if (yr9Var != null) {
-            return yr9Var;
+        boolean z = this.l0 > 0.0f;
+        int i2 = (this.m0 - this.b.bottom) - this.d0;
+        canvas.save();
+        canvas.clipRect(0, 0, i, i2);
+        if (z) {
+            canvas.saveLayer(0.0f, 0.0f, i, i2, null);
         }
-        TL_iv.RichText richText2 = (TL_iv.RichText) arrayList.get(i);
-        IdentityHashMap identityHashMap2 = new IdentityHashMap();
-        yr9 yr9Var2 = new yr9(richText2, identityHashMap2, vr9Var.o(richText2, 0, identityHashMap2).length(), 0);
-        this.h = yr9Var2;
-        return yr9Var2;
+        super.X(canvas);
+        if (z) {
+            if (this.f0 == null) {
+                this.f0 = new uo3((byte) 8);
+            }
+            RectF rectF = ul.P;
+            rectF.set(0.0f, i2 - ul.M(24.0f), i, i2 + 1);
+            this.f0.r(canvas, rectF, 3, this.l0);
+            canvas.restore();
+        }
+        canvas.restore();
+        gs9 gs9Var = this.a;
+        int h = gs9Var.y.h();
+        int i3 = this.o0;
+        Drawable drawable = this.n0;
+        if (h != i3) {
+            int h2 = gs9Var.y.h();
+            this.o0 = h2;
+            drawable.setColorFilter(new PorterDuffColorFilter(h2, PorterDuff.Mode.SRC_IN));
+        }
+        it3.e(this.n0, gs9Var.C - ul.M(24.0f), ul.M(8.0f) + ((i2 - ul.M(16.0f)) - ul.M(2.0f)), ul.M(16.0f), ul.M(16.0f), 17);
+        canvas.save();
+        canvas.rotate(ul.W1(this.l0, yt7.J2, 0), drawable.getBounds().exactCenterX(), drawable.getBounds().exactCenterY());
+        drawable.draw(canvas);
+        canvas.restore();
+        if (a != 1.0f) {
+            canvas.restore();
+        }
+    }
+
+    @Override // wr9, cr9
+    public final boolean Z(MotionEvent motionEvent) {
+        View view;
+        int actionMasked = motionEvent.getActionMasked();
+        if (this.i0) {
+            if (actionMasked == 1 || actionMasked == 3) {
+                this.i0 = false;
+            }
+            return super.Z(motionEvent);
+        }
+        gs9 gs9Var = this.a;
+        if (actionMasked == 0) {
+            boolean Z = super.Z(motionEvent);
+            this.i0 = Z;
+            if (!Z) {
+                this.h0 = true;
+                z51 z51Var = this.g0;
+                if (z51Var == null && (view = gs9Var.Q) != null) {
+                    z51Var = new z51(view);
+                    this.g0 = z51Var;
+                }
+                if (z51Var != null) {
+                    z51Var.c(true);
+                    return true;
+                }
+            }
+        } else {
+            if (actionMasked != 1) {
+                if (actionMasked == 3) {
+                    this.h0 = false;
+                    z51 z51Var2 = this.g0;
+                    if (z51Var2 != null) {
+                        z51Var2.c(false);
+                    }
+                }
+                return this.h0;
+            }
+            if (!this.h0) {
+                return false;
+            }
+            this.h0 = false;
+            z51 z51Var3 = this.g0;
+            if (z51Var3 != null) {
+                z51Var3.c(false);
+            }
+            View view2 = gs9Var.Q;
+            if (view2 != null) {
+                view2.playSoundEffect(0);
+            }
+            gs9Var.W();
+            this.j0 = !this.j0;
+            gs9Var.u = true;
+            gs9Var.P();
+            View view3 = gs9Var.Q;
+            if (view3 != null) {
+                view3.invalidate();
+            }
+            qd2 qd2Var = gs9Var.E;
+            kd2 kd2Var = gs9Var.F;
+            if (qd2Var != null && kd2Var != null) {
+                kd2Var.u1(qd2Var, true, true);
+            }
+        }
+        return true;
+    }
+
+    @Override // cr9
+    public final void e0() {
+        super.e0();
+        this.k0 = this.j0;
     }
 }

@@ -1,47 +1,24 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.ViewTreeObserver;
+import android.opengl.EGLContext;
+import org.webrtc.EglBase14;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class krc implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ float a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ mrc c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class krc implements EglBase14.Context {
+    public final EGLContext a;
 
-    public krc(mrc mrcVar, float f, float f2) {
-        this.c = mrcVar;
-        this.a = f;
-        this.b = f2;
+    public krc(EGLContext eGLContext) {
+        this.a = eGLContext;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        mrc mrcVar = this.c;
-        if (mrcVar.Q) {
-            mrcVar.N = false;
-            mrcVar.requestLayout();
-            return false;
-        }
-        ValueAnimator valueAnimator = mrcVar.e0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(mrcVar.K, 0.0f);
-        mrcVar.e0 = ofFloat;
-        ofFloat.addUpdateListener(mrcVar.f0);
-        mrcVar.e0.setDuration(300L);
-        mrcVar.e0.start();
-        float measuredWidth = this.a - ((mrcVar.getMeasuredWidth() - (mrcVar.getMeasuredWidth() * 0.23f)) / 2.0f);
-        float measuredHeight = this.b - ((mrcVar.getMeasuredHeight() - (mrcVar.getMeasuredHeight() * 0.23f)) / 2.0f);
-        mrcVar.getViewTreeObserver().removeOnPreDrawListener(this);
-        mrcVar.setTranslationX(measuredWidth);
-        mrcVar.setTranslationY(measuredHeight);
-        mrcVar.setScaleX(0.23f);
-        mrcVar.setScaleY(0.23f);
-        mrcVar.animate().setListener(null).cancel();
-        mrcVar.animate().setListener(new kcb(this, (byte) 24)).scaleX(1.0f).scaleY(1.0f).translationX(0.0f).translationY(0.0f).alpha(1.0f).setDuration(300L).setStartDelay(0L).setInterpolator(j63.f).start();
-        return false;
+    @Override // org.webrtc.EglBase.Context
+    public final long getNativeEglContext() {
+        return this.a.getNativeHandle();
+    }
+
+    @Override // org.webrtc.EglBase14.Context
+    public final EGLContext getRawContext() {
+        return this.a;
     }
 }

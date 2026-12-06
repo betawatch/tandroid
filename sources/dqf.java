@@ -1,32 +1,31 @@
 // default package
 
-import android.content.Context;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class dqf {
-    public static final vld b = vld.c(1, new Object[]{"optional-module-barcode", "com.google.android.gms.vision.barcode"}, null);
     public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final yqd e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    public dqf(Context context, hqa hqaVar) {
-        context.getPackageName();
-        yo2.a(context);
-        synchronized (arf.class) {
-            byte b2 = 0;
-            if (arf.b == null) {
-                arf.b = new arf(b2);
-            }
-        }
-        this.a = "common";
-        ng9.H0();
-        ng9.N0(new jl7(this, (byte) 8));
-        ng9.H0();
-        Objects.requireNonNull(hqaVar);
-        ng9.N0(new faf(hqaVar, (byte) 3));
-        vld vldVar = b;
-        if (vldVar.containsKey("common")) {
-            zu3.d(context, (String) vldVar.get("common"), false);
-        }
+    public /* synthetic */ dqf(r5f r5fVar) {
+        this.a = r5fVar.a;
+        this.b = r5fVar.b;
+        this.c = r5fVar.c;
+        this.d = r5fVar.d;
+        this.e = (yqd) r5fVar.k;
+        this.f = r5fVar.e;
+        this.g = r5fVar.f;
+        this.h = r5fVar.g;
+        this.i = r5fVar.h;
+        this.j = r5fVar.i;
+        this.k = r5fVar.j;
     }
 }

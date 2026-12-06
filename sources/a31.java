@@ -1,82 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class a31 implements yu3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d31 b;
+    public final /* synthetic */ pv2 c;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class a31 extends ya6 {
-    public final /* synthetic */ byte M;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ a31(Context context, hvb hvbVar, byte b) {
-        super(context, hvbVar);
-        this.M = b;
+    public /* synthetic */ a31(pv2 pv2Var, d31 d31Var, byte b) {
+        this.a = b;
+        this.c = pv2Var;
+        this.b = d31Var;
     }
 
-    @Override // ya6
-    public final int a() {
-        switch (this.M) {
-            case 5:
-                return 3;
-            default:
-                return super.a();
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.M) {
-            case 3:
-                if (getAlpha() < 0.95f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 4:
-                if (getAlpha() < 0.95f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 5:
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-            case 6:
-                if (getAlpha() < 0.9f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-        }
-    }
-
-    @Override // ya6, android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.M) {
-            case 7:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // ya6, android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        switch (this.M) {
+    @Override // yu3
+    public final void a(jxa jxaVar, float f, float f2) {
+        byte b = this.a;
+        d31 d31Var = this.b;
+        pv2 pv2Var = this.c;
+        switch (b) {
             case 0:
-                super.setText(ux3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                break;
-            case 1:
-                super.setText(ux3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                break;
-            case 2:
-                super.setText(ux3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                ((yw) pv2Var).accept(Float.valueOf(d31Var.getTranslationY()));
                 break;
             default:
-                super.setText(charSequence, bufferType);
+                ((o62) pv2Var).accept(Float.valueOf(d31Var.getTranslationY()));
                 break;
         }
     }

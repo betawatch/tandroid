@@ -1,58 +1,69 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Collections;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class zr2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gs2 b;
+public final class zr2 {
+    public String a = null;
+    public final HashSet b;
+    public final HashSet c;
+    public byte d;
+    public boolean e;
+    public os2 f;
+    public final HashSet g;
 
-    public /* synthetic */ zr2(gs2 gs2Var, byte b) {
-        this.a = b;
-        this.b = gs2Var;
+    public zr2(Class cls, Class... clsArr) {
+        HashSet hashSet = new HashSet();
+        this.b = hashSet;
+        this.c = new HashSet();
+        this.d = (byte) 0;
+        this.e = false;
+        this.g = new HashSet();
+        hashSet.add(l79.a(cls));
+        for (Class cls2 : clsArr) {
+            v4f.a(cls2, "Null interface");
+            this.b.add(l79.a(cls2));
+        }
     }
 
-    public final void a() {
-        byte b = this.a;
-        gs2 gs2Var = this.b;
-        switch (b) {
-            case 0:
-                Bundle c = ((bp) gs2Var.e.d).c("android:support:activity-result");
-                if (c != null) {
-                    as2 as2Var = gs2Var.x;
-                    HashMap hashMap = as2Var.b;
-                    HashMap hashMap2 = as2Var.a;
-                    Bundle bundle = as2Var.g;
-                    ArrayList<Integer> integerArrayList = c.getIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS");
-                    ArrayList<String> stringArrayList = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS");
-                    if (stringArrayList != null && integerArrayList != null) {
-                        as2Var.d = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS");
-                        bundle.putAll(c.getBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT"));
-                        for (int i = 0; i < stringArrayList.size(); i++) {
-                            String str = stringArrayList.get(i);
-                            if (hashMap.containsKey(str)) {
-                                Integer num = (Integer) hashMap.remove(str);
-                                if (!bundle.containsKey(str)) {
-                                    hashMap2.remove(num);
-                                }
-                            }
-                            Integer num2 = integerArrayList.get(i);
-                            num2.intValue();
-                            String str2 = stringArrayList.get(i);
-                            hashMap2.put(num2, str2);
-                            as2Var.b.put(str2, num2);
-                        }
-                        break;
-                    }
-                }
-                break;
-            default:
-                ks4 ks4Var = (ks4) ((ls4) gs2Var).K.b;
-                ks4Var.d.b(ks4Var, ks4Var, null);
-                break;
+    public final void a(vg3 vg3Var) {
+        if (this.b.contains(vg3Var.a)) {
+            eg6.i("Components are not allowed to depend on interfaces they themselves provide.");
+        } else {
+            this.c.add(vg3Var);
         }
+    }
+
+    public final as2 b() {
+        if (!(this.f != null)) {
+            fpb.c("Missing required property: factory.");
+            return null;
+        }
+        return new as2(this.a, new HashSet(this.b), new HashSet(this.c), this.d, this.e ? 1 : 0, this.f, this.g);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void c(int i) {
+        if (this.d == 0) {
+            this.d = i;
+        } else {
+            fpb.c("Instantiation type has already been set.");
+        }
+    }
+
+    public zr2(l79 l79Var, l79... l79VarArr) {
+        HashSet hashSet = new HashSet();
+        this.b = hashSet;
+        this.c = new HashSet();
+        this.d = (byte) 0;
+        this.e = false;
+        this.g = new HashSet();
+        hashSet.add(l79Var);
+        for (l79 l79Var2 : l79VarArr) {
+            v4f.a(l79Var2, "Null interface");
+        }
+        Collections.addAll(this.b, l79VarArr);
     }
 }

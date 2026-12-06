@@ -1,45 +1,36 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nr1 implements tj7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
+public final class nr1 extends FrameLayout {
+    public final /* synthetic */ gw1 a;
 
-    public /* synthetic */ nr1(byte b, Object obj, boolean z) {
-        this.a = b;
-        this.c = obj;
-        this.b = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nr1(gw1 gw1Var, Activity activity) {
+        super(activity);
+        this.a = gw1Var;
     }
 
-    @Override // tj7
-    public final void a(int i) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                bw1 bw1Var = ((pr1) obj).b;
-                if (i > 0 && bw1Var.getParentActivity() != null) {
-                    c41.b0(bw1Var).m(this.b ? b41.H : b41.J, i, 0, 0, bw1Var.Da).j();
-                    break;
-                }
-                break;
-            default:
-                or1 or1Var = (or1) obj;
-                bw1 bw1Var2 = or1Var.b.b;
-                if (i < 50) {
-                    bw1Var2.Ha(bw1Var2.s4, true);
-                    break;
-                } else {
-                    TLRPC.Chat chat = bw1Var2.e;
-                    TLRPC.User user = bw1Var2.f;
-                    boolean z = this.b;
-                    rj.r(bw1Var2, true, chat, user, false, false, false, z, new se1(or1Var, z));
-                    break;
-                }
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+            this.a.M5(true);
         }
+        return super.dispatchKeyEvent(keyEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(View.MeasureSpec.getSize(i2), ul.M(300.0f));
+        if (min == 0) {
+            min = ul.M(300.0f);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_31));
     }
 }

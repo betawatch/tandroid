@@ -1,72 +1,31 @@
 // default package
 
-import java.util.Iterator;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class it9 implements Iterator {
-    public byte a;
-    public Object b;
-    public int c;
-    public int d;
-    public final /* synthetic */ jt9 e;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class it9 extends xfc {
+    public static final /* synthetic */ int b = 0;
 
-    public it9(jt9 jt9Var) {
-        this.e = jt9Var;
-        this.c = jt9Var.d;
-        this.d = jt9Var.c;
+    static {
+        xfc.h(new it9());
     }
 
-    public final boolean a() {
-        this.a = (byte) 3;
-        int i = this.c;
-        if (i == 0) {
-            this.a = (byte) 2;
-            return false;
-        }
-        jt9 jt9Var = this.e;
-        Object[] objArr = jt9Var.a;
-        int i2 = this.d;
-        this.b = objArr[i2];
-        this.a = (byte) 1;
-        this.d = (i2 + 1) % jt9Var.b;
-        this.c = i - 1;
-        return true;
+    @Override // xfc
+    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
+        ((kt9) view).d((ql0) yfcVar.H, (ht9) yfcVar.I, yfcVar.s);
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        byte b = this.a;
-        if (b == 0) {
-            return a();
-        }
-        if (b == 1) {
-            return true;
-        }
-        if (b == 2) {
-            return false;
-        }
-        zf6.i("hasNext called when the iterator is in the FAILED state.");
+    @Override // xfc
+    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        kt9 kt9Var = new kt9(context, nvbVar);
+        kt9Var.setBackground(new vn9(svb.w0(svb.d6, nvbVar)));
+        return kt9Var;
+    }
+
+    @Override // xfc
+    public final boolean f() {
         return false;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        byte b = this.a;
-        if (b == 1) {
-            this.a = (byte) 0;
-            return this.b;
-        }
-        if (b == 2 || !a()) {
-            ea5.o();
-            return null;
-        }
-        this.a = (byte) 0;
-        return this.b;
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

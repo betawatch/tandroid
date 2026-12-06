@@ -1,141 +1,198 @@
 // default package
 
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteDatabaseLockedException;
+import android.net.Uri;
+import android.os.Handler;
+import android.os.HandlerThread;
 import android.os.SystemClock;
-import android.util.Base64;
-import j$.util.Objects;
-import java.io.Closeable;
-import java.util.ArrayList;
+import java.util.ArrayDeque;
 import java.util.Arrays;
-import java.util.Iterator;
+import java.util.Collections;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class uy9 implements Closeable {
-    public static final r54 f = new r54("proto");
-    public final y0a a;
-    public final el2 b;
-    public final el2 c;
-    public final qa0 d;
-    public final l39 e;
+public final class uy9 implements q01 {
+    public final HandlerThread a;
+    public final Handler b;
+    public final m11 c;
+    public final oy9 d;
+    public final b11 e;
+    public x84 f;
+    public ty9 g;
+    public boolean h;
+    public boolean l;
+    public float i = 1.0f;
+    public final ArrayDeque j = new ArrayDeque();
+    public long k = -1;
+    public int m = -1;
+    public final jx9 n = new jx9(this, 2);
+    public boolean o = true;
+    public long p = -1;
+    public long q = -1;
 
-    public uy9(el2 el2Var, el2 el2Var2, qa0 qa0Var, y0a y0aVar, l39 l39Var) {
-        this.a = y0aVar;
-        this.b = el2Var;
-        this.c = el2Var2;
-        this.d = qa0Var;
-        this.e = l39Var;
+    public uy9(int i, TLRPC.InputGroupCall inputGroupCall, int i2, oy9 oy9Var) {
+        this.d = oy9Var;
+        HandlerThread handlerThread = new HandlerThread("RtmpStreamPlayer");
+        this.a = handlerThread;
+        handlerThread.start();
+        this.b = new Handler(handlerThread.getLooper());
+        this.c = new m11(i, inputGroupCall, i2, true, new kg2(this, (byte) 6), new am9(this, (byte) 14));
+        this.e = new b11(this, false);
     }
 
-    public static Long b(SQLiteDatabase sQLiteDatabase, rb0 rb0Var) {
-        StringBuilder sb = new StringBuilder("backend_name = ? and priority = ?");
-        ArrayList arrayList = new ArrayList(Arrays.asList(rb0Var.a, String.valueOf(ht8.a(rb0Var.c))));
-        byte[] bArr = rb0Var.b;
-        if (bArr != null) {
-            sb.append(" and extras = ?");
-            arrayList.add(Base64.encodeToString(bArr, 0));
-        } else {
-            sb.append(" and extras is null");
-        }
-        Cursor query = sQLiteDatabase.query("transport_contexts", new String[]{"_id"}, sb.toString(), (String[]) arrayList.toArray(new String[0]), null, null, null);
-        try {
-            return !query.moveToNext() ? null : Long.valueOf(query.getLong(0));
-        } finally {
-            query.close();
+    @Override // q01
+    public final void a(String str) {
+        if (j21.a) {
+            if4.b("[RtmpStream] ".concat(str));
         }
     }
 
-    public static String g(Iterable iterable) {
-        StringBuilder sb = new StringBuilder("(");
-        Iterator it = iterable.iterator();
-        while (it.hasNext()) {
-            sb.append(((eb0) it.next()).a);
-            if (it.hasNext()) {
-                sb.append(',');
+    @Override // q01
+    public final void b(float f) {
+        x84 x84Var = this.f;
+        if (x84Var != null) {
+            x84Var.c(new im8(f));
+        }
+    }
+
+    @Override // q01
+    public final void c(x01 x01Var) {
+        int i;
+        boolean z;
+        ox6 ox6Var;
+        wt3 y;
+        ArrayDeque arrayDeque = this.j;
+        if (this.f != null) {
+            byte[] bArr = x01Var.c;
+            int i2 = x01Var.b;
+            long j = x01Var.a;
+            ud0 a = ud0.a(x01Var.d, bArr);
+            if (a == null || (i = a.c) <= 0) {
+                a("bad part " + j);
+                return;
             }
-        }
-        sb.append(')');
-        return sb.toString();
-    }
-
-    public static Object h(Cursor cursor, sy9 sy9Var) {
-        try {
-            return sy9Var.apply(cursor);
-        } finally {
-            cursor.close();
-        }
-    }
-
-    public final SQLiteDatabase a() {
-        y0a y0aVar = this.a;
-        Objects.requireNonNull(y0aVar);
-        el2 el2Var = this.c;
-        long e = el2Var.e();
-        while (true) {
-            try {
-                return y0aVar.getWritableDatabase();
-            } catch (SQLiteDatabaseLockedException e2) {
-                if (el2Var.e() >= this.d.c + e) {
-                    throw new aob("Timed out while trying to open db.", e2);
-                }
-                SystemClock.sleep(50L);
+            byte[] bArr2 = x01Var.c;
+            int i3 = a.b;
+            i61 i61Var = new i61(Arrays.copyOfRange(bArr2, i3, i + i3));
+            z58 z58Var = new z58(new kw9((byte) 3), (byte) 21);
+            Object obj = new Object();
+            lff lffVar = new lff((byte) 17);
+            Uri parse = Uri.parse("tgstream://part/" + j);
+            tx6 tx6Var = tx6.g;
+            hx6 hx6Var = new hx6();
+            kx6 kx6Var = new kx6();
+            List list = Collections.EMPTY_LIST;
+            ws5 ws5Var = ys5.b;
+            ig9 ig9Var = ig9.e;
+            mx6 mx6Var = new mx6();
+            px6 px6Var = px6.d;
+            u4f.p(kx6Var.b == null || kx6Var.a != null);
+            if (parse != null) {
+                lx6 lx6Var = kx6Var.a != null ? new lx6(kx6Var) : null;
+                z = false;
+                ox6Var = new ox6(parse, null, lx6Var, null, list, null, ig9Var, -9223372036854775807L);
+            } else {
+                z = false;
+                ox6Var = null;
             }
-        }
-    }
-
-    public final Object c(sy9 sy9Var) {
-        SQLiteDatabase a = a();
-        a.beginTransaction();
-        try {
-            Object apply = sy9Var.apply(a);
-            a.setTransactionSuccessful();
-            return apply;
-        } finally {
-            a.endTransaction();
-        }
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        this.a.close();
-    }
-
-    public final ArrayList d(SQLiteDatabase sQLiteDatabase, rb0 rb0Var, int i) {
-        ArrayList arrayList = new ArrayList();
-        Long b = b(sQLiteDatabase, rb0Var);
-        if (b == null) {
-            return arrayList;
-        }
-        h(sQLiteDatabase.query("events", new String[]{"_id", "transport_name", "timestamp_ms", "uptime_ms", "payload_encoding", "payload", "code", "inline", "product_id", "pseudonymous_id", "experiment_ids_clear_blob", "experiment_ids_encrypted_blob"}, "context_id = ?", new String[]{b.toString()}, null, null, null, String.valueOf(i)), new wa8((Object) this, (Object) arrayList, (Object) rb0Var, (byte) 9));
-        return arrayList;
-    }
-
-    public final void e(long j, oi6 oi6Var, String str) {
-        c(new ot0((Object) str, (Object) oi6Var, j, (byte) 8));
-    }
-
-    public final Object f(bob bobVar) {
-        SQLiteDatabase a = a();
-        el2 el2Var = this.c;
-        long e = el2Var.e();
-        while (true) {
-            try {
-                a.beginTransaction();
-                try {
-                    Object i = bobVar.i();
-                    a.setTransactionSuccessful();
-                    return i;
-                } finally {
-                    a.endTransaction();
+            tx6 tx6Var2 = new tx6("", new jx6(hx6Var), ox6Var, new nx6(mx6Var), by6.M, px6Var);
+            tx6Var2.b.getClass();
+            boolean z2 = z;
+            tx6Var2.b.getClass();
+            lx6 lx6Var2 = tx6Var2.b.c;
+            if (lx6Var2 == null) {
+                y = wt3.u;
+            } else {
+                synchronized (obj) {
+                    y = lx6Var2.equals(null) ? null : f27.y(lx6Var2);
+                    y.getClass();
                 }
-            } catch (SQLiteDatabaseLockedException e2) {
-                if (el2Var.e() >= this.d.c + e) {
-                    throw new aob("Timed out while trying to acquire the lock.", e2);
-                }
-                SystemClock.sleep(50L);
             }
+            e39 e39Var = new e39(tx6Var2, i61Var, z58Var, y, lffVar, TLObject.FLAG_20, null);
+            if (i2 != this.m) {
+                StringBuilder sb = new StringBuilder("quality ");
+                gu2.v(sb, this.m, " -> ", i2, " at ");
+                sb.append(j);
+                a(sb.toString());
+                this.m = i2;
+            }
+            boolean isEmpty = arrayDeque.isEmpty();
+            x84 x84Var = this.f;
+            x84Var.y1();
+            List singletonList = Collections.singletonList(e39Var);
+            x84Var.y1();
+            x84Var.Q0(x84Var.p.size(), singletonList);
+            arrayDeque.addLast(Long.valueOf(j));
+            if (!isEmpty) {
+                if (this.l) {
+                    this.l = z2;
+                    this.f.j1(arrayDeque.size() - 1, 0L, z2);
+                    return;
+                }
+                return;
+            }
+            long j2 = this.k;
+            long max = j2 >= 0 ? Math.max(0L, j2 - j) : 0L;
+            this.k = -1L;
+            this.f.j1(z2 ? 1 : 0, max, z2);
+            this.f.a();
         }
+    }
+
+    @Override // q01
+    public final void d(long j) {
+        if (this.f == null) {
+            return;
+        }
+        this.j.clear();
+        this.f.t();
+        this.k = j;
+    }
+
+    @Override // q01
+    public final void e(h01 h01Var) {
+        this.c.b(h01Var);
+    }
+
+    @Override // q01
+    public final void f() {
+        oy9 oy9Var = this.d;
+        if (oy9Var != null) {
+            oy9Var.onRejoinRequested();
+        }
+    }
+
+    @Override // q01
+    public final long h() {
+        return SystemClock.elapsedRealtime();
+    }
+
+    @Override // q01
+    public final kh i(u01 u01Var, t01 t01Var) {
+        return this.c.a(u01Var, t01Var);
+    }
+
+    @Override // q01
+    public final p01 j(Runnable runnable, long j) {
+        ny9 ny9Var = new ny9(this, runnable, (byte) 0);
+        this.b.postDelayed(ny9Var, Math.max(0L, j));
+        return new bf8((Object) this, (Object) ny9Var, (byte) 26);
+    }
+
+    public final void k(boolean z) {
+        this.b.post(new ga8((byte) 9, (Object) this, z));
+    }
+
+    public final void l(ty9 ty9Var, Runnable runnable) {
+        if (this.b.post(new et9(this, ty9Var, runnable, (byte) 7)) || runnable == null) {
+            return;
+        }
+        runnable.run();
+    }
+
+    @Override // q01
+    public final void g(long j, int i, long j2) {
     }
 }

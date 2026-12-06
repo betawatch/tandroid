@@ -1,113 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.ui.Components.r;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class feb extends a18 {
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ ujb d;
-    public final /* synthetic */ w73 e;
-    public final /* synthetic */ kjb f;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class feb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ heb b;
+    public final /* synthetic */ TL_stories.PeerStories c;
 
-    public feb(kjb kjbVar, Context context, ujb ujbVar, w73 w73Var) {
-        this.f = kjbVar;
-        this.c = context;
-        this.d = ujbVar;
-        this.e = w73Var;
+    public /* synthetic */ feb(heb hebVar, TL_stories.PeerStories peerStories, byte b) {
+        this.a = b;
+        this.b = hebVar;
+        this.c = peerStories;
     }
 
-    @Override // a18
-    public final void a(vpc vpcVar, Object obj) {
-        FrameLayout frameLayout = (FrameLayout) obj;
-        vpcVar.removeView(frameLayout);
-        wc8 wc8Var = (wc8) frameLayout.getChildAt(0);
-        pl.D2(wc8Var);
-        this.f.Q0.add(wc8Var);
-    }
-
-    @Override // a18
-    public final int b() {
-        kjb kjbVar = this.f;
-        ArrayList arrayList = kjbVar.y0;
-        return arrayList != null ? arrayList.size() : kjbVar.B0.size();
-    }
-
-    @Override // a18
-    public final Object e(vpc vpcVar, int i) {
-        wc8 eebVar;
-        Context context = this.c;
-        kjb kjbVar = this.f;
-        geb gebVar = new geb(kjbVar, context);
-        ArrayList arrayList = kjbVar.Q0;
-        boolean isEmpty = arrayList.isEmpty();
-        ujb ujbVar = this.d;
-        if (isEmpty) {
-            eebVar = new eeb(this, this.c, ujbVar, kjbVar.I0, this.e);
-        } else {
-            eebVar = (wc8) arrayList.remove(0);
-            eebVar.i1.a.getImageReceiver().v0(true, true);
-            if (eebVar.Y1 != null) {
-                eebVar.V1.y1();
-                eebVar.V1.setAlpha(1.0f - eebVar.X3);
-            }
-            za9 za9Var = eebVar.Z1;
-            if (za9Var != null) {
-                za9Var.k();
-            }
-            za9 za9Var2 = eebVar.l3;
-            if (za9Var2 != null) {
-                za9Var2.k();
-            }
-            r rVar = eebVar.D2;
-            if (rVar != null) {
-                pl.D2(rVar);
-                eebVar.D2.m();
-                eebVar.D2 = null;
-            }
-            eebVar.setActive(false);
-            eebVar.setIsVisible(false);
-            eebVar.F2 = false;
-            eebVar.I2.e(false, 0.0f);
-            eebVar.f1 = null;
-            eebVar.c3 = false;
-            eebVar.h0();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TL_stories.PeerStories peerStories = this.c;
+        heb hebVar = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < peerStories.stories.size(); i++) {
+                    hebVar.l(ai3.n(peerStories.peer), peerStories.stories.get(i));
+                }
+                break;
+            default:
+                hebVar.g(ai3.n(peerStories.peer), peerStories);
+                break;
         }
-        gebVar.a = eebVar;
-        eebVar.setAccount(kjbVar.z0);
-        eebVar.setDelegate(kjbVar.C0);
-        eebVar.setLongpressed(ujbVar.a1);
-        gebVar.setTag(Integer.valueOf(i));
-        ArrayList arrayList2 = kjbVar.y0;
-        if (arrayList2 != null) {
-            if (ujbVar.R0) {
-                i = (arrayList2.size() - 1) - i;
-            }
-            ArrayList arrayList3 = (ArrayList) arrayList2.get(i);
-            gebVar.c = arrayList3;
-            fdb fdbVar = ujbVar.O0;
-            if ((fdbVar instanceof adb) || (fdbVar instanceof hdb)) {
-                e97 f = fdbVar.f(((Integer) arrayList3.get(0)).intValue());
-                gebVar.b = f == null ? kjbVar.x0 : e97.B0(f.k);
-            } else {
-                gebVar.b = kjbVar.x0;
-            }
-        } else {
-            gebVar.c = null;
-            gebVar.b = ((Long) kjbVar.B0.get(i)).longValue();
-        }
-        gebVar.addView(eebVar);
-        eebVar.requestLayout();
-        vpcVar.addView(gebVar);
-        return gebVar;
-    }
-
-    @Override // a18
-    public final boolean f(View view, Object obj) {
-        return view == obj;
     }
 }

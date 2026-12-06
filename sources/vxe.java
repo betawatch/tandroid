@@ -1,23 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class vxe {
-    public final Long a;
-    public final mxe b;
-    public final lwe c;
-    public final Integer d;
-    public final Integer e;
-    public final Integer f;
-    public final Integer g;
+import java.io.Closeable;
+import java.io.IOException;
 
-    public /* synthetic */ vxe(os2 os2Var) {
-        this.a = (Long) os2Var.a;
-        this.b = (mxe) os2Var.b;
-        this.c = (lwe) os2Var.c;
-        this.d = (Integer) os2Var.d;
-        this.e = (Integer) os2Var.e;
-        this.f = (Integer) os2Var.f;
-        this.g = (Integer) os2Var.h;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public abstract class vxe {
+    public static void a(Closeable closeable) {
+        if (closeable != null) {
+            try {
+                closeable.close();
+            } catch (IOException unused) {
+            }
+        }
     }
 }

@@ -1,242 +1,233 @@
 // default package
 
-import java.io.ByteArrayInputStream;
-import java.io.Closeable;
-import java.io.EOFException;
-import java.util.ArrayDeque;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ete implements Closeable {
-    public final ByteArrayInputStream a;
-    public mlc b;
-    public final byte[] c = new byte[8];
-    public final wyd d;
+public abstract class ete {
+    public static final /* synthetic */ int a = 0;
 
-    public ete(ByteArrayInputStream byteArrayInputStream) {
-        wyd wydVar = new wyd();
-        wydVar.a = new ArrayDeque(16);
-        this.d = wydVar;
-        this.a = byteArrayInputStream;
+    static {
+        if (pse.e && pse.d) {
+            int i = h5e.a;
+        }
     }
 
-    public final long a() {
-        h(Byte.MIN_VALUE);
-        g();
-        long f = f();
-        if (f < 0) {
-            ucc.f("the maximum supported array length is 9223372036854775807");
-            return 0L;
-        }
-        if (f > 0) {
-            ((ArrayDeque) this.d.a).push(Long.valueOf(f));
-        }
-        return f;
-    }
-
-    public final long b() {
-        boolean z;
-        d();
-        byte b = this.b.a;
-        if (b == 0) {
-            z = true;
-        } else {
-            if (b != 32) {
-                xob.c(io9.j((b >> 5) & 7, "expected major type 0 or 1 but found "));
-                return 0L;
+    public static /* bridge */ /* synthetic */ int a(byte[] bArr, int i, int i2) {
+        int i3;
+        int i4 = i2 - i;
+        int i5 = bArr[i - 1];
+        if (i4 == 0) {
+            if (i5 <= -12) {
+                return i5;
             }
-            z = false;
+            return -1;
         }
-        long f = f();
-        if (f >= 0) {
-            return z ? f : ~f;
+        if (i4 == 1) {
+            int i6 = bArr[i];
+            if (i5 > -12 || i6 > -65) {
+                return -1;
+            }
+            i3 = i6 << 8;
+        } else {
+            if (i4 != 2) {
+                ka5.h();
+                return 0;
+            }
+            int i7 = bArr[i];
+            int i8 = bArr[i + 1];
+            if (i5 > -12 || i7 > -65 || i8 > -65) {
+                return -1;
+            }
+            i3 = i8 << 16;
+            i5 ^= i7 << 8;
         }
-        ucc.f("the maximum supported unsigned/negative integer is 9223372036854775807");
-        return 0L;
+        return i5 ^ i3;
     }
 
-    public final long c() {
-        h((byte) -96);
-        g();
-        long f = f();
-        if (f < 0 || f > 4611686018427387903L) {
-            ucc.f("the maximum supported map length is 4611686018427387903L");
-            return 0L;
-        }
-        if (f > 0) {
-            ((ArrayDeque) this.d.a).push(Long.valueOf(f << 1));
-        }
-        return f;
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        this.a.close();
-        this.d.a();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x008d, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x001f, code lost:
     
-        if (r2 != (-2)) goto L42;
+        return r11 + r0;
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final mlc d() {
-        wyd wydVar = this.d;
-        ArrayDeque arrayDeque = (ArrayDeque) wydVar.a;
-        if (this.b == null) {
-            int read = this.a.read();
-            if (read == -1) {
-                wydVar.a();
-                return null;
+    public static int b(String str, byte[] bArr, int i, int i2) {
+        int i3;
+        int i4;
+        int i5;
+        char charAt;
+        int length = str.length();
+        int i6 = 0;
+        while (true) {
+            i3 = i + i2;
+            if (i6 >= length || (i5 = i6 + i) >= i3 || (charAt = str.charAt(i6)) >= 128) {
+                break;
             }
-            mlc mlcVar = new mlc(read);
-            this.b = mlcVar;
-            long j = -2;
-            byte b = mlcVar.a;
-            if (b != Byte.MIN_VALUE && b != -96 && b != -64) {
-                if (b != -32) {
-                    if (b != 0 && b != 32) {
-                        if (b == 64) {
-                            wydVar.b(-1L);
+            bArr[i5] = (byte) charAt;
+            i6++;
+        }
+        int i7 = i + i6;
+        while (i6 < length) {
+            char charAt2 = str.charAt(i6);
+            if (charAt2 < 128 && i7 < i3) {
+                bArr[i7] = (byte) charAt2;
+                i7++;
+            } else if (charAt2 < 2048 && i7 <= i3 - 2) {
+                bArr[i7] = (byte) ((charAt2 >>> 6) | 960);
+                bArr[i7 + 1] = (byte) ((charAt2 & '?') | 128);
+                i7 += 2;
+            } else {
+                if ((charAt2 >= 55296 && charAt2 <= 57343) || i7 > i3 - 3) {
+                    if (i7 > i3 - 4) {
+                        if (charAt2 >= 55296 && charAt2 <= 57343 && ((i4 = i6 + 1) == str.length() || !Character.isSurrogatePair(charAt2, str.charAt(i4)))) {
+                            throw new zse(i6, length);
+                        }
+                        i8d.l(charAt2, i7);
+                        return 0;
+                    }
+                    int i8 = i6 + 1;
+                    if (i8 != str.length()) {
+                        char charAt3 = str.charAt(i8);
+                        if (Character.isSurrogatePair(charAt2, charAt3)) {
+                            int i9 = i7 + 3;
+                            int codePoint = Character.toCodePoint(charAt2, charAt3);
+                            bArr[i7] = (byte) ((codePoint >>> 18) | yt7.O3);
+                            bArr[i7 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
+                            bArr[i7 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
+                            i7 += 4;
+                            bArr[i9] = (byte) ((codePoint & 63) | 128);
+                            i6 = i8;
                         } else {
-                            if (b != 96) {
-                                xob.c(io9.j((b >> 5) & 7, "invalid major type: "));
-                                return null;
-                            }
-                            wydVar.b(-2L);
-                        }
-                        long c = wydVar.c();
-                        if (c == 1) {
-                            arrayDeque.pop();
-                        } else if (c > 1) {
-                            arrayDeque.pop();
-                            arrayDeque.push(Long.valueOf(c - 1));
-                        } else if (c == -4) {
-                            arrayDeque.pop();
-                            arrayDeque.push(-5L);
-                        } else if (c == -5) {
-                            arrayDeque.pop();
-                            arrayDeque.push(-4L);
+                            i6 = i8;
                         }
                     }
-                } else if (mlcVar.b == 31) {
-                    long c2 = wydVar.c();
-                    if (c2 >= 0) {
-                        zt3.d(wx6.n(c2, "expected indefinite length scope but found "));
-                        return null;
-                    }
-                    if (c2 == -5) {
-                        zt3.d("expected a value for dangling key in indefinite-length map");
-                        return null;
-                    }
-                    arrayDeque.pop();
+                    throw new zse(i6 - 1, length);
                 }
+                bArr[i7] = (byte) ((charAt2 >>> '\f') | 480);
+                bArr[i7 + 1] = (byte) (((charAt2 >>> 6) & 63) | 128);
+                bArr[i7 + 2] = (byte) ((charAt2 & '?') | 128);
+                i7 += 3;
             }
-            long c3 = wydVar.c();
-            if (c3 == -1) {
-                j = c3;
+            i6++;
+        }
+        return i7;
+    }
+
+    public static int c(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length && str.charAt(i) < 128) {
+            i++;
+        }
+        int i2 = length;
+        while (true) {
+            if (i >= length) {
+                break;
             }
-            zt3.d(wx6.n(j, "expected non-string scope but found "));
-            return null;
-        }
-        return this.b;
-    }
-
-    public final boolean e() {
-        h((byte) -32);
-        if (this.b.b > 24) {
-            xob.c("expected simple value");
-            return false;
-        }
-        int f = (int) f();
-        if (f == 20) {
-            return false;
-        }
-        if (f == 21) {
-            return true;
-        }
-        xob.c("expected FALSE or TRUE");
-        return false;
-    }
-
-    public final long f() {
-        mlc mlcVar = this.b;
-        byte b = mlcVar.b;
-        if (b < 24) {
-            long j = b;
-            this.b = null;
-            return j;
-        }
-        if (b == 24) {
-            int read = this.a.read();
-            if (read == -1) {
-                throw new EOFException();
+            char charAt = str.charAt(i);
+            if (charAt < 2048) {
+                i2 += (127 - charAt) >>> 31;
+                i++;
+            } else {
+                int length2 = str.length();
+                int i3 = 0;
+                while (i < length2) {
+                    char charAt2 = str.charAt(i);
+                    if (charAt2 < 2048) {
+                        i3 += (127 - charAt2) >>> 31;
+                    } else {
+                        i3 += 2;
+                        if (charAt2 >= 55296 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i) < 65536) {
+                                throw new zse(i, length2);
+                            }
+                            i++;
+                        }
+                    }
+                    i++;
+                }
+                i2 += i3;
             }
-            this.b = null;
-            return read & 255;
         }
-        byte[] bArr = this.c;
-        if (b == 25) {
-            i(2, bArr);
-            return ((bArr[0] & 255) << 8) | (bArr[1] & 255);
+        if (i2 >= length) {
+            return i2;
         }
-        if (b == 26) {
-            i(4, bArr);
-            return ((bArr[0] & 255) << 24) | ((bArr[1] & 255) << 16) | ((bArr[2] & 255) << 8) | (bArr[3] & 255);
-        }
-        if (b != 27) {
-            zt3.d(a10.h(b, (mlcVar.a >> 5) & 7, "invalid additional information ", " for major type "));
-            return 0L;
-        }
-        i(8, bArr);
-        return ((bArr[0] & 255) << 56) | ((bArr[1] & 255) << 48) | ((bArr[2] & 255) << 40) | ((bArr[3] & 255) << 32) | ((bArr[4] & 255) << 24) | ((bArr[5] & 255) << 16) | ((bArr[6] & 255) << 8) | (bArr[7] & 255);
+        kuf.a(i2 + 4294967296L);
+        return 0;
     }
 
-    public final void g() {
-        d();
-        byte b = this.b.b;
-        if (b != 31) {
-            return;
-        }
-        xob.c(io9.j(b, "expected definite length but found "));
-    }
-
-    public final void h(byte b) {
-        d();
-        byte b2 = this.b.a;
-        if (b2 == b) {
-            return;
-        }
-        xob.c(a10.h((b >> 5) & 7, (b2 >> 5) & 7, "expected major type ", " but found "));
-    }
-
-    public final void i(int i, byte[] bArr) {
-        int i2 = 0;
-        while (i2 != i) {
-            int read = this.a.read(bArr, i2, i - i2);
-            if (read == -1) {
-                throw new EOFException();
+    /* JADX WARN: Removed duplicated region for block: B:43:0x0074 A[ORIG_RETURN, RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x0070 A[ORIG_RETURN, RETURN] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean d(int i, int i2, byte[] bArr) {
+        while (i < i2) {
+            if (bArr[i] < 0) {
+                while (i < i2) {
+                    int i3 = i + 1;
+                    int i4 = bArr[i];
+                    if (i4 >= 0) {
+                        i = i3;
+                    } else if (i4 < -32) {
+                        if (i3 >= i2) {
+                            return i4 == 0;
+                        }
+                        if (i4 < -62) {
+                            return false;
+                        }
+                        i += 2;
+                        if (bArr[i3] > 65471) {
+                            return false;
+                        }
+                    } else if (i4 < -16) {
+                        if (i3 >= i2 - 1) {
+                            i4 = a(bArr, i3, i2);
+                            if (i4 == 0) {
+                            }
+                        } else {
+                            int i5 = i + 2;
+                            char c = bArr[i3];
+                            if (c > 65471) {
+                                return false;
+                            }
+                            if (i4 == -32 && c < 65440) {
+                                return false;
+                            }
+                            if (i4 == -19 && c >= 65440) {
+                                return false;
+                            }
+                            i += 3;
+                            if (bArr[i5] > 65471) {
+                                return false;
+                            }
+                        }
+                    } else if (i3 >= i2 - 2) {
+                        i4 = a(bArr, i3, i2);
+                        if (i4 == 0) {
+                        }
+                    } else {
+                        int i6 = i + 2;
+                        int i7 = bArr[i3];
+                        if (i7 > -65) {
+                            return false;
+                        }
+                        if ((((i7 + yt7.w1) + (i4 << 28)) >> 30) != 0) {
+                            return false;
+                        }
+                        int i8 = i + 3;
+                        if (bArr[i6] > 65471) {
+                            return false;
+                        }
+                        i += 4;
+                        if (bArr[i8] > 65471) {
+                            return false;
+                        }
+                    }
+                }
+                return true;
             }
-            i2 += read;
+            i++;
         }
-        this.b = null;
-    }
-
-    public final byte[] j() {
-        g();
-        long f = f();
-        if (f < 0 || f > 2147483647L) {
-            ucc.f("the maximum supported byte/text string length is 2147483647 bytes");
-            return null;
-        }
-        if (this.a.available() < f) {
-            throw new EOFException();
-        }
-        int i = (int) f;
-        byte[] bArr = new byte[i];
-        i(i, bArr);
-        return bArr;
+        return true;
     }
 }

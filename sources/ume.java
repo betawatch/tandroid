@@ -1,23 +1,23 @@
 // default package
 
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class ume {
-    public static dke a(int i) {
-        if (i == 0) {
-            return dke.b;
+    public static final void a(oz2 oz2Var, Throwable th) {
+        try {
+            sk skVar = (sk) oz2Var.get(zj5.b);
+            if (skVar != null) {
+                skVar.c(th);
+            } else {
+                pme.a(oz2Var, th);
+            }
+        } catch (Throwable th2) {
+            if (th != th2) {
+                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
+                bte.a(runtimeException, th);
+                th = runtimeException;
+            }
+            pme.a(oz2Var, th);
         }
-        if (i == 1) {
-            return dke.c;
-        }
-        if (i == 2) {
-            return dke.d;
-        }
-        if (i == 3) {
-            return dke.e;
-        }
-        if (i != 4) {
-            return null;
-        }
-        return dke.f;
     }
 }

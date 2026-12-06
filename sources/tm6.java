@@ -1,36 +1,61 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class tm6 extends c4 {
-    public static final Parcelable.Creator<tm6> CREATOR = new oue((byte) 3);
-    public int a;
-    public String b;
-    public double c;
-    public String d;
-    public long e;
-    public int f;
+public final class tm6 extends bs4 {
+    public final /* synthetic */ byte f;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        int i2 = this.a;
-        q6f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        q6f.l(parcel, 3, this.b);
-        double d = this.c;
-        q6f.q(parcel, 4, 8);
-        parcel.writeDouble(d);
-        q6f.l(parcel, 5, this.d);
-        long j = this.e;
-        q6f.q(parcel, 6, 8);
-        parcel.writeLong(j);
-        int i3 = this.f;
-        q6f.q(parcel, 7, 4);
-        parcel.writeInt(i3);
-        q6f.s(parcel, r);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ tm6(uzb uzbVar, byte b) {
+        super(uzbVar);
+        this.f = b;
+    }
+
+    @Override // bs4, uzb
+    public final int e(int i, int i2, boolean z) {
+        switch (this.f) {
+            case 0:
+                uzb uzbVar = this.e;
+                int e = uzbVar.e(i, i2, z);
+                return e == -1 ? uzbVar.a(z) : e;
+            default:
+                return super.e(i, i2, z);
+        }
+    }
+
+    @Override // bs4, uzb
+    public final rzb f(int i, rzb rzbVar, boolean z) {
+        switch (this.f) {
+            case 1:
+                super.f(i, rzbVar, z);
+                rzbVar.f = true;
+                return rzbVar;
+            default:
+                return super.f(i, rzbVar, z);
+        }
+    }
+
+    @Override // bs4, uzb
+    public final int k(int i, int i2, boolean z) {
+        switch (this.f) {
+            case 0:
+                uzb uzbVar = this.e;
+                int k = uzbVar.k(i, i2, z);
+                return k == -1 ? uzbVar.c(z) : k;
+            default:
+                return super.k(i, i2, z);
+        }
+    }
+
+    @Override // bs4, uzb
+    public final tzb m(int i, tzb tzbVar, long j) {
+        switch (this.f) {
+            case 1:
+                super.m(i, tzbVar, j);
+                tzbVar.j = true;
+                return tzbVar;
+            default:
+                return super.m(i, tzbVar, j);
+        }
     }
 }

@@ -1,36 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class uv5 extends zp5 {
-    public final String b;
-    public final String c;
-    public final String d;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class uv5 {
+    public final int a;
+    public final int b;
 
-    public uv5(String str, String str2, String str3) {
-        super("----");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
+    public uv5(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj == null || uv5.class != obj.getClass()) {
-            return false;
+        if (obj != null && uv5.class == obj.getClass()) {
+            uv5 uv5Var = (uv5) obj;
+            if (this.a == uv5Var.a && this.b == uv5Var.b) {
+                return true;
+            }
         }
-        uv5 uv5Var = (uv5) obj;
-        return this.c.equals(uv5Var.c) && this.b.equals(uv5Var.b) && this.d.equals(uv5Var.d);
+        return false;
     }
 
     public final int hashCode() {
-        return this.d.hashCode() + zt2.j(zt2.j(527, 31, this.b), 31, this.c);
+        return (this.a * 31) + this.b;
     }
 
-    @Override // zp5
     public final String toString() {
-        return this.a + ": domain=" + this.b + ", description=" + this.c;
+        StringBuilder sb = new StringBuilder("IntSize(");
+        sb.append(this.a);
+        sb.append(", ");
+        return to9.l(sb, this.b, ")");
     }
 }

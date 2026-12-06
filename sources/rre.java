@@ -1,47 +1,11 @@
 // default package
 
-import java.util.Arrays;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class rre extends pse {
-    public final long a;
-
-    public rre(long j) {
-        this.a = j;
-    }
-
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
-        pse pseVar = (pse) obj;
-        if (zza() != pseVar.zza()) {
-            return zza() - pseVar.zza();
-        }
-        long abs = Math.abs(this.a);
-        long abs2 = Math.abs(((rre) pseVar).a);
-        if (abs < abs2) {
-            return -1;
-        }
-        return abs > abs2 ? 1 : 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && rre.class == obj.getClass() && this.a == ((rre) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Long.toString(this.a);
-    }
-
-    @Override // pse
-    public final int zza() {
-        return pse.c(this.a >= 0 ? (byte) 0 : (byte) 32);
+public final class rre extends IOException {
+    public rre(Exception exc) {
+        super("Error in decoding CborValue from bytes", exc);
     }
 }

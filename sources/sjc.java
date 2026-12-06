@@ -1,214 +1,178 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Point;
-import android.text.TextUtils;
-import android.util.Property;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class sjc extends ViewGroup {
-    public AnimatorSet a;
-    public boolean b;
-    public final ArrayList c;
-    public ch5 d;
-    public ch5 e;
-    public final /* synthetic */ UsersSelectActivity f;
+public class sjc extends FrameLayout {
+    public ValueAnimator a;
+    public float b;
+    public boolean c;
+    public Boolean d;
+    public final /* synthetic */ ujc e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sjc(UsersSelectActivity usersSelectActivity, Context context) {
+    public sjc(ujc ujcVar, Context context) {
         super(context);
-        this.f = usersSelectActivity;
-        this.c = new ArrayList();
-    }
-
-    public final void a(ch5 ch5Var, boolean z) {
-        UsersSelectActivity usersSelectActivity = this.f;
-        usersSelectActivity.Q.add(ch5Var);
-        long uid = ch5Var.getUid();
-        if (uid > -9223372036854775801L) {
-            usersSelectActivity.x++;
-        }
-        usersSelectActivity.P.k(uid, ch5Var);
-        m7 m7Var = usersSelectActivity.c;
-        m7Var.u(false, TextUtils.isEmpty(m7Var.getText()));
-        AnimatorSet animatorSet = this.a;
-        if (animatorSet != null && animatorSet.isRunning()) {
-            this.a.setupEndValues();
-            this.a.cancel();
-        }
-        this.b = false;
-        if (z) {
-            AnimatorSet animatorSet2 = new AnimatorSet();
-            this.a = animatorSet2;
-            animatorSet2.addListener(new kcb(this, (byte) 20));
-            this.a.setDuration(150L);
-            this.d = ch5Var;
-            ArrayList arrayList = this.c;
-            arrayList.clear();
-            arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<ch5, Float>) View.SCALE_X, 0.01f, 1.0f));
-            arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<ch5, Float>) View.SCALE_Y, 0.01f, 1.0f));
-            arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<ch5, Float>) View.ALPHA, 0.0f, 1.0f));
-        }
-        addView(ch5Var);
-    }
-
-    public final void b(ch5 ch5Var) {
-        UsersSelectActivity usersSelectActivity = this.f;
-        usersSelectActivity.w = true;
-        long uid = ch5Var.getUid();
-        if (uid > -9223372036854775801L) {
-            usersSelectActivity.x--;
-        }
-        usersSelectActivity.P.l(uid);
-        usersSelectActivity.Q.remove(ch5Var);
-        ch5Var.setOnClickListener(null);
-        AnimatorSet animatorSet = this.a;
-        if (animatorSet != null) {
-            animatorSet.setupEndValues();
-            this.a.cancel();
-        }
-        this.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.a = animatorSet2;
-        animatorSet2.addListener(new ik8((Object) this, (Object) ch5Var, (byte) 20));
-        this.a.setDuration(150L);
-        this.e = ch5Var;
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<ch5, Float>) View.SCALE_X, 1.0f, 0.01f));
-        arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<ch5, Float>) View.SCALE_Y, 1.0f, 0.01f));
-        arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<ch5, Float>) View.ALPHA, 1.0f, 0.0f));
-        requestLayout();
+        this.e = ujcVar;
+        this.c = false;
     }
 
     @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
-        }
+    public void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(0, getPaddingTop(), getMeasuredWidth(), getMeasuredHeight());
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
     @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        Property property;
-        Property property2;
-        ArrayList arrayList;
-        int D;
-        int i3;
-        int childCount = getChildCount();
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - pl.M(26.0f);
-        int M2 = pl.M(10.0f);
-        int M3 = pl.M(10.0f);
-        int i4 = 0;
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            property = View.TRANSLATION_Y;
-            property2 = View.TRANSLATION_X;
-            arrayList = this.c;
-            if (i4 >= childCount) {
-                break;
-            }
-            View childAt = getChildAt(i4);
-            if (childAt instanceof ch5) {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pl.M(32.0f), TLObject.FLAG_30));
-                if (childAt != this.e && childAt.getMeasuredWidth() + i5 > M) {
-                    M2 = io9.v(8.0f, childAt.getMeasuredHeight(), M2);
-                    i5 = 0;
-                }
-                if (childAt.getMeasuredWidth() + i6 > M) {
-                    M3 = io9.v(8.0f, childAt.getMeasuredHeight(), M3);
-                    i6 = 0;
-                }
-                int M4 = pl.M(13.0f) + i5;
-                if (!this.b) {
-                    ch5 ch5Var = this.e;
-                    if (childAt == ch5Var) {
-                        childAt.setTranslationX(pl.M(13.0f) + i6);
-                        childAt.setTranslationY(M3);
-                    } else if (ch5Var != null) {
-                        float f = M4;
-                        if (childAt.getTranslationX() != f) {
-                            i3 = 1;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) property2, f));
-                        } else {
-                            i3 = 1;
-                        }
-                        float f2 = M2;
-                        if (childAt.getTranslationY() != f2) {
-                            float[] fArr = new float[i3];
-                            fArr[0] = f2;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) property, fArr));
-                        }
-                    } else {
-                        childAt.setTranslationX(M4);
-                        childAt.setTranslationY(M2);
-                    }
-                }
-                if (childAt != this.e) {
-                    i5 = io9.v(9.0f, childAt.getMeasuredWidth(), i5);
-                }
-                i6 = io9.v(9.0f, childAt.getMeasuredWidth(), i6);
-            }
-            i4++;
-        }
-        if (pl.Q1()) {
-            D = pl.M(372.0f) / 3;
+    public final void onDraw(Canvas canvas) {
+        float f;
+        canvas.save();
+        ujc ujcVar = this.e;
+        Drawable drawable = ujcVar.m1;
+        RectF rectF = ujcVar.s1;
+        int M = ul.M(6.0f) + (ujcVar.t1 - ujcVar.r0);
+        int M2 = (ujcVar.t1 - ujcVar.r0) - ul.M(13.0f);
+        int M3 = ul.M(50.0f) + getMeasuredHeight();
+        int i = ujcVar.r0;
+        int i2 = ul.m;
+        int i3 = M2 + i2;
+        int i4 = M + i2;
+        int i5 = (M3 + i) - i2;
+        float translationY = getTranslationY() + i + i3;
+        int i6 = ul.m;
+        if (translationY < (i6 << 1)) {
+            int min = (int) Math.min(i6, ((r8 - i3) - ujcVar.r0) - getTranslationY());
+            i3 -= min;
+            i5 += min;
+            f = 1.0f - Math.min(1.0f, (min << 1) / ul.m);
         } else {
-            Point point = pl.q;
-            D = xq8.D(158.0f, Math.min(point.x, point.y), 3);
+            f = 1.0f;
         }
-        if (M - i5 < D) {
-            M2 += pl.M(40.0f);
-            i5 = 0;
-        }
-        if (M - i6 < D) {
-            M3 += pl.M(40.0f);
-        }
-        UsersSelectActivity usersSelectActivity = this.f;
-        usersSelectActivity.c.measure(View.MeasureSpec.makeMeasureSpec(M - i5, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(32.0f), TLObject.FLAG_30));
-        if (!this.b) {
-            int M5 = pl.M(42.0f) + M3;
-            int M6 = pl.M(16.0f) + i5;
-            usersSelectActivity.S = M2;
-            if (this.a != null) {
-                int M7 = pl.M(42.0f) + M2;
-                if (usersSelectActivity.E != M7) {
-                    arrayList.add(ObjectAnimator.ofInt(usersSelectActivity, "containerHeight", M7));
-                }
-                float f3 = M6;
-                if (usersSelectActivity.c.getTranslationX() != f3) {
-                    arrayList.add(ObjectAnimator.ofFloat(usersSelectActivity.c, (Property<m7, Float>) property2, f3));
-                }
-                float translationY = usersSelectActivity.c.getTranslationY();
-                float f4 = usersSelectActivity.S;
-                if (translationY != f4) {
-                    arrayList.add(ObjectAnimator.ofFloat(usersSelectActivity.c, (Property<m7, Float>) property, f4));
-                }
-                usersSelectActivity.c.setAllowDrawCursor(false);
-                this.a.playTogether(arrayList);
-                this.a.start();
-                this.b = true;
-            } else {
-                usersSelectActivity.E = M5;
-                usersSelectActivity.c.setTranslationX(M6);
-                usersSelectActivity.c.setTranslationY(usersSelectActivity.S);
+        float translationY2 = getTranslationY() + ujcVar.r0 + i3;
+        float f2 = ul.m;
+        int min2 = translationY2 < f2 ? (int) Math.min(f2, ((r7 - i3) - ujcVar.r0) - getTranslationY()) : 0;
+        drawable.setBounds(0, i3, getMeasuredWidth(), i5);
+        drawable.draw(canvas);
+        if (!ujcVar.I1) {
+            if (f != 1.0f) {
+                svb.s0.setColor(ujcVar.v1);
+                rectF.set(ujcVar.s0, ujcVar.r0 + i3, getMeasuredWidth() - ujcVar.s0, ul.M(24.0f) + ujcVar.r0 + i3);
+                canvas.drawRoundRect(rectF, ul.M(12.0f) * f, ul.M(12.0f) * f, svb.s0);
             }
-        } else if (this.a != null && !usersSelectActivity.w && this.e == null) {
-            m7 m7Var = usersSelectActivity.c;
-            m7Var.bringPointIntoView(m7Var.getSelectionStart());
+            int M4 = ul.M(36.0f);
+            rectF.set((getMeasuredWidth() - M4) / 2, i4, (getMeasuredWidth() + M4) / 2, ul.M(4.0f) + i4);
+            svb.s0.setColor(svb.x0(null, ujcVar.y1, false));
+            canvas.drawRoundRect(rectF, ul.M(2.0f), ul.M(2.0f), svb.s0);
         }
-        setMeasuredDimension(size, usersSelectActivity.E);
+        if (min2 > 0) {
+            svb.s0.setColor(ujcVar.v1);
+        }
+        boolean z = min2 > ul.m / 2;
+        Boolean bool = this.d;
+        if (bool == null || bool.booleanValue() != z) {
+            boolean z2 = ul.B(svb.w0(svb.h5, ujcVar.H0)) > 0.721f;
+            boolean z3 = ul.B(svb.v(svb.w0(svb.s8, ujcVar.H0), 855638016)) > 0.721f;
+            this.d = Boolean.valueOf(z);
+            if (!z) {
+                z2 = z3;
+            }
+            ul.p3(ujcVar.getWindow(), z2);
+        }
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            ujc ujcVar = this.e;
+            if (y < ujcVar.t1) {
+                ujcVar.dismiss();
+                return true;
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.e.G0();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int M;
+        int size = View.MeasureSpec.getSize(i2);
+        this.c = true;
+        ujc ujcVar = this.e;
+        j3a j3aVar = ujcVar.j1;
+        int i3 = ujcVar.s0;
+        setPadding(i3, ul.m, i3, 0);
+        this.c = false;
+        int paddingTop = size - getPaddingTop();
+        if (ujcVar.d) {
+            M = ul.M(8.0f);
+            ujcVar.n0(false);
+            int i4 = ujcVar.t1;
+            if (i4 != 0) {
+                float f = i4;
+                this.b = f;
+                setTranslationY(f);
+                ValueAnimator valueAnimator = this.a;
+                if (valueAnimator != null) {
+                    valueAnimator.removeAllListeners();
+                    this.a.cancel();
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.b, 0.0f);
+                this.a = ofFloat;
+                ofFloat.addUpdateListener(new dxb(this, (byte) 13));
+                this.a.setDuration(250L);
+                this.a.setInterpolator(jb.w);
+                this.a.addListener(new tcb(this, (byte) 19));
+                this.a.start();
+            } else if (this.a != null) {
+                setTranslationY(this.b);
+            }
+        } else {
+            M = (paddingTop - ((paddingTop / 5) * 3)) + ul.M(8.0f);
+            ujcVar.p0 = true;
+        }
+        if (j3aVar.getPaddingTop() != M) {
+            this.c = true;
+            j3aVar.setPadding(0, M, 0, 0);
+            this.c = false;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.e.I && super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.c) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        invalidate();
     }
 }

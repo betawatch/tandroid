@@ -1,75 +1,19 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ma8 extends ReplacementSpan {
-    public final /* synthetic */ byte a;
-    public int b;
-    public final Object c;
+public final class ma8 extends h8a {
+    public final /* synthetic */ pa8 e;
 
-    public ma8(int i) {
-        this.a = (byte) 1;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.b = i;
-        paint.setColor(lvb.p1(0.3f, lvb.w0(null, lvb.ee, false)));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ma8(pa8 pa8Var, la8 la8Var) {
+        super(la8Var);
+        this.e = pa8Var;
     }
 
-    public final void a(int i) {
-        ja8 ja8Var = (ja8) this.c;
-        if (ja8Var != null) {
-            ja8Var.a = i / 2.0f;
-            ja8Var.d();
-            this.b = i;
-        }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ja8 ja8Var = (ja8) obj;
-                if (ja8Var != null) {
-                    int i6 = (i3 + i5) / 2;
-                    int i7 = this.b;
-                    ja8Var.setBounds((int) (pl.M(3.0f) + f), i6 - this.b, (int) (f + pl.M(5.0f) + i7), i6 + i7);
-                    ja8Var.draw(canvas);
-                    break;
-                }
-                break;
-            default:
-                float M = ((i3 + i5) / 2.0f) + pl.M(1.33f);
-                float M2 = pl.M(6.66f);
-                RectF rectF = pl.P;
-                float f2 = M2 / 2.0f;
-                rectF.set(f, M - f2, this.b + f, M + f2);
-                Paint paint2 = (Paint) obj;
-                paint2.setColor(lvb.p1(0.3f, lvb.w0(null, lvb.ee, false)));
-                canvas.drawRoundRect(rectF, f2, f2, paint2);
-                break;
-        }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return pl.M(3.0f) + pl.M(3.0f) + this.b;
-            default:
-                return this.b;
-        }
-    }
-
-    public ma8(boolean z, int i, int i2) {
-        this.a = (byte) 0;
-        this.b = pl.M(21.0f);
-        this.c = z ? ja8.c(i, i2) : ja8.a(i, i2);
+    @Override // h8a, android.widget.PopupWindow
+    public final void dismiss() {
+        super.dismiss();
+        this.e.p0 = null;
     }
 }

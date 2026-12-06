@@ -1,50 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class h53 extends a63 {
-    public final /* synthetic */ byte Q;
-    public final /* synthetic */ FrameLayout R;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class h53 extends c4 {
+    public static final Parcelable.Creator<h53> CREATOR = new k41((byte) 14);
+    public final Bundle a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ h53(FrameLayout frameLayout, Context context, byte b) {
-        super(context);
-        this.Q = b;
-        this.R = frameLayout;
+    public h53(Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
     }
 
-    @Override // a63
-    public final int getCurrentHeight() {
-        int currentHeight;
-        int currentHeight2;
-        byte b = this.Q;
-        FrameLayout frameLayout = this.R;
-        switch (b) {
-            case 0:
-                currentHeight = ((k53) frameLayout).getCurrentHeight();
-                return currentHeight;
-            default:
-                currentHeight2 = ((p53) frameLayout).getCurrentHeight();
-                return currentHeight2;
-        }
-    }
-
-    @Override // a63
-    public final int getCurrentWidth() {
-        int currentWidth;
-        int currentWidth2;
-        byte b = this.Q;
-        FrameLayout frameLayout = this.R;
-        switch (b) {
-            case 0:
-                currentWidth = ((k53) frameLayout).getCurrentWidth();
-                return currentWidth;
-            default:
-                currentWidth2 = ((p53) frameLayout).getCurrentWidth();
-                return currentWidth2;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = u6f.r(parcel, 20293);
+        u6f.b(parcel, 1, this.a);
+        u6f.s(parcel, r);
     }
 }

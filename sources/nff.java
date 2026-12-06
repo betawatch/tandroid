@@ -1,74 +1,57 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class nff extends rrf {
-    private static final vrf zzb = new ipd();
-    private static final nff zzd;
-    private int zze;
-    private ggf zzf;
-    private blf zzg;
-    private zrf zzh = ntf.d;
-    private urf zzi = srf.d;
-
-    static {
-        nff nffVar = new nff();
-        zzd = nffVar;
-        rrf.e(nff.class, nffVar);
-    }
-
-    public static kff l() {
-        return (kff) zzd.j();
-    }
-
-    public static /* synthetic */ void m(nff nffVar, ggf ggfVar) {
-        nffVar.zzf = ggfVar;
-        nffVar.zze |= 1;
-    }
-
-    public static void n(nff nffVar, ArrayList arrayList) {
-        List list = nffVar.zzi;
-        if (!((hqf) list).a) {
-            int size = list.size();
-            int i = size == 0 ? 10 : size << 1;
-            srf srfVar = (srf) list;
-            if (i < srfVar.c) {
-                ab8.i();
-                return;
-            }
-            nffVar.zzi = new srf(Arrays.copyOf(srfVar.b, i), srfVar.c, true);
-        }
-        int size2 = arrayList.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ((srf) nffVar.zzi).zzh(((hef) obj).a);
-        }
-    }
-
-    @Override // rrf
-    public final Object h(int i, rrf rrfVar) {
-        int i2 = i - 1;
+public abstract class nff {
+    public static int a(int i, int i2) {
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        roundingMode.getClass();
         if (i2 == 0) {
-            return (byte) 1;
+            throw new ArithmeticException("/ by zero");
         }
-        if (i2 == 2) {
-            return new otf(zzd, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b\u0004ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", vkf.class, "zzi", fcf.E});
+        int i3 = i / i2;
+        int i4 = i - (i2 * i3);
+        if (i4 == 0) {
+            return i3;
         }
-        if (i2 == 3) {
-            return new nff();
+        int i5 = ((i ^ i2) >> 31) | 1;
+        switch (vke.a[roundingMode.ordinal()]) {
+            case 1:
+                throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+            case 2:
+                return i3;
+            case 3:
+                if (i5 >= 0) {
+                    return i3;
+                }
+                break;
+            case 4:
+                break;
+            case 5:
+                if (i5 <= 0) {
+                    return i3;
+                }
+                break;
+            case 6:
+            case 7:
+            case 8:
+                int abs = Math.abs(i4);
+                int abs2 = abs - (Math.abs(i2) - abs);
+                if (abs2 == 0) {
+                    RoundingMode roundingMode2 = RoundingMode.HALF_UP;
+                    RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
+                    return i3;
+                }
+                if (abs2 <= 0) {
+                    return i3;
+                }
+                break;
+            default:
+                ka5.h();
+                return 0;
         }
-        if (i2 == 4) {
-            return new kff(zzd);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzd;
+        return i3 + i5;
     }
 }

@@ -1,239 +1,168 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.content.DialogInterface;
+import android.graphics.Paint;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.r;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public class vn extends View {
-    public boolean a;
-    public Drawable b;
-    public final un c;
-    public int d;
-    public int e;
-    public CharSequence f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
+public final class vn extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    public vn(Context context, boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
-        super(context);
-        this.n = true;
-        this.r = true;
-        un unVar = new un(z, z2, z3, z4, z5);
-        this.c = unVar;
-        unVar.setCallback(this);
-        unVar.J = new c1(this, (byte) 17);
+    public /* synthetic */ vn(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
-    public final void a() {
-        this.c.a();
-    }
-
-    public final void b(float f, long j, j63 j63Var) {
-        this.c.n(f, j, j63Var);
-    }
-
-    public final void c(CharSequence charSequence, boolean z, boolean z2) {
-        boolean z3 = !this.r && z;
-        this.r = false;
-        un unVar = this.c;
-        if (z3 && !TextUtils.equals(charSequence, unVar.i)) {
-            if (unVar.K) {
-                ValueAnimator valueAnimator = unVar.t;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    unVar.t = null;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 2:
+                qy0 qy0Var = (qy0) this.c;
+                AnimatorSet animatorSet = qy0Var.y0;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    qy0Var.y0 = null;
+                    qy0Var.z0 = (byte) 0;
+                    break;
                 }
-            } else if (unVar.h()) {
-                this.f = charSequence;
-                this.h = z2;
-                return;
-            }
-        }
-        int e = (int) unVar.e();
-        unVar.setBounds(getPaddingLeft(), getPaddingTop(), this.d - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
-        unVar.t(charSequence, z3, z2);
-        float f = e;
-        if (f < unVar.e() || !(z3 || f == unVar.e())) {
-            requestLayout();
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
     }
 
-    public final int d() {
-        return getPaddingRight() + getPaddingLeft() + ((int) Math.ceil(this.c.c()));
-    }
-
-    public un getDrawable() {
-        return this.c;
-    }
-
-    public TextPaint getPaint() {
-        return this.c.a;
-    }
-
-    public float getRightPadding() {
-        return this.c.O;
-    }
-
-    public Drawable getSizeableBackground() {
-        return this.b;
-    }
-
-    public CharSequence getText() {
-        return this.c.i;
-    }
-
-    public int getTextColor() {
-        return this.c.a.getColor();
-    }
-
-    public int getTextHeight() {
-        return getPaint().getFontMetricsInt().descent - getPaint().getFontMetricsInt().ascent;
-    }
-
-    @Override // android.view.View, android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        super.invalidateDrawable(drawable);
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public void onDraw(Canvas canvas) {
-        Drawable drawable = this.b;
-        un unVar = this.c;
-        if (drawable != null && (!this.a || unVar.i() > 0.0f)) {
-            int c = (int) (unVar.c() + getPaddingLeft() + getPaddingRight());
-            int i = unVar.b & 7;
-            int width = i == 5 ? getWidth() - c : i == 1 ? (getWidth() - c) / 2 : 0;
-            this.b.setBounds(width, 0, c + width, getHeight());
-            this.b.draw(canvas);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        long cameraFlipElapsedMs;
+        byte b = this.a;
+        int i = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((zn) obj).u(i);
+                break;
+            case 1:
+                ay0 ay0Var = (ay0) obj;
+                Paint paint = ay0Var.R;
+                paint.setColor(i);
+                ay0Var.F();
+                ay0Var.f.invalidate();
+                uw uwVar = ay0Var.Z0;
+                if (uwVar != null) {
+                    uwVar.b(ul.B(paint.getColor()) <= 0.721f, false);
+                    ay0Var.Z0.setBackgroundColor(paint.getColor());
+                }
+                ay0Var.K();
+                break;
+            case 2:
+                qy0 qy0Var = (qy0) obj;
+                AnimatorSet animatorSet = qy0Var.y0;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    qy0Var.y0 = null;
+                    qy0Var.z0 = (byte) 0;
+                    DialogInterface.OnClickListener onClickListener = qy0Var.K;
+                    if (onClickListener != null) {
+                        onClickListener.onClick(qy0Var, i);
+                    }
+                    ul.e3(new ys0(this, (byte) 6));
+                }
+                yt7.e().k(yt7.m1, 512);
+                break;
+            case 3:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                kua kuaVar = chatActivityEnterView.b2;
+                chatActivityEnterView.p4 = false;
+                chatActivityEnterView.q4 = null;
+                tz1 tz1Var = chatActivityEnterView.V0;
+                if (tz1Var != null) {
+                    if (chatActivityEnterView.H7 == null) {
+                        tz1Var.getLayoutParams().height = i;
+                    }
+                    chatActivityEnterView.V0.setLayerType(0, null);
+                }
+                if (kuaVar != null) {
+                    kuaVar.requestLayout();
+                    kuaVar.setForeground(null);
+                    kuaVar.setWillNotDraw(false);
+                }
+                if (chatActivityEnterView.o3 && chatActivityEnterView.T0()) {
+                    chatActivityEnterView.h2(0, chatActivityEnterView.U2, true, true);
+                }
+                tw1 tw1Var = chatActivityEnterView.s0;
+                if (tw1Var != null) {
+                    tw1Var.run();
+                    chatActivityEnterView.s0 = null;
+                }
+                chatActivityEnterView.z4.e();
+                break;
+            case 4:
+                r rVar = (r) obj;
+                if (i == rVar.v0) {
+                    rVar.y.setRotationY(0.0f);
+                    rVar.t0 = true;
+                    rVar.e0 = null;
+                    StringBuilder sb = new StringBuilder("RoundVideo camera flip visual animation completed: elapsedMs=");
+                    cameraFlipElapsedMs = rVar.getCameraFlipElapsedMs();
+                    sb.append(cameraFlipElapsedMs);
+                    if4.b(sb.toString());
+                    rVar.q();
+                    break;
+                }
+                break;
+            case 5:
+                ((LaunchActivity) obj).D0(i);
+                break;
+            case 6:
+                cv8 cv8Var = (cv8) obj;
+                cv8Var.y = -1;
+                cv8Var.w = i;
+                cv8Var.s = 0.0f;
+                cv8Var.V = null;
+                cv8Var.e();
+                break;
+            case 7:
+                b09 b09Var = (b09) obj;
+                b09Var.I = null;
+                b09Var.Q.e1.delete(i);
+                break;
+            case 8:
+                gd9 gd9Var = (gd9) ((e52) obj).d;
+                gd9Var.b.remove(i);
+                gd9Var.d = true;
+                gd9Var.a.invalidate();
+                break;
+            case 9:
+                lq9 lq9Var = (lq9) obj;
+                lq9Var.a0 = i;
+                lq9Var.b0 = 0.0f;
+                lq9Var.requestLayout();
+                lq9Var.invalidate();
+                break;
+            case 10:
+                tr9 tr9Var = (tr9) obj;
+                tr9Var.d0 = i;
+                tr9Var.e0 = 0.0f;
+                View view = tr9Var.Y;
+                if (view != null) {
+                    view.invalidate();
+                    break;
+                }
+                break;
+            default:
+                qoa qoaVar = (qoa) obj;
+                qoaVar.e.U1.remove(i);
+                qoaVar.a.invalidate();
+                break;
         }
-        unVar.setBounds(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
-        unVar.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
-        accessibilityNodeInfo.setText(getText());
-    }
-
-    @Override // android.view.View
-    public void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        int i3 = this.e;
-        if (i3 > 0) {
-            size = Math.min(size, i3);
-        }
-        int i4 = this.d;
-        un unVar = this.c;
-        if (i4 != size && getLayoutParams().width != 0) {
-            unVar.setBounds(getPaddingLeft(), getPaddingTop(), size - getPaddingRight(), size2 - getPaddingBottom());
-            unVar.t(unVar.i, false, true);
-        }
-        this.d = size;
-        if (this.n && View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = getPaddingRight() + getPaddingLeft() + ((int) Math.ceil(unVar.e()));
-        }
-        setMeasuredDimension(size, size2);
-    }
-
-    public void setAllowCancel(boolean z) {
-        this.c.K = z;
-    }
-
-    public void setEllipsizeByGradient(boolean z) {
-        this.c.q(z);
-    }
-
-    public void setEmojiCacheType(int i) {
-        this.c.p = i;
-    }
-
-    public void setEmojiColor(int i) {
-        un unVar = this.c;
-        if (unVar.a0 != i) {
-            unVar.a0 = i;
-            unVar.b0 = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
-        }
-        invalidate();
-    }
-
-    public void setEmojiColorFilter(ColorFilter colorFilter) {
-        this.c.b0 = colorFilter;
-        invalidate();
-    }
-
-    public void setGravity(int i) {
-        this.c.b = i;
-    }
-
-    public void setHideBackgroundIfEmpty(boolean z) {
-        this.a = z;
-    }
-
-    public void setIgnoreRTL(boolean z) {
-        this.c.L = z;
-    }
-
-    public void setIncludeFontPadding(boolean z) {
-        this.c.T = z;
-    }
-
-    public void setMaxWidth(int i) {
-        this.e = i;
-    }
-
-    public void setOnWidthUpdatedListener(Runnable runnable) {
-        this.c.c0 = runnable;
-    }
-
-    public void setRightPadding(float f) {
-        un unVar = this.c;
-        unVar.O = f;
-        unVar.invalidateSelf();
-    }
-
-    public void setScaleProperty(float f) {
-        this.c.B = f;
-    }
-
-    public void setSizeableBackground(Drawable drawable) {
-        this.b = drawable;
-        invalidate();
-    }
-
-    public void setText(CharSequence charSequence) {
-        c(charSequence, true, true);
-    }
-
-    public void setTextColor(int i) {
-        this.c.u(i);
-        invalidate();
-    }
-
-    public void setTextSize(float f) {
-        this.c.w(f);
-    }
-
-    public void setTypeface(Typeface typeface) {
-        this.c.x(typeface);
-    }
-
-    public vn(Context context, boolean z, boolean z2, boolean z3) {
-        this(context, z, z2, z3, false, false);
     }
 }

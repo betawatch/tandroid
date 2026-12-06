@@ -1,60 +1,30 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ord extends c4 implements Parcelable {
-    public static final Parcelable.Creator<ord> CREATOR = new kmd(25);
-    public final String a;
-    public final String b;
-    public final String c;
+public final class ord extends gnd {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
-    public ord(String str, String str2, String str3) {
-        n4f.h(str);
-        this.a = str;
-        n4f.h(str2);
-        this.b = str2;
-        n4f.h(str3);
-        this.c = str3;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ord(int i, Object[] objArr) {
+        super((byte) 0);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ord)) {
-            return false;
-        }
-        ord ordVar = (ord) obj;
-        return this.a.equals(ordVar.a) && k3f.a(ordVar.b, this.b) && k3f.a(ordVar.c, this.c);
+    @Override // java.util.List
+    public final Object get(int i) {
+        dgf.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        String str = this.a;
-        int i = 0;
-        for (char c : str.toCharArray()) {
-            i += c;
-        }
-        String trim = str.trim();
-        int length = trim.length();
-        if (length > 25) {
-            trim = trim.substring(0, 10) + "..." + trim.substring(length - 10, length) + "::" + i;
-        }
-        return a10.k(wub.m("Channel{token=", trim, ", nodeId=", this.b, ", path="), this.c, "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.l(parcel, 2, this.a);
-        q6f.l(parcel, 3, this.b);
-        q6f.l(parcel, 4, this.c);
-        q6f.s(parcel, r);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

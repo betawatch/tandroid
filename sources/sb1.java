@@ -1,7 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.hardware.Camera;
+import org.telegram.messenger.camera.CameraSession;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public interface sb1 extends at7 {
-    void a(Throwable th);
+public final /* synthetic */ class sb1 implements Camera.AutoFocusCallback {
+    @Override // android.hardware.Camera.AutoFocusCallback
+    public final void onAutoFocus(boolean z, Camera camera) {
+        CameraSession.lambda$new$0(z, camera);
+    }
 }

@@ -1,45 +1,106 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Picture;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xl implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ am b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ HashSet d;
+public abstract class xl extends ya6 implements wa4 {
+    public final xa4 R0;
+    public Picture S0;
+    public float T0;
+    public int U0;
+    public Paint V0;
 
-    public /* synthetic */ xl(am amVar, ArrayList arrayList, HashSet hashSet, byte b) {
-        this.a = b;
-        this.b = amVar;
-        this.c = arrayList;
-        this.d = hashSet;
+    public xl(Context context) {
+        super(context);
+        this.R0 = new xa4(0, this, n63.h, 320L, 1.0f);
+        this.U0 = 0;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        HashSet hashSet = this.d;
-        ArrayList arrayList = this.c;
-        am amVar = this.b;
-        switch (b) {
-            case 0:
-                pl.e3(new xl(amVar, arrayList, hashSet, (byte) 1));
-                break;
-            default:
-                amVar.d(arrayList);
-                if (!hashSet.isEmpty()) {
-                    ArrayList<Long> arrayList2 = new ArrayList<>(hashSet);
-                    TLRPC.TL_messages_getCustomEmojiDocuments tL_messages_getCustomEmojiDocuments = new TLRPC.TL_messages_getCustomEmojiDocuments();
-                    tL_messages_getCustomEmojiDocuments.document_id = arrayList2;
-                    ConnectionsManager.getInstance(amVar.e).sendRequest(tL_messages_getCustomEmojiDocuments, new yl(amVar, arrayList2, (byte) 0));
-                    break;
-                }
-                break;
+    @Override // wa4
+    public final void J(float f, int i) {
+        if (f == 1.0f) {
+            if (this.S0 != null) {
+                this.S0 = null;
+                super.setLayerType(this.U0, this.V0);
+            }
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public int getLayerType() {
+        return this.U0;
+    }
+
+    public final void n(Canvas canvas, float f, float f2) {
+        if (f >= 1.0f && f2 == 0.0f) {
+            super.onDraw(canvas);
+            return;
+        }
+        canvas.save();
+        canvas.translate(0.0f, f2);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (f * 255.0f));
+        super.onDraw(canvas);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    public final boolean o(CharSequence charSequence, boolean z) {
+        CharSequence text = getText();
+        if (TextUtils.equals(text, charSequence)) {
+            return l(charSequence, false);
+        }
+        xa4 xa4Var = this.R0;
+        if (!z || !isAttachedToWindow() || !isLaidOut() || getVisibility() != 0 || getAlpha() <= 0.0f || getWidth() <= 0 || getHeight() <= 0 || TextUtils.isEmpty(text)) {
+            xa4Var.c(1.0f);
+            if (this.S0 != null) {
+                this.S0 = null;
+                super.setLayerType(this.U0, this.V0);
+            }
+            invalidate();
+        } else {
+            Picture picture = new Picture();
+            n(picture.beginRecording(getWidth(), getHeight()), 1.0f, 0.0f);
+            picture.endRecording();
+            xa4Var.c(0.0f);
+            this.S0 = picture;
+            this.T0 = getTranslationX();
+            super.setLayerType(0, null);
+            xa4Var.a(1.0f);
+        }
+        invalidate();
+        return l(charSequence, false);
+    }
+
+    @Override // ya6, tta, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.S0 == null) {
+            super.onDraw(canvas);
+            return;
+        }
+        float f = this.R0.f;
+        int M = ul.M(6.0f);
+        canvas.save();
+        canvas.translate(this.T0 - getTranslationX(), (-M) * f);
+        float f2 = 1.0f - f;
+        canvas.saveLayerAlpha(0.0f, 0.0f, this.S0.getWidth(), this.S0.getHeight(), (int) (255.0f * f2));
+        canvas.drawPicture(this.S0);
+        canvas.restore();
+        canvas.restore();
+        n(canvas, f, M * f2);
+    }
+
+    @Override // android.view.View
+    public final void setLayerType(int i, Paint paint) {
+        this.U0 = i;
+        this.V0 = paint;
+        if (this.S0 == null) {
+            super.setLayerType(i, paint);
         }
     }
 }

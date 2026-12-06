@@ -1,177 +1,55 @@
 // default package
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcelable;
-import android.util.Size;
-import android.util.SizeF;
-import android.util.SparseArray;
-import java.io.Serializable;
+import java.nio.ByteBuffer;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
+import java.util.List;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class f0a {
-    public static final Class[] f = {Boolean.TYPE, boolean[].class, Double.TYPE, double[].class, Integer.TYPE, int[].class, Long.TYPE, long[].class, String.class, String[].class, Binder.class, Bundle.class, Byte.TYPE, byte[].class, Character.TYPE, char[].class, CharSequence.class, CharSequence[].class, ArrayList.class, Float.TYPE, float[].class, Parcelable.class, Parcelable[].class, Serializable.class, Short.TYPE, short[].class, SparseArray.class, Size.class, SizeF.class};
-    public final LinkedHashMap a;
-    public final LinkedHashMap b;
-    public final LinkedHashMap c;
-    public final LinkedHashMap d;
-    public final l0a e;
+public final class f0a extends h2 {
+    public static final /* synthetic */ xu4 f;
+    public static final /* synthetic */ xu4 h;
+    public static final /* synthetic */ xu4 n;
+    public List e;
 
-    public f0a(HashMap hashMap) {
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        this.a = linkedHashMap;
-        this.b = new LinkedHashMap();
-        this.c = new LinkedHashMap();
-        this.d = new LinkedHashMap();
-        this.e = new yr2(this, (byte) 3);
-        linkedHashMap.putAll(hashMap);
+    static {
+        ya4 ya4Var = new ya4(f0a.class, "SampleToChunkBox.java");
+        f = ya4Var.e(ya4Var.d("getEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.util.List"));
+        h = ya4Var.e(ya4Var.d("setEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "java.util.List", "entries", "void"));
+        n = ya4Var.e(ya4Var.d("toString", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.lang.String"));
+        ya4Var.e(ya4Var.d("blowup", "com.coremedia.iso.boxes.SampleToChunkBox", "int", "chunkCount", "[J"));
     }
 
-    public static final Bundle a(f0a f0aVar) {
-        Map map;
-        LinkedHashMap linkedHashMap = f0aVar.a;
-        LinkedHashMap linkedHashMap2 = f0aVar.b;
-        linkedHashMap2.getClass();
-        int size = linkedHashMap2.size();
-        if (size == 0) {
-            map = c54.a;
-        } else if (size != 1) {
-            map = new LinkedHashMap(linkedHashMap2);
-        } else {
-            Map.Entry entry = (Map.Entry) linkedHashMap2.entrySet().iterator().next();
-            map = Collections.singletonMap(entry.getKey(), entry.getValue());
-            map.getClass();
-        }
-        Iterator it = map.entrySet().iterator();
-        while (true) {
-            int i = 0;
-            if (!it.hasNext()) {
-                Set<String> keySet = linkedHashMap.keySet();
-                ArrayList arrayList = new ArrayList(keySet.size());
-                ArrayList arrayList2 = new ArrayList(arrayList.size());
-                for (String str : keySet) {
-                    arrayList.add(str);
-                    arrayList2.add(linkedHashMap.get(str));
-                }
-                y38[] y38VarArr = {new y38("keys", arrayList), new y38("values", arrayList2)};
-                Bundle bundle = new Bundle(2);
-                while (i < 2) {
-                    y38 y38Var = y38VarArr[i];
-                    String str2 = (String) y38Var.a;
-                    Object obj = y38Var.b;
-                    if (obj == null) {
-                        bundle.putString(str2, null);
-                    } else if (obj instanceof Boolean) {
-                        bundle.putBoolean(str2, ((Boolean) obj).booleanValue());
-                    } else if (obj instanceof Byte) {
-                        bundle.putByte(str2, ((Number) obj).byteValue());
-                    } else if (obj instanceof Character) {
-                        bundle.putChar(str2, ((Character) obj).charValue());
-                    } else if (obj instanceof Double) {
-                        bundle.putDouble(str2, ((Number) obj).doubleValue());
-                    } else if (obj instanceof Float) {
-                        bundle.putFloat(str2, ((Number) obj).floatValue());
-                    } else if (obj instanceof Integer) {
-                        bundle.putInt(str2, ((Number) obj).intValue());
-                    } else if (obj instanceof Long) {
-                        bundle.putLong(str2, ((Number) obj).longValue());
-                    } else if (obj instanceof Short) {
-                        bundle.putShort(str2, ((Number) obj).shortValue());
-                    } else if (obj instanceof Bundle) {
-                        bundle.putBundle(str2, (Bundle) obj);
-                    } else if (obj instanceof CharSequence) {
-                        bundle.putCharSequence(str2, (CharSequence) obj);
-                    } else if (obj instanceof Parcelable) {
-                        bundle.putParcelable(str2, (Parcelable) obj);
-                    } else if (obj instanceof boolean[]) {
-                        bundle.putBooleanArray(str2, (boolean[]) obj);
-                    } else if (obj instanceof byte[]) {
-                        bundle.putByteArray(str2, (byte[]) obj);
-                    } else if (obj instanceof char[]) {
-                        bundle.putCharArray(str2, (char[]) obj);
-                    } else if (obj instanceof double[]) {
-                        bundle.putDoubleArray(str2, (double[]) obj);
-                    } else if (obj instanceof float[]) {
-                        bundle.putFloatArray(str2, (float[]) obj);
-                    } else if (obj instanceof int[]) {
-                        bundle.putIntArray(str2, (int[]) obj);
-                    } else if (obj instanceof long[]) {
-                        bundle.putLongArray(str2, (long[]) obj);
-                    } else if (obj instanceof short[]) {
-                        bundle.putShortArray(str2, (short[]) obj);
-                    } else if (obj instanceof Object[]) {
-                        Class<?> componentType = obj.getClass().getComponentType();
-                        componentType.getClass();
-                        if (Parcelable.class.isAssignableFrom(componentType)) {
-                            bundle.putParcelableArray(str2, (Parcelable[]) obj);
-                        } else if (String.class.isAssignableFrom(componentType)) {
-                            bundle.putStringArray(str2, (String[]) obj);
-                        } else if (CharSequence.class.isAssignableFrom(componentType)) {
-                            bundle.putCharSequenceArray(str2, (CharSequence[]) obj);
-                        } else {
-                            if (!Serializable.class.isAssignableFrom(componentType)) {
-                                throw new IllegalArgumentException("Illegal value array type " + componentType.getCanonicalName() + " for key \"" + str2 + '\"');
-                            }
-                            bundle.putSerializable(str2, (Serializable) obj);
-                        }
-                    } else if (obj instanceof Serializable) {
-                        bundle.putSerializable(str2, (Serializable) obj);
-                    } else if (obj instanceof IBinder) {
-                        bundle.putBinder(str2, (IBinder) obj);
-                    } else if (obj instanceof Size) {
-                        bundle.putSize(str2, (Size) obj);
-                    } else {
-                        if (!(obj instanceof SizeF)) {
-                            throw new IllegalArgumentException("Illegal value type " + obj.getClass().getCanonicalName() + " for key \"" + str2 + '\"');
-                        }
-                        bundle.putSizeF(str2, (SizeF) obj);
-                    }
-                    i++;
-                }
-                return bundle;
-            }
-            Map.Entry entry2 = (Map.Entry) it.next();
-            String str3 = (String) entry2.getKey();
-            Bundle c = ((l0a) entry2.getValue()).c();
-            str3.getClass();
-            if (c != null) {
-                while (i < 29) {
-                    Class cls = f[i];
-                    cls.getClass();
-                    if (!cls.isInstance(c)) {
-                        i++;
-                    }
-                }
-                throw new IllegalArgumentException("Can't put value with type " + c.getClass() + " into saved state");
-            }
-            Object obj2 = f0aVar.c.get(str3);
-            do7 do7Var = obj2 instanceof do7 ? (do7) obj2 : null;
-            if (do7Var != null) {
-                do7Var.i(c);
-            } else {
-                linkedHashMap.put(str3, c);
-            }
-            q7b q7bVar = (q7b) f0aVar.d.get(str3);
-            if (q7bVar != null) {
-                q7bVar.b(c);
-            }
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = z3e.a(pye.g(byteBuffer));
+        this.e = new ArrayList(a);
+        for (int i = 0; i < a; i++) {
+            this.e.add(new e0a(pye.g(byteBuffer), pye.g(byteBuffer), pye.g(byteBuffer)));
         }
     }
 
-    public f0a() {
-        this.a = new LinkedHashMap();
-        this.b = new LinkedHashMap();
-        this.c = new LinkedHashMap();
-        this.d = new LinkedHashMap();
-        this.e = new yr2(this, (byte) 3);
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.size());
+        for (e0a e0aVar : this.e) {
+            byteBuffer.putInt((int) e0aVar.a);
+            byteBuffer.putInt((int) e0aVar.b);
+            byteBuffer.putInt((int) e0aVar.c);
+        }
+    }
+
+    @Override // z1
+    public final long getContentSize() {
+        return (this.e.size() * 12) + 8;
+    }
+
+    public final String toString() {
+        z6d b = ya4.b(n, this, this);
+        bj9.a().getClass();
+        bj9.b(b);
+        return "SampleToChunkBox[entryCount=" + this.e.size() + "]";
     }
 }

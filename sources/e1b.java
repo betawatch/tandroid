@@ -1,126 +1,150 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.opengl.Matrix;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class e1b extends View implements evb {
-    public final r1b a;
-    public final ImageReceiver b;
-    private final Path c;
-    public final Paint d;
+public final class e1b {
+    public final f1b a;
+    public zza d;
+    public int f;
+    public byte g;
+    public float j;
+    public float k;
+    public final ArrayList b = new ArrayList();
+    public int c = 0;
+    public boolean e = false;
+    public final float[] h = new float[16];
+    public float[] i = new float[16];
+    public boolean l = false;
 
-    public e1b(Context context, TL_stars.StarGift starGift, TLObject tLObject) {
-        super(context);
-        Path path = new Path();
-        this.c = path;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        iwb iwbVar = jwb.a;
-        r1b r1bVar = new r1b(this, starGift, 60, 0.27f);
-        this.a = r1bVar;
-        r1bVar.L = (byte) 3;
-        pc0 pc0Var = new pc0((hvb) null);
-        pc0Var.k(tLObject);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        imageReceiver.q0(pl.M(30.0f));
-        imageReceiver.U(tLObject, pc0Var, null);
-        paint.setColor(lvb.w0(null, lvb.E6, false));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(pl.M(2.0f));
-        path.rewind();
-        path.moveTo(0.0f, -pl.M(8.0f));
-        path.lineTo(pl.M(6.166f), 0.0f);
-        path.lineTo(0.0f, pl.M(8.0f));
+    public e1b(f1b f1bVar) {
+        this.a = f1bVar;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.b.I();
+    public final void a(int i) {
+        this.b.add(new d1b(3, 0.0f, 0.0f, i, -1, 0.0f, null, null));
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.b.K();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int width = (getWidth() / 2) - (pl.M(156.0f) / 2);
-        int height = (getHeight() / 2) - pl.M(30.0f);
-        int M = pl.M(60.0f) + width;
-        int M2 = pl.M(60.0f) + height;
-        r1b r1bVar = this.a;
-        r1bVar.setBounds(width, height, M, M2);
-        r1bVar.draw(canvas);
-        canvas.save();
-        canvas.translate((getWidth() / 2.0f) - (pl.M(6.166f) / 2.0f), getHeight() / 2.0f);
-        canvas.drawPath(this.c, this.d);
-        canvas.restore();
-        float M3 = pl.M(60.0f);
-        float M4 = pl.M(60.0f);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.i0(pl.M(96.0f) + width, height, M3, M4);
-        imageReceiver.h(canvas, null);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(100.0f), TLObject.FLAG_30));
-    }
-
-    @Override // evb
-    public final void updateColors() {
-        Paint paint = this.d;
-        try {
-            int i = lvb.E6;
-            paint.setColor(lvb.w0(null, i, false));
-            paint.setColor(lvb.w0(null, i, false));
-            invalidate();
-        } catch (Exception e) {
-            ef4.g(e, true);
+    public final void b() {
+        zza zzaVar;
+        boolean z = this.e;
+        f1b f1bVar = this.a;
+        if (!z) {
+            int i = this.c;
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                d1b d1bVar = (d1b) arrayList.get(this.c);
+                this.c++;
+                int i2 = d1bVar.a;
+                int i3 = d1bVar.e;
+                float f = d1bVar.b;
+                byte b = d1bVar.d;
+                int F = er8.F(i2);
+                if (F == 0) {
+                    j69 j69Var = d1bVar.h;
+                    if (j69Var != null) {
+                        j69Var.run();
+                    }
+                    b();
+                    return;
+                }
+                if (F == 1) {
+                    f1bVar.d = (d1bVar.c * 0.01f) + f1bVar.d;
+                    f1bVar.e = (f * 0.01f) + f1bVar.e;
+                    this.f = 1;
+                    this.g = (byte) 1;
+                    return;
+                }
+                if (F == 2) {
+                    this.f = b;
+                    this.g = b;
+                    return;
+                }
+                if (F == 3) {
+                    System.arraycopy(f1bVar.c, 0, this.h, 0, 16);
+                    float f2 = d1bVar.f;
+                    float[] fArr = new float[16];
+                    Matrix.setIdentityM(fArr, 0);
+                    if (f2 != 0.0f) {
+                        Matrix.rotateM(fArr, 0, -f2, 0.0f, 0.0f, 1.0f);
+                    }
+                    if (i3 == 0) {
+                        Matrix.rotateM(fArr, 0, 90.0f, 0.0f, 1.0f, 0.0f);
+                    } else if (i3 == 1) {
+                        Matrix.rotateM(fArr, 0, -90.0f, 0.0f, 1.0f, 0.0f);
+                    } else if (i3 == 2) {
+                        Matrix.rotateM(fArr, 0, 90.0f, 1.0f, 0.0f, 0.0f);
+                    } else if (i3 == 3) {
+                        Matrix.rotateM(fArr, 0, -90.0f, 1.0f, 0.0f, 0.0f);
+                    } else if (i3 == 4) {
+                        Matrix.rotateM(fArr, 0, 180.0f, 0.0f, 1.0f, 0.0f);
+                    }
+                    this.i = fArr;
+                    this.g = b;
+                    this.f = b;
+                    this.j = f1bVar.d;
+                    this.k = f1bVar.e;
+                    return;
+                }
+                if (F != 4) {
+                    if (F == 5) {
+                        f1bVar.f = f > 0.0f;
+                        b();
+                        return;
+                    }
+                    return;
+                }
+                this.l = true;
+                j1b j1bVar = d1bVar.g;
+                int i4 = f1b.K;
+                ValueAnimator valueAnimator = f1bVar.H;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    f1bVar.H = null;
+                }
+                RectF rectF = new RectF();
+                rectF.left = j1bVar.getX() - f1bVar.getX();
+                rectF.top = j1bVar.getY() - f1bVar.getY();
+                rectF.right = rectF.left + j1bVar.getWidth();
+                rectF.bottom = rectF.top + j1bVar.getHeight();
+                ul.D2(j1bVar);
+                int childCount = f1bVar.getChildCount();
+                f1bVar.addView(j1bVar, n0f.e(64, 64, 17));
+                f1bVar.w.add(Integer.valueOf(i3));
+                f1bVar.x.put(Integer.valueOf(childCount), Integer.valueOf(i3));
+                f1bVar.y.put(Integer.valueOf(childCount), rectF);
+                f1bVar.G = childCount;
+                f1bVar.F = 0.0f;
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                f1bVar.H = ofFloat;
+                ofFloat.addUpdateListener(new dba(f1bVar, (byte) 12));
+                f1bVar.H.addListener(new g59(f1bVar, (byte) 24));
+                f1bVar.H.setDuration(b << 4);
+                f1bVar.H.setInterpolator(n63.h);
+                f1bVar.H.start();
+                return;
+            }
         }
+        f1bVar.I = null;
+        if (this.e || (zzaVar = this.d) == null) {
+            return;
+        }
+        zzaVar.run();
     }
 
-    @Override // evb
-    public final void addColorKeys(HashSet hashSet) {
+    public final void c(float f, float f2) {
+        this.b.add(new d1b(2, f, f2, 0, -1, 0.0f, null, null));
     }
 
-    public e1b(Context context, TL_stars.StarGift starGift) {
-        super(context);
-        Path path = new Path();
-        this.c = path;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        iwb iwbVar = jwb.a;
-        r1b r1bVar = new r1b(this, starGift, 60, 0.27f);
-        this.a = r1bVar;
-        r1bVar.L = (byte) 3;
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        imageReceiver.q0(pl.M(30.0f));
-        imageReceiver.g0(aga.a(60, "fragment"));
-        paint.setColor(lvb.w0(null, lvb.E6, false));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(pl.M(2.33f));
-        path.rewind();
-        path.moveTo(0.0f, -pl.M(8.0f));
-        path.lineTo(pl.M(6.166f), 0.0f);
-        path.lineTo(0.0f, pl.M(8.0f));
+    public final void d(boolean z) {
+        this.b.add(new d1b(6, z ? 1.0f : -1.0f, 0.0f, 0, -1, 0.0f, null, null));
+    }
+
+    public final void e(j1b j1bVar, int i, float f) {
+        this.b.add(new d1b(5, 0.0f, 0.0f, 32, i, f, j1bVar, null));
     }
 }

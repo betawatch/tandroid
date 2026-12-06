@@ -1,18 +1,25 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class e66 implements View.OnLayoutChangeListener {
-    public boolean a;
+public final class e66 implements if2 {
+    public final /* synthetic */ xl3 a;
+    public final /* synthetic */ int b;
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        boolean z = i4 - i2 > i3 - i;
-        if (z != this.a) {
-            pl.e3(new ho3(this, (byte) 22));
-            this.a = z;
-        }
+    public e66(xl3 xl3Var, int i) {
+        this.a = xl3Var;
+        this.b = i;
+    }
+
+    @Override // if2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        this.a.removeSelfFromStack();
+        yt7.f(this.b).k(yt7.s, new Object[0]);
+    }
+
+    @Override // if2
+    public final void a(TLRPC.User user) {
     }
 }

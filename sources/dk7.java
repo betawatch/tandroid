@@ -1,25 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public enum dk7 implements c39 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF23(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF31(3);
+import org.telegram.tgnet.TLRPC;
 
-    public final byte a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class dk7 {
+    public final long a;
+    public final TLRPC.TL_messageReactions b;
+    public final TLRPC.TL_messageReactions c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    dk7(int i) {
-        this.a = i;
-    }
-
-    @Override // c39
-    public final int a() {
-        return this.a;
+    public dk7(long j, TLRPC.Message message, TLRPC.Message message2) {
+        this.a = k97.R1(j, message2);
+        this.b = message.reactions;
+        this.c = message2.reactions;
     }
 }

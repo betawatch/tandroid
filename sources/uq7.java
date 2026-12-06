@@ -1,46 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uq7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lr7 b;
-    public final /* synthetic */ mr7 c;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ uq7(lr7 lr7Var, mr7 mr7Var, byte b) {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uq7 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rr7 b;
+
+    public /* synthetic */ uq7(rr7 rr7Var, byte b) {
         this.a = b;
-        this.b = lr7Var;
-        this.c = mr7Var;
+        this.b = rr7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        mr7 mr7Var = this.c;
-        lr7 lr7Var = this.b;
+        rr7 rr7Var = this.b;
         switch (b) {
             case 0:
-                lr7Var.w0(mr7Var.g);
-                break;
-            case 1:
-                lr7Var.w0(mr7Var.h);
-                break;
-            case 2:
-                lr7Var.w0(mr7Var.d);
+                ul.e3(new sj7(rr7Var, tLObject, (byte) 7));
                 break;
             default:
-                lr7Var.getClass();
-                if (!mr7Var.j) {
-                    mr7Var.j = true;
-                    for (int i = 0; i < 2; i++) {
-                        gr7 gr7Var = lr7Var.b[i].g;
-                        if (gr7Var != null) {
-                            gr7Var.g3.O(true);
-                        }
-                    }
+                if (!(tLObject instanceof TLRPC.Updates)) {
+                    rr7Var.getClass();
+                    break;
+                } else {
+                    rr7Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
                     break;
                 }
-                break;
         }
     }
 }

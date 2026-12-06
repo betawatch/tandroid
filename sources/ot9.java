@@ -1,51 +1,31 @@
 // default package
 
-import java.io.File;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ot9 implements nt7 {
-    public final int a;
-    public final String b;
-    public boolean c;
+public final /* synthetic */ class ot9 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rt9 b;
 
-    public ot9(String str, int i) {
-        this.a = i;
-        this.b = str;
-        rt7.f(i).a(this, rt7.W1);
-        rt7.f(i).a(this, rt7.X1);
-        ze4.H(i).j0(false, ConnectionsManager.FileTypeAudio, str, true);
+    public /* synthetic */ ot9(rt9 rt9Var, byte b) {
+        this.a = b;
+        this.b = rt9Var;
     }
 
-    public final void a() {
-        int i = this.a;
-        rt7.f(i).n(this, rt7.W1);
-        rt7.f(i).n(this, rt7.X1);
-    }
-
-    @Override // nt7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == rt7.W1) {
-            String str = (String) objArr[0];
-            if (this.c || !str.equals(this.b)) {
-                return;
-            }
-            byte b = 1;
-            TLRPC.InputFile inputFile = (TLRPC.InputFile) objArr[1];
-            TL_account.uploadRingtone uploadringtone = new TL_account.uploadRingtone();
-            uploadringtone.file = inputFile;
-            uploadringtone.file_name = inputFile.name;
-            String E = ze4.E(new File(inputFile.name));
-            uploadringtone.mime_type = E;
-            if ("ogg".equals(E)) {
-                uploadringtone.mime_type = "audio/ogg";
-            } else {
-                uploadringtone.mime_type = "audio/mpeg";
-            }
-            ConnectionsManager.getInstance(this.a).sendRequest(uploadringtone, new lt9(this, b));
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        rt9 rt9Var = this.b;
+        switch (b) {
+            case 0:
+                rt9Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rt9Var.g();
+                break;
+            default:
+                rt9Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rt9Var.g();
+                break;
         }
     }
 }

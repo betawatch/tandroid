@@ -1,40 +1,103 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.widget.TextView;
+import android.view.KeyEvent;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ExternalActionActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class aa1 extends TextView {
-    public final Paint a;
-    public final /* synthetic */ hvb b;
+public final /* synthetic */ class aa1 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public aa1(Context context, hvb hvbVar) {
-        super(context);
-        this.b = hvbVar;
-        this.a = new Paint(1);
+    public /* synthetic */ aa1(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, db6 db6Var, qy0 qy0Var, nvb nvbVar) {
+        this.a = (byte) 0;
+        this.b = i;
+        this.c = inputGroupCall;
+        this.d = strArr;
+        this.e = frameLayout;
+        this.f = db6Var;
+        this.g = qy0Var;
+        this.h = nvbVar;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int p1 = lvb.p1(0.8f, lvb.v0(lvb.z6, this.b));
-        Paint paint = this.a;
-        paint.setColor(p1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(1.0f);
-        float height = getHeight() / 2.0f;
-        Layout layout = getLayout();
-        int i = 0;
-        for (int i2 = 0; i2 < layout.getLineCount(); i2++) {
-            i = Math.max(i, (int) layout.getLineWidth(i2));
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.h;
+        Object obj2 = this.g;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        Object obj5 = this.d;
+        Object obj6 = this.c;
+        switch (b) {
+            case 0:
+                TLRPC.InputGroupCall inputGroupCall = (TLRPC.InputGroupCall) obj6;
+                String[] strArr = (String[]) obj5;
+                FrameLayout frameLayout = (FrameLayout) obj4;
+                db6 db6Var = (db6) obj3;
+                qy0 qy0Var = (qy0) obj2;
+                nvb nvbVar = (nvb) obj;
+                boolean z = tLObject instanceof TLRPC.Updates;
+                int i = this.b;
+                if (z) {
+                    qh7.s1(i).Z3((TLRPC.Updates) tLObject, false);
+                }
+                TL_phone.exportGroupCallInvite exportgroupcallinvite = new TL_phone.exportGroupCallInvite();
+                exportgroupcallinvite.call = inputGroupCall;
+                ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new lo0((Object) strArr, (Object) frameLayout, (Object) db6Var, (Object) qy0Var, (Object) nvbVar, (byte) 2));
+                break;
+            case 1:
+                ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj6;
+                int[] iArr = (int[]) obj5;
+                wd wdVar = (wd) obj4;
+                TL_account.getAuthorizationForm getauthorizationform = (TL_account.getAuthorizationForm) obj3;
+                String str = (String) obj2;
+                String str2 = (String) obj;
+                ArrayList arrayList = ExternalActionActivity.y;
+                TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
+                if (authorizationform == null) {
+                    ul.e3(new ix2(externalActionActivity, wdVar, tL_error, (byte) 22));
+                    break;
+                } else {
+                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                    int i2 = this.b;
+                    iArr[0] = ConnectionsManager.getInstance(i2).sendRequest(getpassword, new aa1(externalActionActivity, wdVar, i2, authorizationform, getauthorizationform, str, str2, (byte) 2));
+                    break;
+                }
+            case 2:
+                String str3 = (String) obj2;
+                String str4 = (String) obj;
+                ArrayList arrayList2 = ExternalActionActivity.y;
+                ul.e3(new el0((ExternalActionActivity) obj6, (wd) obj5, tLObject, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, str3, str4));
+                break;
+            default:
+                ul.e3(new gz1((rl6) obj6, tLObject, tL_error, (pv8) obj5, this.b, (sv8) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj));
+                break;
         }
-        float f = i / 2.0f;
-        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - f) - pl.M(8.0f), height, paint);
-        canvas.drawLine((getWidth() / 2.0f) + f + pl.M(8.0f), height, getWidth(), height, paint);
-        super.dispatchDraw(canvas);
+    }
+
+    public /* synthetic */ aa1(KeyEvent.Callback callback, Object obj, int i, Object obj2, TLObject tLObject, String str, Object obj3, byte b) {
+        this.a = b;
+        this.c = callback;
+        this.d = obj;
+        this.b = i;
+        this.e = obj2;
+        this.f = tLObject;
+        this.g = str;
+        this.h = obj3;
     }
 }

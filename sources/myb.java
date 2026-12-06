@@ -1,208 +1,535 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
-import org.telegram.messenger.ImageReceiver;
+import android.graphics.drawable.GradientDrawable;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class myb {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
+public class myb extends LinearLayout {
+    public final wub E;
+    public Drawable F;
+    public boolean G;
+    public final zm H;
+    public af0 a;
+    public af0 b;
+    public Drawable c;
     public Drawable d;
-    public Drawable e;
-    public final /* synthetic */ nyb f;
+    public ColorDrawable e;
+    public boolean f;
+    public boolean h;
+    public final qd2[] n;
+    public final Drawable r;
+    public final fp5 s;
+    public final int w;
+    public e x;
+    public int y;
 
-    public myb(nyb nybVar) {
-        this.f = nybVar;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Paint(1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(pl.M(2.0f));
-    }
-
-    public final void a(Canvas canvas, float f) {
-        float f2;
-        float f3;
-        float f4;
-        StaticLayout noThemeStaticLayout;
-        float f5;
-        float f6;
-        float f7;
-        byte b;
-        nyb nybVar = this.f;
-        ImageReceiver imageReceiver = nybVar.Q;
-        float f8 = nybVar.e;
-        d87 d87Var = nybVar.T;
-        d87 d87Var2 = nybVar.S;
-        float f9 = nybVar.d;
-        float f10 = nybVar.c;
-        byte b2 = nybVar.L;
-        RectF rectF = nybVar.w;
-        if (nybVar.a0 || nybVar.E != null) {
-            dg2 dg2Var = nybVar.H;
-            f2 = 255.0f;
-            int v0 = nybVar.H.a.l() ? lvb.v0(lvb.Fi, nybVar.y) : ((h14) dg2Var.a.f.get(dg2Var.c)).j;
-            Paint paint = this.a;
-            paint.setColor(v0);
-            paint.setAlpha((int) (nybVar.N * f * 255.0f));
-            f3 = 4.0f;
-            f4 = 0.5f;
-            float A = tg4.A(1.0f, nybVar.N, pl.M(4.0f), paint.getStrokeWidth() * 0.5f);
-            rectF.set(A, A, nybVar.getWidth() - A, nybVar.getHeight() - A);
-            float f11 = nybVar.a;
-            canvas.drawRoundRect(rectF, f11, f11, paint);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x0422  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x0482 A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public myb(Context context, fp5 fp5Var, int i, long j, nvb nvbVar) {
+        super(context);
+        int i2;
+        String M0;
+        String sb;
+        int i3;
+        String str;
+        int i4;
+        k97 k97Var;
+        int i5;
+        qd2[] qd2VarArr;
+        int i6 = i;
+        this.n = new qd2[2];
+        this.y = -1;
+        this.E = new wub(this, (byte) 2);
+        this.H = new zm(this, 0L, 350L, n63.h);
+        this.w = i6;
+        int i7 = uic.t0;
+        this.s = fp5Var;
+        setWillNotDraw(false);
+        setOrientation(1);
+        setPadding(0, ul.M(11.0f), 0, ul.M(11.0f));
+        nvb nvbVar2 = nvbVar;
+        this.r = svb.W0(context, R.drawable.greydivider_bottom, svb.w0(svb.b7, nvbVar2));
+        int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+        byte b = 16;
+        k97 k97Var2 = null;
+        if (i6 == 3) {
+            boolean z = j < 0;
+            i2 = 4;
+            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+            tL_message.message = fg6.M0(z ? 2131752400 : 2131743348, null);
+            TLRPC.TL_messageReplyHeader tL_messageReplyHeader = new TLRPC.TL_messageReplyHeader();
+            tL_message.reply_to = tL_messageReplyHeader;
+            tL_messageReplyHeader.flags |= 1;
+            if (j == 0) {
+                tL_messageReplyHeader.reply_to_peer_id = new TLRPC.TL_peerUser();
+                tL_message.reply_to.reply_to_peer_id.user_id = uic.h(uic.t0).e();
+            } else {
+                tL_messageReplyHeader.reply_to_peer_id = new TLRPC.TL_peerChannel();
+                tL_message.reply_to.reply_to_peer_id.channel_id = -j;
+            }
+            TLRPC.Message message = new TLRPC.Message();
+            tL_message.replyMessage = message;
+            message.media = new TLRPC.TL_messageMediaEmpty();
+            TLRPC.Message message2 = tL_message.replyMessage;
+            if (j == 0) {
+                message2.from_id = new TLRPC.TL_peerUser();
+                tL_message.replyMessage.from_id.user_id = uic.h(uic.t0).e();
+                tL_message.replyMessage.peer_id = new TLRPC.TL_peerUser();
+                tL_message.replyMessage.peer_id.user_id = uic.h(uic.t0).e();
+            } else {
+                message2.from_id = new TLRPC.TL_peerChannel();
+                TLRPC.Message message3 = tL_message.replyMessage;
+                long j2 = -j;
+                message3.from_id.channel_id = j2;
+                message3.peer_id = new TLRPC.TL_peerChannel();
+                tL_message.replyMessage.peer_id.channel_id = j2;
+            }
+            tL_message.replyMessage.message = fg6.M0(z ? 2131752397 : 2131743345, null);
+            TLRPC.TL_messageMediaWebPage tL_messageMediaWebPage = new TLRPC.TL_messageMediaWebPage();
+            tL_message.media = tL_messageMediaWebPage;
+            tL_messageMediaWebPage.webpage = new TLRPC.TL_webPage();
+            TLRPC.WebPage webPage = tL_message.media.webpage;
+            webPage.embed_url = "https://telegram.org/";
+            webPage.flags |= 2;
+            webPage.site_name = fg6.M0(R.string.AppName, null);
+            TLRPC.WebPage webPage2 = tL_message.media.webpage;
+            webPage2.flags |= 4;
+            webPage2.title = fg6.M0(z ? 2131752398 : 2131743346, null);
+            TLRPC.WebPage webPage3 = tL_message.media.webpage;
+            webPage3.flags |= 8;
+            webPage3.description = fg6.M0(z ? 2131752399 : 2131743347, null);
+            tL_message.date = currentTimeMillis - 3540;
+            tL_message.dialog_id = 1L;
+            tL_message.flags = yt7.h4;
+            if (j == 0) {
+                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                tL_message.from_id = tL_peerUser;
+                tL_peerUser.user_id = uic.h(uic.t0).e();
+            } else {
+                TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
+                tL_message.from_id = tL_peerChannel;
+                tL_peerChannel.channel_id = -j;
+            }
+            tL_message.id = 1;
+            tL_message.out = false;
+            if (j == 0) {
+                TLRPC.TL_peerUser tL_peerUser2 = new TLRPC.TL_peerUser();
+                tL_message.peer_id = tL_peerUser2;
+                tL_peerUser2.user_id = 0L;
+            } else {
+                TLRPC.TL_peerChannel tL_peerChannel2 = new TLRPC.TL_peerChannel();
+                tL_message.peer_id = tL_peerChannel2;
+                tL_peerChannel2.channel_id = -j;
+            }
+            k97 k97Var3 = new k97(uic.t0, tL_message, true, false);
+            k97Var3.w1 = true;
+            k97Var3.l2 = true;
+            k97Var3.S1 = false;
+            k97Var3.T = 1L;
+            k97Var = k97Var3;
         } else {
-            f4 = 0.5f;
-            f2 = 255.0f;
-            f3 = 4.0f;
-        }
-        int i = (int) (f * f2);
-        Paint paint2 = this.b;
-        paint2.setAlpha(i);
-        Paint paint3 = this.c;
-        paint3.setAlpha(i);
-        rectF.set(f10, f10, nybVar.getWidth() - f10, nybVar.getHeight() - f10);
-        i14 i14Var = nybVar.H.a;
-        if (i14Var != null) {
-            if (!i14Var.l()) {
-                if (b2 != 4) {
-                    if (b2 == 2) {
-                        nybVar.H.getClass();
-                        return;
-                    }
-                    float M = pl.M(8.0f) + f10;
-                    float M2 = pl.M(b2 == 3 ? 5.0f : 22.0f) + f10;
-                    if (b2 == 0 || b2 == 3) {
-                        f5 = f8;
-                        rectF.set(M2, M, ((b2 == 3 ? 1.2f : 1.0f) * f5) + M2, M + f9);
-                    } else {
-                        M = 0.12f * nybVar.getMeasuredHeight();
-                        f5 = f8;
-                        rectF.set(nybVar.getMeasuredWidth() - (nybVar.getMeasuredWidth() * 0.65f), M, nybVar.getMeasuredWidth() - (nybVar.getMeasuredWidth() * 0.1f), nybVar.getMeasuredHeight() * 0.32f);
-                    }
-                    if (b2 == 3) {
-                        paint2 = paint3;
-                    }
-                    if (b2 == 0 || b2 == 3) {
-                        f6 = f9;
-                        f7 = 2.0f;
-                        canvas.drawRoundRect(rectF, rectF.height() * f4, rectF.height() * f4, paint2);
-                    } else {
-                        f7 = 2.0f;
-                        f6 = f9;
-                        d87Var2.setBounds((int) rectF.left, ((int) rectF.top) - pl.M(2.0f), pl.M(f3) + ((int) rectF.right), pl.M(2.0f) + ((int) rectF.bottom));
-                        d87Var2.Q = (int) (rectF.height() * f4);
-                        d87Var2.c(canvas, paint2);
-                    }
-                    if (b2 == 0 || b2 == 3) {
-                        float M3 = f10 + pl.M(5.0f);
-                        float M4 = f6 + pl.M(f3) + M;
-                        b = 3;
-                        rectF.set(M3, M4, (f5 * (b2 == 3 ? 0.8f : 1.0f)) + M3, M4 + f6);
-                    } else {
-                        rectF.set(nybVar.getMeasuredWidth() * 0.1f, nybVar.getMeasuredHeight() * 0.35f, nybVar.getMeasuredWidth() * 0.65f, nybVar.getMeasuredHeight() * 0.55f);
-                        b = 3;
-                    }
-                    if (b2 != 0 && b2 != b) {
-                        d87Var.setBounds(((int) rectF.left) - pl.M(f3), ((int) rectF.top) - pl.M(f7), (int) rectF.right, pl.M(f7) + ((int) rectF.bottom));
-                        d87Var.Q = (int) (rectF.height() * f4);
-                        d87Var.c(canvas, paint3);
-                        return;
-                    }
-                    canvas.drawRoundRect(rectF, rectF.height() * f4, rectF.height() * f4, paint3);
-                    if (nybVar.V != 0) {
-                        float centerY = rectF.centerY();
-                        float height = (rectF.height() / f7) + rectF.left;
-                        float height2 = rectF.right - (rectF.height() / f7);
-                        rectF.set(height - pl.M(8.0f), centerY - pl.M(8.0f), height + pl.M(8.0f), pl.M(8.0f) + centerY);
-                        imageReceiver.k0(rectF);
-                        imageReceiver.h(canvas, null);
-                        Drawable drawable = this.e;
-                        if (drawable == null) {
-                            drawable = nybVar.getContext().getDrawable(R.drawable.mini_replace_16).mutate();
-                            this.e = drawable;
-                        }
-                        int i2 = (int) height2;
-                        int i3 = (int) centerY;
-                        drawable.setBounds(i2 - pl.M(8.0f), i3 - pl.M(8.0f), pl.M(8.0f) + i2, pl.M(8.0f) + i3);
-                        this.e.draw(canvas);
-                        return;
-                    }
-                    return;
+            i2 = 4;
+            if (i6 == 2) {
+                TLRPC.TL_message tL_message2 = new TLRPC.TL_message();
+                tL_message2.message = fg6.M0(2131751311, null);
+                tL_message2.date = currentTimeMillis - 3540;
+                tL_message2.dialog_id = 1L;
+                tL_message2.flags = yt7.h4;
+                TLRPC.TL_peerUser tL_peerUser3 = new TLRPC.TL_peerUser();
+                tL_message2.from_id = tL_peerUser3;
+                tL_peerUser3.user_id = uic.h(uic.t0).e();
+                tL_message2.id = 1;
+                tL_message2.media = new TLRPC.TL_messageMediaEmpty();
+                tL_message2.out = false;
+                TLRPC.TL_peerUser tL_peerUser4 = new TLRPC.TL_peerUser();
+                tL_message2.peer_id = tL_peerUser4;
+                tL_peerUser4.user_id = 0L;
+                k97Var = new k97(uic.t0, tL_message2, true, false);
+                k97Var.S1 = false;
+                k97Var.T = 1L;
+                k97Var.G = fg6.M0(2131751309, null);
+                k97Var.m2 = context.getDrawable(R.drawable.dino_pic);
+                k97Var.e1 = 5;
+                k97Var.f1 = 0L;
+            } else {
+                TLRPC.TL_message tL_message3 = new TLRPC.TL_message();
+                if (i6 == 0) {
+                    M0 = fg6.M0(2131750558, null);
+                    tL_message3.message = M0;
+                } else {
+                    M0 = fg6.M0(2131747998, null);
+                    tL_message3.message = M0;
                 }
-                return;
+                int indexOf = M0.indexOf("👋");
+                if (indexOf >= 0) {
+                    TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
+                    tL_messageEntityCustomEmoji.offset = indexOf;
+                    tL_messageEntityCustomEmoji.length = 2;
+                    tL_messageEntityCustomEmoji.document_id = 5386654653003864312L;
+                    tL_message3.entities.add(tL_messageEntityCustomEmoji);
+                }
+                int i8 = currentTimeMillis - 3540;
+                tL_message3.date = i8;
+                tL_message3.dialog_id = 1L;
+                tL_message3.flags = yt7.h4;
+                TLRPC.TL_peerUser tL_peerUser5 = new TLRPC.TL_peerUser();
+                tL_message3.from_id = tL_peerUser5;
+                tL_peerUser5.user_id = uic.h(uic.t0).e();
+                tL_message3.id = 1;
+                tL_message3.media = new TLRPC.TL_messageMediaEmpty();
+                tL_message3.out = true;
+                TLRPC.TL_peerUser tL_peerUser6 = new TLRPC.TL_peerUser();
+                tL_message3.peer_id = tL_peerUser6;
+                tL_peerUser6.user_id = 0L;
+                k97 k97Var4 = new k97(uic.t0, tL_message3, true, false);
+                TLRPC.TL_message tL_message4 = new TLRPC.TL_message();
+                if (i6 == 0) {
+                    sb = fg6.M0(2131750560, null);
+                    tL_message4.message = sb;
+                } else {
+                    String M02 = fg6.M0(2131748000, null);
+                    StringBuilder sb2 = new StringBuilder(M02);
+                    int indexOf2 = M02.indexOf(42);
+                    int lastIndexOf = M02.lastIndexOf(42);
+                    if (indexOf2 != -1 && lastIndexOf != -1) {
+                        sb2.replace(lastIndexOf, lastIndexOf + 1, "");
+                        sb2.replace(indexOf2, indexOf2 + 1, "");
+                        TLRPC.TL_messageEntityTextUrl tL_messageEntityTextUrl = new TLRPC.TL_messageEntityTextUrl();
+                        tL_messageEntityTextUrl.offset = indexOf2;
+                        tL_messageEntityTextUrl.length = (lastIndexOf - indexOf2) - 1;
+                        tL_messageEntityTextUrl.url = "https://telegram.org";
+                        tL_message4.entities.add(tL_messageEntityTextUrl);
+                    }
+                    sb = sb2.toString();
+                    tL_message4.message = sb;
+                }
+                int indexOf3 = sb.indexOf("😎");
+                if (indexOf3 >= 0) {
+                    TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji2 = new TLRPC.TL_messageEntityCustomEmoji();
+                    tL_messageEntityCustomEmoji2.offset = indexOf3;
+                    tL_messageEntityCustomEmoji2.length = 2;
+                    tL_messageEntityCustomEmoji2.document_id = 5373141891321699086L;
+                    tL_message4.entities.add(tL_messageEntityCustomEmoji2);
+                }
+                tL_message4.date = currentTimeMillis - 2640;
+                tL_message4.dialog_id = 1L;
+                tL_message4.flags = yt7.h4;
+                TLRPC.TL_peerUser tL_peerUser7 = new TLRPC.TL_peerUser();
+                tL_message4.from_id = tL_peerUser7;
+                tL_peerUser7.user_id = uic.h(uic.t0).e();
+                tL_message4.id = 1;
+                tL_message4.media = new TLRPC.TL_messageMediaEmpty();
+                tL_message4.out = true;
+                TLRPC.TL_peerUser tL_peerUser8 = new TLRPC.TL_peerUser();
+                tL_message4.peer_id = tL_peerUser8;
+                tL_peerUser8.user_id = 0L;
+                k97 k97Var5 = new k97(uic.t0, tL_message4, true, false);
+                k97Var5.S1 = false;
+                k97Var5.e1 = 5;
+                k97Var5.f1 = 0L;
+                k97Var5.T = 1L;
+                TLRPC.TL_message tL_message5 = new TLRPC.TL_message();
+                if (i6 == 0) {
+                    tL_message5.message = fg6.M0(2131750561, null);
+                } else {
+                    tL_message5.message = fg6.M0(2131748001, null);
+                }
+                tL_message5.date = i8;
+                tL_message5.dialog_id = 1L;
+                tL_message5.flags = yt7.n4;
+                tL_message5.from_id = new TLRPC.TL_peerUser();
+                tL_message5.id = 1;
+                TLRPC.TL_messageReplyHeader tL_messageReplyHeader2 = new TLRPC.TL_messageReplyHeader();
+                tL_message5.reply_to = tL_messageReplyHeader2;
+                tL_messageReplyHeader2.flags |= 16;
+                tL_messageReplyHeader2.reply_to_msg_id = 5;
+                tL_message5.media = new TLRPC.TL_messageMediaEmpty();
+                i3 = 0;
+                tL_message5.out = false;
+                TLRPC.TL_peerUser tL_peerUser9 = new TLRPC.TL_peerUser();
+                tL_message5.peer_id = tL_peerUser9;
+                tL_peerUser9.user_id = uic.h(uic.t0).e();
+                k97 k97Var6 = new k97(uic.t0, tL_message5, true, false);
+                if (i6 == 0) {
+                    str = null;
+                } else {
+                    str = null;
+                    k97Var6.D0 = fg6.M0(2131747999, null);
+                }
+                k97Var6.T = 1L;
+                k97Var6.S1 = false;
+                k97Var6.C = k97Var4;
+                i4 = 4;
+                if (i6 == 4) {
+                    TLRPC.TL_user tL_user = new TLRPC.TL_user();
+                    String M03 = fg6.M0(2131749142, str);
+                    tL_user.first_name = M03;
+                    k97Var6.G = M03;
+                    k97Var6.m2 = new uc0(0, tL_user);
+                }
+                k97Var = k97Var5;
+                k97Var2 = k97Var6;
+                i5 = i3;
+                while (true) {
+                    qd2VarArr = this.n;
+                    if (i5 < qd2VarArr.length) {
+                        return;
+                    }
+                    int i9 = i4;
+                    int i10 = i6;
+                    qd2VarArr[i5] = new lyb(this, context, i7, nvbVar2, context, i10);
+                    byte b2 = b;
+                    this.n[i5].setDelegate(new he9(this, b2));
+                    qd2 qd2Var = this.n[i5];
+                    qd2Var.h6 = (i10 == 2 || i10 == i9) ? 1 : i3;
+                    qd2Var.setFullyDraw(true);
+                    k97 k97Var7 = i5 == 0 ? k97Var2 : k97Var;
+                    if (k97Var7 != null) {
+                        this.n[i5].w3(k97Var7, null, false, false, false, false);
+                        addView(this.n[i5], n0f.o(-1, -2));
+                    }
+                    i5++;
+                    b = b2;
+                    i4 = i9;
+                    nvbVar2 = nvbVar;
+                    i6 = i10;
+                }
             }
-            nybVar.H.a.getClass();
         }
-        if (nybVar.U == null) {
-            float f12 = nybVar.b;
-            canvas.drawRoundRect(rectF, f12, f12, nybVar.s);
-            canvas.save();
-            noThemeStaticLayout = nybVar.getNoThemeStaticLayout();
-            canvas.translate((nybVar.getWidth() - noThemeStaticLayout.getWidth()) * f4, pl.M(18.0f));
-            noThemeStaticLayout.draw(canvas);
-            canvas.restore();
+        i4 = i2;
+        i3 = 0;
+        i5 = i3;
+        while (true) {
+            qd2VarArr = this.n;
+            if (i5 < qd2VarArr.length) {
+            }
+            i5++;
+            b = b2;
+            i4 = i9;
+            nvbVar2 = nvbVar;
+            i6 = i10;
         }
     }
 
-    public final void b(Canvas canvas, float f) {
-        i14 i14Var;
-        Path path;
-        int[] iArr;
-        int i;
-        nyb nybVar = this.f;
-        float f2 = nybVar.b;
-        Paint paint = nybVar.r;
-        if (this.d == null) {
-            dg2 dg2Var = nybVar.H;
-            if (dg2Var == null || (i14Var = dg2Var.a) == null || !i14Var.l() || nybVar.O == null) {
-                canvas.drawRoundRect(nybVar.w, f2, f2, nybVar.s);
+    private Drawable getCompactBackground() {
+        int x0 = svb.x0(null, svb.ua, false);
+        ColorDrawable colorDrawable = this.e;
+        if (colorDrawable == null || colorDrawable.getColor() != x0) {
+            this.e = new ColorDrawable(x0);
+        }
+        return this.e;
+    }
+
+    public final boolean a() {
+        int i = this.w;
+        return i == 3 || i == 0;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.w == 2 || a()) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return false;
+    }
+
+    public qd2[] getCells() {
+        return this.n;
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        int i = 0;
+        while (true) {
+            qd2[] qd2VarArr = this.n;
+            if (i >= qd2VarArr.length) {
                 return;
             }
+            qd2VarArr[i].invalidate();
+            i++;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        Drawable drawable = this.F;
+        if (drawable instanceof z92) {
+            ((z92) drawable).f(this);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        af0 af0Var = this.a;
+        if (af0Var != null) {
+            af0Var.dispose();
+            this.a = null;
+        }
+        af0 af0Var2 = this.b;
+        if (af0Var2 != null) {
+            af0Var2.dispose();
+            this.b = null;
+        }
+        Drawable drawable = this.F;
+        if (drawable instanceof z92) {
+            ((z92) drawable).g(this);
+        }
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Drawable drawable = this.F;
+        if (drawable == null) {
+            drawable = svb.s0();
+        }
+        if (svb.d != null) {
+            invalidate();
+        }
+        boolean z = this.F == null && fma.C0;
+        if (z) {
+            drawable = getCompactBackground();
+        }
+        if (this.f != z) {
+            this.f = z;
+            this.h = this.c != null;
+        }
+        Drawable drawable2 = this.c;
+        zm zmVar = this.H;
+        if (drawable != drawable2 && drawable != null) {
+            if (svb.h1() || this.G || this.h) {
+                this.d = this.c;
+                this.b = this.a;
+            } else {
+                af0 af0Var = this.a;
+                if (af0Var != null) {
+                    af0Var.dispose();
+                    this.a = null;
+                }
+            }
+            this.c = drawable;
+            zmVar.e(true, 0.0f);
+        }
+        boolean z2 = this.G;
+        fp5 fp5Var = this.s;
+        float e = (z2 || this.h) ? zmVar.e(false, 1.0f) : fp5Var.getThemeAnimationValue();
+        int i = 0;
+        while (i < 2) {
+            Drawable drawable3 = i == 0 ? this.d : this.c;
+            if (drawable3 != null) {
+                int i2 = (i != 1 || this.d == null || (fp5Var == null && !this.G)) ? yt7.d4 : (int) (255.0f * e);
+                if (i2 > 0) {
+                    drawable3.setAlpha(i2);
+                    if ((drawable3 instanceof ColorDrawable) || (drawable3 instanceof GradientDrawable) || (drawable3 instanceof em7)) {
+                        drawable3.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+                        if (drawable3 instanceof bf0) {
+                            this.a = ((bf0) drawable3).b(canvas, this);
+                        } else {
+                            drawable3.draw(canvas);
+                        }
+                    } else if (drawable3 instanceof BitmapDrawable) {
+                        BitmapDrawable bitmapDrawable = (BitmapDrawable) drawable3;
+                        bitmapDrawable.setFilterBitmap(true);
+                        if (bitmapDrawable.getTileModeX() == Shader.TileMode.REPEAT) {
+                            canvas.save();
+                            float f = 2.0f / ul.p;
+                            canvas.scale(f, f);
+                            drawable3.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
+                        } else {
+                            int measuredHeight = getMeasuredHeight();
+                            float max = Math.max(getMeasuredWidth() / drawable3.getIntrinsicWidth(), measuredHeight / drawable3.getIntrinsicHeight());
+                            int ceil = (int) Math.ceil(drawable3.getIntrinsicWidth() * max);
+                            int ceil2 = (int) Math.ceil(drawable3.getIntrinsicHeight() * max);
+                            int measuredWidth = (getMeasuredWidth() - ceil) / 2;
+                            int i3 = (measuredHeight - ceil2) / 2;
+                            canvas.save();
+                            canvas.clipRect(0, 0, ceil, getMeasuredHeight());
+                            drawable3.setBounds(measuredWidth, i3, ceil + measuredWidth, ceil2 + i3);
+                        }
+                        drawable3.draw(canvas);
+                        canvas.restore();
+                    } else {
+                        ufb.j(canvas, drawable3, getWidth(), getHeight());
+                    }
+                    if (i == 0 && this.d != null && e >= 1.0f) {
+                        af0 af0Var2 = this.b;
+                        if (af0Var2 != null) {
+                            af0Var2.dispose();
+                            this.b = null;
+                        }
+                        this.d = null;
+                        this.h = false;
+                        invalidate();
+                    }
+                }
+            }
+            i++;
+        }
+        if ((getParent() instanceof ce9) && ((ce9) getParent()).g1()) {
             return;
         }
-        canvas.save();
-        path = nybVar.x;
-        canvas.clipPath(path);
-        Drawable drawable = this.d;
-        if (drawable instanceof BitmapDrawable) {
-            float intrinsicWidth = drawable.getIntrinsicWidth();
-            float intrinsicHeight = this.d.getIntrinsicHeight();
-            if (intrinsicWidth / intrinsicHeight > nybVar.getWidth() / nybVar.getHeight()) {
-                int width = (int) ((nybVar.getWidth() * intrinsicHeight) / intrinsicWidth);
-                int width2 = (width - nybVar.getWidth()) / 2;
-                this.d.setBounds(width2, 0, width + width2, nybVar.getHeight());
-            } else {
-                int height = (int) ((nybVar.getHeight() * intrinsicHeight) / intrinsicWidth);
-                int height2 = (nybVar.getHeight() - height) / 2;
-                this.d.setBounds(0, height2, nybVar.getWidth(), height + height2);
-            }
-        } else {
-            drawable.setBounds(0, 0, nybVar.getWidth(), nybVar.getHeight());
+        int measuredWidth2 = getMeasuredWidth();
+        int measuredHeight2 = getMeasuredHeight();
+        Drawable drawable4 = this.r;
+        drawable4.setBounds(0, 0, measuredWidth2, measuredHeight2);
+        drawable4.draw(canvas);
+    }
+
+    @Override // android.view.ViewGroup
+    public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.w == 2 || a()) {
+            return super.onInterceptTouchEvent(motionEvent);
         }
-        this.d.setAlpha((int) (255.0f * f));
-        this.d.draw(canvas);
-        Drawable drawable2 = this.d;
-        if ((drawable2 instanceof ColorDrawable) || ((drawable2 instanceof yl7) && (i = (iArr = ((yl7) drawable2).a)[0]) == iArr[1] && i == iArr[2] && i == iArr[3])) {
-            int alpha = paint.getAlpha();
-            paint.setAlpha((int) (alpha * f));
-            float f3 = nybVar.c;
-            RectF rectF = pl.P;
-            rectF.set(f3, f3, nybVar.getWidth() - f3, nybVar.getHeight() - f3);
-            canvas.drawRoundRect(rectF, f2, f2, paint);
-            paint.setAlpha(alpha);
+        return false;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.w == 2 || a()) {
+            return super.onTouchEvent(motionEvent);
         }
-        canvas.restore();
+        return false;
+    }
+
+    public void setOverrideBackground(Drawable drawable) {
+        this.F = drawable;
+        if (drawable != null) {
+            drawable.setCallback(this);
+        }
+        if ((this.F instanceof z92) && isAttachedToWindow()) {
+            ((z92) this.F).f(this);
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.F || drawable == this.d || super.verifyDrawable(drawable);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchSetPressed(boolean z) {
+    }
+
+    public myb(Context context, fp5 fp5Var, int i) {
+        this(context, fp5Var, i, 0L, null);
     }
 }

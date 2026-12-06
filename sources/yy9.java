@@ -1,12 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yy9 extends vv4 implements lv4 {
-    public static final yy9 a = new yy9(3, pp4.class, "emit", "emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
+public final class yy9 {
+    public static final String c;
+    public static final String d;
+    public final String a;
+    public final int b;
 
-    @Override // lv4
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        return ((pp4) obj).c(obj2, (wy2) obj3);
+    static {
+        String str = dkc.a;
+        c = "0";
+        d = "1";
+    }
+
+    public yy9(String str, int i) {
+        this.a = str;
+        this.b = i;
     }
 }

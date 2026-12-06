@@ -1,740 +1,126 @@
 // default package
 
 import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.content.res.XmlResourceParser;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.util.TypedValue;
-import android.util.Xml;
-import java.io.IOException;
-import java.util.ArrayDeque;
-import org.xmlpull.v1.XmlPullParser;
-import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class hlc extends ir2 {
-    public static final PorterDuff.Mode w = PorterDuff.Mode.SRC_IN;
-    public flc c;
-    public PorterDuffColorFilter d;
-    public ColorFilter e;
-    public boolean f;
-    public boolean h;
-    public final float[] n;
-    public final Matrix r;
-    public final Rect s;
+public final class hlc extends klc {
+    public cq d;
+    public float e;
+    public cq f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public Paint.Cap l;
+    public Paint.Join m;
+    public float n;
 
-    public hlc() {
-        this.h = true;
-        this.n = new float[9];
-        this.r = new Matrix();
-        this.s = new Rect();
-        flc flcVar = new flc();
-        flcVar.c = null;
-        flcVar.d = w;
-        flcVar.b = new elc();
-        this.c = flcVar;
+    @Override // jlc
+    public final boolean a() {
+        return this.f.n() || this.d.n();
     }
 
-    public static hlc c(Resources resources, int i, Resources.Theme theme) {
-        int next;
-        if (Build.VERSION.SDK_INT >= 24) {
-            hlc hlcVar = new hlc();
-            ThreadLocal threadLocal = pk9.a;
-            hlcVar.b = resources.getDrawable(i, theme);
-            new glc(((Drawable) hlcVar.b).getConstantState());
-            return hlcVar;
-        }
-        try {
-            XmlResourceParser xml = resources.getXml(i);
-            AttributeSet asAttributeSet = Xml.asAttributeSet(xml);
-            do {
-                next = xml.next();
-                if (next == 2) {
-                    hlc hlcVar2 = new hlc();
-                    hlcVar2.inflate(resources, xml, asAttributeSet, theme);
-                    return hlcVar2;
-                }
-            } while (next != 1);
-            throw new XmlPullParserException("No start tag found");
-        } catch (IOException e) {
-            Log.e("VectorDrawableCompat", "parser error", e);
-            return null;
-        } catch (XmlPullParserException e2) {
-            Log.e("VectorDrawableCompat", "parser error", e2);
-            return null;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean canApplyTheme() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable == null) {
-            return false;
-        }
-        drawable.canApplyTheme();
-        return false;
-    }
-
-    public final PorterDuffColorFilter d(ColorStateList colorStateList, PorterDuff.Mode mode) {
-        if (colorStateList == null || mode == null) {
-            return null;
-        }
-        return new PorterDuffColorFilter(colorStateList.getColorForState(getState(), 0), mode);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Paint paint;
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.draw(canvas);
-            return;
-        }
-        Rect rect = this.s;
-        copyBounds(rect);
-        if (rect.width() <= 0 || rect.height() <= 0) {
-            return;
-        }
-        ColorFilter colorFilter = this.e;
-        if (colorFilter == null) {
-            colorFilter = this.d;
-        }
-        Matrix matrix = this.r;
-        canvas.getMatrix(matrix);
-        float[] fArr = this.n;
-        matrix.getValues(fArr);
-        float abs = Math.abs(fArr[0]);
-        float abs2 = Math.abs(fArr[4]);
-        float abs3 = Math.abs(fArr[1]);
-        float abs4 = Math.abs(fArr[3]);
-        if (abs3 != 0.0f || abs4 != 0.0f) {
-            abs = 1.0f;
-            abs2 = 1.0f;
-        }
-        int width = (int) (rect.width() * abs);
-        int min = Math.min(2048, width);
-        int min2 = Math.min(2048, (int) (rect.height() * abs2));
-        if (min <= 0 || min2 <= 0) {
-            return;
-        }
-        int save = canvas.save();
-        canvas.translate(rect.left, rect.top);
-        if (isAutoMirrored() && getLayoutDirection() == 1) {
-            canvas.translate(rect.width(), 0.0f);
-            canvas.scale(-1.0f, 1.0f);
-        }
-        rect.offsetTo(0, 0);
-        flc flcVar = this.c;
-        Bitmap bitmap = flcVar.f;
-        if (bitmap == null || min != bitmap.getWidth() || min2 != flcVar.f.getHeight()) {
-            flcVar.f = Bitmap.createBitmap(min, min2, Bitmap.Config.ARGB_8888);
-            flcVar.k = true;
-        }
-        boolean z = this.h;
-        flc flcVar2 = this.c;
-        if (!z) {
-            flcVar2.f.eraseColor(0);
-            Canvas canvas2 = new Canvas(flcVar2.f);
-            elc elcVar = flcVar2.b;
-            elcVar.a(elcVar.g, elc.p, canvas2, min, min2);
-        } else if (flcVar2.k || flcVar2.g != flcVar2.c || flcVar2.h != flcVar2.d || flcVar2.j != flcVar2.e || flcVar2.i != flcVar2.b.getRootAlpha()) {
-            flc flcVar3 = this.c;
-            flcVar3.f.eraseColor(0);
-            Canvas canvas3 = new Canvas(flcVar3.f);
-            elc elcVar2 = flcVar3.b;
-            elcVar2.a(elcVar2.g, elc.p, canvas3, min, min2);
-            flc flcVar4 = this.c;
-            flcVar4.g = flcVar4.c;
-            flcVar4.h = flcVar4.d;
-            flcVar4.i = flcVar4.b.getRootAlpha();
-            flcVar4.j = flcVar4.e;
-            flcVar4.k = false;
-        }
-        flc flcVar5 = this.c;
-        if (flcVar5.b.getRootAlpha() < 255 || colorFilter != null) {
-            if (flcVar5.l == null) {
-                Paint paint2 = new Paint();
-                flcVar5.l = paint2;
-                paint2.setFilterBitmap(true);
-            }
-            flcVar5.l.setAlpha(flcVar5.b.getRootAlpha());
-            flcVar5.l.setColorFilter(colorFilter);
-            paint = flcVar5.l;
-        } else {
-            paint = null;
-        }
-        canvas.drawBitmap(flcVar5.f, (Rect) null, rect, paint);
-        canvas.restoreToCount(save);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.getAlpha() : this.c.b.getRootAlpha();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getChangingConfigurations() {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.getChangingConfigurations() : super.getChangingConfigurations() | this.c.getChangingConfigurations();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final ColorFilter getColorFilter() {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.getColorFilter() : this.e;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final Drawable.ConstantState getConstantState() {
-        if (((Drawable) this.b) != null && Build.VERSION.SDK_INT >= 24) {
-            return new glc(((Drawable) this.b).getConstantState());
-        }
-        this.c.a = getChangingConfigurations();
-        return this.c;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.getIntrinsicHeight() : (int) this.c.b.i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.getIntrinsicWidth() : (int) this.c.b.h;
-    }
-
-    @Override // ir2, android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            return drawable.getOpacity();
-        }
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void inflate(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
-        int i;
-        int i2;
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.inflate(resources, xmlPullParser, attributeSet, theme);
-            return;
-        }
-        flc flcVar = this.c;
-        flcVar.b = new elc();
-        TypedArray d = gaf.d(resources, theme, attributeSet, pe0.b);
-        flc flcVar2 = this.c;
-        elc elcVar = flcVar2.b;
-        int i3 = !gaf.c(xmlPullParser, "tintMode") ? -1 : d.getInt(6, -1);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        if (i3 == 3) {
-            mode = PorterDuff.Mode.SRC_OVER;
-        } else if (i3 != 5) {
-            if (i3 != 9) {
-                switch (i3) {
-                    case 14:
-                        mode = PorterDuff.Mode.MULTIPLY;
-                        break;
-                    case 15:
-                        mode = PorterDuff.Mode.SCREEN;
-                        break;
-                    case 16:
-                        mode = PorterDuff.Mode.ADD;
-                        break;
-                }
-            } else {
-                mode = PorterDuff.Mode.SRC_ATOP;
-            }
-        }
-        flcVar2.d = mode;
-        ColorStateList colorStateList = null;
-        int i4 = 1;
-        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "tint") != null) {
-            TypedValue typedValue = new TypedValue();
-            d.getValue(1, typedValue);
-            int i5 = typedValue.type;
-            if (i5 == 2) {
-                throw new UnsupportedOperationException("Failed to resolve attribute at index 1: " + typedValue);
-            }
-            if (i5 < 28 || i5 > 31) {
-                Resources resources2 = d.getResources();
-                int resourceId = d.getResourceId(1, 0);
-                ThreadLocal threadLocal = lo2.a;
-                try {
-                    colorStateList = lo2.a(resources2, resources2.getXml(resourceId), theme);
-                } catch (Exception e) {
-                    Log.e("CSLCompat", "Failed to inflate ColorStateList.", e);
-                }
-            } else {
-                colorStateList = ColorStateList.valueOf(typedValue.data);
-            }
-        }
-        ColorStateList colorStateList2 = colorStateList;
-        if (colorStateList2 != null) {
-            flcVar2.c = colorStateList2;
-        }
-        boolean z = flcVar2.e;
-        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "autoMirrored") != null) {
-            z = d.getBoolean(5, z);
-        }
-        flcVar2.e = z;
-        float f = elcVar.j;
-        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "viewportWidth") != null) {
-            f = d.getFloat(7, f);
-        }
-        elcVar.j = f;
-        float f2 = elcVar.k;
-        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "viewportHeight") != null) {
-            f2 = d.getFloat(8, f2);
-        }
-        elcVar.k = f2;
-        if (elcVar.j <= 0.0f) {
-            throw new XmlPullParserException(d.getPositionDescription() + "<vector> tag requires viewportWidth > 0");
-        }
-        if (f2 <= 0.0f) {
-            throw new XmlPullParserException(d.getPositionDescription() + "<vector> tag requires viewportHeight > 0");
-        }
-        elcVar.h = d.getDimension(3, elcVar.h);
-        float dimension = d.getDimension(2, elcVar.i);
-        elcVar.i = dimension;
-        if (elcVar.h <= 0.0f) {
-            throw new XmlPullParserException(d.getPositionDescription() + "<vector> tag requires width > 0");
-        }
-        if (dimension <= 0.0f) {
-            throw new XmlPullParserException(d.getPositionDescription() + "<vector> tag requires height > 0");
-        }
-        float alpha = elcVar.getAlpha();
-        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "alpha") != null) {
-            alpha = d.getFloat(4, alpha);
-        }
-        elcVar.setAlpha(alpha);
-        String string = d.getString(0);
-        if (string != null) {
-            elcVar.m = string;
-            elcVar.o.put(string, elcVar);
-        }
-        d.recycle();
-        flcVar.a = getChangingConfigurations();
-        flcVar.k = true;
-        flc flcVar3 = this.c;
-        elc elcVar2 = flcVar3.b;
-        ArrayDeque arrayDeque = new ArrayDeque();
-        blc blcVar = elcVar2.g;
-        ct ctVar = elcVar2.o;
-        arrayDeque.push(blcVar);
-        int eventType = xmlPullParser.getEventType();
-        int depth = xmlPullParser.getDepth() + 1;
-        boolean z2 = true;
-        while (eventType != i4 && (xmlPullParser.getDepth() >= depth || eventType != 3)) {
-            if (eventType == 2) {
-                String name = xmlPullParser.getName();
-                blc blcVar2 = (blc) arrayDeque.peek();
-                i = depth;
-                if ("path".equals(name)) {
-                    alc alcVar = new alc();
-                    alcVar.e = 0.0f;
-                    alcVar.g = 1.0f;
-                    alcVar.h = 1.0f;
-                    alcVar.i = 0.0f;
-                    alcVar.j = 1.0f;
-                    alcVar.k = 0.0f;
-                    Paint.Cap cap = Paint.Cap.BUTT;
-                    alcVar.l = cap;
-                    Paint.Join join = Paint.Join.MITER;
-                    alcVar.m = join;
-                    alcVar.n = 4.0f;
-                    TypedArray d2 = gaf.d(resources, theme, attributeSet, pe0.d);
-                    if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "pathData") != null) {
-                        String string2 = d2.getString(0);
-                        if (string2 != null) {
-                            alcVar.b = string2;
-                        }
-                        String string3 = d2.getString(2);
-                        if (string3 != null) {
-                            alcVar.a = y3f.c(string3);
-                        }
-                        alcVar.f = gaf.a(d2, xmlPullParser, theme, "fillColor", 1);
-                        float f3 = alcVar.h;
-                        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "fillAlpha") != null) {
-                            f3 = d2.getFloat(12, f3);
-                        }
-                        alcVar.h = f3;
-                        int i6 = xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "strokeLineCap") != null ? d2.getInt(8, -1) : -1;
-                        alcVar.l = i6 != 0 ? i6 != 1 ? i6 != 2 ? alcVar.l : Paint.Cap.SQUARE : Paint.Cap.ROUND : cap;
-                        int i7 = xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "strokeLineJoin") != null ? d2.getInt(9, -1) : -1;
-                        alcVar.m = i7 != 0 ? i7 != 1 ? i7 != 2 ? alcVar.m : Paint.Join.BEVEL : Paint.Join.ROUND : join;
-                        float f4 = alcVar.n;
-                        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "strokeMiterLimit") != null) {
-                            f4 = d2.getFloat(10, f4);
-                        }
-                        alcVar.n = f4;
-                        alcVar.d = gaf.a(d2, xmlPullParser, theme, "strokeColor", 3);
-                        float f5 = alcVar.g;
-                        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "strokeAlpha") != null) {
-                            f5 = d2.getFloat(11, f5);
-                        }
-                        alcVar.g = f5;
-                        float f6 = alcVar.e;
-                        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "strokeWidth") != null) {
-                            f6 = d2.getFloat(4, f6);
-                        }
-                        alcVar.e = f6;
-                        float f7 = alcVar.j;
-                        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "trimPathEnd") != null) {
-                            f7 = d2.getFloat(6, f7);
-                        }
-                        alcVar.j = f7;
-                        float f8 = alcVar.k;
-                        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "trimPathOffset") != null) {
-                            f8 = d2.getFloat(7, f8);
-                        }
-                        alcVar.k = f8;
-                        float f9 = alcVar.i;
-                        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "trimPathStart") != null) {
-                            f9 = d2.getFloat(5, f9);
-                        }
-                        alcVar.i = f9;
-                        int i8 = alcVar.c;
-                        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "fillType") != null) {
-                            i8 = d2.getInt(13, i8);
-                        }
-                        alcVar.c = i8;
-                    }
-                    d2.recycle();
-                    blcVar2.b.add(alcVar);
-                    if (alcVar.getPathName() != null) {
-                        ctVar.put(alcVar.getPathName(), alcVar);
-                    }
-                    flcVar3.a = flcVar3.a;
-                    z2 = false;
-                } else if ("clip-path".equals(name)) {
-                    zkc zkcVar = new zkc();
-                    if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "pathData") != null) {
-                        TypedArray d3 = gaf.d(resources, theme, attributeSet, pe0.e);
-                        String string4 = d3.getString(0);
-                        if (string4 != null) {
-                            zkcVar.b = string4;
-                        }
-                        String string5 = d3.getString(1);
-                        if (string5 != null) {
-                            zkcVar.a = y3f.c(string5);
-                        }
-                        zkcVar.c = !gaf.c(xmlPullParser, "fillType") ? 0 : d3.getInt(2, 0);
-                        d3.recycle();
-                    }
-                    blcVar2.b.add(zkcVar);
-                    if (zkcVar.getPathName() != null) {
-                        ctVar.put(zkcVar.getPathName(), zkcVar);
-                    }
-                    flcVar3.a = flcVar3.a;
-                } else if ("group".equals(name)) {
-                    blc blcVar3 = new blc();
-                    TypedArray d4 = gaf.d(resources, theme, attributeSet, pe0.c);
-                    float f10 = blcVar3.c;
-                    if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "rotation") != null) {
-                        f10 = d4.getFloat(5, f10);
-                    }
-                    blcVar3.c = f10;
-                    blcVar3.d = d4.getFloat(1, blcVar3.d);
-                    blcVar3.e = d4.getFloat(2, blcVar3.e);
-                    float f11 = blcVar3.f;
-                    if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "scaleX") != null) {
-                        f11 = d4.getFloat(3, f11);
-                    }
-                    blcVar3.f = f11;
-                    float f12 = blcVar3.g;
-                    if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "scaleY") != null) {
-                        f12 = d4.getFloat(4, f12);
-                    }
-                    blcVar3.g = f12;
-                    float f13 = blcVar3.h;
-                    if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "translateX") != null) {
-                        f13 = d4.getFloat(6, f13);
-                    }
-                    blcVar3.h = f13;
-                    float f14 = blcVar3.i;
-                    if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "translateY") != null) {
-                        f14 = d4.getFloat(7, f14);
-                    }
-                    blcVar3.i = f14;
-                    String string6 = d4.getString(0);
-                    if (string6 != null) {
-                        blcVar3.k = string6;
-                    }
-                    blcVar3.c();
-                    d4.recycle();
-                    blcVar2.b.add(blcVar3);
-                    arrayDeque.push(blcVar3);
-                    if (blcVar3.getGroupName() != null) {
-                        ctVar.put(blcVar3.getGroupName(), blcVar3);
-                    }
-                    flcVar3.a = flcVar3.a;
-                }
-                i2 = 1;
-            } else {
-                i = depth;
-                i2 = 1;
-                if (eventType == 3 && "group".equals(xmlPullParser.getName())) {
-                    arrayDeque.pop();
-                }
-            }
-            eventType = xmlPullParser.next();
-            i4 = i2;
-            depth = i;
-        }
-        if (z2) {
-            throw new XmlPullParserException("no path defined");
-        }
-        this.d = d(flcVar.c, flcVar.d);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.invalidateSelf();
-        } else {
-            super.invalidateSelf();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean isAutoMirrored() {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.isAutoMirrored() : this.c.e;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean isStateful() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            return drawable.isStateful();
-        }
-        if (super.isStateful()) {
-            return true;
-        }
-        flc flcVar = this.c;
-        if (flcVar == null) {
-            return false;
-        }
-        elc elcVar = flcVar.b;
-        Boolean bool = elcVar.n;
-        if (bool == null) {
-            bool = Boolean.valueOf(elcVar.g.a());
-            elcVar.n = bool;
-        }
-        if (bool.booleanValue()) {
-            return true;
-        }
-        ColorStateList colorStateList = this.c.c;
-        return colorStateList != null && colorStateList.isStateful();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final Drawable mutate() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.mutate();
-            return this;
-        }
-        if (!this.f && super.mutate() == this) {
-            flc flcVar = this.c;
-            flc flcVar2 = new flc();
-            flcVar2.c = null;
-            flcVar2.d = w;
-            if (flcVar != null) {
-                flcVar2.a = flcVar.a;
-                elc elcVar = new elc(flcVar.b);
-                flcVar2.b = elcVar;
-                if (flcVar.b.e != null) {
-                    elcVar.e = new Paint(flcVar.b.e);
-                }
-                if (flcVar.b.d != null) {
-                    flcVar2.b.d = new Paint(flcVar.b.d);
-                }
-                flcVar2.c = flcVar.c;
-                flcVar2.d = flcVar.d;
-                flcVar2.e = flcVar.e;
-            }
-            this.c = flcVar2;
-            this.f = true;
-        }
-        return this;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setBounds(rect);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean onStateChange(int[] iArr) {
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0027  */
+    @Override // jlc
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean b(int[] iArr) {
         boolean z;
-        PorterDuff.Mode mode;
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            return drawable.setState(iArr);
-        }
-        flc flcVar = this.c;
-        ColorStateList colorStateList = flcVar.c;
-        if (colorStateList == null || (mode = flcVar.d) == null) {
-            z = false;
-        } else {
-            this.d = d(colorStateList, mode);
-            invalidateSelf();
-            z = true;
-        }
-        elc elcVar = flcVar.b;
-        Boolean bool = elcVar.n;
-        if (bool == null) {
-            bool = Boolean.valueOf(elcVar.g.a());
-            elcVar.n = bool;
-        }
-        if (bool.booleanValue()) {
-            boolean b = flcVar.b.g.b(iArr);
-            flcVar.k |= b;
-            if (b) {
-                invalidateSelf();
-                return true;
+        cq cqVar;
+        cq cqVar2 = this.f;
+        boolean z2 = true;
+        if (cqVar2.n()) {
+            ColorStateList colorStateList = (ColorStateList) cqVar2.d;
+            int colorForState = colorStateList.getColorForState(iArr, colorStateList.getDefaultColor());
+            if (colorForState != cqVar2.b) {
+                cqVar2.b = colorForState;
+                z = true;
+                cqVar = this.d;
+                if (cqVar.n()) {
+                    ColorStateList colorStateList2 = (ColorStateList) cqVar.d;
+                    int colorForState2 = colorStateList2.getColorForState(iArr, colorStateList2.getDefaultColor());
+                    if (colorForState2 != cqVar.b) {
+                        cqVar.b = colorForState2;
+                        return z | z2;
+                    }
+                }
+                z2 = false;
+                return z | z2;
             }
         }
-        return z;
+        z = false;
+        cqVar = this.d;
+        if (cqVar.n()) {
+        }
+        z2 = false;
+        return z | z2;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void scheduleSelf(Runnable runnable, long j) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.scheduleSelf(runnable, j);
-        } else {
-            super.scheduleSelf(runnable, j);
-        }
+    public float getFillAlpha() {
+        return this.h;
     }
 
-    @Override // ir2, android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setAlpha(i);
-        } else if (this.c.b.getRootAlpha() != i) {
-            this.c.b.setRootAlpha(i);
-            invalidateSelf();
-        }
+    public int getFillColor() {
+        return this.f.b;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAutoMirrored(boolean z) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setAutoMirrored(z);
-        } else {
-            this.c.e = z;
-        }
+    public float getStrokeAlpha() {
+        return this.g;
     }
 
-    @Override // ir2, android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setColorFilter(colorFilter);
-        } else {
-            this.e = colorFilter;
-            invalidateSelf();
-        }
+    public int getStrokeColor() {
+        return this.d.b;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setTint(int i) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setTint(i);
-        } else {
-            setTintList(ColorStateList.valueOf(i));
-        }
+    public float getStrokeWidth() {
+        return this.e;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setTintList(ColorStateList colorStateList) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setTintList(colorStateList);
-            return;
-        }
-        flc flcVar = this.c;
-        if (flcVar.c != colorStateList) {
-            flcVar.c = colorStateList;
-            this.d = d(colorStateList, flcVar.d);
-            invalidateSelf();
-        }
+    public float getTrimPathEnd() {
+        return this.j;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setTintMode(PorterDuff.Mode mode) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setTintMode(mode);
-            return;
-        }
-        flc flcVar = this.c;
-        if (flcVar.d != mode) {
-            flcVar.d = mode;
-            this.d = d(flcVar.c, mode);
-            invalidateSelf();
-        }
+    public float getTrimPathOffset() {
+        return this.k;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final boolean setVisible(boolean z, boolean z2) {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.setVisible(z, z2) : super.setVisible(z, z2);
+    public float getTrimPathStart() {
+        return this.i;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void unscheduleSelf(Runnable runnable) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.unscheduleSelf(runnable);
-        } else {
-            super.unscheduleSelf(runnable);
-        }
+    public void setFillAlpha(float f) {
+        this.h = f;
     }
 
-    public hlc(flc flcVar) {
-        this.h = true;
-        this.n = new float[9];
-        this.r = new Matrix();
-        this.s = new Rect();
-        this.c = flcVar;
-        this.d = d(flcVar.c, flcVar.d);
+    public void setFillColor(int i) {
+        this.f.b = i;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void inflate(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.inflate(resources, xmlPullParser, attributeSet);
-        } else {
-            inflate(resources, xmlPullParser, attributeSet, null);
-        }
+    public void setStrokeAlpha(float f) {
+        this.g = f;
+    }
+
+    public void setStrokeColor(int i) {
+        this.d.b = i;
+    }
+
+    public void setStrokeWidth(float f) {
+        this.e = f;
+    }
+
+    public void setTrimPathEnd(float f) {
+        this.j = f;
+    }
+
+    public void setTrimPathOffset(float f) {
+        this.k = f;
+    }
+
+    public void setTrimPathStart(float f) {
+        this.i = f;
     }
 }

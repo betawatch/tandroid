@@ -1,241 +1,275 @@
 // default package
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
-import java.nio.ByteBuffer;
-import java.nio.ShortBuffer;
+import android.graphics.Paint;
+import android.os.Build;
+import android.view.View;
+import java.security.SecureRandom;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.BitSet;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class kva implements jva {
-    public int a;
-    public int b;
-    public int c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
-    public final Object h;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class kva {
+    public final v9c a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public int g;
+    public final boolean h;
+    public final short i;
+    public Bitmap j;
+    public long k;
+    public int n;
+    public final Paint e = new Paint();
+    public final int f = svb.A8;
+    public final ArrayList l = new ArrayList();
+    public final ArrayList m = new ArrayList();
 
-    public kva(Canvas canvas) {
-        this.e = new BitSet();
-        this.f = new Matrix();
-        this.g = new ArrayList();
-        this.h = new ArrayList();
-        this.d = canvas;
-    }
-
-    @Override // jva
-    public final void a(int i, ByteBuffer byteBuffer) {
-        ShortBuffer asShortBuffer = byteBuffer.asShortBuffer();
-        short[] sArr = (short[]) this.e;
-        lva lvaVar = (lva) this.h;
-        asShortBuffer.get(sArr, lvaVar.j * lvaVar.b, i / 2);
-        byteBuffer.position(byteBuffer.position() + i);
-    }
-
-    @Override // jva
-    public final void b(int i, ByteBuffer byteBuffer) {
-        ShortBuffer asShortBuffer = byteBuffer.asShortBuffer();
-        short[] sArr = (short[]) this.f;
-        int i2 = ((lva) this.h).b;
-        asShortBuffer.put(sArr, 0, i * i2);
-        byteBuffer.position(((i << 1) * i2) + byteBuffer.position());
-    }
-
-    @Override // jva
-    public final void c(int i, int i2) {
-        for (int i3 = 0; i3 < ((lva) this.h).b * i2; i3++) {
-            ((short[]) this.e)[i + i3] = 0;
+    /* JADX WARN: Multi-variable type inference failed */
+    public kva(int i) {
+        this.h = i;
+        short s = i == 0 ? (short) 100 : (short) 300;
+        this.i = s;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setStrokeWidth(ul.M(1.5f));
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        paint2.setStrokeWidth(ul.M(0.5f));
+        paint2.setStrokeCap(cap);
+        paint2.setStyle(style);
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.a = new v9c(s);
+            this.b = t4.a(a(true));
+        } else {
+            this.a = null;
+            this.b = null;
+        }
+        c();
+        for (int i2 = 0; i2 < 20; i2++) {
+            this.m.add(new jva(this));
         }
     }
 
-    @Override // jva
-    public final void d(int i, int i2) {
-        short[] sArr = (short[]) this.e;
-        lva lvaVar = (lva) this.h;
-        int i3 = lvaVar.h / i2;
-        int i4 = lvaVar.b;
-        int i5 = i2 * i4;
-        int i6 = i * i4;
-        for (int i7 = 0; i7 < i3; i7++) {
-            int i8 = 0;
-            for (int i9 = 0; i9 < i5; i9++) {
-                i8 += sArr[(i7 * i5) + i6 + i9];
-            }
-            ((short[]) this.d)[i7] = (short) (i8 / i5);
+    public static Bitmap a(boolean z) {
+        Paint paint = new Paint(1);
+        paint.setStrokeWidth(ul.M(0.5f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-1);
+        Bitmap createBitmap = Bitmap.createBitmap(z ? ul.M(20.0f) : ul.M(10.0f), ul.M(10.0f), Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        float O = ul.O(2.0f) * 2.0f;
+        float f = (-ul.O(0.57f)) * 2.0f;
+        float O2 = ul.O(1.55f) * 2.0f;
+        float f2 = 5.0f;
+        float M = ul.M(5.0f);
+        float M2 = ul.M(5.0f);
+        float f3 = -1.5707964f;
+        int i = 0;
+        while (i < 6) {
+            double d = f3;
+            float f4 = f2;
+            float f5 = f3;
+            float cos = ((float) Math.cos(d)) * O;
+            Bitmap bitmap = createBitmap;
+            float sin = ((float) Math.sin(d)) * O;
+            float f6 = cos * 0.66f;
+            float f7 = 0.66f * sin;
+            canvas.drawLine(M, M2, cos + M, sin + M2, paint);
+            float f8 = M;
+            float f9 = M2;
+            double d2 = (float) (d - 1.5707963267948966d);
+            double d3 = f;
+            double d4 = O2;
+            float f10 = f8 + f6;
+            float f11 = f9 + f7;
+            canvas.drawLine(f10, f11, f8 + ((float) ((Math.cos(d2) * d3) - (Math.sin(d2) * d4))), ((float) er8.d(d2, d4, Math.sin(d2) * d3)) + f9, paint);
+            canvas.drawLine(f10, f11, f8 + ((float) (((-Math.cos(d2)) * d3) - (Math.sin(d2) * d4))), ((float) er8.d(d2, d4, (-Math.sin(d2)) * d3)) + f9, paint);
+            f3 = f5 + 1.0471976f;
+            i++;
+            M2 = f9;
+            f2 = f4;
+            createBitmap = bitmap;
+            M = f8;
         }
-    }
-
-    @Override // jva
-    public final int e(int i, int i2, int i3) {
-        return s((short[]) this.e, i, i2, i3);
-    }
-
-    @Override // jva
-    public final void f() {
-        this.c = this.a;
-    }
-
-    @Override // jva
-    public final void flush() {
-        this.c = 0;
-        this.a = 0;
-        this.b = 0;
-    }
-
-    @Override // jva
-    public final Object g() {
-        return (short[]) this.e;
-    }
-
-    @Override // jva
-    public final Object h() {
-        return (short[]) this.f;
-    }
-
-    @Override // jva
-    public final void i(int i) {
-        this.f = r((short[]) this.f, ((lva) this.h).k, i);
-    }
-
-    @Override // jva
-    public final boolean j() {
-        int i = this.a;
-        return i != 0 && ((lva) this.h).p != 0 && this.b <= i * 3 && (i << 1) > this.c * 3;
-    }
-
-    @Override // jva
-    public final void k(long j, int i, long j2) {
-        int i2 = 0;
-        while (true) {
-            lva lvaVar = (lva) this.h;
-            int i3 = lvaVar.b;
-            if (i2 >= i3) {
-                return;
-            }
-            short[] sArr = (short[]) this.f;
-            int i4 = (lvaVar.k * i3) + i2;
-            short[] sArr2 = (short[]) this.g;
-            int i5 = (i * i3) + i2;
-            short s = sArr2[i5];
-            short s2 = sArr2[i5 + i3];
-            long j3 = lvaVar.n * j;
-            long j4 = (r1 + 1) * j2;
-            long j5 = j4 - j3;
-            long j6 = j4 - (lvaVar.m * j2);
-            sArr[i4] = (short) ((((j6 - j5) * s2) + (s * j5)) / j6);
-            i2++;
-        }
-    }
-
-    @Override // jva
-    public final Object l() {
-        return (short[]) this.g;
-    }
-
-    @Override // jva
-    public final void m(int i, int i2, int i3, int i4, int i5) {
-        short[] sArr = (short[]) this.f;
-        short[] sArr2 = (short[]) this.e;
-        for (int i6 = 0; i6 < i2; i6++) {
-            int i7 = (i3 * i2) + i6;
-            int i8 = (i5 * i2) + i6;
-            int i9 = (i4 * i2) + i6;
-            for (int i10 = 0; i10 < i; i10++) {
-                sArr[i7] = (short) (((sArr2[i8] * i10) + ((i - i10) * sArr2[i9])) / i);
-                i7 += i2;
-                i9 += i2;
-                i8 += i2;
-            }
-        }
-    }
-
-    @Override // jva
-    public final void n(int i) {
-        this.g = r((short[]) this.g, ((lva) this.h).l, i);
-    }
-
-    @Override // jva
-    public final int o() {
-        return 2;
-    }
-
-    @Override // jva
-    public final void p(int i) {
-        this.e = r((short[]) this.e, ((lva) this.h).j, i);
-    }
-
-    @Override // jva
-    public final int q(int i, int i2) {
-        return s((short[]) this.d, 0, i, i2);
-    }
-
-    public final short[] r(short[] sArr, int i, int i2) {
-        int length = sArr.length;
-        int i3 = ((lva) this.h).b;
-        int i4 = length / i3;
-        return i + i2 <= i4 ? sArr : Arrays.copyOf(sArr, (((i4 * 3) / 2) + i2) * i3);
-    }
-
-    public final int s(short[] sArr, int i, int i2, int i3) {
-        int i4 = i * ((lva) this.h).b;
-        int i5 = rt7.d4;
-        int i6 = 1;
-        int i7 = 0;
-        int i8 = 0;
-        while (i2 <= i3) {
-            int i9 = 0;
-            for (int i10 = 0; i10 < i2; i10++) {
-                i9 += Math.abs(sArr[i4 + i10] - sArr[(i4 + i2) + i10]);
-            }
-            if (i9 * i7 < i6 * i2) {
-                i7 = i2;
-                i6 = i9;
-            }
-            if (i9 * i5 > i8 * i2) {
-                i5 = i2;
-                i8 = i9;
-            }
-            i2++;
-        }
-        this.a = i6 / i7;
-        this.b = i8 / i5;
-        return i7;
-    }
-
-    public final void t() {
-        ((Canvas) this.d).restore();
-        Matrix matrix = (Matrix) this.f;
-        ArrayList arrayList = (ArrayList) this.g;
-        matrix.set((Matrix) tg4.m(1, arrayList));
-        if (((BitSet) this.e).get(arrayList.size())) {
-            this.c--;
-        }
-        this.a--;
-    }
-
-    public final void u(boolean z) {
-        BitSet bitSet = (BitSet) this.e;
-        ArrayList arrayList = (ArrayList) this.g;
-        bitSet.set(arrayList.size(), z);
+        Bitmap bitmap2 = createBitmap;
+        float f12 = f2;
         if (z) {
-            this.c++;
+            Paint paint2 = new Paint(1);
+            paint2.setStrokeWidth(ul.M(1.5f));
+            paint2.setStrokeCap(Paint.Cap.ROUND);
+            paint2.setStyle(Paint.Style.STROKE);
+            paint2.setColor(-1);
+            canvas.drawPoint(ul.M(15.0f), ul.M(f12), paint2);
         }
-        arrayList.add(new Matrix((Matrix) this.f));
-        this.a++;
+        return bitmap2;
     }
 
-    public kva(lva lvaVar) {
-        this.h = lvaVar;
-        int i = lvaVar.h;
-        this.d = new short[i];
-        int i2 = i * lvaVar.b;
-        this.e = new short[i2];
-        this.f = new short[i2];
-        this.g = new short[i2];
+    public final void b(Canvas canvas, View view) {
+        short s;
+        jva jvaVar;
+        float f;
+        float f2;
+        if (view == null || canvas == null || !wc6.e(32)) {
+            return;
+        }
+        c();
+        short s2 = this.i;
+        v9c v9cVar = this.a;
+        int i = 0;
+        ArrayList arrayList = this.l;
+        if (v9cVar != null) {
+            int min = Math.min((int) s2, arrayList.size());
+            int M = ul.M(10.0f);
+            for (int i2 = 0; i2 < min; i2++) {
+                jva jvaVar2 = (jva) arrayList.get(i2);
+                float f3 = jvaVar2.a;
+                float f4 = jvaVar2.b;
+                if (jvaVar2.j == 0) {
+                    f = M / 2.0f;
+                    f2 = M;
+                } else {
+                    f = (M / 2.0f) * jvaVar2.i;
+                    f2 = 0.0f;
+                }
+                v9cVar.s(i2, qo2.o(this.n, (int) (jvaVar2.f * 255.0f)));
+                v9c.d((float[]) v9cVar.c, i2, f3 - f, f4 - f, f3 + f, f4 + f);
+                float f5 = M;
+                v9c.d((float[]) v9cVar.d, i2, f2, 0.0f, f2 + f5, f5);
+            }
+            t4.c(canvas, v9cVar, min, this.b);
+        } else {
+            int size = arrayList.size();
+            for (int i3 = 0; i3 < size; i3++) {
+                jva jvaVar3 = (jva) arrayList.get(i3);
+                int i4 = jvaVar3.j;
+                kva kvaVar = jvaVar3.k;
+                if (i4 != 0) {
+                    Bitmap bitmap = kvaVar.j;
+                    Paint paint = kvaVar.e;
+                    if (bitmap == null) {
+                        kvaVar.j = a(false);
+                    }
+                    paint.setAlpha((int) (jvaVar3.f * 255.0f));
+                    canvas.save();
+                    float f6 = jvaVar3.i;
+                    canvas.scale(f6, f6, jvaVar3.a, jvaVar3.b);
+                    canvas.drawBitmap(kvaVar.j, jvaVar3.a, jvaVar3.b, paint);
+                    canvas.restore();
+                } else {
+                    kvaVar.c.setAlpha((int) (jvaVar3.f * 255.0f));
+                    canvas.drawPoint(jvaVar3.a, jvaVar3.b, kvaVar.c);
+                }
+            }
+        }
+        boolean z = this.h;
+        int i5 = !z ? 1 : 10;
+        int size2 = arrayList.size();
+        int i6 = 40;
+        ArrayList arrayList2 = this.m;
+        if (size2 < s2) {
+            int i7 = 0;
+            while (i7 < i5) {
+                if (arrayList.size() < s2) {
+                    SecureRandom secureRandom = Utilities.b;
+                    if (secureRandom.nextFloat() > 0.7f) {
+                        int i8 = ul.m;
+                        float nextFloat = secureRandom.nextFloat() * view.getMeasuredWidth();
+                        float nextFloat2 = !z ? (secureRandom.nextFloat() * ez6.x(20.0f, view.getMeasuredHeight(), i8)) + i8 : secureRandom.nextFloat() * view.getMeasuredHeight();
+                        double nextInt = (secureRandom.nextInt(40) + 70) * 0.017453292519943295d;
+                        s = s2;
+                        float cos = (float) Math.cos(nextInt);
+                        float sin = (float) Math.sin(nextInt);
+                        if (arrayList2.isEmpty()) {
+                            jvaVar = new jva(this);
+                        } else {
+                            jvaVar = (jva) arrayList2.get(0);
+                            arrayList2.remove(0);
+                        }
+                        jvaVar.a = nextFloat;
+                        jvaVar.b = nextFloat2;
+                        jvaVar.c = cos;
+                        jvaVar.d = sin;
+                        jvaVar.f = 0.0f;
+                        jvaVar.h = 0.0f;
+                        jvaVar.i = secureRandom.nextFloat() * 1.2f;
+                        jvaVar.j = secureRandom.nextInt(2);
+                        if (z) {
+                            jvaVar.g = secureRandom.nextInt(2000) + 3000;
+                        } else {
+                            jvaVar.g = secureRandom.nextInt(100) + 2000;
+                        }
+                        jvaVar.e = (secureRandom.nextFloat() * 4.0f) + 20.0f;
+                        arrayList.add(jvaVar);
+                        i7++;
+                        s2 = s;
+                    }
+                }
+                s = s2;
+                i7++;
+                s2 = s;
+            }
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        long min2 = Math.min(17L, currentTimeMillis - this.k);
+        int size3 = arrayList.size();
+        while (i < size3) {
+            jva jvaVar4 = (jva) arrayList.get(i);
+            float f7 = jvaVar4.h;
+            float f8 = jvaVar4.g;
+            if (f7 >= f8) {
+                if (arrayList2.size() < i6) {
+                    arrayList2.add(jvaVar4);
+                }
+                arrayList.remove(i);
+                i--;
+                size3--;
+            } else {
+                if (z) {
+                    if (f7 < 200.0f) {
+                        jvaVar4.f = ul.G.getInterpolation(f7 / 200.0f);
+                    } else {
+                        float f9 = f8 - f7;
+                        if (f9 < 2000.0f) {
+                            jvaVar4.f = ul.F.getInterpolation(f9 / 2000.0f);
+                        }
+                    }
+                } else if (f7 < 200.0f) {
+                    jvaVar4.f = ul.G.getInterpolation(f7 / 200.0f);
+                } else {
+                    jvaVar4.f = 1.0f - ul.F.getInterpolation((f7 - 200.0f) / (f8 - 200.0f));
+                }
+                float f10 = jvaVar4.a;
+                float f11 = jvaVar4.c;
+                float f12 = jvaVar4.e;
+                float f13 = min2;
+                jvaVar4.a = ez6.d(f11 * f12, f13, 500.0f, f10);
+                jvaVar4.b = (((jvaVar4.d * f12) * f13) / 500.0f) + jvaVar4.b;
+                jvaVar4.h += f13;
+            }
+            i++;
+            i6 = 40;
+        }
+        this.k = currentTimeMillis;
+        view.invalidate();
+    }
+
+    public final void c() {
+        int i = this.g;
+        if (i == 0) {
+            i = svb.x0(null, this.f, false) & (-1644826);
+        }
+        if (this.n != i) {
+            this.n = i;
+            this.c.setColor(i);
+            this.d.setColor(i);
+        }
     }
 }

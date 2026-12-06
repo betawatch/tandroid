@@ -1,565 +1,321 @@
 // default package
 
 import android.content.Context;
-import android.os.Build;
+import android.content.Intent;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.SystemClock;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
+import android.view.View;
+import java.lang.annotation.Annotation;
 import java.util.ArrayList;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.RejectedExecutionException;
-import java.util.concurrent.atomic.AtomicLong;
-import org.telegram.messenger.MediaController;
-import org.telegram.utils.recorder.audio.b;
-import org.telegram.utils.recorder.audio.d;
+import java.util.Iterator;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class f40 {
-    public static final gl2 H = new gl2((byte) 14);
-    public static final AtomicLong I = new AtomicLong(1);
-    public t84 A;
-    public byte[] B;
-    public k30 C;
-    public final w30 D;
-    public final w30 E;
-    public final z30 F;
-    public final Context a;
-    public final File b;
-    public final short c;
-    public final c40 d;
-    public final boolean e;
-    public final y17 f;
-    public final aj2 g;
-    public final o30 h;
-    public d n;
-    public long o;
-    public long p;
-    public long q;
-    public long r;
-    public long s;
-    public boolean u;
-    public boolean v;
-    public boolean w;
-    public boolean x;
-    public boolean y;
-    public volatile d40 z;
-    public final Handler i = new Handler(Looper.getMainLooper());
-    public final ExecutorService j = Executors.newSingleThreadExecutor(new v30((byte) 0));
-    public final ExecutorService k = Executors.newSingleThreadExecutor(new v30((byte) 1));
-    public final Object l = new Object();
-    public final ArrayList m = new ArrayList();
-    public int G = 1;
-    public long t = 1;
+    public boolean a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
 
-    /* JADX WARN: Type inference failed for: r6v3, types: [w30] */
-    /* JADX WARN: Type inference failed for: r6v4, types: [w30] */
-    public f40(a40 a40Var) {
-        final byte b = 0;
-        final byte b2 = 1;
-        this.F = new z30(this, b);
-        q();
-        Context context = (Context) a40Var.b;
-        Context applicationContext = context.getApplicationContext();
-        context = applicationContext != null ? applicationContext : context;
-        this.a = context;
-        File file = (File) a40Var.c;
-        this.b = file == null ? context.getCacheDir() : file;
-        this.c = (short) 700;
-        c40 c40Var = (c40) a40Var.d;
-        this.d = c40Var;
-        this.e = a40Var.a;
-        this.f = (y17) a40Var.e;
-        this.g = (aj2) a40Var.f;
-        o30 o30Var = new o30((b40) a40Var.g);
-        this.h = o30Var;
-        this.D = new Runnable(this) { // from class: w30
-            public final /* synthetic */ f40 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                t84 t84Var;
-                byte b3 = b;
-                f40 f40Var = this.b;
-                switch (b3) {
-                    case 0:
-                        if (f40Var.G == 3 && !f40Var.w) {
-                            f40Var.w = true;
-                            f40Var.h.b("maximum duration reached: durationMs=" + f40Var.j());
-                            f40Var.f.getClass();
-                            f40Var.n();
-                            break;
-                        }
-                        break;
-                    default:
-                        if (f40Var.G == 5 && (t84Var = f40Var.A) != null && f40Var.u) {
-                            long k = t84Var.k();
-                            long j = f40Var.r;
-                            if (k < j || k >= f40Var.s) {
-                                f40Var.A.k1(j);
-                            }
-                            y17 y17Var = f40Var.f;
-                            f40Var.j();
-                            y17Var.getClass();
-                            f40Var.i.postDelayed(f40Var.E, 32L);
-                            break;
-                        }
-                        break;
-                }
-            }
-        };
-        this.E = new Runnable(this) { // from class: w30
-            public final /* synthetic */ f40 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                t84 t84Var;
-                byte b3 = b2;
-                f40 f40Var = this.b;
-                switch (b3) {
-                    case 0:
-                        if (f40Var.G == 3 && !f40Var.w) {
-                            f40Var.w = true;
-                            f40Var.h.b("maximum duration reached: durationMs=" + f40Var.j());
-                            f40Var.f.getClass();
-                            f40Var.n();
-                            break;
-                        }
-                        break;
-                    default:
-                        if (f40Var.G == 5 && (t84Var = f40Var.A) != null && f40Var.u) {
-                            long k = t84Var.k();
-                            long j = f40Var.r;
-                            if (k < j || k >= f40Var.s) {
-                                f40Var.A.k1(j);
-                            }
-                            y17 y17Var = f40Var.f;
-                            f40Var.j();
-                            y17Var.getClass();
-                            f40Var.i.postDelayed(f40Var.E, 32L);
-                            break;
-                        }
-                        break;
-                }
-            }
-        };
-        o30Var.b("session created: device=" + Build.MANUFACTURER + " " + Build.MODEL + ", sdk=" + Build.VERSION.SDK_INT + ", sampleRate=48000, noiseSuppression=" + c40Var + ", minimumDurationMs=700, maximumDurationMs=0");
+    public f40(Context context, byte b) {
+        switch (b) {
+            case 2:
+                this.b = context;
+                this.c = w00.f;
+                break;
+            default:
+                this.d = h40.a;
+                this.a = true;
+                this.g = k40.H;
+                this.b = context;
+                break;
+        }
     }
 
-    public static void q() {
-        if (Looper.myLooper() == Looper.getMainLooper()) {
+    public static void n(c64 c64Var) {
+        f40 f40Var = new f40();
+        f40Var.b = new px2(f40Var, (byte) 0);
+        f40Var.d = c64Var;
+        int i = uic.t0;
+        f40Var.g = new ge2(f40Var, (byte) 17);
+        f40Var.f = nx2.r(i);
+        f40Var.e = yt7.f(i);
+        f40Var.c = new Handler(Looper.myLooper());
+        if (f40Var.o(false)) {
             return;
         }
-        xob.c("AudioRecordingSession must be used on the main thread");
+        ((yt7) f40Var.e).a((px2) f40Var.b, yt7.N);
+        ((Handler) f40Var.c).postDelayed((ge2) f40Var.g, 1000L);
     }
 
-    public static long r(long j) {
-        return (j * 1000) / 48000;
-    }
-
-    public final void a(d40 d40Var, long j) {
-        if (j <= 0) {
-            return;
-        }
-        synchronized (this.l) {
-            if (d40Var.d && !d40Var.e) {
-                long j2 = d40Var.c;
-                if (j > j2) {
-                    d40Var.c = j;
-                    this.k.execute(new t30(this, d40Var, j2, j - j2, (byte) 1));
-                }
+    public final f40 a(tfa tfaVar) {
+        f40 f40Var;
+        f40[] f40VarArr = (f40[]) this.e;
+        tfaVar.getClass();
+        b16 b16Var = (b16) this.c;
+        xbd b = zbf.b(b16Var, tfaVar);
+        char c = b.a;
+        r41 r41Var = (r41) this.b;
+        r41Var.m(c);
+        r41Var.b = true;
+        String str = (String) this.f;
+        if (str != null) {
+            String str2 = (String) this.g;
+            if (str2 == null) {
+                str2 = tfaVar.a();
             }
+            r41Var.k();
+            r41Var.n(str);
+            r41Var.m(':');
+            k(str2);
+            this.f = null;
+            this.g = null;
         }
+        return ((xbd) this.d) == b ? this : (f40VarArr == null || (f40Var = f40VarArr[b.ordinal()]) == null) ? new f40(r41Var, b16Var, b, f40VarArr) : f40Var;
     }
 
-    public final void b() {
-        q();
-        int i = this.G;
-        if (i == 10 || i == 8) {
-            return;
+    public final nc3 b() {
+        Context context = (Context) this.b;
+        u4f.p(!this.a);
+        this.a = true;
+        if (((f27) this.d) == null) {
+            this.d = new f27(new s30[0]);
         }
-        this.h.b("cancel requested: state=".concat(a10.C(this.G)));
-        w30 w30Var = this.D;
-        Handler handler = this.i;
-        handler.removeCallbacks(w30Var);
-        handler.removeCallbacks(this.E);
-        p();
-        k(2);
-        s(10);
-        d dVar = this.n;
-        if (dVar != null) {
-            dVar.e();
+        p50 p50Var = (p50) this.f;
+        jc3 jc3Var = (jc3) this.g;
+        if (p50Var == null) {
+            if (jc3Var == null) {
+                this.g = new jc3(context);
+            }
+            if (((ol7) this.e) == null) {
+                this.e = ol7.b;
+            }
+            z6d z6dVar = new z6d(context);
+            w00 w00Var = context != null ? null : (w00) this.c;
+            Context context2 = (Context) z6dVar.b;
+            if (context2 == null) {
+                z6dVar.e = w00Var;
+            }
+            jc3 jc3Var2 = (jc3) this.g;
+            z6dVar.c = jc3Var2;
+            z6dVar.d = (ol7) this.e;
+            if (jc3Var2 == null) {
+                z6dVar.c = new jc3(context2);
+            }
+            this.f = new p50(z6dVar);
         } else {
-            c();
-            t();
+            u4f.p(jc3Var == null);
+            u4f.p(((ol7) this.e) == null);
         }
+        return new nc3(this);
     }
 
-    public final void c() {
-        if (this.x) {
+    public final void c(tfa tfaVar, int i) {
+        r41 r41Var = (r41) this.b;
+        tfaVar.getClass();
+        int ordinal = ((xbd) this.d).ordinal();
+        boolean z = true;
+        if (ordinal == 1) {
+            if (!r41Var.b) {
+                r41Var.m(',');
+            }
+            r41Var.k();
             return;
         }
-        this.x = true;
-        k30 k30Var = this.C;
-        x30 x30Var = new x30(this, k30Var == null ? null : (File) k30Var.b, (byte) 0);
-        try {
-            this.j.execute(x30Var);
-        } catch (RejectedExecutionException unused) {
-            x30Var.run();
-        }
-    }
-
-    public final d40 d() {
-        File f = f();
-        long j = this.t;
-        this.t = 1 + j;
-        d40 d40Var = new d40(j, f);
-        synchronized (this.l) {
-            this.z = d40Var;
-            this.k.execute(new lw6((Object) this, (Object) d40Var, (Object) f, (byte) 12));
-        }
-        o30 o30Var = this.h;
-        StringBuilder o = xq8.o(j, "output generation started: id=", ", file=");
-        o.append(f.getName());
-        o30Var.b(o.toString());
-        return d40Var;
-    }
-
-    public final e40 e() {
-        return new e40(this.G);
-    }
-
-    public final File f() {
-        File file = new File(this.b, "audio_recording_voice_" + System.currentTimeMillis() + "_" + I.getAndIncrement() + ".ogg");
-        synchronized (this.m) {
-            this.m.add(file);
-        }
-        return file;
-    }
-
-    public final void g(Exception exc) {
-        int i = this.G;
-        if (i == 9 || i == 10 || i == 8) {
+        if (ordinal == 2) {
+            if (r41Var.b) {
+                this.a = true;
+                r41Var.k();
+                return;
+            }
+            if (i % 2 == 0) {
+                r41Var.m(',');
+                r41Var.k();
+            } else {
+                r41Var.m(':');
+                r41Var.o();
+                z = false;
+            }
+            this.a = z;
             return;
         }
-        this.h.a("fatal error in state=".concat(a10.C(this.G)), exc);
-        Handler handler = this.i;
-        handler.removeCallbacks(this.D);
-        handler.removeCallbacks(this.E);
-        p();
-        k(3);
-        s(9);
-        d40 d40Var = this.z;
-        if (d40Var != null) {
-            this.k.execute(new t30(this, d40Var, exc));
+        if (ordinal != 3) {
+            if (!r41Var.b) {
+                r41Var.m(',');
+            }
+            r41Var.k();
+            rnd.a((b16) this.c, tfaVar);
+            k(tfaVar.g(i));
+            r41Var.m(':');
+            r41Var.o();
+            return;
         }
-        MediaController mediaController = ((cs6) this.f.b).a;
-        ConcurrentHashMap concurrentHashMap = MediaController.W1;
-        ef4.e("AudioRecorderV2 failed", exc);
-        rt7.f(mediaController.i1).k(rt7.o2, Integer.valueOf(mediaController.h1));
-        mediaController.u(false);
-        d dVar = this.n;
-        if (dVar != null) {
-            dVar.e();
+        if (i == 0) {
+            this.a = true;
+        }
+        if (i == 1) {
+            r41Var.m(',');
+            r41Var.o();
+            this.a = false;
+        }
+    }
+
+    public final void d(int i) {
+        if (this.a) {
+            k(String.valueOf(i));
         } else {
-            c();
-            t();
+            ((dl1) ((r41) this.b).c).c(String.valueOf(i));
         }
-        l("error");
     }
 
-    public final void h() {
-        q();
-        int i = this.G;
-        if (i == 3 || i == 5) {
-            this.h.b("finish requested: state=" + a10.C(this.G) + ", durationMs=" + j() + ", trim=" + this.r + ".." + this.s);
-            if (this.G == 3) {
-                this.v = true;
-                this.i.removeCallbacks(this.D);
-                s(7);
-                this.n.e();
-                return;
-            }
-            p();
-            s(7);
-            final d40 d40Var = this.z;
-            if (d40Var == null) {
-                g(new IllegalStateException("Output generation is missing"));
-                return;
-            }
-            long r = r(this.p);
-            final long j = this.r;
-            if (j == 0 && this.s == r) {
-                i();
-                return;
-            }
-            final long j2 = this.s;
-            k(1);
-            final d40 d = d();
-            this.j.execute(new Runnable() { // from class: org.telegram.utils.recorder.audio.e
-                /* JADX WARN: Multi-variable type inference failed */
-                @Override // java.lang.Runnable
-                public final void run() {
-                    String str;
-                    d40 d40Var2 = d40Var;
-                    d40 d40Var3 = d;
-                    long j3 = j;
-                    long j4 = j2;
-                    f40 f40Var = f40.this;
-                    Handler handler = f40Var.i;
-                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                    try {
-                        String absolutePath = d40Var2.b.getAbsolutePath();
-                        File file = d40Var3.b;
-                        str = file.getAbsolutePath();
-                        try {
-                            if (!AudioRecorderNative.b(absolutePath, str, j3, j4)) {
-                                throw new IllegalStateException("Unable to trim final Opus output");
-                            }
-                            f40Var.h.b("final trim completed: source=" + d40Var2.b.getName() + ", output=" + file.getName() + ", trim=" + j3 + ".." + j4 + ", bytes=" + file.length() + ", elapsedMs=" + (SystemClock.elapsedRealtime() - elapsedRealtime));
-                            f40Var.a(d40Var3, file.length());
-                            handler.post(new u30(f40Var, j4, j3, (byte) 0));
-                        } catch (Throwable th) {
-                            th = th;
-                            handler.post(new lg2(str, th, (byte) 29));
+    public final void e(long j) {
+        if (this.a) {
+            k(String.valueOf(j));
+        } else {
+            ((dl1) ((r41) this.b).c).c(String.valueOf(j));
+        }
+    }
+
+    public final void f(tfa tfaVar, int i, long j) {
+        tfaVar.getClass();
+        c(tfaVar, i);
+        e(j);
+    }
+
+    public final void g() {
+        ((dl1) ((r41) this.b).c).c("null");
+    }
+
+    public final void h(tfa tfaVar, int i, s16 s16Var, Object obj) {
+        tfaVar.getClass();
+        s16Var.getClass();
+        tfaVar.getClass();
+        s16Var.getClass();
+        c(tfaVar, i);
+        if (s16Var.d().c()) {
+            j(s16Var, obj);
+        } else if (obj == null) {
+            g();
+        } else {
+            j(s16Var, obj);
+        }
+    }
+
+    public final void i(tfa tfaVar, int i, s16 s16Var, Object obj) {
+        tfaVar.getClass();
+        s16Var.getClass();
+        c(tfaVar, i);
+        j(s16Var, obj);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0065  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void j(s16 s16Var, Object obj) {
+        String str;
+        s16Var.getClass();
+        uo3 uo3Var = ((b16) this.c).a;
+        int ordinal = ((dk2) uo3Var.d).ordinal();
+        if (ordinal != 0) {
+            if (ordinal == 1) {
+                g7f e = s16Var.d().e();
+                if (dw5.a(e, llb.b) || dw5.a(e, llb.e)) {
+                    tfa d = s16Var.d();
+                    d.getClass();
+                    Iterator it = d.getAnnotations().iterator();
+                    while (true) {
+                        if (!it.hasNext()) {
+                            str = (String) uo3Var.b;
+                            break;
                         }
-                    } catch (Throwable th2) {
-                        th = th2;
-                        str = f40Var;
+                        Annotation annotation = (Annotation) it.next();
+                        if (annotation instanceof c16) {
+                            str = ((c16) annotation).discriminator();
+                            break;
+                        }
                     }
+                    if (str != null) {
+                        String a = s16Var.d().a();
+                        this.f = str;
+                        this.g = a;
+                    }
+                    s16Var.b(this, obj);
                 }
-            });
-        }
-    }
-
-    public final void i() {
-        if (this.G != 7) {
-            return;
-        }
-        d40 d40Var = this.z;
-        if (d40Var == null) {
-            g(new IllegalStateException("Output generation is missing"));
-            return;
-        }
-        long j = j();
-        if (j >= this.c) {
-            this.j.execute(new b(this, d40Var, j));
-            return;
-        }
-        this.h.b("recording rejected as too short: durationMs=" + j);
-        MediaController mediaController = ((cs6) this.f.b).a;
-        rt7.f(mediaController.i1).k(rt7.u2, Integer.valueOf(mediaController.h1), Boolean.FALSE, Integer.valueOf((int) j));
-        mediaController.u(false);
-        k(2);
-        s(10);
-        c();
-        t();
-        l("too_short");
-    }
-
-    public final long j() {
-        q();
-        return r(this.p + this.q);
-    }
-
-    public final void k(int i) {
-        synchronized (this.l) {
-            d40 d40Var = this.z;
-            if (d40Var == null || !d40Var.d || d40Var.e) {
-                return;
+            } else if (ordinal != 2) {
+                throw new ur2();
             }
-            d40Var.d = false;
-            this.k.execute(new t30(this, d40Var, i));
-            o30 o30Var = this.h;
-            StringBuilder sb = new StringBuilder("output generation invalidated: id=");
-            sb.append(d40Var.a);
-            sb.append(", reason=");
-            sb.append(i != 1 ? i != 2 ? i != 3 ? "null" : "ERROR" : "CANCELLED" : "REBUILT");
-            o30Var.b(sb.toString());
         }
+        str = null;
+        if (str != null) {
+        }
+        s16Var.b(this, obj);
     }
 
-    public final void l(String str) {
-        if (this.y) {
-            return;
-        }
-        this.y = true;
-        StringBuilder p = xq8.p("session summary: terminal=", str, ", durationMs=");
-        p.append(r(this.p + this.q));
-        p.append(", generations=");
-        p.append(this.t - 1);
-        this.h.b(p.toString());
+    public final void k(String str) {
+        str.getClass();
+        ((r41) this.b).n(str);
+    }
+
+    public final void l(tfa tfaVar) {
+        tfaVar.getClass();
+        xbd xbdVar = (xbd) this.d;
+        r41 r41Var = (r41) this.b;
+        r41Var.b = false;
+        r41Var.m(xbdVar.b);
     }
 
     public final void m() {
-        e40 e = e();
-        y17 y17Var = this.f;
-        MediaController mediaController = ((cs6) y17Var.b).a;
-        int i = e.a;
-        s30 s30Var = (s30) y17Var.c;
-        f40 f40Var = s30Var.b;
-        int i2 = s30Var.f;
-        s30Var.f = i;
-        if (i == 3) {
-            if (!s30Var.g) {
-                if (i2 == 2) {
-                    System.currentTimeMillis();
-                    ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                    if (!mediaController.J1) {
-                        rt7.f(mediaController.i1).k(rt7.n2, Integer.valueOf(mediaController.h1), Boolean.TRUE);
-                    }
-                } else if (i2 == 6) {
-                    mediaController.b0(true);
-                    rt7.f(mediaController.i1).k(rt7.r2, new Object[0]);
-                }
-            }
-            if (s30Var.g && (i == 3 || i == 5)) {
-                s30Var.g = false;
-                f40Var.h();
-            }
-            if (!s30Var.i || s30Var.g) {
-                return;
-            }
-            s30Var.i = false;
-            f40Var.n();
+        ArrayList arrayList = (ArrayList) this.g;
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((View) arrayList.get(i)).invalidate();
         }
     }
 
-    public final boolean n() {
-        q();
-        if (this.G != 3 || this.n == null) {
+    public final boolean o(boolean z) {
+        if (this.a) {
             return false;
         }
-        this.h.b("pause requested: durationMs=" + j());
-        this.i.removeCallbacks(this.D);
-        s(4);
-        this.n.e();
+        if (!((nx2) this.f).h && !z) {
+            return false;
+        }
+        yt7 yt7Var = (yt7) this.e;
+        if (yt7Var != null) {
+            yt7Var.n((px2) this.b, yt7.N);
+        }
+        Handler handler = (Handler) this.c;
+        if (handler != null) {
+            handler.removeCallbacks((ge2) this.g);
+        }
+        this.a = true;
+        c64 c64Var = (c64) this.d;
+        LaunchActivity launchActivity = (LaunchActivity) c64Var.b;
+        Intent intent = (Intent) c64Var.c;
+        String str = LaunchActivity.C1;
+        launchActivity.V(intent, true, false, false, null, true, false);
         return true;
     }
 
-    public final void o() {
-        q();
-        int i = this.G;
-        if (i == 10) {
-            return;
-        }
-        if (i != 8) {
-            b();
-            return;
-        }
-        p();
-        c();
-        s(10);
-        l("released");
+    public final boolean p(tfa tfaVar) {
+        return false;
     }
 
-    public final void p() {
-        this.i.removeCallbacks(this.E);
-        this.u = false;
-        t84 t84Var = this.A;
-        if (t84Var != null) {
-            t84Var.p0(this.F);
-            this.A.g1();
-            this.A = null;
-        }
-    }
-
-    public final void s(int i) {
-        int i2 = this.G;
-        if (i2 == i) {
-            return;
-        }
-        this.G = i;
-        this.h.b("state: " + a10.C(i2) + " -> " + a10.C(i) + ", durationMs=" + r(this.p + this.q));
-        m();
-    }
-
-    public final void t() {
-        this.j.shutdown();
-        this.k.shutdown();
-    }
-
-    public final void u(long j, long j2, File file) {
-        long j3 = this.o + 1;
-        this.o = j3;
-        d40 d40Var = this.z;
-        if (d40Var == null) {
-            g(new IllegalStateException("Output generation is missing"));
-            return;
-        }
-        File file2 = d40Var.b;
-        c40 c40Var = this.d;
-        o30 o30Var = this.h;
-        k30 k30Var = new k30();
-        k30Var.c = this;
-        k30Var.a = j3;
-        k30Var.b = d40Var;
-        final d dVar = new d(file2, file, j, j2, c40Var, o30Var, k30Var);
-        this.n = dVar;
-        this.q = 0L;
-        dVar.k.post(new Runnable() { // from class: org.telegram.utils.recorder.audio.a
-            @Override // java.lang.Runnable
-            public final void run() {
-                String str;
-                d dVar2 = d.this;
-                File file3 = dVar2.b;
-                o30 o30Var2 = dVar2.f;
-                try {
-                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                    AudioRecorderNative a = AudioRecorderNative.a(dVar2.c, dVar2.d, dVar2.a, dVar2.b);
-                    dVar2.t = a;
-                    if (a == null) {
-                        throw new IllegalStateException("Unable to initialize native Opus recorder");
-                    }
-                    if (dVar2.e == c40.b) {
-                        AudioNoiseSuppressor a2 = AudioNoiseSuppressor.a();
-                        dVar2.u = a2;
-                        if (a2 == null) {
-                            o30Var2.b("RNNoise unavailable; recording unprocessed PCM");
-                        } else {
-                            o30Var2.b("RNNoise started: sampleRate=48000, captureFrameSamples=960");
-                        }
-                    }
-                    long d = dVar2.t.d();
-                    StringBuilder sb = new StringBuilder("Opus encoder started: prefix=");
-                    if (file3 == null) {
-                        str = "none";
-                    } else {
-                        str = file3.getName() + " " + dVar2.c + ".." + dVar2.d;
-                    }
-                    sb.append(str);
-                    sb.append(", initialBytes=");
-                    sb.append(d);
-                    sb.append(", queuedChunks=");
-                    sb.append(dVar2.m.get());
-                    sb.append(", elapsedMs=");
-                    sb.append(SystemClock.elapsedRealtime() - elapsedRealtime);
-                    o30Var2.b(sb.toString());
-                    dVar2.x = SystemClock.elapsedRealtime();
-                    if (d > 0) {
-                        k30 k30Var2 = dVar2.g;
-                        ((f40) k30Var2.c).a((d40) k30Var2.b, d);
-                    }
-                } catch (Throwable th) {
-                    if (dVar2.v == null) {
-                        dVar2.f.a("encoding failed", th);
-                        dVar2.v = d.a(th);
-                        dVar2.n = true;
-                    }
-                }
+    public f40(r41 r41Var, b16 b16Var, xbd xbdVar, f40[] f40VarArr) {
+        this.b = r41Var;
+        this.c = b16Var;
+        this.d = xbdVar;
+        this.e = f40VarArr;
+        int ordinal = xbdVar.ordinal();
+        if (f40VarArr != null) {
+            f40 f40Var = f40VarArr[ordinal];
+            if (f40Var == null && f40Var == this) {
+                return;
             }
-        });
-        dVar.i.post(new v00(dVar, (byte) 0));
+            f40VarArr[ordinal] = this;
+        }
     }
 }

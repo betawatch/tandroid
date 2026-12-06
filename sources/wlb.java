@@ -1,246 +1,309 @@
 // default package
 
+import android.text.Html;
+import android.text.Spanned;
+import android.text.TextUtils;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class wlb implements ea4 {
-    public final bmb a;
-    public final mr4 b;
-    public final ArrayList c;
-    public j9c f;
-    public ga4 g;
-    public nt5 h;
-    public int i;
-    public byte j;
-    public long[] k;
-    public long l;
-    public byte[] e = wjc.b;
-    public final l48 d = new l48();
+public final class wlb implements jmb {
+    public static final Pattern d = Pattern.compile("\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*-->\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*");
+    public static final Pattern e = Pattern.compile("\\{\\\\.*?\\}");
+    public final StringBuilder a = new StringBuilder();
+    public final ArrayList b = new ArrayList();
+    public final r48 c = new r48();
 
-    public wlb(bmb bmbVar, mr4 mr4Var) {
-        mr4 mr4Var2;
-        this.a = bmbVar;
-        if (mr4Var != null) {
-            lr4 a = mr4Var.a();
-            a.s = uk7.n("application/x-media3-cues");
-            a.k = mr4Var.t;
-            a.T = bmbVar.p();
-            mr4Var2 = new mr4(a);
-        } else {
-            mr4Var2 = null;
-        }
-        this.b = mr4Var2;
-        this.c = new ArrayList();
-        this.j = (byte) 0;
-        this.k = wjc.c;
-        this.l = -9223372036854775807L;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x0078, code lost:
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x006e, code lost:
     
-        if (r19.i != r13) goto L32;
+        r1 = 2;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x007d, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x0089, code lost:
     
-        if (r1 == (-1)) goto L71;
+        if (r22.equals("{\\an9}") != false) goto L42;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x007f, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x0099, code lost:
     
-        r3 = r19.l;
+        r3 = 0;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x0083, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x0090, code lost:
     
-        if (r3 == (-9223372036854775807L)) goto L36;
+        if (r22.equals("{\\an8}") != false) goto L42;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x0085, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x0097, code lost:
     
-        r1 = new amb(r3, true);
+        if (r22.equals("{\\an7}") != false) goto L42;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:55:0x008d, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x00ab, code lost:
     
-        r17 = r1;
-        r1 = new java.util.concurrent.atomic.AtomicLong(-9223372036854775807L);
-        r19.a.m(r19.e, 0, r19.i, r17, new q3a(r19, r1, (byte) 8));
-        java.util.Collections.sort(r8);
-        r19.k = new long[r8.size()];
-        r3 = r21;
+        if (r22.equals("{\\an3}") != false) goto L54;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x00ba, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x00bb, code lost:
     
-        if (r3 >= r8.size()) goto L75;
+        r3 = 2;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:58:0x00bc, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x00b2, code lost:
     
-        r19.k[r3] = ((vlb) r8.get(r3)).a;
-        r3 = r3 + 1;
+        if (r22.equals("{\\an2}") != false) goto L54;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:61:0x00d1, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:47:0x00b9, code lost:
     
-        if (r1.get() == (-9223372036854775807L)) goto L46;
+        if (r22.equals("{\\an1}") != false) goto L54;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:62:0x00d3, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x0053, code lost:
     
-        r3 = r19.f;
-        r3.getClass();
-        r3.d(r1.get());
-        r3 = r19.h;
+        if (r22.equals("{\\an7}") != false) goto L29;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x00e1, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x007a, code lost:
     
-        if (r3 == null) goto L46;
+        r1 = 0;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:64:0x00e3, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:54:0x005a, code lost:
     
-        r3.c = r1.get();
-        r1 = r19.g;
-        r1.getClass();
-        r1.m0(r19.h);
+        if (r22.equals("{\\an6}") != false) goto L25;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x00f3, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:57:0x0065, code lost:
     
-        r19.e = wjc.b;
+        if (r22.equals("{\\an4}") != false) goto L29;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:66:0x00f7, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:59:0x006c, code lost:
     
-        r19.j = 4;
+        if (r22.equals("{\\an3}") != false) goto L25;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:68:0x008b, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:62:0x0078, code lost:
     
-        r1 = amb.c;
+        if (r22.equals("{\\an1}") != false) goto L29;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:69:0x00fa, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x0048, code lost:
     
-        r0 = move-exception;
+        if (r22.equals("{\\an9}") != false) goto L25;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:71:0x0101, code lost:
-    
-        throw o48.a("SubtitleParser failed.", r0);
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
+    java.lang.NullPointerException
      */
-    @Override // ea4
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int b(fa4 fa4Var, u21 u21Var) {
+    public static p63 a(Spanned spanned, String str) {
         int i;
-        byte b = this.j;
-        q4f.p((b == 0 || b == 5) ? false : true);
-        byte b2 = this.j;
-        if (b2 == 1) {
-            int b3 = ((bd3) fa4Var).c != -1 ? kye.b(((bd3) fa4Var).c) : 1024;
-            if (b3 > this.e.length) {
-                this.e = new byte[b3];
-            }
-            this.i = 0;
-            this.j = (byte) 2;
-            b2 = 2;
+        int i2;
+        float f;
+        if (str == null) {
+            return new p63(spanned, null, null, null, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
         }
-        ArrayList arrayList = this.c;
-        if (b2 == 2) {
-            byte[] bArr = this.e;
-            if (bArr.length == this.i) {
-                bArr = Arrays.copyOf(bArr, bArr.length + 1024);
-                this.e = bArr;
-            }
-            int i2 = this.i;
-            bd3 bd3Var = (bd3) fa4Var;
-            int read = bd3Var.read(bArr, i2, bArr.length - i2);
-            if (read != -1) {
-                this.i += read;
-            }
-            long j = bd3Var.c;
-            if (j != -1) {
-                i = 0;
-            } else {
-                i = 0;
-            }
+        switch (str.hashCode()) {
+            case -685620710:
+                break;
+            case -685620679:
+                str.equals("{\\an2}");
+                i = 1;
+                break;
+            case -685620648:
+                break;
+            case -685620617:
+                break;
+            case -685620586:
+                str.equals("{\\an5}");
+                i = 1;
+                break;
+            case -685620555:
+                break;
+            case -685620524:
+                break;
+            case -685620493:
+                str.equals("{\\an8}");
+                i = 1;
+                break;
+            case -685620462:
+                break;
+            default:
+                i = 1;
+                break;
+        }
+        switch (str.hashCode()) {
+            case -685620710:
+                break;
+            case -685620679:
+                break;
+            case -685620648:
+                break;
+            case -685620617:
+                str.equals("{\\an4}");
+                i2 = 1;
+                break;
+            case -685620586:
+                str.equals("{\\an5}");
+                i2 = 1;
+                break;
+            case -685620555:
+                str.equals("{\\an6}");
+                i2 = 1;
+                break;
+            case -685620524:
+                break;
+            case -685620493:
+                break;
+            case -685620462:
+                break;
+            default:
+                i2 = 1;
+                break;
+        }
+        float f2 = 0.92f;
+        if (i == 0) {
+            f = 0.08f;
+        } else if (i == 1) {
+            f = 0.5f;
         } else {
-            i = 0;
+            if (i != 2) {
+                hb8.i();
+                return null;
+            }
+            f = 0.92f;
         }
-        if (this.j == 3) {
-            if (((bd3) fa4Var).k(((bd3) fa4Var).c != -1 ? kye.b(((bd3) fa4Var).c) : 1024) == -1) {
-                long j2 = this.l;
-                for (int f = j2 == -9223372036854775807L ? i : wjc.f(this.k, j2, true); f < arrayList.size(); f++) {
-                    g((vlb) arrayList.get(f));
+        if (i2 == 0) {
+            f2 = 0.08f;
+        } else if (i2 == 1) {
+            f2 = 0.5f;
+        } else if (i2 != 2) {
+            hb8.i();
+            return null;
+        }
+        return new p63(spanned, null, null, null, f2, 0, i2, f, i, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
+    }
+
+    public static long b(Matcher matcher, int i) {
+        String group = matcher.group(i + 1);
+        long parseLong = group != null ? Long.parseLong(group) * 3600000 : 0L;
+        String group2 = matcher.group(i + 2);
+        group2.getClass();
+        long parseLong2 = (Long.parseLong(group2) * 60000) + parseLong;
+        String group3 = matcher.group(i + 3);
+        group3.getClass();
+        long parseLong3 = (Long.parseLong(group3) * 1000) + parseLong2;
+        String group4 = matcher.group(i + 4);
+        if (group4 != null) {
+            parseLong3 += Long.parseLong(group4);
+        }
+        return parseLong3 * 1000;
+    }
+
+    @Override // jmb
+    public final /* synthetic */ zlb o(int i, int i2, byte[] bArr) {
+        return to9.c(this, bArr, i2);
+    }
+
+    @Override // jmb
+    public final void s(byte[] bArr, int i, int i2, imb imbVar, ov2 ov2Var) {
+        String n;
+        String str;
+        wlb wlbVar = this;
+        long j = imbVar.a;
+        r48 r48Var = wlbVar.c;
+        r48Var.L(i + i2, bArr);
+        r48Var.N(i);
+        Charset J = r48Var.J();
+        if (J == null) {
+            J = StandardCharsets.UTF_8;
+        }
+        long j2 = -9223372036854775807L;
+        ArrayList arrayList = (j == -9223372036854775807L || !imbVar.b) ? null : new ArrayList();
+        while (true) {
+            String n2 = r48Var.n(J);
+            if (n2 == null) {
+                break;
+            }
+            if (!n2.isEmpty()) {
+                try {
+                    Integer.parseInt(n2);
+                    n = r48Var.n(J);
+                } catch (NumberFormatException unused) {
+                    vnd.f("SubripParser", "Skipping invalid index: ".concat(n2));
                 }
-                this.j = (byte) 4;
+                if (n == null) {
+                    vnd.f("SubripParser", "Unexpected end");
+                    break;
+                }
+                Matcher matcher = d.matcher(n);
+                if (matcher.matches()) {
+                    long b = b(matcher, 1);
+                    long b2 = b(matcher, 6);
+                    StringBuilder sb = wlbVar.a;
+                    sb.setLength(0);
+                    long j3 = j2;
+                    ArrayList arrayList2 = wlbVar.b;
+                    arrayList2.clear();
+                    for (String n3 = r48Var.n(J); !TextUtils.isEmpty(n3); n3 = r48Var.n(J)) {
+                        if (sb.length() > 0) {
+                            sb.append("<br>");
+                        }
+                        String trim = n3.trim();
+                        StringBuilder sb2 = new StringBuilder(trim);
+                        Matcher matcher2 = e.matcher(trim);
+                        int i3 = 0;
+                        while (matcher2.find()) {
+                            String group = matcher2.group();
+                            arrayList2.add(group);
+                            int start = matcher2.start() - i3;
+                            int length = group.length();
+                            sb2.replace(start, start + length, "");
+                            i3 += length;
+                            j = j;
+                        }
+                        sb.append(sb2.toString());
+                    }
+                    long j4 = j;
+                    Spanned fromHtml = Html.fromHtml(sb.toString());
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 >= arrayList2.size()) {
+                            str = null;
+                            break;
+                        }
+                        str = (String) arrayList2.get(i4);
+                        if (str.matches("\\{\\\\an[1-9]\\}")) {
+                            break;
+                        } else {
+                            i4++;
+                        }
+                    }
+                    if (j4 == j3 || b2 >= j4) {
+                        ov2Var.accept(new s63(b, b2 - b, ys5.u(a(fromHtml, str))));
+                    } else if (arrayList != null) {
+                        arrayList.add(new s63(b, b2 - b, ys5.u(a(fromHtml, str))));
+                    }
+                    wlbVar = this;
+                    j2 = j3;
+                    j = j4;
+                } else {
+                    vnd.f("SubripParser", "Skipping invalid timing: ".concat(n));
+                    wlbVar = this;
+                }
             }
         }
-        if (this.j == 4) {
-            return -1;
-        }
-        return i;
-    }
-
-    @Override // ea4
-    public final boolean c(fa4 fa4Var) {
-        return true;
-    }
-
-    @Override // ea4
-    public final void d(long j, long j2) {
-        byte b = this.j;
-        byte b2 = 1;
-        q4f.p((b == 0 || b == 5) ? false : true);
-        this.l = j2;
-        byte b3 = this.j;
-        if (b3 == 2) {
-            this.j = (byte) 1;
-        } else {
-            b2 = b3;
-        }
-        if (b2 == 4) {
-            this.j = (byte) 3;
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i5 = 0;
+            while (i5 < size) {
+                Object obj = arrayList.get(i5);
+                i5++;
+                ov2Var.accept((s63) obj);
+            }
         }
     }
 
-    @Override // ea4
-    public final List e() {
-        ps5 ps5Var = rs5.b;
-        return yf9.e;
+    @Override // jmb
+    public final int u() {
+        return 1;
     }
 
-    @Override // ea4
-    public final void f(ga4 ga4Var) {
-        q4f.p(this.j == 0);
-        this.g = ga4Var;
-        j9c e0 = ga4Var.e0(0, 3);
-        this.f = e0;
-        mr4 mr4Var = this.b;
-        if (mr4Var != null) {
-            e0.g(mr4Var);
-            ga4Var.B();
-            nt5 nt5Var = new nt5(-9223372036854775807L, new long[]{0}, new long[]{0});
-            this.h = nt5Var;
-            ga4Var.m0(nt5Var);
-        }
-        this.j = (byte) 1;
-    }
-
-    public final void g(vlb vlbVar) {
-        this.f.getClass();
-        byte[] bArr = vlbVar.b;
-        int length = bArr.length;
-        int length2 = bArr.length;
-        l48 l48Var = this.d;
-        l48Var.L(length2, bArr);
-        this.f.e(length, l48Var);
-        this.f.a(vlbVar.a, 1, length, 0, null);
-    }
-
-    @Override // ea4
-    public final void release() {
-        if (this.j == 5) {
-            return;
-        }
-        this.a.reset();
-        this.j = (byte) 5;
-    }
-
-    @Override // ea4
-    public final ea4 a() {
-        return this;
+    @Override // jmb
+    public final void reset() {
     }
 }

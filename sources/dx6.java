@@ -1,7 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.net.Uri;
+import java.io.IOException;
+import java.util.Map;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class dx6 extends cx6 {
-    public static final dx6 r = new dx6(new bx6());
+public final class dx6 extends IOException {
+    public final r93 a;
+    public final Uri b;
+    public final Map c;
+    public final long d;
+
+    public dx6(r93 r93Var, Uri uri, Map map, long j, Exception exc) {
+        super(exc);
+        this.a = r93Var;
+        this.b = uri;
+        this.c = map;
+        this.d = j;
+    }
 }

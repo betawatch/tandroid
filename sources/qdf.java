@@ -3,7 +3,7 @@
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class qdf {
     public static String a(String str, Object... objArr) {
@@ -25,9 +25,9 @@ public abstract class qdf {
                 try {
                     j = obj.toString();
                 } catch (Exception e) {
-                    String o = wx6.o(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(o), (Throwable) e);
-                    j = a10.j("<", o, " threw ", e.getClass().getName(), ">");
+                    String y = xg4.y(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(y), (Throwable) e);
+                    j = f10.j("<", y, " threw ", e.getClass().getName(), ">");
                 }
             }
             objArr[i2] = j;

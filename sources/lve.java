@@ -1,122 +1,163 @@
 // default package
 
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.content.res.XmlResourceParser;
-import android.util.Base64;
-import android.util.Xml;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import org.xmlpull.v1.XmlPullParserException;
+import java.util.NoSuchElementException;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class lve {
-    public static dr4 a(XmlResourceParser xmlResourceParser, Resources resources) {
-        int next;
-        do {
-            next = xmlResourceParser.next();
-            if (next == 2) {
-                xmlResourceParser.require(2, null, "font-family");
-                if (!xmlResourceParser.getName().equals("font-family")) {
-                    c(xmlResourceParser);
-                    return null;
-                }
-                TypedArray obtainAttributes = resources.obtainAttributes(Xml.asAttributeSet(xmlResourceParser), m89.b);
-                String string = obtainAttributes.getString(0);
-                String string2 = obtainAttributes.getString(5);
-                String string3 = obtainAttributes.getString(6);
-                String string4 = obtainAttributes.getString(2);
-                int resourceId = obtainAttributes.getResourceId(1, 0);
-                int integer = obtainAttributes.getInteger(3, 1);
-                int integer2 = obtainAttributes.getInteger(4, 500);
-                String string5 = obtainAttributes.getString(7);
-                obtainAttributes.recycle();
-                if (string != null && string2 != null && string3 != null) {
-                    while (xmlResourceParser.next() != 3) {
-                        c(xmlResourceParser);
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0061 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0062  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x006a  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0034  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0021  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final Object a(qp4 qp4Var, cz2 cz2Var) {
+        hq4 hq4Var;
+        int i;
+        xu5 xu5Var;
+        of9 of9Var;
+        j1 e;
+        gq4 gq4Var;
+        Object obj;
+        if (cz2Var instanceof hq4) {
+            hq4Var = (hq4) cz2Var;
+            int i2 = hq4Var.d;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                hq4Var.d = i2 - TLObject.FLAG_31;
+                Object obj2 = hq4Var.c;
+                i = hq4Var.d;
+                xu5Var = xod.a;
+                if (i != 0) {
+                    i6f.b(obj2);
+                    of9 of9Var2 = new of9();
+                    of9Var2.a = xu5Var;
+                    gq4 gq4Var2 = new gq4(of9Var2, (byte) 0);
+                    try {
+                        hq4Var.a = of9Var2;
+                        hq4Var.b = gq4Var2;
+                        hq4Var.d = 1;
+                        Object j = qp4Var.j(gq4Var2, hq4Var);
+                        Object obj3 = xz2.a;
+                        if (j == obj3) {
+                            return obj3;
+                        }
+                        of9Var = of9Var2;
+                    } catch (j1 e2) {
+                        of9Var = of9Var2;
+                        e = e2;
+                        gq4Var = gq4Var2;
+                        if (e.a != gq4Var) {
+                            throw e;
+                        }
+                        obj = of9Var.a;
+                        if (obj == xu5Var) {
+                        }
                     }
-                    List b = b(resources, resourceId);
-                    return new gr4(new wq4(string, string2, string3, b), string4 != null ? new wq4(string, string2, string4, b) : null, integer, integer2, string5);
-                }
-                ArrayList arrayList = new ArrayList();
-                while (xmlResourceParser.next() != 3) {
-                    if (xmlResourceParser.getEventType() == 2) {
-                        if (xmlResourceParser.getName().equals("font")) {
-                            TypedArray obtainAttributes2 = resources.obtainAttributes(Xml.asAttributeSet(xmlResourceParser), m89.c);
-                            int i = obtainAttributes2.getInt(obtainAttributes2.hasValue(8) ? 8 : 1, 400);
-                            boolean z = 1 == obtainAttributes2.getInt(obtainAttributes2.hasValue(6) ? 6 : 2, 0);
-                            int i2 = obtainAttributes2.hasValue(9) ? 9 : 3;
-                            String string6 = obtainAttributes2.getString(obtainAttributes2.hasValue(7) ? 7 : 4);
-                            int i3 = obtainAttributes2.getInt(i2, 0);
-                            int i4 = obtainAttributes2.hasValue(5) ? 5 : 0;
-                            int resourceId2 = obtainAttributes2.getResourceId(i4, 0);
-                            String string7 = obtainAttributes2.getString(i4);
-                            obtainAttributes2.recycle();
-                            while (xmlResourceParser.next() != 3) {
-                                c(xmlResourceParser);
-                            }
-                            arrayList.add(new fr4(string7, i, z, string6, i3, resourceId2));
-                        } else {
-                            c(xmlResourceParser);
+                } else {
+                    if (i != 1) {
+                        fpb.c("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    gq4Var = hq4Var.b;
+                    of9Var = hq4Var.a;
+                    try {
+                        i6f.b(obj2);
+                    } catch (j1 e3) {
+                        e = e3;
+                        if (e.a != gq4Var) {
+                        }
+                        obj = of9Var.a;
+                        if (obj == xu5Var) {
                         }
                     }
                 }
-                if (arrayList.isEmpty()) {
-                    return null;
+                obj = of9Var.a;
+                if (obj == xu5Var) {
+                    return obj;
                 }
-                return new er4((fr4[]) arrayList.toArray(new fr4[0]));
+                throw new NoSuchElementException("Expected at least one element");
             }
-        } while (next != 1);
-        throw new XmlPullParserException("No start tag found");
+        }
+        hq4Var = new hq4(cz2Var);
+        Object obj22 = hq4Var.c;
+        i = hq4Var.d;
+        xu5Var = xod.a;
+        if (i != 0) {
+        }
+        obj = of9Var.a;
+        if (obj == xu5Var) {
+        }
     }
 
-    public static List b(Resources resources, int i) {
-        if (i == 0) {
-            return Collections.EMPTY_LIST;
-        }
-        TypedArray obtainTypedArray = resources.obtainTypedArray(i);
-        try {
-            if (obtainTypedArray.length() == 0) {
-                return Collections.EMPTY_LIST;
-            }
-            ArrayList arrayList = new ArrayList();
-            if (obtainTypedArray.getType(0) == 1) {
-                for (int i2 = 0; i2 < obtainTypedArray.length(); i2++) {
-                    int resourceId = obtainTypedArray.getResourceId(i2, 0);
-                    if (resourceId != 0) {
-                        String[] stringArray = resources.getStringArray(resourceId);
-                        ArrayList arrayList2 = new ArrayList();
-                        for (String str : stringArray) {
-                            arrayList2.add(Base64.decode(str, 0));
+    /* JADX WARN: Removed duplicated region for block: B:19:0x005b  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0032  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final Object b(qp4 qp4Var, cz2 cz2Var) {
+        iq4 iq4Var;
+        int i;
+        of9 of9Var;
+        j1 e;
+        gq4 gq4Var;
+        if (cz2Var instanceof iq4) {
+            iq4Var = (iq4) cz2Var;
+            int i2 = iq4Var.d;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                iq4Var.d = i2 - TLObject.FLAG_31;
+                Object obj = iq4Var.c;
+                i = iq4Var.d;
+                if (i != 0) {
+                    i6f.b(obj);
+                    of9 of9Var2 = new of9();
+                    gq4 gq4Var2 = new gq4(of9Var2, (byte) 1);
+                    try {
+                        iq4Var.a = of9Var2;
+                        iq4Var.b = gq4Var2;
+                        iq4Var.d = 1;
+                        Object j = qp4Var.j(gq4Var2, iq4Var);
+                        Object obj2 = xz2.a;
+                        if (j == obj2) {
+                            return obj2;
                         }
-                        arrayList.add(arrayList2);
+                        of9Var = of9Var2;
+                    } catch (j1 e2) {
+                        of9Var = of9Var2;
+                        e = e2;
+                        gq4Var = gq4Var2;
+                        if (e.a != gq4Var) {
+                        }
+                        return of9Var.a;
+                    }
+                } else {
+                    if (i != 1) {
+                        fpb.c("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    gq4Var = iq4Var.b;
+                    of9Var = iq4Var.a;
+                    try {
+                        i6f.b(obj);
+                    } catch (j1 e3) {
+                        e = e3;
+                        if (e.a != gq4Var) {
+                            throw e;
+                        }
+                        return of9Var.a;
                     }
                 }
-            } else {
-                String[] stringArray2 = resources.getStringArray(i);
-                ArrayList arrayList3 = new ArrayList();
-                for (String str2 : stringArray2) {
-                    arrayList3.add(Base64.decode(str2, 0));
-                }
-                arrayList.add(arrayList3);
-            }
-            return arrayList;
-        } finally {
-            obtainTypedArray.recycle();
-        }
-    }
-
-    public static void c(XmlResourceParser xmlResourceParser) {
-        int i = 1;
-        while (i > 0) {
-            int next = xmlResourceParser.next();
-            if (next == 2) {
-                i++;
-            } else if (next == 3) {
-                i--;
+                return of9Var.a;
             }
         }
+        iq4Var = new iq4(cz2Var);
+        Object obj3 = iq4Var.c;
+        i = iq4Var.d;
+        if (i != 0) {
+        }
+        return of9Var.a;
     }
 }

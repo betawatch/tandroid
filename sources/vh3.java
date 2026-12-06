@@ -1,43 +1,41 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.app.Dialog;
+import android.content.DialogInterface;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vh3 implements ll3, iw2 {
-    public final /* synthetic */ zh3 a;
+public final class vh3 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ vh3(zh3 zh3Var) {
-        this.a = zh3Var;
+    public /* synthetic */ vh3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // ll3
-    public final boolean F() {
-        return false;
-    }
-
-    @Override // iw2
-    public final void b(TLRPC.User user) {
-        this.a.q0(user);
-    }
-
-    @Override // ll3
-    public final boolean r(rl3 rl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, f7c f7cVar) {
-        if (arrayList.isEmpty()) {
-            return true;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                xh3 xh3Var = (xh3) obj;
+                Dialog dialog = xh3Var.w0;
+                if (dialog != null) {
+                    xh3Var.onDismiss(dialog);
+                    break;
+                }
+                break;
+            default:
+                ImageView imageView = ((PhotoViewer) obj).E3;
+                if (imageView != null) {
+                    imageView.animate().alpha(0.0f).withEndAction(new k58(this, (byte) 21)).setDuration(150L).start();
+                    break;
+                }
+                break;
         }
-        long j = ((zj7) arrayList.get(0)).a;
-        if (!uh3.D(j)) {
-            return true;
-        }
-        zh3 zh3Var = this.a;
-        zh3Var.q0(zh3Var.getMessagesController().X1(Long.valueOf(j)));
-        return true;
-    }
-
-    @Override // ll3
-    public final boolean t(rl3 rl3Var) {
-        return false;
     }
 }

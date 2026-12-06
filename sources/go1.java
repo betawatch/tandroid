@@ -1,103 +1,116 @@
 // default package
 
-import android.app.Activity;
-import android.text.SpannableStringBuilder;
+import android.os.Bundle;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class go1 implements fkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ long c;
+public final /* synthetic */ class go1 implements po8, rl3 {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
 
-    public /* synthetic */ go1(Object obj, long j, long j2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.c = j2;
+    public /* synthetic */ go1(gw1 gw1Var, boolean z, k97 k97Var, int i) {
+        this.c = gw1Var;
+        this.a = z;
+        this.d = k97Var;
+        this.b = i;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0086 A[LOOP:1: B:19:0x0082->B:21:0x0086, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00ba  */
-    @Override // fkc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Object obj) {
-        hvb hvbVar;
-        SpannableStringBuilder spannableStringBuilder;
-        int size;
+    @Override // rl3
+    public final boolean F() {
+        return false;
+    }
+
+    @Override // po8
+    public final void a(TLRPC.MessageMedia messageMedia) {
         int i;
-        byte b = this.a;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                ((bw1) obj2).T9(this.b, this.c, (Long) obj);
-                break;
-            case 1:
-                pr1 pr1Var = (pr1) obj2;
-                Long l = (Long) obj;
-                bw1 bw1Var = pr1Var.b;
-                if (bw1Var.getParentActivity() != null) {
-                    Activity parentActivity = bw1Var.getParentActivity();
-                    String M0 = ag6.M0(2131745965, null);
-                    int i2 = ne2.p0(bw1Var.e) ? 2131745969 : 2131745970;
-                    long j = this.b;
-                    SpannableStringBuilder U2 = pl.U2(ag6.a0(null, null, i2, uh3.s(j)));
-                    String H = l.longValue() > 0 ? ag6.H(',', "RemoveMessageFeeRefund", (int) l.longValue()) : null;
-                    String M02 = ag6.M0(2131751774, null);
-                    yo1 yo1Var = new yo1(pr1Var, j, this.c, l, (byte) 1);
-                    hvbVar = ((e) bw1Var).resourceProvider;
-                    rj.f0(parentActivity, M0, U2, H, M02, yo1Var, hvbVar, true);
+        gw1 gw1Var = (gw1) this.c;
+        k97 k97Var = (k97) this.d;
+        if (!this.a) {
+            if (messageMedia instanceof TLRPC.TL_messageMediaToDo) {
+                TLRPC.MessageMedia messageMedia2 = k97Var.k.media;
+                if (messageMedia2 instanceof TLRPC.TL_messageMediaToDo) {
+                    ((TLRPC.TL_messageMediaToDo) messageMedia).completions = ((TLRPC.TL_messageMediaToDo) messageMedia2).completions;
+                }
+            }
+            k97Var.k.media = messageMedia;
+            gw1Var.getSendMessagesHelper().s(k97Var, null, null, null, null, null, null, null, false, false, null);
+            return;
+        }
+        TLRPC.TL_messages_appendTodoList tL_messages_appendTodoList = new TLRPC.TL_messages_appendTodoList();
+        tL_messages_appendTodoList.peer = gw1Var.getMessagesController().j1(k97.B0(k97Var.k));
+        tL_messages_appendTodoList.msg_id = k97Var.f1();
+        if (messageMedia instanceof TLRPC.TL_messageMediaToDo) {
+            TLRPC.TL_messageMediaToDo tL_messageMediaToDo = (TLRPC.TL_messageMediaToDo) messageMedia;
+            int i2 = 0;
+            int i3 = 0;
+            while (true) {
+                i = this.b;
+                if (i2 >= i) {
                     break;
                 }
-                break;
-            default:
-                c1b c1bVar = (c1b) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                om omVar = c1bVar.F;
-                if (this.b == this.c) {
-                    c1bVar.e0 = arrayList;
-                    omVar.animate().alpha(c1bVar.s ? 0.0f : c1bVar.e0 != null ? 1.0f : 0.25f).setInterpolator(j63.h).setDuration(420L).start();
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                        if ((arrayList.get(i3) instanceof TL_stars.starGiftAttributeModel) && !(((TL_stars.StarGiftAttribute) arrayList.get(i3)).rarity instanceof TL_stars.TL_starGiftAttributeRarity)) {
-                            arrayList2.add((TL_stars.starGiftAttributeModel) arrayList.get(i3));
-                            if (arrayList2.size() >= 3) {
-                                spannableStringBuilder = new SpannableStringBuilder();
-                                size = arrayList2.size();
-                                i = 0;
-                                while (i < size) {
-                                    Object obj3 = arrayList2.get(i);
-                                    i++;
-                                    spannableStringBuilder.append((CharSequence) "x");
-                                    spannableStringBuilder.setSpan(new pm(((TL_stars.starGiftAttributeModel) obj3).document, omVar.getPaint().getFontMetricsInt()), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
-                                    spannableStringBuilder.append((CharSequence) " ");
-                                }
-                                if (spannableStringBuilder.length() > 0) {
-                                    spannableStringBuilder.append((CharSequence) " ");
-                                }
-                                spannableStringBuilder.append((CharSequence) pl.G2(ag6.M0(2131749692, null), false, pl.M(1.0f), pl.M(1.0f)));
-                                omVar.setText(spannableStringBuilder);
-                                break;
-                            }
-                        }
-                    }
-                    spannableStringBuilder = new SpannableStringBuilder();
-                    size = arrayList2.size();
-                    i = 0;
-                    while (i < size) {
-                    }
-                    if (spannableStringBuilder.length() > 0) {
-                    }
-                    spannableStringBuilder.append((CharSequence) pl.G2(ag6.M0(2131749692, null), false, pl.M(1.0f), pl.M(1.0f)));
-                    omVar.setText(spannableStringBuilder);
+                i3 = Math.max(i3, tL_messageMediaToDo.todo.list.get(i2).id);
+                i2++;
+            }
+            while (i < tL_messageMediaToDo.todo.list.size()) {
+                TLRPC.TodoItem todoItem = tL_messageMediaToDo.todo.list.get(i);
+                if (todoItem.id <= i3) {
+                    todoItem.id = i3 + 1;
                 }
-                break;
+                tL_messages_appendTodoList.list.add(todoItem);
+                i3 = Math.max(i3, todoItem.id);
+                i++;
+            }
+            TLRPC.MessageMedia messageMedia3 = k97Var.k.media;
+            if (messageMedia3 instanceof TLRPC.TL_messageMediaToDo) {
+                tL_messageMediaToDo.completions = ((TLRPC.TL_messageMediaToDo) messageMedia3).completions;
+            }
         }
+        k97Var.k.media = messageMedia;
+        gw1Var.getConnectionsManager().sendRequest(tL_messages_appendTodoList, null);
+    }
+
+    @Override // rl3
+    public final boolean s(xl3 xl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, l7c l7cVar) {
+        LaunchActivity launchActivity = (LaunchActivity) this.c;
+        String str = (String) this.d;
+        String str2 = LaunchActivity.C1;
+        long j = ((fk7) arrayList.get(0)).a;
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("scrollToTopOnResume", true);
+        bundle.putBoolean("hasUrl", this.a);
+        if (ai3.B(j)) {
+            bundle.putInt("enc_id", (int) (4294967295L & j));
+        } else if (ai3.D(j)) {
+            bundle.putLong("user_id", j);
+        } else {
+            bundle.putLong("chat_id", -j);
+        }
+        int i3 = this.b;
+        if (!qh7.s1(i3).C(bundle, xl3Var, null, null)) {
+            return true;
+        }
+        yt7.f(i3).k(yt7.s, new Object[0]);
+        yw6.d0(i3).U1(j, 0L, str, null, null, null, null, 0L, false, false, null);
+        fp5 N = launchActivity.N();
+        ((ActionBarLayout) N).U(new gw1(bundle), true, false);
+        return true;
+    }
+
+    @Override // rl3
+    public final boolean u(xl3 xl3Var) {
+        return false;
+    }
+
+    public /* synthetic */ go1(LaunchActivity launchActivity, boolean z, int i, String str) {
+        this.c = launchActivity;
+        this.a = z;
+        this.b = i;
+        this.d = str;
     }
 }

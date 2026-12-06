@@ -1,178 +1,48 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.util.Property;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class e44 extends EditTextBoldCursor {
-    public final /* synthetic */ byte N1;
-    public final /* synthetic */ g44 O1;
+public final class e44 {
+    public final ArrayList a = new ArrayList();
+    public final /* synthetic */ w44 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public e44(g44 g44Var, Context context, int i) {
-        super(context);
-        this.O1 = g44Var;
-        this.N1 = i;
+    public e44(w44 w44Var) {
+        this.b = w44Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r16v0 */
-    /* JADX WARN: Type inference failed for: r16v1 */
-    /* JADX WARN: Type inference failed for: r16v2 */
-    /* JADX WARN: Type inference failed for: r16v3 */
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i;
-        g44 g44Var;
-        View view;
-        g96 g96Var;
-        ?? r16;
-        td9 td9Var;
-        g44 g44Var2;
-        int i2;
-        boolean z;
-        t34 t34Var;
-        g44 g44Var3 = this.O1;
-        s44 s44Var = g44Var3.H;
-        e44 e44Var = g44Var3.d;
-        if (!e44Var.isEnabled()) {
-            return super.onTouchEvent(motionEvent);
+    public final void a(String str, boolean z) {
+        w44 w44Var = this.b;
+        int i = w44Var.d1;
+        String y = xg4.y("gif_search_", str, "_");
+        if (z && w44Var.m0.containsKey(y)) {
+            return;
         }
-        if (motionEvent.getAction() == 0) {
-            int i3 = 2;
-            if (s44Var.u1.z()) {
-                i = 2;
-            } else {
-                td9 td9Var2 = s44Var.E0;
-                td9 td9Var3 = s44Var.Q;
-                x34 x34Var = s44Var.k0;
-                td9 td9Var4 = s44Var.i0;
-                AnimatorSet animatorSet = s44Var.N0;
-                if (animatorSet != null) {
-                    animatorSet.cancel();
-                    s44Var.N0 = null;
-                }
-                boolean z2 = false;
-                s44Var.J0 = false;
-                s44Var.r0 = false;
-                s44Var.d0 = false;
-                int i4 = 0;
-                while (i4 < 3) {
-                    if (i4 == 0) {
-                        g44Var = s44Var.W;
-                        view = s44Var.J;
-                        g96Var = s44Var.R;
-                        r16 = z2;
-                        td9Var = td9Var3;
-                    } else if (i4 == 1) {
-                        g44Var = s44Var.p0;
-                        view = s44Var.q0;
-                        g96Var = s44Var.j0;
-                        r16 = z2;
-                        td9Var = td9Var4;
-                    } else {
-                        g44Var = s44Var.H0;
-                        view = s44Var.C0;
-                        g96Var = s44Var.F0;
-                        r16 = z2;
-                        td9Var = td9Var2;
-                    }
-                    if (g44Var == null) {
-                        g44Var2 = g44Var3;
-                        i2 = i3;
-                        z = r16;
-                    } else if (g44Var3 == g44Var && (t34Var = s44Var.u1) != null && t34Var.A()) {
-                        AnimatorSet animatorSet2 = new AnimatorSet();
-                        s44Var.N0 = animatorSet2;
-                        Property property = View.TRANSLATION_Y;
-                        if (view == null || i4 == i3) {
-                            g44Var2 = g44Var3;
-                            float f = i4 == i3 ? 0.0f : -pl.M(36.0f);
-                            float[] fArr = new float[1];
-                            fArr[r16] = f;
-                            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(td9Var, (Property<td9, Float>) property, fArr);
-                            float[] fArr2 = new float[1];
-                            fArr2[r16] = pl.M(0.0f);
-                            ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(g44Var, (Property<g44, Float>) property, fArr2);
-                            Animator[] animatorArr = new Animator[2];
-                            animatorArr[r16] = ofFloat;
-                            animatorArr[1] = ofFloat2;
-                            animatorSet2.playTogether(animatorArr);
-                        } else {
-                            int i5 = i3;
-                            g44Var2 = g44Var3;
-                            float[] fArr3 = new float[1];
-                            fArr3[r16] = -pl.M(40.0f);
-                            ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(view, (Property<View, Float>) property, fArr3);
-                            float[] fArr4 = new float[1];
-                            fArr4[r16] = -pl.M(36.0f);
-                            ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(td9Var, (Property<td9, Float>) property, fArr4);
-                            float[] fArr5 = new float[1];
-                            fArr5[r16] = pl.M(0.0f);
-                            ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(g44Var, (Property<g44, Float>) property, fArr5);
-                            Animator[] animatorArr2 = new Animator[3];
-                            animatorArr2[r16] = ofFloat3;
-                            animatorArr2[1] = ofFloat4;
-                            animatorArr2[i5] = ofFloat5;
-                            animatorSet2.playTogether(animatorArr2);
-                        }
-                        s44Var.N0.setDuration(220L);
-                        s44Var.N0.setInterpolator(j63.f);
-                        s44Var.N0.addListener(new v5(s44Var, td9Var, (byte) 20));
-                        s44Var.N0.start();
-                        z = r16;
-                        i2 = 2;
-                    } else {
-                        g44Var2 = g44Var3;
-                        g44Var.setTranslationY(pl.M(0.0f));
-                        i2 = 2;
-                        if (view != null && i4 != 2) {
-                            view.setTranslationY(-pl.M(40.0f));
-                        }
-                        if (td9Var == td9Var2) {
-                            int i6 = r16;
-                            td9Var.setPadding(i6, i6, i6, s44Var.q2);
-                        } else {
-                            int i7 = r16;
-                            if (td9Var == td9Var3) {
-                                td9Var.setPadding(pl.M(5.0f), i7, pl.M(5.0f), s44Var.q2);
-                            } else if (td9Var == td9Var4) {
-                                td9Var.setPadding(i7, s44Var.c1, i7, s44Var.q2);
-                            }
-                        }
-                        if (td9Var == td9Var4) {
-                            boolean z3 = s44Var.o0.y.size() > 0;
-                            x34Var.L = z3;
-                            if (z3) {
-                                x34Var.G("", true);
-                                if (td9Var4.getAdapter() != x34Var) {
-                                    td9Var4.setAdapter(x34Var);
-                                }
-                            }
-                        }
-                        z = false;
-                        g96Var.g1(0, 0);
-                    }
-                    i4++;
-                    i3 = i2;
-                    z2 = z;
-                    g44Var3 = g44Var2;
-                }
-                i = i3;
-                s44Var.M(z2);
+        String str2 = str;
+        zj1 zj1Var = new zj1((Object) this, (Object) str2, z, (Object) y, (byte) 5);
+        ArrayList arrayList = this.a;
+        if (z) {
+            arrayList.add(y);
+            gk7.a0(i).N(y, zj1Var);
+            return;
+        }
+        qh7 s1 = qh7.s1(i);
+        TLObject c2 = s1.c2(s1.r3);
+        if (c2 instanceof TLRPC.User) {
+            arrayList.add(y);
+            TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
+            if (str2 == null) {
+                str2 = "";
             }
-            s44Var.u1.j(this.N1 == 1 ? i : 1);
-            e44Var.requestFocus();
-            pl.G3(e44Var);
+            tL_messages_getInlineBotResults.query = str2;
+            tL_messages_getInlineBotResults.bot = s1.q1((TLRPC.User) c2);
+            tL_messages_getInlineBotResults.offset = "";
+            tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
+            ConnectionsManager.getInstance(i).sendRequest(tL_messages_getInlineBotResults, zj1Var, 2);
         }
-        return super.onTouchEvent(motionEvent);
     }
 }

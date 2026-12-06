@@ -1,192 +1,99 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.graphics.Paint;
-import android.util.Property;
-import android.view.MotionEvent;
+import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.text.SpannableStringBuilder;
 import android.view.View;
-import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public abstract class yp0 extends FrameLayout {
-    public ObjectAnimator a;
-    public e79 b;
-    public su c;
-    public Paint d;
-    public float e;
-    public boolean f;
-    public float h;
-    public boolean n;
-    public hm0 r;
+public final class yp0 extends e {
+    public mhc a;
+    public final ArrayList b;
+    public final HashMap c;
 
-    public final void a() {
-        ObjectAnimator objectAnimator = this.a;
-        if (objectAnimator != null) {
-            objectAnimator.removeAllListeners();
-            this.a.cancel();
-            this.a = null;
-        }
+    public yp0() {
+        super(null);
+        this.b = new ArrayList();
+        this.c = new HashMap();
     }
 
-    public final void b() {
-        su suVar = this.c;
-        hm0 hm0Var = this.r;
-        if (hm0Var != null) {
-            hm0Var.setBounds(0, ((int) this.h) - pl.M(25.0f), getMeasuredWidth(), pl.M(5.0f) + getMeasuredHeight());
-            suVar.invalidateOutline();
-            suVar.invalidate();
-        }
-    }
-
-    public final void c() {
-        if (this.f) {
-            return;
-        }
-        this.f = true;
-        a();
-        su suVar = this.c;
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(suVar, (Property<su, Float>) FrameLayout.TRANSLATION_Y, suVar.getTranslationY(), (getMeasuredHeight() - this.h) + pl.M(40.0f));
-        this.a = ofFloat;
-        ofFloat.addListener(new h0(this, (byte) 25));
-        this.a.setDuration(150L);
-        this.a.setInterpolator(j63.f);
-        this.a.start();
-        cq0 cq0Var = ((sy1) this).w.m0;
-        if (cq0Var != null) {
-            cq0Var.setOpened(false);
-        }
-    }
-
-    public final void d(boolean z) {
-        if (this.f) {
-            return;
-        }
-        su suVar = this.c;
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(suVar, (Property<su, Float>) FrameLayout.TRANSLATION_Y, suVar.getTranslationY(), 0.0f);
-        this.a = ofFloat;
-        if (z) {
-            ofFloat.setDuration(320L);
-            this.a.setInterpolator(new OvershootInterpolator(0.8f));
-        } else {
-            ofFloat.setDuration(150L);
-            this.a.setInterpolator(j63.f);
-        }
-        this.a.start();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.h - pl.M(24.0f)) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
-    }
-
-    public td9 getListView() {
-        return this.c;
-    }
-
-    @Override // android.view.ViewGroup
-    public int getNestedScrollAxes() {
-        return this.b.b();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        su suVar = this.c;
-        super.onMeasure(i, i2);
-        if (this.n && !this.f) {
-            suVar.setTranslationY(pl.M(16.0f) + (suVar.getMeasuredHeight() - suVar.getPaddingTop()));
-            d(true);
-            this.n = false;
-        }
-        b();
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final boolean onNestedFling(View view, float f, float f2, boolean z) {
-        return false;
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final boolean onNestedPreFling(View view, float f, float f2) {
-        return false;
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
-        su suVar = this.c;
-        if (this.f) {
-            return;
-        }
-        a();
-        float translationY = suVar.getTranslationY();
-        if (translationY <= 0.0f || i2 <= 0) {
-            return;
-        }
-        float f = translationY - i2;
-        iArr[1] = i2;
-        suVar.setTranslationY(f >= 0.0f ? f : 0.0f);
-        invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
-        su suVar = this.c;
-        if (this.f) {
-            return;
-        }
-        a();
-        if (i4 != 0) {
-            float translationY = suVar.getTranslationY() - i4;
-            if (translationY < 0.0f) {
-                translationY = 0.0f;
+    public final void Z(ArrayList arrayList) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.b;
+            if (i >= arrayList2.size()) {
+                arrayList.add(yfc.D(fg6.M0(2131746538, null)));
+                return;
             }
-            suVar.setTranslationY(translationY);
-            invalidate();
+            wp0 wp0Var = (wp0) arrayList2.get(i);
+            HashMap hashMap = this.c;
+            SpannableStringBuilder spannableStringBuilder = (SpannableStringBuilder) hashMap.get(wp0Var);
+            if (spannableStringBuilder == null) {
+                spannableStringBuilder = new SpannableStringBuilder();
+                spannableStringBuilder.append((CharSequence) "a   ");
+                jd0 jd0Var = new jd0(24.0f, this.currentAccount, null);
+                jd0Var.e(wp0Var.a);
+                spannableStringBuilder.setSpan(jd0Var, 0, 1, 33);
+                spannableStringBuilder.append((CharSequence) ijc.r(wp0Var.a));
+                hashMap.put(wp0Var, spannableStringBuilder);
+            }
+            yfc i2 = yfc.i(i, spannableStringBuilder);
+            i2.M(!wp0Var.b);
+            arrayList.add(i2);
+            i++;
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onNestedScrollAccepted(View view, View view2, int i) {
-        this.b.b = i;
-        if (this.f) {
+    public final void a0(yfc yfcVar) {
+        int i;
+        hhc hhcVar;
+        if (yfcVar.a != 4 || (i = yfcVar.d) < 0) {
             return;
         }
-        a();
+        ArrayList arrayList = this.b;
+        if (i < arrayList.size()) {
+            wp0 wp0Var = (wp0) arrayList.get(yfcVar.d);
+            wp0Var.b = !wp0Var.b;
+            Activity parentActivity = getParentActivity();
+            int i2 = this.currentAccount;
+            long j = wp0Var.a.id;
+            boolean z = wp0Var.b;
+            WeakHashMap weakHashMap = xp0.k;
+            SharedPreferences sharedPreferences = parentActivity.getSharedPreferences("2botbiometry_" + i2, 0);
+            SharedPreferences.Editor edit = sharedPreferences.edit();
+            edit.putBoolean(j + "_disabled", z);
+            if (!z && sharedPreferences.getString(String.valueOf(j), null) == null) {
+                edit.putString(String.valueOf(j), "");
+            }
+            edit.apply();
+            mhc mhcVar = this.a;
+            if (mhcVar == null || (hhcVar = mhcVar.h3) == null) {
+                return;
+            }
+            hhcVar.O(true);
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final boolean onStartNestedScroll(View view, View view2, int i) {
-        return !this.f && i == 2;
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onStopNestedScroll(View view) {
-        this.b.b = 0;
-        boolean z = this.f;
-        if (z || z) {
-            return;
-        }
-        if (this.c.getTranslationY() > pl.M(16.0f)) {
-            c();
-        } else {
-            d(false);
-        }
-    }
-
-    public void setBackgroundDrawable(hm0 hm0Var) {
-        this.r = hm0Var;
-        hm0Var.s(pl.M(22.0f));
-        this.r.r(pl.M(5.0f));
-        su suVar = this.c;
-        bm0 bm0Var = hm0Var.T;
-        if (bm0Var == null) {
-            bm0Var = new bm0(hm0Var, (byte) 0);
-            hm0Var.T = bm0Var;
-        }
-        suVar.setOutlineProvider(bm0Var);
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        this.actionBar.setBackButtonDrawable(new je0(false));
+        this.actionBar.setAllowOverlayTitle(true);
+        this.actionBar.setTitle(fg6.M0(2131746540, null));
+        this.actionBar.setActionBarMenuOnItemClick(new t8(this, (byte) 8));
+        FrameLayout frameLayout = new FrameLayout(context);
+        qwb.h(svb.a7, this.resourceProvider, frameLayout);
+        mhc mhcVar = new mhc(this, new c(this, (byte) 15), new wh0(this, (byte) 8), new un0(this, (byte) 3));
+        this.a = mhcVar;
+        frameLayout.addView(mhcVar, n0f.e(-1, -1, yt7.D1));
+        xp0.c(getParentActivity(), this.currentAccount, new og2(this, (byte) 7));
+        this.fragmentView = frameLayout;
+        return frameLayout;
     }
 }

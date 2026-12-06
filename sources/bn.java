@@ -1,87 +1,51 @@
 // default package
 
-import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class bn {
-    public final String a;
-    public final Class b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final RectF f;
-    public final boolean g;
-    public final float h;
-    public final float i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
-    public long n;
-    public long o;
-    public long p;
-    public zm[] q;
+public final class bn implements nb6, ah3 {
+    public final View a;
+    public boolean b;
+    public boolean c;
+    public byte d;
+    public int e;
 
-    public bn(String str, Class cls, int i, int i2, int i3, RectF rectF, boolean z) {
-        this.a = str;
-        this.b = cls;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = rectF;
-        this.g = z;
-        float f = 0.0f + rectF.left;
-        this.h = f;
-        float f2 = rectF.top;
-        this.i = f2;
-        this.j = f;
-        this.k = f2;
-        this.l = 1.0f;
-        this.m = 1.0f;
+    public bn(View view) {
+        this.a = view;
     }
 
-    public final boolean a(long j) {
-        if (this.q != null) {
-            return j < this.p;
+    @Override // ah3
+    public final void a() {
+        if (!this.b) {
+            this.a.setVisibility(8);
         }
-        long j2 = this.o;
-        return j2 > 0 && j < this.n + j2;
+        this.c = false;
     }
 
-    public final float b(long j) {
-        float f;
-        float f2;
-        if (this.q != null) {
-            long j2 = this.p;
-            long j3 = this.n;
-            long j4 = j2 - j3;
-            if (j4 <= 0) {
-                return 1.0f;
-            }
-            if (j <= j3) {
-                return 0.0f;
-            }
-            if (j >= j2) {
-                return 1.0f;
-            }
-            f = j - j3;
-            f2 = j4;
-        } else {
-            long j5 = this.o;
-            if (j5 <= 0) {
-                return 1.0f;
-            }
-            long j6 = this.n;
-            if (j <= j6) {
-                return 0.0f;
-            }
-            if (j >= j6 + j5) {
-                return 1.0f;
-            }
-            f = j - j6;
-            f2 = j5;
+    @Override // nb6
+    public final int b(boolean z) {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof bn)) {
+            return false;
         }
-        return f / f2;
+        return this.a.equals(((bn) obj).a);
+    }
+
+    @Override // nb6
+    public final int getHeight() {
+        return this.a.getMeasuredHeight();
+    }
+
+    @Override // nb6
+    public final int getWidth() {
+        return this.a.getMeasuredWidth();
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

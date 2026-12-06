@@ -1,203 +1,173 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Point;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.Locale;
-import org.telegram.ui.PhotoViewer;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class uj8 extends FrameLayout {
-    public float a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public int e;
-    public int f;
-    public int h;
-    public final zn4 n;
-    public final axa r;
-    public final /* synthetic */ PhotoViewer s;
+public final class uj8 extends View {
+    public final Paint a;
+    public final zn b;
+    public final TextPaint c;
+    public StaticLayout d;
+    public float e;
+    public float f;
+    public final zn h;
+    public String n;
+    public boolean r;
+    public final zm s;
+    public boolean w;
+    public int x;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uj8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.s = photoViewer;
-        this.a = 1.0f;
-        this.c = true;
-        zn4 zn4Var = new zn4(0.0f);
-        this.n = zn4Var;
-        axa axaVar = new axa(zn4Var);
-        axaVar.m = cq1.k(0.0f, 750.0f, 1.0f);
-        axaVar.b(new g20(this, (byte) 12));
-        this.r = axaVar;
-        setWillNotDraw(false);
+    public uj8(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        this.r = false;
+        n63 n63Var = n63.h;
+        this.s = new zm(this, 0L, 350L, n63Var);
+        paint.setColor(2130706432);
+        zn znVar = new zn(false, true, true);
+        this.b = znVar;
+        znVar.n(0.3f, 320L, n63Var);
+        znVar.u(-1);
+        znVar.w(ul.M(14.0f));
+        znVar.x(ul.o());
+        znVar.setCallback(this);
+        znVar.t("0", true, true);
+        Point point = ul.q;
+        znVar.N = point.x;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(ul.M(14.0f));
+        textPaint.setTypeface(ul.o());
+        c();
+        zn znVar2 = new zn(false, true, true);
+        this.h = znVar2;
+        znVar2.n(0.3f, 320L, n63Var);
+        znVar2.u(-1);
+        znVar2.w(ul.M(14.0f));
+        znVar2.x(ul.o());
+        znVar2.setCallback(this);
+        znVar2.t("0", true, true);
+        znVar2.N = point.x;
     }
 
-    public final void a(float f) {
-        PhotoViewer photoViewer = this.s;
-        photoViewer.o3.setAlpha(f);
-        photoViewer.p3.setAlpha(f);
-        if (!this.b) {
-            if (this.c) {
-                setTranslationY((1.0f - f) * pl.O(24.0f));
-            }
-            photoViewer.r3.setAlpha(f);
-            return;
+    public final void a(int i, int i2) {
+        b(i, i2, true);
+    }
+
+    public final void b(int i, int i2, boolean z) {
+        boolean z2 = false;
+        int max = Math.max(0, i);
+        int max2 = Math.max(max, i2);
+        if (fg6.D0().B != null && !TextUtils.equals(this.n, fg6.D0().B.c)) {
+            c();
         }
-        photoViewer.o3.setPivotX(r3.getWidth());
-        photoViewer.o3.setPivotY(r3.getHeight());
-        float f2 = 1.0f - f;
-        float f3 = 1.0f - (0.1f * f2);
-        photoViewer.o3.setScaleX(f3);
-        photoViewer.o3.setScaleY(f3);
-        jnc jncVar = photoViewer.q3;
-        if (jncVar.y != f2) {
-            jncVar.y = f2;
-            jncVar.v.invalidate();
+        this.b.t(String.format("%d", Integer.valueOf(fg6.a0 ? max2 : max)), (!z || this.w || fg6.a0) ? false : true, true);
+        if (!fg6.a0) {
+            max = max2;
         }
-    }
-
-    public final void b(float f) {
-        if (this.a != f) {
-            this.a = f;
-            a(f);
+        String format = String.format("%d", Integer.valueOf(max));
+        if (z && !this.w && !fg6.a0) {
+            z2 = true;
         }
+        this.h.t(format, z2, true);
+        this.w = !z;
     }
 
-    public final void c(boolean z) {
-        if (this.b != z) {
-            this.b = z;
-            PhotoViewer photoViewer = this.s;
-            if (z) {
-                setTranslationY(0.0f);
-                photoViewer.r3.setAlpha(1.0f);
-            } else {
-                photoViewer.o3.setScaleX(1.0f);
-                photoViewer.o3.setScaleY(1.0f);
-                jnc jncVar = photoViewer.q3;
-                if (jncVar.y != 0.0f) {
-                    jncVar.y = 0.0f;
-                    jncVar.v.invalidate();
-                }
-            }
-            a(this.a);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.n.a = 0.0f;
-        this.h = 0;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        PhotoViewer photoViewer = this.s;
-        float S = photoViewer.G2 != null ? r1.S() / photoViewer.G2.U() : 0.0f;
-        if (photoViewer.W2) {
-            photoViewer.q3.h(false, S);
-        }
-        photoViewer.Y7.setProgress(S);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        Locale locale;
-        String format;
-        this.d = true;
-        PhotoViewer photoViewer = this.s;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) photoViewer.o3.getLayoutParams();
-        int i4 = this.e;
-        int i5 = this.f;
-        ImageView imageView = photoViewer.p3;
-        if (i4 > i5) {
-            if (imageView.getVisibility() != 0) {
-                photoViewer.p3.setVisibility(0);
-            }
-            i3 = pl.M(48.0f);
-            layoutParams.rightMargin = pl.M(47.0f);
+    public final void c() {
+        this.n = fg6.D0().B.c;
+        StaticLayout staticLayout = new StaticLayout(fg6.M0(2131747504, null).replace("%1$d", "").replace("%2$d", ""), this.c, ul.M(200.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        this.d = staticLayout;
+        if (staticLayout.getLineCount() >= 1) {
+            this.e = this.d.getLineWidth(0);
+            this.f = this.d.getLineDescent(0);
         } else {
-            if (imageView.getVisibility() != 4) {
-                photoViewer.p3.setVisibility(4);
+            this.e = 0.0f;
+            this.f = 0.0f;
+        }
+    }
+
+    public final void d(boolean z, boolean z2) {
+        if (this.r != z) {
+            this.r = z;
+            if (!z) {
+                this.w = true;
             }
-            layoutParams.rightMargin = pl.M(12.0f);
-            i3 = 0;
-        }
-        this.d = false;
-        super.onMeasure(i, i2);
-        bnc bncVar = photoViewer.G2;
-        long j = 0;
-        if (bncVar != null) {
-            long U = bncVar.U();
-            if (U != -9223372036854775807L) {
-                j = U;
+            if (!z2) {
+                this.s.e(true, z ? 1.0f : 0.0f);
             }
-        } else {
-            xi8 xi8Var = photoViewer.g0;
-            if (xi8Var != null && xi8Var.y) {
-                j = xi8Var.getVideoDuration();
-            }
+            invalidate();
         }
-        long j2 = j / 1000;
-        long j3 = j2 / 60;
-        if (j3 > 60) {
-            locale = Locale.ROOT;
-            format = String.format(locale, "%02d:%02d:%02d", Long.valueOf(j3 / 60), Long.valueOf(j3 % 60), Long.valueOf(j2 % 60));
-        } else {
-            locale = Locale.ROOT;
-            format = String.format(locale, "%02d:%02d", Long.valueOf(j3), Long.valueOf(j2 % 60));
-        }
-        int ceil = (int) Math.ceil(photoViewer.o3.getPaint().measureText(String.format(locale, "%1$s / %1$s", format)));
-        axa axaVar = this.r;
-        axaVar.d();
-        int i6 = this.h;
-        zn4 zn4Var = this.n;
-        if (i6 != 0) {
-            float f = ceil;
-            if (zn4Var.a != f) {
-                axaVar.m.i = f;
-                axaVar.h();
-                this.h = ceil;
-            }
-        }
-        jnc jncVar = photoViewer.q3;
-        int measuredWidth = ((getMeasuredWidth() - pl.M(16.0f)) - ceil) - i3;
-        int measuredHeight = getMeasuredHeight();
-        jncVar.h = measuredWidth;
-        jncVar.i = measuredHeight;
-        View view = jncVar.v;
-        if (view != null) {
-            view.invalidate();
-        }
-        zn4Var.a = ceil;
-        this.h = ceil;
     }
 
     @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.a < 1.0f) {
-            return false;
-        }
-        PhotoViewer photoViewer = this.s;
-        if (photoViewer.q3.e(motionEvent.getX() - pl.M(2.0f), motionEvent.getY(), motionEvent.getAction())) {
-            getParent().requestDisallowInterceptTouchEvent(true);
-            photoViewer.r3.invalidate();
-        }
-        return true;
+    public final boolean isShown() {
+        return this.r;
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.d) {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float e = this.s.e(false, this.r ? 1.0f : 0.0f);
+        if (e <= 0.0f) {
             return;
         }
-        super.requestLayout();
+        zn znVar = this.b;
+        float c = znVar.c() + this.e;
+        zn znVar2 = this.h;
+        float c2 = znVar2.c() + c + ul.M(18.0f);
+        float f = ((1.0f - e) * (-ul.M(8.0f))) + this.x;
+        RectF rectF = ul.P;
+        rectF.set((getWidth() - c2) / 2.0f, ul.O(10.0f) + f, (getWidth() + c2) / 2.0f, ul.O(33.0f) + f);
+        Paint paint = this.a;
+        int alpha = paint.getAlpha();
+        paint.setAlpha((int) (alpha * e));
+        canvas.drawRoundRect(rectF, ul.O(12.0f), ul.O(12.0f), paint);
+        paint.setAlpha(alpha);
+        canvas.save();
+        canvas.translate(((getWidth() - c2) / 2.0f) + ul.M(9.0f), f + ul.M(9.5f));
+        znVar.setBounds(0, 0, (int) znVar.c(), ul.M(23.0f));
+        int i = (int) (e * 255.0f);
+        znVar.C = i;
+        znVar.draw(canvas);
+        canvas.translate(znVar.c(), 0.0f);
+        canvas.save();
+        canvas.translate((-(this.d.getWidth() - this.e)) / 2.0f, ((this.f / 2.0f) + (ul.M(23.0f) - this.d.getHeight())) / 2.0f);
+        this.c.setAlpha(i);
+        this.d.draw(canvas);
+        canvas.restore();
+        canvas.translate(this.e, 0.0f);
+        znVar2.setBounds(0, 0, (int) znVar2.c(), ul.M(23.0f));
+        znVar2.C = i;
+        znVar2.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        this.x = a.getCurrentActionBarHeight() + ul.m;
+        this.b.N = size;
+        this.h.N = size;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), er8.B(43.0f, this.x, TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.b == drawable || this.h == drawable || super.verifyDrawable(drawable);
     }
 }

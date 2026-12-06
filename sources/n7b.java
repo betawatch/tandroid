@@ -1,93 +1,221 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
 public final class n7b {
-    public static final n7b f = new n7b(l1c.b, 0, 0, 0);
-    public final int a;
-    public final l1c b;
-    public final int c;
-    public final int d;
-    public final byte e;
+    public final byte a;
+    public final ArrayList b;
+    public final Bitmap d;
+    public int e;
+    public int j;
+    public v9c l;
+    public final Paint m;
+    public long n;
+    public long o;
+    public final RectF c = new RectF();
+    public final Paint f = new Paint(3);
+    public final Rect g = new Rect();
+    public float h = 1.0f;
+    public final float i = 1.0f;
+    public boolean k = true;
 
-    public n7b(l1c l1cVar, int i, int i2, int i3) {
-        this.b = l1cVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public n7b(int i, int i2) {
         this.a = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i2 > 62 ? (byte) 21 : i2 > 31 ? (byte) 20 : i2 > 0 ? (byte) 10 : (byte) 0;
-    }
-
-    public final n7b a(int i) {
-        l1c l1cVar = this.b;
-        int i2 = this.a;
-        int i3 = this.d;
-        if (i2 == 4 || i2 == 2) {
-            int[] iArr = ek5.b[i2];
-            i2 = 0;
-            int i4 = iArr[0];
-            int i5 = 65535 & i4;
-            int i6 = i4 >> 16;
-            l1cVar.getClass();
-            i3 += i6;
-            l1cVar = new hta(l1cVar, i5, i6);
+        this.j = i2;
+        this.b = new ArrayList(i2);
+        for (int i3 = 0; i3 < i2; i3++) {
+            this.b.add(new m7b(this));
         }
-        int i7 = this.c;
-        int i8 = (i7 == 0 || i7 == 31) ? 18 : i7 == 62 ? 9 : 8;
-        int i9 = i7 + 1;
-        n7b n7bVar = new n7b(l1cVar, i2, i9, i3 + i8);
-        return i9 == 2078 ? n7bVar.b(i + 1) : n7bVar;
-    }
-
-    public final n7b b(int i) {
-        int i2 = this.c;
-        if (i2 == 0) {
-            return this;
+        int M = ul.M(10.0f);
+        Bitmap createBitmap = Bitmap.createBitmap(M, M, Bitmap.Config.ARGB_8888);
+        this.d = createBitmap;
+        Path path = new Path();
+        float f = M >> 1;
+        int i4 = (int) (0.85f * f);
+        path.moveTo(0.0f, f);
+        float f2 = i4;
+        path.lineTo(f2, f2);
+        path.lineTo(f, 0.0f);
+        float f3 = M - i4;
+        path.lineTo(f3, f2);
+        float f4 = M;
+        path.lineTo(f4, f);
+        path.lineTo(f3, f3);
+        path.lineTo(f, f4);
+        path.lineTo(f2, f3);
+        path.lineTo(0.0f, f);
+        path.close();
+        Canvas canvas = new Canvas(createBitmap);
+        Paint paint = new Paint();
+        paint.setColor(svb.r1(0.75f, -1));
+        canvas.drawPath(path, paint);
+        if (Build.VERSION.SDK_INT < 29) {
+            this.l = null;
+            this.m = null;
+            return;
         }
-        l1c l1cVar = this.b;
-        l1cVar.getClass();
-        return new n7b(new oj0(l1cVar, i - i2, i2), this.a, 0, this.d);
-    }
-
-    public final boolean c(n7b n7bVar) {
-        int i = this.d + (ek5.b[this.a][n7bVar.a] >> 16);
-        int i2 = n7bVar.c;
-        int i3 = this.c;
-        if (i3 < i2) {
-            i += n7bVar.e - this.e;
-        } else if (i3 > i2 && i2 > 0) {
-            i += 10;
+        v9c v9cVar = new v9c(i2);
+        this.l = v9cVar;
+        float width = createBitmap.getWidth();
+        float height = createBitmap.getHeight();
+        for (int i5 = 0; i5 < v9cVar.b; i5++) {
+            v9c.d((float[]) v9cVar.d, i5, 0.0f, 0.0f, width, height);
         }
-        return i <= n7bVar.d;
+        this.m = t4.a(createBitmap);
     }
 
-    public final n7b d(int i, int i2) {
-        int i3 = this.d;
-        l1c l1cVar = this.b;
-        int i4 = this.a;
-        if (i != i4) {
-            int i5 = ek5.b[i4][i];
-            int i6 = 65535 & i5;
-            int i7 = i5 >> 16;
-            l1cVar.getClass();
-            i3 += i7;
-            l1cVar = new hta(l1cVar, i6, i7);
+    public final void a(Canvas canvas, int i) {
+        b(canvas, i, 1.0f);
+    }
+
+    public final void b(Canvas canvas, int i, float f) {
+        if (wc6.e(131072)) {
+            int i2 = this.j;
+            ArrayList arrayList = this.b;
+            int min = Math.min(i2, arrayList.size());
+            float f2 = 2.0f;
+            if (this.l != null) {
+                Bitmap bitmap = this.d;
+                float width = bitmap.getWidth();
+                float height = bitmap.getHeight();
+                for (int i3 = 0; i3 < min; i3++) {
+                    m7b m7bVar = (m7b) arrayList.get(i3);
+                    float f3 = m7bVar.i * m7bVar.e * f;
+                    float f4 = (width / 2.0f) * f3;
+                    float f5 = (height / 2.0f) * f3;
+                    v9c v9cVar = this.l;
+                    float f6 = m7bVar.a;
+                    float f7 = m7bVar.b;
+                    v9c.d((float[]) v9cVar.c, i3, f6 - f4, f7 - f5, f6 + f4, f7 + f5);
+                    this.l.s(i3, qo2.o(i, (int) (Utilities.l(m7bVar.h * f) * 255.0f)));
+                }
+                t4.c(canvas, this.l, min, this.m);
+            } else {
+                if (this.e != i) {
+                    this.e = i;
+                    this.f.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+                }
+                int i4 = 0;
+                while (i4 < min) {
+                    m7b m7bVar2 = (m7b) arrayList.get(i4);
+                    float f8 = m7bVar2.h * f;
+                    n7b n7bVar = m7bVar2.j;
+                    Paint paint = n7bVar.f;
+                    Rect rect = n7bVar.g;
+                    Bitmap bitmap2 = n7bVar.d;
+                    paint.setAlpha((int) (f8 * 255.0f));
+                    float f9 = f2;
+                    rect.set((int) iq1.h((bitmap2.getWidth() / f2) * m7bVar2.i, m7bVar2.e, f8, m7bVar2.a), (int) iq1.h((bitmap2.getHeight() / f2) * m7bVar2.i, m7bVar2.e, f8, m7bVar2.b), (int) f10.x((bitmap2.getWidth() / f2) * m7bVar2.i, m7bVar2.e, f8, m7bVar2.a), (int) f10.x((bitmap2.getHeight() / f9) * m7bVar2.i, m7bVar2.e, f8, m7bVar2.b));
+                    canvas.drawBitmap(bitmap2, (Rect) null, rect, paint);
+                    i4++;
+                    f2 = f9;
+                }
+            }
+            this.k = false;
         }
-        int i8 = i == 2 ? 4 : 5;
-        l1cVar.getClass();
-        return new n7b(new hta(l1cVar, i2, i8), i, 0, i3 + i8);
     }
 
-    public final n7b e(int i, int i2) {
-        int i3 = this.a;
-        int i4 = i3 == 2 ? 4 : 5;
-        int i5 = ek5.d[i3][i];
-        l1c l1cVar = this.b;
-        l1cVar.getClass();
-        return new n7b(new hta(new hta(l1cVar, i5, i4), i2, 5), i3, 0, this.d + i4 + 5);
+    public final void c(m7b m7bVar, long j, boolean z) {
+        m7bVar.f = j;
+        bcd bcdVar = Utilities.c;
+        long W1 = (long) (ul.W1(bcdVar.nextFloat(), 500, 2500) * this.i);
+        m7bVar.g = W1;
+        if (z) {
+            m7bVar.f -= (long) (Utilities.l(bcdVar.nextFloat()) * W1);
+        }
+        RectF rectF = this.c;
+        m7bVar.a = ul.T1(rectF.left, rectF.right, bcdVar.nextFloat());
+        m7bVar.b = ul.T1(rectF.top, rectF.bottom, bcdVar.nextFloat());
+        if (this.a == 0) {
+            m7bVar.c = ul.M(ul.T1(-7.0f, -18.0f, bcdVar.nextFloat()));
+            m7bVar.d = ul.M(ul.T1(-2.0f, 2.0f, bcdVar.nextFloat()));
+        } else {
+            m7bVar.c = rectF.centerX() - m7bVar.a;
+            m7bVar.d = rectF.centerY() - m7bVar.b;
+            float M = ul.M(ul.T1(1.0f, 4.0f, bcdVar.nextFloat()));
+            float f = m7bVar.c;
+            float f2 = m7bVar.d;
+            float sqrt = M / ((float) Math.sqrt((f2 * f2) + (f * f)));
+            m7bVar.c *= sqrt;
+            m7bVar.d *= sqrt;
+        }
+        m7bVar.i = ul.T1(0.4f, 1.0f, bcdVar.nextFloat());
+        m7bVar.e = ul.T1(0.8f, 1.2f, bcdVar.nextFloat()) * 0.7f;
     }
 
-    public final String toString() {
-        return String.format("%s bits=%d bytes=%d", ek5.a[this.a], Integer.valueOf(this.d), Integer.valueOf(this.c));
+    public final boolean d() {
+        if (wc6.e(131072)) {
+            long currentTimeMillis = System.currentTimeMillis();
+            float min = (Math.min(this.o - currentTimeMillis, 16L) / 1000.0f) * this.h;
+            int i = 0;
+            while (true) {
+                int i2 = this.j;
+                ArrayList arrayList = this.b;
+                if (i >= Math.min(i2, arrayList.size())) {
+                    break;
+                }
+                m7b m7bVar = (m7b) arrayList.get(i);
+                long j = m7bVar.g;
+                float f = j <= 0 ? 2.0f : (currentTimeMillis - m7bVar.f) / j;
+                if (f > 1.0f) {
+                    c(m7bVar, currentTimeMillis, this.k);
+                    f = 0.0f;
+                }
+                m7bVar.a = (m7bVar.c * min) + m7bVar.a;
+                m7bVar.b = (m7bVar.d * min) + m7bVar.b;
+                float f2 = 4.0f * f;
+                m7bVar.h = f2 - (f * f2);
+                i++;
+            }
+            this.o = currentTimeMillis;
+            long j2 = this.n;
+            if (j2 == 0 || j2 - currentTimeMillis >= 66) {
+                this.n = currentTimeMillis;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void e() {
+        if (this.a != 2) {
+            return;
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            m7b m7bVar = (m7b) arrayList.get(i);
+            if (!this.c.contains((int) m7bVar.a, (int) m7bVar.b)) {
+                c(m7bVar, currentTimeMillis, this.k);
+            }
+            i++;
+        }
+    }
+
+    public final void f(int i, int i2, int i3, int i4) {
+        this.c.set(i, i2, i3, i4);
+        e();
+    }
+
+    public final void g(RectF rectF) {
+        this.c.set(rectF);
+        e();
     }
 }

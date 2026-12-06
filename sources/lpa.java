@@ -1,38 +1,84 @@
 // default package
 
 import android.content.Context;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import android.graphics.drawable.GradientDrawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class lpa extends mh3 {
-    public final /* synthetic */ mpa b5;
+public final class lpa extends FrameLayout implements kvb {
+    public final nvb a;
+    public final c29 b;
+    public final View c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lpa(mpa mpaVar, Context context) {
-        super(context, true);
-        this.b5 = mpaVar;
+    public lpa(int i, Context context, boolean z, nvb nvbVar, kna knaVar) {
+        super(context);
+        this.a = nvbVar;
+        c29 c29Var = new c29(context, nvbVar);
+        c29Var.F0 = true;
+        this.b = c29Var;
+        int i2 = svb.i6;
+        kg0 f0 = svb.f0(svb.w0(i2, nvbVar), 2, -1);
+        mwb M = qwb.M(i2);
+        c29Var.setBackground(f0);
+        qwb.j(c29Var, f0, null, M, nvbVar);
+        addView(c29Var, n0f.c(-2.0f, -1));
+        View view = new View(context);
+        this.c = view;
+        view.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{svb.r1(0.4f, svb.t0(nvbVar)), svb.t0(nvbVar)}));
+        addView(view, n0f.c(60.0f, -1));
+        g61 g61Var = new g61(nvbVar, context, true);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) fg6.M0(z ? 2131748073 : 2131748071, null));
+        spannableStringBuilder.append((CharSequence) " ");
+        SpannableString spannableString = new SpannableString("l");
+        spannableString.setSpan(new ro2(R.drawable.msg_mini_lock2, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) spannableString);
+        g61Var.i(spannableStringBuilder, false, true);
+        addView(g61Var, n0f.d(-1, 48.0f, 48, 14.0f, 38.0f, 14.0f, 0.0f));
+        g61Var.setOnClickListener(new gu8(knaVar, (byte) 27));
+        db6 db6Var = new db6(context, nvbVar);
+        db6Var.setTextSize(1, 13.0f);
+        db6Var.setTextAlignment(4);
+        db6Var.setGravity(17);
+        qwb.X(db6Var, svb.G6, nvbVar);
+        qwb.G(db6Var, svb.n6, nvbVar);
+        db6Var.setLineSpacing(ul.M(3.0f), 1.0f);
+        SpannableStringBuilder P2 = ul.P2(fg6.M0(z ? 2131748072 : 2131748070, null), -1, 2, new kna(knaVar, (byte) 3), null);
+        SpannableString spannableString2 = new SpannableString(String.valueOf(qh7.s1(i).n4.c2.f()));
+        spannableString2.setSpan(new vfc(ul.o()), 0, spannableString2.length(), 33);
+        db6Var.setText(ul.I2(P2, spannableString2, "%s"));
+        addView(db6Var, n0f.d(-1, -2.0f, 49, 24.0f, 96.0f, 24.0f, 12.0f));
     }
 
-    @Override // mh3
-    public final boolean X() {
-        return false;
+    @Override // kvb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(svb.d6));
     }
 
-    @Override // mh3
-    public final boolean getIsPinned() {
-        mpa mpaVar = this.b5;
-        ArrayList arrayList = mpaVar.f;
-        hna hnaVar = mpaVar.s;
-        if (hnaVar == null || hnaVar.getAdapter() != mpaVar) {
-            return false;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(145.0f), TLObject.FLAG_30));
+    }
+
+    @Override // kvb
+    public final void updateColors() {
+        nvb nvbVar = this.a;
+        View view = this.c;
+        if (view != null) {
+            try {
+                if (view.getBackground() instanceof GradientDrawable) {
+                    ((GradientDrawable) view.getBackground()).setColors(new int[]{svb.r1(0.4f, svb.t0(nvbVar)), svb.t0(nvbVar)});
+                }
+            } catch (Exception e) {
+                if4.g(e, true);
+            }
         }
-        mpaVar.s.getClass();
-        int S = RecyclerView.S(this);
-        if (S < 0 || S >= arrayList.size()) {
-            return false;
-        }
-        return ((d0a) arrayList.get(S)).b;
     }
 }

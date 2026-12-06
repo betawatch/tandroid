@@ -1,129 +1,150 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.utils.recorder.audio.c;
+import android.app.Activity;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import androidx.core.content.FileProvider;
+import java.io.File;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class u30 implements Runnable {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class u30 implements DialogInterface.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ u30(Object obj, long j, long j2, byte b) {
+    public /* synthetic */ u30(Object obj, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.c = j2;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ahc ahcVar;
-        byte b = 1;
-        switch (this.a) {
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        byte b = this.a;
+        byte b2 = 3;
+        int i2 = 0;
+        int i3 = 1;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                f40 f40Var = (f40) this.d;
-                long j = this.b;
-                long j2 = this.c;
-                if (f40Var.G == 7) {
-                    long j3 = ((j - j2) * 48000) / 1000;
-                    f40Var.p = j3;
-                    f40Var.r = 0L;
-                    f40Var.s = f40.r(j3);
-                    f40Var.i();
-                    break;
-                }
+                mw9 mw9Var = (mw9) obj;
+                mw9Var.getClass();
+                eqd.b.b(i == 0 ? h40.a : h40.b);
+                ((v30) mw9Var.c).g(2);
                 break;
             case 1:
-                k30 k30Var = (k30) this.d;
-                long j4 = this.b;
-                long j5 = this.c;
-                f40 f40Var2 = (f40) k30Var.c;
-                if (j4 == f40Var2.o) {
-                    f40Var2.n = null;
-                    f40Var2.p += j5;
-                    f40Var2.q = 0L;
-                    f40Var2.i.removeCallbacks(f40Var2.D);
-                    int i = f40Var2.G;
-                    if (i != 10) {
-                        if (i != 9) {
-                            if (!f40Var2.v) {
-                                if (i == 4) {
-                                    d40 d40Var = f40Var2.z;
-                                    if (d40Var != null) {
-                                        long j6 = f40Var2.j();
-                                        f40Var2.r = 0L;
-                                        f40Var2.s = j6;
-                                        f40Var2.j.execute(new c(f40Var2, d40Var, b));
-                                        break;
-                                    } else {
-                                        f40Var2.g(new IllegalStateException("Output generation is missing"));
-                                        break;
-                                    }
-                                }
-                            } else {
-                                f40Var2.v = false;
-                                f40Var2.i();
+                xl3 xl3Var = (xl3) obj;
+                if (i != 0) {
+                    if (i == 1 && xl3Var.f0 != null) {
+                        while (true) {
+                            wl3[] wl3VarArr = xl3Var.f0;
+                            if (i2 >= wl3VarArr.length) {
                                 break;
+                            } else {
+                                wl3 wl3Var = wl3VarArr[i2];
+                                if (wl3Var.s == 0 && wl3Var.getVisibility() == 0) {
+                                    sh3 m3 = xl3.m3(xl3Var.f0[i2]);
+                                    tl3 tl3Var = xl3Var.f0[i2].a;
+                                    int i4 = tl3.D3;
+                                    tl3Var.J1(true, m3);
+                                }
+                                i2++;
                             }
-                        } else {
-                            f40Var2.c();
-                            f40Var2.t();
-                            break;
                         }
-                    } else {
-                        f40Var2.c();
-                        f40Var2.t();
-                        f40Var2.l("cancelled");
-                        break;
                     }
+                } else {
+                    gk7 messagesStorage = xl3Var.getMessagesStorage();
+                    messagesStorage.a.b(new vh7(messagesStorage, i3, b2));
+                    break;
                 }
                 break;
             case 2:
-                ((ua2) this.d).j0(this.b, this.c);
-                break;
-            case 3:
-                dp3 dp3Var = (dp3) this.d;
-                long j7 = this.b;
-                dp3Var.l(j7, Math.max(120L, this.c - j7));
-                break;
-            case 4:
-                kh7 kh7Var = (kh7) this.d;
-                long j8 = this.b;
-                long j9 = this.c;
-                lm6 lm6Var = kh7Var.L1;
-                HashMap hashMap = kh7Var.N1;
-                if (j8 == 0) {
-                    dh7 dh7Var = (dh7) lm6Var.f(j9);
-                    if (dh7Var != null) {
-                        kh7Var.P(dh7Var);
-                        kh7Var.K1.remove(dh7Var);
-                        lm6Var.l(j9);
-                        break;
-                    }
+                hm6 hm6Var = (hm6) obj;
+                if (i != 0) {
+                    ProfileActivity.w3(hm6Var.h0.getParentActivity(), false);
+                    break;
                 } else {
-                    String str = j9 + "_" + j8;
-                    dh7 dh7Var2 = (dh7) hashMap.get(str);
-                    if (dh7Var2 != null) {
-                        kh7Var.P(dh7Var2);
-                        kh7Var.M1.remove(dh7Var2);
-                        hashMap.remove(str);
-                        break;
+                    j21.a = !j21.a;
+                    a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("logsEnabled", j21.a).commit();
+                    h41.b0(hm6Var.h0).Q(R.raw.chats_infotip, 36, j21.a ? "Logs enabled." : "Logs disabled.").j();
+                    if (j21.a) {
+                        er8.q(a.s, new StringBuilder("app start time = "));
+                        try {
+                            if4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
+                            break;
+                        } catch (Exception e) {
+                            if4.g(e, true);
+                            return;
+                        }
                     }
                 }
                 break;
-            default:
-                p5d p5dVar = (p5d) this.d;
-                long j10 = this.b;
-                long j11 = this.c;
-                p5dVar.h = j10;
-                p5dVar.n = j11;
-                wa waVar = p5dVar.a;
-                if (waVar != null && (ahcVar = waVar.g3) != null && waVar.H) {
-                    ahcVar.O(true);
+            case 3:
+                r78 r78Var = (r78) obj;
+                if (i != 0) {
+                    if (i == 1) {
+                        r78Var.x = "female";
+                        r78Var.Z[4].setText(fg6.M0(2131747244, null));
+                        break;
+                    }
+                } else {
+                    r78Var.x = "male";
+                    r78Var.Z[4].setText(fg6.M0(2131747183, null));
                     break;
+                }
+                break;
+            case 4:
+                ((VoIPService) obj).lambda$toggleSpeakerphoneOrShowRouteSheet$90(dialogInterface, i);
+                break;
+            default:
+                vn2 vn2Var = (vn2) obj;
+                d4d d4dVar = (d4d) vn2Var.e;
+                Activity activity = (Activity) vn2Var.c;
+                try {
+                    if (i != 0) {
+                        if (i != 1) {
+                            if (i != 2) {
+                                if (i == 3) {
+                                    d4dVar.b(null, null, false);
+                                    break;
+                                }
+                            } else {
+                                d4dVar.a();
+                                break;
+                            }
+                        } else {
+                            vn2Var.C();
+                            break;
+                        }
+                    } else {
+                        try {
+                            Intent intent = new Intent("android.media.action.IMAGE_CAPTURE");
+                            File r0 = ul.r0(null, false);
+                            if (r0 != null) {
+                                if (Build.VERSION.SDK_INT >= 24) {
+                                    a.d();
+                                    intent.putExtra("output", FileProvider.c(activity, "org.telegram.messenger.beta.provider", r0));
+                                    intent.addFlags(2);
+                                    intent.addFlags(1);
+                                } else {
+                                    intent.putExtra("output", Uri.fromFile(r0));
+                                }
+                                vn2Var.b = r0.getAbsolutePath();
+                            }
+                            activity.startActivityForResult(intent, 10);
+                            break;
+                        } catch (Exception e2) {
+                            if4.g(e2, true);
+                            return;
+                        }
+                    }
+                } catch (Exception e3) {
+                    if4.g(e3, true);
                 }
                 break;
         }

@@ -1,31 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class st2 extends rt2 {
-    public double d;
-    public double e;
-    public double f;
-    public double g;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public final tt2 u(fu2 fu2Var) {
-        double d = this.d;
-        r(d >= this.e && d <= this.f, Double.valueOf(d));
-        tt2 tt2Var = new tt2(s(), this.d, this.e, this.f, this.g, this.a);
-        q(fu2Var, tt2Var);
-        return tt2Var;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class st2 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ConferenceCall b;
+    public final /* synthetic */ long c;
+
+    public /* synthetic */ st2(ConferenceCall conferenceCall, long j, byte b) {
+        this.a = b;
+        this.b = conferenceCall;
+        this.c = j;
     }
 
-    public final void v(double d) {
-        if (d >= 0.0d) {
-            this.g = d;
-        } else {
-            throw new IllegalArgumentException("precision " + d);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        long j = this.c;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
+            case 0:
+                conferenceCall.lambda$updateParticipants$11(j, tLObject, tL_error);
+                break;
+            case 1:
+                conferenceCall.lambda$pull_outbound$6(j, tLObject, tL_error);
+                break;
+            default:
+                conferenceCall.lambda$kick$13(j, tLObject, tL_error);
+                break;
         }
-    }
-
-    public final void w() {
-        this.e = 0.0d;
-        this.f = Double.MAX_VALUE;
     }
 }

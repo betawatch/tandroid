@@ -1,101 +1,24 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class qz5 extends hi6 implements gr3, jt5 {
-    public a06 d;
+public enum qz5 {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(r61.class, r61.c),
+    s(Integer.class, null),
+    w(Object.class, null);
 
-    @Override // jt5
-    public final ys7 b() {
-        return null;
-    }
+    public final Class a;
 
-    @Override // gr3
-    public final void dispose() {
-        qz5 qz5Var;
-        Unsafe unsafe;
-        long j;
-        a06 j2 = j();
-        while (true) {
-            Object v = j2.v();
-            if (v instanceof qz5) {
-                if (v != this) {
-                    return;
-                }
-                do {
-                    unsafe = rx.a;
-                    j = a06.b;
-                    if (unsafe.compareAndSwapObject(j2, j, v, lnd.g)) {
-                        return;
-                    }
-                } while (unsafe.getObjectVolatile(j2, j) == v);
-            } else {
-                if (!(v instanceof jt5) || ((jt5) v).b() == null) {
-                    return;
-                }
-                while (true) {
-                    Object f = this.f();
-                    if (f instanceof ug9) {
-                        return;
-                    }
-                    if (f == this) {
-                        return;
-                    }
-                    f.getClass();
-                    hi6 hi6Var = (hi6) f;
-                    Unsafe unsafe2 = rx.a;
-                    long j3 = hi6.c;
-                    ug9 ug9Var = (ug9) unsafe2.getObjectVolatile(hi6Var, j3);
-                    if (ug9Var == null) {
-                        ug9Var = new ug9(hi6Var);
-                        unsafe2.putObjectVolatile(hi6Var, j3, ug9Var);
-                    }
-                    ug9 ug9Var2 = ug9Var;
-                    while (true) {
-                        Unsafe unsafe3 = rx.a;
-                        long j4 = hi6.a;
-                        qz5Var = this;
-                        if (unsafe3.compareAndSwapObject(qz5Var, j4, f, ug9Var2)) {
-                            hi6Var.d();
-                            return;
-                        } else if (unsafe3.getObjectVolatile(qz5Var, j4) != f) {
-                            break;
-                        } else {
-                            this = qz5Var;
-                        }
-                    }
-                    this = qz5Var;
-                }
-            }
-        }
-    }
-
-    @Override // jt5
-    public final boolean isActive() {
-        return true;
-    }
-
-    public final a06 j() {
-        a06 a06Var = this.d;
-        if (a06Var != null) {
-            return a06Var;
-        }
-        yv5.e("job");
-        throw null;
-    }
-
-    public boolean k() {
-        return false;
-    }
-
-    public void l(Throwable th) {
-        throw null;
-    }
-
-    @Override // hi6
-    public final String toString() {
-        return getClass().getSimpleName() + '@' + kb3.a(this) + "[job@" + kb3.a(j()) + ']';
+    qz5(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

@@ -1,30 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class e57 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n57 b;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ e57(n57 n57Var, byte b) {
-        this.a = b;
-        this.b = n57Var;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class e57 {
+    public byte a = 0;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public String e;
+    public float f;
+    public TLRPC.Photo g;
+    public TLRPC.Document h;
+    public TLRPC.Document i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public boolean n;
+
+    public final boolean a() {
+        return this.a == 1;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        n57 n57Var = this.b;
-        switch (b) {
-            case 0:
-                n57Var.e();
-                break;
-            case 1:
-                n57.k(n57Var.q, true, true);
-                break;
-            default:
-                n57Var.e();
-                break;
+    public final boolean b() {
+        if (this.a == 2) {
+            return (this.b || this.c || this.d) ? this.h != null : this.g != null;
         }
+        return false;
     }
 }

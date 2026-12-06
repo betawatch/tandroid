@@ -1,1352 +1,415 @@
 // default package
 
-import android.text.Layout;
-import android.text.TextUtils;
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.ArrayDeque;
+import android.util.SparseArray;
+import android.util.SparseBooleanArray;
+import android.util.SparseIntArray;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.telegram.messenger.voip.CallAudioDevice;
-import org.telegram.tgnet.TLObject;
-import org.xmlpull.v1.XmlPullParser;
-import org.xmlpull.v1.XmlPullParserException;
-import org.xmlpull.v1.XmlPullParserFactory;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class cec implements bmb {
-    public static final Pattern b = Pattern.compile("^([0-9][0-9]+):([0-9][0-9]):([0-9][0-9])(?:(\\.[0-9]+)|:([0-9][0-9])(?:\\.([0-9]+))?)?$");
-    public static final Pattern c = Pattern.compile("^([0-9]+(?:\\.[0-9]+)?)(h|m|s|ms|f|t)$");
-    public static final Pattern d = Pattern.compile("^(([0-9]*.)?[0-9]+)(px|em|%)$");
-    public static final Pattern e = Pattern.compile("^([-+]?\\d+\\.?\\d*?)%$");
-    public static final Pattern f = Pattern.compile("^([-+]?\\d+\\.?\\d*?)% ([-+]?\\d+\\.?\\d*?)%$");
-    public static final Pattern h = Pattern.compile("^([-+]?\\d+\\.?\\d*?)px ([-+]?\\d+\\.?\\d*?)px$");
-    public static final Pattern n = Pattern.compile("^(\\d+) (\\d+)$");
-    public static final bec r = new bec(30.0f, 1, 1);
-    public final XmlPullParserFactory a;
+public final class cec implements ia4 {
+    public final byte a;
+    public final int b;
+    public final List c;
+    public final r48 d;
+    public final SparseIntArray e;
+    public final rd f;
+    public final hmb g;
+    public final SparseArray h;
+    public final SparseBooleanArray i;
+    public final SparseBooleanArray j;
+    public final r49 k;
+    public hn4 l;
+    public ka4 m;
+    public int n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public fec r;
+    public int s;
+    public int t;
 
-    public cec() {
-        try {
-            XmlPullParserFactory newInstance = XmlPullParserFactory.newInstance();
-            this.a = newInstance;
-            newInstance.setNamespaceAware(true);
-        } catch (XmlPullParserException e2) {
-            ucc.g("Couldn't create XmlPullParserFactory instance", e2);
-            throw null;
-        }
-    }
-
-    public static eec a(eec eecVar) {
-        return eecVar == null ? new eec() : eecVar;
-    }
-
-    public static boolean b(String str) {
-        return str.equals("tt") || str.equals("head") || str.equals("body") || str.equals("div") || str.equals("p") || str.equals("span") || str.equals("br") || str.equals("style") || str.equals("styling") || str.equals("layout") || str.equals("region") || str.equals("metadata") || str.equals("image") || str.equals("data") || str.equals("information");
-    }
-
-    public static int c(XmlPullParser xmlPullParser) {
-        String attributeValue = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "cellResolution");
-        if (attributeValue == null) {
-            return 15;
-        }
-        Matcher matcher = n.matcher(attributeValue);
-        if (!matcher.matches()) {
-            qnd.f("TtmlParser", "Ignoring malformed cell resolution: ".concat(attributeValue));
-            return 15;
-        }
-        try {
-            String group = matcher.group(1);
-            group.getClass();
-            int parseInt = Integer.parseInt(group);
-            String group2 = matcher.group(2);
-            group2.getClass();
-            int parseInt2 = Integer.parseInt(group2);
-            q4f.b(parseInt, parseInt2, "Invalid cell resolution %s %s", (parseInt == 0 || parseInt2 == 0) ? false : true);
-            return parseInt2;
-        } catch (NumberFormatException unused) {
-            qnd.f("TtmlParser", "Ignoring malformed cell resolution: ".concat(attributeValue));
-            return 15;
-        }
-    }
-
-    public static void d(String str, eec eecVar) {
-        Matcher matcher;
-        String group;
-        String str2 = wjc.a;
-        String[] split = str.split("\\s+", -1);
-        int length = split.length;
-        Pattern pattern = d;
-        if (length == 1) {
-            matcher = pattern.matcher(str);
-        } else {
-            if (split.length != 2) {
-                throw new tlb(io9.k(new StringBuilder("Invalid number of entries for fontSize: "), split.length, "."));
-            }
-            matcher = pattern.matcher(split[1]);
-            qnd.f("TtmlParser", "Multiple values in fontSize attribute. Picking the second value for vertical font size and ignoring the first.");
-        }
-        if (!matcher.matches()) {
-            throw new tlb(wx6.o("Invalid expression for fontSize: '", str, "'."));
-        }
-        group = matcher.group(3);
-        group.getClass();
-        switch (group) {
-            case "%":
-                eecVar.j = 3;
-                break;
-            case "em":
-                eecVar.j = 2;
-                break;
-            case "px":
-                eecVar.j = 1;
-                break;
-            default:
-                throw new tlb(wx6.o("Invalid unit for fontSize: '", group, "'."));
-        }
-        String group2 = matcher.group(1);
-        group2.getClass();
-        eecVar.k = Float.parseFloat(group2);
-    }
-
-    public static bec e(XmlPullParser xmlPullParser) {
-        float f2;
-        String attributeValue = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "frameRate");
-        int parseInt = attributeValue != null ? Integer.parseInt(attributeValue) : 30;
-        String attributeValue2 = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "frameRateMultiplier");
-        if (attributeValue2 != null) {
-            String str = wjc.a;
-            q4f.e("frameRateMultiplier doesn't have 2 parts", attributeValue2.split(" ", -1).length == 2);
-            f2 = Integer.parseInt(r2[0]) / Integer.parseInt(r2[1]);
-        } else {
-            f2 = 1.0f;
-        }
-        bec becVar = r;
-        int i = becVar.b;
-        String attributeValue3 = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "subFrameRate");
-        if (attributeValue3 != null) {
-            i = Integer.parseInt(attributeValue3);
-        }
-        int i2 = becVar.c;
-        String attributeValue4 = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "tickRate");
-        if (attributeValue4 != null) {
-            i2 = Integer.parseInt(attributeValue4);
-        }
-        return new bec(parseInt * f2, i, i2);
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0234  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x01e7  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void f(XmlPullParser xmlPullParser, HashMap hashMap, int i, e79 e79Var, HashMap hashMap2, HashMap hashMap3) {
-        String a;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        float f7;
-        int i2;
-        float f8;
-        int i3;
-        String a2;
-        int i4;
-        dec decVar;
-        char c2;
-        String a3;
-        eec eecVar;
-        float parseFloat;
-        float parseFloat2;
-        String a4;
-        eec eecVar2;
-        String a5;
-        eec eecVar3;
-        String[] split;
-        do {
-            xmlPullParser.next();
-            if (wbf.c(xmlPullParser, "style")) {
-                String a6 = wbf.a(xmlPullParser, "style");
-                eec h2 = h(xmlPullParser, new eec());
-                if (a6 != null) {
-                    String trim = a6.trim();
-                    if (trim.isEmpty()) {
-                        split = new String[0];
-                    } else {
-                        String str = wjc.a;
-                        split = trim.split("\\s+", -1);
-                    }
-                    for (String str2 : split) {
-                        h2.a((eec) hashMap.get(str2));
-                    }
-                }
-                String str3 = h2.l;
-                if (str3 != null) {
-                    hashMap.put(str3, h2);
-                }
-            } else if (wbf.c(xmlPullParser, "region")) {
-                String a7 = wbf.a(xmlPullParser, "id");
-                if (a7 != null) {
-                    String a8 = wbf.a(xmlPullParser, "origin");
-                    if (a8 == null && (a5 = wbf.a(xmlPullParser, "style")) != null && (eecVar3 = (eec) hashMap.get(a5)) != null) {
-                        a8 = eecVar3.t;
-                    }
-                    int i5 = 2;
-                    Pattern pattern = h;
-                    Pattern pattern2 = f;
-                    if (a8 != null) {
-                        Matcher matcher = pattern2.matcher(a8);
-                        Matcher matcher2 = pattern.matcher(a8);
-                        if (matcher.matches()) {
-                            try {
-                                String group = matcher.group(1);
-                                group.getClass();
-                                f4 = Float.parseFloat(group) / 100.0f;
-                                String group2 = matcher.group(2);
-                                group2.getClass();
-                                f3 = Float.parseFloat(group2) / 100.0f;
-                                f2 = 100.0f;
-                            } catch (NumberFormatException unused) {
-                                qnd.f("TtmlParser", "Ignoring region with malformed origin: ".concat(a8));
-                            }
-                        } else if (!matcher2.matches()) {
-                            qnd.f("TtmlParser", "Ignoring region with unsupported origin: ".concat(a8));
-                        } else if (e79Var == null) {
-                            qnd.f("TtmlParser", "Ignoring region with missing tts:extent: ".concat(a8));
-                        } else {
-                            try {
-                                String group3 = matcher2.group(1);
-                                group3.getClass();
-                                int parseInt = Integer.parseInt(group3);
-                                String group4 = matcher2.group(2);
-                                group4.getClass();
-                                f2 = 100.0f;
-                                float f9 = parseInt / e79Var.b;
-                                float parseInt2 = Integer.parseInt(group4) / e79Var.c;
-                                f4 = f9;
-                                f3 = parseInt2;
-                            } catch (NumberFormatException unused2) {
-                                qnd.f("TtmlParser", "Ignoring region with malformed origin: ".concat(a8));
-                            }
-                        }
-                    } else {
-                        f2 = 100.0f;
-                        f3 = 0.0f;
-                        f4 = 0.0f;
-                    }
-                    String a9 = wbf.a(xmlPullParser, "extent");
-                    if (a9 == null && (a4 = wbf.a(xmlPullParser, "style")) != null && (eecVar2 = (eec) hashMap.get(a4)) != null) {
-                        a9 = eecVar2.u;
-                    }
-                    if (a9 != null) {
-                        Matcher matcher3 = pattern2.matcher(a9);
-                        Matcher matcher4 = pattern.matcher(a9);
-                        f5 = 1.0f;
-                        if (matcher3.matches()) {
-                            try {
-                                String group5 = matcher3.group(1);
-                                group5.getClass();
-                                parseFloat = Float.parseFloat(group5) / f2;
-                                String group6 = matcher3.group(2);
-                                group6.getClass();
-                                parseFloat2 = Float.parseFloat(group6) / f2;
-                            } catch (NumberFormatException unused3) {
-                                cq1.t("Ignoring region with malformed extent: ", a8, "TtmlParser");
-                            }
-                        } else if (!matcher4.matches()) {
-                            cq1.t("Ignoring region with unsupported extent: ", a8, "TtmlParser");
-                        } else if (e79Var == null) {
-                            cq1.t("Ignoring region with missing tts:extent: ", a8, "TtmlParser");
-                        } else {
-                            String group7 = matcher4.group(1);
-                            group7.getClass();
-                            int parseInt3 = Integer.parseInt(group7);
-                            String group8 = matcher4.group(2);
-                            group8.getClass();
-                            float f10 = parseInt3 / e79Var.b;
-                            parseFloat2 = Integer.parseInt(group8) / e79Var.c;
-                            parseFloat = f10;
-                        }
-                        f6 = parseFloat;
-                        f7 = parseFloat2;
-                    } else {
-                        f5 = 1.0f;
-                        f6 = 1.0f;
-                        f7 = 1.0f;
-                    }
-                    String a10 = wbf.a(xmlPullParser, "displayAlign");
-                    if (a10 == null && (a3 = wbf.a(xmlPullParser, "style")) != null && (eecVar = (eec) hashMap.get(a3)) != null) {
-                        a10 = eecVar.v;
-                    }
-                    if (a10 != null) {
-                        String c3 = wzd.c(a10);
-                        c3.getClass();
-                        if (c3.equals("center")) {
-                            i2 = i;
-                            f8 = f3 + (f7 / 2.0f);
-                            i3 = 1;
-                        } else if (c3.equals("after")) {
-                            i2 = i;
-                            f8 = f3 + f7;
-                            i3 = 2;
-                        }
-                        float f11 = f5 / i2;
-                        a2 = wbf.a(xmlPullParser, "writingMode");
-                        if (a2 != null) {
-                            String c4 = wzd.c(a2);
-                            c4.getClass();
-                            switch (c4.hashCode()) {
-                                case 3694:
-                                    if (c4.equals("tb")) {
-                                        c2 = 0;
-                                        break;
-                                    }
-                                    c2 = 65535;
-                                    break;
-                                case 3553396:
-                                    if (c4.equals("tblr")) {
-                                        c2 = 1;
-                                        break;
-                                    }
-                                    c2 = 65535;
-                                    break;
-                                case 3553576:
-                                    if (c4.equals("tbrl")) {
-                                        c2 = 2;
-                                        break;
-                                    }
-                                    c2 = 65535;
-                                    break;
-                                default:
-                                    c2 = 65535;
-                                    break;
-                            }
-                            switch (c2) {
-                                case 0:
-                                case 1:
-                                    i4 = i5;
-                                    break;
-                                case 2:
-                                    i4 = 1;
-                                    break;
-                            }
-                            decVar = new dec(a7, f4, f8, 0, i3, f6, f7, 1, f11, i4);
-                            if (decVar != null) {
-                                hashMap2.put(decVar.a, decVar);
-                            }
-                        }
-                        i5 = TLObject.FLAG_31;
-                        i4 = i5;
-                        decVar = new dec(a7, f4, f8, 0, i3, f6, f7, 1, f11, i4);
-                        if (decVar != null) {
-                        }
-                    }
-                    i2 = i;
-                    f8 = f3;
-                    i3 = 0;
-                    float f112 = f5 / i2;
-                    a2 = wbf.a(xmlPullParser, "writingMode");
-                    if (a2 != null) {
-                    }
-                    i5 = TLObject.FLAG_31;
-                    i4 = i5;
-                    decVar = new dec(a7, f4, f8, 0, i3, f6, f7, 1, f112, i4);
-                    if (decVar != null) {
-                    }
-                }
-                decVar = null;
-                if (decVar != null) {
-                }
-            } else if (wbf.c(xmlPullParser, "metadata")) {
-                do {
-                    xmlPullParser.next();
-                    if (wbf.c(xmlPullParser, "image") && (a = wbf.a(xmlPullParser, "id")) != null) {
-                        hashMap3.put(a, xmlPullParser.nextText());
-                    }
-                } while (!wbf.b(xmlPullParser, "metadata"));
-            }
-        } while (!wbf.b(xmlPullParser, "head"));
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    public static aec g(XmlPullParser xmlPullParser, aec aecVar, HashMap hashMap, bec becVar) {
-        long j;
-        char c2;
-        String[] split;
-        int attributeCount = xmlPullParser.getAttributeCount();
-        String[] strArr = null;
-        eec h2 = h(xmlPullParser, null);
-        String str = null;
-        String str2 = "";
-        long j2 = -9223372036854775807L;
-        long j3 = -9223372036854775807L;
-        long j4 = -9223372036854775807L;
-        for (int i = 0; i < attributeCount; i++) {
-            String attributeName = xmlPullParser.getAttributeName(i);
-            String attributeValue = xmlPullParser.getAttributeValue(i);
-            attributeName.getClass();
-            switch (attributeName.hashCode()) {
-                case -934795532:
-                    if (attributeName.equals("region")) {
-                        c2 = 0;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 99841:
-                    if (attributeName.equals("dur")) {
-                        c2 = 1;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 100571:
-                    if (attributeName.equals("end")) {
-                        c2 = 2;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 93616297:
-                    if (attributeName.equals("begin")) {
-                        c2 = 3;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 109780401:
-                    if (attributeName.equals("style")) {
-                        c2 = 4;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 1292595405:
-                    if (attributeName.equals("backgroundImage")) {
-                        c2 = 5;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                default:
-                    c2 = 65535;
-                    break;
-            }
-            switch (c2) {
-                case 0:
-                    if (hashMap.containsKey(attributeValue)) {
-                        str2 = attributeValue;
-                        break;
-                    } else {
-                        break;
-                    }
-                case 1:
-                    j4 = i(attributeValue, becVar);
-                    break;
-                case 2:
-                    j3 = i(attributeValue, becVar);
-                    break;
-                case 3:
-                    j2 = i(attributeValue, becVar);
-                    break;
-                case 4:
-                    String trim = attributeValue.trim();
-                    if (trim.isEmpty()) {
-                        split = new String[0];
-                    } else {
-                        String str3 = wjc.a;
-                        split = trim.split("\\s+", -1);
-                    }
-                    if (split.length > 0) {
-                        strArr = split;
-                        break;
-                    } else {
-                        break;
-                    }
-                case 5:
-                    if (attributeValue.startsWith("#")) {
-                        str = attributeValue.substring(1);
-                        break;
-                    } else {
-                        break;
-                    }
-            }
-        }
-        if (aecVar != null) {
-            long j5 = aecVar.d;
-            if (j5 != -9223372036854775807L) {
-                j2 = j2 != -9223372036854775807L ? j2 + j5 : j5;
-                if (j3 != -9223372036854775807L) {
-                    j3 += j5;
-                }
-            }
-        }
-        if (j3 == -9223372036854775807L) {
-            if (j4 != -9223372036854775807L) {
-                j3 = j2 + j4;
-            } else if (aecVar != null) {
-                long j6 = aecVar.e;
-                if (j6 != -9223372036854775807L) {
-                    j = j6;
-                    return new aec(xmlPullParser.getName(), null, j2, j, h2, strArr, str2, str, aecVar);
-                }
-            }
-        }
-        j = j3;
-        return new aec(xmlPullParser.getName(), null, j2, j, h2, strArr, str2, str, aecVar);
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:100:0x0295  */
-    /* JADX WARN: Removed duplicated region for block: B:112:0x02b3  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x0211  */
-    /* JADX WARN: Removed duplicated region for block: B:86:0x0240  */
-    /* JADX WARN: Type inference failed for: r9v1 */
-    /* JADX WARN: Type inference failed for: r9v2 */
-    /* JADX WARN: Type inference failed for: r9v3 */
-    /* JADX WARN: Type inference failed for: r9v4 */
-    /* JADX WARN: Type inference failed for: r9v5 */
-    /* JADX WARN: Type inference failed for: r9v6 */
-    /* JADX WARN: Type inference failed for: r9v7 */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static eec h(XmlPullParser xmlPullParser, eec eecVar) {
-        char c2;
-        ?? r9;
+    public cec(int i, int i2, hmb hmbVar, o0c o0cVar, rd rdVar) {
+        this.f = rdVar;
+        this.a = i;
+        this.b = i2;
+        this.g = hmbVar;
+        if (i == 1 || i == 2) {
+            this.c = Collections.singletonList(o0cVar);
+        } else {
+            ArrayList arrayList = new ArrayList();
+            this.c = arrayList;
+            arrayList.add(o0cVar);
+        }
+        this.d = new r48(0, new byte[9400]);
+        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
+        this.i = sparseBooleanArray;
+        this.j = new SparseBooleanArray();
+        SparseArray sparseArray = new SparseArray();
+        this.h = sparseArray;
+        this.e = new SparseIntArray();
+        this.k = new r49((byte) 1);
+        this.m = ka4.v;
+        this.t = -1;
+        sparseBooleanArray.clear();
+        sparseArray.clear();
+        SparseArray sparseArray2 = new SparseArray();
+        int size = sparseArray2.size();
+        for (int i3 = 0; i3 < size; i3++) {
+            sparseArray.put(sparseArray2.keyAt(i3), (fec) sparseArray2.valueAt(i3));
+        }
+        sparseArray.put(0, new p5a(new bec(this)));
+        this.r = null;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v10 */
+    /* JADX WARN: Type inference failed for: r2v11 */
+    /* JADX WARN: Type inference failed for: r2v3 */
+    /* JADX WARN: Type inference failed for: r2v4, types: [boolean, int] */
+    @Override // ia4
+    public final int b(ja4 ja4Var, z21 z21Var) {
+        byte b;
+        ?? r2;
+        byte b2;
+        byte b3;
+        byte b4;
         boolean z;
-        char c3;
-        qsb qsbVar;
-        int i;
-        wha d2;
-        int i2;
-        int hashCode;
-        int i3;
-        int i4;
-        char c4;
-        int attributeCount = xmlPullParser.getAttributeCount();
-        eec eecVar2 = eecVar;
-        for (int i5 = 0; i5 < attributeCount; i5++) {
-            String attributeValue = xmlPullParser.getAttributeValue(i5);
-            String attributeName = xmlPullParser.getAttributeName(i5);
-            attributeName.getClass();
-            switch (attributeName.hashCode()) {
-                case -1550943582:
-                    if (attributeName.equals("fontStyle")) {
-                        c2 = 0;
-                        break;
+        long j;
+        long j2 = ((hd3) ja4Var).c;
+        byte b5 = this.a;
+        boolean z2 = b5 == 2;
+        if (this.o) {
+            long j3 = -9223372036854775807L;
+            r49 r49Var = this.k;
+            if (j2 != -1 && !z2 && !r49Var.d) {
+                int i = this.t;
+                o0c o0cVar = r49Var.b;
+                r48 r48Var = r49Var.c;
+                if (i <= 0) {
+                    r49Var.a((hd3) ja4Var);
+                    return 0;
+                }
+                if (r49Var.f) {
+                    if (r49Var.h == -9223372036854775807L) {
+                        r49Var.a((hd3) ja4Var);
+                        return 0;
                     }
-                    c2 = 65535;
-                    break;
-                case -1289044182:
-                    if (attributeName.equals("extent")) {
-                        c2 = 1;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case -1224696685:
-                    if (attributeName.equals("fontFamily")) {
-                        c2 = 2;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case -1065511464:
-                    if (attributeName.equals("textAlign")) {
-                        c2 = 3;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case -1008619738:
-                    if (attributeName.equals("origin")) {
-                        c2 = 4;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case -879295043:
-                    if (attributeName.equals("textDecoration")) {
-                        c2 = 5;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case -734428249:
-                    if (attributeName.equals("fontWeight")) {
-                        c2 = 6;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 3355:
-                    if (attributeName.equals("id")) {
-                        c2 = 7;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 3511770:
-                    if (attributeName.equals("ruby")) {
-                        c2 = '\b';
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 94842723:
-                    if (attributeName.equals("color")) {
-                        c2 = '\t';
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 109403361:
-                    if (attributeName.equals("shear")) {
-                        c2 = '\n';
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 110138194:
-                    if (attributeName.equals("textCombine")) {
-                        c2 = 11;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 365601008:
-                    if (attributeName.equals("fontSize")) {
-                        c2 = '\f';
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 921125321:
-                    if (attributeName.equals("textEmphasis")) {
-                        c2 = '\r';
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 1115953443:
-                    if (attributeName.equals("rubyPosition")) {
-                        c2 = 14;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 1287124693:
-                    if (attributeName.equals("backgroundColor")) {
-                        c2 = 15;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 1587328867:
-                    if (attributeName.equals("displayAlign")) {
-                        c2 = 16;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 1754920356:
-                    if (attributeName.equals("multiRowAlign")) {
-                        c2 = 17;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                default:
-                    c2 = 65535;
-                    break;
-            }
-            Layout.Alignment alignment = null;
-            switch (c2) {
-                case 0:
-                    eecVar2 = a(eecVar2);
-                    eecVar2.i = "italic".equalsIgnoreCase(attributeValue) ? 1 : 0;
-                    break;
-                case 1:
-                    eecVar2 = a(eecVar2);
-                    eecVar2.u = attributeValue;
-                    break;
-                case 2:
-                    eecVar2 = a(eecVar2);
-                    eecVar2.a = attributeValue;
-                    break;
-                case 3:
-                    eecVar2 = a(eecVar2);
-                    String c5 = wzd.c(attributeValue);
-                    c5.getClass();
-                    switch (c5.hashCode()) {
-                        case -1364013995:
-                            if (c5.equals("center")) {
-                                r9 = false;
-                                break;
-                            }
-                            r9 = -1;
-                            break;
-                        case 100571:
-                            if (c5.equals("end")) {
-                                r9 = true;
-                                break;
-                            }
-                            r9 = -1;
-                            break;
-                        case 3317767:
-                            if (c5.equals("left")) {
-                                r9 = 2;
-                                break;
-                            }
-                            r9 = -1;
-                            break;
-                        case 108511772:
-                            if (c5.equals("right")) {
-                                r9 = 3;
-                                break;
-                            }
-                            r9 = -1;
-                            break;
-                        case 109757538:
-                            if (c5.equals("start")) {
-                                r9 = 4;
-                                break;
-                            }
-                            r9 = -1;
-                            break;
-                        default:
-                            r9 = -1;
-                            break;
-                    }
-                    switch (r9) {
-                        case 0:
-                            alignment = Layout.Alignment.ALIGN_CENTER;
-                            break;
-                        case 1:
-                        case 3:
-                            alignment = Layout.Alignment.ALIGN_OPPOSITE;
-                            break;
-                        case 2:
-                        case 4:
-                            alignment = Layout.Alignment.ALIGN_NORMAL;
-                            break;
-                    }
-                    eecVar2.o = alignment;
-                    break;
-                case 4:
-                    eecVar2 = a(eecVar2);
-                    eecVar2.t = attributeValue;
-                    break;
-                case 5:
-                    String c6 = wzd.c(attributeValue);
-                    c6.getClass();
-                    switch (c6.hashCode()) {
-                        case -1461280213:
-                            if (c6.equals("nounderline")) {
-                                z = false;
-                                break;
-                            }
-                            z = -1;
-                            break;
-                        case -1026963764:
-                            if (c6.equals("underline")) {
-                                z = true;
-                                break;
-                            }
-                            z = -1;
-                            break;
-                        case 913457136:
-                            if (c6.equals("nolinethrough")) {
-                                z = 2;
-                                break;
-                            }
-                            z = -1;
-                            break;
-                        case 1679736913:
-                            if (c6.equals("linethrough")) {
-                                z = 3;
-                                break;
-                            }
-                            z = -1;
-                            break;
-                        default:
-                            z = -1;
-                            break;
-                    }
-                    switch (z) {
-                        case false:
-                            eecVar2 = a(eecVar2);
-                            eecVar2.g = 0;
-                            break;
-                        case true:
-                            eecVar2 = a(eecVar2);
-                            eecVar2.g = 1;
-                            break;
-                        case true:
-                            eecVar2 = a(eecVar2);
-                            eecVar2.f = 0;
-                            break;
-                        case true:
-                            eecVar2 = a(eecVar2);
-                            eecVar2.f = 1;
-                            break;
-                    }
-                case 6:
-                    eecVar2 = a(eecVar2);
-                    eecVar2.h = "bold".equalsIgnoreCase(attributeValue) ? 1 : 0;
-                    break;
-                case 7:
-                    if ("style".equals(xmlPullParser.getName())) {
-                        eecVar2 = a(eecVar2);
-                        eecVar2.l = attributeValue;
-                        break;
-                    } else {
-                        break;
-                    }
-                case '\b':
-                    String c7 = wzd.c(attributeValue);
-                    c7.getClass();
-                    switch (c7.hashCode()) {
-                        case -618561360:
-                            if (c7.equals("baseContainer")) {
-                                c3 = 0;
-                                break;
-                            }
-                            c3 = 65535;
-                            break;
-                        case -410956671:
-                            if (c7.equals("container")) {
-                                c3 = 1;
-                                break;
-                            }
-                            c3 = 65535;
-                            break;
-                        case -250518009:
-                            if (c7.equals("delimiter")) {
-                                c3 = 2;
-                                break;
-                            }
-                            c3 = 65535;
-                            break;
-                        case -136074796:
-                            if (c7.equals("textContainer")) {
-                                c3 = 3;
-                                break;
-                            }
-                            c3 = 65535;
-                            break;
-                        case 3016401:
-                            if (c7.equals("base")) {
-                                c3 = 4;
-                                break;
-                            }
-                            c3 = 65535;
-                            break;
-                        case 3556653:
-                            if (c7.equals("text")) {
-                                c3 = 5;
-                                break;
-                            }
-                            c3 = 65535;
-                            break;
-                        default:
-                            c3 = 65535;
-                            break;
-                    }
-                    switch (c3) {
-                        case 0:
-                        case 4:
-                            eecVar2 = a(eecVar2);
-                            eecVar2.m = 2;
-                            break;
-                        case 1:
-                            eecVar2 = a(eecVar2);
-                            eecVar2.m = 1;
-                            break;
-                        case 2:
-                            eecVar2 = a(eecVar2);
-                            eecVar2.m = 4;
-                            break;
-                        case 3:
-                        case 5:
-                            eecVar2 = a(eecVar2);
-                            eecVar2.m = 3;
-                            break;
-                    }
-                case '\t':
-                    eecVar2 = a(eecVar2);
-                    try {
-                        eecVar2.b = tn2.a(attributeValue, false);
-                        eecVar2.c = true;
-                        break;
-                    } catch (IllegalArgumentException unused) {
-                        cq1.t("Failed parsing color value: ", attributeValue, "TtmlParser");
-                        break;
-                    }
-                case '\n':
-                    eec a = a(eecVar2);
-                    Matcher matcher = e.matcher(attributeValue);
-                    float f2 = Float.MAX_VALUE;
-                    if (matcher.matches()) {
-                        try {
-                            String group = matcher.group(1);
-                            group.getClass();
-                            f2 = Math.min(100.0f, Math.max(-100.0f, Float.parseFloat(group)));
-                        } catch (NumberFormatException e2) {
-                            qnd.g("TtmlParser", "Failed to parse shear: " + attributeValue, e2);
+                    if (r49Var.e) {
+                        long j4 = r49Var.g;
+                        if (j4 == -9223372036854775807L) {
+                            r49Var.a((hd3) ja4Var);
+                            return 0;
                         }
-                    } else {
-                        cq1.t("Invalid value for shear: ", attributeValue, "TtmlParser");
+                        r49Var.i = o0cVar.c(r49Var.h) - o0cVar.b(j4);
+                        r49Var.a((hd3) ja4Var);
+                        return 0;
                     }
-                    a.s = f2;
-                    eecVar2 = a;
-                    break;
-                case 11:
-                    String c8 = wzd.c(attributeValue);
-                    c8.getClass();
-                    if (c8.equals("all")) {
-                        eecVar2 = a(eecVar2);
-                        eecVar2.q = 1;
-                        break;
-                    } else if (c8.equals("none")) {
-                        eecVar2 = a(eecVar2);
-                        eecVar2.q = 0;
-                        break;
-                    } else {
+                    hd3 hd3Var = (hd3) ja4Var;
+                    int min = (int) Math.min(112800L, hd3Var.c);
+                    if (hd3Var.d != 0) {
+                        z21Var.a = 0L;
+                        return 1;
+                    }
+                    r48Var.K(min);
+                    hd3Var.f = 0;
+                    hd3Var.d(r48Var.a, 0, min, false);
+                    int i2 = r48Var.b;
+                    int i3 = r48Var.c;
+                    while (true) {
+                        if (i2 >= i3) {
+                            j = -9223372036854775807L;
+                            break;
+                        }
+                        if (r48Var.a[i2] == 71) {
+                            j = faf.a(r48Var, i2, i);
+                            if (j != -9223372036854775807L) {
+                                break;
+                            }
+                        }
+                        i2++;
+                    }
+                    r49Var.g = j;
+                    r49Var.e = true;
+                    return 0;
+                }
+                hd3 hd3Var2 = (hd3) ja4Var;
+                long j5 = hd3Var2.c;
+                int min2 = (int) Math.min(112800L, j5);
+                long j6 = j5 - min2;
+                if (hd3Var2.d != j6) {
+                    z21Var.a = j6;
+                    return 1;
+                }
+                r48Var.K(min2);
+                hd3Var2.f = 0;
+                hd3Var2.d(r48Var.a, 0, min2, false);
+                int i4 = r48Var.b;
+                int i5 = r48Var.c;
+                int i6 = i5 - 188;
+                while (true) {
+                    if (i6 < i4) {
                         break;
                     }
-                case '\f':
-                    try {
-                        eecVar2 = a(eecVar2);
-                        d(attributeValue, eecVar2);
-                        break;
-                    } catch (tlb unused2) {
-                        cq1.t("Failed parsing fontSize value: ", attributeValue, "TtmlParser");
-                        break;
-                    }
-                case '\r':
-                    eecVar2 = a(eecVar2);
-                    Pattern pattern = qsb.d;
-                    if (attributeValue != null) {
-                        String c9 = wzd.c(attributeValue.trim());
-                        if (!c9.isEmpty()) {
-                            String[] split = TextUtils.split(c9, qsb.d);
-                            int length = split.length;
-                            dt5 p = length != 0 ? length != 1 ? dt5.p(split.length, (Object[]) split.clone()) : new qta(split[0]) : fg9.s;
-                            String str = (String) oye.a(f7f.d(qsb.h, p), "outside");
-                            int hashCode2 = str.hashCode();
-                            if (hashCode2 == -1392885889) {
-                                str.equals("before");
-                            } else if (hashCode2 != -1106037339) {
-                                if (hashCode2 == 92734940 && str.equals("after")) {
-                                    i = 2;
-                                    d2 = f7f.d(qsb.e, p);
-                                    if (d2.isEmpty()) {
-                                        wha d3 = f7f.d(qsb.g, p);
-                                        wha d4 = f7f.d(qsb.f, p);
-                                        if (d3.isEmpty() && d4.isEmpty()) {
-                                            qsbVar = new qsb(-1, 0, i);
-                                        } else {
-                                            String str2 = (String) oye.a(d3, "filled");
-                                            int hashCode3 = str2.hashCode();
-                                            if (hashCode3 == -1274499742) {
-                                                str2.equals("filled");
-                                            } else if (hashCode3 == 3417674 && str2.equals("open")) {
-                                                i2 = 2;
-                                                String str3 = (String) oye.a(d4, "circle");
-                                                hashCode = str3.hashCode();
-                                                if (hashCode != -1360216880) {
-                                                    str3.equals("circle");
-                                                } else if (hashCode != -905816648) {
-                                                    if (hashCode == 99657 && str3.equals("dot")) {
-                                                        i3 = 2;
-                                                        qsbVar = new qsb(i3, i2, i);
-                                                    }
-                                                } else if (str3.equals("sesame")) {
-                                                    i3 = 3;
-                                                    qsbVar = new qsb(i3, i2, i);
-                                                }
-                                                i3 = 1;
-                                                qsbVar = new qsb(i3, i2, i);
-                                            }
-                                            i2 = 1;
-                                            String str32 = (String) oye.a(d4, "circle");
-                                            hashCode = str32.hashCode();
-                                            if (hashCode != -1360216880) {
-                                            }
-                                            i3 = 1;
-                                            qsbVar = new qsb(i3, i2, i);
-                                        }
-                                    } else {
-                                        String str4 = (String) new uy5(d2).next();
-                                        int hashCode4 = str4.hashCode();
-                                        if (hashCode4 == 3005871) {
-                                            str4.equals(CallAudioDevice.NAME_AUTO);
-                                        } else if (hashCode4 == 3387192 && str4.equals("none")) {
-                                            i4 = 0;
-                                            qsbVar = new qsb(i4, 0, i);
-                                        }
-                                        i4 = -1;
-                                        qsbVar = new qsb(i4, 0, i);
-                                    }
-                                    eecVar2.r = qsbVar;
+                    byte[] bArr = r48Var.a;
+                    int i7 = -4;
+                    int i8 = 0;
+                    while (true) {
+                        if (i7 > 4) {
+                            break;
+                        }
+                        int i9 = (i7 * yt7.R2) + i6;
+                        if (i9 < i4 || i9 >= i5 || bArr[i9] != 71) {
+                            i8 = 0;
+                        } else {
+                            i8++;
+                            if (i8 == 5) {
+                                long a = faf.a(r48Var, i6, i);
+                                if (a != -9223372036854775807L) {
+                                    j3 = a;
                                     break;
                                 }
-                            } else if (str.equals("outside")) {
-                                i = -2;
-                                d2 = f7f.d(qsb.e, p);
-                                if (d2.isEmpty()) {
-                                }
-                                eecVar2.r = qsbVar;
                             }
-                            i = 1;
-                            d2 = f7f.d(qsb.e, p);
-                            if (d2.isEmpty()) {
-                            }
-                            eecVar2.r = qsbVar;
                         }
+                        i7++;
                     }
-                    qsbVar = null;
-                    eecVar2.r = qsbVar;
-                    break;
-                case 14:
-                    String c10 = wzd.c(attributeValue);
-                    c10.getClass();
-                    if (c10.equals("before")) {
-                        eecVar2 = a(eecVar2);
-                        eecVar2.n = 1;
-                        break;
-                    } else if (c10.equals("after")) {
-                        eecVar2 = a(eecVar2);
-                        eecVar2.n = 2;
-                        break;
-                    } else {
-                        break;
-                    }
-                case 15:
-                    eecVar2 = a(eecVar2);
-                    try {
-                        eecVar2.d = tn2.a(attributeValue, false);
-                        eecVar2.e = true;
-                        break;
-                    } catch (IllegalArgumentException unused3) {
-                        cq1.t("Failed parsing background value: ", attributeValue, "TtmlParser");
-                        break;
-                    }
-                case 16:
-                    eecVar2 = a(eecVar2);
-                    eecVar2.v = attributeValue;
-                    break;
-                case 17:
-                    eecVar2 = a(eecVar2);
-                    String c11 = wzd.c(attributeValue);
-                    c11.getClass();
-                    switch (c11.hashCode()) {
-                        case -1364013995:
-                            if (c11.equals("center")) {
-                                c4 = 0;
-                                break;
-                            }
-                            c4 = 65535;
-                            break;
-                        case 100571:
-                            if (c11.equals("end")) {
-                                c4 = 1;
-                                break;
-                            }
-                            c4 = 65535;
-                            break;
-                        case 3317767:
-                            if (c11.equals("left")) {
-                                c4 = 2;
-                                break;
-                            }
-                            c4 = 65535;
-                            break;
-                        case 108511772:
-                            if (c11.equals("right")) {
-                                c4 = 3;
-                                break;
-                            }
-                            c4 = 65535;
-                            break;
-                        case 109757538:
-                            if (c11.equals("start")) {
-                                c4 = 4;
-                                break;
-                            }
-                            c4 = 65535;
-                            break;
-                        default:
-                            c4 = 65535;
-                            break;
-                    }
-                    switch (c4) {
-                        case 0:
-                            alignment = Layout.Alignment.ALIGN_CENTER;
-                            break;
-                        case 1:
-                        case 3:
-                            alignment = Layout.Alignment.ALIGN_OPPOSITE;
-                            break;
-                        case 2:
-                        case 4:
-                            alignment = Layout.Alignment.ALIGN_NORMAL;
-                            break;
-                    }
-                    eecVar2.p = alignment;
-                    break;
+                    i6--;
+                }
+                r49Var.h = j3;
+                r49Var.f = true;
+                return 0;
             }
-        }
-        return eecVar2;
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x00a9, code lost:
-    
-        if (r13.equals("ms") == false) goto L36;
-     */
-    /* JADX WARN: Failed to find 'out' block for switch in B:23:0x00d5. Please report as an issue. */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static long i(String str, bec becVar) {
-        double d2;
-        double d3;
-        Matcher matcher = b.matcher(str);
-        char c2 = 4;
-        if (matcher.matches()) {
-            String group = matcher.group(1);
-            group.getClass();
-            double parseLong = Long.parseLong(group) * 3600;
-            matcher.group(2).getClass();
-            double parseLong2 = parseLong + (Long.parseLong(r13) * 60);
-            matcher.group(3).getClass();
-            double parseLong3 = parseLong2 + Long.parseLong(r13);
-            String group2 = matcher.group(4);
-            return (long) ((parseLong3 + (group2 != null ? Double.parseDouble(group2) : 0.0d) + (matcher.group(5) != null ? Long.parseLong(r13) / becVar.a : 0.0d) + (matcher.group(6) != null ? (Long.parseLong(r13) / becVar.b) / becVar.a : 0.0d)) * 1000000.0d);
-        }
-        Matcher matcher2 = c.matcher(str);
-        if (!matcher2.matches()) {
-            throw new tlb(a10.i("Malformed time expression: ", str));
-        }
-        String group3 = matcher2.group(1);
-        group3.getClass();
-        double parseDouble = Double.parseDouble(group3);
-        String group4 = matcher2.group(2);
-        group4.getClass();
-        switch (group4.hashCode()) {
-            case rt7.m1 /* 102 */:
-                if (group4.equals("f")) {
-                    c2 = 0;
-                    break;
+            if (this.p) {
+                b = 1;
+                z = false;
+                b2 = b5;
+            } else {
+                this.p = true;
+                long j7 = r49Var.i;
+                if (j7 != -9223372036854775807L) {
+                    b = 1;
+                    b2 = b5;
+                    z = false;
+                    hn4 hn4Var = new hn4(new fje(), new cq(this.t, r49Var.b), j7, 1 + j7, 0L, j2, 188L, 940);
+                    this.l = hn4Var;
+                    this.m.l0(hn4Var.a);
+                } else {
+                    b = 1;
+                    z = false;
+                    b2 = b5;
+                    this.m.l0(new td0(j7));
                 }
-                c2 = 65535;
-                break;
-            case rt7.o1 /* 104 */:
-                if (group4.equals("h")) {
-                    c2 = 1;
-                    break;
+            }
+            if (this.q) {
+                this.q = z;
+                d(0L, 0L);
+                if (((hd3) ja4Var).d != 0) {
+                    z21Var.a = 0L;
+                    return b;
                 }
-                c2 = 65535;
-                break;
-            case rt7.t1 /* 109 */:
-                if (group4.equals("m")) {
-                    c2 = 2;
-                    break;
+            }
+            hn4 hn4Var2 = this.l;
+            r2 = z;
+            if (hn4Var2 != null) {
+                r2 = z;
+                if (hn4Var2.c != null) {
+                    return hn4Var2.a((hd3) ja4Var, z21Var);
                 }
-                c2 = 65535;
-                break;
-            case rt7.A1 /* 116 */:
-                if (group4.equals("t")) {
-                    c2 = 3;
-                    break;
+            }
+        } else {
+            b = 1;
+            r2 = 0;
+            b2 = b5;
+        }
+        r48 r48Var2 = this.d;
+        byte[] bArr2 = r48Var2.a;
+        if (9400 - r48Var2.b < 188) {
+            int a2 = r48Var2.a();
+            if (a2 > 0) {
+                System.arraycopy(bArr2, r48Var2.b, bArr2, r2, a2);
+            }
+            r48Var2.L(a2, bArr2);
+        }
+        while (true) {
+            int a3 = r48Var2.a();
+            SparseArray sparseArray = this.h;
+            if (a3 >= 188) {
+                int i10 = r48Var2.b;
+                int i11 = r48Var2.c;
+                byte[] bArr3 = r48Var2.a;
+                int i12 = i10;
+                while (i12 < i11 && bArr3[i12] != 71) {
+                    i12++;
                 }
-                c2 = 65535;
-                break;
-            case 3494:
-                break;
-            default:
-                c2 = 65535;
-                break;
-        }
-        switch (c2) {
-            case 0:
-                d2 = becVar.a;
-                parseDouble /= d2;
-                break;
-            case 1:
-                d3 = 3600.0d;
-                parseDouble *= d3;
-                break;
-            case 2:
-                d3 = 60.0d;
-                parseDouble *= d3;
-                break;
-            case 3:
-                d2 = becVar.c;
-                parseDouble /= d2;
-                break;
-            case 4:
-                d2 = 1000.0d;
-                parseDouble /= d2;
-                break;
-        }
-        return (long) (parseDouble * 1000000.0d);
-    }
-
-    public static e79 j(XmlPullParser xmlPullParser) {
-        String a = wbf.a(xmlPullParser, "extent");
-        if (a == null) {
-            return null;
-        }
-        Matcher matcher = h.matcher(a);
-        if (!matcher.matches()) {
-            qnd.f("TtmlParser", "Ignoring non-pixel tts extent: ".concat(a));
-            return null;
-        }
-        try {
-            String group = matcher.group(1);
-            group.getClass();
-            int parseInt = Integer.parseInt(group);
-            String group2 = matcher.group(2);
-            group2.getClass();
-            return new e79(parseInt, Integer.parseInt(group2), (byte) 7);
-        } catch (NumberFormatException unused) {
-            qnd.f("TtmlParser", "Ignoring malformed tts extent: ".concat(a));
-            return null;
-        }
-    }
-
-    @Override // bmb
-    public final rlb l(int i, int i2, byte[] bArr) {
-        rlb rlbVar;
-        rlb rlbVar2 = null;
-        try {
-            XmlPullParser newPullParser = this.a.newPullParser();
-            HashMap hashMap = new HashMap();
-            HashMap hashMap2 = new HashMap();
-            HashMap hashMap3 = new HashMap();
-            hashMap2.put("", new dec("", -3.4028235E38f, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, TLObject.FLAG_31, -3.4028235E38f, TLObject.FLAG_31));
-            newPullParser.setInput(new ByteArrayInputStream(bArr, i, i2), null);
-            ArrayDeque arrayDeque = new ArrayDeque();
-            int eventType = newPullParser.getEventType();
-            bec becVar = r;
-            int i3 = 15;
-            int i4 = 0;
-            rn2 rn2Var = null;
-            e79 e79Var = null;
-            while (eventType != 1) {
-                aec aecVar = (aec) arrayDeque.peek();
-                if (i4 == 0) {
-                    String name = newPullParser.getName();
-                    rlbVar = rlbVar2;
-                    if (eventType == 2) {
-                        try {
-                            if ("tt".equals(name)) {
-                                becVar = e(newPullParser);
-                                i3 = c(newPullParser);
-                                e79Var = j(newPullParser);
-                            }
-                            bec becVar2 = becVar;
-                            int i5 = i3;
-                            e79 e79Var2 = e79Var;
-                            if (b(name)) {
-                                if ("head".equals(name)) {
-                                    f(newPullParser, hashMap, i5, e79Var2, hashMap2, hashMap3);
-                                } else {
-                                    try {
-                                        aec g = g(newPullParser, aecVar, hashMap2, becVar2);
-                                        arrayDeque.push(g);
-                                        if (aecVar != null) {
-                                            ArrayList arrayList = aecVar.m;
-                                            if (arrayList == null) {
-                                                arrayList = new ArrayList();
-                                                aecVar.m = arrayList;
-                                            }
-                                            arrayList.add(g);
-                                        }
-                                    } catch (tlb e2) {
-                                        qnd.g("TtmlParser", "Suppressing parser error", e2);
-                                    }
-                                }
-                                e79Var = e79Var2;
-                                i3 = i5;
-                                becVar = becVar2;
-                            } else {
-                                qnd.e("TtmlParser", "Ignoring unsupported tag: " + newPullParser.getName());
-                            }
-                            i4++;
-                            e79Var = e79Var2;
-                            i3 = i5;
-                            becVar = becVar2;
-                        } catch (IOException e3) {
-                            e = e3;
-                            zt3.f("Unexpected error when reading input.", e);
-                            return rlbVar;
-                        } catch (XmlPullParserException e4) {
-                            e = e4;
-                            zt3.f("Unable to decode source", e);
-                            return rlbVar;
-                        }
-                    } else if (eventType == 4) {
-                        aecVar.getClass();
-                        aec a = aec.a(newPullParser.getText());
-                        ArrayList arrayList2 = aecVar.m;
-                        if (arrayList2 == null) {
-                            arrayList2 = new ArrayList();
-                            aecVar.m = arrayList2;
-                        }
-                        arrayList2.add(a);
-                    } else if (eventType == 3) {
-                        if (newPullParser.getName().equals("tt")) {
-                            aec aecVar2 = (aec) arrayDeque.peek();
-                            aecVar2.getClass();
-                            rn2Var = new rn2(aecVar2, hashMap, hashMap2, hashMap3);
-                        }
-                        arrayDeque.pop();
+                r48Var2.N(i12);
+                int i13 = i12 + yt7.R2;
+                if (i13 > i11) {
+                    int i14 = (i12 - i10) + this.s;
+                    this.s = i14;
+                    b3 = b2;
+                    b4 = 2;
+                    if (b3 == 2 && i14 > 376) {
+                        throw u48.a("Cannot find sync byte. Most likely not a Transport Stream.", null);
                     }
                 } else {
-                    rlbVar = rlbVar2;
-                    if (eventType == 2) {
-                        i4++;
-                    } else if (eventType == 3) {
-                        i4--;
+                    b3 = b2;
+                    b4 = 2;
+                    this.s = r2;
+                }
+                int i15 = r48Var2.c;
+                if (i13 > i15) {
+                    return r2;
+                }
+                int m = r48Var2.m();
+                if ((8388608 & m) != 0) {
+                    r48Var2.N(i13);
+                    return r2;
+                }
+                int i16 = (4194304 & m) != 0 ? 1 : r2;
+                int i17 = (2096896 & m) >> 8;
+                boolean z3 = (m & 32) != 0 ? true : r2;
+                fec fecVar = (m & 16) != 0 ? (fec) sparseArray.get(i17) : null;
+                if (fecVar == null) {
+                    r48Var2.N(i13);
+                    return r2;
+                }
+                if (b3 != b4) {
+                    int i18 = m & 15;
+                    SparseIntArray sparseIntArray = this.e;
+                    int i19 = sparseIntArray.get(i17, i18 - 1);
+                    sparseIntArray.put(i17, i18);
+                    if (i19 == i18) {
+                        r48Var2.N(i13);
+                        return r2;
+                    }
+                    if (i18 != ((i19 + 1) & 15)) {
+                        fecVar.d();
                     }
                 }
-                newPullParser.next();
-                eventType = newPullParser.getEventType();
-                rlbVar2 = rlbVar;
+                if (z3) {
+                    int A = r48Var2.A();
+                    i16 |= (r48Var2.A() & 64) != 0 ? b4 : r2;
+                    r48Var2.O(A - 1);
+                }
+                boolean z4 = this.o;
+                if (b3 == b4 || z4 || !this.j.get(i17, r2)) {
+                    r48Var2.M(i13);
+                    fecVar.a(i16, r48Var2);
+                    r48Var2.M(i15);
+                }
+                if (b3 != b4 && !z4 && this.o && j2 != -1) {
+                    this.q = true;
+                }
+                r48Var2.N(i13);
+                return r2;
             }
-            rlbVar = rlbVar2;
-            rn2Var.getClass();
-            return rn2Var;
-        } catch (IOException e5) {
-            e = e5;
-            rlbVar = rlbVar2;
-        } catch (XmlPullParserException e6) {
-            e = e6;
-            rlbVar = rlbVar2;
+            int i20 = r48Var2.c;
+            int read = ((hd3) ja4Var).read(bArr2, i20, 9400 - i20);
+            if (read == -1) {
+                int i21 = r2;
+                while (i21 < sparseArray.size()) {
+                    fec fecVar2 = (fec) sparseArray.valueAt(i21);
+                    if (fecVar2 instanceof sd8) {
+                        sd8 sd8Var = (sd8) fecVar2;
+                        byte b6 = (!z2 || sd8Var.e()) ? b : r2;
+                        byte b7 = sd8Var.c;
+                        if (((b7 == 3 && sd8Var.j == -1) || b7 == b) && ((!z2 || !(sd8Var.a instanceof ii5)) && b6 != 0)) {
+                            sd8Var.a(1, new r48());
+                        }
+                    }
+                    i21++;
+                    b = 1;
+                }
+                return -1;
+            }
+            r48Var2.M(i20 + read);
+            b = 1;
         }
     }
 
-    @Override // bmb
-    public final void m(byte[] bArr, int i, int i2, amb ambVar, kv2 kv2Var) {
-        r0f.b(l(i, i2, bArr), ambVar, kv2Var);
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x001e, code lost:
+    
+        r1 = r1 + 1;
+     */
+    @Override // ia4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean c(ja4 ja4Var) {
+        byte[] bArr = this.d.a;
+        hd3 hd3Var = (hd3) ja4Var;
+        hd3Var.d(bArr, 0, 940, false);
+        int i = 0;
+        while (i < 188) {
+            for (int i2 = 0; i2 < 5; i2++) {
+                if (bArr[(i2 * yt7.R2) + i] != 71) {
+                    break;
+                }
+            }
+            hd3Var.l(i, false);
+            return true;
+        }
+        return false;
     }
 
-    @Override // bmb
-    public final int p() {
-        return 1;
+    @Override // ia4
+    public final void d(long j, long j2) {
+        hn4 hn4Var;
+        u4f.p(this.a != 2);
+        List list = this.c;
+        int size = list.size();
+        for (int i = 0; i < size; i++) {
+            o0c o0cVar = (o0c) list.get(i);
+            boolean z = o0cVar.e() == -9223372036854775807L;
+            if (!z) {
+                long d = o0cVar.d();
+                z = (d == -9223372036854775807L || d == 0 || d == j2) ? false : true;
+            }
+            if (z) {
+                o0cVar.g(j2);
+            }
+        }
+        if (j2 != 0 && (hn4Var = this.l) != null) {
+            hn4Var.d(j2);
+        }
+        this.d.K(0);
+        this.e.clear();
+        int i2 = 0;
+        while (true) {
+            SparseArray sparseArray = this.h;
+            if (i2 >= sparseArray.size()) {
+                this.s = 0;
+                return;
+            } else {
+                ((fec) sparseArray.valueAt(i2)).d();
+                i2++;
+            }
+        }
     }
 
-    @Override // bmb
-    public final void reset() {
+    @Override // ia4
+    public final List e() {
+        ws5 ws5Var = ys5.b;
+        return ig9.e;
+    }
+
+    @Override // ia4
+    public final void f(ka4 ka4Var) {
+        if ((this.b & 1) == 0) {
+            ka4Var = new dl4(ka4Var, this.g);
+        }
+        this.m = ka4Var;
+    }
+
+    @Override // ia4
+    public final ia4 a() {
+        return this;
+    }
+
+    @Override // ia4
+    public final void release() {
     }
 }

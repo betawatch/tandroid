@@ -1,55 +1,107 @@
 // default package
 
-import android.app.Dialog;
-import android.content.res.Configuration;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.support.v4.media.session.a;
+import android.util.Log;
+import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityManager;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public class kz6 extends rh3 {
-    public boolean B0 = false;
-    public qp C0;
-    public l07 D0;
+public final class kz6 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pz6 b;
 
-    public kz6() {
-        this.r0 = true;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            dialog.setCancelable(true);
-        }
+    public /* synthetic */ kz6(pz6 pz6Var, byte b) {
+        this.a = b;
+        this.b = pz6Var;
     }
 
-    @Override // rh3, is4
-    public final void I() {
-        super.I();
-        qp qpVar = this.C0;
-        if (qpVar == null || this.B0) {
-            return;
-        }
-        ((jz6) qpVar).i(false);
-    }
-
-    @Override // rh3
-    public final Dialog P() {
-        if (this.B0) {
-            e07 e07Var = new e07(n());
-            this.C0 = e07Var;
-            e07Var.i(this.D0);
-        } else {
-            this.C0 = new jz6(n());
-        }
-        return this.C0;
-    }
-
-    @Override // is4, android.content.ComponentCallbacks
-    public final void onConfigurationChanged(Configuration configuration) {
-        this.V = true;
-        qp qpVar = this.C0;
-        if (qpVar != null) {
-            if (this.B0) {
-                ((e07) qpVar).j();
-            } else {
-                ((jz6) qpVar).s();
-            }
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        PlaybackStateCompat playbackStateCompat;
+        PendingIntent sessionActivity;
+        byte b = this.a;
+        int i = 0;
+        pz6 pz6Var = this.b;
+        switch (b) {
+            case 0:
+                Context context = pz6Var.s;
+                AccessibilityManager accessibilityManager = pz6Var.E0;
+                int id = view.getId();
+                if (id != 16908313 && id != 16908314) {
+                    if (id != R.id.mr_control_playback_ctrl) {
+                        if (id == R.id.mr_close) {
+                            pz6Var.dismiss();
+                            break;
+                        }
+                    } else {
+                        et4 et4Var = pz6Var.j0;
+                        if (et4Var != null && (playbackStateCompat = pz6Var.l0) != null) {
+                            if (playbackStateCompat.a == 3) {
+                                long j = playbackStateCompat.e;
+                                if ((514 & j) != 0) {
+                                    et4Var.E().a.pause();
+                                    i = R.string.mr_controller_pause;
+                                } else if ((j & 1) != 0) {
+                                    et4Var.E().a.stop();
+                                    i = R.string.mr_controller_stop;
+                                }
+                            } else if ((playbackStateCompat.e & 516) != 0) {
+                                et4Var.E().a.play();
+                                i = R.string.mr_controller_play;
+                            }
+                            if (accessibilityManager != null && accessibilityManager.isEnabled() && i != 0) {
+                                AccessibilityEvent obtain = AccessibilityEvent.obtain(TLObject.FLAG_14);
+                                obtain.setPackageName(context.getPackageName());
+                                obtain.setClassName(kz6.class.getName());
+                                obtain.getText().add(context.getString(i));
+                                accessibilityManager.sendAccessibilityEvent(obtain);
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    if (pz6Var.r.g()) {
+                        z07 z07Var = pz6Var.h;
+                        int i2 = id == 16908313 ? 2 : 1;
+                        z07Var.getClass();
+                        z07.j(i2);
+                    }
+                    pz6Var.dismiss();
+                    break;
+                }
+                break;
+            case 1:
+                pz6Var.dismiss();
+                break;
+            case 2:
+                et4 et4Var2 = pz6Var.j0;
+                if (et4Var2 != null && (sessionActivity = ((a) et4Var2.b).a.getSessionActivity()) != null) {
+                    try {
+                        sessionActivity.send();
+                        pz6Var.dismiss();
+                        break;
+                    } catch (PendingIntent.CanceledException unused) {
+                        Log.e("MediaRouteCtrlDialog", sessionActivity + " was not sent, it had been canceled.");
+                        return;
+                    }
+                }
+                break;
+            default:
+                boolean z = pz6Var.v0;
+                pz6Var.v0 = !z;
+                if (!z) {
+                    pz6Var.V.setVisibility(0);
+                }
+                pz6Var.B0 = pz6Var.v0 ? pz6Var.C0 : pz6Var.D0;
+                pz6Var.t(true);
+                break;
         }
     }
 }

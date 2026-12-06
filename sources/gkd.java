@@ -1,51 +1,49 @@
 // default package
 
-import java.util.Map;
-import java.util.Set;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class gkd implements rrd {
-    public transient cid a;
-    public transient e3 b;
+public final class gkd implements nld {
+    public final byte a;
 
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var != null) {
-            return e3Var;
-        }
-        jkd jkdVar = (jkd) this;
-        e3 e3Var2 = new e3(jkdVar, jkdVar.c, (byte) 2);
-        this.b = e3Var2;
-        return e3Var2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public gkd(int i) {
+        this.a = i;
     }
 
-    public final Set b() {
-        cid cidVar = this.a;
-        if (cidVar != null) {
-            return cidVar;
-        }
-        jkd jkdVar = (jkd) this;
-        cid cidVar2 = new cid(jkdVar, jkdVar.c);
-        this.a = cidVar2;
-        return cidVar2;
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return nld.class;
     }
 
+    @Override // java.lang.annotation.Annotation
     public final boolean equals(Object obj) {
-        if (obj == this) {
+        if (this == obj) {
             return true;
         }
-        if (obj instanceof rrd) {
-            return a().equals(((gkd) ((rrd) obj)).a());
+        if (!(obj instanceof nld)) {
+            return false;
         }
-        return false;
+        nld nldVar = (nld) obj;
+        return this.a == nldVar.zza() && hld.a.equals(nldVar.zzb());
     }
 
+    @Override // java.lang.annotation.Annotation
     public final int hashCode() {
-        return ((cr2) ((e3) a()).d).hashCode();
+        return (this.a ^ 14552422) + (hld.a.hashCode() ^ 2041407134);
     }
 
+    @Override // java.lang.annotation.Annotation
     public final String toString() {
-        return ((cr2) ((e3) a()).d).toString();
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + hld.a + ')';
+    }
+
+    @Override // nld
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // nld
+    public final hld zzb() {
+        return hld.a;
     }
 }

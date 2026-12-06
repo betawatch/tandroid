@@ -1,39 +1,25 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
+import android.app.AppOpsManager;
+import android.os.Process;
+import android.text.TextUtils;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class bcf {
-    public static ubf a;
-
-    public static final ArrayList a(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            wcd wcdVar = (wcd) obj;
-            Bundle bundle = new Bundle();
-            bundle.putInt("event_type", wcdVar.a);
-            bundle.putLong("event_timestamp", wcdVar.b);
-            arrayList2.add(bundle);
+    public static boolean a() {
+        try {
+            AppOpsManager appOpsManager = (AppOpsManager) a.b.getSystemService("appops");
+            Class cls = Integer.TYPE;
+            return ((Integer) AppOpsManager.class.getMethod("checkOpNoThrow", cls, cls, String.class).invoke(appOpsManager, 10020, Integer.valueOf(Process.myUid()), a.b.getPackageName())).intValue() == 0;
+        } catch (Exception e) {
+            if4.g(e, true);
+            return true;
         }
-        return arrayList2;
     }
 
-    public static synchronized qaf b(e9f e9fVar) {
-        qaf qafVar;
-        synchronized (bcf.class) {
-            ubf ubfVar = a;
-            if (ubfVar == null) {
-                ubfVar = new ubf((byte) 0);
-                a = ubfVar;
-            }
-            qafVar = (qaf) ubfVar.c(e9fVar);
-        }
-        return qafVar;
+    public static boolean b() {
+        return !TextUtils.isEmpty(ul.l1("ro.miui.ui.version.name"));
     }
 }

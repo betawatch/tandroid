@@ -1,21 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.concurrent.atomic.AtomicBoolean;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class y29 extends z29 implements m16, jv4 {
-    public final void c() {
-        ((y29) getReflected()).c();
+public final class y29 extends cs4 {
+    public final a0a b;
+    public final wq3 c;
+    public final AtomicBoolean d;
+
+    public y29(a0a a0aVar) {
+        super(a0aVar);
+        this.b = a0aVar;
+        this.c = new wq3();
+        this.d = new AtomicBoolean(false);
     }
 
-    @Override // ta1
-    public final j16 computeReflected() {
-        hf9.a.getClass();
-        return this;
+    @Override // cs4, p9c
+    public final void a(long j, int i, int i2, int i3, o9c o9cVar) {
+        h().a(j, i, i2, i3, o9cVar);
     }
 
-    @Override // jv4
-    public final Object invoke(Object obj, Object obj2) {
-        c();
-        throw null;
+    @Override // cs4, p9c
+    public final void b(r48 r48Var, int i, int i2) {
+        h().b(r48Var, i, i2);
+    }
+
+    @Override // cs4, p9c
+    public final int c(d93 d93Var, int i, boolean z) {
+        return h().c(d93Var, i, z);
+    }
+
+    @Override // cs4, p9c
+    public final void e(int i, r48 r48Var) {
+        h().e(i, r48Var);
+    }
+
+    @Override // cs4, p9c
+    public final int f(d93 d93Var, int i, boolean z) {
+        return h().f(d93Var, i, z);
+    }
+
+    public final p9c h() {
+        return this.d.get() ? this.c : this.b;
     }
 }

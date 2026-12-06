@@ -1,38 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vec implements nd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ efc b;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-    public /* synthetic */ vec(efc efcVar, byte b) {
-        this.a = b;
-        this.b = efcVar;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class vec extends lfc {
+    public final /* synthetic */ TwoStepVerificationActivity l0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vec(TwoStepVerificationActivity twoStepVerificationActivity, int i, TL_account.Password password) {
+        super(i, 4, password);
+        this.l0 = twoStepVerificationActivity;
     }
 
-    @Override // nd
-    public final void n(qd qdVar, int i) {
-        byte b = this.a;
-        efc efcVar = this.b;
-        switch (b) {
-            case 0:
-                efcVar.finishFragment();
-                break;
-            case 1:
-                efcVar.G0();
-                efcVar.finishFragment();
-                break;
-            case 2:
-                efcVar.S = "";
-                efcVar.J0(false);
-                break;
-            case 3:
-                efcVar.o0();
-                break;
-            default:
-                efcVar.u0();
-                break;
-        }
+    @Override // lfc
+    public final void G0() {
+        this.l0.O = true;
     }
 }

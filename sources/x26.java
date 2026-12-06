@@ -1,82 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class x26 extends c64 {
-    public final Paint h;
-    public long n;
-    public float r;
-    public float s;
-    public final /* synthetic */ ri8 w;
+public final class x26 extends gw1 {
+    public final /* synthetic */ i36 Vd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x26(ri8 ri8Var, Context context, yi4 yi4Var) {
-        super(context, yi4Var);
-        this.w = ri8Var;
-        Paint paint = new Paint();
-        this.h = paint;
-        setWillNotDraw(false);
-        paint.setStrokeWidth(pl.M(2.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(-1);
+    public x26(i36 i36Var) {
+        super(null);
+        this.Vd = i36Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i;
-        int i2;
-        Canvas canvas2;
-        super.onDraw(canvas);
-        long min = Math.min(16L, System.currentTimeMillis() - this.n);
-        this.n = System.currentTimeMillis();
-        ri8 ri8Var = this.w;
-        j64 j64Var = ri8Var.M0;
-        if (j64Var == null || j64Var.r || !j64Var.n) {
-            i = 0;
-            i2 = 0;
-        } else {
-            i = j64Var.getStickyX();
-            i2 = ri8Var.M0.getStickyY();
-        }
-        float f = this.r;
-        if (i != 0) {
-            if (f != 1.0f) {
-                this.r = wx6.A(min, 150.0f, f, 1.0f);
-                invalidate();
-            }
-        } else if (f != 0.0f) {
-            this.r = cq1.w(min, 150.0f, f, 0.0f);
-            invalidate();
-        }
-        float f2 = this.s;
-        if (i2 != 0) {
-            if (f2 != 1.0f) {
-                this.s = wx6.A(min, 150.0f, f2, 1.0f);
-                invalidate();
-            }
-        } else if (f2 != 0.0f) {
-            this.s = cq1.w(min, 150.0f, f2, 0.0f);
-            invalidate();
-        }
-        float f3 = this.s;
-        Paint paint = this.h;
-        if (f3 != 0.0f) {
-            paint.setAlpha((int) (f3 * 255.0f));
-            float measuredHeight = getMeasuredHeight() / 2.0f;
-            canvas2 = canvas;
-            canvas2.drawLine(0.0f, measuredHeight, getMeasuredWidth(), measuredHeight, paint);
-        } else {
-            canvas2 = canvas;
-        }
-        float f4 = this.r;
-        if (f4 != 0.0f) {
-            paint.setAlpha((int) (f4 * 255.0f));
-            float measuredWidth = getMeasuredWidth() / 2.0f;
-            canvas2.drawLine(measuredWidth, 0.0f, measuredWidth, getMeasuredHeight(), paint);
-        }
+    @Override // gw1
+    public final boolean X7() {
+        return false;
+    }
+
+    @Override // gw1, q02
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e, hv5
+    public final Activity getParentActivity() {
+        return ul.X(this.Vd.getContext());
+    }
+
+    @Override // gw1, org.telegram.ui.ActionBar.e
+    public final nvb getResourceProvider() {
+        return this.Vd.q1;
+    }
+
+    @Override // gw1, q02
+    public final TLRPC.User i() {
+        return uic.h(this.currentAccount).f();
+    }
+
+    @Override // gw1, org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        return false;
     }
 }

@@ -1,43 +1,70 @@
 // default package
 
-import android.util.Log;
-import java.util.concurrent.CancellationException;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.FutureTask;
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.util.Pair;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class kl7 extends FutureTask {
-    public final /* synthetic */ ay a;
+public final class kl7 implements h6a {
+    public final long[] a;
+    public final long[] b;
+    public final long c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kl7(ay ayVar, jl7 jl7Var) {
-        super(jl7Var);
-        this.a = ayVar;
+    public kl7(long j, long[] jArr, long[] jArr2) {
+        this.a = jArr;
+        this.b = jArr2;
+        this.c = j == -9223372036854775807L ? dkc.T(jArr2[jArr2.length - 1]) : j;
     }
 
-    @Override // java.util.concurrent.FutureTask
-    public final void done() {
-        ay ayVar = this.a;
-        AtomicBoolean atomicBoolean = ayVar.d;
-        try {
-            Object obj = get();
-            if (atomicBoolean.get()) {
-                return;
-            }
-            ayVar.b(obj);
-        } catch (InterruptedException e) {
-            Log.w("AsyncTask", e);
-        } catch (CancellationException unused) {
-            if (atomicBoolean.get()) {
-                return;
-            }
-            ayVar.b(null);
-        } catch (ExecutionException e2) {
-            ucc.g("An error occurred while executing doInBackground()", e2.getCause());
-        } catch (Throwable th) {
-            ucc.g("An error occurred while executing doInBackground()", th);
+    public static Pair i(long j, long[] jArr, long[] jArr2) {
+        int f = dkc.f(jArr, j, true);
+        long j2 = jArr[f];
+        long j3 = jArr2[f];
+        int i = f + 1;
+        if (i == jArr.length) {
+            return Pair.create(Long.valueOf(j2), Long.valueOf(j3));
         }
+        return Pair.create(Long.valueOf(j), Long.valueOf(((long) ((jArr[i] == j2 ? 0.0d : (j - j2) / (r6 - j2)) * (jArr2[i] - j3))) + j3));
+    }
+
+    @Override // h6a
+    public final long a() {
+        return -1L;
+    }
+
+    @Override // h6a
+    public final long b() {
+        return 0L;
+    }
+
+    @Override // c6a
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // c6a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // h6a
+    public final long e(long j) {
+        return dkc.T(((Long) i(j, this.a, this.b).second).longValue());
+    }
+
+    @Override // c6a
+    public final b6a f(long j) {
+        Pair i = i(dkc.i0(dkc.j(j, 0L, this.c)), this.b, this.a);
+        e6a e6aVar = new e6a(dkc.T(((Long) i.first).longValue()), ((Long) i.second).longValue());
+        return new b6a(e6aVar, e6aVar);
+    }
+
+    @Override // h6a
+    public final int g() {
+        return -2147483647;
+    }
+
+    @Override // c6a
+    public final long h() {
+        return this.c;
     }
 }

@@ -1,208 +1,39 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.voip.GroupCallMessage;
 import org.telegram.messenger.voip.GroupCallMessagesController;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class he5 extends RecyclerView {
-    public final ee5 T0;
-    public final Paint U0;
-    public RenderNode V0;
-    public float W0;
-    public View X0;
-    public ge5 Y0;
-    public wd5 Z0;
-    public int a1;
-    public int b1;
-    public int c1;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class he5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ GroupCallMessagesController b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ GroupCallMessage d;
 
-    public he5(LaunchActivity launchActivity) {
-        super(launchActivity);
-        Paint paint = new Paint(1);
-        this.U0 = paint;
-        this.b1 = TLObject.FLAG_31;
-        this.c1 = TLObject.FLAG_31;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, pl.M(16.0f), 0, -16777216, Shader.TileMode.CLAMP));
-        byte b = 7;
-        setLayoutManager(new ms(b, 1, 1 == true ? 1 : 0));
-        i(new bs1(b));
-        ee5 ee5Var = new ee5(this);
-        this.T0 = ee5Var;
-        setAdapter(ee5Var);
-        fe5 fe5Var = new fe5(this);
-        fe5Var.m = false;
-        fe5Var.C = false;
-        fe5Var.o(j63.h);
-        fe5Var.n(320L);
-        setItemAnimator(fe5Var);
+    public /* synthetic */ he5(GroupCallMessagesController groupCallMessagesController, long j, GroupCallMessage groupCallMessage, byte b) {
+        this.a = b;
+        this.b = groupCallMessagesController;
+        this.c = j;
+        this.d = groupCallMessage;
     }
 
-    private float getMinChildY() {
-        int childCount = getChildCount();
-        float f = 2.1474836E9f;
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            if (childAt.getVisibility() == 0) {
-                f = Math.min(f, childAt.getY());
-            }
-        }
-        return f;
-    }
-
-    public final void H0(int i, TLRPC.InputGroupCall inputGroupCall) {
-        int i2;
-        ee5 ee5Var = this.T0;
-        if (ee5Var.d && (i2 = ee5Var.e) != -1 && ee5Var.f != null) {
-            GroupCallMessagesController.getInstance(i2).unsubscribeFromCallMessages(ee5Var.f.id, ee5Var);
-        }
-        ee5Var.e = i;
-        ee5Var.f = inputGroupCall;
-        if (ee5Var.d) {
-            ee5Var.c = GroupCallMessagesController.getInstance(i).getCallMessages(ee5Var.f.id);
-            ee5Var.f();
-            GroupCallMessagesController.getInstance(i).subscribeToCallMessages(ee5Var.f.id, ee5Var);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int measuredHeight = getMeasuredHeight() - this.a1;
-        int M = pl.M(16.0f);
-        int i = measuredHeight + M;
-        int measuredHeight2 = getMeasuredHeight();
-        int measuredWidth = getMeasuredWidth();
-        float f = i;
-        if (f < getMinChildY()) {
-            super.dispatchDraw(canvas);
-            return;
-        }
-        float f2 = measuredHeight;
-        float f3 = measuredWidth;
-        int saveLayer = canvas.saveLayer(0.0f, f2, f3, f, null);
-        canvas.clipRect(0, measuredHeight, measuredWidth, i);
-        this.b1 = measuredHeight;
-        this.c1 = i;
-        super.dispatchDraw(canvas);
-        canvas.translate(0.0f, f2);
-        canvas.drawRect(0.0f, 0.0f, f3, M, this.U0);
-        canvas.restoreToCount(saveLayer);
-        canvas.save();
-        canvas.clipRect(0, i, measuredWidth, measuredHeight2);
-        this.b1 = i;
-        this.c1 = getMeasuredHeight();
-        super.dispatchDraw(canvas);
-        canvas.restore();
-        this.b1 = TLObject.FLAG_31;
-        this.c1 = TLObject.FLAG_31;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            int x = (int) motionEvent.getX();
-            int y = (int) motionEvent.getY();
-            if (y >= getMeasuredHeight() - this.a1) {
-                int childCount = getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    View childAt = getChildAt(i);
-                    if (childAt instanceof zd5) {
-                        zd5 zd5Var = (zd5) childAt;
-                        if (zd5Var.getVisibility() == 0) {
-                            float x2 = x - childAt.getX();
-                            float y2 = y - childAt.getY();
-                            xd5 xd5Var = zd5Var.x;
-                            if (!(xd5Var == null ? false : xd5Var.c.contains(x2, y2))) {
-                            }
-                        } else {
-                            continue;
-                        }
-                    }
-                }
-            }
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (this.b1 != Integer.MIN_VALUE && view.getY() + view.getHeight() < this.b1) {
-            return true;
-        }
-        if (this.c1 == Integer.MIN_VALUE || view.getY() <= this.c1) {
-            return super.drawChild(canvas, view, j);
-        }
-        return true;
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ee5 ee5Var = this.T0;
-        ee5Var.d = true;
-        int i = ee5Var.e;
-        if (i == -1 || ee5Var.f == null) {
-            return;
-        }
-        ee5Var.c = GroupCallMessagesController.getInstance(i).getCallMessages(ee5Var.f.id);
-        ee5Var.f();
-        GroupCallMessagesController.getInstance(ee5Var.e).subscribeToCallMessages(ee5Var.f.id, ee5Var);
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ee5 ee5Var = this.T0;
-        ee5Var.d = false;
-        int i = ee5Var.e;
-        if (i == -1 || ee5Var.f == null) {
-            return;
-        }
-        GroupCallMessagesController.getInstance(i).unsubscribeFromCallMessages(ee5Var.f.id, ee5Var);
-    }
-
-    public void setBlurRoot(View view) {
-        this.X0 = view;
-    }
-
-    public void setClickCellDelegate(wd5 wd5Var) {
-        this.Z0 = wd5Var;
-    }
-
-    public void setDelegate(ge5 ge5Var) {
-        this.Y0 = ge5Var;
-    }
-
-    @Override // android.view.View
-    public void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            invalidate();
-            int childCount = getChildCount();
-            for (int i = 0; i < childCount; i++) {
-                getChildAt(i).invalidate();
-            }
-        }
-    }
-
-    public void setVisibleHeight(int i) {
-        if (this.a1 != i) {
-            this.a1 = i;
-            invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        GroupCallMessage groupCallMessage = this.d;
+        long j = this.c;
+        GroupCallMessagesController groupCallMessagesController = this.b;
+        switch (b) {
+            case 0:
+                groupCallMessagesController.lambda$processUpdate$0(j, groupCallMessage);
+                break;
+            case 1:
+                groupCallMessagesController.lambda$processUpdate$1(j, groupCallMessage);
+                break;
+            default:
+                groupCallMessagesController.lambda$processUpdate$2(j, groupCallMessage);
+                break;
         }
     }
 }

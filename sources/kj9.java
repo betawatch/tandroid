@@ -1,36 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class kj9 extends b8 {
-    public final int W;
-    public long a0;
-    public ij9 b0;
+public final /* synthetic */ class kj9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pk9 b;
+    public final /* synthetic */ mhc[] c;
+    public final /* synthetic */ sy5 d;
 
-    public kj9(int i, hvb hvbVar, Context context) {
-        super(0, hvbVar, context, false, false);
-        this.W = i;
-        setPadding(pl.M(18.0f), 0, pl.M(18.0f), 0);
-        c(lvb.E8, lvb.F8);
-        setIconColor(-1);
-        this.c.setTranslationX(pl.M(2.0f));
-        this.c.setScaleX(1.2f);
-        this.c.setScaleY(1.2f);
-        a(2);
-        setBackground(null);
-        this.c.addOnAttachStateChangeListener(new fd(this, (byte) 15));
+    public /* synthetic */ kj9(pk9 pk9Var, mhc[] mhcVarArr, sy5 sy5Var, byte b) {
+        this.a = b;
+        this.b = pk9Var;
+        this.c = mhcVarArr;
+        this.d = sy5Var;
     }
 
-    @Override // b8, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = pl.M(250.0f);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        sy5 sy5Var = this.d;
+        mhc[] mhcVarArr = this.c;
+        pk9 pk9Var = this.b;
+        switch (b) {
+            case 0:
+                gk9 gk9Var = pk9Var.e;
+                if (!gk9Var.l.isEmpty()) {
+                    gk9Var.l.clear();
+                    gk9Var.p();
+                    mhc mhcVar = mhcVarArr[0];
+                    if (mhcVar != null) {
+                        mhcVar.h3.O(true);
+                    }
+                    sy5Var.G0 = true;
+                    break;
+                }
+                break;
+            case 1:
+                gk9 gk9Var2 = pk9Var.e;
+                if (!gk9Var2.k.isEmpty()) {
+                    gk9Var2.k.clear();
+                    gk9Var2.p();
+                    mhc mhcVar2 = mhcVarArr[0];
+                    if (mhcVar2 != null) {
+                        mhcVar2.h3.O(true);
+                    }
+                    sy5Var.G0 = true;
+                    break;
+                }
+                break;
+            default:
+                gk9 gk9Var3 = pk9Var.e;
+                if (!gk9Var3.m.isEmpty()) {
+                    gk9Var3.m.clear();
+                    gk9Var3.p();
+                    mhc mhcVar3 = mhcVarArr[0];
+                    if (mhcVar3 != null) {
+                        mhcVar3.h3.O(true);
+                    }
+                    sy5Var.G0 = true;
+                    break;
+                }
+                break;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
     }
 }

@@ -1,65 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class uib extends wib {
-    public final /* synthetic */ byte g;
-    public final /* synthetic */ Object h;
+public final class uib extends View {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ Canvas b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ Paint f;
+    public final /* synthetic */ Bitmap h;
+    public final /* synthetic */ Paint n;
+    public final /* synthetic */ float r;
+    public final /* synthetic */ float s;
+    public final /* synthetic */ kjb w;
 
-    public /* synthetic */ uib(Object obj, byte b) {
-        this.g = b;
-        this.h = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uib(kjb kjbVar, Context context, boolean z, Canvas canvas, float f, float f2, float f3, Paint paint, Bitmap bitmap, Paint paint2, float f4, float f5) {
+        super(context);
+        this.w = kjbVar;
+        this.a = z;
+        this.b = canvas;
+        this.c = f;
+        this.d = f2;
+        this.e = f3;
+        this.f = paint;
+        this.h = bitmap;
+        this.n = paint2;
+        this.r = f4;
+        this.s = f5;
     }
 
-    @Override // wib
-    public final void e() {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                yw8 yw8Var = (yw8) obj;
-                yw8Var.R = false;
-                yw8Var.invalidate();
-                break;
-            case 1:
-                wc8 x = ((ujb) obj).x();
-                if (x != null) {
-                    x.e0(true);
-                    break;
-                }
-                break;
-            default:
-                bf0 bf0Var = (bf0) obj;
-                bf0Var.post(new icb(bf0Var, (byte) 16));
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        kjb kjbVar = this.w;
+        float f = kjbVar.F2;
+        Paint paint = this.n;
+        float f2 = this.e;
+        float f3 = this.d;
+        float f4 = this.c;
+        if (this.a) {
+            if (f > 0.0f) {
+                this.b.drawCircle(f4, f3, f2 * f, this.f);
+            }
+            canvas.drawBitmap(this.h, 0.0f, 0.0f, paint);
+        } else {
+            canvas.drawCircle(f4, f3, (1.0f - f) * f2, paint);
         }
-    }
-
-    @Override // wib
-    public final void f(boolean z) {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                yw8 yw8Var = (yw8) obj;
-                yw8Var.R = true;
-                yw8Var.invalidate();
-                break;
-            case 1:
-                wc8 x = ((ujb) obj).x();
-                if (x != null) {
-                    x.e0(false);
-                }
-                dc8 dc8Var = this.f;
-                if (dc8Var != null) {
-                    dc8Var.setTranslationX(0.0f);
-                    this.f.setTranslationY(0.0f);
-                    break;
-                }
-                break;
-            default:
-                ((bf0) obj).setVisibility(0);
-                break;
-        }
+        canvas.save();
+        canvas.translate(this.r, this.s);
+        kjbVar.j1.draw(canvas);
+        canvas.restore();
     }
 }

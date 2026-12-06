@@ -1,39 +1,68 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.ui.SessionsActivity;
+import android.os.Bundle;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lha implements nd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SessionsActivity b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class lha {
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public final int a;
+    public final Bundle b;
+    public final long c;
+    public final yga d;
 
-    public /* synthetic */ lha(SessionsActivity sessionsActivity, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
+    static {
+        String str = dkc.a;
+        e = "0";
+        f = "1";
+        g = "2";
+        h = "3";
     }
 
-    @Override // nd
-    public final void n(qd qdVar, int i) {
-        byte b = this.a;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    sessionsActivity.getParentActivity().startActivity(intent);
-                    break;
-                } catch (Exception e) {
-                    ef4.g(e, true);
-                    return;
-                }
-            default:
-                sessionsActivity.j0();
-                break;
+    public lha(int i, Bundle bundle, long j, yga ygaVar) {
+        boolean z = true;
+        if (ygaVar != null && i >= 0 && i != 1) {
+            z = false;
         }
+        u4f.f(z);
+        this.a = i;
+        this.b = new Bundle(bundle);
+        this.c = j;
+        if (ygaVar == null && i < 0) {
+            ygaVar = new yga(i);
+        }
+        this.d = ygaVar;
+    }
+
+    public static lha a(Bundle bundle) {
+        yga ygaVar;
+        int i = bundle.getInt(e, -1);
+        Bundle o = dkc.o(bundle.getBundle(f));
+        long j = bundle.getLong(g, SystemClock.elapsedRealtime());
+        Bundle bundle2 = bundle.getBundle(h);
+        if (bundle2 != null) {
+            int i2 = bundle2.getInt(yga.d, 1000);
+            String string = bundle2.getString(yga.e, "");
+            Bundle o2 = dkc.o(bundle2.getBundle(yga.f));
+            if (o2 == null) {
+                o2 = Bundle.EMPTY;
+            }
+            ygaVar = new yga(string, i2, o2);
+        } else {
+            ygaVar = i != 0 ? new yga(i) : null;
+        }
+        yga ygaVar2 = ygaVar;
+        if (o == null) {
+            o = Bundle.EMPTY;
+        }
+        return new lha(i, o, j, ygaVar2);
+    }
+
+    public lha(int i) {
+        this(i, Bundle.EMPTY, SystemClock.elapsedRealtime(), null);
     }
 }

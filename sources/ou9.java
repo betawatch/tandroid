@@ -1,783 +1,851 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGL14;
-import android.opengl.EGLConfig;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLExt;
-import android.opengl.EGLSurface;
-import android.opengl.GLES20;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.location.LocationManager;
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import android.os.Build;
 import android.os.Handler;
-import android.os.HandlerThread;
-import android.os.SystemClock;
-import android.util.Size;
-import android.view.Surface;
-import java.util.concurrent.CountDownLatch;
-import org.webrtc.EglBase;
+import android.os.Looper;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.TypedValue;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import com.google.firebase.messaging.FirebaseMessaging;
+import j$.util.DesugarCollections;
+import java.io.IOException;
+import java.io.InputStream;
+import java.lang.reflect.Array;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.ByteBuffer;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicLong;
+import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class ou9 {
-    public EGLSurface B;
-    public EGLSurface C;
-    public int D;
-    public int E;
-    public volatile boolean F;
-    public int G;
-    public int H;
-    public int I;
-    public int J;
-    public final int[] K;
-    public final float[] L;
-    public final float[] M;
-    public yu9 N;
-    public int O;
-    public long P;
-    public long Q;
-    public long R;
-    public long S;
-    public boolean T;
-    public boolean U;
-    public boolean V;
-    public byte W;
-    public long X;
-    public long Y;
-    public long Z;
-    public Size a;
-    public long a0;
-    public Size b;
-    public int b0;
-    public Size c;
-    public float c0;
-    public final Surface d;
-    public rv9 d0;
-    public final Surface e;
-    public rv9 e0;
-    public final boolean f;
-    public int f0;
-    public final short g;
-    public long g0;
-    public final boolean h;
-    public long h0;
-    public final ju9 i;
-    public long i0;
-    public int j;
-    public long j0;
-    public int k;
-    public long k0;
-    public int l;
-    public long l0;
-    public boolean m;
-    public long m0;
-    public boolean n;
-    public int n0;
-    public boolean o;
-    public int o0;
-    public volatile long p;
-    public long p0;
-    public long q0;
-    public final nu9 r;
-    public volatile boolean r0;
-    public final wt9 s;
-    public volatile int s0;
-    public HandlerThread t;
-    public volatile boolean t0;
-    public Handler u;
-    public volatile ut9 u0;
-    public SurfaceTexture v;
-    public vt9 v0;
-    public Surface w;
-    public boolean w0;
-    public SurfaceTexture x;
-    public volatile RuntimeException x0;
-    public Surface y;
-    public final lu9 y0;
-    public volatile long q = Long.MAX_VALUE;
-    public EGLDisplay z = EGL14.EGL_NO_DISPLAY;
-    public EGLContext A = EGL14.EGL_NO_CONTEXT;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public class ou9 implements qw9, u39, t39, efb, zlb, OnCompleteListener, rg9 {
+    public static ou9 e;
+    public final /* synthetic */ byte a;
+    public Object b;
+    public Object c;
+    public Object d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ou9(Size size, Surface surface, Surface surface2, boolean z, int i, int i2, boolean z2, boolean z3, ju9 ju9Var, nu9 nu9Var, wt9 wt9Var) {
-        EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
-        this.B = eGLSurface;
-        this.C = eGLSurface;
-        this.K = new int[1];
-        this.L = new float[16];
-        this.M = new float[16];
-        this.Q = -1L;
-        this.S = -1L;
-        this.y0 = new lu9(this, (byte) 1);
-        this.a = size;
-        this.b = size;
-        this.c = size;
-        this.d = surface;
-        this.e = surface2;
-        this.f = z;
-        this.g = i;
-        this.j = i2;
-        this.k = i2;
-        this.l = i2;
-        this.m = z2;
-        this.n = z2;
-        this.o = z2;
-        this.h = z3;
-        this.i = ju9Var;
-        this.G = i;
-        this.H = i;
-        this.p = 0L;
-        this.t0 = false;
-        this.r = nu9Var;
-        this.s = wt9Var;
+    public ou9(ArrayList arrayList) {
+        this.a = (byte) 18;
+        this.b = DesugarCollections.unmodifiableList(new ArrayList(arrayList));
+        this.c = new long[arrayList.size() << 1];
+        for (int i = 0; i < arrayList.size(); i++) {
+            z7d z7dVar = (z7d) arrayList.get(i);
+            int i2 = i << 1;
+            long[] jArr = (long[]) this.c;
+            jArr[i2] = z7dVar.b;
+            jArr[i2 + 1] = z7dVar.c;
+        }
+        long[] jArr2 = (long[]) this.c;
+        long[] copyOf = Arrays.copyOf(jArr2, jArr2.length);
+        this.d = copyOf;
+        Arrays.sort(copyOf);
     }
 
-    public static void a(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        ucc.h(a10.l(str, ": 0x"), Integer.toHexString(EGL14.eglGetError()));
+    public static ou9 e(View view) {
+        return new ou9(view);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x00fc, code lost:
-    
-        if ((r0 % 60) == 0) goto L52;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(boolean z) {
-        long j;
-        long j2;
-        SurfaceTexture surfaceTexture = z ? this.x : this.v;
-        if (!this.r0 || surfaceTexture == null) {
-            return;
-        }
+    public static Object i(Task task) {
         try {
-            float[] fArr = z ? this.M : this.L;
-            int i = z ? this.E : this.D;
-            surfaceTexture.updateTexImage();
-            surfaceTexture.getTransformMatrix(fArr);
-            long timestamp = surfaceTexture.getTimestamp();
-            this.i0++;
-            if (z) {
-                j = this.k0 + 1;
-                this.k0 = j;
-            } else {
-                j = this.j0 + 1;
-                this.j0 = j;
+            return Tasks.await(task, 30L, TimeUnit.SECONDS);
+        } catch (InterruptedException e2) {
+            e = e2;
+            throw new IOException("SERVICE_NOT_AVAILABLE", e);
+        } catch (ExecutionException e3) {
+            Throwable cause = e3.getCause();
+            if (cause instanceof IOException) {
+                throw ((IOException) cause);
             }
-            if (j == 1) {
-                this.i.b("first GL input frame: input=" + (z ? 1 : 0) + ", cameraTimestampNs=" + timestamp + ", elapsedMs=" + ((System.nanoTime() - this.q0) / 1000000));
+            if (cause instanceof RuntimeException) {
+                throw ((RuntimeException) cause);
             }
-            if (z == this.F) {
-                if (!this.t0) {
-                    j(i, fArr);
-                    ut9 ut9Var = this.u0;
-                    if (this.w0 || ut9Var == null) {
-                        return;
-                    }
-                    this.w0 = true;
-                    ut9Var.run();
-                    return;
+            throw new IOException(e3);
+        } catch (TimeoutException e4) {
+            e = e4;
+            throw new IOException("SERVICE_NOT_AVAILABLE", e);
+        }
+    }
+
+    public static Object[] k(Object[] objArr, int[] iArr) {
+        int length = objArr.length;
+        Class<?> componentType = objArr.getClass().getComponentType();
+        dqb dqbVar = rqb.U;
+        int i = -1;
+        for (int i2 : iArr) {
+            i = Math.max(i, i2);
+        }
+        Object[] objArr2 = (Object[]) Array.newInstance(componentType, i + 1);
+        for (int i3 = 0; i3 < length; i3++) {
+            objArr2[iArr[i3]] = objArr[i3];
+        }
+        return objArr2;
+    }
+
+    public static ou9 m(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        ou9 ou9Var = new ou9(sharedPreferences, scheduledThreadPoolExecutor);
+        synchronized (((ArrayDeque) ou9Var.c)) {
+            ((ArrayDeque) ou9Var.c).clear();
+            String string = ((SharedPreferences) ou9Var.b).getString("topic_operation_queue", "");
+            if (TextUtils.isEmpty(string) || !string.contains(",")) {
+                return ou9Var;
+            }
+            String[] split = string.split(",", -1);
+            if (split.length == 0) {
+                Log.e("FirebaseMessaging", "Corrupted queue. Please check the queue contents and item separator provided");
+            }
+            for (String str : split) {
+                if (!TextUtils.isEmpty(str)) {
+                    ((ArrayDeque) ou9Var.c).add(str);
                 }
-                if (this.m && timestamp < this.p) {
-                    j(i, fArr);
-                    long j3 = this.l0 + 1;
-                    this.l0 = j3;
-                    if (j3 == 1) {
-                        this.i.b("dropping pre-origin camera frame: deltaUs=" + ((timestamp - this.p) / 1000));
-                        return;
-                    }
-                    return;
-                }
-                long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
-                long j4 = this.P;
-                if (j4 != 0) {
-                    long j5 = elapsedRealtimeNanos - j4;
-                    j2 = 0;
-                    this.p0 = Math.max(this.p0, j5);
-                    if (j5 > 50000000) {
-                        this.o0++;
-                    }
+            }
+            return ou9Var;
+        }
+    }
+
+    public static boolean u() {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            return true;
+        }
+        return Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3);
+    }
+
+    public static ou9 v(Context context, AttributeSet attributeSet, int[] iArr, int i) {
+        return new ou9(context, context.obtainStyledAttributes(attributeSet, iArr, i, 0));
+    }
+
+    public final void A(int i, String str, String str2) {
+        ((HashMap) this.b).put(str, str2);
+        ((HashMap) this.c).put(str2, str);
+        ((HashMap) this.d).put(str, Integer.valueOf(i));
+    }
+
+    public final void B(Object obj, String str) {
+        ou9 ou9Var = new ou9((byte) 25, false);
+        ((ou9) this.d).d = ou9Var;
+        this.d = ou9Var;
+        ou9Var.c = obj;
+        ou9Var.b = str;
+    }
+
+    @Override // zlb
+    public final int a(long j) {
+        long[] jArr = (long[]) this.d;
+        int b = dkc.b(jArr, j, false);
+        if (b < jArr.length) {
+            return b;
+        }
+        return -1;
+    }
+
+    @Override // rg9
+    public final void accept(Object obj, Object obj2) {
+        fsd fsdVar = (fsd) this.b;
+        String str = (String) this.c;
+        r66 r66Var = (r66) this.d;
+        ouf oufVar = (ouf) obj;
+        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+        r4f.j("Not connected to device", fsdVar.G == 2);
+        ckd ckdVar = (ckd) oufVar.k();
+        Parcel R = ckdVar.R();
+        R.writeString(str);
+        ntd.c(R, r66Var);
+        ckdVar.W(R, 13);
+        synchronized (fsdVar.s) {
+            if (fsdVar.p != null) {
+                fsdVar.i(2477);
+            }
+            fsdVar.p = taskCompletionSource;
+        }
+    }
+
+    @Override // efb
+    public final void b(ArrayList arrayList) {
+        jnc jncVar = (jnc) this.d;
+        if (jncVar.b == ((jfb) this.c)) {
+            jncVar.g = arrayList;
+        }
+    }
+
+    @Override // efb
+    public final void c(long j, long j2, boolean z) {
+        ((md1) this.b).h(j, j2, z);
+    }
+
+    @Override // zlb
+    public final long d(int i) {
+        long[] jArr = (long[]) this.d;
+        u4f.f(i >= 0);
+        u4f.f(i < jArr.length);
+        return jArr[i];
+    }
+
+    @Override // zlb
+    public final List f(long j) {
+        List list = (List) this.b;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        for (int i = 0; i < list.size(); i++) {
+            long[] jArr = (long[]) this.c;
+            int i2 = i << 1;
+            if (jArr[i2] <= j && j < jArr[i2 + 1]) {
+                z7d z7dVar = (z7d) list.get(i);
+                p63 p63Var = z7dVar.a;
+                if (p63Var.e == -3.4028235E38f) {
+                    arrayList2.add(z7dVar);
                 } else {
-                    j2 = 0;
+                    arrayList.add(p63Var);
                 }
-                long j6 = this.P;
-                if (j6 != j2 && elapsedRealtimeNanos - j6 <= 50000000) {
-                    int i2 = this.O;
-                    this.O = i2 + 1;
+            }
+        }
+        Collections.sort(arrayList2, new ena((byte) 18));
+        for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+            p63 p63Var2 = ((z7d) arrayList2.get(i3)).a;
+            arrayList.add(new p63(p63Var2.a, p63Var2.b, p63Var2.c, p63Var2.d, (-1) - i3, 1, p63Var2.g, p63Var2.h, p63Var2.i, p63Var2.n, p63Var2.o, p63Var2.j, p63Var2.k, p63Var2.l, p63Var2.m, p63Var2.p, p63Var2.q, p63Var2.r));
+        }
+        return arrayList;
+    }
+
+    @Override // zlb
+    public final int g() {
+        return ((long[]) this.d).length;
+    }
+
+    @Override // u39
+    public final Object get() {
+        switch (this.a) {
+            case 3:
+                return new uo3(((ad3) this.b).b, ((u39) this.c).get(), ((lff) this.d).get(), (byte) 13);
+            case 4:
+                return new cja((oz2) ((u9) this.b).a, (mzb) ((t39) this.c).get(), (s93) ((t39) this.d).get());
+            default:
+                return new adc(new fje(), new lff((byte) 28), (we3) ((vn2) this.b).get(), (eb0) ((j5c) this.c).get(), (zfa) ((z6d) this.d).get());
+        }
+    }
+
+    @Override // efb
+    public final void h() {
+        jnc jncVar = (jnc) this.d;
+        if (jncVar.b != ((jfb) this.c)) {
+            return;
+        }
+        jncVar.c();
+        jncVar.a.a();
+    }
+
+    public final String j(int i, long j, long j2, String str) {
+        ArrayList arrayList = (ArrayList) this.d;
+        ArrayList arrayList2 = (ArrayList) this.c;
+        StringBuilder sb = new StringBuilder();
+        int i2 = 0;
+        while (true) {
+            int size = arrayList2.size();
+            ArrayList arrayList3 = (ArrayList) this.b;
+            if (i2 >= size) {
+                sb.append((String) arrayList3.get(arrayList2.size()));
+                return sb.toString();
+            }
+            sb.append((String) arrayList3.get(i2));
+            if (((Integer) arrayList2.get(i2)).intValue() == 1) {
+                sb.append(str);
+            } else if (((Integer) arrayList2.get(i2)).intValue() == 2) {
+                sb.append(String.format(Locale.US, (String) arrayList.get(i2), Long.valueOf(j)));
+            } else if (((Integer) arrayList2.get(i2)).intValue() == 3) {
+                sb.append(String.format(Locale.US, (String) arrayList.get(i2), Integer.valueOf(i)));
+            } else if (((Integer) arrayList2.get(i2)).intValue() == 4) {
+                sb.append(String.format(Locale.US, (String) arrayList.get(i2), Long.valueOf(j2)));
+            }
+            i2++;
+        }
+    }
+
+    @Override // qw9
+    public final void l(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(bufferInfo.size);
+        byteBuffer.position(bufferInfo.offset);
+        byteBuffer.limit(bufferInfo.offset + bufferInfo.size);
+        allocateDirect.put(byteBuffer).flip();
+        MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
+        bufferInfo2.set(0, bufferInfo.size, bufferInfo.presentationTimeUs, bufferInfo.flags);
+        ((ArrayList) this.b).add(allocateDirect);
+        ((ArrayList) this.c).add(bufferInfo2);
+    }
+
+    public final ColorStateList n(int i) {
+        int resourceId;
+        ColorStateList e2;
+        TypedArray typedArray = (TypedArray) this.c;
+        return (!typedArray.hasValue(i) || (resourceId = typedArray.getResourceId(i, 0)) == 0 || (e2 = js.e((Context) this.b, resourceId)) == null) ? typedArray.getColorStateList(i) : e2;
+    }
+
+    public final Drawable o(int i) {
+        int resourceId;
+        TypedArray typedArray = (TypedArray) this.c;
+        return (!typedArray.hasValue(i) || (resourceId = typedArray.getResourceId(i, 0)) == 0) ? typedArray.getDrawable(i) : pzd.a((Context) this.b, resourceId);
+    }
+
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final /* synthetic */ void onComplete(Task task) {
+        ww9 ww9Var = (ww9) this.b;
+        String str = (String) this.c;
+        ScheduledFuture scheduledFuture = (ScheduledFuture) this.d;
+        kta ktaVar = ww9Var.a;
+        synchronized (ktaVar) {
+            ktaVar.remove(str);
+        }
+        scheduledFuture.cancel(false);
+    }
+
+    public final Drawable p(int i) {
+        int resourceId;
+        Drawable f;
+        if (!((TypedArray) this.c).hasValue(i) || (resourceId = ((TypedArray) this.c).getResourceId(i, 0)) == 0) {
+            return null;
+        }
+        xp a = xp.a();
+        Context context = (Context) this.b;
+        synchronized (a) {
+            f = a.a.f(resourceId, context, true);
+        }
+        return f;
+    }
+
+    @Override // qw9
+    public final void q(MediaFormat mediaFormat) {
+        this.d = mediaFormat;
+    }
+
+    public final Typeface r(int i, int i2, ar arVar) {
+        ar arVar2;
+        XmlPullParserException xmlPullParserException;
+        IOException iOException;
+        int resourceId = ((TypedArray) this.c).getResourceId(i, 0);
+        if (resourceId != 0) {
+            TypedValue typedValue = (TypedValue) this.d;
+            if (typedValue == null) {
+                typedValue = new TypedValue();
+                this.d = typedValue;
+            }
+            Context context = (Context) this.b;
+            ThreadLocal threadLocal = al9.a;
+            if (!context.isRestricted()) {
+                Resources resources = context.getResources();
+                resources.getValue(resourceId, typedValue, true);
+                CharSequence charSequence = typedValue.string;
+                if (charSequence == null) {
+                    throw new Resources.NotFoundException("Resource \"" + resources.getResourceName(resourceId) + "\" (" + Integer.toHexString(resourceId) + ") is not a Font: " + typedValue);
                 }
-                o();
-                this.P = elapsedRealtimeNanos;
-                if (this.W == 0) {
-                    this.T = true;
-                    this.N.m(i, fArr, elapsedRealtimeNanos, this.G, this.H);
-                    if (this.p != j2) {
-                        if (this.m) {
-                            timestamp = Math.max(j2, timestamp - this.p);
-                        } else {
-                            if (this.Q < j2) {
-                                this.Q = timestamp;
-                                this.R = d();
+                String charSequence2 = charSequence.toString();
+                if (!charSequence2.startsWith("res/")) {
+                    arVar.e();
+                    return null;
+                }
+                int i3 = typedValue.assetCookie;
+                an6 an6Var = ofc.b;
+                Typeface typeface = (Typeface) an6Var.a(ofc.b(resources, resourceId, charSequence2, i3, i2));
+                byte b = 2;
+                if (typeface != null) {
+                    new Handler(Looper.getMainLooper()).post(new si9(arVar, typeface, b));
+                    return typeface;
+                }
+                try {
+                    if (!charSequence2.toLowerCase().endsWith(".xml")) {
+                        arVar2 = arVar;
+                        try {
+                            int i4 = typedValue.assetCookie;
+                            Typeface d = ofc.a.d(context, resources, resourceId, charSequence2, i2);
+                            if (d != null) {
+                                an6Var.b(ofc.b(resources, resourceId, charSequence2, i4, i2), d);
+                                new Handler(Looper.getMainLooper()).post(new si9(arVar2, d, b));
+                            } else {
+                                arVar2.e();
                             }
-                            timestamp = this.R + Math.max(0L, timestamp - this.Q);
+                            return d;
+                        } catch (IOException e2) {
+                            e = e2;
+                            iOException = e;
+                            Log.e("ResourcesCompat", "Failed to read xml resource ".concat(charSequence2), iOException);
+                            arVar2.e();
+                            return null;
+                        } catch (XmlPullParserException e3) {
+                            e = e3;
+                            xmlPullParserException = e;
+                            Log.e("ResourcesCompat", "Failed to parse xml resource ".concat(charSequence2), xmlPullParserException);
+                            arVar2.e();
+                            return null;
                         }
                     }
-                    long max = Math.max(timestamp, this.S + 1);
-                    if (max < this.q) {
-                        m(max);
-                    }
-                    j(i, fArr);
-                    return;
-                }
-                j(i, fArr);
-                if (this.V) {
-                    boolean z2 = this.U;
-                    this.N.f(fArr, i, true);
-                    this.U = true;
-                    if (!z2) {
-                        long elapsedRealtimeNanos2 = SystemClock.elapsedRealtimeNanos();
-                        float f = (elapsedRealtimeNanos2 - this.Y) / 1000000.0f;
-                        int d = dw9.d(this.d0, this.e0, Math.round(f));
-                        this.i.b("camera switch first new frame: waitMs=" + f + ", rollingAverageMs=" + d);
-                        this.W = (byte) 3;
-                        this.X = elapsedRealtimeNanos2;
-                    }
-                    byte b = this.W;
-                    if (b == 3 || b == 4) {
-                        Handler handler = this.u;
-                        if (handler != null) {
-                            handler.removeCallbacks(this.y0);
+                    fr4 a = qve.a(resources.getXml(resourceId), resources);
+                    if (a != null) {
+                        try {
+                            return ofc.a(context, a, resources, resourceId, charSequence2, typedValue.assetCookie, i2, arVar);
+                        } catch (IOException e4) {
+                            e = e4;
+                            arVar2 = arVar;
+                            iOException = e;
+                            Log.e("ResourcesCompat", "Failed to read xml resource ".concat(charSequence2), iOException);
+                            arVar2.e();
+                            return null;
+                        } catch (XmlPullParserException e5) {
+                            e = e5;
+                            arVar2 = arVar;
+                            xmlPullParserException = e;
+                            Log.e("ResourcesCompat", "Failed to parse xml resource ".concat(charSequence2), xmlPullParserException);
+                            arVar2.e();
+                            return null;
                         }
-                        c();
                     }
+                    try {
+                        Log.e("ResourcesCompat", "Failed to find font-family tag");
+                        arVar.e();
+                        return null;
+                    } catch (IOException e6) {
+                        iOException = e6;
+                        arVar2 = arVar;
+                        Log.e("ResourcesCompat", "Failed to read xml resource ".concat(charSequence2), iOException);
+                        arVar2.e();
+                        return null;
+                    } catch (XmlPullParserException e7) {
+                        xmlPullParserException = e7;
+                        arVar2 = arVar;
+                        Log.e("ResourcesCompat", "Failed to parse xml resource ".concat(charSequence2), xmlPullParserException);
+                        arVar2.e();
+                        return null;
+                    }
+                } catch (IOException e8) {
+                    e = e8;
+                    arVar2 = arVar;
+                } catch (XmlPullParserException e9) {
+                    e = e9;
+                    arVar2 = arVar;
                 }
             }
-        } catch (RuntimeException e) {
-            this.i.a("GL error", e);
-            mc9 mc9Var = this.s.b;
-            ((yv9) mc9Var.b).i.post(new ov9(mc9Var, e, (byte) 0));
+        }
+        return null;
+    }
+
+    public final void s(y45 y45Var) {
+        try {
+            m9f m9fVar = (m9f) this.c;
+            whd whdVar = new whd(y45Var);
+            Parcel R = m9fVar.R();
+            wtd.c(R, whdVar);
+            m9fVar.V(R, 9);
+        } catch (RemoteException e2) {
+            i8d.j(e2);
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x00ba A[Catch: RuntimeException -> 0x014f, TryCatch #0 {RuntimeException -> 0x014f, blocks: (B:7:0x000d, B:9:0x0024, B:11:0x0039, B:14:0x0040, B:17:0x0097, B:19:0x00ba, B:20:0x00bd, B:24:0x00ca, B:26:0x00d0, B:28:0x00d4, B:29:0x00e2, B:30:0x00e4, B:31:0x0109, B:33:0x010d, B:35:0x0111, B:39:0x0119, B:40:0x0130, B:43:0x0143, B:47:0x0137, B:48:0x011f, B:54:0x0049, B:57:0x0059, B:59:0x0063, B:61:0x007a), top: B:6:0x000d }] */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x00d0 A[Catch: RuntimeException -> 0x014f, TryCatch #0 {RuntimeException -> 0x014f, blocks: (B:7:0x000d, B:9:0x0024, B:11:0x0039, B:14:0x0040, B:17:0x0097, B:19:0x00ba, B:20:0x00bd, B:24:0x00ca, B:26:0x00d0, B:28:0x00d4, B:29:0x00e2, B:30:0x00e4, B:31:0x0109, B:33:0x010d, B:35:0x0111, B:39:0x0119, B:40:0x0130, B:43:0x0143, B:47:0x0137, B:48:0x011f, B:54:0x0049, B:57:0x0059, B:59:0x0063, B:61:0x007a), top: B:6:0x000d }] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c() {
-        boolean z;
-        float f;
-        float f2;
-        long d;
-        byte b;
-        long j;
-        long j2;
-        long j3;
-        yu9 yu9Var;
-        if (!this.r0 || this.W == 0) {
-            return;
+    public final lpc t(ek2 ek2Var, String str) {
+        boolean isInstance;
+        lpc i;
+        opc opcVar = (opc) this.c;
+        ppc ppcVar = (ppc) this.b;
+        ppcVar.getClass();
+        LinkedHashMap linkedHashMap = ppcVar.a;
+        lpc lpcVar = (lpc) linkedHashMap.get(str);
+        Class cls = ek2Var.a;
+        cls.getClass();
+        Map map = ek2.b;
+        map.getClass();
+        Integer num = (Integer) map.get(cls);
+        if (num != null) {
+            isInstance = nfc.b(num.intValue(), lpcVar);
+        } else {
+            if (cls.isPrimitive()) {
+                cls = eze.a(rf9.a(cls));
+            }
+            isInstance = cls.isInstance(lpcVar);
         }
-        byte b2 = 0;
-        try {
-            long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
-            long j4 = elapsedRealtimeNanos - this.X;
-            byte b3 = this.W;
-            if (b3 == 1) {
-                this.c0 = e(elapsedRealtimeNanos);
-                z = true;
-                if (j4 >= Math.max(33L, this.b0) * 1000000) {
-                    this.W = this.U ? (byte) 3 : (byte) 2;
-                    this.X = elapsedRealtimeNanos;
+        if (isInstance) {
+            if (opcVar instanceof y0a) {
+                y0a y0aVar = (y0a) opcVar;
+                lpcVar.getClass();
+                m76 m76Var = y0aVar.d;
+                if (m76Var != null) {
+                    gp gpVar = y0aVar.e;
+                    gpVar.getClass();
+                    u0f.a(lpcVar, gpVar, m76Var);
                 }
-            } else {
-                z = true;
-                if (b3 == 2) {
-                    this.c0 = e(elapsedRealtimeNanos);
-                } else if (b3 == 3 || b3 == 4) {
-                    long j5 = this.Z;
-                    if (j4 < j5) {
-                        float max = Math.max(0.0f, Math.min(1.0f, j4 / j5));
-                        f2 = wub.B(max, 2.0f, 3.0f, max * max);
-                        f = 1.0f;
+            }
+            lpcVar.getClass();
+            return lpcVar;
+        }
+        ho7 ho7Var = new ho7((g43) this.d);
+        ((LinkedHashMap) ho7Var.a).put(lcf.e, str);
+        try {
+            i = opcVar.i(ek2Var, ho7Var);
+        } catch (Error unused) {
+            i = opcVar.i(ek2Var, e43.b);
+        }
+        i.getClass();
+        lpc lpcVar2 = (lpc) linkedHashMap.put(str, i);
+        if (lpcVar2 != null) {
+            lpcVar2.a();
+        }
+        return i;
+    }
+
+    public final String toString() {
+        String str = "";
+        switch (this.a) {
+            case 23:
+                StringBuilder sb = new StringBuilder(32);
+                sb.append((String) this.b);
+                sb.append('{');
+                cxa cxaVar = (cxa) this.c;
+                while (true) {
+                    cxaVar = (cxa) cxaVar.c;
+                    if (cxaVar == null) {
+                        sb.append('}');
+                        return sb.toString();
+                    }
+                    Object obj = cxaVar.b;
+                    sb.append(str);
+                    if (obj == null || !obj.getClass().isArray()) {
+                        sb.append(obj);
                     } else {
-                        this.W = (byte) 4;
-                        float max2 = Math.max(0.0f, Math.min(1.0f, (j4 - j5) / this.a0));
-                        f = 1.0f - ((3.0f - (max2 * 2.0f)) * (max2 * max2));
-                        f2 = 1.0f;
+                        sb.append((CharSequence) Arrays.deepToString(new Object[]{obj}), 1, r4.length() - 1);
                     }
-                    this.N.o(this.c0, f, f2, this.G, this.H);
-                    this.n0++;
-                    d = d();
-                    if (d < this.q) {
-                        m(d);
+                    str = ", ";
+                }
+                break;
+            case 26:
+                StringBuilder sb2 = new StringBuilder(32);
+                sb2.append((String) this.b);
+                sb2.append('{');
+                ou9 ou9Var = (ou9) ((ou9) this.c).d;
+                while (ou9Var != null) {
+                    Object obj2 = ou9Var.c;
+                    sb2.append(str);
+                    String str2 = (String) ou9Var.b;
+                    if (str2 != null) {
+                        sb2.append(str2);
+                        sb2.append('=');
                     }
-                    long j6 = this.Z + this.a0;
-                    if (this.W == 4 && j4 >= j6) {
-                        yu9Var = this.N;
-                        if (yu9Var.C) {
-                            if (yu9Var.e) {
-                                yu9Var.w = yu9Var.z;
-                                yu9Var.x = yu9Var.y;
-                                yu9Var.B = z;
-                                yu9Var.A = elapsedRealtimeNanos;
-                            }
-                            yu9Var.C = false;
-                        }
-                        this.W = (byte) 0;
-                        this.i.b("synthetic camera switch completed: elapsedMs=" + ((elapsedRealtimeNanos - this.Y) / 1000000.0f) + ", syntheticFrames=" + this.n0);
-                    }
-                    b = this.W;
-                    if (b != 0 || this.u == null) {
-                    }
-                    if (this.U && (b == 3 || b == 4)) {
-                        j2 = j6 - j4;
-                        j3 = 70;
-                        j = 33;
+                    if (obj2 == null || !obj2.getClass().isArray()) {
+                        sb2.append(obj2);
                     } else {
-                        j = 33;
-                        long max3 = Math.max(33L, this.b0);
-                        Long.signum(max3);
-                        j2 = (max3 * 1000000) - j4;
-                        j3 = 33;
+                        sb2.append((CharSequence) Arrays.deepToString(new Object[]{obj2}), 1, r4.length() - 1);
                     }
-                    this.u.postDelayed(this.y0, Math.min(j3, this.W == 2 ? j : Math.max(1L, (j2 + 999999) / 1000000)));
+                    ou9Var = (ou9) ou9Var.d;
+                    str = ", ";
+                }
+                sb2.append('}');
+                return sb2.toString();
+            default:
+                return super.toString();
+        }
+    }
+
+    public final String w() {
+        String str;
+        synchronized (((ArrayDeque) this.c)) {
+            str = (String) ((ArrayDeque) this.c).peek();
+        }
+        return str;
+    }
+
+    /* JADX WARN: Finally extract failed */
+    public final void x(String str, String str2, String str3, String str4) {
+        ol4 ol4Var = (ol4) this.c;
+        if (str2 == null || str3 == null) {
+            du3.d("FIS auth token or FIS ID is empty");
+            return;
+        }
+        ol4Var.a();
+        dm4 dm4Var = ol4Var.c;
+        String str5 = dm4Var.h;
+        ol4Var.a();
+        String str6 = dm4Var.a;
+        if (str5 == null) {
+            du3.d("Project ID or API Key is missing");
+            return;
+        }
+        URL url = new URL(ez6.o(str, ":", str4, pvb.l("https://fcmregistrations.googleapis.com/v1/projects/", str5, "/registrations/", str3, "/topicSubscriptions/")));
+        if (u()) {
+            StringBuilder l = pvb.l("Topic ", str4, " for: ", str, " with url: ");
+            l.append(url);
+            Log.d("FirebaseMessaging", l.toString());
+        }
+        HttpURLConnection httpURLConnection = (HttpURLConnection) url.openConnection();
+        httpURLConnection.setRequestMethod("POST");
+        httpURLConnection.setRequestProperty("x-goog-api-key", str6);
+        httpURLConnection.setRequestProperty("x-goog-firebase-installations-auth", str2);
+        httpURLConnection.setDoOutput(false);
+        try {
+            try {
+                int responseCode = httpURLConnection.getResponseCode();
+                String responseMessage = httpURLConnection.getResponseMessage();
+                try {
+                    InputStream inputStream = httpURLConnection.getInputStream();
+                    if (inputStream != null) {
+                        inputStream.close();
+                    }
+                } catch (IOException unused) {
+                }
+                try {
+                    InputStream errorStream = httpURLConnection.getErrorStream();
+                    if (errorStream != null) {
+                        errorStream.close();
+                    }
+                } catch (IOException unused2) {
+                }
+                httpURLConnection.disconnect();
+                if (responseCode >= 200 && responseCode < 300) {
+                    if (u()) {
+                        Log.d("FirebaseMessaging", f10.j("Topic ", str4, " for: ", str, " succeeded."));
+                        return;
+                    }
                     return;
                 }
-            }
-            f = 1.0f;
-            f2 = 0.0f;
-            this.N.o(this.c0, f, f2, this.G, this.H);
-            this.n0++;
-            d = d();
-            if (d < this.q) {
-            }
-            long j62 = this.Z + this.a0;
-            if (this.W == 4) {
-                yu9Var = this.N;
-                if (yu9Var.C) {
-                }
-                this.W = (byte) 0;
-                this.i.b("synthetic camera switch completed: elapsedMs=" + ((elapsedRealtimeNanos - this.Y) / 1000000.0f) + ", syntheticFrames=" + this.n0);
-            }
-            b = this.W;
-            if (b != 0) {
-            }
-        } catch (RuntimeException e) {
-            this.W = (byte) 0;
-            this.i.a("GL error", e);
-            mc9 mc9Var = this.s.b;
-            ((yv9) mc9Var.b).i.post(new ov9(mc9Var, e, b2));
-        }
-    }
-
-    public final long d() {
-        return Math.max(this.p == 0 ? this.S + 33333333 : Math.max(0L, SystemClock.elapsedRealtimeNanos() - this.p), this.S + 1);
-    }
-
-    public final float e(long j) {
-        long max = Math.max(0L, j - this.Y);
-        long max2 = Math.max(33L, this.b0) * 1000000;
-        float f = ((this.N.a * 4.0f) / 48.0f) * 1.15f;
-        if (max > max2) {
-            return f * ((float) Math.sqrt((Math.log1p((max - max2) / max2) * 0.3499999940395355d) + 1.0d));
-        }
-        float max3 = 1.0f - Math.max(0.0f, Math.min(1.0f, max / max2));
-        return (1.0f - (((max3 * max3) * max3) * max3)) * f;
-    }
-
-    public final void f() {
-        final byte b = 0;
-        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
-        this.z = eglGetDisplay;
-        if (eglGetDisplay == EGL14.EGL_NO_DISPLAY) {
-            xob.c("Unable to get EGL display");
-            return;
-        }
-        int[] iArr = new int[2];
-        final byte b2 = 1;
-        if (!EGL14.eglInitialize(eglGetDisplay, iArr, 0, iArr, 1)) {
-            xob.c("Unable to initialize EGL");
-            return;
-        }
-        EGLConfig[] eGLConfigArr = new EGLConfig[1];
-        int[] iArr2 = new int[1];
-        if (!EGL14.eglChooseConfig(this.z, new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12352, 4, EglBase.EGL_RECORDABLE_ANDROID, 1, 12344}, 0, eGLConfigArr, 0, 1, iArr2, 0) || iArr2[0] == 0) {
-            xob.c("Unable to choose EGL config");
-            return;
-        }
-        EGLContext eglCreateContext = EGL14.eglCreateContext(this.z, eGLConfigArr[0], EGL14.EGL_NO_CONTEXT, new int[]{12440, 2, 12344}, 0);
-        this.A = eglCreateContext;
-        a("Unable to create EGL context", eglCreateContext != EGL14.EGL_NO_CONTEXT);
-        int[] iArr3 = {12344};
-        EGLSurface eglCreateWindowSurface = EGL14.eglCreateWindowSurface(this.z, eGLConfigArr[0], this.d, iArr3, 0);
-        this.B = eglCreateWindowSurface;
-        a("Unable to create EGL surface", eglCreateWindowSurface != EGL14.EGL_NO_SURFACE);
-        Surface surface = this.e;
-        if (surface != null) {
-            EGLSurface eglCreateWindowSurface2 = EGL14.eglCreateWindowSurface(this.z, eGLConfigArr[0], surface, iArr3, 0);
-            this.C = eglCreateWindowSurface2;
-            a("Unable to create preview EGL surface", eglCreateWindowSurface2 != EGL14.EGL_NO_SURFACE);
-            this.I = h(this.C, 12375);
-            this.J = h(this.C, 12374);
-        }
-        g();
-        this.i.b("GL initialized: egl=" + iArr[0] + "." + iArr[1] + ", vendor=" + GLES20.glGetString(7936) + ", renderer=" + GLES20.glGetString(7937) + ", version=" + GLES20.glGetString(7938) + ", elapsedMs=" + ((System.nanoTime() - this.q0) / 1000000));
-        boolean z = this.f;
-        int i = z ? 2 : 1;
-        int[] iArr4 = new int[i];
-        GLES20.glGenTextures(i, iArr4, 0);
-        int i2 = iArr4[0];
-        this.D = i2;
-        GLES20.glBindTexture(36197, i2);
-        k(i2, this.j);
-        GLES20.glTexParameteri(36197, 10242, 33071);
-        GLES20.glTexParameteri(36197, 10243, 33071);
-        SurfaceTexture surfaceTexture = new SurfaceTexture(this.D);
-        this.v = surfaceTexture;
-        surfaceTexture.setDefaultBufferSize(this.a.getWidth(), this.a.getHeight());
-        this.v.setOnFrameAvailableListener(new SurfaceTexture.OnFrameAvailableListener(this) { // from class: ku9
-            public final /* synthetic */ ou9 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
-            public final void onFrameAvailable(SurfaceTexture surfaceTexture2) {
-                byte b3 = b;
-                ou9 ou9Var = this.b;
-                switch (b3) {
-                    case 0:
-                        ou9Var.b(false);
-                        break;
-                    default:
-                        ou9Var.b(true);
-                        break;
-                }
-            }
-        }, this.u);
-        this.w = new Surface(this.v);
-        if (z) {
-            int i3 = iArr4[1];
-            this.E = i3;
-            GLES20.glBindTexture(36197, i3);
-            k(i3, this.j);
-            GLES20.glTexParameteri(36197, 10242, 33071);
-            GLES20.glTexParameteri(36197, 10243, 33071);
-            SurfaceTexture surfaceTexture2 = new SurfaceTexture(this.E);
-            this.x = surfaceTexture2;
-            surfaceTexture2.setDefaultBufferSize(this.a.getWidth(), this.a.getHeight());
-            this.x.setOnFrameAvailableListener(new SurfaceTexture.OnFrameAvailableListener(this) { // from class: ku9
-                public final /* synthetic */ ou9 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
-                public final void onFrameAvailable(SurfaceTexture surfaceTexture22) {
-                    byte b3 = b2;
-                    ou9 ou9Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            ou9Var.b(false);
-                            break;
-                        default:
-                            ou9Var.b(true);
-                            break;
+                if (responseCode == 404 || responseCode == 403) {
+                    if (u()) {
+                        Log.d("FirebaseMessaging", "Topic " + str4 + " failed: " + responseMessage);
                     }
-                }
-            }, this.u);
-            this.y = new Surface(this.x);
-        }
-        yu9 yu9Var = new yu9(this.g, this.j, this.a, this.h);
-        this.N = yu9Var;
-        int i4 = ((this.s0 % 360) + 360) % 360;
-        if (yu9Var.s != i4) {
-            yu9Var.s = i4;
-            yu9Var.v();
-        }
-        short s = this.g;
-        GLES20.glViewport(0, 0, s, s);
-    }
-
-    public final void g() {
-        EGLDisplay eGLDisplay = this.z;
-        EGLSurface eGLSurface = this.B;
-        if (EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.A)) {
-            return;
-        }
-        ea5.p(Integer.toHexString(EGL14.eglGetError()), "Unable to make EGL context current: 0x");
-    }
-
-    public final int h(EGLSurface eGLSurface, int i) {
-        EGLDisplay eGLDisplay = this.z;
-        int[] iArr = this.K;
-        return !EGL14.eglQuerySurface(eGLDisplay, eGLSurface, i, iArr, 0) ? this.g : Math.max(1, iArr[0]);
-    }
-
-    public final void i() {
-        EGLSurface eGLSurface;
-        EGLContext eGLContext;
-        long nanoTime = this.q0 == 0 ? 0L : System.nanoTime() - this.q0;
-        StringBuilder sb = new StringBuilder("GL summary: inputFrames=");
-        sb.append(this.i0);
-        sb.append(", inputFps=");
-        sb.append(nanoTime <= 0 ? "n/a" : String.valueOf((this.i0 * 1.0E9d) / nanoTime));
-        sb.append(", primaryInputFrames=");
-        sb.append(this.j0);
-        sb.append(", secondaryInputFrames=");
-        sb.append(this.k0);
-        sb.append(", preOriginFrames=");
-        sb.append(this.l0);
-        sb.append(", submittedFrames=");
-        sb.append(this.m0);
-        sb.append(", submittedFps=");
-        sb.append(nanoTime <= 0 ? "n/a" : String.valueOf((this.m0 * 1.0E9d) / nanoTime));
-        sb.append(", syntheticFrames=");
-        sb.append(this.n0);
-        sb.append(", largeFrameGaps=");
-        sb.append(this.o0);
-        sb.append(", maxFrameGapMs=");
-        sb.append(this.p0 / 1000000.0f);
-        sb.append(", gpuSamples=0, gpuAverageMs=n/a, gpuMaxMs=0.0, swapAverageMs=");
-        int i = this.f0;
-        sb.append(i != 0 ? Float.valueOf((this.g0 / i) / 1000000.0f) : "n/a");
-        sb.append(", swapMaxMs=");
-        sb.append(this.h0 / 1000000.0f);
-        this.i.b(sb.toString());
-        Handler handler = this.u;
-        if (handler != null) {
-            handler.removeCallbacks(this.y0);
-        }
-        EGLDisplay eGLDisplay = this.z;
-        if (eGLDisplay != EGL14.EGL_NO_DISPLAY && (eGLSurface = this.B) != EGL14.EGL_NO_SURFACE && (eGLContext = this.A) != EGL14.EGL_NO_CONTEXT) {
-            EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, eGLContext);
-        }
-        SurfaceTexture surfaceTexture = this.v;
-        if (surfaceTexture != null) {
-            surfaceTexture.setOnFrameAvailableListener(null);
-        }
-        SurfaceTexture surfaceTexture2 = this.x;
-        if (surfaceTexture2 != null) {
-            surfaceTexture2.setOnFrameAvailableListener(null);
-        }
-        Surface surface = this.w;
-        if (surface != null) {
-            surface.release();
-            this.w = null;
-        }
-        SurfaceTexture surfaceTexture3 = this.v;
-        if (surfaceTexture3 != null) {
-            surfaceTexture3.release();
-            this.v = null;
-        }
-        Surface surface2 = this.y;
-        if (surface2 != null) {
-            surface2.release();
-            this.y = null;
-        }
-        SurfaceTexture surfaceTexture4 = this.x;
-        if (surfaceTexture4 != null) {
-            surfaceTexture4.release();
-            this.x = null;
-        }
-        yu9 yu9Var = this.N;
-        if (yu9Var != null) {
-            yu9Var.g.b();
-            yu9Var.h.b();
-            vu9 vu9Var = yu9Var.i;
-            if (vu9Var != null) {
-                vu9Var.b();
-            }
-            uu9 uu9Var = yu9Var.j;
-            if (uu9Var != null) {
-                uu9Var.b();
-            }
-            yu9Var.k.b();
-            yu9Var.l.b();
-            yu9Var.m.b();
-            pd0 pd0Var = yu9Var.n;
-            if (pd0Var != null) {
-                pd0Var.b();
-            }
-            int[] iArr = yu9Var.u;
-            GLES20.glDeleteTextures(iArr.length, iArr, 0);
-            int[] iArr2 = yu9Var.t;
-            GLES20.glDeleteFramebuffers(iArr2.length, iArr2, 0);
-            this.N = null;
-        }
-        int i2 = this.D;
-        if (i2 != 0) {
-            GLES20.glDeleteTextures(1, new int[]{i2}, 0);
-            this.D = 0;
-        }
-        int i3 = this.E;
-        if (i3 != 0) {
-            GLES20.glDeleteTextures(1, new int[]{i3}, 0);
-            this.E = 0;
-        }
-        EGLDisplay eGLDisplay2 = this.z;
-        if (eGLDisplay2 != EGL14.EGL_NO_DISPLAY) {
-            EGLSurface eGLSurface2 = EGL14.EGL_NO_SURFACE;
-            EGL14.eglMakeCurrent(eGLDisplay2, eGLSurface2, eGLSurface2, EGL14.EGL_NO_CONTEXT);
-            EGLSurface eGLSurface3 = this.B;
-            if (eGLSurface3 != EGL14.EGL_NO_SURFACE) {
-                EGL14.eglDestroySurface(this.z, eGLSurface3);
-            }
-            EGLSurface eGLSurface4 = this.C;
-            if (eGLSurface4 != EGL14.EGL_NO_SURFACE) {
-                EGL14.eglDestroySurface(this.z, eGLSurface4);
-            }
-            EGLContext eGLContext2 = this.A;
-            if (eGLContext2 != EGL14.EGL_NO_CONTEXT) {
-                EGL14.eglDestroyContext(this.z, eGLContext2);
-            }
-            EGL14.eglReleaseThread();
-            EGL14.eglTerminate(this.z);
-        }
-        this.z = EGL14.EGL_NO_DISPLAY;
-        this.A = EGL14.EGL_NO_CONTEXT;
-        EGLSurface eGLSurface5 = EGL14.EGL_NO_SURFACE;
-        this.B = eGLSurface5;
-        this.C = eGLSurface5;
-    }
-
-    public final void j(int i, float[] fArr) {
-        EGLSurface eGLSurface = this.C;
-        if (eGLSurface != EGL14.EGL_NO_SURFACE && this.N != null) {
-            if (!EGL14.eglMakeCurrent(this.z, eGLSurface, eGLSurface, this.A)) {
-                ea5.p(Integer.toHexString(EGL14.eglGetError()), "Unable to make preview EGL surface current: 0x");
-                return;
-            }
-            yu9 yu9Var = this.N;
-            int i2 = this.I;
-            int i3 = this.J;
-            yu9Var.getClass();
-            GLES20.glDisable(3042);
-            GLES20.glBindFramebuffer(36160, 0);
-            GLES20.glViewport(0, 0, i2, i3);
-            yu9Var.b(yu9Var.g, fArr);
-            yu9.c(i);
-            GLES20.glDrawArrays(5, 0, 4);
-            if (!EGL14.eglSwapBuffers(this.z, this.C)) {
-                ea5.p(Integer.toHexString(EGL14.eglGetError()), "Unable to swap preview EGL buffers: 0x");
-                return;
-            }
-            g();
-        }
-        vt9 vt9Var = this.v0;
-        if (vt9Var != null) {
-            this.v0 = null;
-            vt9Var.run();
-        }
-    }
-
-    public final void k(int i, int i2) {
-        GLES20.glBindTexture(36197, i);
-        int i3 = i2 == this.g ? 9728 : 9729;
-        GLES20.glTexParameteri(36197, 10241, i3);
-        GLES20.glTexParameteri(36197, 10240, i3);
-    }
-
-    public final void l() {
-        Handler handler = this.u;
-        HandlerThread handlerThread = this.t;
-        if (handler != null) {
-            handler.removeCallbacks(this.y0);
-        }
-        this.u = null;
-        this.t = null;
-        this.r0 = false;
-        if (handler == null || handlerThread == null) {
-            return;
-        }
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        handler.post(new ts9(this, handlerThread, countDownLatch, (byte) 2));
-        try {
-            countDownLatch.await();
-        } catch (InterruptedException unused) {
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    public final void m(long j) {
-        this.S = j;
-        EGLExt.eglPresentationTimeANDROID(this.z, this.B, j);
-        long nanoTime = System.nanoTime();
-        if (!EGL14.eglSwapBuffers(this.z, this.B)) {
-            ea5.p(Integer.toHexString(EGL14.eglGetError()), "Unable to swap EGL buffers: 0x");
-            return;
-        }
-        long nanoTime2 = System.nanoTime();
-        this.m0++;
-        long j2 = nanoTime2 - nanoTime;
-        this.f0++;
-        this.g0 += j2;
-        this.h0 = Math.max(this.h0, j2);
-        if (this.f0 % 30 == 0) {
-            this.i.b("encoder swap: average=" + ((this.g0 / this.f0) / 1000000.0f) + " ms, max=" + (this.h0 / 1000000.0f) + " ms");
-        }
-        nu9 nu9Var = this.r;
-        if (nu9Var != null) {
-            iu9 iu9Var = (iu9) nu9Var;
-            long j3 = iu9Var.C;
-            int i = (int) (j3 % 256);
-            iu9Var.l[i] = j / 1000;
-            iu9Var.m[i] = nanoTime2;
-            iu9Var.C = j3 + 1;
-            synchronized (iu9Var) {
-                if (iu9Var.u == null || iu9Var.v) {
+                    du3.d(xg4.q("Topic ", str4, " failed: ", responseMessage));
                     return;
                 }
-                xt9 xt9Var = iu9Var.u;
-                iu9Var.u = null;
-                iu9Var.f.b("first synchronized video frame submitted");
-                xt9Var.run();
+                if (responseCode >= 500) {
+                    du3.d("INTERNAL_SERVER_ERROR");
+                    return;
+                }
+                throw new IOException("Topic " + str4 + " failed with status: " + responseCode);
+            } catch (IOException e2) {
+                throw new IOException("SERVICE_NOT_AVAILABLE", e2);
             }
+        } catch (Throwable th) {
+            try {
+                InputStream inputStream2 = httpURLConnection.getInputStream();
+                if (inputStream2 != null) {
+                    inputStream2.close();
+                }
+            } catch (IOException unused3) {
+            }
+            try {
+                InputStream errorStream2 = httpURLConnection.getErrorStream();
+                if (errorStream2 != null) {
+                    errorStream2.close();
+                }
+            } catch (IOException unused4) {
+            }
+            httpURLConnection.disconnect();
+            throw th;
         }
     }
 
-    public final void n(Size size, int i, boolean z) {
-        Handler handler = this.u;
-        if (!this.r0 || handler == null) {
+    public final void y() {
+        ((TypedArray) this.c).recycle();
+    }
+
+    public final boolean z(Object obj) {
+        boolean remove;
+        synchronized (((ArrayDeque) this.c)) {
+            remove = ((ArrayDeque) this.c).remove(obj);
+            if (remove) {
+                ((ScheduledThreadPoolExecutor) this.d).execute(new kna((Object) this, (byte) 7));
+            }
+        }
+        return remove;
+    }
+
+    public /* synthetic */ ou9(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+    }
+
+    public ou9(ku kuVar, m9f m9fVar) {
+        this.a = (byte) 20;
+        this.c = m9fVar;
+        r4f.h(kuVar);
+        this.b = kuVar;
+    }
+
+    public ou9(vg9 vg9Var) {
+        this.a = (byte) 24;
+        this.d = vg9Var;
+        this.c = new AtomicLong((we1.b.nextLong() & 65535) * 10000);
+    }
+
+    public ou9(String str, byte b) {
+        this.a = b;
+        boolean z = false;
+        switch (b) {
+            case 26:
+                ou9 ou9Var = new ou9((byte) 25, z);
+                this.c = ou9Var;
+                this.d = ou9Var;
+                this.b = str;
+                break;
+            default:
+                cxa cxaVar = new cxa((byte) 15, z);
+                this.c = cxaVar;
+                this.d = cxaVar;
+                this.b = str;
+                break;
+        }
+    }
+
+    public ou9(ppc ppcVar, opc opcVar, g43 g43Var) {
+        this.a = (byte) 15;
+        ppcVar.getClass();
+        opcVar.getClass();
+        g43Var.getClass();
+        this.b = ppcVar;
+        this.c = opcVar;
+        this.d = g43Var;
+    }
+
+    public ou9(String str, Boolean bool, fe1 fe1Var, String str2) {
+        this.a = (byte) 8;
+        this.b = str;
+        this.c = str2;
+        this.d = fe1Var;
+    }
+
+    public /* synthetic */ ou9(byte b, boolean z) {
+        this.a = b;
+    }
+
+    public ou9(View view) {
+        this.a = (byte) 13;
+        this.d = view;
+        ylc ylcVar = new ylc(this, view);
+        this.b = ylcVar;
+        view.addOnLayoutChangeListener(ylcVar);
+    }
+
+    public ou9(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.a = (byte) 5;
+        this.c = new ArrayDeque();
+        this.b = sharedPreferences;
+        this.d = scheduledThreadPoolExecutor;
+    }
+
+    public ou9(Context context, TypedArray typedArray) {
+        this.a = (byte) 7;
+        this.b = context;
+        this.c = typedArray;
+    }
+
+    public ou9(Context context, LocationManager locationManager) {
+        this.a = (byte) 11;
+        this.d = new imb();
+        this.b = context;
+        this.c = locationManager;
+    }
+
+    public ou9(ol4 ol4Var, FirebaseMessaging firebaseMessaging, xl4 xl4Var) {
+        this.a = (byte) 9;
+        this.b = xl4Var;
+        this.c = ol4Var;
+        this.d = firebaseMessaging;
+    }
+
+    public ou9(jnc jncVar, md1 md1Var, jfb jfbVar) {
+        this.a = (byte) 14;
+        this.d = jncVar;
+        this.b = md1Var;
+        this.c = jfbVar;
+    }
+
+    public ou9(byte b) {
+        this.a = b;
+        switch (b) {
+            case 28:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                this.d = new HashMap();
+                break;
+            default:
+                this.b = new ArrayList();
+                this.c = new ArrayList();
+                break;
+        }
+    }
+
+    public ou9(View view, wqc wqcVar) {
+        ViewTreeObserver viewTreeObserver;
+        ViewTreeObserver viewTreeObserver2;
+        this.a = (byte) 16;
+        jd jdVar = new jd(this, (byte) 22);
+        this.b = view;
+        this.c = wqcVar;
+        view.addOnAttachStateChangeListener(jdVar);
+        if (!view.isAttachedToWindow() || (viewTreeObserver2 = (ViewTreeObserver) this.d) == (viewTreeObserver = view.getViewTreeObserver())) {
             return;
         }
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        RuntimeException[] runtimeExceptionArr = new RuntimeException[1];
-        handler.post(new mu9(this, size, i, z, runtimeExceptionArr, countDownLatch, (byte) 1));
-        try {
-            countDownLatch.await();
-            RuntimeException runtimeException = runtimeExceptionArr[0];
-            if (runtimeException != null) {
-                throw runtimeException;
+        if (viewTreeObserver2 != null) {
+            if (viewTreeObserver2.isAlive()) {
+                ((ViewTreeObserver) this.d).removeOnPreDrawListener(wqcVar);
             }
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            zt3.f("Input size update was interrupted", e);
+            this.d = null;
+        }
+        this.d = viewTreeObserver;
+        if (viewTreeObserver.isAlive()) {
+            viewTreeObserver.addOnPreDrawListener(wqcVar);
         }
     }
 
-    public final void o() {
-        EGLDisplay eGLDisplay = this.z;
-        EGLSurface eGLSurface = this.B;
-        int[] iArr = this.K;
-        if (EGL14.eglQuerySurface(eGLDisplay, eGLSurface, 12375, iArr, 0)) {
-            int i = iArr[0];
-            if (EGL14.eglQuerySurface(this.z, this.B, 12374, iArr, 0)) {
-                int i2 = iArr[0];
-                if (i > 0 && i2 > 0 && (i != this.G || i2 != this.H)) {
-                    this.G = i;
-                    this.H = i2;
-                    this.i.b("EGL output size changed: " + i + "x" + i2);
-                }
-                EGLSurface eGLSurface2 = this.C;
-                if (eGLSurface2 != EGL14.EGL_NO_SURFACE) {
-                    this.I = h(eGLSurface2, 12375);
-                    this.J = h(this.C, 12374);
-                }
+    public ou9(String str, String str2) {
+        this.a = (byte) 17;
+        this.b = str;
+        this.c = str2;
+        this.d = str2.isEmpty() ? str : xg4.y(str, "/", str2);
+    }
+
+    public ou9(Object[] objArr, Object[] objArr2) {
+        this.a = (byte) 6;
+        int length = objArr.length;
+        int[] iArr = new int[length];
+        HashMap hashMap = new HashMap();
+        for (int i = 0; i < length; i++) {
+            Object obj = objArr[i];
+            Integer num = (Integer) hashMap.get(obj);
+            if (num == null) {
+                num = Integer.valueOf(hashMap.size());
+                hashMap.put(obj, num);
             }
+            iArr[i] = num.intValue();
         }
+        this.b = iArr;
+        this.c = k(objArr, iArr);
+        this.d = k(objArr2, iArr);
     }
 }

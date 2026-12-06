@@ -1,161 +1,135 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.app.Activity;
-import android.net.Uri;
-import android.text.TextUtils;
-import android.view.View;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.DataAutoDownloadActivity;
-import org.telegram.ui.Wallet.c;
+import java.util.List;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class k83 implements View.OnClickListener {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class k83 extends uzb {
+    public final long e;
+    public final long f;
+    public final long g;
+    public final int h;
+    public final long i;
+    public final long j;
+    public final long k;
+    public final d83 l;
+    public final tx6 m;
+    public final nx6 n;
 
-    public /* synthetic */ k83(b61 b61Var, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, boolean[] zArr, ly0 ly0Var, b61 b61Var2, pw0 pw0Var, int i) {
-        this.c = b61Var;
-        this.d = tL_messages_requestUrlAuth;
-        this.e = zArr;
-        this.f = ly0Var;
-        this.h = b61Var2;
-        this.n = pw0Var;
-        this.b = i;
+    public k83(long j, long j2, long j3, int i, long j4, long j5, long j6, d83 d83Var, tx6 tx6Var, nx6 nx6Var) {
+        u4f.p(d83Var.d == (nx6Var != null));
+        this.e = j;
+        this.f = j2;
+        this.g = j3;
+        this.h = i;
+        this.i = j4;
+        this.j = j5;
+        this.k = j6;
+        this.l = d83Var;
+        this.m = tx6Var;
+        this.n = nx6Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        JSONObject jSONObject = null;
-        int i = this.b;
-        Object obj = this.n;
-        Object obj2 = this.h;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.d;
-        Object obj6 = this.c;
-        switch (b) {
-            case 0:
-                ((DataAutoDownloadActivity) obj6).o0((esb) obj5, (esb[]) obj4, this.b, (gq6[]) obj3, (hsb[]) obj2, (AnimatorSet[]) obj, view);
-                break;
-            case 1:
-                TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth = (TLRPC.TL_messages_requestUrlAuth) obj5;
-                boolean[] zArr = (boolean[]) obj4;
-                ly0 ly0Var = (ly0) obj3;
-                b61 b61Var = (b61) obj2;
-                pw0 pw0Var = (pw0) obj;
-                if (!((b61) obj6).R) {
-                    if (tL_messages_requestUrlAuth != null && !TextUtils.isEmpty(tL_messages_requestUrlAuth.url)) {
-                        if (!b61Var.R) {
-                            b61Var.setLoading(true);
-                            if (pw0Var != null) {
-                                boolean z = pw0.R0;
-                                try {
-                                    jSONObject = new JSONObject();
-                                } catch (Exception unused) {
-                                }
-                                pw0Var.v("oauth_result_failed", jSONObject);
-                            }
-                            TLRPC.TL_messages_declineUrlAuth tL_messages_declineUrlAuth = new TLRPC.TL_messages_declineUrlAuth();
-                            tL_messages_declineUrlAuth.url = tL_messages_requestUrlAuth.url;
-                            ConnectionsManager.getInstance(i).sendRequestTyped(tL_messages_declineUrlAuth, new qc((byte) 0), new xe7(zArr, ly0Var, (byte) 4));
-                            break;
-                        }
-                    } else {
-                        zArr[0] = true;
-                        ly0Var.dismiss();
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                b61 b61Var2 = (b61) obj6;
-                TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) obj5;
-                ly0[] ly0VarArr = (ly0[]) obj4;
-                hvb hvbVar = (hvb) obj3;
-                boolean[] zArr2 = (boolean[]) obj2;
-                Activity activity = (Activity) obj;
-                if (!b61Var2.R) {
-                    b61Var2.setLoading(true);
-                    if (starsSubscription.chat_invite_hash == null) {
-                        if (starsSubscription.invoice_slug != null) {
-                            zArr2[0] = true;
-                            l11.t(activity, Uri.parse("https://t.me/$" + starsSubscription.invoice_slug), true, false, false, new v5b(b61Var2), null, false, true, false, false);
-                            break;
-                        }
-                    } else {
-                        TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite = new TLRPC.TL_messages_checkChatInvite();
-                        tL_messages_checkChatInvite.hash = starsSubscription.chat_invite_hash;
-                        int i2 = this.b;
-                        ConnectionsManager.getInstance(i2).sendRequest(tL_messages_checkChatInvite, new dv0(b61Var2, ly0VarArr, hvbVar, i2, tL_messages_checkChatInvite));
-                        break;
-                    }
-                }
-                break;
-            default:
-                boolean[] zArr3 = (boolean[]) obj6;
-                xp7[] xp7VarArr = (xp7[]) obj5;
-                hvb hvbVar2 = (hvb) obj4;
-                ywa ywaVar = (ywa) obj3;
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj2;
-                String str = (String) obj;
-                if (!zArr3[0]) {
-                    zArr3[0] = true;
-                    mv0 mv0Var = new mv0(zArr3, xp7VarArr, hvbVar2, ywaVar, (byte) 17);
-                    if (!wallettransaction.comment_encrypted_preparing) {
-                        c D = c.D(i);
-                        String str2 = wallettransaction.comment;
-                        c.S("decrypting transaction comment");
-                        D.F(true, false, false, new p(D, mv0Var, str, str2));
-                        break;
-                    } else {
-                        mv0Var.a(wallettransaction.comment, null);
-                        break;
-                    }
-                }
-                break;
+    @Override // uzb
+    public final int b(Object obj) {
+        int intValue;
+        if ((obj instanceof Integer) && (intValue = ((Integer) obj).intValue() - this.h) >= 0 && intValue < h()) {
+            return intValue;
         }
+        return -1;
     }
 
-    public /* synthetic */ k83(b61 b61Var, TL_stars.StarsSubscription starsSubscription, int i, ly0[] ly0VarArr, hvb hvbVar, boolean[] zArr, Activity activity) {
-        this.c = b61Var;
-        this.d = starsSubscription;
-        this.b = i;
-        this.e = ly0VarArr;
-        this.f = hvbVar;
-        this.h = zArr;
-        this.n = activity;
+    @Override // uzb
+    public final rzb f(int i, rzb rzbVar, boolean z) {
+        String str;
+        Integer num;
+        u4f.j(i, h());
+        d83 d83Var = this.l;
+        if (z) {
+            str = d83Var.b(i).a;
+            num = Integer.valueOf(this.h + i);
+        } else {
+            str = null;
+            num = null;
+        }
+        long d = d83Var.d(i);
+        long T = dkc.T(d83Var.b(i).b - d83Var.b(0).b) - this.i;
+        ga gaVar = ga.c;
+        rzbVar.h(str, num, 0, d, T, false);
+        return rzbVar;
     }
 
-    public /* synthetic */ k83(DataAutoDownloadActivity dataAutoDownloadActivity, esb esbVar, esb[] esbVarArr, int i, gq6[] gq6VarArr, hsb[] hsbVarArr, AnimatorSet[] animatorSetArr) {
-        this.c = dataAutoDownloadActivity;
-        this.d = esbVar;
-        this.e = esbVarArr;
-        this.b = i;
-        this.f = gq6VarArr;
-        this.h = hsbVarArr;
-        this.n = animatorSetArr;
+    @Override // uzb
+    public final int h() {
+        return this.l.l.size();
     }
 
-    public /* synthetic */ k83(boolean[] zArr, xp7[] xp7VarArr, hvb hvbVar, ywa ywaVar, TL_wallet.walletTransaction wallettransaction, int i, String str) {
-        this.c = zArr;
-        this.d = xp7VarArr;
-        this.e = hvbVar;
-        this.f = ywaVar;
-        this.h = wallettransaction;
-        this.b = i;
-        this.n = str;
+    @Override // uzb
+    public final Object l(int i) {
+        u4f.j(i, h());
+        return Integer.valueOf(this.h + i);
+    }
+
+    @Override // uzb
+    public final tzb m(int i, tzb tzbVar, long j) {
+        boolean z;
+        long j2;
+        boolean z2;
+        long j3;
+        n83 b;
+        u4f.j(i, 1);
+        d83 d83Var = this.l;
+        boolean z3 = d83Var.d;
+        long j4 = this.k;
+        if (z3 && d83Var.e != -9223372036854775807L && d83Var.b == -9223372036854775807L) {
+            long j5 = 0;
+            if (j > 0) {
+                j4 += j;
+                if (j4 > this.j) {
+                    z = true;
+                    z2 = false;
+                    j4 = -9223372036854775807L;
+                    j2 = -9223372036854775807L;
+                    tzbVar.b(tzb.p, this.m, d83Var, this.e, this.f, this.g, true, (d83Var.d || d83Var.e == j2 || d83Var.b != j2) ? z2 : z, this.n, j4, this.j, 0, h() - 1, this.i);
+                    return tzbVar;
+                }
+            }
+            long j6 = this.i + j4;
+            long d = d83Var.d(0);
+            int i2 = 0;
+            while (i2 < d83Var.l.size() - 1 && j6 >= d) {
+                j6 -= d;
+                i2++;
+                d = d83Var.d(i2);
+            }
+            kd8 b2 = d83Var.b(i2);
+            List list = b2.c;
+            z = true;
+            int size = list.size();
+            j2 = -9223372036854775807L;
+            int i3 = 0;
+            while (true) {
+                if (i3 >= size) {
+                    j3 = j5;
+                    i3 = -1;
+                    break;
+                }
+                j3 = j5;
+                if (((ha) list.get(i3)).b == 2) {
+                    break;
+                }
+                i3++;
+                j5 = j3;
+            }
+            if (i3 != -1 && (b = ((wi9) ((ha) b2.c.get(i3)).c.get(0)).b()) != null && b.V(d) != j3) {
+                j4 = (b.e(b.D(j6, d)) + j4) - j6;
+            }
+        } else {
+            z = true;
+            j2 = -9223372036854775807L;
+        }
+        z2 = false;
+        tzbVar.b(tzb.p, this.m, d83Var, this.e, this.f, this.g, true, (d83Var.d || d83Var.e == j2 || d83Var.b != j2) ? z2 : z, this.n, j4, this.j, 0, h() - 1, this.i);
+        return tzbVar;
     }
 }

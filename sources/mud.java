@@ -1,57 +1,19 @@
 // default package
 
-import j$.util.Objects;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class mud extends esd {
-    public static final mud e = new mud(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class mud implements e6e, IInterface {
+    public final IBinder a;
 
-    public mud(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    public mud(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        jdf.a(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // esd, nrd
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // nrd
-    public final int i() {
-        return this.d;
-    }
-
-    @Override // nrd
-    public final int j() {
-        return 0;
-    }
-
-    @Override // nrd
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // nrd
-    public final Object[] m() {
-        return this.c;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

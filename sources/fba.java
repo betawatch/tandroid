@@ -1,29 +1,87 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class fba extends a6a {
-    public final /* synthetic */ AtomicReferenceArray g;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class fba extends cqc {
+    public boolean x0;
+    public final /* synthetic */ kba y0;
+    public final /* synthetic */ kba z0;
 
-    public fba(long j, fba fbaVar, int i) {
-        super(j, fbaVar, i);
-        this.g = new AtomicReferenceArray(eba.f);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fba(kba kbaVar, Context context) {
+        super(context);
+        this.z0 = kbaVar;
+        this.y0 = kbaVar;
     }
 
-    @Override // a6a
-    public final int g() {
-        return eba.f;
+    public final boolean A(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.x0 = true;
+        }
+        if (this.x0 && this.y0.y <= 0) {
+            try {
+                return super.onInterceptTouchEvent(motionEvent);
+            } catch (Exception unused) {
+            }
+        }
+        return false;
     }
 
-    @Override // a6a
-    public final void h(int i, jz2 jz2Var) {
-        this.g.set(i, eba.e);
-        i();
+    public final boolean B(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.x0 = true;
+        }
+        if (!this.x0 || this.y0.y > 0) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 
-    public final String toString() {
-        return "SemaphoreSegment[id=" + this.d + ", hashCode=" + hashCode() + ']';
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float y = motionEvent.getY();
+        currentTopOffset = this.z0.getCurrentTopOffset();
+        if (y >= currentTopOffset || motionEvent.getAction() != 0) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return false;
+    }
+
+    @Override // cqc, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        kba kbaVar = this.z0;
+        currentTopOffset = kbaVar.getCurrentTopOffset();
+        if (y < currentTopOffset) {
+            return false;
+        }
+        currentTopOffset2 = kbaVar.getCurrentTopOffset();
+        if (Math.abs(currentTopOffset2 - kbaVar.d) > ul.M(1.0f)) {
+            return false;
+        }
+        return A(motionEvent);
+    }
+
+    @Override // cqc, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        kba kbaVar = this.z0;
+        currentTopOffset = kbaVar.getCurrentTopOffset();
+        if (y < currentTopOffset) {
+            return false;
+        }
+        currentTopOffset2 = kbaVar.getCurrentTopOffset();
+        if (Math.abs(currentTopOffset2 - kbaVar.d) > ul.M(1.0f)) {
+            return false;
+        }
+        return B(motionEvent);
     }
 }

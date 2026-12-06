@@ -1,42 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public abstract class gl5 implements Comparable {
-    public final String a;
-    public final fl5 b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final kt3 f;
-    public final String h;
-    public final String n;
-    public final long r;
-    public final long s;
-    public final boolean w;
+import j$.util.Objects;
 
-    public gl5(String str, fl5 fl5Var, long j, int i, long j2, kt3 kt3Var, String str2, String str3, long j3, long j4, boolean z) {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class gl5 {
+    public final String a;
+    public final byte b;
+    public final double c;
+    public final String d;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public gl5(int i, String str, String str2) {
+        boolean z = true;
+        if (i == 1 && !str2.startsWith("0x") && !str2.startsWith("0X")) {
+            z = false;
+        }
+        u4f.p(z);
         this.a = str;
-        this.b = fl5Var;
-        this.c = j;
-        this.d = i;
-        this.e = j2;
-        this.f = kt3Var;
-        this.h = str2;
-        this.n = str3;
-        this.r = j3;
-        this.s = j4;
-        this.w = z;
+        this.b = i;
+        this.d = str2;
+        this.c = 0.0d;
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        Long l = (Long) obj;
-        long longValue = l.longValue();
-        long j = this.e;
-        if (j > longValue) {
-            return 1;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return j < l.longValue() ? -1 : 0;
+        if (!(obj instanceof gl5)) {
+            return false;
+        }
+        gl5 gl5Var = (gl5) obj;
+        return this.b == gl5Var.b && Double.compare(this.c, gl5Var.c) == 0 && this.a.equals(gl5Var.a) && Objects.equals(this.d, gl5Var.d);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.b), Double.valueOf(this.c), this.d);
+    }
+
+    public gl5(String str, double d) {
+        this.a = str;
+        this.b = (byte) 2;
+        this.c = d;
+        this.d = null;
     }
 }

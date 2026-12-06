@@ -1,52 +1,71 @@
 // default package
 
+import android.content.Context;
 import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class hl extends CharacterStyle {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class hl extends ClickableSpan {
     public final /* synthetic */ byte a;
-    public final Object b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public hl(k89 k89Var) {
-        this.a = (byte) 1;
-        this.b = k89Var;
+    public hl(wd[] wdVarArr, Context context, String str) {
+        this.a = (byte) 2;
+        this.b = wdVarArr;
+        this.d = context;
+        this.c = str;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        switch (this.a) {
             case 0:
-                textPaint.setTypeface(pl.o());
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(lvb.v0(lvb.n6, (hvb) obj));
-                textPaint.setAlpha(alpha);
+                aj0 aj0Var = (aj0) this.b;
+                if (aj0Var != null) {
+                    aj0Var.run();
+                }
+                q11.u(a.b, (String) this.c);
                 break;
             case 1:
-                textPaint.setColor(lvb.v(lvb.p1(0.55f, textPaint.getColor()), lvb.p1(0.4f, ((k89) obj).J)));
-                break;
-            case 2:
-                textPaint.setColor(lvb.v(lvb.p1(0.55f, textPaint.getColor()), lvb.p1(0.4f, lvb.v0(lvb.Fi, ((zs9) obj).a))));
-                break;
-            case 3:
-                textPaint.setColor(((twc) obj).t0);
+                ((gn5) this.b).a((vx) this.c, (htb) this.d);
                 break;
             default:
-                float[] fArr = ((czc) obj).b0;
-                int i = -9577217;
-                if (fArr != null) {
-                    i = mo2.f(fArr[8], i0d.p(-9577217, 0, fArr), i0d.p(-9577217, 3, fArr));
+                wd wdVar = ((wd[]) this.b)[0];
+                if (wdVar != null) {
+                    wdVar.dismiss();
                 }
-                textPaint.setColor(i);
+                q11.u((Context) this.d, "https://t.me/" + ((String) this.c));
                 break;
         }
     }
 
-    public /* synthetic */ hl(Object obj, byte b) {
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                textPaint.setColor(svb.w0(svb.Xc, (nvb) this.d));
+                textPaint.setUnderlineText(false);
+                break;
+            case 1:
+            default:
+                super.updateDrawState(textPaint);
+                break;
+            case 2:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+        }
+    }
+
+    public /* synthetic */ hl(Object obj, Object obj2, Object obj3, byte b) {
         this.a = b;
         this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

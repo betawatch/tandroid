@@ -1,60 +1,36 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class iyc extends FrameLayout implements evb {
-    public final hvb a;
-    public final ImageView b;
-    public final TextView c;
-    public final TextView d;
+public final class iyc extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wyc b;
 
-    public iyc(Context context, hvb hvbVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ iyc(wyc wycVar, Context context, byte b) {
         super(context);
-        this.a = hvbVar;
-        setPadding(pl.M(36.0f), pl.M(8.0f), pl.M(36.0f), pl.M(8.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, j0f.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, j0f.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        zt2.s(textView, 1, 14.0f);
-        TextView m = xq8.m(linearLayout, textView, j0f.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.d = m;
-        m.setTextSize(1, 14.0f);
-        linearLayout.addView(m, j0f.t(-1, -2, 55, 0, 0, 0, 2));
-        updateColors();
+        this.a = b;
+        this.b = wycVar;
     }
 
-    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
-        this.b.setImageResource(i);
-        this.c.setText(charSequence);
-        this.d.setText(charSequence2);
-    }
-
-    @Override // evb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(lvb.G6));
-        hashSet.add(Integer.valueOf(lvb.z6));
-    }
-
-    @Override // evb
-    public final void updateColors() {
-        int i = lvb.G6;
-        hvb hvbVar = this.a;
-        this.b.setColorFilter(new PorterDuffColorFilter(lvb.v0(i, hvbVar), PorterDuff.Mode.SRC_IN));
-        this.c.setTextColor(lvb.v0(i, hvbVar));
-        this.d.setTextColor(lvb.v0(lvb.z6, hvbVar));
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        wyc wycVar = this.b;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                wycVar.f0.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - ul.M(24.0f)), TLObject.FLAG_30), 0);
+                setMeasuredDimension(size, ul.M(36.0f) + wycVar.f0.getMeasuredHeight());
+                break;
+            default:
+                wycVar.e.measure(i, 0);
+                setMeasuredDimension(View.MeasureSpec.getSize(i), wycVar.e.getMeasuredHeight());
+                break;
+        }
     }
 }

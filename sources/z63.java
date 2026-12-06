@@ -1,90 +1,65 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.database.Cursor;
+import android.util.Log;
+import android.widget.Filter;
+import androidx.appcompat.widget.SearchView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class z63 extends g8a {
-    public final /* synthetic */ za9 f2;
-    public final /* synthetic */ e g2;
-    public final /* synthetic */ d73 h2;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class z63 extends Filter {
+    public y63 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z63(d73 d73Var, e eVar, Context context, int i, boolean z, hvb hvbVar, za9 za9Var, e eVar2) {
-        super(eVar, context, false, null, i, z, hvbVar, 16);
-        this.h2 = d73Var;
-        this.f2 = za9Var;
-        this.g2 = eVar2;
+    @Override // android.widget.Filter
+    public final CharSequence convertResultToString(Object obj) {
+        return this.a.c((Cursor) obj);
     }
 
-    @Override // g8a
-    public final void l() {
-        this.h2.a.invalidate();
-    }
-
-    @Override // g8a
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        fu fuVar = this.h2.c;
-        za9 za9Var = this.f2;
-        e eVar = this.g2;
-        if (eVar != null && !za9Var.B0 && za9Var.getWindowType() != 13 && !nic.h(eVar.getCurrentAccount()).p()) {
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0038  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0041  */
+    @Override // android.widget.Filter
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Filter.FilterResults performFiltering(CharSequence charSequence) {
+        Cursor cursor;
+        xmb xmbVar = (xmb) this.a;
+        SearchView searchView = xmbVar.w;
+        String charSequence2 = charSequence == null ? "" : charSequence.toString();
+        if (searchView.getVisibility() == 0 && searchView.getWindowVisibility() == 0) {
             try {
-                fuVar.performHapticFeedback(3);
-            } catch (Exception unused) {
+                cursor = xmbVar.f(xmbVar.x, charSequence2);
+            } catch (RuntimeException e) {
+                Log.w("SuggestionsAdapter", "Search suggestions query threw an exception.", e);
             }
-            new c41(fuVar, null).r(document, pl.U2(ag6.M0(2131743457, null)), ag6.M0(2131746709, null), new be2(this, (byte) 25)).j();
-            return;
+            if (cursor != null) {
+                cursor.getCount();
+                Filter.FilterResults filterResults = new Filter.FilterResults();
+                if (cursor == null) {
+                    filterResults.count = cursor.getCount();
+                    filterResults.values = cursor;
+                } else {
+                    filterResults.count = 0;
+                    filterResults.values = null;
+                }
+                return filterResults;
+            }
         }
-        if (l == null && document == null) {
-            return;
+        cursor = null;
+        Filter.FilterResults filterResults2 = new Filter.FilterResults();
+        if (cursor == null) {
         }
-        if (document != null) {
-            em.g(nic.t0).e(document);
-        }
-        long longValue = l == null ? document.id : l.longValue();
-        nb9 nb9Var = new nb9();
-        nb9Var.g = longValue;
-        nb9Var.h = longValue;
-        za9Var.i(view, nb9Var, false);
-        pl.v1(fuVar);
+        return filterResults2;
     }
 
-    @Override // g8a
-    public final void p() {
-        d73 d73Var = this.h2;
-        if (d73Var.w) {
+    @Override // android.widget.Filter
+    public final void publishResults(CharSequence charSequence, Filter.FilterResults filterResults) {
+        y63 y63Var = this.a;
+        Cursor cursor = y63Var.c;
+        Object obj = filterResults.values;
+        if (obj == null || obj == cursor) {
             return;
         }
-        d73Var.w = true;
-        if (!d73Var.d) {
-            d73Var.b.updateViewLayout(d73Var.c, d73Var.b(true));
-        }
-        e eVar = this.g2;
-        if (eVar instanceof bw1) {
-            ((bw1) eVar).ea();
-        }
-        za9 za9Var = this.f2;
-        if (za9Var.getDelegate() != null) {
-            za9Var.getDelegate().m();
-        }
-    }
-
-    @Override // g8a
-    public final void q(p7a p7aVar, nb9 nb9Var) {
-        this.f2.i(p7aVar, nb9Var, false);
-        pl.v1(this.h2.c);
-    }
-
-    @Override // g8a
-    public final boolean t() {
-        za9 za9Var = this.f2;
-        if (za9Var.getDelegate() != null) {
-            return za9Var.getDelegate().m();
-        }
-        return false;
+        y63Var.b((Cursor) obj);
     }
 }

@@ -1,48 +1,35 @@
 // default package
 
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ub2 extends LinearLayout implements nt7 {
-    public bf0 a;
-    public kf6 b;
-    public int c;
+public final /* synthetic */ class ub2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hc2 b;
 
-    public final void a() {
-        bf0 bf0Var = this.a;
-        int i = this.c;
-        TLRPC.TL_messages_stickerSet q0 = sw6.d0(i).q0("tg_placeholders_android");
-        if (q0 == null) {
-            q0 = sw6.d0(i).o0("tg_placeholders_android");
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
-        if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents.size() >= 3) {
-            bf0Var.o(lr5.b(tL_messages_stickerSet.documents.get(2)), "104_104", "tgs", this.b, tL_messages_stickerSet);
-        } else {
-            sw6.d0(i).e1("tg_placeholders_android", false, tL_messages_stickerSet == null);
-            bf0Var.setImageDrawable(this.b);
-        }
+    public /* synthetic */ ub2(hc2 hc2Var, byte b) {
+        this.a = b;
+        this.b = hc2Var;
     }
 
-    @Override // nt7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == rt7.A0 && "tg_placeholders_android".equals((String) objArr[0])) {
-            a();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hc2 hc2Var = this.b;
+        switch (b) {
+            case 0:
+                wd wdVar = hc2Var.r;
+                if (wdVar != null) {
+                    wdVar.setOnCancelListener(new gt0(hc2Var, (byte) 7));
+                    hc2Var.showDialog(hc2Var.r);
+                    break;
+                }
+                break;
+            case 1:
+                hc2Var.getMessagesController().e3(0, hc2Var.F, true);
+                break;
+            default:
+                hc2Var.getMessagesController().e3(0, hc2Var.F, true);
+                break;
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-        rt7.f(this.c).b(this, rt7.A0);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        rt7.f(this.c).n(this, rt7.A0);
     }
 }

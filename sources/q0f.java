@@ -1,26 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class q0f {
-    public static final void a(epc epcVar, bp bpVar, h76 h76Var) {
-        AutoCloseable autoCloseable;
-        bpVar.getClass();
-        h76Var.getClass();
-        fpc fpcVar = epcVar.a;
-        synchronized (fpcVar.a) {
-            autoCloseable = (AutoCloseable) fpcVar.b.get("androidx.lifecycle.savedstate.vm.tag");
-        }
-        g0a g0aVar = (g0a) autoCloseable;
-        if (g0aVar == null || g0aVar.c) {
-            return;
-        }
-        g0aVar.a(bpVar, h76Var);
-        g76 g76Var = ((r76) h76Var).b;
-        if (g76Var == g76.b || g76Var.compareTo(g76.d) >= 0) {
-            bpVar.g();
-        } else {
-            h76Var.a(new ae3(h76Var, bpVar, (byte) 1));
-        }
+    public static t66 a(yu4 yu4Var) {
+        zj5 zj5Var = zj5.d;
+        tz9 tz9Var = new tz9();
+        tz9Var.a = yu4Var;
+        tz9Var.b = zj5Var;
+        return tz9Var;
+    }
+
+    public static kob b(yu4 yu4Var) {
+        yu4Var.getClass();
+        return new kob(yu4Var);
     }
 }

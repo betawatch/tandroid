@@ -1,24 +1,45 @@
 // default package
 
-import android.view.animation.Interpolator;
-import java.util.Collections;
-import java.util.Iterator;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class mh9 implements Iterable {
-    public final kb6 a;
+public final /* synthetic */ class mh9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nh9 b;
 
-    public mh9(lh9 lh9Var, Interpolator interpolator, long j) {
-        this.a = new kb6(new cq4(this, lh9Var, false, (byte) 23), interpolator, j);
+    public /* synthetic */ mh9(nh9 nh9Var, byte b) {
+        this.a = b;
+        this.b = nh9Var;
     }
 
-    public final void h(Object obj, boolean z) {
-        this.a.m(obj != null ? Collections.singletonList(obj) : null, z);
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return this.a.b.iterator();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        nh9 nh9Var = this.b;
+        switch (b) {
+            case 0:
+                q97 q97Var = nh9Var.x;
+                mh9 mh9Var = nh9Var.s;
+                if (mh9Var != null) {
+                    nh9Var.cancelRunnable(mh9Var);
+                    nh9Var.s = null;
+                }
+                nh9Var.cancelRunnable(q97Var);
+                nh9Var.postRunnable(q97Var);
+                break;
+            case 1:
+                nh9Var.finish();
+                Looper myLooper = Looper.myLooper();
+                if (myLooper != null) {
+                    myLooper.quit();
+                    break;
+                }
+                break;
+            default:
+                nh9Var.s = null;
+                nh9Var.x.run();
+                break;
+        }
     }
 }

@@ -1,34 +1,26 @@
 // default package
 
-import android.animation.ValueAnimator;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class t9b implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w9b b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class t9b extends BasePendingResult {
+    public final /* synthetic */ byte o;
 
-    public /* synthetic */ t9b(w9b w9bVar, byte b) {
-        this.a = b;
-        this.b = w9bVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ t9b(afd afdVar, byte b) {
+        super(afdVar);
+        this.o = b;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        w9b w9bVar = this.b;
-        switch (b) {
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult
+    public final /* synthetic */ kl9 d(Status status) {
+        switch (this.o) {
             case 0:
-                w9bVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                w9bVar.invalidate();
-                break;
-            case 1:
-                w9bVar.m(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
+                return status;
             default:
-                w9bVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                w9bVar.invalidate();
-                break;
+                return new bqd(status, (byte) 0);
         }
     }
 }

@@ -1,59 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mh2 implements vn6, dua {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nh2 b;
+public final class mh2 implements ph2 {
+    public final /* synthetic */ wh2 a;
 
-    public /* synthetic */ mh2(nh2 nh2Var, byte b) {
-        this.a = b;
-        this.b = nh2Var;
+    public mh2(wh2 wh2Var) {
+        this.a = wh2Var;
     }
 
-    @Override // vn6
-    public final boolean d(wn6 wn6Var, boolean z) {
-        rh2 rh2Var = this.b.d;
-        return rh2Var.i0(rh2Var.a.E(((Integer) wn6Var.getTag()).intValue()), !z, wn6Var);
+    @Override // ph2
+    public final void a(TLRPC.User user) {
+        this.a.w0(user);
     }
 
-    @Override // dua
-    public final void l(int i) {
-        byte b = this.a;
-        boolean z = true;
-        nh2 nh2Var = this.b;
-        switch (b) {
-            case 1:
-                rh2 rh2Var = nh2Var.d;
-                if (rh2Var.r != null) {
-                    int i2 = rh2Var.p1;
-                    if ((i2 <= 0 || i != 0) && (i2 != 0 || i <= 0)) {
-                        z = false;
-                    }
-                    rh2Var.p1 = i;
-                    if (z) {
-                        lh2 A0 = rh2Var.A0();
-                        rh2Var.F0();
-                        rh2Var.D0(A0);
-                    }
-                    rh2Var.a.g(rh2Var.P0);
-                    break;
-                }
-                break;
-            default:
-                nh2Var.d.s1 = i + 1;
-                break;
+    @Override // ph2
+    public final void b(long j) {
+        wh2 wh2Var = this.a;
+        qh7 messagesController = wh2Var.getMessagesController();
+        ArrayList arrayList = wh2Var.F;
+        qm6 qm6Var = wh2Var.K;
+        TLRPC.User X1 = messagesController.X1(Long.valueOf(j));
+        if (X1 != null) {
+            ul.f3(new cc2(this, X1, (byte) 15), 200L);
+        }
+        if (qm6Var.f(j) == null) {
+            qh2 A0 = wh2Var.A0();
+            TLRPC.TL_channelParticipantAdmin tL_channelParticipantAdmin = new TLRPC.TL_channelParticipantAdmin();
+            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+            tL_channelParticipantAdmin.peer = tL_peerUser;
+            tL_peerUser.user_id = X1.id;
+            tL_channelParticipantAdmin.date = wh2Var.getConnectionsManager().getCurrentTime();
+            tL_channelParticipantAdmin.promoted_by = uic.h(wh2Var.getAccountInstance().a).n;
+            arrayList.add(tL_channelParticipantAdmin);
+            qm6Var.k(X1.id, tL_channelParticipantAdmin);
+            Collections.sort(arrayList, new va((byte) 26));
+            wh2Var.D0(A0);
         }
     }
 
-    @Override // dua
-    public final void p() {
-        byte b = this.a;
+    @Override // ph2
+    public final void c(long j, TLObject tLObject) {
+        if (tLObject != null) {
+            wh2 wh2Var = this.a;
+            qm6 qm6Var = wh2Var.K;
+            ArrayList arrayList = wh2Var.F;
+            if (qm6Var.f(j) == null) {
+                qh2 A0 = wh2Var.A0();
+                arrayList.add(tLObject);
+                wh2Var.K.k(j, tLObject);
+                Collections.sort(arrayList, new va((byte) 26));
+                wh2Var.D0(A0);
+            }
+        }
     }
 
-    private final void a() {
-    }
-
-    private final void b() {
+    @Override // ph2
+    public final void d(long j) {
     }
 }

@@ -1,305 +1,189 @@
 // default package
 
-import android.os.Bundle;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class ro2 {
-    public int a;
-    public final int b;
-    public final boolean c;
-    public Object d;
-    public final Cloneable e;
-    public Serializable f;
-    public Object g;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public class ro2 extends ReplacementSpan {
+    public int E;
+    public int F;
+    public final byte G;
+    public float H;
+    public float I;
+    public float J;
+    public boolean K;
+    public Paint.FontMetricsInt L;
+    public boolean a;
+    public int b;
+    public Drawable c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public int h;
+    public int n;
+    public float r;
+    public float s;
+    public float w;
+    public float x;
+    public int y;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public ro2(hre hreVar, ArrayList arrayList, int[] iArr, int[] iArr2, boolean z) {
-        int i;
-        int i2;
-        this.d = arrayList;
-        this.e = iArr;
-        this.f = iArr2;
-        Arrays.fill(iArr, 0);
-        Arrays.fill(iArr2, 0);
-        this.g = hreVar;
-        int d = hreVar.d();
-        this.a = d;
-        int c = hreVar.c();
-        this.b = c;
-        this.c = z;
-        nq3 nq3Var = arrayList.isEmpty() ? null : (nq3) arrayList.get(0);
-        if (nq3Var == null || nq3Var.a != 0 || nq3Var.b != 0) {
-            nq3 nq3Var2 = new nq3();
-            nq3Var2.a = 0;
-            nq3Var2.b = 0;
-            nq3Var2.d = false;
-            nq3Var2.c = 0;
-            nq3Var2.e = false;
-            arrayList.add(0, nq3Var2);
+    public ro2(int i, Drawable drawable) {
+        this.a = true;
+        this.d = true;
+        this.e = true;
+        this.f = false;
+        this.n = 0;
+        this.x = 1.0f;
+        this.H = 1.0f;
+        this.I = 1.0f;
+        this.J = 1.0f;
+        this.c = drawable;
+        if (drawable != null) {
+            drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
         }
-        int size = arrayList.size() - 1;
-        while (size >= 0) {
-            nq3 nq3Var3 = (nq3) arrayList.get(size);
-            int i3 = nq3Var3.a;
-            int i4 = nq3Var3.c;
-            int i5 = i3 + i4;
-            int i6 = nq3Var3.b + i4;
-            if (this.c) {
-                while (d > i5) {
-                    if (iArr[d - 1] == 0) {
-                        d(d, c, size, false);
-                    }
-                    d--;
-                }
-                while (c > i6) {
-                    if (iArr2[c - 1] == 0) {
-                        d(d, c, size, true);
-                    }
-                    c--;
-                }
+        this.G = i;
+    }
+
+    public final void a(int i) {
+        this.h = i;
+        this.e = i < 0;
+    }
+
+    public final void b(Paint.FontMetricsInt fontMetricsInt) {
+        this.K = true;
+        this.L = fontMetricsInt;
+        if (fontMetricsInt != null) {
+            c(Math.abs(this.L.ascent) + Math.abs(fontMetricsInt.descent));
+            if (this.E == 0) {
+                c(ul.M(20.0f));
             }
-            int i7 = 0;
-            while (true) {
-                int i8 = nq3Var3.c;
-                i = nq3Var3.a;
-                i2 = nq3Var3.b;
-                if (i7 < i8) {
-                    int i9 = i + i7;
-                    int i10 = i2 + i7;
-                    int i11 = ((hre) this.g).a(i9, i10) ? 1 : 2;
-                    iArr[i9] = (i10 << 5) | i11;
-                    iArr2[i10] = (i9 << 5) | i11;
-                    i7++;
-                }
-            }
-            size--;
-            d = i;
-            c = i2;
         }
     }
 
-    public static lq3 e(int i, ArrayList arrayList, boolean z) {
-        int size = arrayList.size() - 1;
-        while (size >= 0) {
-            lq3 lq3Var = (lq3) arrayList.get(size);
-            if (lq3Var.a == i && lq3Var.c == z) {
-                arrayList.remove(size);
-                while (size < arrayList.size()) {
-                    ((lq3) arrayList.get(size)).b += z ? 1 : -1;
-                    size++;
-                }
-                return lq3Var;
-            }
-            size--;
-        }
-        return null;
+    public final void c(int i) {
+        this.E = i;
+        this.c.setBounds(0, 0, i, i);
     }
 
-    public final so2 a() {
-        int i;
-        q4f.o("Exactly one of sessionCommand and playerCommand should be set", (((bga) this.d) == null) != (this.a == -1));
-        if (((ns5) this.f) == null) {
-            int i2 = this.a;
-            if (i2 != 1) {
-                if (i2 != 11 && i2 != 7) {
-                    i = 6;
-                    if (i2 != 6) {
-                        if (i2 == 12 || i2 == 9 || i2 == 8) {
-                            i = 3;
+    public final void d(float f) {
+        this.r = 0.0f;
+        this.s = f;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0035  */
+    @Override // android.text.style.ReplacementSpan
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        boolean z;
+        if (this.a) {
+            if (this.d) {
+                int i6 = this.y;
+                if (i6 == 0) {
+                    if (this.f && (paint instanceof TextPaint)) {
+                        i6 = ((TextPaint) paint).linkColor;
+                    } else if (this.e) {
+                        i6 = paint.getColor();
+                        z = true;
+                        if (this.b != i6) {
+                            this.b = i6;
+                            this.c.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
                         }
+                    } else {
+                        i6 = svb.x0(null, this.h, false);
                     }
                 }
-                i = 2;
-            } else {
-                i = 1;
-            }
-            this.f = new ns5(new int[]{i}, 1);
-        }
-        return new so2((bga) this.d, this.a, this.b, (Bundle) this.e, this.c, (ns5) this.f, this.g);
-    }
-
-    public final void b(ec6 ec6Var) {
-        int i;
-        int[] iArr = (int[]) this.e;
-        ArrayList arrayList = (ArrayList) this.d;
-        hre hreVar = (hre) this.g;
-        ai0 ai0Var = ec6Var instanceof ai0 ? (ai0) ec6Var : new ai0(ec6Var);
-        ArrayList arrayList2 = new ArrayList();
-        int i2 = this.a;
-        int size = arrayList.size() - 1;
-        int i3 = this.b;
-        while (size >= 0) {
-            nq3 nq3Var = (nq3) arrayList.get(size);
-            int i4 = nq3Var.c;
-            int i5 = nq3Var.a + i4;
-            int i6 = nq3Var.b + i4;
-            boolean z = this.c;
-            int[] iArr2 = iArr;
-            if (i5 < i2) {
-                int i7 = i2 - i5;
-                if (z) {
-                    int i8 = i7 - 1;
-                    while (i8 >= 0) {
-                        int i9 = i5 + i8;
-                        int i10 = iArr2[i9];
-                        ArrayList arrayList3 = arrayList;
-                        int i11 = i10 & 31;
-                        hre hreVar2 = hreVar;
-                        if (i11 == 0) {
-                            i = i8;
-                            boolean z2 = true;
-                            ai0Var.X(i9, 1);
-                            int size2 = arrayList2.size();
-                            int i12 = 0;
-                            while (i12 < size2) {
-                                Object obj = arrayList2.get(i12);
-                                i12++;
-                                lq3 lq3Var = (lq3) obj;
-                                lq3Var.b--;
-                                z2 = true;
-                            }
-                        } else if (i11 == 4 || i11 == 8) {
-                            int i13 = i10 >> 5;
-                            i = i8;
-                            lq3 e = e(i13, arrayList2, false);
-                            ai0Var.s(i9, e.b - 1);
-                            if (i11 == 4) {
-                                int i14 = e.b - 1;
-                                hreVar2.getClass();
-                                ai0Var.w0(i14, 1);
-                            }
-                        } else if (i11 != 16) {
-                            ucc.h(io9.l(i9, "unknown flag for pos ", " "), Long.toBinaryString(i11));
-                            return;
-                        } else {
-                            arrayList2.add(new lq3(i9, i9, true));
-                            i = i8;
-                        }
-                        i8 = i - 1;
-                        arrayList = arrayList3;
-                        hreVar = hreVar2;
-                    }
-                } else {
-                    ai0Var.X(i5, i7);
-                }
-            }
-            ArrayList arrayList4 = arrayList;
-            hre hreVar3 = hreVar;
-            if (i6 < i3) {
-                int i15 = i3 - i6;
-                if (z) {
-                    for (int i16 = i15 - 1; i16 >= 0; i16--) {
-                        int i17 = i6 + i16;
-                        int i18 = ((int[]) this.f)[i17];
-                        int i19 = i18 & 31;
-                        if (i19 == 0) {
-                            boolean z3 = true;
-                            ai0Var.I(i5, 1);
-                            int size3 = arrayList2.size();
-                            int i20 = 0;
-                            while (i20 < size3) {
-                                Object obj2 = arrayList2.get(i20);
-                                i20++;
-                                ((lq3) obj2).b++;
-                                z3 = true;
-                            }
-                        } else if (i19 == 4 || i19 == 8) {
-                            ai0Var.s(e(i18 >> 5, arrayList2, true).b, i5);
-                            if (i19 == 4) {
-                                hreVar3.getClass();
-                                ai0Var.w0(i5, 1);
-                            }
-                        } else {
-                            if (i19 != 16) {
-                                ucc.h(io9.l(i17, "unknown flag for pos ", " "), Long.toBinaryString(i19));
-                                return;
-                            }
-                            arrayList2.add(new lq3(i17, i5, false));
-                        }
-                    }
-                } else {
-                    ai0Var.I(i5, i15);
-                }
-            }
-            while (true) {
-                i4--;
-                i2 = nq3Var.a;
-                if (i4 >= 0) {
-                    int i21 = i2 + i4;
-                    if ((iArr2[i21] & 31) == 2) {
-                        hreVar3.getClass();
-                        ai0Var.w0(i21, 1);
-                    }
-                }
-            }
-            i3 = nq3Var.b;
-            size--;
-            iArr = iArr2;
-            arrayList = arrayList4;
-            hreVar = hreVar3;
-        }
-        ai0Var.a();
-    }
-
-    public final void c(yd9 yd9Var) {
-        b(new ghd(yd9Var));
-    }
-
-    public final void d(int i, int i2, int i3, boolean z) {
-        int i4;
-        int i5;
-        int i6;
-        int[] iArr = (int[]) this.e;
-        int[] iArr2 = (int[]) this.f;
-        hre hreVar = (hre) this.g;
-        if (z) {
-            i2--;
-            i5 = i;
-            i4 = i2;
-        } else {
-            i4 = i - 1;
-            i5 = i4;
-        }
-        while (i3 >= 0) {
-            nq3 nq3Var = (nq3) ((ArrayList) this.d).get(i3);
-            int i7 = nq3Var.a;
-            int i8 = nq3Var.c;
-            int i9 = i7 + i8;
-            int i10 = nq3Var.b + i8;
-            if (z) {
-                for (int i11 = i5 - 1; i11 >= i9; i11--) {
-                    if (hreVar.b(i11, i4)) {
-                        i6 = hreVar.a(i11, i4) ? 8 : 4;
-                        iArr2[i4] = (i11 << 5) | 16;
-                        iArr[i11] = (i4 << 5) | i6;
-                        return;
-                    }
+                z = false;
+                if (this.b != i6) {
                 }
             } else {
-                for (int i12 = i2 - 1; i12 >= i10; i12--) {
-                    if (hreVar.b(i4, i12)) {
-                        i6 = hreVar.a(i4, i12) ? 8 : 4;
-                        int i13 = i - 1;
-                        iArr[i13] = (i12 << 5) | 16;
-                        iArr2[i12] = (i13 << 5) | i6;
-                        return;
+                z = false;
+            }
+            canvas.save();
+            Drawable drawable = this.c;
+            int i7 = i5 - (drawable != null ? drawable.getBounds().bottom : i5);
+            byte b = this.G;
+            if (b != 1) {
+                if (b == 2) {
+                    int g = er8.g(i5, i3, 2, i3);
+                    Drawable drawable2 = this.c;
+                    i7 = g - (drawable2 != null ? drawable2.getBounds().height() / 2 : 0);
+                } else if (b == 0) {
+                    int i8 = i5 - i3;
+                    int i9 = this.E;
+                    if (i9 == 0) {
+                        i9 = this.c.getIntrinsicHeight();
                     }
+                    i7 = er8.g(i8, i9, 2, i3) + ul.M(this.n);
                 }
             }
-            i5 = nq3Var.a;
-            i2 = nq3Var.b;
-            i3--;
+            canvas.translate(f + this.r, i7 + this.s);
+            if (this.c != null) {
+                float f2 = this.I;
+                if (f2 != 1.0f || this.J != 1.0f) {
+                    canvas.scale(f2, this.J, 0.0f, r5.getBounds().centerY());
+                }
+                float f3 = this.w;
+                if (f3 != 1.0f) {
+                    canvas.rotate(f3, this.c.getBounds().centerX(), this.c.getBounds().centerY());
+                }
+                Drawable drawable3 = this.c;
+                if (z) {
+                    drawable3.setAlpha((int) ((paint.getAlpha() / Color.alpha(this.b)) * this.x * 255.0f));
+                } else {
+                    drawable3.setAlpha((int) (paint.getAlpha() * this.x));
+                }
+                this.c.draw(canvas);
+            }
+            canvas.restore();
         }
     }
 
-    public ro2() {
-        this.b = 0;
-        this.e = Bundle.EMPTY;
-        this.a = -1;
-        this.c = true;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (this.K && this.L != null) {
+            if (fontMetricsInt == null) {
+                fontMetricsInt = new Paint.FontMetricsInt();
+            }
+            Paint.FontMetricsInt fontMetricsInt2 = this.L;
+            fontMetricsInt.ascent = fontMetricsInt2.ascent;
+            fontMetricsInt.descent = fontMetricsInt2.descent;
+            fontMetricsInt.top = fontMetricsInt2.top;
+            fontMetricsInt.bottom = fontMetricsInt2.bottom;
+            return (int) (Math.abs(this.H) * Math.abs(this.I) * this.E);
+        }
+        int i3 = this.F;
+        float f = this.I;
+        if (i3 != 0) {
+            return (int) (Math.abs(f) * this.F);
+        }
+        float abs = Math.abs(this.H) * Math.abs(f);
+        int i4 = this.E;
+        if (i4 == 0) {
+            i4 = this.c.getIntrinsicWidth();
+        }
+        return (int) (abs * i4);
+    }
+
+    public ro2(Drawable drawable) {
+        this(0, drawable);
+    }
+
+    public ro2(int i, int i2) {
+        this(i2, a.b.getDrawable(i).mutate());
+    }
+
+    public ro2(int i) {
+        this(i, 0);
     }
 }

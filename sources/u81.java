@@ -1,19 +1,20 @@
 // default package
 
 import android.content.Context;
-import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class u81 extends FrameLayout {
-    public final td9 a;
+public final class u81 extends sqa {
+    public final /* synthetic */ v81 H0;
 
-    public u81(td9 td9Var, Context context) {
-        super(context);
-        this.a = td9Var;
-        setClipChildren(false);
-        setClipToPadding(false);
-        setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        addView(td9Var, new FrameLayout.LayoutParams(-1, -1));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u81(v81 v81Var, Context context, ss2 ss2Var, int i) {
+        super(context, ss2Var, i);
+        this.H0 = v81Var;
+    }
+
+    @Override // sqa
+    public final void h() {
+        this.H0.w.G.g(null, (g81) getTag(), true);
     }
 }

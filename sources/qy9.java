@@ -1,29 +1,11 @@
 // default package
 
-import java.nio.ByteBuffer;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class qy9 extends rg0 {
-    public int d;
-
-    @Override // rg0
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = lye.a(byteBuffer.get());
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && qy9.class == obj.getClass() && this.d == ((qy9) obj).d;
-    }
-
-    public final int hashCode() {
-        return this.d;
-    }
-
-    public final String toString() {
-        return "SLConfigDescriptor{predefined=" + this.d + '}';
+public final class qy9 extends br6 {
+    @Override // br6, hr6
+    public final ac3 M(er6 er6Var, or4 or4Var, or4 or4Var2, boolean z) {
+        ac3 M = super.M(er6Var, or4Var, or4Var2, z);
+        return M.d == 1 ? new ac3(er6Var.a, or4Var, or4Var2, 3, 0) : M;
     }
 }

@@ -1,21 +1,23 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class rs1 extends hw1 {
-    public final /* synthetic */ bw1 N;
+public final class rs1 implements Runnable {
+    public final /* synthetic */ gw1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rs1(bw1 bw1Var, Context context, hvb hvbVar, lr1 lr1Var, jm0 jm0Var) {
-        super(context, hvbVar, lr1Var, jm0Var);
-        this.N = bw1Var;
+    public rs1(gw1 gw1Var) {
+        this.a = gw1Var;
     }
 
-    @Override // hw1, android.view.View
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        this.N.Gd.s(3, i == 0, getMeasuredWidth() > 0);
+    @Override // java.lang.Runnable
+    public final void run() {
+        gw1 gw1Var = this.a;
+        k97 k97Var = gw1Var.v5;
+        if (k97Var == null || gw1Var.n9 == null) {
+            return;
+        }
+        int max = Math.max(0, k97Var.k.ttl_period - (gw1Var.getConnectionsManager().getCurrentTime() - gw1Var.v5.k.date));
+        gw1Var.n9.setSubtext(fg6.a0(null, null, 2131753838, max < 86400 ? ul.h0(max, false, true) : fg6.G(Math.round(max / 86400.0f), "Days", new Object[0])));
+        ul.f3(gw1Var.o9, 1000L);
     }
 }

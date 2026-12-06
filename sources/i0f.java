@@ -1,26 +1,8 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import org.telegram.messenger.a;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public abstract class i0f {
-    public static boolean a(n66 n66Var) {
-        Context context = a.b;
-        int componentEnabledSetting = context.getPackageManager().getComponentEnabledSetting(n66Var.a(context));
-        return componentEnabledSetting == 1 || (componentEnabledSetting == 0 && n66Var == n66.h);
-    }
-
-    public static void b(n66 n66Var) {
-        Context context = a.b;
-        PackageManager packageManager = context.getPackageManager();
-        n66[] values = n66.values();
-        int length = values.length;
-        for (int i = 0; i < length; i++) {
-            n66 n66Var2 = values[i];
-            packageManager.setComponentEnabledSetting(n66Var2.a(context), n66Var2 == n66Var ? 1 : 2, 1);
-        }
-    }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public abstract class i0f extends qre implements a9f, RandomAccess {
 }

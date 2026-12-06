@@ -1,42 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class r5a {
-    public final u5a a;
-    public final u5a b;
+public final class r5a extends TLObject {
+    public final s5a a;
+    public final TLRPC.TL_secureFile b;
+    public final String c;
+    public TLRPC.TL_inputFile d;
+    public final byte[] e;
+    public final byte[] f;
+    public byte i;
 
-    public r5a(u5a u5aVar, u5a u5aVar2) {
-        this.a = u5aVar;
-        this.b = u5aVar2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || r5a.class != obj.getClass()) {
-            return false;
-        }
-        r5a r5aVar = (r5a) obj;
-        return this.a.equals(r5aVar.a) && this.b.equals(r5aVar.b);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("[");
-        u5a u5aVar = this.a;
-        sb.append(u5aVar);
-        u5a u5aVar2 = this.b;
-        if (u5aVar.equals(u5aVar2)) {
-            str = "";
-        } else {
-            str = ", " + u5aVar2;
-        }
-        return a10.k(sb, str, "]");
+    public r5a(s5a s5aVar, TLRPC.TL_secureFile tL_secureFile, String str, byte[] bArr, byte[] bArr2) {
+        this.a = s5aVar;
+        this.b = tL_secureFile;
+        this.c = str;
+        this.f = bArr;
+        this.e = bArr2;
     }
 }

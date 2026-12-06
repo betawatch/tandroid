@@ -1,389 +1,1065 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorInflater;
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.content.res.XmlResourceParser;
+import android.animation.ValueAnimator;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Point;
 import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
-import android.graphics.drawable.Animatable;
-import android.graphics.drawable.AnimatedVectorDrawable;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.util.AttributeSet;
-import android.util.Xml;
-import java.io.IOException;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.animation.LinearInterpolator;
 import java.util.ArrayList;
-import org.xmlpull.v1.XmlPullParser;
-import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class zn extends ir2 implements Animatable {
-    public final Context d;
-    public final wn e = new wn(this, (byte) 0);
-    public final xn c = new xn();
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public class zn extends Drawable {
+    public static final LinearInterpolator d0 = new LinearInterpolator();
+    public boolean A;
+    public float B;
+    public int C;
+    public final Rect D;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public boolean H;
+    public boolean I;
+    public c1 J;
+    public boolean K;
+    public boolean L;
+    public boolean M;
+    public int N;
+    public float O;
+    public boolean P;
+    public LinearGradient Q;
+    public Matrix R;
+    public Paint S;
+    public boolean T;
+    public boolean U;
+    public boolean V;
+    public float W;
+    public float X;
+    public int Y;
+    public ValueAnimator Z;
+    public final TextPaint a;
+    public int a0;
+    public int b;
+    public ColorFilter b0;
+    public boolean c;
+    public Runnable c0;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public wn[] h;
+    public CharSequence i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
+    public wn[] n;
+    public CharSequence o;
+    public int p;
+    public float q;
+    public float r;
+    public boolean s;
+    public ValueAnimator t;
+    public CharSequence u;
+    public boolean v;
+    public short w;
+    public n63 x;
+    public float y;
+    public float z;
 
-    public zn(Context context) {
-        this.d = context;
+    public zn(boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
+        this.a = new TextPaint(1);
+        this.b = 0;
+        this.c = false;
+        this.p = 0;
+        this.q = 0.0f;
+        this.r = 0.0f;
+        this.s = true;
+        this.w = (short) 320;
+        this.x = n63.h;
+        this.y = -1.0f;
+        this.z = 0.3f;
+        this.B = 0.0f;
+        this.C = yt7.d4;
+        this.D = new Rect();
+        this.T = true;
+        this.U = true;
+        this.V = false;
+        this.E = z;
+        this.F = z2;
+        this.G = z3;
+        this.H = z4;
+        this.I = z5;
     }
 
-    @Override // ir2, android.graphics.drawable.Drawable
-    public final void applyTheme(Resources.Theme theme) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.applyTheme(theme);
+    /* JADX WARN: Removed duplicated region for block: B:12:0x001a  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0023  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0026  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean l(int i, int i2, CharSequence charSequence, CharSequence charSequence2) {
+        CharSequence charSequence3;
+        if (!(charSequence instanceof yn) || !(charSequence2 instanceof yn)) {
+            return charSequence.charAt(i) == charSequence2.charAt(i2);
+        }
+        yn ynVar = (yn) charSequence;
+        CharSequence charSequence4 = null;
+        if (i >= 0) {
+            CharSequence[] charSequenceArr = ynVar.a;
+            if (i < charSequenceArr.length) {
+                charSequence3 = charSequenceArr[i];
+                yn ynVar2 = (yn) charSequence2;
+                if (i2 >= 0) {
+                    CharSequence[] charSequenceArr2 = ynVar2.a;
+                    if (i2 < charSequenceArr2.length) {
+                        charSequence4 = charSequenceArr2[i2];
+                    }
+                }
+                return charSequence3 != null ? charSequence4 == null : charSequence3.equals(charSequence4);
+            }
+        }
+        charSequence3 = null;
+        yn ynVar22 = (yn) charSequence2;
+        if (i2 >= 0) {
+        }
+        if (charSequence3 != null) {
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final boolean canApplyTheme() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            return drawable.canApplyTheme();
-        }
-        return false;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.draw(canvas);
-            return;
-        }
-        xn xnVar = this.c;
-        xnVar.a.draw(canvas);
-        if (xnVar.b.isStarted()) {
-            invalidateSelf();
+    public final void a() {
+        ValueAnimator valueAnimator = this.t;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.getAlpha() : this.c.a.getAlpha();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getChangingConfigurations() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            return drawable.getChangingConfigurations();
+    public final void b() {
+        if (this.n != null) {
+            int i = 0;
+            while (true) {
+                wn[] wnVarArr = this.n;
+                if (i >= wnVarArr.length) {
+                    break;
+                }
+                wn wnVar = wnVarArr[i];
+                zn znVar = wnVar.i;
+                if (znVar.getCallback() instanceof View) {
+                    um.release((View) znVar.getCallback(), wnVar.a);
+                }
+                i++;
+            }
         }
-        int changingConfigurations = super.getChangingConfigurations();
-        this.c.getClass();
-        return changingConfigurations;
+        this.n = null;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final ColorFilter getColorFilter() {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.getColorFilter() : this.c.a.getColorFilter();
+    public final float c() {
+        return (this.h == null || this.n == null) ? this.d : ul.T1(this.j, this.d, this.r);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final Drawable.ConstantState getConstantState() {
-        if (((Drawable) this.b) == null || Build.VERSION.SDK_INT < 24) {
-            return null;
-        }
-        return new yn(((Drawable) this.b).getConstantState());
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.getIntrinsicHeight() : this.c.a.getIntrinsicHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.getIntrinsicWidth() : this.c.a.getIntrinsicWidth();
-    }
-
-    @Override // ir2, android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.getOpacity() : this.c.a.getOpacity();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x012b, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:56:0x00ab, code lost:
     
-        r0 = r8.b;
+        if (r4 != 0) goto L51;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x012d, code lost:
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final float d(wn wnVar, float f) {
+        float f2;
+        float f3 = 0.0f;
+        if (this.y <= 0.0f) {
+            return this.r;
+        }
+        float max = Math.max(this.j, this.d);
+        float textSize = this.a.getTextSize() * this.y;
+        if (max <= 0.0f || textSize <= 0.0f) {
+            return this.r;
+        }
+        int i = 0;
+        if (!this.I) {
+            if (this.c && !this.L) {
+                i = 1;
+            }
+            float f4 = max - f;
+            int i2 = this.b;
+            if ((i2 | (-4)) != -1) {
+                if ((i2 | (-6)) != -1) {
+                    if ((i2 | (-2)) == -1) {
+                        f3 = f4 / 2.0f;
+                    }
+                }
+                f3 = f4;
+            }
+            float f5 = wnVar.c;
+            if (i != 0) {
+                f3 = f4 - f3;
+            }
+            float s = ul.s(this.q, f5 + f3, max, textSize);
+            n63 n63Var = this.x;
+            return n63Var == null ? s : n63Var.getInterpolation(s);
+        }
+        wn[] wnVarArr = this.h;
+        float f6 = Float.MAX_VALUE;
+        if (wnVarArr != null) {
+            f2 = 0.0f;
+            for (wn wnVar2 : wnVarArr) {
+                if (wnVar2.d < 0) {
+                    f6 = Math.min(f6, wnVar2.c);
+                    f2 = Math.max(f2, wnVar2.c + wnVar2.f);
+                }
+            }
+        } else {
+            f2 = 0.0f;
+        }
+        wn[] wnVarArr2 = this.n;
+        if (wnVarArr2 != null) {
+            int length = wnVarArr2.length;
+            while (i < length) {
+                wn wnVar3 = wnVarArr2[i];
+                if (wnVar3.d < 0) {
+                    f6 = Math.min(f6, wnVar3.c);
+                    f2 = Math.max(f2, wnVar3.c + wnVar3.f);
+                }
+                i++;
+            }
+        }
+        if (f2 <= f6) {
+            return this.r;
+        }
+        float s2 = ul.s(this.q, Math.max(0.0f, wnVar.c - f6), f2 - f6, textSize);
+        n63 n63Var2 = this.x;
+        return n63Var2 == null ? s2 : n63Var2.getInterpolation(s2);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x0100, code lost:
     
-        if (r0 != null) goto L64;
+        if (r22.L == false) goto L51;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x012f, code lost:
-    
-        r0 = new android.animation.AnimatorSet();
-        r8.b = r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0136, code lost:
-    
-        r0.playTogether(r8.c);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x013b, code lost:
-    
-        return;
-     */
+    /* JADX WARN: Removed duplicated region for block: B:115:0x0291  */
+    /* JADX WARN: Removed duplicated region for block: B:121:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x013b  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x013e  */
     @Override // android.graphics.drawable.Drawable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void inflate(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
-        XmlResourceParser animation;
-        Animator a;
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.inflate(resources, xmlPullParser, attributeSet, theme);
-            return;
+    public final void draw(Canvas canvas) {
+        float f;
+        float f2;
+        TextPaint textPaint;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        boolean z = this.P;
+        Rect rect = this.D;
+        if (z) {
+            RectF rectF = ul.P;
+            rectF.set(rect);
+            rectF.right -= this.O;
+            canvas.saveLayerAlpha(rectF, yt7.d4, 31);
         }
-        int eventType = xmlPullParser.getEventType();
-        int i = 1;
-        int depth = xmlPullParser.getDepth() + 1;
-        while (true) {
-            xn xnVar = this.c;
-            if (eventType == i || (xmlPullParser.getDepth() < depth && eventType == 3)) {
-                break;
-            }
-            if (eventType == 2) {
-                String name = xmlPullParser.getName();
-                XmlResourceParser xmlResourceParser = null;
-                if ("animated-vector".equals(name)) {
-                    TypedArray d = gaf.d(resources, theme, attributeSet, pe0.f);
-                    int resourceId = d.getResourceId(0, 0);
-                    if (resourceId != 0) {
-                        hlc c = hlc.c(resources, resourceId, theme);
-                        c.h = false;
-                        c.setCallback(this.e);
-                        hlc hlcVar = xnVar.a;
-                        if (hlcVar != null) {
-                            hlcVar.setCallback(null);
-                        }
-                        xnVar.a = c;
+        canvas.save();
+        canvas.translate(rect.left, rect.top);
+        int width = rect.width();
+        int height = rect.height();
+        float f9 = 0.0f;
+        float f10 = 1.0f;
+        if (this.h != null && this.n != null) {
+            float f11 = this.r;
+            if (f11 != 1.0f) {
+                float T1 = ul.T1(this.j, this.d, f11);
+                float T12 = ul.T1(this.k, this.e, this.r);
+                float T13 = ul.T1(this.l, this.f, this.r);
+                if (this.U) {
+                    canvas.translate(0.0f, (height - T12) / 2.0f);
+                }
+                int i = 0;
+                while (true) {
+                    wn[] wnVarArr = this.h;
+                    int length = wnVarArr.length;
+                    textPaint = this.a;
+                    if (i >= length) {
+                        break;
                     }
-                    d.recycle();
-                } else if ("target".equals(name)) {
-                    TypedArray obtainAttributes = resources.obtainAttributes(attributeSet, pe0.g);
-                    String string = obtainAttributes.getString(0);
-                    int resourceId2 = obtainAttributes.getResourceId(i, 0);
-                    if (resourceId2 != 0) {
-                        Context context = this.d;
-                        if (context == null) {
-                            obtainAttributes.recycle();
-                            xob.c("Context can't be null when inflating animators");
-                            return;
+                    wn wnVar = wnVarArr[i];
+                    int i2 = wnVar.d;
+                    float f12 = wnVar.c;
+                    float f13 = T13 - wnVar.g;
+                    float f14 = f9;
+                    if (!this.c || this.L) {
+                        f6 = f10;
+                    } else {
+                        f6 = f10;
+                        f12 = this.d - (f12 + wnVar.f);
+                    }
+                    float d = d(wnVar, this.d);
+                    if (i2 >= 0) {
+                        wn wnVar2 = this.n[i2];
+                        float f15 = wnVar2.c;
+                        if (this.c && !this.L) {
+                            f15 = this.j - (f15 + wnVar2.f);
                         }
-                        if (Build.VERSION.SDK_INT >= 24) {
-                            a = AnimatorInflater.loadAnimator(context, resourceId2);
-                        } else {
-                            Resources resources2 = context.getResources();
-                            Resources.Theme theme2 = context.getTheme();
-                            try {
-                                try {
-                                    animation = resources2.getAnimation(resourceId2);
-                                } catch (Throwable th) {
-                                    th = th;
-                                }
-                                try {
-                                    a = bzd.a(context, resources2, theme2, animation, Xml.asAttributeSet(animation), null, 0);
-                                    animation.close();
-                                } catch (IOException e) {
-                                    e = e;
-                                    Resources.NotFoundException notFoundException = new Resources.NotFoundException("Can't load animation resource ID #0x" + Integer.toHexString(resourceId2));
-                                    notFoundException.initCause(e);
-                                    throw notFoundException;
-                                } catch (XmlPullParserException e2) {
-                                    e = e2;
-                                    Resources.NotFoundException notFoundException2 = new Resources.NotFoundException("Can't load animation resource ID #0x" + Integer.toHexString(resourceId2));
-                                    notFoundException2.initCause(e);
-                                    throw notFoundException2;
-                                } catch (Throwable th2) {
-                                    th = th2;
-                                    xmlResourceParser = animation;
-                                    if (xmlResourceParser != null) {
-                                        xmlResourceParser.close();
-                                    }
-                                    throw th;
-                                }
-                            } catch (IOException e3) {
-                                e = e3;
-                            } catch (XmlPullParserException e4) {
-                                e = e4;
+                        f7 = ul.T1(f15 - wnVar2.e, f12 - wnVar.e, this.r);
+                    } else {
+                        float f16 = f12 - wnVar.e;
+                        f13 -= ((f6 - d) * (textPaint.getTextSize() * this.z)) * (this.s ? f6 : -1.0f);
+                        f7 = f16;
+                    }
+                    canvas.save();
+                    float f17 = i2 >= 0 ? T1 : this.d;
+                    int i3 = this.b;
+                    if ((i3 | (-4)) != -1) {
+                        if ((i3 | (-6)) != -1) {
+                            if ((i3 | (-2)) == -1) {
+                                f7 = iq1.y(width, f17, 2.0f, f7);
+                            } else if (this.c) {
                             }
                         }
-                        a.setTarget(xnVar.a.c.b.o.get(string));
-                        if (xnVar.c == null) {
-                            xnVar.c = new ArrayList();
-                            xnVar.d = new ct(0);
-                        }
-                        xnVar.c.add(a);
-                        xnVar.d.put(a, string);
+                        f7 += width - f17;
                     }
-                    obtainAttributes.recycle();
-                } else {
-                    continue;
+                    canvas.translate(f7, f13);
+                    if (i2 < 0) {
+                        float f18 = this.B;
+                        if (f18 > f14) {
+                            float f19 = f6 - f18;
+                            float f20 = f6;
+                            float T14 = ul.T1(f19, f20, d);
+                            if (Math.abs(f20 - T14) < 0.001f) {
+                                T14 = 1.0f;
+                            }
+                            f8 = 2.0f;
+                            canvas.scale(T14, T14, wnVar.f / 2.0f, wnVar.b.getHeight() / 2.0f);
+                            if (i2 < 0) {
+                                d = 1.0f;
+                            } else if (this.A) {
+                                d = Math.max(f14, (d * f8) - 1.0f);
+                            }
+                            wnVar.a(canvas, d);
+                            canvas.restore();
+                            i++;
+                            f9 = 0.0f;
+                            f10 = 1.0f;
+                        }
+                    }
+                    f8 = 2.0f;
+                    if (i2 < 0) {
+                    }
+                    wnVar.a(canvas, d);
+                    canvas.restore();
+                    i++;
+                    f9 = 0.0f;
+                    f10 = 1.0f;
                 }
+                int i4 = 0;
+                while (true) {
+                    wn[] wnVarArr2 = this.n;
+                    if (i4 >= wnVarArr2.length) {
+                        break;
+                    }
+                    wn wnVar3 = wnVarArr2[i4];
+                    if (wnVar3.d < 0) {
+                        float d2 = d(wnVar3, this.j);
+                        float f21 = wnVar3.c;
+                        float textSize = (textPaint.getTextSize() * this.z * d2 * (this.s ? 1.0f : -1.0f)) + (T13 - wnVar3.g);
+                        canvas.save();
+                        boolean z2 = this.c;
+                        if (z2 && !this.L) {
+                            f21 = this.j - (f21 + wnVar3.f);
+                        }
+                        float f22 = f21 - wnVar3.e;
+                        int i5 = this.b;
+                        if ((i5 | (-4)) != -1) {
+                            if ((i5 | (-6)) == -1) {
+                                f4 = width;
+                                f5 = this.j;
+                            } else if ((i5 | (-2)) == -1) {
+                                f22 = iq1.y(width, this.j, 2.0f, f22);
+                            } else if (z2 && !this.L) {
+                                f4 = width;
+                                f5 = this.j;
+                            }
+                            f22 += f4 - f5;
+                        }
+                        canvas.translate(f22, textSize);
+                        float f23 = this.B;
+                        if (f23 > 0.0f) {
+                            float T15 = ul.T1(1.0f, 1.0f - f23, d2);
+                            if (Math.abs(1.0f - T15) < 0.001f) {
+                                T15 = 1.0f;
+                            }
+                            f3 = 2.0f;
+                            canvas.scale(T15, T15, wnVar3.f / 2.0f, wnVar3.b.getHeight() / 2.0f);
+                        } else {
+                            f3 = 2.0f;
+                        }
+                        wnVar3.a(canvas, this.A ? Math.max(0.0f, 1.0f - (d2 * f3)) : 1.0f - d2);
+                        canvas.restore();
+                    }
+                    i4++;
+                }
+                canvas.restore();
+                if (this.P) {
+                    return;
+                }
+                float M = ul.M(16.0f);
+                if (this.Q == null) {
+                    this.Q = new LinearGradient(0.0f, 0.0f, M, 0.0f, new int[]{16711680, -65536}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                    this.R = new Matrix();
+                    Paint paint = new Paint(1);
+                    this.S = paint;
+                    paint.setShader(this.Q);
+                    this.S.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+                }
+                this.R.reset();
+                this.R.postTranslate((rect.right - this.O) - M, 0.0f);
+                this.Q.setLocalMatrix(this.R);
+                float f24 = rect.right - this.O;
+                canvas.drawRect(f24 - M, rect.top, f24 + ul.M(1.0f), rect.bottom, this.S);
+                canvas.restore();
+                return;
             }
-            eventType = xmlPullParser.next();
-            i = 1;
+        }
+        if (this.U) {
+            canvas.translate(0.0f, (height - this.e) / 2.0f);
+        }
+        if (this.h != null) {
+            for (int i6 = 0; i6 < this.h.length; i6++) {
+                canvas.save();
+                wn wnVar4 = this.h[i6];
+                float f25 = wnVar4.c;
+                boolean z3 = this.c;
+                if (z3 && !this.L) {
+                    f25 = this.d - (f25 + wnVar4.f);
+                }
+                float f26 = f25 - wnVar4.e;
+                int i7 = this.b;
+                if ((i7 | (-4)) != -1) {
+                    if ((i7 | (-6)) == -1) {
+                        f = width;
+                        f2 = this.d;
+                    } else if ((i7 | (-2)) == -1) {
+                        f26 = iq1.y(width, this.d, 2.0f, f26);
+                    } else if (z3 && !this.L) {
+                        f = width;
+                        f2 = this.d;
+                    }
+                    f26 += f - f2;
+                }
+                canvas.translate(f26, this.f - wnVar4.g);
+                wnVar4.a(canvas, 1.0f);
+                canvas.restore();
+            }
+        }
+        canvas.restore();
+        if (this.P) {
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final boolean isAutoMirrored() {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.isAutoMirrored() : this.c.a.isAutoMirrored();
+    public final float e() {
+        return Math.max(this.d, this.j);
     }
 
-    @Override // android.graphics.drawable.Animatable
-    public final boolean isRunning() {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? ((AnimatedVectorDrawable) drawable).isRunning() : this.c.b.isRunning();
+    public final void f(wn wnVar) {
+        this.f = Math.max(this.f, wnVar.g);
+        float max = Math.max(this.g, wnVar.h);
+        this.g = max;
+        this.e = this.f + max;
+    }
+
+    public final void g(wn wnVar) {
+        this.l = Math.max(this.l, wnVar.g);
+        float max = Math.max(this.m, wnVar.h);
+        this.m = max;
+        this.k = this.l + max;
     }
 
     @Override // android.graphics.drawable.Drawable
-    public final boolean isStateful() {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.isStateful() : this.c.a.isStateful();
+    public final Rect getDirtyBounds() {
+        return this.D;
     }
 
     @Override // android.graphics.drawable.Drawable
-    public final Drawable mutate() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.mutate();
+    public final int getOpacity() {
+        return -2;
+    }
+
+    public final boolean h() {
+        ValueAnimator valueAnimator = this.t;
+        return valueAnimator != null && valueAnimator.isRunning();
+    }
+
+    public final float i() {
+        CharSequence charSequence = this.o;
+        float f = 0.0f;
+        float f2 = (charSequence == null || charSequence.length() <= 0) ? 0.0f : 1.0f;
+        CharSequence charSequence2 = this.i;
+        if (charSequence2 != null && charSequence2.length() > 0) {
+            f = 1.0f;
         }
-        return this;
+        return ul.T1(f2, f, this.o != null ? this.r : 1.0f);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setBounds(rect);
-        } else {
-            this.c.a.setBounds(rect);
+    public final StaticLayout j(int i, CharSequence charSequence) {
+        if (i <= 0) {
+            Point point = ul.q;
+            i = Math.min(point.x, point.y);
         }
+        return StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), this.a, i).setMaxLines(1).setLineSpacing(0.0f, 1.0f).setAlignment(Layout.Alignment.ALIGN_NORMAL).setEllipsize(TextUtils.TruncateAt.END).setEllipsizedWidth(i).setIncludePad(this.T).build();
     }
 
-    @Override // ir2, android.graphics.drawable.Drawable
-    public final boolean onLevelChange(int i) {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.setLevel(i) : this.c.a.setLevel(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean onStateChange(int[] iArr) {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.setState(iArr) : this.c.a.setState(iArr);
-    }
-
-    @Override // ir2, android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setAlpha(i);
-        } else {
-            this.c.a.setAlpha(i);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAutoMirrored(boolean z) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setAutoMirrored(z);
-        } else {
-            this.c.a.setAutoMirrored(z);
-        }
-    }
-
-    @Override // ir2, android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setColorFilter(colorFilter);
-        } else {
-            this.c.a.setColorFilter(colorFilter);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setTint(int i) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setTint(i);
-        } else {
-            this.c.a.setTint(i);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setTintList(ColorStateList colorStateList) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setTintList(colorStateList);
-        } else {
-            this.c.a.setTintList(colorStateList);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setTintMode(PorterDuff.Mode mode) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setTintMode(mode);
-        } else {
-            this.c.a.setTintMode(mode);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean setVisible(boolean z, boolean z2) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            return drawable.setVisible(z, z2);
-        }
-        this.c.a.setVisible(z, z2);
-        return super.setVisible(z, z2);
-    }
-
-    @Override // android.graphics.drawable.Animatable
-    public final void start() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            ((AnimatedVectorDrawable) drawable).start();
+    public final void k(xn xnVar, CharSequence charSequence, int i, int i2) {
+        if (!this.H || charSequence.length() <= 1) {
+            xnVar.b(charSequence);
             return;
         }
-        xn xnVar = this.c;
-        if (xnVar.b.isStarted()) {
-            return;
+        int i3 = 0;
+        while (i3 < charSequence.length()) {
+            int i4 = i3 + 1;
+            xnVar.b(charSequence.subSequence(i3, i4));
+            i3 = i4;
         }
-        xnVar.b.start();
+    }
+
+    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
+    public final void m(float f, long j, float f2, n63 n63Var) {
+        this.z = f;
+        this.w = (int) j;
+        this.y = f2;
+        this.x = n63Var;
+    }
+
+    public final void n(float f, long j, n63 n63Var) {
+        m(f, j, 1.0f, n63Var);
+    }
+
+    public final void o(float f, float f2, float f3, float f4) {
+        int i = (int) f;
+        int i2 = (int) f2;
+        int i3 = (int) f3;
+        int i4 = (int) f4;
+        super.setBounds(i, i2, i3, i4);
+        this.D.set(i, i2, i3, i4);
+    }
+
+    public final void p(RectF rectF) {
+        setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+    }
+
+    public final void q(boolean z) {
+        this.P = z;
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Animatable
-    public final void stop() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            ((AnimatedVectorDrawable) drawable).stop();
-        } else {
-            this.c.b.end();
-        }
+    public final void r(boolean z, boolean z2) {
+        this.E = z;
+        this.F = true;
+        this.G = z2;
+        this.H = false;
+        this.I = false;
+    }
+
+    public final void s(float f, float f2, int i) {
+        this.V = true;
+        this.W = f;
+        this.X = f2;
+        this.Y = i;
+        this.a.setShadowLayer(f, 0.0f, f2, i);
     }
 
     @Override // android.graphics.drawable.Drawable
-    public final void inflate(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet) {
-        inflate(resources, xmlPullParser, attributeSet, null);
+    public final void setAlpha(int i) {
+        this.C = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(Rect rect) {
+        super.setBounds(rect);
+        this.D.set(rect);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:75:0x00ea, code lost:
+    
+        r0.b(r13.subSequence(0, r8));
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(CharSequence charSequence, boolean z, boolean z2) {
+        float f;
+        int i;
+        int i2;
+        final byte b = 0;
+        boolean z3 = (this.i == null || charSequence == null) ? false : z;
+        CharSequence charSequence2 = charSequence == null ? "" : charSequence;
+        int i3 = this.N;
+        if (i3 <= 0) {
+            i3 = this.D.width();
+        }
+        final byte b2 = 1;
+        if (!z3) {
+            ValueAnimator valueAnimator = this.t;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.t = null;
+            this.u = null;
+            this.v = false;
+            this.r = 0.0f;
+            this.q = 0.0f;
+            if (charSequence2.equals(this.i)) {
+                f = 0.0f;
+            } else {
+                if (this.n != null) {
+                    int i4 = 0;
+                    while (true) {
+                        wn[] wnVarArr = this.n;
+                        if (i4 >= wnVarArr.length) {
+                            break;
+                        }
+                        wn wnVar = wnVarArr[i4];
+                        zn znVar = wnVar.i;
+                        if (znVar.getCallback() instanceof View) {
+                            um.release((View) znVar.getCallback(), wnVar.a);
+                        }
+                        i4++;
+                    }
+                }
+                this.n = null;
+                this.h = new wn[]{new wn(this, j(i3, charSequence2), 0.0f, -1)};
+                this.i = charSequence2;
+                f = 0.0f;
+                wn wnVar2 = this.h[0];
+                this.d = wnVar2.f;
+                this.g = 0.0f;
+                this.f = 0.0f;
+                this.e = 0.0f;
+                f(wnVar2);
+                this.c = ul.L1(this.i);
+            }
+            b();
+            this.o = null;
+            this.j = f;
+            this.m = f;
+            this.l = f;
+            this.k = f;
+            invalidateSelf();
+            Runnable runnable = this.c0;
+            if (runnable != null) {
+                runnable.run();
+                return;
+            }
+            return;
+        }
+        if (TextUtils.equals(charSequence2, this.i)) {
+            return;
+        }
+        if (this.K) {
+            ValueAnimator valueAnimator2 = this.t;
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
+                this.t = null;
+            }
+        } else if (h()) {
+            this.u = charSequence2;
+            this.v = z2;
+            return;
+        }
+        this.o = this.i;
+        this.i = charSequence2;
+        final ArrayList arrayList = new ArrayList();
+        final int i5 = i3;
+        final ArrayList arrayList2 = new ArrayList();
+        this.d = 0.0f;
+        this.j = 0.0f;
+        this.g = 0.0f;
+        this.f = 0.0f;
+        this.e = 0.0f;
+        this.m = 0.0f;
+        this.l = 0.0f;
+        this.k = 0.0f;
+        this.c = ul.L1(this.i);
+        sn snVar = new sn((Object) this, i5, (Object) arrayList2, (Object) arrayList, (byte) 0);
+        xn xnVar = new xn(this) { // from class: tn
+            public final /* synthetic */ zn b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // xn
+            public final void b(CharSequence charSequence3) {
+                byte b3 = b;
+                ArrayList arrayList3 = arrayList;
+                int i6 = i5;
+                zn znVar2 = this.b;
+                switch (b3) {
+                    case 0:
+                        wn wnVar3 = new wn(znVar2, znVar2.j(i6 - ((int) Math.ceil(znVar2.d)), charSequence3), znVar2.d, -1);
+                        arrayList3.add(wnVar3);
+                        znVar2.d += wnVar3.f;
+                        znVar2.f(wnVar3);
+                        break;
+                    default:
+                        wn wnVar4 = new wn(znVar2, znVar2.j(i6 - ((int) Math.ceil(znVar2.j)), charSequence3), znVar2.j, -1);
+                        arrayList3.add(wnVar4);
+                        znVar2.j += wnVar4.f;
+                        znVar2.g(wnVar4);
+                        break;
+                }
+            }
+        };
+        xn xnVar2 = new xn(this) { // from class: tn
+            public final /* synthetic */ zn b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // xn
+            public final void b(CharSequence charSequence3) {
+                byte b3 = b2;
+                ArrayList arrayList3 = arrayList2;
+                int i6 = i5;
+                zn znVar2 = this.b;
+                switch (b3) {
+                    case 0:
+                        wn wnVar3 = new wn(znVar2, znVar2.j(i6 - ((int) Math.ceil(znVar2.d)), charSequence3), znVar2.d, -1);
+                        arrayList3.add(wnVar3);
+                        znVar2.d += wnVar3.f;
+                        znVar2.f(wnVar3);
+                        break;
+                    default:
+                        wn wnVar4 = new wn(znVar2, znVar2.j(i6 - ((int) Math.ceil(znVar2.j)), charSequence3), znVar2.j, -1);
+                        arrayList3.add(wnVar4);
+                        znVar2.j += wnVar4.f;
+                        znVar2.g(wnVar4);
+                        break;
+                }
+            }
+        };
+        boolean z4 = this.E;
+        CharSequence charSequence3 = this.o;
+        if (z4) {
+            charSequence3 = new yn(charSequence3);
+        }
+        boolean z5 = this.E;
+        CharSequence charSequence4 = this.i;
+        if (z5) {
+            charSequence4 = new yn(charSequence4);
+        }
+        if (this.M) {
+            k(xnVar2, charSequence3, 0, charSequence3.length());
+            k(xnVar, charSequence4, 0, charSequence4.length());
+        } else if (this.I) {
+            int min = Math.min(charSequence4.length(), charSequence3.length());
+            int i6 = 0;
+            while (i6 < min && l(i6, i6, charSequence4, charSequence3)) {
+                i6++;
+            }
+            int length = charSequence4.length();
+            int length2 = charSequence3.length();
+            while (length > i6 && length2 > i6 && l(length - 1, length2 - 1, charSequence4, charSequence3)) {
+                length--;
+                length2--;
+            }
+            if (length > i6) {
+                k(xnVar, charSequence4.subSequence(i6, length), i6, length);
+            }
+            if (length2 > i6) {
+                k(xnVar2, charSequence3.subSequence(i6, length2), i6, length2);
+            }
+            if (length < charSequence4.length()) {
+                CharSequence subSequence = charSequence4.subSequence(length, charSequence4.length());
+                charSequence4.length();
+                snVar.b(subSequence);
+            }
+        } else if (this.F) {
+            int min2 = Math.min(charSequence4.length(), charSequence3.length());
+            if (this.G) {
+                ArrayList arrayList3 = new ArrayList();
+                int i7 = 0;
+                byte b3 = 1;
+                for (int i8 = 0; i8 <= min2; i8++) {
+                    int length3 = (charSequence4.length() - i8) - 1;
+                    int length4 = (charSequence3.length() - i8) - 1;
+                    byte b4 = (length3 < 0 || length4 < 0 || !l(length3, length4, charSequence4, charSequence3)) ? (byte) 0 : (byte) 1;
+                    if (b3 != b4 || i8 == min2) {
+                        int i9 = i8 - i7;
+                        if (i9 > 0) {
+                            if (arrayList3.size() != 0) {
+                                b3 = b2;
+                            }
+                            arrayList3.add(Integer.valueOf(i9));
+                            b2 = b3;
+                        }
+                        b3 = b4;
+                        i7 = i8;
+                    }
+                }
+                int length5 = charSequence4.length() - min2;
+                int length6 = charSequence3.length() - min2;
+                if (length5 > 0) {
+                    k(xnVar, charSequence4.subSequence(0, length5), 0, length5);
+                }
+                if (length6 > 0) {
+                    k(xnVar2, charSequence3.subSequence(0, length6), 0, length6);
+                }
+                int size = arrayList3.size() - 1;
+                while (size >= 0) {
+                    int intValue = ((Integer) arrayList3.get(size)).intValue();
+                    if ((size % 2 == 0 ? (byte) 1 : (byte) 0) == b2) {
+                        i2 = size;
+                        if (charSequence4.length() > charSequence3.length()) {
+                            snVar.b(charSequence4.subSequence(length5, length5 + intValue));
+                        } else {
+                            snVar.b(charSequence3.subSequence(length6, length6 + intValue));
+                        }
+                    } else {
+                        i2 = size;
+                        int i10 = length5 + intValue;
+                        k(xnVar, charSequence4.subSequence(length5, i10), length5, i10);
+                        int i11 = length6 + intValue;
+                        k(xnVar2, charSequence3.subSequence(length6, i11), length6, i11);
+                    }
+                    length5 += intValue;
+                    length6 += intValue;
+                    size = i2 - 1;
+                }
+            } else {
+                boolean z6 = true;
+                int i12 = 0;
+                int i13 = 0;
+                while (i12 <= min2) {
+                    boolean z7 = i12 < min2 && l(i12, i12, charSequence4, charSequence3);
+                    if (z6 != z7 || i12 == min2) {
+                        if (i12 - i13 > 0) {
+                            if (z6) {
+                                k(snVar, charSequence4.subSequence(i13, i12), i13, i12);
+                            } else {
+                                k(xnVar, charSequence4.subSequence(i13, i12), i13, i12);
+                                k(xnVar2, charSequence3.subSequence(i13, i12), i13, i12);
+                            }
+                        }
+                        i13 = i12;
+                        z6 = z7;
+                    }
+                    i12++;
+                }
+                if (charSequence4.length() - min2 > 0) {
+                    k(xnVar, charSequence4.subSequence(min2, charSequence4.length()), min2, charSequence4.length());
+                }
+                if (charSequence3.length() - min2 > 0) {
+                    k(xnVar2, charSequence3.subSequence(min2, charSequence3.length()), min2, charSequence3.length());
+                }
+            }
+        } else {
+            int min3 = Math.min(charSequence4.length(), charSequence3.length());
+            boolean z8 = true;
+            int i14 = 0;
+            int i15 = 0;
+            int i16 = 0;
+            int i17 = 0;
+            while (i14 <= min3) {
+                boolean z9 = i14 < min3 && l(i14, i15, charSequence4, charSequence3);
+                if (z8 != z9 || i14 == min3) {
+                    if (i14 == min3) {
+                        i14 = charSequence4.length();
+                        i15 = charSequence3.length();
+                    }
+                    i = min3;
+                    int i18 = i14 - i16;
+                    boolean z10 = z8;
+                    int i19 = i15 - i17;
+                    if (i18 > 0 || i19 > 0) {
+                        if (i18 == i19 && z10) {
+                            snVar.b(charSequence4.subSequence(i16, i14));
+                        } else {
+                            if (i18 > 0) {
+                                k(xnVar, charSequence4.subSequence(i16, i14), i16, i14);
+                            }
+                            if (i19 > 0) {
+                                k(xnVar2, charSequence3.subSequence(i17, i15), i17, i15);
+                            }
+                        }
+                    }
+                    i16 = i14;
+                    i17 = i15;
+                    z8 = z9;
+                } else {
+                    i = min3;
+                }
+                if (z9) {
+                    i15++;
+                }
+                i14++;
+                min3 = i;
+            }
+        }
+        if (this.n != null) {
+            int i20 = 0;
+            while (true) {
+                wn[] wnVarArr2 = this.n;
+                if (i20 >= wnVarArr2.length) {
+                    break;
+                }
+                wn wnVar3 = wnVarArr2[i20];
+                zn znVar2 = wnVar3.i;
+                if (znVar2.getCallback() instanceof View) {
+                    um.release((View) znVar2.getCallback(), wnVar3.a);
+                }
+                i20++;
+            }
+        }
+        this.n = null;
+        wn[] wnVarArr3 = this.h;
+        if (wnVarArr3 == null || wnVarArr3.length != arrayList.size()) {
+            this.h = new wn[arrayList.size()];
+        }
+        arrayList.toArray(this.h);
+        b();
+        wn[] wnVarArr4 = this.n;
+        if (wnVarArr4 == null || wnVarArr4.length != arrayList2.size()) {
+            this.n = new wn[arrayList2.size()];
+        }
+        arrayList2.toArray(this.n);
+        ValueAnimator valueAnimator3 = this.t;
+        if (valueAnimator3 != null) {
+            valueAnimator3.cancel();
+        }
+        this.s = z2;
+        this.r = 0.0f;
+        this.q = 0.0f;
+        this.t = ValueAnimator.ofFloat(0.0f, 1.0f);
+        Runnable runnable2 = this.c0;
+        if (runnable2 != null) {
+            runnable2.run();
+        }
+        this.t.addUpdateListener(new g0(this, (byte) 5));
+        this.t.addListener(new h0(this, (byte) 9));
+        this.t.setStartDelay(0L);
+        this.t.setDuration(this.w);
+        this.t.setInterpolator(d0);
+        this.t.start();
+    }
+
+    public final void u(int i) {
+        this.a.setColor(i);
+        this.C = Color.alpha(i);
+    }
+
+    public final void v(int i, boolean z) {
+        ValueAnimator valueAnimator = this.Z;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.Z = null;
+        }
+        if (!z) {
+            u(i);
+            return;
+        }
+        int color = this.a.getColor();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.Z = ofFloat;
+        byte b = 0;
+        ofFloat.addUpdateListener(new un(this, color, i, b));
+        this.Z.addListener(new vn(this, i, b));
+        this.Z.setDuration(240L);
+        this.Z.setInterpolator(n63.h);
+        this.Z.start();
+    }
+
+    public final void w(float f) {
+        TextPaint textPaint = this.a;
+        float textSize = textPaint.getTextSize();
+        textPaint.setTextSize(f);
+        if (Math.abs(textSize - f) > 0.5f) {
+            int i = this.N;
+            if (i <= 0) {
+                i = this.D.width();
+            }
+            int i2 = 0;
+            if (this.h != null) {
+                this.d = 0.0f;
+                this.g = 0.0f;
+                this.f = 0.0f;
+                this.e = 0.0f;
+                int i3 = 0;
+                while (true) {
+                    wn[] wnVarArr = this.h;
+                    if (i3 >= wnVarArr.length) {
+                        break;
+                    }
+                    StaticLayout j = j(i - ((int) Math.ceil(Math.min(this.d, this.j))), wnVarArr[i3].b.getText());
+                    wn[] wnVarArr2 = this.h;
+                    wn wnVar = wnVarArr2[i3];
+                    wnVarArr2[i3] = new wn(this, j, wnVar.c, wnVar.d);
+                    float f2 = this.d;
+                    wn wnVar2 = this.h[i3];
+                    this.d = f2 + wnVar2.f;
+                    f(wnVar2);
+                    i3++;
+                }
+            }
+            if (this.n != null) {
+                this.j = 0.0f;
+                this.m = 0.0f;
+                this.l = 0.0f;
+                this.k = 0.0f;
+                while (true) {
+                    wn[] wnVarArr3 = this.n;
+                    if (i2 >= wnVarArr3.length) {
+                        break;
+                    }
+                    StaticLayout j2 = j(i - ((int) Math.ceil(Math.min(this.d, this.j))), wnVarArr3[i2].b.getText());
+                    wn[] wnVarArr4 = this.n;
+                    wn wnVar3 = wnVarArr4[i2];
+                    wnVarArr4[i2] = new wn(this, j2, wnVar3.c, wnVar3.d);
+                    float f3 = this.j;
+                    wn wnVar4 = this.n[i2];
+                    this.j = f3 + wnVar4.f;
+                    g(wnVar4);
+                    i2++;
+                }
+            }
+            invalidateSelf();
+        }
+    }
+
+    public final void x(Typeface typeface) {
+        this.a.setTypeface(typeface);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        this.D.set(i, i2, i3, i4);
+    }
+
+    public zn(boolean z, boolean z2, boolean z3) {
+        this(z, z2, z3, false, false);
     }
 }

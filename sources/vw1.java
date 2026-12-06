@@ -1,63 +1,87 @@
 // default package
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vw1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class vw1 implements hn7, rl3 {
+    public final /* synthetic */ ChatActivityEnterView a;
+    public final /* synthetic */ k97 b;
+    public final /* synthetic */ TL_keyboard.TL_buttonTypeRequestPeer c;
 
-    public /* synthetic */ vw1(int i, int i2, long j, String str, boolean z) {
-        this.f = str;
-        this.b = i;
-        this.c = z;
-        this.d = j;
-        this.e = i2;
+    public /* synthetic */ vw1(ChatActivityEnterView chatActivityEnterView, k97 k97Var, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer) {
+        this.a = chatActivityEnterView;
+        this.b = k97Var;
+        this.c = tL_buttonTypeRequestPeer;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.f;
-        switch (b) {
-            case 0:
-                int i = ChatActivityEnterView.Y7;
-                ((ChatActivityEnterView) obj).E1(this.c, this.b, this.e, this.d, false);
-                break;
-            default:
-                final String str = (String) obj;
-                TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
-                getuniquestargift.slug = str;
-                final int i2 = this.b;
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
-                final int i3 = this.e;
-                final long j = this.d;
-                final boolean z = this.c;
-                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() { // from class: iz7
-                    @Override // org.telegram.tgnet.RequestDelegate
-                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        pl.e3(new ww1(tLObject, i2, z, j, i3, str));
-                    }
-                });
-                break;
+    @Override // rl3
+    public final boolean F() {
+        return false;
+    }
+
+    @Override // hn7
+    public final void a(ArrayList arrayList) {
+        int i = ChatActivityEnterView.W7;
+        if (arrayList.isEmpty()) {
+            return;
         }
+        TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer = new TLRPC.TL_messages_sendBotRequestedPeer();
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        qh7 s1 = qh7.s1(chatActivityEnterView.R);
+        k97 k97Var = this.b;
+        tL_messages_sendBotRequestedPeer.peer = s1.m1(k97Var.k.peer_id);
+        tL_messages_sendBotRequestedPeer.flags |= 1;
+        tL_messages_sendBotRequestedPeer.msg_id = k97Var.f1();
+        tL_messages_sendBotRequestedPeer.button_id = this.c.button_id;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            tL_messages_sendBotRequestedPeer.requested_peers.add(qh7.s1(chatActivityEnterView.R).j1(((Long) obj).longValue()));
+        }
+        ConnectionsManager.getInstance(chatActivityEnterView.R).sendRequest(tL_messages_sendBotRequestedPeer, null);
     }
 
-    public /* synthetic */ vw1(ChatActivityEnterView chatActivityEnterView, boolean z, int i, int i2, long j) {
-        this.f = chatActivityEnterView;
-        this.c = z;
-        this.b = i;
-        this.e = i2;
-        this.d = j;
+    @Override // rl3
+    public final boolean s(xl3 xl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, l7c l7cVar) {
+        int i3 = ChatActivityEnterView.W7;
+        if (!arrayList.isEmpty()) {
+            TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer = new TLRPC.TL_messages_sendBotRequestedPeer();
+            ChatActivityEnterView chatActivityEnterView = this.a;
+            qh7 s1 = qh7.s1(chatActivityEnterView.R);
+            k97 k97Var = this.b;
+            tL_messages_sendBotRequestedPeer.peer = s1.m1(k97Var.k.peer_id);
+            tL_messages_sendBotRequestedPeer.flags |= 1;
+            tL_messages_sendBotRequestedPeer.msg_id = k97Var.f1();
+            tL_messages_sendBotRequestedPeer.button_id = this.c.button_id;
+            HashSet hashSet = new HashSet();
+            int size = arrayList.size();
+            int i4 = 0;
+            while (i4 < size) {
+                Object obj = arrayList.get(i4);
+                i4++;
+                hashSet.add(Long.valueOf(((fk7) obj).a));
+            }
+            Iterator it = hashSet.iterator();
+            while (it.hasNext()) {
+                tL_messages_sendBotRequestedPeer.requested_peers.add(qh7.s1(chatActivityEnterView.R).j1(((Long) it.next()).longValue()));
+            }
+            ConnectionsManager.getInstance(chatActivityEnterView.R).sendRequest(tL_messages_sendBotRequestedPeer, null);
+        }
+        xl3Var.finishFragment();
+        return true;
+    }
+
+    @Override // rl3
+    public final boolean u(xl3 xl3Var) {
+        return false;
     }
 }

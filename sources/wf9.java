@@ -3,14 +3,49 @@
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class wf9 extends c4 {
-    public static final Parcelable.Creator<wf9> CREATOR = new u17((byte) 16);
+    public static final Parcelable.Creator<wf9> CREATOR = new zsf((byte) 10);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public int f;
+    public final String h;
+
+    public wf9(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.h = "fcm-25.1.3";
+    }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        q6f.s(parcel, q6f.r(parcel, 20293));
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 1, this.a);
+        u6f.l(parcel, 2, this.b);
+        u6f.l(parcel, 3, this.c);
+        u6f.l(parcel, 4, this.d);
+        u6f.l(parcel, 5, this.e);
+        int i2 = this.f;
+        u6f.q(parcel, 6, 4);
+        parcel.writeInt(i2);
+        u6f.l(parcel, 7, this.h);
+        u6f.s(parcel, r);
+    }
+
+    public wf9(String str, String str2, String str3, String str4, String str5, int i, String str6) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.f = i;
+        this.h = str6;
     }
 }

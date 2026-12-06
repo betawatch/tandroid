@@ -1,79 +1,43 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.media.MediaMetadataRetriever;
-import java.io.File;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class n08 extends f10 {
-    public final MediaMetadataRetriever r;
-    public final boolean s;
+public final class n08 implements v39 {
+    public static final ts7 c = new ts7(8);
+    public static final qs2 d = new qs2(6);
+    public wf3 a;
+    public volatile v39 b;
 
-    public n08(File file) {
-        long j;
-        MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
-        this.r = mediaMetadataRetriever;
-        try {
-            mediaMetadataRetriever.setDataSource(file.getAbsolutePath());
-            this.a = "OTHER";
-            try {
-                j = Long.parseLong(mediaMetadataRetriever.extractMetadata(9));
-            } catch (Exception unused) {
-                j = 0;
-            }
-            this.b = j;
-            this.c = c(7);
-            this.d = c(2);
-            this.e = c(13);
-            this.f = c(1);
-            this.g = b(8);
-            this.h = c(6);
-            this.j = b(0);
-            b(10);
-            this.k = b(14);
-            this.m = c(4);
-            byte[] embeddedPicture = this.r.getEmbeddedPicture();
-            if (embeddedPicture != null) {
-                this.o = BitmapFactory.decodeByteArray(embeddedPicture, 0, embeddedPicture.length);
-            }
-            if (this.o != null) {
-                float max = Math.max(r5.getWidth(), this.o.getHeight()) / 120.0f;
-                Bitmap bitmap = this.o;
-                if (max > 0.0f) {
-                    this.p = Bitmap.createScaledBitmap(bitmap, (int) (bitmap.getWidth() / max), (int) (this.o.getHeight() / max), true);
-                } else {
-                    this.p = bitmap;
-                }
-            }
-        } catch (Exception e) {
-            this.s = true;
-            ef4.g(e, true);
+    public n08(ts7 ts7Var, v39 v39Var) {
+        this.a = ts7Var;
+        this.b = v39Var;
+    }
+
+    public final void a(wf3 wf3Var) {
+        v39 v39Var;
+        v39 v39Var2;
+        v39 v39Var3 = this.b;
+        qs2 qs2Var = d;
+        if (v39Var3 != qs2Var) {
+            wf3Var.g(v39Var3);
+            return;
         }
-        try {
-            MediaMetadataRetriever mediaMetadataRetriever2 = this.r;
-            if (mediaMetadataRetriever2 != null) {
-                wx6.s(mediaMetadataRetriever2);
+        synchronized (this) {
+            v39Var = this.b;
+            if (v39Var != qs2Var) {
+                v39Var2 = v39Var;
+            } else {
+                this.a = new ir6(this.a, wf3Var, (byte) 11);
+                v39Var2 = null;
             }
-        } catch (Exception e2) {
-            ef4.g(e2, true);
+        }
+        if (v39Var2 != null) {
+            wf3Var.g(v39Var);
         }
     }
 
-    public final short b(int i) {
-        try {
-            return Short.parseShort(this.r.extractMetadata(i));
-        } catch (Exception unused) {
-            return (short) 0;
-        }
-    }
-
-    public final String c(int i) {
-        try {
-            return this.r.extractMetadata(i);
-        } catch (Exception unused) {
-            return null;
-        }
+    @Override // v39
+    public final Object get() {
+        return this.b.get();
     }
 }

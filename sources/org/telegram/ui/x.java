@@ -7,16 +7,16 @@ import android.view.View;
 import android.view.ViewPropertyAnimator;
 import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public final class x implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ oj8 a;
+    public final /* synthetic */ wj8 a;
     public final /* synthetic */ Integer b;
     public final /* synthetic */ PhotoViewer c;
 
-    public x(PhotoViewer photoViewer, oj8 oj8Var, Integer num) {
+    public x(PhotoViewer photoViewer, wj8 wj8Var, Integer num) {
         this.c = photoViewer;
-        this.a = oj8Var;
+        this.a = wj8Var;
         this.b = num;
     }
 
@@ -24,34 +24,34 @@ public final class x implements ViewTreeObserver.OnPreDrawListener {
     public final boolean onPreDraw() {
         PhotoViewer photoViewer = this.c;
         photoViewer.h0.getViewTreeObserver().removeOnPreDrawListener(this);
-        photoViewer.G.setTranslationY(-pl.M(32.0f));
+        photoViewer.G.setTranslationY(-ul.M(32.0f));
         ViewPropertyAnimator duration = photoViewer.G.animate().alpha(1.0f).translationY(0.0f).setDuration(150L);
-        j63 j63Var = j63.f;
-        duration.setInterpolator(j63Var).start();
-        photoViewer.O0.setTranslationY(-pl.M(32.0f));
-        photoViewer.O0.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setInterpolator(j63Var).start();
-        photoViewer.P0.setTranslationY(-pl.M(32.0f));
-        photoViewer.P0.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setInterpolator(j63Var).start();
-        photoViewer.Q0.setTranslationY(pl.M(32.0f));
-        photoViewer.Q0.animate().alpha(1.0f).setDuration(150L).setInterpolator(j63Var).start();
-        photoViewer.T0.setTranslationY(pl.M(32.0f));
+        n63 n63Var = n63.f;
+        duration.setInterpolator(n63Var).start();
+        photoViewer.O0.setTranslationY(-ul.M(32.0f));
+        photoViewer.O0.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setInterpolator(n63Var).start();
+        photoViewer.P0.setTranslationY(-ul.M(32.0f));
+        photoViewer.P0.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setInterpolator(n63Var).start();
+        photoViewer.Q0.setTranslationY(ul.M(32.0f));
+        photoViewer.Q0.animate().alpha(1.0f).setDuration(150L).setInterpolator(n63Var).start();
+        photoViewer.T0.setTranslationY(ul.M(32.0f));
         photoViewer.T0.setAlpha(0.0f);
-        photoViewer.T0.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setInterpolator(j63Var).start();
-        photoViewer.s3.setTranslationY(pl.M(32.0f));
-        photoViewer.s3.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setInterpolator(j63Var).start();
+        photoViewer.T0.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setInterpolator(n63Var).start();
+        photoViewer.s3.setTranslationY(ul.M(32.0f));
+        photoViewer.s3.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setInterpolator(n63Var).start();
         photoViewer.f0.setAlpha(0.0f);
         photoViewer.M0.setAlpha(0);
         photoViewer.m4 = (byte) 4;
         photoViewer.f0.invalidate();
         AnimatorSet animatorSet = new AnimatorSet();
-        hp0 hp0Var = photoViewer.Q0;
-        ObjectAnimator duration2 = ObjectAnimator.ofFloat(hp0Var, (Property<hp0, Float>) View.TRANSLATION_Y, hp0Var.getTranslationY(), 0.0f).setDuration(220L);
-        duration2.setInterpolator(j63Var);
-        hp0 hp0Var2 = photoViewer.Q0;
+        mp0 mp0Var = photoViewer.Q0;
+        ObjectAnimator duration2 = ObjectAnimator.ofFloat(mp0Var, (Property<mp0, Float>) View.TRANSLATION_Y, mp0Var.getTranslationY(), 0.0f).setDuration(220L);
+        duration2.setInterpolator(n63Var);
+        mp0 mp0Var2 = photoViewer.Q0;
         Property property = View.ALPHA;
-        ObjectAnimator duration3 = ObjectAnimator.ofFloat(hp0Var2, (Property<hp0, Float>) property, 1.0f).setDuration(220L);
-        duration3.setInterpolator(j63Var);
-        animatorSet.playTogether(ObjectAnimator.ofFloat(photoViewer.f0, (Property<kj8, Float>) property, 0.0f, 1.0f).setDuration(220L), ObjectAnimator.ofFloat(photoViewer.k0, (Property<View, Float>) property, 0.0f, 1.0f).setDuration(220L), duration2, duration3);
+        ObjectAnimator duration3 = ObjectAnimator.ofFloat(mp0Var2, (Property<mp0, Float>) property, 1.0f).setDuration(220L);
+        duration3.setInterpolator(n63Var);
+        animatorSet.playTogether(ObjectAnimator.ofFloat(photoViewer.f0, (Property<sj8, Float>) property, 0.0f, 1.0f).setDuration(220L), ObjectAnimator.ofFloat(photoViewer.k0, (Property<View, Float>) property, 0.0f, 1.0f).setDuration(220L), duration2, duration3);
         animatorSet.addListener(new w(this));
         animatorSet.start();
         return true;

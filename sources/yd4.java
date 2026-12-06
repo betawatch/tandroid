@@ -1,111 +1,48 @@
 // default package
 
-import android.net.Uri;
-import android.system.ErrnoException;
-import android.system.OsConstants;
-import android.text.TextUtils;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.RandomAccessFile;
+import java.lang.annotation.Annotation;
+import java.util.Collections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class yd4 extends qg0 {
-    public RandomAccessFile a;
-    public Uri b;
-    public long c;
-    public boolean d;
+public final class yd4 {
+    public final String a;
+    public final Map b;
 
-    @Override // g93
-    public final void close() {
-        this.b = null;
-        try {
-            try {
-                RandomAccessFile randomAccessFile = this.a;
-                if (randomAccessFile != null) {
-                    randomAccessFile.close();
-                }
-            } catch (IOException e) {
-                throw new xd4(e, 2000);
-            }
-        } finally {
-            this.a = null;
-            if (this.d) {
-                this.d = false;
-                transferEnded();
-            }
-        }
+    public yd4(String str, Map map) {
+        this.a = str;
+        this.b = map;
     }
 
-    @Override // g93
-    public final Uri getUri() {
-        return this.b;
+    public static e27 a(String str) {
+        return new e27(str);
     }
 
-    @Override // g93
-    public final long open(m93 m93Var) {
-        Uri uri = m93Var.a;
-        long j = m93Var.e;
-        this.b = uri;
-        transferInitializing(m93Var);
-        try {
-            String path = uri.getPath();
-            path.getClass();
-            RandomAccessFile randomAccessFile = new RandomAccessFile(path, "r");
-            this.a = randomAccessFile;
-            try {
-                randomAccessFile.seek(j);
-                long j2 = m93Var.f;
-                if (j2 == -1) {
-                    j2 = this.a.length() - j;
-                }
-                this.c = j2;
-                if (j2 < 0) {
-                    throw new xd4(null, null, 2008);
-                }
-                this.d = true;
-                transferStarted(m93Var);
-                return this.c;
-            } catch (IOException e) {
-                throw new xd4(e, 2000);
-            }
-        } catch (FileNotFoundException e2) {
-            if (TextUtils.isEmpty(uri.getQuery()) && TextUtils.isEmpty(uri.getFragment())) {
-                throw new xd4(e2, ((e2.getCause() instanceof ErrnoException) && ((ErrnoException) e2.getCause()).errno == OsConstants.EACCES) ? 2006 : 2005);
-            }
-            String path2 = uri.getPath();
-            String query = uri.getQuery();
-            String fragment = uri.getFragment();
-            StringBuilder m = wub.m("uri has query and/or fragment, which are not supported. Did you call Uri.parse() on a string containing '?' or '#'? Use Uri.fromFile(new File(path)) to avoid this. path=", path2, ",query=", query, ",fragment=");
-            m.append(fragment);
-            throw new xd4(m.toString(), e2, 1004);
-        } catch (SecurityException e3) {
-            throw new xd4(e3, 2006);
-        } catch (RuntimeException e4) {
-            throw new xd4(e4, 2000);
-        }
+    public static yd4 c(String str) {
+        return new yd4(str, Collections.EMPTY_MAP);
     }
 
-    @Override // y83
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
+    public final Annotation b(Class cls) {
+        return (Annotation) this.b.get(cls);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        long j = this.c;
-        if (j == 0) {
-            return -1;
+        if (!(obj instanceof yd4)) {
+            return false;
         }
-        try {
-            RandomAccessFile randomAccessFile = this.a;
-            String str = wjc.a;
-            int read = randomAccessFile.read(bArr, i, (int) Math.min(j, i2));
-            if (read > 0) {
-                this.c -= read;
-                bytesTransferred(read);
-            }
-            return read;
-        } catch (IOException e) {
-            throw new xd4(e, 2000);
-        }
+        yd4 yd4Var = (yd4) obj;
+        return this.a.equals(yd4Var.a) && this.b.equals(yd4Var.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    public final String toString() {
+        return "FieldDescriptor{name=" + this.a + ", properties=" + this.b.values() + "}";
     }
 }

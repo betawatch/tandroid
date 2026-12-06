@@ -1,196 +1,29 @@
 // default package
 
-import android.app.Activity;
-import android.text.SpannableString;
-import android.view.KeyEvent;
-import android.view.View;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class do8 implements t34 {
-    public final /* synthetic */ jo8 a;
+public final class do8 extends tn8 {
+    public final TLRPC.Document b;
+    public final Object c;
 
-    public do8(jo8 jo8Var) {
-        this.a = jo8Var;
+    public do8(Object obj, TLRPC.Document document) {
+        this.b = document;
+        this.c = obj;
+        k97.I2(document);
+        ImageReceiver imageReceiver = this.a;
+        boolean z = k97.u4(document) || k97.N4(document);
+        k97.L2(document, true);
+        imageReceiver.c0(sr5.b(document), "38_38", sr3.f(document, svb.cd, 1.0f, null), document.size, z ? "webp" : null, obj, 0);
     }
 
-    @Override // t34
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // t34
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // t34
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // t34
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // t34
-    public final int f() {
-        return 0;
-    }
-
-    @Override // t34
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // t34
-    public final void j(int i) {
-        boolean z = i != 0;
-        jo8 jo8Var = this.a;
-        jo8Var.C0 = z;
-        jo8Var.e.requestLayout();
-    }
-
-    @Override // t34
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // t34
-    public final boolean l() {
-        EditTextBoldCursor editField = this.a.c0.getEditField();
-        if (editField == null) {
-            return false;
-        }
-        editField.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override // t34
-    public final void m(String str) {
-        EditTextBoldCursor editField = this.a.c0.getEditField();
-        if (editField == null) {
-            return;
-        }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = ux3.m(str, editField.getPaint().getFontMetricsInt(), false, null, 0);
-            editField.setText(editField.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            ef4.g(e, true);
-        }
-    }
-
-    @Override // t34
-    public final void n() {
-        hvb hvbVar;
-        jo8 jo8Var = this.a;
-        Activity parentActivity = jo8Var.getParentActivity();
-        hvbVar = ((e) jo8Var).resourceProvider;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hvbVar, parentActivity);
-        String M0 = ag6.M0(2131752025, null);
-        qd qdVar = alertDialog$Builder.a;
-        qdVar.S = M0;
-        qdVar.U = ag6.M0(2131752026, null);
-        alertDialog$Builder.j(ag6.M0(2131752056, null), new r58(this, (byte) 10));
-        alertDialog$Builder.g(ag6.M0(2131752562, null), null);
-        alertDialog$Builder.o();
-    }
-
-    @Override // t34
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override // t34
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        jo8 jo8Var = this.a;
-        EditTextBoldCursor editField = jo8Var.c0.getEditField();
-        if (editField == null) {
-            return;
-        }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            pm pmVar = document != null ? new pm(document, editField.getPaint().getFontMetricsInt()) : new pm(j, editField.getPaint().getFontMetricsInt());
-            pmVar.cacheType = jo8Var.S.c;
-            spannableString.setSpan(pmVar, 0, spannableString.length(), 33);
-            editField.setText(editField.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            ef4.g(e, true);
-        }
-    }
-
-    @Override // t34
-    public final boolean z() {
-        return this.a.C0;
-    }
-
-    @Override // t34
-    public final void g(qdc qdcVar) {
-    }
-
-    @Override // t34
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // t34
-    public final void p() {
-    }
-
-    @Override // t34
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // t34
-    public final void r(int i) {
-    }
-
-    @Override // t34
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override // t34
-    public final void t() {
-    }
-
-    @Override // t34
-    public final void v() {
-    }
-
-    @Override // t34
-    public final void y(long j) {
-    }
-
-    @Override // t34
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override // t34
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // t34
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // t34
-    public final void x(View view, TLRPC.Document document, String str, Object obj, a97 a97Var, boolean z, int i) {
+    @Override // tn8
+    public final void c(Canvas canvas, int i, int i2) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(0.0f, 0.0f, i, i2);
+        imageReceiver.h(canvas, null);
     }
 }

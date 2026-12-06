@@ -1,11 +1,55 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import android.app.Activity;
+import android.content.ClipData;
+import android.os.Build;
+import android.text.Selection;
+import android.text.Spannable;
+import android.view.DragEvent;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class iq {
-    public static void a(ViewTreeObserver viewTreeObserver, ViewTreeObserver.OnGlobalLayoutListener onGlobalLayoutListener) {
-        viewTreeObserver.removeOnGlobalLayoutListener(onGlobalLayoutListener);
+    public static boolean a(DragEvent dragEvent, TextView textView, Activity activity) {
+        zx2 zx2Var;
+        activity.requestDragAndDropPermissions(dragEvent);
+        int offsetForPosition = textView.getOffsetForPosition(dragEvent.getX(), dragEvent.getY());
+        textView.beginBatchEdit();
+        try {
+            Selection.setSelection((Spannable) textView.getText(), offsetForPosition);
+            ClipData clipData = dragEvent.getClipData();
+            if (Build.VERSION.SDK_INT >= 31) {
+                zx2Var = new yx2(clipData, 3);
+            } else {
+                ay2 ay2Var = new ay2();
+                ay2Var.b = clipData;
+                ay2Var.c = (byte) 3;
+                zx2Var = ay2Var;
+            }
+            gpc.j(textView, zx2Var.build());
+            textView.endBatchEdit();
+            return true;
+        } catch (Throwable th) {
+            textView.endBatchEdit();
+            throw th;
+        }
+    }
+
+    public static boolean b(DragEvent dragEvent, View view, Activity activity) {
+        zx2 zx2Var;
+        activity.requestDragAndDropPermissions(dragEvent);
+        ClipData clipData = dragEvent.getClipData();
+        if (Build.VERSION.SDK_INT >= 31) {
+            zx2Var = new yx2(clipData, 3);
+        } else {
+            ay2 ay2Var = new ay2();
+            ay2Var.b = clipData;
+            ay2Var.c = (byte) 3;
+            zx2Var = ay2Var;
+        }
+        gpc.j(view, zx2Var.build());
+        return true;
     }
 }

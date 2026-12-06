@@ -1,354 +1,106 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.os.AsyncTask;
-import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import android.text.style.URLSpan;
-import android.util.SparseIntArray;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.net.URLEncoder;
 import java.util.ArrayList;
-import java.util.Collections;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class fb extends FrameLayout {
-    public final db E;
-    public int F;
-    public int G;
-    public int H;
-    public int I;
-    public int J;
-    public float K;
-    public boolean L;
-    public tt M;
-    public ht N;
-    public ht O;
-    public AsyncTask P;
-    public final xo5 a;
-    public boolean b;
-    public final fg0 c;
-    public final FrameLayout d;
-    public final FrameLayout e;
-    public final ImageView f;
-    public final fg0 h;
-    public final ImageView n;
-    public final TextView r;
-    public final TextView s;
-    public final h82 w;
-    public final wa x;
-    public final ArrayList y;
+public final class fb implements ut7 {
+    public final int b;
+    public final Runnable c;
+    public final String d;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public final ArrayList a = new ArrayList();
+    public final int e = ConnectionsManager.generateClassGuid();
 
-    public fb(Activity activity) {
-        super(activity);
-        int i = nic.t0;
-        this.y = new ArrayList();
-        this.K = 0.0f;
-        setWillNotDraw(false);
-        int i2 = nic.t0;
-        c cVar = new c(this, (byte) 5);
-        ua uaVar = new ua(this);
-        xo5 xo5Var = new xo5((hvb) null);
-        this.a = xo5Var;
-        wa waVar = new wa(this, activity, i2, cVar, uaVar, xo5Var);
-        this.x = waVar;
-        waVar.g3.r = false;
-        waVar.setOverScrollMode(2);
-        waVar.setPadding(0, 0, 0, 0);
-        addView(waVar, j0f.e(-1, -1, rt7.D1));
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.d = frameLayout;
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        this.e = frameLayout2;
-        fg0 Z = lvb.Z(this.H, this.J, 15, 15);
-        this.c = Z;
-        frameLayout2.setBackground(Z);
-        x6f.b(frameLayout2, 0.04f, 1.25f);
-        frameLayout.addView(frameLayout2, j0f.d(-1, -2.0f, 7, 12.0f, 0.0f, 12.0f, 15.0f));
-        ImageView imageView = new ImageView(activity);
-        this.f = imageView;
-        frameLayout2.addView(imageView, j0f.d(24, 24.0f, 19, 16.0f, 16.0f, 16.0f, 16.0f));
-        ImageView imageView2 = new ImageView(activity);
-        this.n = imageView2;
-        x6f.a(imageView2);
-        imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        imageView2.setImageResource(R.drawable.msg_copy);
-        fg0 Z2 = lvb.Z(0, 0, 6, 6);
-        this.h = Z2;
-        imageView2.setBackground(Z2);
-        frameLayout2.addView(imageView2, j0f.d(32, 32.0f, 53, 14.0f, 14.0f, 14.0f, 14.0f));
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        frameLayout2.addView(linearLayout, j0f.d(-1, -2.0f, 16, 54.0f, 9.0f, 54.0f, 9.0f));
-        TextView textView = new TextView(activity);
-        this.r = textView;
-        textView.setTextSize(1, 16.0f);
-        textView.setTypeface(pl.o());
-        textView.setMaxLines(4);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        linearLayout.addView(textView, j0f.t(-1, -2, 55, 0, 0, 0, 2));
-        TextView textView2 = new TextView(activity);
-        this.s = textView2;
-        textView2.setTextSize(1, 14.0f);
-        textView2.setMaxLines(3);
-        textView2.setEllipsize(TextUtils.TruncateAt.MIDDLE);
-        linearLayout.addView(textView2, j0f.t(-1, -2, 55, 0, 0, 0, 0));
-        this.E = new db(null, i, new c1(this, (byte) 6));
-        this.w = new h82(activity, (byte) 1);
-        int i3 = lvb.Gl;
-        c(lvb.w0(null, i3, false), pl.B(lvb.w0(null, i3, false)) >= 0.721f ? -16777216 : -1);
-        setOpenProgress(0.0f);
-        setImportantForAccessibility(4);
+    public fb(String str, int i, Runnable runnable) {
+        this.b = i;
+        this.d = str;
+        this.c = runnable;
     }
 
-    public static String a(e97 e97Var) {
-        TLRPC.Message message = e97Var.k;
-        if (message != null) {
-            TLRPC.MessageMedia messageMedia = message.media;
-            if (messageMedia instanceof TLRPC.TL_messageMediaWebPage) {
-                return messageMedia.webpage.url;
-            }
+    public final void a() {
+        if (this.h) {
+            return;
         }
-        CharSequence charSequence = e97Var.v;
-        if (charSequence == null || charSequence.length() <= 0) {
-            return null;
+        this.h = true;
+        int i = this.b;
+        yt7.f(i).b(this, yt7.X);
+        yt7.f(i).b(this, yt7.J1);
+        if (TextUtils.isEmpty(this.d)) {
+            d();
         }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(e97Var.v);
-        for (URLSpan uRLSpan : (URLSpan[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), URLSpan.class)) {
-            String url = uRLSpan.getURL();
-            if (url != null && !url.startsWith("@") && !url.startsWith("#") && !url.startsWith("$")) {
-                return url;
-            }
-        }
-        return null;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0082 A[Catch: Exception -> 0x00e3, TryCatch #2 {Exception -> 0x00e3, blocks: (B:6:0x0063, B:8:0x0069, B:10:0x0079, B:13:0x007c, B:15:0x0082, B:16:0x009f, B:17:0x00a7, B:19:0x00b3, B:21:0x00d3, B:25:0x0097), top: B:5:0x0063 }] */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x00b3 A[Catch: Exception -> 0x00e3, LOOP:1: B:17:0x00a7->B:19:0x00b3, LOOP_END, TryCatch #2 {Exception -> 0x00e3, blocks: (B:6:0x0063, B:8:0x0069, B:10:0x0079, B:13:0x007c, B:15:0x0082, B:16:0x009f, B:17:0x00a7, B:19:0x00b3, B:21:0x00d3, B:25:0x0097), top: B:5:0x0063 }] */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0097 A[Catch: Exception -> 0x00e3, TryCatch #2 {Exception -> 0x00e3, blocks: (B:6:0x0063, B:8:0x0069, B:10:0x0079, B:13:0x007c, B:15:0x0082, B:16:0x009f, B:17:0x00a7, B:19:0x00b3, B:21:0x00d3, B:25:0x0097), top: B:5:0x0063 }] */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x007c A[EDGE_INSN: B:26:0x007c->B:13:0x007c BREAK  A[LOOP:0: B:5:0x0063->B:10:0x0079], SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0069 A[Catch: Exception -> 0x00e3, TryCatch #2 {Exception -> 0x00e3, blocks: (B:6:0x0063, B:8:0x0069, B:10:0x0079, B:13:0x007c, B:15:0x0082, B:16:0x009f, B:17:0x00a7, B:19:0x00b3, B:21:0x00d3, B:25:0x0097), top: B:5:0x0063 }] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void b(Context context, String str) {
-        SharedPreferences sharedPreferences;
-        int i;
-        int i2;
-        SharedPreferences sharedPreferences2 = context.getSharedPreferences("webhistory", 0);
-        eb ebVar = null;
-        String string = sharedPreferences2.getString("queries_json", null);
-        ArrayList arrayList = new ArrayList();
-        if (string != null) {
-            try {
-                JSONArray jSONArray = new JSONArray(string);
-                int i3 = 0;
-                while (i3 < jSONArray.length()) {
-                    JSONObject jSONObject = jSONArray.getJSONObject(i3);
-                    sharedPreferences = sharedPreferences2;
-                    try {
-                        eb ebVar2 = new eb(jSONObject.optString("name"), jSONObject.optLong("usage", System.currentTimeMillis()));
-                        ebVar2.c = jSONObject.optDouble("rank", 0.0d);
-                        arrayList.add(ebVar2);
-                        i3++;
-                        sharedPreferences2 = sharedPreferences;
-                    } catch (Exception e) {
-                        e = e;
-                        ef4.g(e, true);
-                        i = 0;
-                        while (true) {
-                            try {
-                                if (i < arrayList.size()) {
-                                }
-                                i++;
-                            } catch (Exception e2) {
-                                ef4.g(e2, true);
-                                return;
-                            }
-                        }
-                        long currentTimeMillis = System.currentTimeMillis();
-                        if (ebVar == null) {
-                        }
-                        ebVar.b = currentTimeMillis;
-                        JSONArray jSONArray2 = new JSONArray();
-                        while (i2 < Math.min(arrayList.size(), 20)) {
-                        }
-                        sharedPreferences.edit().putString("queries_json", jSONArray2.toString()).apply();
-                    }
-                }
-                sharedPreferences = sharedPreferences2;
-                Collections.sort(arrayList, new ta((byte) 1));
-            } catch (Exception e3) {
-                e = e3;
-                sharedPreferences = sharedPreferences2;
-            }
-        } else {
-            sharedPreferences = sharedPreferences2;
-        }
-        i = 0;
+    public final void b(ArrayList arrayList) {
+        int i = 0;
         while (true) {
-            if (i < arrayList.size()) {
-                break;
+            ArrayList arrayList2 = this.a;
+            if (i >= arrayList2.size()) {
+                return;
             }
-            eb ebVar3 = (eb) arrayList.get(i);
-            if (TextUtils.equals(ebVar3.a, str)) {
-                ebVar = ebVar3;
-                break;
+            if (arrayList.contains(Integer.valueOf(((k97) arrayList2.get(i)).f1()))) {
+                arrayList2.remove(i);
+                i--;
             }
             i++;
         }
-        long currentTimeMillis2 = System.currentTimeMillis();
-        if (ebVar == null) {
-            ebVar.c += Math.exp((currentTimeMillis2 - ebVar.b) / 2419200.0d);
-        } else {
-            ebVar = new eb(str, currentTimeMillis2);
-            arrayList.add(ebVar);
-        }
-        ebVar.b = currentTimeMillis2;
-        JSONArray jSONArray22 = new JSONArray();
-        for (i2 = 0; i2 < Math.min(arrayList.size(), 20); i2++) {
-            eb ebVar4 = (eb) arrayList.get(i2);
-            JSONObject jSONObject2 = new JSONObject();
-            jSONObject2.put("name", ebVar4.a);
-            jSONObject2.put("rank", ebVar4.c);
-            jSONObject2.put("usage", ebVar4.b);
-            jSONArray22.put(jSONObject2);
-        }
-        sharedPreferences.edit().putString("queries_json", jSONArray22.toString()).apply();
     }
 
-    public final void c(int i, int i2) {
-        if (this.F != i) {
-            this.F = i;
-            invalidate();
+    public final void c() {
+        if (this.h) {
+            this.h = false;
+            int i = this.b;
+            yt7.f(i).n(this, yt7.X);
+            yt7.f(i).n(this, yt7.J1);
+            ConnectionsManager.getInstance(i).cancelRequestsForGuid(this.e);
+            this.n = false;
         }
-        this.I = i2;
-        float f = pl.B(i) >= 0.721f ? 0.0f : 1.0f;
-        this.H = mo2.f(pl.T1(0.05f, 0.12f, f), i, i2);
-        this.G = i;
-        this.J = mo2.f(pl.T1(0.12f, 0.22f, f), i, i2);
-        int i3 = this.H;
-        fg0 fg0Var = this.c;
-        lvb.F1(fg0Var, i3, false);
-        lvb.F1(fg0Var, this.J, true);
-        this.e.invalidate();
-        this.r.setTextColor(i2);
-        this.s.setTextColor(lvb.p1(0.6f, i2));
-        ImageView imageView = this.f;
-        if (imageView.getColorFilter() != null) {
-            imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
-        }
-        this.n.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
-        lvb.F1(this.h, lvb.p1(1.5f, this.J), true);
-        int v = lvb.v(i, lvb.p1(0.05f, i2));
-        int v2 = lvb.v(i, lvb.p1(0.55f, i2));
-        xo5 xo5Var = this.a;
-        SparseIntArray sparseIntArray = (SparseIntArray) xo5Var.b;
-        SparseIntArray sparseIntArray2 = (SparseIntArray) xo5Var.b;
-        sparseIntArray.put(lvb.d6, this.G);
-        sparseIntArray2.put(lvb.G6, i2);
-        sparseIntArray2.put(lvb.e7, v);
-        sparseIntArray2.put(lvb.f7, v2);
-        sparseIntArray2.put(lvb.G8, lvb.p1(0.2f, i2));
-        sparseIntArray2.put(lvb.i6, lvb.p1(pl.T1(0.05f, 0.12f, f), i2));
-        this.x.l1();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(0.0f, 0.0f, getWidth(), getHeight() * this.K);
-        canvas.drawColor(this.G);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.K < 0.3f) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        db dbVar = this.E;
-        if (dbVar == null || !this.L) {
+    public final void d() {
+        ArrayList arrayList;
+        if (this.n || this.f) {
             return;
         }
-        dbVar.a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        db dbVar = this.E;
-        if (dbVar != null) {
-            dbVar.c();
-        }
-    }
-
-    public void setInput(String str) {
-        AsyncTask asyncTask = this.P;
-        String str2 = null;
-        if (asyncTask != null) {
-            asyncTask.cancel(true);
-            this.P = null;
-        }
-        ArrayList arrayList = this.y;
-        boolean z = !arrayList.isEmpty();
-        byte b = 0;
-        if (TextUtils.isEmpty(str)) {
-            arrayList.clear();
-            wa waVar = this.x;
-            waVar.g3.O(true);
-            if (z != (!arrayList.isEmpty())) {
-                waVar.f3.g1(0, 0);
-                return;
+        this.n = true;
+        int i = this.b;
+        long e = uic.h(i).e();
+        int i2 = 0;
+        int i3 = Integer.MAX_VALUE;
+        while (true) {
+            arrayList = this.a;
+            if (i2 >= arrayList.size()) {
+                break;
             }
-            return;
+            i3 = Math.min(i3, ((k97) arrayList.get(i2)).f1());
+            i2++;
         }
-        rm5 rm5Var = new rm5(new sa(b, this, z));
-        String str3 = s2a.a().c;
-        if (str3 != null) {
-            str2 = str3 + URLEncoder.encode(str);
+        yw6 d0 = yw6.d0(i);
+        int i4 = arrayList.isEmpty() ? 30 : 50;
+        if (i3 == Integer.MAX_VALUE) {
+            i3 = 0;
         }
-        this.P = rm5Var.execute(str2);
+        d0.Q0(e, i4, i3, 0, 3, 0L, 1, this.e, 0, null, this.d);
     }
 
-    public void setOpenProgress(float f) {
-        if (Math.abs(this.K - f) > 1.0E-4f) {
-            this.K = f;
-            int i = f <= 1.0E-4f ? 4 : 0;
-            if (getImportantForAccessibility() != i) {
-                setImportantForAccessibility(i);
+    @Override // ut7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = yt7.X;
+        ArrayList arrayList = this.a;
+        if (i != i3) {
+            if (i == yt7.J1) {
+                arrayList.add(0, (k97) objArr[0]);
             }
-            invalidate();
-        }
-    }
-
-    public void setOpened(boolean z) {
-        db dbVar = this.E;
-        boolean z2 = z && dbVar != null;
-        this.L = z2;
-        if (z2) {
-            dbVar.a();
+        } else if (((Integer) objArr[3]).intValue() == this.e) {
+            this.n = false;
+            ArrayList arrayList2 = (ArrayList) objArr[2];
+            this.f = ((Boolean) objArr[5]).booleanValue();
+            arrayList.addAll(arrayList2);
+            this.c.run();
         }
     }
 }

@@ -1,116 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.text.method.LinkMovementMethod;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class u16 {
+    public static final /* synthetic */ u16[] a = {new u16("PUBLIC", 0), new u16("PROTECTED", 1), new u16("INTERNAL", 2), new u16("PRIVATE", 3)};
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class u16 extends ActionBarPopupWindow$ActionBarPopupWindowLayout implements evb {
-    public final ya6 U;
-    public final b8 V;
-    public final b8 W;
-    public final b8 a0;
-    public final ArrayList b0;
-    public final t16 c0;
-    public int d0;
-    public final v61 e0;
-    public r16 f0;
-    public ArrayList g0;
-    public final e h0;
-    public final FrameLayout i0;
+    /* JADX INFO: Fake field, exist only in values array */
+    u16 EF5;
 
-    public u16(e eVar, Context context) {
-        super(context, null);
-        ArrayList arrayList = new ArrayList();
-        this.b0 = arrayList;
-        this.h0 = eVar;
-        this.e0 = eVar.getMessagesController().k4;
-        setFitItems(true);
-        b8 c = s7.c(false, false, this, R.drawable.msg_autodelete_1d, ag6.G(1, "Days", new Object[0]), false, null);
-        b8 c2 = s7.c(false, false, this, R.drawable.msg_autodelete_2d, ag6.G(2, "Days", new Object[0]), false, null);
-        this.a0 = c2;
-        b8 c3 = s7.c(false, false, this, R.drawable.msg_autodelete_1w, ag6.G(1, "Weeks", new Object[0]), false, null);
-        b8 c4 = s7.c(false, false, this, R.drawable.msg_autodelete_1m, ag6.G(1, "Months", new Object[0]), false, null);
-        this.W = c4;
-        b8 c5 = s7.c(false, false, this, R.drawable.msg_cancel, ag6.M0(2131753836, null), false, null);
-        b8 c6 = s7.c(false, false, this, R.drawable.msg_delete, ag6.M0(2131751499, null), false, null);
-        this.V = c6;
-        int i = lvb.p7;
-        c6.d(lvb.w0(null, i, false), lvb.w0(null, i, false));
-        byte b = 3;
-        arrayList.add(new s16(c, 3));
-        arrayList.add(new s16(c2, 6));
-        arrayList.add(new s16(c3, 0));
-        arrayList.add(new s16(c4, 1));
-        arrayList.add(new s16(c5, 2));
-        arrayList.add(new s16(c6, 4));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.i0 = frameLayout;
-        jwb.h(lvb.H8, null, frameLayout);
-        View view = new View(context);
-        jwb.Z(view, context, R.drawable.greydivider, lvb.b7);
-        frameLayout.addView(view, j0f.c(-1.0f, -1));
-        frameLayout.setTag(R.id.fit_width_tag, 1);
-        a(frameLayout, j0f.o(-1, 8));
-        t16 t16Var = new t16(this, context);
-        this.c0 = t16Var;
-        a(t16Var, j0f.o(-1, 48));
-        t16Var.setOnClickListener(new cy5(this, eVar, (byte) 2));
-        for (int i2 = 0; i2 < this.b0.size(); i2++) {
-            ((s16) this.b0.get(i2)).a.setOnClickListener(new ib(this, ((s16) this.b0.get(i2)).b, b));
-        }
-        ya6 ya6Var = new ya6(context, null);
-        this.U = ya6Var;
-        ya6Var.setTag(R.id.fit_width_tag, 1);
-        ya6Var.setPadding(pl.M(13.0f), 0, pl.M(13.0f), pl.M(8.0f));
-        ya6Var.setTextSize(1, 13.0f);
-        jwb.X(ya6Var, lvb.E8, null);
-        ya6Var.setMovementMethod(LinkMovementMethod.getInstance());
-        jwb.G(ya6Var, lvb.J6, null);
-        ya6Var.setText(ag6.M0(2131748803, null));
-        a(ya6Var, j0f.q(-1, -2, 0.0f, 0, 0, 8, 0, 0));
+    public static u16 valueOf(String str) {
+        return (u16) Enum.valueOf(u16.class, str);
     }
 
-    public final void g() {
-        if (this.g0 != null) {
-            this.c0.b.setTranslationX((3 - Math.min(3, this.g0.size())) * pl.M(12.0f));
-        }
-    }
-
-    public final void h(boolean z) {
-        this.d0 = -1;
-        this.i0.setVisibility(0);
-        this.V.setVisibility(z ? 8 : 0);
-        this.U.setVisibility(0);
-        this.c0.setVisibility(8);
-    }
-
-    public void setCallback(r16 r16Var) {
-        this.f0 = r16Var;
-    }
-
-    @Override // evb
-    public final void updateColors() {
-        try {
-            b8 b8Var = this.V;
-            if (b8Var != null) {
-                int i = lvb.p7;
-                b8Var.d(lvb.w0(null, i, false), lvb.w0(null, i, false));
-            }
-            invalidate();
-        } catch (Exception e) {
-            ef4.g(e, true);
-        }
-    }
-
-    @Override // evb
-    public final void addColorKeys(HashSet hashSet) {
+    public static u16[] values() {
+        return (u16[]) a.clone();
     }
 }

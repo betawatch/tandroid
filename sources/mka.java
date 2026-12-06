@@ -1,42 +1,40 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class mka implements on3 {
-    public final /* synthetic */ fla a;
+public final /* synthetic */ class mka implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qla b;
 
-    public mka(fla flaVar) {
-        this.a = flaVar;
+    public /* synthetic */ mka(qla qlaVar, byte b) {
+        this.a = b;
+        this.b = qlaVar;
     }
 
-    @Override // on3
-    public final void a(lm6 lm6Var, ArrayList arrayList) {
-        int i = 0;
-        while (i < arrayList.size()) {
-            TLObject tLObject = ((pn3) arrayList.get(i)).a;
-            if ((tLObject instanceof TLRPC.Chat) && !ne2.B((TLRPC.Chat) tLObject)) {
-                arrayList.remove(i);
-                i--;
-            }
-            i++;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        qla qlaVar = this.b;
+        switch (b) {
+            case 0:
+                qlaVar.r2 = true;
+                wt4 wt4Var = qlaVar.p2;
+                wt4Var.r.setText("");
+                ul.G3(wt4Var.r);
+                break;
+            default:
+                hl6 hl6Var = new hl6((byte) 24);
+                if (!qlaVar.d) {
+                    hl6Var.run();
+                    break;
+                } else {
+                    wt4 wt4Var2 = qlaVar.p2;
+                    if (wt4Var2 != null) {
+                        ul.v1(wt4Var2.r);
+                    }
+                    ul.f3(hl6Var, 300L);
+                    break;
+                }
         }
-        fla flaVar = this.a;
-        flaVar.v2 = arrayList;
-        for (int i2 = 0; i2 < flaVar.v2.size(); i2++) {
-            pn3 pn3Var = (pn3) flaVar.v2.get(i2);
-            TLObject tLObject2 = pn3Var.a;
-            if (tLObject2 instanceof TLRPC.User) {
-                kh7.s1(flaVar.a).j4((TLRPC.User) pn3Var.a, true, false);
-            } else if (tLObject2 instanceof TLRPC.Chat) {
-                kh7.s1(flaVar.a).b4((TLRPC.Chat) pn3Var.a, true);
-            } else if (tLObject2 instanceof TLRPC.EncryptedChat) {
-                kh7.s1(flaVar.a).g4((TLRPC.EncryptedChat) pn3Var.a, true);
-            }
-        }
-        flaVar.D1.f();
     }
 }

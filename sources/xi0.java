@@ -1,26 +1,13 @@
 // default package
 
-import java.util.List;
+import java.math.BigInteger;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xi0 implements aj0, a59 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bj0 b;
+public abstract class xi0 {
+    public static final /* synthetic */ int a = 0;
 
-    public /* synthetic */ xi0(bj0 bj0Var, byte b) {
-        this.a = b;
-        this.b = bj0Var;
-    }
-
-    @Override // a59
-    public final void a(fj0 fj0Var, List list) {
-        this.b.m(fj0Var, list, null);
-    }
-
-    @Override // aj0
-    public final void b(fj0 fj0Var, List list) {
-        byte b = this.a;
-        this.b.n(fj0Var, list);
+    static {
+        new BigInteger("16a09e667f3bcc908b2fb1366ea957d3e3adec17512775099da2f590b0667322a", 16);
     }
 }

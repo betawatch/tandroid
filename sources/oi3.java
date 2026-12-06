@@ -1,31 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.view.View;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oi3 implements tj7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rl3 b;
-
-    public /* synthetic */ oi3(rl3 rl3Var, byte b) {
-        this.a = b;
-        this.b = rl3Var;
-    }
-
-    @Override // tj7
-    public final void a(int i) {
-        byte b = this.a;
-        rl3 rl3Var = this.b;
-        switch (b) {
-            case 0:
-                rl3Var.W1 = i != 0;
-                kh7.f1().edit().putBoolean("askAboutContacts", rl3Var.W1).apply();
-                rl3Var.C2(false);
-                break;
-            default:
-                rl3Var.W1 = i != 0;
-                kh7.f1().edit().putBoolean("askAboutContacts", rl3Var.W1).commit();
-                rl3Var.C2(false);
-                break;
-        }
+public final class oi3 extends ee3 {
+    @Override // ee3
+    public final float A(View view) {
+        return 0.6f;
     }
 }

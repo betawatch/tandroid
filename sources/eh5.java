@@ -3,116 +3,147 @@
 import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class eh5 extends sd9 {
+public final class eh5 extends be9 {
     public final Context c;
-    public final /* synthetic */ fh5 d;
+    public int d;
+    public final ArrayList e = new ArrayList();
+    public final /* synthetic */ gh5 f;
 
-    public eh5(fh5 fh5Var, Context context) {
-        this.d = fh5Var;
+    public eh5(gh5 gh5Var, Context context) {
+        this.f = gh5Var;
         this.c = context;
     }
 
-    @Override // sd9
-    public final boolean D(ue9 ue9Var) {
-        int b = ue9Var.b();
-        fh5 fh5Var = this.d;
-        return b == fh5Var.r || b == fh5Var.n || b == fh5Var.s || b == 0;
+    @Override // ie9
+    public final void A(ef9 ef9Var) {
+        if (ef9Var.f == 2) {
+            ((jh5) ef9Var.a).a.getImageReceiver().c();
+        }
     }
 
-    @Override // yd9
+    @Override // be9
+    public final boolean D(ef9 ef9Var) {
+        int i = ef9Var.f;
+        if (i == 3 || i == 4) {
+            return true;
+        }
+        return i == 6 && this.f.R;
+    }
+
+    @Override // ie9
     public final int b() {
-        fh5 fh5Var = this.d;
-        if (fh5Var.e) {
-            return 0;
-        }
-        return fh5Var.x;
+        return this.e.size();
     }
 
-    @Override // yd9
+    @Override // ie9
     public final int d(int i) {
-        fh5 fh5Var = this.d;
-        if (i == fh5Var.n || i == fh5Var.s || i == fh5Var.r) {
-            return 0;
-        }
-        if (i == fh5Var.w || i == fh5Var.h) {
-            return 1;
-        }
-        return i == 0 ? 2 : 0;
+        return ((dh5) this.e.get(i)).a;
     }
 
-    @Override // yd9
-    public final void t(ue9 ue9Var, int i) {
-        int i2 = ue9Var.f;
-        View view = ue9Var.a;
-        fh5 fh5Var = this.d;
-        if (i2 == 0) {
-            bub bubVar = (bub) view;
-            if (i == fh5Var.n) {
-                bubVar.b(ag6.M0(2131751719, null), true);
-                return;
-            } else if (i == fh5Var.s) {
-                bubVar.b(ag6.M0(2131745130, null), false);
-                return;
-            } else {
-                if (i == fh5Var.r) {
-                    bubVar.b(ag6.M0(2131745694, null), true);
-                    return;
+    @Override // ie9
+    public final void f() {
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        arrayList.add(new dh5(0, true));
+        gh5 gh5Var = this.f;
+        if (gh5Var.Q == 5) {
+            arrayList.add(new dh5(6, true));
+            arrayList.add(new dh5(fg6.M0(2131750541, null)));
+        } else {
+            arrayList.add(new dh5(4, true));
+            arrayList.add(new dh5(fg6.M0(2131749202, null)));
+        }
+        if (gh5Var.U != null) {
+            arrayList.add(new dh5(1, true));
+            arrayList.add(new dh5(3, true));
+            arrayList.add(new dh5(0, true));
+        }
+        if (gh5Var.L.size() > 0) {
+            arrayList.add(new dh5(1, true));
+            this.d = arrayList.size();
+            for (int i = 0; i < gh5Var.L.size(); i++) {
+                arrayList.add(new dh5(2, true));
+            }
+            arrayList.add(new dh5(7, true));
+        }
+        super.f();
+    }
+
+    @Override // ie9
+    public final void t(ef9 ef9Var, int i) {
+        boolean z;
+        int i2 = ef9Var.f;
+        View view = ef9Var.a;
+        ArrayList arrayList = this.e;
+        gh5 gh5Var = this.f;
+        switch (i2) {
+            case 1:
+                vj5 vj5Var = (vj5) view;
+                if (gh5Var.U != null && i == 1) {
+                    vj5Var.setText(fg6.M0(2131753946, null));
+                    break;
+                } else {
+                    vj5Var.setText(fg6.G(gh5Var.L.size(), "Members", new Object[0]));
+                    break;
                 }
-                return;
-            }
-        }
-        if (i2 != 1) {
-            if (i2 == 2) {
-                csb csbVar = (csb) view;
-                TLRPC.TL_chatInviteExported tL_chatInviteExported = fh5Var.f;
-                csbVar.a.setText(tL_chatInviteExported != null ? tL_chatInviteExported.link : "error");
-                csbVar.setWillNotDraw(true);
-                return;
-            }
-            return;
-        }
-        tsb tsbVar = (tsb) view;
-        if (i == fh5Var.w) {
-            tsbVar.setText("");
-            return;
-        }
-        if (i == fh5Var.h) {
-            TLRPC.Chat M0 = fh5Var.getMessagesController().M0(Long.valueOf(fh5Var.d));
-            if (!ne2.T(M0) || M0.megagroup) {
-                tsbVar.setText(ag6.M0(2131748654, null));
-            } else {
-                tsbVar.setText(ag6.M0(2131752350, null));
-            }
+            case 2:
+                jh5 jh5Var = (jh5) view;
+                jh5Var.d(gh5Var.getMessagesController().X1((Long) gh5Var.L.get(i - this.d)), null, null);
+                jh5Var.setDrawDivider(i != arrayList.size() - 1);
+                break;
+            case 3:
+                ((iub) view).b(gh5Var.U, false);
+                break;
+            case 4:
+                ksb ksbVar = (ksb) view;
+                int i3 = gh5Var.X;
+                String M0 = i3 == 0 ? fg6.M0(2131747114, null) : fg6.c0(i3);
+                String M02 = fg6.M0(2131753835, null);
+                z = ((e) gh5Var).fragmentBeginToShow;
+                ksbVar.u(M02, M0, z, R.drawable.msg_autodelete, false);
+                break;
+            case 5:
+                ((atb) view).setText(((dh5) arrayList.get(i)).c);
+                break;
+            case 6:
+                ksb ksbVar2 = (ksb) view;
+                ksbVar2.n(R.drawable.msg_topics, fg6.M0(2131752240, null), true);
+                ksbVar2.getCheckBox().setAlpha(0.75f);
+                break;
         }
     }
 
-    @Override // yd9
-    public final ue9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
+    @Override // ie9
+    public final ef9 x(ViewGroup viewGroup, int i) {
+        View view;
         Context context = this.c;
         if (i == 0) {
-            FrameLayout bubVar = new bub(context);
-            jwb.h(lvb.d6, null, bubVar);
-            frameLayout = bubVar;
-        } else if (i != 1) {
-            csb csbVar = new csb(context);
-            TextView textView = new TextView(context);
-            csbVar.a = textView;
-            jwb.X(textView, lvb.G6, null);
-            textView.setTextSize(1, 16.0f);
-            textView.setGravity((ag6.a0 ? 5 : 3) | 16);
-            csbVar.addView(textView, j0f.d(-1, -2.0f, (ag6.a0 ? 5 : 3) | 48, 23.0f, 10.0f, 23.0f, 10.0f));
-            jwb.h(lvb.d6, null, csbVar);
-            frameLayout = csbVar;
+            view = new xja(context, (to9) null);
+        } else if (i == 1) {
+            vj5 vj5Var = new vj5(context);
+            vj5Var.setHeight(46);
+            view = vj5Var;
+        } else if (i == 2) {
+            view = new jh5(context, 0, 3, false);
+        } else if (i == 4) {
+            view = new ksb(context);
+        } else if (i == 5) {
+            view = new atb(context);
+        } else if (i == 6) {
+            view = new ksb(23, this.f.getResourceProvider(), context, false, true);
+        } else if (i != 7) {
+            view = new iub(context);
         } else {
-            frameLayout = new tsb(context);
+            View view2 = new View(context);
+            view2.setTag(-33024);
+            view = view2;
         }
-        return new dd9(frameLayout);
+        return new md9(view);
     }
 }

@@ -1,101 +1,40 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class qg7 {
-    public static int q = 10;
-    public int a;
-    public String b;
-    public int d;
-    public volatile int e;
-    public int f;
-    public int g;
-    public int m;
-    public boolean n;
-    public final int o;
-    public boolean p;
-    public ArrayList c = new ArrayList();
-    public ArrayList h = new ArrayList();
-    public ArrayList i = new ArrayList();
-    public final LongSparseIntArray j = new LongSparseIntArray();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList l = new ArrayList();
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class qg7 extends f81 {
+    public final /* synthetic */ qh7 e;
 
-    public qg7() {
-        int i = q;
-        q = i + 1;
-        this.o = i;
+    public qg7(qh7 qh7Var) {
+        this.e = qh7Var;
     }
 
-    public final boolean a(k5 k5Var, long j) {
-        TLRPC.Dialog dialog = (TLRPC.Dialog) kh7.s1(k5Var.a).T.f(j);
-        if (dialog == null) {
-            return false;
-        }
-        return b(k5Var, j, dialog, false);
+    @Override // f81
+    public final boolean b(Object obj) {
+        return true;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0070, code lost:
-    
-        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogCommunity ? r3.V0(r13) == 0 && !r13.unread_mark && r13.unread_mentions_count == 0 : !r3.s2(r13)) == false) goto L33;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean b(k5 k5Var, long j, TLRPC.Dialog dialog, boolean z) {
-        TLRPC.Chat M0;
-        int i = k5Var.a;
-        if (!kh7.s1(i).D2(j) && !this.i.contains(Long.valueOf(j))) {
-            if (!this.h.contains(Long.valueOf(j))) {
-                if (dialog.folder_id == 0 || (this.g & 128) == 0) {
-                    kh7 s1 = kh7.s1(i);
-                    ix2 r = ix2.r(i);
-                    if ((this.g & 32) == 0 || !s1.p2(dialog.id, 0L, null) || dialog.unread_mentions_count != 0) {
-                        if (!z && (this.g & 64) != 0) {
-                        }
-                        if (j > 0) {
-                            TLRPC.User X1 = s1.X1(Long.valueOf(j));
-                            if (X1 != null) {
-                                if (!X1.bot) {
-                                }
-                            }
-                        } else if (j < 0 && (M0 = s1.M0(Long.valueOf(-j))) != null) {
-                            if (ne2.Y(M0)) {
-                                int i2 = this.g;
-                                int i3 = kh7.v5;
-                                if ((i2 & i3) == i3) {
-                                }
-                            } else if (ne2.X(i, M0) || (!ne2.T(M0) || M0.megagroup ? (this.g & 4) == 0 : (this.g & 8) == 0)) {
-                            }
-                        }
-                    }
-                }
-            }
-            return true;
-        }
-        return false;
+    @Override // f81
+    public final void e(int i, Object obj, fkc fkcVar) {
+        this.e.getMessagesStorage().a.b(new mg7(i, (f) fkcVar, (byte) 1));
     }
 
-    public final boolean c() {
-        int i = this.g;
-        int i2 = kh7.u5;
-        return (i & 512) > 0;
+    @Override // f81
+    public final void f(int i, Object obj, long j, e81 e81Var) {
+        TLRPC.TL_messages_getAvailableEffects tL_messages_getAvailableEffects = new TLRPC.TL_messages_getAvailableEffects();
+        tL_messages_getAvailableEffects.hash = (int) j;
+        this.e.getConnectionsManager().sendRequest(tL_messages_getAvailableEffects, new ng7(e81Var, (byte) 1));
     }
 
-    public final boolean d() {
-        return this.a == 0;
+    @Override // f81
+    public final void g(int i, Object obj, Object obj2) {
+        gk7.a0(i).a.b(new kn3(i, obj2, (byte) 27));
     }
 
-    public final boolean e() {
-        if (!c()) {
-            return false;
-        }
-        int i = this.g;
-        int i2 = kh7.u5;
-        return (i & 1024) > 0;
+    @Override // f81
+    public final void h(int i, long j) {
+        this.e.a4.edit().putLong("effects_last_" + i, j).apply();
     }
 }

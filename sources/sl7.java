@@ -1,27 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class sl7 extends q2 implements Runnable {
-    public final Runnable n;
+public final class sl7 extends c4 {
+    public static final Parcelable.Creator<sl7> CREATOR = new eed((byte) 1);
+    public final PendingIntent a;
 
-    public sl7(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
+    public sl7(PendingIntent pendingIntent) {
+        this.a = pendingIntent;
     }
 
-    @Override // u2
-    public final String j() {
-        return "task=[" + this.n + "]";
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        try {
-            this.n.run();
-        } catch (Throwable th) {
-            m(th);
-            throw th;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.k(parcel, 1, this.a, i);
+        u6f.s(parcel, r);
     }
 }

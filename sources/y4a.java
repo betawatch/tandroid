@@ -1,66 +1,41 @@
 // default package
 
-import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class y4a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d5a b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class y4a extends TLObject {
+    public int a;
+    public TLRPC.TL_decryptedMessageLayer b;
+    public TLRPC.EncryptedFile c;
+    public boolean d;
+    public byte e;
 
-    public /* synthetic */ y4a(d5a d5aVar, byte b) {
-        this.a = b;
-        this.b = d5aVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        inputSerializedData.readInt64(z);
+        this.a = inputSerializedData.readInt32(z);
+        this.b = TLRPC.TL_decryptedMessageLayer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (inputSerializedData.readBool(z)) {
+            this.c = TLRPC.EncryptedFile.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.d = inputSerializedData.readBool(z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        d5a d5aVar = this.b;
-        switch (b) {
-            case 0:
-                y4a y4aVar = d5aVar.a0;
-                if (d5aVar.x != null) {
-                    d5aVar.b0 = r1.S() / d5aVar.x.U();
-                    c5a c5aVar = d5aVar.O;
-                    if (c5aVar != null) {
-                        c5aVar.Fc = (d5aVar.x.U() - d5aVar.x.S()) / 1000;
-                        d5aVar.O.X3();
-                        q5a seekBarWaveform = d5aVar.O.getSeekBarWaveform();
-                        if (seekBarWaveform != null) {
-                            float f = d5aVar.b0;
-                            seekBarWaveform.J = true;
-                            seekBarWaveform.K = f;
-                            ld2 ld2Var = seekBarWaveform.n;
-                            if (ld2Var != null) {
-                                ld2Var.invalidate();
-                            }
-                        }
-                    }
-                    if (d5aVar.x.c0()) {
-                        pl.r(y4aVar);
-                        pl.f3(y4aVar, 16L);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                d5aVar.c();
-                break;
-            case 2:
-                d5aVar.b();
-                break;
-            default:
-                if (d5aVar.d == null) {
-                    pl.e3(new y4a(d5aVar, (byte) 2));
-                    ld2 ld2Var2 = d5aVar.P;
-                    if (ld2Var2 != null) {
-                        ld2Var2.setVisibility(0);
-                        d5aVar.P.invalidate();
-                    }
-                }
-                MediaController.z().J0();
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(TLRPC.TL_message_secret_layer72.constructor);
+        outputSerializedData.writeInt64(0L);
+        outputSerializedData.writeInt32(this.a);
+        this.b.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.c != null);
+        TLRPC.EncryptedFile encryptedFile = this.c;
+        if (encryptedFile != null) {
+            encryptedFile.serializeToStream(outputSerializedData);
         }
+        outputSerializedData.writeBool(this.d);
     }
 }

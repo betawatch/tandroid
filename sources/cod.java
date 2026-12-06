@@ -1,122 +1,42 @@
 // default package
 
-import android.os.Looper;
-import android.util.Log;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class cod {
-    public static ClassLoader a;
-    public static Thread b;
-    public static final String[] c = {"Ad", "what's this?", "Ad · what's this?", "Sponsored"};
-    public static long d = 1;
+public abstract /* synthetic */ class cod {
+    public static final String[] a = {"audio/mpeg-L1", "audio/mpeg-L2", "audio/mpeg"};
+    public static final int[] b = {44100, 48000, 32000};
+    public static final int[] c = {32000, 64000, 96000, 128000, 160000, 192000, 224000, 256000, 288000, 320000, 352000, 384000, 416000, 448000};
+    public static final int[] d = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000, 176000, 192000, 224000, 256000};
+    public static final int[] e = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000, 384000};
+    public static final int[] f = {32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000};
+    public static final int[] g = {8000, ud1.AUDIO_CONTENT_SAMPLING_RATE, 24000, 32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000};
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x00aa, code lost:
-    
-        if (r2 == null) goto L54;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static synchronized ClassLoader a() {
-        ClassLoader classLoader;
-        SecurityException e;
-        Thread thread;
-        ThreadGroup threadGroup;
-        synchronized (cod.class) {
-            classLoader = a;
-            if (classLoader == null) {
-                Thread thread2 = b;
-                ClassLoader classLoader2 = null;
-                if (thread2 == null) {
-                    ThreadGroup threadGroup2 = Looper.getMainLooper().getThread().getThreadGroup();
-                    if (threadGroup2 == null) {
-                        thread2 = null;
-                    } else {
-                        synchronized (Void.class) {
-                            try {
-                                try {
-                                    int activeGroupCount = threadGroup2.activeGroupCount();
-                                    ThreadGroup[] threadGroupArr = new ThreadGroup[activeGroupCount];
-                                    threadGroup2.enumerate(threadGroupArr);
-                                    int i = 0;
-                                    int i2 = 0;
-                                    while (true) {
-                                        if (i2 >= activeGroupCount) {
-                                            threadGroup = null;
-                                            break;
-                                        }
-                                        threadGroup = threadGroupArr[i2];
-                                        if ("dynamiteLoader".equals(threadGroup.getName())) {
-                                            break;
-                                        }
-                                        i2++;
-                                    }
-                                    if (threadGroup == null) {
-                                        threadGroup = new ThreadGroup(threadGroup2, "dynamiteLoader");
-                                    }
-                                    int activeCount = threadGroup.activeCount();
-                                    Thread[] threadArr = new Thread[activeCount];
-                                    threadGroup.enumerate(threadArr);
-                                    while (true) {
-                                        if (i >= activeCount) {
-                                            thread = null;
-                                            break;
-                                        }
-                                        thread = threadArr[i];
-                                        if ("GmsDynamite".equals(thread.getName())) {
-                                            break;
-                                        }
-                                        i++;
-                                    }
-                                    if (thread == null) {
-                                        try {
-                                            mhd mhdVar = new mhd(threadGroup, "GmsDynamite");
-                                            try {
-                                                mhdVar.setContextClassLoader(null);
-                                                mhdVar.start();
-                                                thread = mhdVar;
-                                            } catch (SecurityException e2) {
-                                                e = e2;
-                                                thread = mhdVar;
-                                                String message = e.getMessage();
-                                                StringBuilder sb = new StringBuilder(String.valueOf(message).length() + 39);
-                                                sb.append("Failed to enumerate thread/threadgroup ");
-                                                sb.append(message);
-                                                Log.w("DynamiteLoaderV2CL", sb.toString());
-                                                thread2 = thread;
-                                                b = thread2;
-                                            }
-                                        } catch (SecurityException e3) {
-                                            e = e3;
-                                        }
-                                    }
-                                } catch (SecurityException e4) {
-                                    e = e4;
-                                    thread = null;
-                                }
-                            } finally {
-                            }
-                        }
-                        thread2 = thread;
-                    }
-                    b = thread2;
-                }
-                synchronized (thread2) {
-                    try {
-                        classLoader2 = b.getContextClassLoader();
-                    } catch (SecurityException e5) {
-                        String message2 = e5.getMessage();
-                        StringBuilder sb2 = new StringBuilder(String.valueOf(message2).length() + 41);
-                        sb2.append("Failed to get thread context classloader ");
-                        sb2.append(message2);
-                        Log.w("DynamiteLoaderV2CL", sb2.toString());
-                    }
-                }
-                classLoader = classLoader2;
-                a = classLoader;
-            }
+    public static int a(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
+            return -1;
         }
-        return classLoader;
+        int i6 = b[i5];
+        if (i2 == 2) {
+            i6 /= 2;
+        } else if (i2 == 0) {
+            i6 /= 4;
+        }
+        int i7 = (i >>> 9) & 1;
+        if (i3 == 3) {
+            return ez6.y(i2 == 3 ? c[i4 - 1] : d[i4 - 1], 12, i6, i7) << 2;
+        }
+        int i8 = i2 == 3 ? i3 == 2 ? e[i4 - 1] : f[i4 - 1] : g[i4 - 1];
+        int i9 = yt7.Z1;
+        if (i2 == 3) {
+            return ez6.y(i8, yt7.Z1, i6, i7);
+        }
+        if (i3 == 1) {
+            i9 = 72;
+        }
+        return ez6.y(i9, i8, i6, i7);
     }
 }

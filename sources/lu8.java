@@ -1,154 +1,175 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
+import android.graphics.Canvas;
+import android.graphics.Shader;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.view.MotionEvent;
 import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class lu8 extends sd9 {
-    public final Context c;
-    public final /* synthetic */ mu8 d;
+public final class lu8 extends FrameLayout {
+    public af0 a;
+    public final qd2 b;
+    public Drawable c;
+    public final Drawable d;
+    public final k97 e;
+    public final /* synthetic */ PrivacyControlActivity f;
 
-    public lu8(mu8 mu8Var, Context context) {
-        this.d = mu8Var;
-        this.c = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lu8(PrivacyControlActivity privacyControlActivity, Context context) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        this.f = privacyControlActivity;
+        setWillNotDraw(false);
+        setClipToPadding(false);
+        this.d = svb.X0(context, R.drawable.greydivider_bottom, svb.b7);
+        setPadding(0, ul.M(11.0f), 0, ul.M(11.0f));
+        int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+        i = ((e) privacyControlActivity).currentAccount;
+        qh7 s1 = qh7.s1(i);
+        i2 = ((e) privacyControlActivity).currentAccount;
+        TLRPC.User X1 = s1.X1(Long.valueOf(uic.h(i2).e()));
+        TLRPC.TL_message tL_message = new TLRPC.TL_message();
+        tL_message.message = fg6.M0(2131746509, null);
+        tL_message.date = currentTimeMillis - 3540;
+        tL_message.dialog_id = 1L;
+        tL_message.flags = yt7.j4;
+        tL_message.from_id = new TLRPC.TL_peerUser();
+        tL_message.id = 1;
+        TLRPC.TL_messageFwdHeader tL_messageFwdHeader = new TLRPC.TL_messageFwdHeader();
+        tL_message.fwd_from = tL_messageFwdHeader;
+        tL_messageFwdHeader.from_name = nx2.m(0, X1.first_name, X1.last_name);
+        tL_message.media = new TLRPC.TL_messageMediaEmpty();
+        tL_message.out = false;
+        TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+        tL_message.peer_id = tL_peerUser;
+        i3 = ((e) privacyControlActivity).currentAccount;
+        tL_peerUser.user_id = uic.h(i3).e();
+        i4 = ((e) privacyControlActivity).currentAccount;
+        k97 k97Var = new k97(i4, tL_message, true, false);
+        this.e = k97Var;
+        k97Var.T = 1L;
+        k97Var.S1 = false;
+        i5 = ((e) privacyControlActivity).currentAccount;
+        qd2 qd2Var = new qd2(context, i5);
+        this.b = qd2Var;
+        qd2Var.setDelegate(new rif((byte) 23));
+        qd2Var.h6 = false;
+        qd2Var.setFullyDraw(true);
+        qd2Var.w3(k97Var, null, false, false, false, false);
+        addView(qd2Var, n0f.o(-1, -2));
     }
 
-    @Override // sd9
-    public final boolean D(ue9 ue9Var) {
-        int i = ue9Var.f;
-        return i == 0 || i == 2 || i == 4;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        this.f.P0();
     }
 
-    @Override // yd9
-    public final int b() {
-        return this.d.e;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 
-    @Override // yd9
-    public final int d(int i) {
-        mu8 mu8Var = this.d;
-        if (i == mu8Var.x) {
-            return 4;
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.b.invalidate();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f.P0();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.f.P0();
+        af0 af0Var = this.a;
+        if (af0Var != null) {
+            af0Var.dispose();
+            this.a = null;
         }
-        if (i == mu8Var.n) {
-            return 3;
-        }
-        if (i == mu8Var.f) {
-            return 2;
-        }
-        return (i == mu8Var.h || i == mu8Var.w) ? 1 : 0;
     }
 
-    @Override // yd9
-    public final void t(ue9 ue9Var, int i) {
-        String M0;
-        mu8 mu8Var = this.d;
-        boolean z = mu8Var.E;
-        int i2 = ue9Var.f;
-        View view = ue9Var.a;
-        if (i2 == 0) {
-            wn6 wn6Var = (wn6) view;
-            if (!z) {
-                throw null;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Drawable s0 = svb.s0();
+        if (s0 != null && this.c != s0) {
+            af0 af0Var = this.a;
+            if (af0Var != null) {
+                af0Var.dispose();
+                this.a = null;
             }
-            long keyAt = mu8Var.getMessagesController().z0.keyAt(i - mu8Var.r);
-            wn6Var.setTag(Long.valueOf(keyAt));
-            if (keyAt <= 0) {
-                TLRPC.Chat M02 = mu8Var.getMessagesController().M0(Long.valueOf(-keyAt));
-                if (M02 != null) {
-                    int i3 = M02.participants_count;
-                    wn6Var.c(M02, null, i3 != 0 ? ag6.G(i3, "Members", new Object[0]) : M02.has_geo ? ag6.M0(2131748385, null) : !ne2.t0(M02) ? ag6.M0(2131748384, null) : ag6.M0(2131748381, null), i != mu8Var.s - 1);
-                    return;
-                }
-                return;
+            this.c = s0;
+        }
+        Drawable drawable = this.c;
+        if ((drawable instanceof ColorDrawable) || (drawable instanceof GradientDrawable) || (drawable instanceof em7)) {
+            drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            Drawable drawable2 = this.c;
+            if (drawable2 instanceof bf0) {
+                this.a = ((bf0) drawable2).b(canvas, this);
+            } else {
+                drawable2.draw(canvas);
             }
-            TLRPC.User X1 = mu8Var.getMessagesController().X1(Long.valueOf(keyAt));
-            if (X1 != null) {
-                if (X1.bot) {
-                    M0 = ag6.M0(2131753141, null).substring(0, 1).toUpperCase() + ag6.M0(2131753141, null).substring(1);
-                } else {
-                    String str = X1.phone;
-                    M0 = (str == null || str.length() == 0) ? ag6.M0(2131747506, null) : wub.l(new StringBuilder("+"), X1.phone, nd8.g());
-                }
-                wn6Var.c(X1, null, M0, i != mu8Var.s - 1);
-                return;
+        } else if (drawable instanceof BitmapDrawable) {
+            if (((BitmapDrawable) drawable).getTileModeX() == Shader.TileMode.REPEAT) {
+                canvas.save();
+                float f = 2.0f / ul.p;
+                canvas.scale(f, f);
+                this.c.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
+            } else {
+                int measuredHeight = getMeasuredHeight();
+                float max = Math.max(getMeasuredWidth() / this.c.getIntrinsicWidth(), measuredHeight / this.c.getIntrinsicHeight());
+                int ceil = (int) Math.ceil(this.c.getIntrinsicWidth() * max);
+                int ceil2 = (int) Math.ceil(this.c.getIntrinsicHeight() * max);
+                int measuredWidth = (getMeasuredWidth() - ceil) / 2;
+                int i = (measuredHeight - ceil2) / 2;
+                canvas.save();
+                canvas.clipRect(0, 0, ceil, getMeasuredHeight());
+                this.c.setBounds(measuredWidth, i, ceil + measuredWidth, ceil2 + i);
             }
+            this.c.draw(canvas);
+            canvas.restore();
+        } else {
+            super.onDraw(canvas);
+        }
+        if ((getParent() instanceof ce9) && ((ce9) getParent()).g1()) {
             return;
         }
-        if (i2 == 1) {
-            tsb tsbVar = (tsb) view;
-            if (i != mu8Var.h) {
-                if (i == mu8Var.w) {
-                    tsbVar.setFixedSize(12);
-                    tsbVar.setText("");
-                    return;
-                }
-                return;
-            }
-            if (z) {
-                tsbVar.setFixedSize(0);
-                tsbVar.setText(ag6.M0(2131753662, null));
-                return;
-            } else {
-                tsbVar.setFixedSize(8);
-                tsbVar.setText(null);
-                return;
-            }
-        }
-        if (i2 == 2) {
-            tn6 tn6Var = (tn6) view;
-            tn6Var.a(lvb.v6, lvb.u6);
-            if (z) {
-                tn6Var.b(R.drawable.msg_contact_add, 5, ag6.M0(2131753677, null), false);
-                return;
-            } else {
-                ag6.M0(2131746544, null);
-                throw null;
-            }
-        }
-        if (i2 == 3) {
-            pj5 pj5Var = (pj5) view;
-            if (i == mu8Var.n) {
-                if (z) {
-                    pj5Var.setText(ag6.G(mu8Var.getMessagesController().A0, "BlockedUsersCount", new Object[0]));
-                } else {
-                    pj5Var.setText(ag6.M0(2131746516, null));
-                }
-            }
-        }
+        int measuredWidth2 = getMeasuredWidth();
+        int measuredHeight2 = getMeasuredHeight();
+        Drawable drawable3 = this.d;
+        drawable3.setBounds(0, 0, measuredWidth2, measuredHeight2);
+        drawable3.draw(canvas);
     }
 
-    @Override // yd9
-    public final ue9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        FrameLayout tsbVar;
-        if (i != 0) {
-            Context context = this.c;
-            if (i == 1) {
-                tsbVar = new tsb(context);
-            } else if (i == 2) {
-                tsbVar = new tn6(context);
-            } else if (i != 4) {
-                pj5 pj5Var = new pj5(this.c, lvb.L6, 21, 11, false, null);
-                pj5Var.setHeight(43);
-                frameLayout = pj5Var;
-            } else {
-                dsb dsbVar = new dsb(viewGroup.getContext());
-                dsbVar.k(ag6.M0(2131747589, null), false);
-                dsbVar.g(-1, lvb.p7);
-                frameLayout = dsbVar;
-            }
-            frameLayout = tsbVar;
-        } else {
-            wn6 wn6Var = new wn6(this.c, 7, 6, true, null);
-            wn6Var.setDelegate(new r58(this, (byte) 16));
-            frameLayout = wn6Var;
-        }
-        return new dd9(frameLayout);
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchSetPressed(boolean z) {
     }
 }

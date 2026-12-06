@@ -1,31 +1,34 @@
 // default package
 
-import android.os.SystemClock;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class uq5 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ kr5 b;
+    public static final uq5 b;
+    public final float a;
 
-    public uq5(kr5 kr5Var, int i) {
-        this.b = kr5Var;
-        this.a = i;
+    static {
+        ao4 ao4Var = new ao4();
+        ao4Var.a = 0.5f;
+        b = new uq5(ao4Var);
     }
 
-    public final void a(qg4 qg4Var, final String str, final long j, final long j2, final boolean z) {
-        this.b.u.put(str, new long[]{j, j2});
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j3 = qg4Var.S;
-        if (j3 == 0 || j3 < elapsedRealtime - 100 || j == j2) {
-            qg4Var.S = elapsedRealtime;
-            final int i = this.a;
-            pl.e3(new Runnable() { // from class: sq5
-                @Override // java.lang.Runnable
-                public final void run() {
-                    rt7.f(i).k(rt7.Y1, str, Long.valueOf(j), Long.valueOf(j2), Boolean.valueOf(z));
-                }
-            });
+    public uq5(ao4 ao4Var) {
+        this.a = ao4Var.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (obj instanceof uq5) {
+            return uq5.class.equals(uq5.class) && Float.compare(this.a, ((uq5) obj).a) == 0 && o3f.a(null, null);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{uq5.class, Float.valueOf(this.a), null});
     }
 }

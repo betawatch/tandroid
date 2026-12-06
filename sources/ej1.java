@@ -1,88 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.view.accessibility.AccessibilityNodeInfo;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ej1 extends x89 {
-    public final /* synthetic */ byte r;
-    public final /* synthetic */ Object s;
+public final /* synthetic */ class ej1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nj1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ej1(byte b, Context context, Object obj) {
-        super(context);
-        this.r = b;
-        this.s = obj;
+    public /* synthetic */ ej1(nj1 nj1Var, byte b) {
+        this.a = b;
+        this.b = nj1Var;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        byte b = this.r;
-        Object obj = this.s;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        nj1 nj1Var = this.b;
         switch (b) {
             case 0:
-                super.invalidate();
-                ((hj1) obj).h.invalidate();
+                nj1Var.m0(true);
                 break;
             case 1:
-            default:
-                super.invalidate();
+                nj1Var.l0 = true;
+                nj1Var.n0();
                 break;
             case 2:
-                super.invalidate();
-                ((sd5) obj).invalidate();
+                nj1Var.E = null;
+                nj1Var.F = null;
+                nj1Var.n0 = null;
+                nj1Var.o0 = null;
+                nj1Var.q0 = null;
+                nj1Var.p0 = null;
+                nj1Var.r0 = 0.0d;
+                nj1Var.j0(false, true);
+                nj1Var.f.n(null, null, nj1Var.w, null);
+                nj1Var.n.setAnimation(nj1Var.L);
+                nj1Var.L.I(0);
                 break;
-            case 3:
-                super.invalidate();
-                ((ah5) obj).e.invalidate();
-                break;
-            case 4:
-                super.invalidate();
-                ((pk6) obj).h.invalidate();
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.r) {
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                if (!((eg2) this.s).C1) {
-                    accessibilityNodeInfo.setText(ag6.M0(2131754745, null));
-                    break;
-                } else {
-                    accessibilityNodeInfo.setText(ag6.M0(2131754746, null));
-                    break;
+            default:
+                nj1Var.l0 = true;
+                if (nj1Var.y.length() > 0) {
+                    nj1Var.e0(nj1Var.y.getText().toString());
                 }
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        byte b = this.r;
-        Object obj = this.s;
-        switch (b) {
-            case 0:
-                super.invalidate(i, i2, i3, i4);
-                ((hj1) obj).h.invalidate();
-                break;
-            case 1:
-            case 2:
-            default:
-                super.invalidate(i, i2, i3, i4);
-                break;
-            case 3:
-                super.invalidate(i, i2, i3, i4);
-                ((ah5) obj).e.invalidate();
-                break;
-            case 4:
-                super.invalidate(i, i2, i3, i4);
-                ((pk6) obj).h.invalidate();
+                nj1Var.n0();
                 break;
         }
     }

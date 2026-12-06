@@ -1,14 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class mn5 {
-    public int a;
-    public int b;
-    public byte c;
-    public boolean d;
+import java.nio.charset.Charset;
 
-    public final String toString() {
-        return String.format("%s[version=%s, totalTagSize=%d]", mn5.class.getSimpleName(), Integer.valueOf(this.a), Integer.valueOf(this.b));
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public enum mn5 {
+    c(Charset.forName("ISO-8859-1"), 1),
+    d(Charset.forName("UTF-16"), 2),
+    e(Charset.forName("UTF-16BE"), 2),
+    f(Charset.forName("UTF-8"), 1);
+
+    public final Charset a;
+    public final byte b;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    mn5(Charset charset, int i) {
+        this.a = charset;
+        this.b = i;
     }
 }

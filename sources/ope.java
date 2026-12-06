@@ -1,32 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.os.IBinder;
+import android.os.IInterface;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public enum ope implements z0f {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4),
-    h(5),
-    n(6),
-    r(7),
-    s(8),
-    w(9),
-    x(10),
-    y(11),
-    E(12),
-    F(13);
+public final class ope implements IInterface {
+    public final IBinder a;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    ope(int i) {
-        this.a = i;
+    public ope(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + ope.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

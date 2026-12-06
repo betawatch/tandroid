@@ -1,66 +1,38 @@
 // default package
 
-import android.os.Bundle;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class l07 {
-    public static final l07 c = new l07(new Bundle(), null);
-    public final Bundle a;
-    public List b;
+public final class l07 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pm4 b;
+    public final /* synthetic */ sz6 c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ n07 e;
 
-    public l07(Bundle bundle, ArrayList arrayList) {
-        this.a = bundle;
-        this.b = arrayList;
+    public /* synthetic */ l07(n07 n07Var, pm4 pm4Var, sz6 sz6Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.e = n07Var;
+        this.b = pm4Var;
+        this.c = sz6Var;
+        this.d = arrayList;
     }
 
-    public static l07 b(Bundle bundle) {
-        if (bundle != null) {
-            return new l07(bundle, null);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.d;
+        sz6 sz6Var = this.c;
+        n07 n07Var = this.e;
+        pm4 pm4Var = this.b;
+        switch (b) {
+            case 0:
+                pm4Var.X(n07Var, sz6Var, arrayList);
+                break;
+            default:
+                pm4Var.X(n07Var, sz6Var, arrayList);
+                break;
         }
-        return null;
-    }
-
-    public final void a() {
-        if (this.b == null) {
-            ArrayList<String> stringArrayList = this.a.getStringArrayList("controlCategories");
-            this.b = stringArrayList;
-            if (stringArrayList == null || stringArrayList.isEmpty()) {
-                this.b = Collections.EMPTY_LIST;
-            }
-        }
-    }
-
-    public final ArrayList c() {
-        a();
-        return new ArrayList(this.b);
-    }
-
-    public final boolean d() {
-        a();
-        return this.b.isEmpty();
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof l07)) {
-            return false;
-        }
-        l07 l07Var = (l07) obj;
-        a();
-        l07Var.a();
-        return this.b.equals(l07Var.b);
-    }
-
-    public final int hashCode() {
-        a();
-        return this.b.hashCode();
-    }
-
-    public final String toString() {
-        return "MediaRouteSelector{ controlCategories=" + Arrays.toString(c().toArray()) + " }";
     }
 }

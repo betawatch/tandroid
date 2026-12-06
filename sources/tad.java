@@ -1,119 +1,60 @@
 // default package
 
-import android.os.Build;
-import android.view.View;
 import android.view.WindowInsets;
-import j$.util.Objects;
-import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class tad {
-    public static final tad b;
-    public final qad a;
+public class tad extends sad {
+    public uu5 o;
+    public uu5 p;
+    public uu5 q;
 
-    static {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 34) {
-            b = pad.s;
-        } else if (i >= 30) {
-            b = oad.r;
-        } else {
-            b = qad.b;
+    public tad(zad zadVar, WindowInsets windowInsets) {
+        super(zadVar, windowInsets);
+        this.o = null;
+        this.p = null;
+        this.q = null;
+    }
+
+    @Override // wad
+    public uu5 h() {
+        uu5 uu5Var = this.p;
+        if (uu5Var != null) {
+            return uu5Var;
         }
+        uu5 c = uu5.c(this.c.getMandatorySystemGestureInsets());
+        this.p = c;
+        return c;
     }
 
-    public tad(WindowInsets windowInsets) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 34) {
-            this.a = new pad(this, windowInsets);
-            return;
+    @Override // wad
+    public uu5 j() {
+        uu5 uu5Var = this.o;
+        if (uu5Var != null) {
+            return uu5Var;
         }
-        if (i >= 30) {
-            this.a = new oad(this, windowInsets);
-            return;
+        uu5 c = uu5.c(this.c.getSystemGestureInsets());
+        this.o = c;
+        return c;
+    }
+
+    @Override // wad
+    public uu5 l() {
+        uu5 uu5Var = this.q;
+        if (uu5Var != null) {
+            return uu5Var;
         }
-        if (i >= 29) {
-            this.a = new nad(this, windowInsets);
-        } else if (i >= 28) {
-            this.a = new mad(this, windowInsets);
-        } else {
-            this.a = new lad(this, windowInsets);
-        }
+        uu5 c = uu5.c(this.c.getTappableElementInsets());
+        this.q = c;
+        return c;
     }
 
-    public static nu5 e(nu5 nu5Var, int i, int i2, int i3, int i4) {
-        int max = Math.max(0, nu5Var.a - i);
-        int max2 = Math.max(0, nu5Var.b - i2);
-        int max3 = Math.max(0, nu5Var.c - i3);
-        int max4 = Math.max(0, nu5Var.d - i4);
-        return (max == i && max2 == i2 && max3 == i3 && max4 == i4) ? nu5Var : nu5.b(max, max2, max3, max4);
+    @Override // qad, wad
+    public zad m(int i, int i2, int i3, int i4) {
+        return zad.h(null, this.c.inset(i, i2, i3, i4));
     }
 
-    public static tad h(View view, WindowInsets windowInsets) {
-        windowInsets.getClass();
-        tad tadVar = new tad(windowInsets);
-        if (view != null && view.isAttachedToWindow()) {
-            WeakHashMap weakHashMap = zoc.a;
-            tad a = soc.a(view);
-            qad qadVar = tadVar.a;
-            qadVar.r(a);
-            qadVar.d(view.getRootView());
-            qadVar.t(view.getWindowSystemUiVisibility());
-        }
-        return tadVar;
-    }
-
-    public final int a() {
-        return this.a.k().d;
-    }
-
-    public final int b() {
-        return this.a.k().a;
-    }
-
-    public final int c() {
-        return this.a.k().c;
-    }
-
-    public final int d() {
-        return this.a.k().b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof tad) {
-            return Objects.equals(this.a, ((tad) obj).a);
-        }
-        return false;
-    }
-
-    public final tad f(int i, int i2, int i3, int i4) {
-        int i5 = Build.VERSION.SDK_INT;
-        jad iadVar = i5 >= 34 ? new iad(this) : i5 >= 30 ? new had(this) : i5 >= 29 ? new gad(this) : new fad(this);
-        iadVar.g(nu5.b(i, i2, i3, i4));
-        return iadVar.b();
-    }
-
-    public final WindowInsets g() {
-        qad qadVar = this.a;
-        if (qadVar instanceof kad) {
-            return ((kad) qadVar).c;
-        }
-        return null;
-    }
-
-    public final int hashCode() {
-        qad qadVar = this.a;
-        if (qadVar == null) {
-            return 0;
-        }
-        return qadVar.hashCode();
-    }
-
-    public tad() {
-        this.a = new qad(this);
+    @Override // rad, wad
+    public void s(uu5 uu5Var) {
     }
 }

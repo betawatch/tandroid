@@ -1,82 +1,44 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.TouchDelegate;
 import android.view.View;
-import android.view.ViewConfiguration;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class p3a extends TouchDelegate {
-    public final View a;
-    public final Rect b;
-    public final Rect c;
-    public final Rect d;
-    public final int e;
-    public boolean f;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class p3a extends ub9 {
+    public final /* synthetic */ q3a g0;
 
-    public p3a(Rect rect, Rect rect2, View view) {
-        super(rect, view);
-        int scaledTouchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-        this.e = scaledTouchSlop;
-        Rect rect3 = new Rect();
-        this.b = rect3;
-        Rect rect4 = new Rect();
-        this.d = rect4;
-        Rect rect5 = new Rect();
-        this.c = rect5;
-        rect3.set(rect);
-        rect4.set(rect);
-        int i = -scaledTouchSlop;
-        rect4.inset(i, i);
-        rect5.set(rect2);
-        this.a = view;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p3a(q3a q3aVar, int i, View view, TLRPC.TL_reactionCount tL_reactionCount, nvb nvbVar) {
+        super(null, i, view, tL_reactionCount, true, nvbVar);
+        this.g0 = q3aVar;
     }
 
-    @Override // android.view.TouchDelegate
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        boolean z2;
-        int x = (int) motionEvent.getX();
-        int y = (int) motionEvent.getY();
-        int action = motionEvent.getAction();
-        boolean z3 = true;
-        if (action != 0) {
-            if (action == 1 || action == 2) {
-                z2 = this.f;
-                if (z2 && !this.d.contains(x, y)) {
-                    z3 = z2;
-                    z = false;
-                }
-            } else {
-                if (action == 3) {
-                    z2 = this.f;
-                    this.f = false;
-                }
-                z = true;
-                z3 = false;
-            }
-            z3 = z2;
-            z = true;
-        } else {
-            if (this.b.contains(x, y)) {
-                this.f = true;
-                z = true;
-            }
-            z = true;
-            z3 = false;
-        }
-        if (!z3) {
-            return false;
-        }
-        Rect rect = this.c;
-        View view = this.a;
-        if (!z || rect.contains(x, y)) {
-            motionEvent.setLocation(x - rect.left, y - rect.top);
-        } else {
-            motionEvent.setLocation(view.getWidth() / 2, view.getHeight() / 2);
-        }
-        return view.dispatchTouchEvent(motionEvent);
+    @Override // ub9
+    public final boolean e() {
+        return this.v > 0 || this.t || this.E.l != 1.0f;
+    }
+
+    @Override // ub9
+    public final boolean h() {
+        return !e();
+    }
+
+    @Override // ub9
+    public final int i() {
+        return 18;
+    }
+
+    @Override // ub9
+    public final void r(float f) {
+        int i = this.h;
+        q3a q3aVar = this.g0;
+        boolean z = q3aVar.e;
+        r3a r3aVar = q3aVar.s;
+        this.M = qo2.f(f, i, svb.w0(z ? svb.uk : svb.mb, r3aVar.c));
+        int f2 = qo2.f(f, this.f, q3aVar.e ? svb.w0(svb.rk, r3aVar.c) : 0);
+        this.N = f2;
+        this.M = svb.v(f2, this.M);
+        this.O = qo2.f(f, this.g, q3aVar.e ? 1526726655 : svb.w0(svb.nb, r3aVar.c));
     }
 }

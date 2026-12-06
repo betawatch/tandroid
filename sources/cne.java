@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class cne implements gx7 {
-    public static final cne a = new cne();
-
-    static {
-        wub.z(wub.o(fkd.class, new cjd(1)));
+public abstract class cne {
+    public static final zy2 a(oz2 oz2Var) {
+        if (oz2Var.get(zj5.c) == null) {
+            oz2Var = oz2Var.plus(new tz5());
+        }
+        return new zy2(oz2Var);
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static final Object b(ov4 ov4Var, bz2 bz2Var) {
+        l1a l1aVar = new l1a(bz2Var, bz2Var.getContext());
+        return uaf.a(l1aVar, l1aVar, ov4Var);
     }
 }

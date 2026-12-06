@@ -1,116 +1,90 @@
 // default package
 
-import android.util.SparseArray;
+import android.os.Bundle;
+import android.os.SharedMemory;
+import android.system.OsConstants;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class n41 implements ga4 {
-    public static final u21 s = new u21();
-    public final ea4 a;
-    public final int b;
-    public final mr4 c;
-    public final SparseArray d = new SparseArray();
-    public boolean e;
-    public aj2 f;
-    public long h;
-    public s5a n;
-    public mr4[] r;
+public final class n41 {
+    public final SharedMemory a;
 
-    public n41(ea4 ea4Var, int i, mr4 mr4Var) {
-        this.a = ea4Var;
-        this.b = i;
-        this.c = mr4Var;
+    public n41(SharedMemory sharedMemory) {
+        this.a = sharedMemory;
     }
 
-    @Override // ga4
-    public final void B() {
-        SparseArray sparseArray = this.d;
-        mr4[] mr4VarArr = new mr4[sparseArray.size()];
-        for (int i = 0; i < sparseArray.size(); i++) {
-            mr4 mr4Var = ((l41) sparseArray.valueAt(i)).d;
-            mr4Var.getClass();
-            mr4VarArr[i] = mr4Var;
+    public static n41 a(byte[] bArr) {
+        SharedMemory sharedMemory;
+        try {
+            sharedMemory = SharedMemory.create("BundleableByteArray", bArr.length);
+        } catch (Exception e) {
+            e = e;
+            sharedMemory = null;
         }
-        this.r = mr4VarArr;
-    }
-
-    public final hj2 a() {
-        s5a s5aVar = this.n;
-        if (s5aVar instanceof hj2) {
-            return (hj2) s5aVar;
-        }
-        if (s5aVar instanceof dq6) {
-            return ((dq6) s5aVar).a;
-        }
-        return null;
-    }
-
-    public final void b(aj2 aj2Var, long j, long j2) {
-        this.f = aj2Var;
-        this.h = j2;
-        boolean z = this.e;
-        ea4 ea4Var = this.a;
-        if (!z) {
-            ea4Var.f(this);
-            if (j != -9223372036854775807L) {
-                ea4Var.d(0L, j);
+        try {
+            ByteBuffer mapReadWrite = sharedMemory.mapReadWrite();
+            mapReadWrite.put(bArr);
+            SharedMemory.unmap(mapReadWrite);
+            sharedMemory.setProtect(OsConstants.PROT_READ);
+            return new n41(sharedMemory);
+        } catch (Exception e2) {
+            e = e2;
+            vnd.g("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
+            if (sharedMemory != null) {
+                sharedMemory.close();
             }
-            this.e = true;
-            return;
+            return null;
         }
-        if (j == -9223372036854775807L) {
-            j = 0;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:21:0x003c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static byte[] b(Bundle bundle) {
+        ByteBuffer byteBuffer;
+        Throwable th;
+        SharedMemory sharedMemory = (SharedMemory) bundle.getParcelable(p41.f);
+        if (sharedMemory == null) {
+            return null;
         }
-        ea4Var.d(0L, j);
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.d;
-            if (i >= sparseArray.size()) {
-                return;
-            }
-            l41 l41Var = (l41) sparseArray.valueAt(i);
-            if (aj2Var == null) {
-                l41Var.e = l41Var.c;
-            } else {
-                l41Var.f = j2;
-                j9c R = aj2Var.R(l41Var.a);
-                l41Var.e = R;
-                mr4 mr4Var = l41Var.d;
-                if (mr4Var != null) {
-                    R.g(mr4Var);
+        try {
+            byteBuffer = sharedMemory.mapReadOnly();
+            try {
+                try {
+                    byte[] bArr = new byte[sharedMemory.getSize()];
+                    byteBuffer.get(bArr);
+                    SharedMemory.unmap(byteBuffer);
+                    sharedMemory.close();
+                    return bArr;
+                } catch (Exception e) {
+                    e = e;
+                    vnd.g("BundleableByteArray", "Failed to read byte array from shared memory", e);
+                    if (byteBuffer != null) {
+                        SharedMemory.unmap(byteBuffer);
+                    }
+                    sharedMemory.close();
+                    return null;
                 }
-            }
-            i++;
-        }
-    }
-
-    @Override // ga4
-    public final j9c e0(int i, int i2) {
-        SparseArray sparseArray = this.d;
-        l41 l41Var = (l41) sparseArray.get(i);
-        if (l41Var == null) {
-            q4f.p(this.r == null);
-            l41Var = new l41(i, i2, i2 == this.b ? this.c : null);
-            aj2 aj2Var = this.f;
-            long j = this.h;
-            if (aj2Var == null) {
-                l41Var.e = l41Var.c;
-            } else {
-                l41Var.f = j;
-                j9c R = aj2Var.R(i2);
-                l41Var.e = R;
-                mr4 mr4Var = l41Var.d;
-                if (mr4Var != null) {
-                    R.g(mr4Var);
+            } catch (Throwable th2) {
+                th = th2;
+                if (byteBuffer != null) {
+                    SharedMemory.unmap(byteBuffer);
                 }
+                sharedMemory.close();
+                throw th;
             }
-            sparseArray.put(i, l41Var);
+        } catch (Exception e2) {
+            e = e2;
+            byteBuffer = null;
+        } catch (Throwable th3) {
+            byteBuffer = null;
+            th = th3;
+            if (byteBuffer != null) {
+            }
+            sharedMemory.close();
+            throw th;
         }
-        return l41Var;
-    }
-
-    @Override // ga4
-    public final void m0(s5a s5aVar) {
-        this.n = s5aVar;
     }
 }

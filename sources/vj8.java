@@ -1,248 +1,230 @@
 // default package
 
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.provider.Settings;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.tasks.Tasks;
-import com.google.firebase.messaging.FirebaseMessaging;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Point;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.messenger.b;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.Stories.ProfileStoriesView;
-import org.telegram.ui.b0;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vj8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class vj8 extends FrameLayout implements ut7 {
+    public final FrameLayout a;
+    public final b6 b;
+    public final tta[] c;
+    public final ao d;
+    public AnimatorSet e;
+    public AnimatorSet f;
+    public boolean h;
+    public ValueAnimator n;
+    public float r;
+    public int s;
 
-    public /* synthetic */ vj8(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public vj8(Activity activity) {
+        super(activity);
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.a = frameLayout;
+        frameLayout.setPadding(ul.M(56.0f), 0, 0, 0);
+        addView(frameLayout, n0f.e(-1, -1, yt7.D1));
+        b6 b6Var = new b6(activity, (byte) 25);
+        this.b = b6Var;
+        b6Var.setPivotX(ul.M(16.0f));
+        b6Var.setPadding(ul.M(16.0f), 0, 0, 0);
+        b6Var.setClipToPadding(false);
+        frameLayout.addView(b6Var, n0f.e(-1, -1, yt7.D1));
+        this.c = new tta[2];
+        for (int i = 0; i < 2; i++) {
+            this.c[i] = new tta(activity);
+            this.c[i].setGravity(19);
+            this.c[i].setTextColor(-1);
+            this.c[i].setTextSize(20);
+            this.c[i].setTypeface(ul.o());
+            this.c[i].setDrawablePadding(ul.M(4.0f));
+            this.c[i].setScrollNonFitText(true);
+            this.b.addView(this.c[i], n0f.e(-1, -2, 19));
+        }
+        ao aoVar = new ao(activity, true, false, false);
+        this.d = aoVar;
+        aoVar.b(0.4f, 320L, n63.h);
+        aoVar.setTextSize(ul.M(14.0f));
+        aoVar.setGravity(19);
+        aoVar.setTextColor(-1);
+        aoVar.setEllipsizeByGradient(true);
+        aoVar.setImportantForAccessibility(1);
+        aoVar.setAccessibilityLiveRegion(1);
+        this.a.addView(aoVar, n0f.d(-1, 20.0f, 51, 16.0f, 0.0f, 0.0f, 0.0f));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        FirebaseMessaging firebaseMessaging;
-        Task task;
-        byte b = this.a;
-        int i = 0;
-        byte b2 = 1;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                wj8 wj8Var = (wj8) ((cq4) obj).c;
-                wj8Var.d.p0(wj8Var.e, false);
-                return;
-            case 1:
-                xi8 xi8Var = (xi8) obj;
-                if (xi8Var.y) {
-                    xi8Var.h("pollPosition();");
-                }
-                if (xi8Var.H) {
-                    pl.f3(xi8Var.M, 500L);
-                    return;
-                }
-                return;
-            case 2:
-                ee3 ee3Var = (ee3) obj;
-                ArrayList arrayList = (ArrayList) ee3Var.c;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    zk8 zk8Var = (zk8) arrayList.get(i2);
-                    zo4 zo4Var = zk8Var.e;
-                    if (zo4Var != null && zk8Var.c == 1 && zo4Var.h && !zo4Var.N) {
-                        if ((!zo4Var.d && zo4Var.b.z() && Settings.canDrawOverlays(zo4Var.c)) != zo4Var.g) {
-                            zo4Var.m();
-                            zo4Var.a();
-                        }
-                    }
-                }
-                ee3Var.d();
-                return;
-            case 3:
-                ((wk8) obj).c0();
-                return;
-            case 4:
-                zk8 zk8Var2 = (zk8) obj;
-                if (zk8Var2.c == 1) {
-                    zk8Var2.a.l0();
-                    return;
-                }
-                return;
-            case 5:
-                ((km8) obj).m--;
-                return;
-            case 6:
-                ((cn8) obj).f();
-                return;
-            case 7:
-                pl.G3(((kn8) obj).a);
-                return;
-            case 8:
-                x89 x89Var = ((dr8) obj).G;
-                x89Var.getAnimatedDrawable().J(0, true, false);
-                x89Var.d();
-                return;
-            case 9:
-                ((mr8) ((jr8) obj).c).y0();
-                return;
-            case 10:
-                PremiumPreviewFragment premiumPreviewFragment = ((b0) obj).c;
-                premiumPreviewFragment.showDialog(new ai5(premiumPreviewFragment.getParentActivity(), premiumPreviewFragment.getResourceProvider(), (y0) null));
-                return;
-            case 11:
-                ts8 ts8Var = (ts8) obj;
-                int size = 1073741823 - (1073741823 % ts8Var.f3.size());
-                g96 g96Var = ts8Var.g3;
-                ts8Var.t3 = size;
-                g96Var.g1(size, (ts8Var.getMeasuredHeight() - ts8Var.getChildAt(0).getMeasuredHeight()) >> 1);
-                ts8Var.F1(null, false);
-                return;
-            case 12:
-                ((qib) obj).r();
-                return;
-            case 13:
-                hv8 hv8Var = (hv8) obj;
-                r76 r76Var = hv8Var.f;
-                if (hv8Var.b == 0) {
-                    hv8Var.c = true;
-                    r76Var.e(f76.ON_PAUSE);
-                }
-                if (hv8Var.a == 0 && hv8Var.c) {
-                    r76Var.e(f76.ON_STOP);
-                    hv8Var.d = true;
-                    return;
-                }
-                return;
-            case 14:
-                RectF rectF = ProfileActivity.a7;
-                ((tv8) obj).a(0);
-                return;
-            case 15:
-                qw8 qw8Var = (qw8) obj;
-                qw8Var.G.getNotificationCenter().j(qw8Var.F);
-                return;
-            case 16:
-                ProfileActivity profileActivity = (ProfileActivity) ((fu) obj).c;
-                if (profileActivity.t5 != 1.0f) {
-                    zw8 zw8Var = profileActivity.o0;
-                    while (zw8Var.E0.k(i) != zw8Var.getRealCount() - 1) {
-                        i++;
-                    }
-                    zw8Var.x(i, true);
-                    return;
-                }
-                return;
-            case 17:
-                ProfileActivity profileActivity2 = ((sx8) obj).b;
-                RectF rectF2 = ProfileActivity.a7;
-                profileActivity2.getMessagesController().s5(profileActivity2.e1, 0, true, new fq2(profileActivity2, true, b2));
-                return;
-            case 18:
-                wx8 wx8Var = (wx8) obj;
-                wx8Var.X0(wx8Var.getTabProgress());
-                return;
-            case 19:
-                ((oy8) obj).c();
-                return;
-            case 20:
-                ((fz8) obj).a();
-                return;
-            case 21:
-                cz8 cz8Var = (cz8) obj;
-                cz8Var.f.add(cz8Var.c);
-                cz8Var.a();
-                return;
-            case 22:
-                Runnable[] runnableArr = (Runnable[]) obj;
-                runnableArr[0].run();
-                runnableArr[0] = null;
-                return;
-            case 23:
-                ((s19) obj).invalidate();
-                return;
-            case 24:
-                t19 t19Var = (t19) obj;
-                if (t19Var.getParent() instanceof td9) {
-                    ((td9) t19Var.getParent()).getOnItemClickListener().c(RecyclerView.S(t19Var), t19Var);
-                    return;
-                } else {
-                    t19Var.callOnClick();
-                    return;
-                }
-            case 25:
-                ((bdb) obj).f();
-                return;
-            case 26:
-                int i3 = ProfileStoriesView.t0;
-                pl.Y3((ProfileStoriesView) obj);
-                return;
-            case 27:
-                try {
-                    t39 t39Var = ((s39) obj).b;
-                    if (t39Var.getParent() instanceof ViewGroup) {
-                        ((ViewGroup) t39Var.getParent()).removeView(t39Var);
-                    }
-                    t39Var.R.run();
-                    return;
-                } catch (Exception e) {
-                    ef4.g(e, true);
-                    return;
-                }
-            case 28:
-                a49 a49Var = (a49) obj;
-                a49Var.a = true;
-                int i4 = nic.t0;
-                int i5 = 0;
-                boolean z = false;
-                while (true) {
-                    ArrayList arrayList2 = tla.u1;
-                    if (i5 >= arrayList2.size()) {
-                        if (z) {
-                            return;
-                        }
-                        a49Var.a = false;
-                        a49Var.a();
-                        return;
-                    }
-                    sla slaVar = (sla) arrayList2.get(i5);
-                    if (!slaVar.c && SystemClock.elapsedRealtime() - slaVar.e >= 120000) {
-                        slaVar.c = true;
-                        ConnectionsManager.getInstance(i4).checkProxy(slaVar.a, new x39(slaVar, b2));
-                        z = true;
-                    }
-                    i5++;
-                }
-                break;
-            default:
-                b bVar = (b) obj;
-                try {
-                    tla.h = SystemClock.elapsedRealtime();
-                    ml4.f(a.b);
-                    synchronized (FirebaseMessaging.class) {
-                        firebaseMessaging = FirebaseMessaging.getInstance(ml4.c());
-                    }
-                    if (firebaseMessaging.d.q()) {
-                        task = Tasks.forException(new IllegalStateException("API disabled. Please use {@link #register()} instead or enable this API by removing {@code <meta-data android:name=\"firebase_messaging_installation_id_enabled\" android:value=\"true\" />} from your app's manifest."));
-                    } else {
-                        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-                        firebaseMessaging.g.execute(new vh4(firebaseMessaging, taskCompletionSource, (byte) 6));
-                        task = taskCompletionSource.getTask();
-                    }
-                    task.addOnCompleteListener(new ab8(bVar, (byte) 15));
-                    return;
-                } catch (Throwable th) {
-                    ef4.g(th, true);
-                    return;
-                }
+    public final void a(CharSequence charSequence, boolean z) {
+        boolean isEmpty = TextUtils.isEmpty(charSequence);
+        boolean z2 = !isEmpty;
+        boolean z3 = this.h;
+        ao aoVar = this.d;
+        if (z2 != z3) {
+            this.h = z2;
+            AnimatorSet animatorSet = this.f;
+            if (animatorSet != null) {
+                animatorSet.cancel();
+            }
+            Point point = ul.q;
+            int M = ul.M((!isEmpty ? 30 : 33) - (point.x > point.y ? 6 : 0));
+            b6 b6Var = this.b;
+            if (z) {
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(ObjectAnimator.ofFloat(aoVar, (Property<ao, Float>) View.ALPHA, !isEmpty ? 1.0f : 0.0f));
+                float[] fArr = {M};
+                Property property = View.TRANSLATION_Y;
+                arrayList.add(ObjectAnimator.ofFloat(aoVar, (Property<ao, Float>) property, fArr));
+                arrayList.add(ObjectAnimator.ofFloat(b6Var, (Property<b6, Float>) property, isEmpty ? 0.0f : ul.M(-12.0f)));
+                arrayList.add(ObjectAnimator.ofFloat(b6Var, (Property<b6, Float>) View.SCALE_X, !isEmpty ? 0.87f : 1.0f));
+                arrayList.add(ObjectAnimator.ofFloat(b6Var, (Property<b6, Float>) View.SCALE_Y, isEmpty ? 1.0f : 0.87f));
+                AnimatorSet animatorSet2 = new AnimatorSet();
+                this.f = animatorSet2;
+                animatorSet2.playTogether(arrayList);
+                this.f.setInterpolator(n63.h);
+                this.f.start();
+            } else {
+                aoVar.setAlpha(!isEmpty ? 1.0f : 0.0f);
+                aoVar.setTranslationY(M);
+                b6Var.setTranslationY(isEmpty ? 0.0f : ul.M(-12.0f));
+                b6Var.setScaleX(!isEmpty ? 0.87f : 1.0f);
+                b6Var.setScaleY(isEmpty ? 1.0f : 0.87f);
+            }
         }
+        aoVar.c(charSequence, z, true);
+        if (TextUtils.isEmpty(charSequence)) {
+            charSequence = null;
+        }
+        aoVar.setContentDescription(charSequence);
+    }
+
+    public final void b(boolean z) {
+        tta[] ttaVarArr = this.c;
+        ttaVarArr[0].getPaint().setShadowLayer(ul.O(0.66f), 0.0f, 1.0f, z ? 1912602624 : 0);
+        ttaVarArr[1].getPaint().setShadowLayer(ul.O(0.66f), 0.0f, 1.0f, z ? 1912602624 : 0);
+        this.d.getDrawable().s(ul.O(0.66f), 1.0f, z ? 1912602624 : 0);
+    }
+
+    public final void c(CharSequence charSequence) {
+        tta[] ttaVarArr = this.c;
+        ttaVarArr[1].setAlpha(0.0f);
+        ttaVarArr[1].setVisibility(8);
+        CharSequence text = ttaVarArr[0].getText();
+        if (!(text == null ? false : TextUtils.equals(text.toString(), charSequence.toString()))) {
+            tta ttaVar = ttaVarArr[0];
+            ttaVar.S = 0.0f;
+            ttaVar.b();
+        }
+        ttaVarArr[0].k(charSequence);
+        ttaVarArr[0].setAlpha(1.0f);
+        ttaVarArr[0].setTranslationX(0.0f);
+        ttaVarArr[0].setTranslationY(0.0f);
+    }
+
+    public final void d(CharSequence charSequence, boolean z, boolean z2) {
+        tta[] ttaVarArr = this.c;
+        CharSequence text = ttaVarArr[0].getText();
+        if (text == null ? false : TextUtils.equals(text.toString(), charSequence.toString())) {
+            return;
+        }
+        AnimatorSet animatorSet = this.e;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.e = null;
+        }
+        tta ttaVar = ttaVarArr[1];
+        tta ttaVar2 = ttaVarArr[0];
+        ttaVar.getClass();
+        ttaVar.S = ttaVar2.S;
+        ttaVar.b();
+        ttaVarArr[1].k(ttaVarArr[0].getText());
+        ttaVarArr[1].setRightPadding((int) this.r);
+        tta ttaVar3 = ttaVarArr[0];
+        ttaVar3.S = 0.0f;
+        ttaVar3.b();
+        ttaVarArr[0].k(charSequence);
+        float M = ul.M(8.0f) * (z2 ? 1 : -1);
+        ttaVarArr[1].setTranslationX(0.0f);
+        ttaVarArr[1].setTranslationY(0.0f);
+        if (z) {
+            ttaVarArr[0].setTranslationX(0.0f);
+            ttaVarArr[0].setTranslationY(-M);
+        } else {
+            ttaVarArr[0].setTranslationX(-M);
+            ttaVarArr[0].setTranslationY(0.0f);
+        }
+        ttaVarArr[0].setAlpha(0.0f);
+        ttaVarArr[1].setAlpha(1.0f);
+        ttaVarArr[0].setVisibility(0);
+        ttaVarArr[1].setVisibility(0);
+        ArrayList arrayList = new ArrayList();
+        Property property = View.ALPHA;
+        arrayList.add(ObjectAnimator.ofFloat(ttaVarArr[1], (Property<tta, Float>) property, 0.0f));
+        arrayList.add(ObjectAnimator.ofFloat(ttaVarArr[0], (Property<tta, Float>) property, 1.0f));
+        tta ttaVar4 = ttaVarArr[1];
+        Property property2 = View.TRANSLATION_X;
+        Property property3 = View.TRANSLATION_Y;
+        arrayList.add(ObjectAnimator.ofFloat(ttaVar4, (Property<tta, Float>) (z ? property3 : property2), M));
+        tta ttaVar5 = ttaVarArr[0];
+        if (z) {
+            property2 = property3;
+        }
+        arrayList.add(ObjectAnimator.ofFloat(ttaVar5, (Property<tta, Float>) property2, 0.0f));
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.e = animatorSet2;
+        animatorSet2.playTogether(arrayList);
+        this.e.addListener(new m58(this, (byte) 17));
+        this.e.setDuration(320L);
+        this.e.setInterpolator(n63.h);
+        this.e.start();
+    }
+
+    @Override // ut7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == yt7.n4) {
+            tta[] ttaVarArr = this.c;
+            ttaVarArr[0].invalidate();
+            ttaVarArr[1].invalidate();
+            this.d.invalidate();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        yt7.e().b(this, yt7.n4);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        yt7.e().n(this, yt7.n4);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        this.a.layout(0, ul.m, i3 - i, i4 - i2);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        int i3 = ul.m;
+        int i4 = this.s;
+        int i5 = ul.q.y;
+        if (i4 != i5) {
+            this.s = i5;
+            this.h = !this.h;
+            a(this.d.getText(), false);
+        }
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2 - i3, TLObject.FLAG_30));
+        setMeasuredDimension(size, size2);
     }
 }

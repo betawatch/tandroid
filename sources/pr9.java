@@ -1,102 +1,105 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
+import android.graphics.Point;
 import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
+import java.io.File;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class pr9 extends rq9 implements Drawable.Callback {
-    public final uhc Z;
-    public final int a0;
-    public final int b0;
-    public final int c0;
-    public final int d0;
-    public yrf e0;
-    public Bitmap f0;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class pr9 extends or9 {
+    public final TL_iv.pageBlockPhoto t0;
+    public final TLRPC.Photo u0;
+    public final TLRPC.PhotoSize v0;
+    public final TLRPC.TL_photoStrippedSize w0;
 
-    public pr9(vr9 vr9Var, Rect rect, int i, int i2, int i3) {
-        super(vr9Var, rect, i);
-        this.c0 = i2;
-        this.d0 = i3;
-        uhc uhcVar = new uhc();
-        this.Z = uhcVar;
-        uhcVar.setCallback(this);
-        uhcVar.n = ag6.M0(2131743427, null);
-        uhcVar.o = ag6.M0(2131743428, null);
-        uhcVar.p = ag6.M0(2131743422, null);
-        uhcVar.j = new l79(vr9Var, (byte) 21);
+    public pr9(gs9 gs9Var, Rect rect, int i, TL_iv.pageBlockPhoto pageblockphoto, boolean z) {
+        super(gs9Var, rect, i, z);
+        int i2;
+        int i3;
+        this.t0 = pageblockphoto;
+        TLRPC.Photo u = gs9Var.u(pageblockphoto.photo_id);
+        this.u0 = u;
+        TLRPC.PhotoSize photoSize = null;
+        if (u != null) {
+            photoSize = df4.x(u.sizes, ul.Z0(false), false, null, false);
+            this.v0 = photoSize;
+            this.w0 = df4.S(u.sizes);
+        } else {
+            this.v0 = null;
+            this.w0 = null;
+        }
+        if (photoSize != null) {
+            i2 = photoSize.w;
+            i3 = photoSize.h;
+        } else {
+            i2 = 100;
+            i3 = 100;
+        }
         int i4 = this.c;
-        this.a0 = i4;
-        this.b0 = uhcVar.a(i4);
-    }
-
-    @Override // rq9
-    public final int J() {
-        Rect rect = this.b;
-        return rect.top + this.b0 + rect.bottom;
-    }
-
-    @Override // rq9
-    public final boolean Z(MotionEvent motionEvent) {
-        View view = this.Y;
-        if (view != null) {
-            return this.Z.i.a(view, motionEvent);
+        int max = (int) ((i4 / Math.max(1, i2)) * i3);
+        Point point = ul.q;
+        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
+        if (max > max2) {
+            i4 = (int) ((max2 / Math.max(1, i3)) * i2);
+            max = max2;
         }
-        return false;
+        this.e0 = i4;
+        this.f0 = max;
+        n0();
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        View view = this.Y;
-        if (view != null) {
-            view.invalidate();
+    @Override // or9
+    public final void k0(boolean z) {
+        TLRPC.PhotoSize photoSize;
+        TLRPC.Photo photo = this.u0;
+        if (photo == null || (photoSize = this.v0) == null) {
+            return;
+        }
+        TLRPC.TL_photoStrippedSize tL_photoStrippedSize = this.w0;
+        sr5 i = tL_photoStrippedSize != null ? sr5.i(tL_photoStrippedSize, photo) : null;
+        sr5 i2 = sr5.i(photoSize, photo);
+        ImageReceiver imageReceiver = this.a0;
+        imageReceiver.O = i2;
+        gs9 gs9Var = this.a;
+        if (z) {
+            imageReceiver.Y(null, null, sr5.i(photoSize, photo), null, i, "b1", null, photoSize.size, null, gs9Var.b, 1);
+        } else {
+            imageReceiver.Y(null, null, null, null, i, "b1", null, photoSize.size, null, gs9Var.b, 1);
         }
     }
 
-    public final float j0(sd2 sd2Var) {
-        int i;
-        if (sd2Var != null) {
-            vr9 vr9Var = this.a;
-            if (vr9Var.s || vr9Var.u) {
-                i = pl.W1(Math.max(0.0f, Math.min(1.0f, sd2Var.L1)), this.S, this.Q);
-                return i;
+    @Override // or9
+    public final boolean m0() {
+        TLRPC.PhotoSize photoSize = this.v0;
+        if (photoSize != null) {
+            gs9 gs9Var = this.a;
+            df4.H(gs9Var.a);
+            File L = df4.L(photoSize, null, true, true);
+            df4.H(gs9Var.a);
+            File L2 = df4.L(photoSize, null, false, true);
+            if (!L.exists() && (L2 == null || !L2.exists())) {
+                return false;
             }
         }
-        i = this.Q;
-        return i;
+        return true;
     }
 
-    public final float k0(sd2 sd2Var) {
-        if (sd2Var != null) {
-            vr9 vr9Var = this.a;
-            if (vr9Var.s || vr9Var.u) {
-                return pl.T1(this.R, this.P, Math.max(0.0f, Math.min(1.0f, sd2Var.L1)));
-            }
-        }
-        return this.P;
+    @Override // or9
+    public final TL_iv.PageBlock o0() {
+        return this.t0;
     }
 
-    @Override // rq9
-    public final void r(Canvas canvas) {
-        Rect rect = this.b;
-        int i = rect.left;
-        int i2 = rect.top;
-        int i3 = this.a0 + i;
-        int i4 = this.b0 + i2;
-        uhc uhcVar = this.Z;
-        uhcVar.setBounds(i, i2, i3, i4);
-        uhcVar.draw(canvas);
+    @Override // or9
+    public final String p0() {
+        return df4.s(null, this.v0);
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+    @Override // or9
+    public final boolean s0() {
+        TL_iv.pageBlockPhoto pageblockphoto = this.t0;
+        return pageblockphoto != null && pageblockphoto.spoiler;
     }
 }

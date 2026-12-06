@@ -1,64 +1,23 @@
 // default package
 
-import java.lang.reflect.Field;
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class qhc extends rhc {
-    @Override // rhc
-    public final boolean h() {
-        if (!super.h()) {
-            return false;
-        }
-        try {
-            Class<?> cls = this.a.getClass();
-            Class<?> cls2 = Long.TYPE;
-            cls.getMethod("getByte", Object.class, cls2);
-            cls.getMethod("putByte", Object.class, cls2, Byte.TYPE);
-            cls.getMethod("getBoolean", Object.class, cls2);
-            cls.getMethod("putBoolean", Object.class, cls2, Boolean.TYPE);
-            cls.getMethod("getFloat", Object.class, cls2);
-            cls.getMethod("putFloat", Object.class, cls2, Float.TYPE);
-            cls.getMethod("getDouble", Object.class, cls2);
-            cls.getMethod("putDouble", Object.class, cls2, Double.TYPE);
-            return true;
-        } catch (Throwable th) {
-            shc.i(th);
-            return false;
-        }
+public final class qhc extends rz2 {
+    public static final qhc c = new qhc();
+
+    @Override // rz2
+    public final void c(oz2 oz2Var, Runnable runnable) {
+        ve3.d.c.b(runnable, true);
     }
 
-    @Override // rhc
-    public final boolean i() {
-        Unsafe unsafe = this.a;
-        if (unsafe != null) {
-            try {
-                Class<?> cls = unsafe.getClass();
-                cls.getMethod("objectFieldOffset", Field.class);
-                Class<?> cls2 = Long.TYPE;
-                cls.getMethod("getLong", Object.class, cls2);
-                if (shc.c() != null) {
-                    try {
-                        Class<?> cls3 = unsafe.getClass();
-                        cls3.getMethod("getByte", cls2);
-                        cls3.getMethod("putByte", cls2, Byte.TYPE);
-                        cls3.getMethod("getInt", cls2);
-                        cls3.getMethod("putInt", cls2, Integer.TYPE);
-                        cls3.getMethod("getLong", cls2);
-                        cls3.getMethod("putLong", cls2, cls2);
-                        cls3.getMethod("copyMemory", cls2, cls2, cls2);
-                        cls3.getMethod("copyMemory", Object.class, cls2, Object.class, cls2, cls2);
-                        return true;
-                    } catch (Throwable th) {
-                        shc.i(th);
-                        return false;
-                    }
-                }
-            } catch (Throwable th2) {
-                shc.i(th2);
-            }
-        }
-        return false;
+    @Override // rz2
+    public final rz2 e(int i) {
+        a1f.a(i);
+        return i >= qrb.d ? this : super.e(i);
+    }
+
+    @Override // rz2
+    public final String toString() {
+        return "Dispatchers.IO";
     }
 }

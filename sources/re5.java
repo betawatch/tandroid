@@ -1,32 +1,52 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class re5 implements Runnable {
-    public final /* synthetic */ se5 a;
+public final class re5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ te5 b;
 
-    public re5(se5 se5Var) {
-        this.a = se5Var;
+    public /* synthetic */ re5(te5 te5Var, byte b) {
+        this.a = b;
+        this.b = te5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance == null || !sharedInstance.isMicMute()) {
-            return;
-        }
-        TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
-        if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || ne2.w(14, sharedInstance.getChat())) {
-            se5 se5Var = this.a;
-            pl.f3(se5Var.f, 90L);
-            try {
-                se5Var.performHapticFeedback(3, 2);
-            } catch (Exception unused) {
-            }
-            se5Var.c = true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        te5 te5Var = this.b;
+        switch (b) {
+            case 0:
+                te5Var.F = false;
+                te5Var.invalidate();
+                break;
+            case 1:
+                se5 se5Var = te5Var.b0;
+                float f = te5Var.W ? 0.0f : 1.0f;
+                te5Var.a0 = f;
+                se5Var.setAlpha(f);
+                se5Var.setVisibility(te5Var.W ? 8 : 0);
+                te5Var.a.invalidate();
+                break;
+            case 2:
+                super.onAnimationEnd(animator);
+                te5Var.H0 = null;
+                pe5 pe5Var = te5Var.a;
+                pe5Var.setRotationY(0.0f);
+                if (!te5Var.I0) {
+                    pe5Var.d.a();
+                    break;
+                }
+                break;
+            case 3:
+                te5Var.F = false;
+                break;
+            default:
+                te5Var.F = false;
+                break;
         }
     }
 }

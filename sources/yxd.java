@@ -1,67 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class yxd {
-    public boolean a(u2 u2Var, l2 l2Var, l2 l2Var2) {
-        synchronized (u2Var) {
-            if (u2Var.b != l2Var) {
-                return false;
-            }
-            u2Var.b = l2Var2;
-            return true;
-        }
-    }
-
-    public boolean b(u2 u2Var, Object obj, Object obj2) {
-        synchronized (u2Var) {
-            if (u2Var.a != obj) {
-                return false;
-            }
-            u2Var.a = obj2;
-            return true;
-        }
-    }
-
-    public boolean c(u2 u2Var, t2 t2Var, t2 t2Var2) {
-        synchronized (u2Var) {
-            if (u2Var.c != t2Var) {
-                return false;
-            }
-            u2Var.c = t2Var2;
-            return true;
-        }
-    }
-
-    public l2 d(u2 u2Var) {
-        l2 l2Var;
-        l2 l2Var2 = l2.d;
-        synchronized (u2Var) {
-            l2Var = u2Var.b;
-            if (l2Var != l2Var2) {
-                u2Var.b = l2Var2;
-            }
-        }
-        return l2Var;
-    }
-
-    public t2 e(u2 u2Var) {
-        t2 t2Var;
-        t2 t2Var2 = t2.c;
-        synchronized (u2Var) {
-            t2Var = u2Var.c;
-            if (t2Var != t2Var2) {
-                u2Var.c = t2Var2;
-            }
-        }
-        return t2Var;
-    }
-
-    public void f(t2 t2Var, t2 t2Var2) {
-        t2Var.b = t2Var2;
-    }
-
-    public void g(t2 t2Var, Thread thread) {
-        t2Var.a = thread;
-    }
+    public static final eb4[] a = {new eb4("name_ulr_private", 1), new eb4("name_sleep_segment_request", 1), new eb4("get_last_activity_feature_id", 1), new eb4("support_context_feature_id", 1), new eb4("get_current_location", 2), new eb4("get_last_location_with_request", 1), new eb4("set_mock_mode_with_callback", 1), new eb4("set_mock_location_with_callback", 1), new eb4("inject_location_with_callback", 1), new eb4("location_updates_with_callback", 1), new eb4("use_safe_parcelable_in_intents", 1)};
 }

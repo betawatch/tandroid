@@ -1,24 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class ra {
-    public final String a;
-    public final int b;
-    public transient String c;
+import android.animation.ValueAnimator;
 
-    public ra(String str, int i) {
-        this.a = str;
-        this.b = i;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ra implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sa b;
+    public final /* synthetic */ p73 c;
+
+    public /* synthetic */ ra(sa saVar, p73 p73Var, byte b) {
+        this.a = b;
+        this.b = saVar;
+        this.c = p73Var;
     }
 
-    public final String toString() {
-        String str = this.c;
-        if (str != null) {
-            return str;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        p73 p73Var = this.c;
+        sa saVar = this.b;
+        switch (b) {
+            case 0:
+                saVar.f = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                p73Var.invalidate();
+                break;
+            default:
+                saVar.f = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                p73Var.invalidate();
+                break;
         }
-        String format = String.format("%s:%d", this.a, Integer.valueOf(this.b));
-        this.c = format;
-        return format;
     }
 }

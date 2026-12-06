@@ -1,28 +1,20 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.LanguageSelectActivity;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class t36 {
+    public final waf a;
+    public final gje b;
+    public final v74 c;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class t36 extends yd3 {
-    public final /* synthetic */ LanguageSelectActivity F;
-
-    public t36(LanguageSelectActivity languageSelectActivity) {
-        this.F = languageSelectActivity;
-    }
-
-    @Override // yd3
-    public final void P(ue9 ue9Var) {
-        View view;
-        LanguageSelectActivity languageSelectActivity = this.F;
-        languageSelectActivity.b.invalidate();
-        td9 td9Var = languageSelectActivity.b;
-        int i = td9Var.D1;
-        if (i == -1 || (view = td9Var.E1) == null) {
-            return;
+    public t36(gje gjeVar, v74 v74Var) {
+        waf b;
+        this.b = gjeVar;
+        this.c = v74Var;
+        gjeVar.getClass();
+        synchronized (hcf.class) {
+            b = hcf.b(new j9f("language-id"));
         }
-        td9Var.r1(i, view);
-        td9Var.invalidate();
+        this.a = b;
     }
 }

@@ -1,44 +1,24 @@
 // default package
 
-import java.util.List;
+import android.animation.ValueAnimator;
+import android.text.StaticLayout;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public abstract class ylb extends tb3 implements rlb {
-    public rlb a;
-    public long b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class ylb {
+    public final EditTextBoldCursor a;
+    public StaticLayout b;
+    public StaticLayout c;
+    public StaticLayout d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public float h;
+    public float i;
+    public ValueAnimator j;
 
-    @Override // tb3, v11
-    public final void clear() {
-        super.clear();
-        this.a = null;
-    }
-
-    @Override // rlb
-    public final int h(long j) {
-        rlb rlbVar = this.a;
-        rlbVar.getClass();
-        return rlbVar.h(j - this.b);
-    }
-
-    @Override // rlb
-    public final long k(int i) {
-        rlb rlbVar = this.a;
-        rlbVar.getClass();
-        return rlbVar.k(i) + this.b;
-    }
-
-    @Override // rlb
-    public final List p(long j) {
-        rlb rlbVar = this.a;
-        rlbVar.getClass();
-        return rlbVar.p(j - this.b);
-    }
-
-    @Override // rlb
-    public final int y() {
-        rlb rlbVar = this.a;
-        rlbVar.getClass();
-        return rlbVar.y();
+    public ylb(EditTextBoldCursor editTextBoldCursor) {
+        this.a = editTextBoldCursor;
     }
 }

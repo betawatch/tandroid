@@ -1,57 +1,19 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class qsd extends cqd {
-    public final transient ekd h;
-    public final transient Object[] n;
-    public final transient boolean r;
+public final class qsd implements nx7 {
+    public static final qsd a = new qsd();
 
-    public qsd(ekd ekdVar, Object[] objArr) {
-        super((byte) 1);
-        this.h = ekdVar;
-        this.n = objArr;
-        this.r = true;
+    static {
+        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)), 3)), 4)));
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
+    @Override // t54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return false;
-    }
-
-    @Override // yld
-    public final int h(Object[] objArr) {
-        opd opdVar = this.f;
-        if (opdVar == null) {
-            opdVar = new msd(this);
-            this.f = opdVar;
-        }
-        return opdVar.h(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        opd opdVar = this.f;
-        if (opdVar == null) {
-            opdVar = new msd(this);
-            this.f = opdVar;
-        }
-        return opdVar.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.r ? 1 : 0;
+        throw null;
     }
 }

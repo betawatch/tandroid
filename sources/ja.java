@@ -1,66 +1,58 @@
 // default package
 
-import j$.util.Objects;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class ja {
+    public byte a;
+    public int b;
+    public Object c;
+    public int d;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class ja extends hre {
-    public final /* synthetic */ byte a = 0;
-    public ArrayList b;
-    public ArrayList c;
-
-    public ja(ArrayList arrayList, ArrayList arrayList2) {
-        this.b = arrayList;
-        this.c = arrayList2;
-    }
-
-    @Override // hre
-    public final boolean a(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                ka kaVar = (ka) this.b.get(i);
-                ka kaVar2 = (ka) this.c.get(i2);
-                if (kaVar.a != kaVar2.a) {
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj == null || ja.class != obj.getClass()) {
+                return false;
+            }
+            ja jaVar = (ja) obj;
+            byte b = this.a;
+            if (b != jaVar.a) {
+                return false;
+            }
+            if (b != 8 || Math.abs(this.d - this.b) != 1 || this.d != jaVar.b || this.b != jaVar.d) {
+                if (this.d != jaVar.d || this.b != jaVar.b) {
                     return false;
                 }
-                return kaVar.a(kaVar2);
-            default:
-                return true;
-        }
-    }
-
-    @Override // hre
-    public final boolean b(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                ka kaVar = (ka) this.b.get(i);
-                ka kaVar2 = (ka) this.c.get(i2);
-                if (kaVar.a == kaVar2.a) {
-                    return kaVar.equals(kaVar2);
+                Object obj2 = this.c;
+                Object obj3 = jaVar.c;
+                if (obj2 != null) {
+                    if (!obj2.equals(obj3)) {
+                        return false;
+                    }
+                } else if (obj3 != null) {
+                    return false;
                 }
-                return false;
-            default:
-                w7c w7cVar = (w7c) this.b.get(i);
-                w7c w7cVar2 = (w7c) this.c.get(i2);
-                return w7cVar.a == w7cVar2.a && Objects.equals(w7cVar.b, w7cVar2.b);
+            }
         }
+        return true;
     }
 
-    @Override // hre
-    public final int c() {
-        switch (this.a) {
-        }
-        return this.c.size();
+    public final int hashCode() {
+        return (((this.a * 31) + this.b) * 31) + this.d;
     }
 
-    @Override // hre
-    public final int d() {
-        switch (this.a) {
-        }
-        return this.b.size();
-    }
-
-    public /* synthetic */ ja() {
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append("[");
+        byte b = this.a;
+        sb.append(b != 1 ? b != 2 ? b != 4 ? b != 8 ? "??" : "mv" : "up" : "rm" : "add");
+        sb.append(",s:");
+        sb.append(this.b);
+        sb.append("c:");
+        sb.append(this.d);
+        sb.append(",p:");
+        sb.append(this.c);
+        sb.append("]");
+        return sb.toString();
     }
 }

@@ -1,82 +1,87 @@
 // default package
 
-import java.util.Arrays;
-import org.telegram.tgnet.tl.TL_wallet;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class t85 implements fkc {
+public final /* synthetic */ class t85 implements mkc {
     public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+    public final /* synthetic */ g61 b;
+    public final /* synthetic */ g61 c;
+    public final /* synthetic */ mp7 d;
+    public final /* synthetic */ nvb e;
+    public final /* synthetic */ d95 f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ t85(b95 b95Var, x85 x85Var, d75 d75Var, boolean z, v65 v65Var) {
-        this.c = b95Var;
-        this.d = x85Var;
-        this.e = d75Var;
-        this.b = z;
-        this.f = v65Var;
+    public /* synthetic */ t85(g61 g61Var, g61 g61Var2, h95 h95Var, d95 d95Var, mp7 mp7Var, nvb nvbVar, ei4 ei4Var) {
+        this.b = g61Var;
+        this.c = g61Var2;
+        this.g = h95Var;
+        this.f = d95Var;
+        this.d = mp7Var;
+        this.e = nvbVar;
+        this.h = ei4Var;
     }
 
-    @Override // fkc
+    @Override // mkc
     public final void a(Object obj) {
         byte b = this.a;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.c;
+        boolean z = false;
+        Object obj2 = this.h;
+        Object obj3 = this.g;
         switch (b) {
             case 0:
-                b95 b95Var = (b95) obj5;
-                x85 x85Var = (x85) obj4;
-                d75 d75Var = (d75) obj3;
-                v65 v65Var = (v65) obj2;
-                byte[] bArr = (byte[]) obj;
-                if (!b95Var.i(x85Var) && b95Var.A(x85Var)) {
-                    TL_wallet.tonConnectClaimRequest tonconnectclaimrequest = new TL_wallet.tonConnectClaimRequest();
-                    tonconnectclaimrequest.session_id = x85Var.a.id;
-                    tonconnectclaimrequest.msg_id = x85Var.b;
-                    tonconnectclaimrequest.app_request_id = x85Var.d;
-                    boolean z = this.b;
-                    tonconnectclaimrequest.declined = z;
-                    tonconnectclaimrequest.challenge_answer = bArr;
-                    b95Var.f.sendRequestTyped(tonconnectclaimrequest, new qc((byte) 0), new s85(b95Var, bArr, x85Var, d75Var, z, v65Var));
-                    break;
-                } else {
-                    if (bArr != null) {
-                        Arrays.fill(bArr, (byte) 0);
-                    }
-                    d75Var.a("Request expired or wallet changed");
-                    break;
-                }
+                h95 h95Var = (h95) obj3;
+                ei4 ei4Var = (ei4) obj2;
+                Boolean bool = (Boolean) obj;
+                g61 g61Var = this.b;
+                g61Var.setEnabled(false);
+                g61 g61Var2 = this.c;
+                g61Var2.setEnabled(false);
+                (bool.booleanValue() ? g61Var2 : g61Var).setLoading(true);
+                boolean booleanValue = bool.booleanValue();
+                mp7 mp7Var = this.d;
+                nvb nvbVar = this.e;
+                d95 d95Var = this.f;
+                h95Var.e(d95Var, booleanValue, new v85(g61Var, g61Var2, mp7Var, nvbVar, ei4Var, d95Var));
+                break;
             default:
-                d2b d2bVar = (d2b) obj5;
-                k11 k11Var = (k11) obj4;
-                Runnable runnable = (Runnable) obj3;
-                qd qdVar = (qd) obj2;
-                if (!((Boolean) obj).booleanValue()) {
-                    k11Var.c(false);
-                    qdVar.dismiss();
-                    runnable.run();
-                    break;
+                boolean[] zArr = (boolean[]) obj3;
+                boolean[] zArr2 = (boolean[]) obj2;
+                String str = (String) obj;
+                g61 g61Var3 = this.b;
+                g61Var3.setLoading(false);
+                g61 g61Var4 = this.c;
+                g61Var4.setLoading(false);
+                mp7 mp7Var2 = this.d;
+                if (str != null) {
+                    if (!zArr[0]) {
+                        h41.d0(str, mp7Var2.E, this.e);
+                        d95 d95Var2 = this.f;
+                        g61Var3.setEnabled(!d95Var2.n && zArr2[0]);
+                        if (!d95Var2.n && !d95Var2.o) {
+                            z = true;
+                        }
+                        g61Var4.setEnabled(z);
+                        break;
+                    } else {
+                        h41.c0(str);
+                        break;
+                    }
                 } else {
-                    nic h = nic.h(d2bVar.a);
-                    h.y = null;
-                    h.u(false);
-                    d2bVar.U1(this.b, k11Var, runnable);
+                    mp7Var2.dismiss();
                     break;
                 }
+                break;
         }
     }
 
-    public /* synthetic */ t85(d2b d2bVar, boolean z, k11 k11Var, Runnable runnable, qd qdVar) {
-        this.c = d2bVar;
-        this.b = z;
-        this.d = k11Var;
-        this.e = runnable;
-        this.f = qdVar;
+    public /* synthetic */ t85(g61 g61Var, g61 g61Var2, mp7 mp7Var, boolean[] zArr, nvb nvbVar, d95 d95Var, boolean[] zArr2) {
+        this.b = g61Var;
+        this.c = g61Var2;
+        this.d = mp7Var;
+        this.g = zArr;
+        this.e = nvbVar;
+        this.f = d95Var;
+        this.h = zArr2;
     }
 }

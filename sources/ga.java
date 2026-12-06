@@ -1,41 +1,100 @@
 // default package
 
-import java.io.Serializable;
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ga implements tv4, Serializable {
-    public final AtomicReference a;
-    public final boolean b = false;
-    public final int c = 2;
+public final class ga {
+    public static final ga c = new ga(new ea[0]);
+    public static final ea d;
+    public static final String e;
+    public final int a;
+    public final ea[] b;
 
-    public ga(AtomicReference atomicReference) {
-        this.a = atomicReference;
+    static {
+        ea eaVar = new ea(-1, new int[0], new tx6[0], new long[0], new String[0], new fa[0]);
+        int[] iArr = eaVar.d;
+        int length = iArr.length;
+        int max = Math.max(0, length);
+        int[] copyOf = Arrays.copyOf(iArr, max);
+        Arrays.fill(copyOf, length, max, 0);
+        long[] jArr = eaVar.e;
+        int length2 = jArr.length;
+        int max2 = Math.max(0, length2);
+        long[] copyOf2 = Arrays.copyOf(jArr, max2);
+        Arrays.fill(copyOf2, length2, max2, -9223372036854775807L);
+        tx6[] tx6VarArr = (tx6[]) Arrays.copyOf(eaVar.c, 0);
+        String[] strArr = (String[]) Arrays.copyOf(eaVar.f, 0);
+        fa[] faVarArr = eaVar.g;
+        d = new ea(0, copyOf, tx6VarArr, copyOf2, strArr, (fa[]) Arrays.copyOf(faVarArr, Math.max(0, faVarArr.length)));
+        String str = dkc.a;
+        e = "1";
+    }
+
+    public ga(ea[] eaVarArr) {
+        this.a = eaVarArr.length;
+        this.b = eaVarArr;
+    }
+
+    public final ea a(int i) {
+        return i < 0 ? d : this.b[i];
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (!(obj instanceof ga)) {
+        if (obj == null || ga.class != obj.getClass()) {
             return false;
         }
         ga gaVar = (ga) obj;
-        return this.b == gaVar.b && this.c == gaVar.c && yv5.a(this.a, gaVar.a) && AtomicReference.class.equals(AtomicReference.class);
-    }
-
-    @Override // tv4
-    public final int getArity() {
-        return 2;
+        return this.a == gaVar.a && Arrays.equals(this.b, gaVar.b);
     }
 
     public final int hashCode() {
-        return ((((((((((AtomicReference.class.hashCode() + ((this.a != null ? r0.hashCode() : 0) * 31)) * 31) + 113762) * 31) - 869290769) * 31) + (this.b ? 1231 : 1237)) * 31) + 2) * 31) + this.c;
+        return Arrays.hashCode(this.b) + (((this.a * 29791) + 1) * 961);
     }
 
     public final String toString() {
-        hf9.a.getClass();
-        return if9.a(this);
+        StringBuilder sb = new StringBuilder("AdPlaybackState(adsId=null, adResumePositionUs=0, adGroups=[");
+        int i = 0;
+        while (true) {
+            ea[] eaVarArr = this.b;
+            if (i >= eaVarArr.length) {
+                sb.append("])");
+                return sb.toString();
+            }
+            sb.append("adGroup(timeUs=0, contentResumeOffsetUs=0, ads=[");
+            eaVarArr[i].getClass();
+            eaVarArr[i].getClass();
+            for (int i2 = 0; i2 < eaVarArr[i].d.length; i2++) {
+                sb.append("ad(state=");
+                int i3 = eaVarArr[i].d[i2];
+                if (i3 == 0) {
+                    sb.append('_');
+                } else if (i3 == 1) {
+                    sb.append('R');
+                } else if (i3 == 2) {
+                    sb.append('S');
+                } else if (i3 == 3) {
+                    sb.append('P');
+                } else if (i3 != 4) {
+                    sb.append('?');
+                } else {
+                    sb.append('!');
+                }
+                sb.append(", durationUs=");
+                sb.append(eaVarArr[i].e[i2]);
+                sb.append(')');
+                if (i2 < eaVarArr[i].d.length - 1) {
+                    sb.append(", ");
+                }
+            }
+            sb.append("])");
+            if (i < eaVarArr.length - 1) {
+                sb.append(", ");
+            }
+            i++;
+        }
     }
 }

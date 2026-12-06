@@ -1,9 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public interface ht5 {
-    void a(int i);
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class ht5 extends kt5 {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ it5 e;
 
-    void b(float f);
+    public /* synthetic */ ht5(it5 it5Var, byte b) {
+        this.d = b;
+        this.e = it5Var;
+    }
+
+    @Override // ss5, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        byte b = this.d;
+        it5 it5Var = this.e;
+        switch (b) {
+            case 0:
+                if (obj instanceof jx7) {
+                    jx7 jx7Var = (jx7) obj;
+                    if (jx7Var.a() > 0) {
+                        if (((og9) it5Var).e.b(jx7Var.a) == jx7Var.a()) {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            default:
+                return ((og9) it5Var).contains(obj);
+        }
+    }
+
+    @Override // kt5, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        switch (this.d) {
+            case 0:
+                return this.e.hashCode();
+            default:
+                return super.hashCode();
+        }
+    }
+
+    @Override // ss5
+    public final int i(int i, Object[] objArr) {
+        return h().i(i, objArr);
+    }
+
+    @Override // ss5
+    public final boolean m() {
+        switch (this.d) {
+            case 0:
+                return false;
+            default:
+                return true;
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n, reason: merged with bridge method [inline-methods] */
+    public final rhc iterator() {
+        return h().listIterator(0);
+    }
+
+    @Override // kt5
+    public final ys5 r() {
+        return new wt5(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        byte b = this.d;
+        it5 it5Var = this.e;
+        switch (b) {
+            case 0:
+                og9 og9Var = (og9) it5Var;
+                ht5 ht5Var = og9Var.h;
+                if (ht5Var == null) {
+                    ht5Var = new ht5(og9Var, (byte) 1);
+                    og9Var.h = ht5Var;
+                }
+                return ht5Var.size();
+            default:
+                return ((og9) it5Var).e.c;
+        }
+    }
 }

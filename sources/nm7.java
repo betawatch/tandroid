@@ -1,23 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class nm7 implements jk7 {
-    public final float a;
-    public final float b;
+public final class nm7 implements pk7 {
+    public final int a;
 
-    public nm7(float f, float f2) {
-        q4f.e("Invalid latitude or longitude", f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f);
-        this.a = f;
-        this.b = f2;
+    public nm7(int i) {
+        this.a = i;
     }
 
-    @Override // jk7
-    public final mr4 a() {
+    @Override // pk7
+    public final or4 a() {
         return null;
     }
 
-    @Override // jk7
+    @Override // pk7
     public final byte[] c() {
         return null;
     }
@@ -26,24 +23,18 @@ public final class nm7 implements jk7 {
         if (this == obj) {
             return true;
         }
-        if (obj != null && nm7.class == obj.getClass()) {
-            nm7 nm7Var = (nm7) obj;
-            if (this.a == nm7Var.a && this.b == nm7Var.b) {
-                return true;
-            }
-        }
-        return false;
+        return (obj instanceof nm7) && this.a == ((nm7) obj).a;
     }
 
     public final int hashCode() {
-        return Float.valueOf(this.b).hashCode() + ((Float.valueOf(this.a).hashCode() + 527) * 31);
+        return this.a;
     }
 
     public final String toString() {
-        return "xyz: latitude=" + this.a + ", longitude=" + this.b;
+        return "Mp4AlternateGroup: " + this.a;
     }
 
-    @Override // jk7
-    public final void b(tx6 tx6Var) {
+    @Override // pk7
+    public final void b(zx6 zx6Var) {
     }
 }

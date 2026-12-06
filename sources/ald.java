@@ -1,42 +1,16 @@
 // default package
 
-import android.util.Base64;
-import android.util.Log;
-import java.io.IOException;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
 
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ald extends fjd {
-    public final Object i;
-    public String j;
-    public coe k;
+public abstract class ald {
+    public static final qo a = new qo();
 
-    public ald(du9 du9Var, String str, coe coeVar) {
-        super(du9Var, str, coeVar);
-        this.i = new Object();
-    }
-
-    @Override // fjd
-    public final Object d(String str) {
-        coe coeVar;
-        try {
-            synchronized (this.i) {
-                if (!str.equals(this.j)) {
-                    coe g = coe.g(Base64.decode(str, 3));
-                    this.j = str;
-                    this.k = g;
-                }
-                coeVar = this.k;
-            }
-            return coeVar;
-        } catch (IOException | IllegalArgumentException unused) {
-            String str2 = this.b;
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
-            sb.append("Invalid byte[] value for ");
-            sb.append(str2);
-            sb.append(": ");
-            sb.append(str);
-            Log.e("PhenotypeFlag", sb.toString());
-            return null;
-        }
+    static {
+        Charset charset = StandardCharsets.UTF_8;
+        Pattern pattern = we1.a;
     }
 }

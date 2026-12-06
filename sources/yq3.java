@@ -1,35 +1,13 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.PriorityBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import android.os.Handler;
+import android.os.Message;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class yq3 extends ThreadPoolExecutor implements AutoCloseable {
-    public final /* synthetic */ py2 a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yq3(py2 py2Var, PriorityBlockingQueue priorityBlockingQueue) {
-        super(1, 1, 60L, TimeUnit.SECONDS, priorityBlockingQueue);
-        this.a = py2Var;
-    }
-
-    @Override // java.util.concurrent.ThreadPoolExecutor
-    public final void beforeExecute(Thread thread, Runnable runnable) {
-        CountDownLatch countDownLatch = (CountDownLatch) this.a.c;
-        if (countDownLatch != null) {
-            try {
-                countDownLatch.await();
-            } catch (InterruptedException e) {
-                ef4.g(e, true);
-            }
-        }
-    }
-
-    @Override // java.lang.AutoCloseable
-    public final /* synthetic */ void close() {
-        a3.d(this);
+public final /* synthetic */ class yq3 implements Handler.Callback {
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        return true;
     }
 }

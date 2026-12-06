@@ -1,25 +1,46 @@
 // default package
 
-import android.app.Notification;
 import android.app.PendingIntent;
+import android.os.Bundle;
 import androidx.core.graphics.drawable.IconCompat;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class au7 {
-    public static Notification.BubbleMetadata a(cu7 cu7Var) {
-        PendingIntent pendingIntent;
-        if (cu7Var == null || (pendingIntent = cu7Var.a) == null) {
-            return null;
+public final class au7 {
+    public final Bundle a;
+    public IconCompat b;
+    public final tg9[] c;
+    public final boolean d;
+    public final boolean e;
+    public final byte f;
+    public final int g;
+    public final CharSequence h;
+    public final PendingIntent i;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public au7(IconCompat iconCompat, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, tg9[] tg9VarArr, boolean z, int i, boolean z2) {
+        this.e = true;
+        this.b = iconCompat;
+        if (iconCompat != null && iconCompat.i() == 2) {
+            this.g = iconCompat.g();
         }
-        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder();
-        IconCompat iconCompat = cu7Var.b;
-        iconCompat.getClass();
-        Notification.BubbleMetadata.Builder suppressNotification = builder.setIcon(zxe.a(iconCompat, null)).setIntent(pendingIntent).setDeleteIntent(null).setAutoExpandBubble((cu7Var.d & 1) != 0).setSuppressNotification((cu7Var.d & 2) != 0);
-        int i = cu7Var.c;
-        if (i != 0) {
-            suppressNotification.setDesiredHeight(i);
+        this.h = lu7.c(charSequence);
+        this.i = pendingIntent;
+        this.a = bundle;
+        this.c = tg9VarArr;
+        this.d = z;
+        this.f = i;
+        this.e = z2;
+    }
+
+    public final IconCompat a() {
+        int i;
+        IconCompat iconCompat = this.b;
+        if (iconCompat != null || (i = this.g) == 0) {
+            return iconCompat;
         }
-        return suppressNotification.build();
+        IconCompat e = IconCompat.e(null, "", i);
+        this.b = e;
+        return e;
     }
 }

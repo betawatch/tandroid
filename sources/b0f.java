@@ -1,27 +1,31 @@
 // default package
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class b0f {
-    public static p36 a() {
-        o36 o36Var = (o36) al7.c().a(o36.class);
-        bje bjeVar = o36Var.b;
-        bjeVar.getClass();
-        qaf qafVar = o36Var.a;
-        p36 p36Var = new p36(bjeVar, qafVar, (Executor) o36Var.c.a.get());
-        ofa ofaVar = new ofa();
-        ofaVar.c = p36Var.f;
-        c0e c0eVar = new c0e((byte) 7);
-        c0eVar.c = p36.e();
-        ofaVar.d = new f1f(c0eVar);
-        ey eyVar = new ey(ofaVar, 1);
-        Task task = qafVar.e;
-        wub.c(1, new ee1(qafVar, eyVar, gue.c, task.isSuccessful() ? (String) task.getResult() : c76.c.a(qafVar.g), (byte) 3));
-        ((AtomicInteger) ((bje) p36Var.d.get()).b).incrementAndGet();
-        return p36Var;
+public final class b0f extends c45 {
+    @Override // kh0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
+        return queryLocalInterface instanceof mif ? (mif) queryLocalInterface : new mif(iBinder);
+    }
+
+    @Override // kh0
+    public final int i() {
+        return 11925000;
+    }
+
+    @Override // kh0
+    public final String l() {
+        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
+    }
+
+    @Override // kh0
+    public final String n() {
+        return "com.google.android.gms.clearcut.service.START";
     }
 }

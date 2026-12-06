@@ -1,44 +1,31 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class lpc implements View.OnAttachStateChangeListener {
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        kpc a;
-        mpc mpcVar = (mpc) view.getTag(R.id.tag_view_on_post_draw_state);
-        if (mpcVar == null || (a = bbf.a(view, mpcVar)) == null) {
-            return;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public abstract class lpc {
+    public final mpc a = new mpc();
+
+    public final void a() {
+        mpc mpcVar = this.a;
+        if (!mpcVar.d) {
+            mpcVar.d = true;
+            synchronized (mpcVar.a) {
+                Iterator it = mpcVar.b.values().iterator();
+                while (it.hasNext()) {
+                    mpc.a((AutoCloseable) it.next());
+                }
+                Iterator it2 = mpcVar.c.iterator();
+                while (it2.hasNext()) {
+                    mpc.a((AutoCloseable) it2.next());
+                }
+                mpcVar.c.clear();
+            }
         }
-        ArrayList arrayList = mpcVar.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((gf9) a.a.b).add((e25) obj);
-        }
+        b();
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        kpc kpcVar;
-        mpc mpcVar = (mpc) view.getTag(R.id.tag_view_on_post_draw_state);
-        if (mpcVar == null || (kpcVar = mpcVar.b) == null) {
-            return;
-        }
-        ArrayList arrayList = mpcVar.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((gf9) kpcVar.a.b).remove((e25) obj);
-        }
-        mpcVar.b = null;
+    public void b() {
     }
 }

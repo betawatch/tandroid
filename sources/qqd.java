@@ -1,45 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class qqd {
-    public static final byte[] a = {0, 0, 0, 0, 16, 0, Byte.MIN_VALUE, 0, 0, -86, 0, 56, -101, 113};
-    public static final byte[] b = {0, 0, 33, 7, -45, 17, -122, 68, -56, -63, -54, 0, 0, 0};
+    public static final xu5 a = new xu5("NO_THREAD_ELEMENTS");
+    public static final so2 b = new so2(6);
+    public static final so2 c = new so2(7);
+    public static final so2 d = new so2(8);
 
-    public static boolean a(bd3 bd3Var) {
-        l48 l48Var = new l48(8);
-        int i = m4d.a(bd3Var, l48Var).a;
-        if (i != 1380533830 && i != 1380333108) {
-            return false;
+    public static final void a(oz2 oz2Var, Object obj) {
+        if (obj != a) {
+            if (!(obj instanceof zyb)) {
+                oz2Var.fold(null, c).getClass();
+                lec.d();
+                return;
+            }
+            kz2[] kz2VarArr = ((zyb) obj).b;
+            int length = kz2VarArr.length - 1;
+            if (length < 0) {
+                return;
+            }
+            kz2 kz2Var = kz2VarArr[length];
+            throw null;
         }
-        bd3Var.d(l48Var.a, 0, 4, false);
-        l48Var.N(0);
-        int m = l48Var.m();
-        if (m == 1463899717) {
-            return true;
-        }
-        qnd.c("WavHeaderReader", "Unsupported form type: " + m);
-        return false;
     }
 
-    public static m4d b(int i, bd3 bd3Var, l48 l48Var) {
-        m4d a2 = m4d.a(bd3Var, l48Var);
-        while (true) {
-            int i2 = a2.a;
-            if (i2 == i) {
-                return a2;
-            }
-            a10.p(i2, "Ignoring unknown WAV chunk: ", "WavHeaderReader");
-            long j = a2.b;
-            long j2 = 8 + j;
-            if (j % 2 != 0) {
-                j2 = 9 + j;
-            }
-            if (j2 > 2147483647L) {
-                throw o48.d("Chunk is too large (~2GB+) to skip; id: " + i2);
-            }
-            bd3Var.l((int) j2, false);
-            a2 = m4d.a(bd3Var, l48Var);
+    public static final Object b(oz2 oz2Var) {
+        Object fold = oz2Var.fold(0, b);
+        fold.getClass();
+        return fold;
+    }
+
+    public static final Object c(oz2 oz2Var, Object obj) {
+        if (obj == null) {
+            obj = b(oz2Var);
         }
+        if (obj == 0) {
+            return a;
+        }
+        if (obj instanceof Integer) {
+            return oz2Var.fold(new zyb(((Number) obj).intValue(), oz2Var), d);
+        }
+        lec.d();
+        return null;
     }
 }

@@ -1,81 +1,117 @@
 // default package
 
 import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.MotionEvent;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class o38 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u38 b;
+public final class o38 extends LinearLayout {
+    public final TextView a;
+    public final n38 b;
+    public ImageView c;
+    public ImageView d;
+    public float e;
+    public boolean f;
+    public ValueAnimator h;
+    public final ImageView n;
+    public final /* synthetic */ q38 r;
 
-    public /* synthetic */ o38(u38 u38Var, byte b) {
-        this.a = b;
-        this.b = u38Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o38(q38 q38Var, Context context) {
+        super(context);
+        this.r = q38Var;
+        setOrientation(0);
+        int i = svb.i6;
+        dp5 dp5Var = q38Var.g1;
+        setBackground(svb.f0(svb.w0(i, dp5Var), 2, -1));
+        n38 n38Var = new n38(this, context);
+        this.b = n38Var;
+        addView(n38Var, n0f.t(-2, -2, 19, 16, 0, 16, 0));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        ImageView imageView2 = this.c;
+        int i2 = svb.E8;
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
+        qwb.s(imageView2, i2, dp5Var, mode);
+        n38Var.addView(this.c, n0f.e(-2, -2, 17));
+        ImageView imageView3 = new ImageView(context);
+        this.d = imageView3;
+        imageView3.setScaleType(scaleType);
+        qwb.s(this.d, i2, dp5Var, mode);
+        this.d.setVisibility(8);
+        n38Var.addView(this.d, n0f.e(-2, -2, 17));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        qwb.X(textView, i2, dp5Var);
+        textView.setTextSize(1, 16.0f);
+        addView(textView, n0f.t(-2, -2, 19, 0, 0, 16, 0));
+        ImageView imageView4 = new ImageView(context);
+        this.n = imageView4;
+        imageView4.setImageResource(R.drawable.msg_text_check);
+        imageView4.setScaleType(scaleType);
+        qwb.s(imageView4, svb.h7, dp5Var, PorterDuff.Mode.MULTIPLY);
+        imageView4.setVisibility(8);
+        addView(imageView4, n0f.o(50, -1));
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(final ValueAnimator valueAnimator) {
-        byte b = this.a;
-        final u38 u38Var = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 1;
-                u38Var.f.f(new Runnable() { // from class: n38
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        ValueAnimator valueAnimator2 = valueAnimator;
-                        u38 u38Var2 = u38Var;
-                        switch (b3) {
-                            case 0:
-                                u38Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                vp8 vp8Var = u38Var2.a;
-                                if (vp8Var != null) {
-                                    vp8Var.c0();
-                                    break;
-                                }
-                                break;
-                            default:
-                                u38Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                vp8 vp8Var2 = u38Var2.a;
-                                if (vp8Var2 != null) {
-                                    vp8Var2.c0();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 0;
-                u38Var.f.f(new Runnable() { // from class: n38
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        ValueAnimator valueAnimator2 = valueAnimator;
-                        u38 u38Var2 = u38Var;
-                        switch (b32) {
-                            case 0:
-                                u38Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                vp8 vp8Var = u38Var2.a;
-                                if (vp8Var != null) {
-                                    vp8Var.c0();
-                                    break;
-                                }
-                                break;
-                            default:
-                                u38Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                vp8 vp8Var2 = u38Var2.a;
-                                if (vp8Var2 != null) {
-                                    vp8Var2.c0();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
+    public final void a(int i, boolean z, boolean z2) {
+        if (!z2) {
+            this.c.setImageResource(i);
+            return;
         }
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.h = null;
+            a(i, false, false);
+            return;
+        }
+        this.f = z;
+        this.d.setImageResource(i);
+        this.d.setVisibility(0);
+        this.d.setAlpha(1.0f);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.h = ofFloat;
+        ofFloat.addUpdateListener(new g30((byte) 7, this, z));
+        this.h.addListener(new xw4((Object) this, (byte) 28));
+        this.h.setInterpolator(n63.h);
+        this.h.setDuration(420L);
+        this.h.start();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return true;
+    }
+
+    @Override // android.view.View
+    public final boolean performClick() {
+        q38 q38Var = this.r;
+        o8 o8Var = q38Var.h1;
+        if (o8Var != null && o8Var.isShowing()) {
+            q38Var.h1.d(true);
+        }
+        return super.performClick();
+    }
+
+    public void setIcon(int i) {
+        a(i, true, false);
+    }
+
+    @Override // android.view.View
+    public void setSelected(boolean z) {
+        this.n.setVisibility(z ? 0 : 8);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.a.setText(charSequence);
     }
 }

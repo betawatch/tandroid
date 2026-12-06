@@ -1,108 +1,122 @@
 // default package
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class jfa implements ifa, w81 {
-    public final ifa a;
-    public final String b;
-    public final Set c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class jfa extends s9b {
+    public boolean a = false;
+    public long b = 0;
+    public boolean c = false;
+    public float d;
+    public final Paint e;
 
-    public jfa(ifa ifaVar) {
-        Set set;
-        ifaVar.getClass();
-        this.a = ifaVar;
-        this.b = ifaVar.a() + '?';
-        if (ifaVar instanceof w81) {
-            set = ((w81) ifaVar).b();
-        } else {
-            HashSet hashSet = new HashSet(ifaVar.f());
-            int f = ifaVar.f();
-            for (int i = 0; i < f; i++) {
-                hashSet.add(ifaVar.g(i));
+    public jfa(boolean z) {
+        if (z) {
+            Paint paint = new Paint(1);
+            this.e = paint;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeWidth(ul.M(2.0f));
+        }
+    }
+
+    @Override // s9b
+    public final void b(int i) {
+        Paint paint = this.e;
+        if (paint != null) {
+            paint.setColor(i);
+        }
+    }
+
+    @Override // s9b
+    public final void c(boolean z) {
+        this.a = z;
+    }
+
+    @Override // s9b
+    public final void d() {
+        this.b = System.currentTimeMillis();
+        this.c = true;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = this.e;
+        if (paint == null) {
+            paint = svb.d2;
+        }
+        Paint paint2 = paint;
+        int i = 0;
+        while (i < 3) {
+            if (i == 0) {
+                paint2.setAlpha((int) (this.d * 255.0f));
+            } else if (i == 2) {
+                paint2.setAlpha((int) ((1.0f - this.d) * 255.0f));
+            } else {
+                paint2.setAlpha(yt7.d4);
             }
-            set = hashSet;
+            float M = (ul.M(5.0f) * i) + (ul.M(5.0f) * this.d);
+            float f = 8.0f;
+            Canvas canvas2 = canvas;
+            canvas2.drawLine(M, ul.M(this.a ? 3.0f : 4.0f), M + ul.M(4.0f), ul.M(this.a ? 7.0f : 8.0f), paint2);
+            float M2 = ul.M(this.a ? 11.0f : 12.0f);
+            float M3 = M + ul.M(4.0f);
+            if (this.a) {
+                f = 7.0f;
+            }
+            canvas2.drawLine(M, M2, M3, ul.M(f), paint2);
+            i++;
+            canvas = canvas2;
         }
-        this.c = set;
-    }
-
-    @Override // ifa
-    public final String a() {
-        return this.b;
-    }
-
-    @Override // w81
-    public final Set b() {
-        return this.c;
-    }
-
-    @Override // ifa
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // ifa
-    public final int d(String str) {
-        str.getClass();
-        return this.a.d(str);
-    }
-
-    @Override // ifa
-    public final c7f e() {
-        return this.a.e();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (!this.c) {
+            return;
         }
-        if (obj instanceof jfa) {
-            return yv5.a(this.a, ((jfa) obj).a);
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.b;
+        this.b = currentTimeMillis;
+        if (j > 50) {
+            j = 50;
         }
-        return false;
+        this.d = (j / 500.0f) + this.d;
+        while (true) {
+            float f2 = this.d;
+            if (f2 <= 1.0f) {
+                a();
+                return;
+            }
+            this.d = f2 - 1.0f;
+        }
     }
 
-    @Override // ifa
-    public final int f() {
-        return this.a.f();
+    @Override // s9b
+    public final void e() {
+        this.c = false;
     }
 
-    @Override // ifa
-    public final String g(int i) {
-        return this.a.g(i);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return ul.M(14.0f);
     }
 
-    @Override // ifa
-    public final List getAnnotations() {
-        return this.a.getAnnotations();
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return ul.M(18.0f);
     }
 
-    @Override // ifa
-    public final List h(int i) {
-        return this.a.h(i);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode() * 31;
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 
-    @Override // ifa
-    public final ifa i(int i) {
-        return this.a.i(i);
-    }
-
-    @Override // ifa
-    public final boolean isInline() {
-        return this.a.isInline();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a);
-        sb.append('?');
-        return sb.toString();
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

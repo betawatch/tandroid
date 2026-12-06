@@ -1,34 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class cv9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fv9 b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class cv9 {
+    public long a = Long.MIN_VALUE;
+    public long b = Long.MIN_VALUE;
+    public long c = Long.MIN_VALUE;
+    public long d;
 
-    public /* synthetic */ cv9(fv9 fv9Var, byte b) {
-        this.a = b;
-        this.b = fv9Var;
+    public cv9(long j) {
+        this.d = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fv9 fv9Var = this.b;
-        switch (b) {
-            case 0:
-                fv9Var.c();
-                break;
-            default:
-                fv9Var.a.animate().scaleX(1.0f).scaleY(1.0f).setInterpolator(j63.h).setDuration(280L).start();
-                fv9Var.c = System.currentTimeMillis();
-                fv9Var.invalidate();
-                try {
-                    fv9Var.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-                pl.f3(fv9Var.h, 59500L);
-                break;
+    public final long a() {
+        long j = this.c;
+        if (j == Long.MIN_VALUE) {
+            return 0L;
         }
+        return Math.max(1L, this.d) + j;
     }
 }

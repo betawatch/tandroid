@@ -1,36 +1,71 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-import java.io.Serializable;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class a32 implements t22, dkc, ekc {
-    public final /* synthetic */ g32 a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class a32 extends View {
+    public final int a;
+    public final b83 b;
+    public final m55 c;
+    public final m55 d;
+    public int e;
+    public int f;
 
-    public /* synthetic */ a32(g32 g32Var) {
-        this.a = g32Var;
+    public a32(Context context, int i, b83 b83Var) {
+        super(context);
+        this.c = new m55(2);
+        this.d = new m55(2);
+        this.e = -1;
+        this.f = -1;
+        this.b = b83Var;
+        this.a = i;
     }
 
-    @Override // ekc
-    public final Boolean e(rfc rfcVar, View view, Integer num, Float f, Float f2) {
-        this.a.d0(rfcVar, view);
-        return Boolean.TRUE;
+    private int getStatusBarInset() {
+        WeakHashMap weakHashMap = gpc.a;
+        zad a = zoc.a(this);
+        return a != null ? ul.I0(a, false).b : ul.m;
     }
 
-    @Override // t22
-    public final float get() {
-        g32 g32Var = this.a;
-        float bottom = g32Var.L.getBottom();
-        ul3 ul3Var = g32Var.O;
-        if (ul3Var == null) {
-            return bottom;
+    public final void a() {
+        int width = getWidth();
+        int statusBarInset = getStatusBarInset();
+        if (width == this.e && statusBarInset == this.f) {
+            return;
         }
-        return Math.max(bottom, pl.T1(bottom, ((ul3Var.getPaddingBottom() + (ul3Var.getPaddingTop() + ul3Var.getTop())) + ul3Var.getMetadata().g.a) - pl.M(14.0f), ul3Var.getMetadata().c.a));
+        this.e = width;
+        this.f = statusBarInset;
+        int M = ul.M(12.0f) + statusBarInset;
+        m55 m55Var = this.c;
+        m55Var.c(M, 0);
+        m55Var.setBounds(0, 0, width, ul.M(52.0f) + statusBarInset);
+        m55 m55Var2 = this.d;
+        m55Var2.c(statusBarInset / 3, 0);
+        m55Var2.setBounds(0, 0, width, statusBarInset);
     }
 
-    @Override // dkc
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.d0((rfc) obj, (View) obj2);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        a();
+        int i = this.a;
+        b83 b83Var = this.b;
+        int r1 = svb.r1(0.5f, svb.w0(i, b83Var));
+        m55 m55Var = this.c;
+        m55Var.b(r1);
+        m55Var.draw(canvas);
+        int r12 = svb.r1(0.95f, svb.w0(i, b83Var));
+        m55 m55Var2 = this.d;
+        m55Var2.b(r12);
+        m55Var2.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
     }
 }

@@ -1,14 +1,12 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.Rect;
 import android.view.View;
-import androidx.appcompat.widget.SearchView;
-import org.telegram.messenger.beta.R;
+import android.view.WindowInsets;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class hx0 implements View.OnLayoutChangeListener {
+public final /* synthetic */ class hx0 implements View.OnApplyWindowInsetsListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -17,66 +15,17 @@ public final class hx0 implements View.OnLayoutChangeListener {
         this.b = obj;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
         byte b = this.a;
-        Object[] objArr = 0;
         Object obj = this.b;
         switch (b) {
             case 0:
-                view.removeOnLayoutChangeListener(this);
-                vx0 vx0Var = (vx0) obj;
-                wq0 wq0Var = vx0Var.o0;
-                mx0 mx0Var = vx0Var.x;
-                mx0Var.setSwipeOffsetY(mx0Var.getHeight());
-                vx0Var.f.setAlpha(1.0f);
-                if (vx0Var.I0 != Float.MAX_VALUE) {
-                    mx0Var.setSwipeOffsetAnimationDisallowed(true);
-                    mx0Var.setOffsetY(vx0Var.I0);
-                    mx0Var.setSwipeOffsetAnimationDisallowed(false);
-                }
-                vx0Var.E.l(true, true);
-                co coVar = new co((int[]) null);
-                coVar.d();
-                if (vx0Var.H0 || vx0Var.p()) {
-                    mx0Var.e(mx0Var.getTopActionBarOffsetY() + (-mx0Var.getOffsetY()), false, new ts0(coVar, (byte) 5));
-                } else {
-                    axa axaVar = new axa((Object) mx0Var, (xn4) q32.c0, 0.0f);
-                    bxa bxaVar = new bxa(0.0f);
-                    bxaVar.a(0.75f);
-                    bxaVar.b(500.0f);
-                    axaVar.m = bxaVar;
-                    axaVar.a(new gx0(coVar, objArr == true ? 1 : 0));
-                    axaVar.h();
-                }
-                mx0Var.L = true;
-                if (vx0Var.f0 && wq0Var != null) {
-                    wq0Var.setAlpha(0.0f);
-                    wq0Var.animate().alpha(1.0f).setDuration(220L).start();
-                    break;
-                }
-                break;
+                return ((ay0) obj).r(view, windowInsets);
             case 1:
-                ((f51) obj).m0();
-                break;
+                return ((qy0) obj).S(windowInsets);
             default:
-                SearchView searchView = (SearchView) obj;
-                SearchView.SearchAutoComplete searchAutoComplete = searchView.G;
-                View view2 = searchView.O;
-                if (view2.getWidth() > 1) {
-                    Resources resources = searchView.getContext().getResources();
-                    int paddingLeft = searchView.I.getPaddingLeft();
-                    Rect rect = new Rect();
-                    boolean a = wqc.a(searchView);
-                    int dimensionPixelSize = searchView.g0 ? resources.getDimensionPixelSize(R.dimen.abc_dropdownitem_icon_width) + resources.getDimensionPixelSize(R.dimen.abc_dropdownitem_text_padding_left) : 0;
-                    searchAutoComplete.getDropDownBackground().getPadding(rect);
-                    int i9 = rect.left;
-                    searchAutoComplete.setDropDownHorizontalOffset(a ? -i9 : paddingLeft - (i9 + dimensionPixelSize));
-                    searchAutoComplete.setDropDownWidth((((view2.getWidth() + rect.left) + rect.right) + dimensionPixelSize) - paddingLeft);
-                    break;
-                }
-                break;
+                return ((SecretMediaViewer) obj).f(windowInsets);
         }
     }
 }

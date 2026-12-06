@@ -1,30 +1,46 @@
 // default package
 
-import java.util.function.LongSupplier;
+import java.util.function.IntSupplier;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class bu2 extends rt2 {
-    public long d;
-    public long e;
-    public long f;
+public final class bu2 extends vt2 {
+    public int d;
+    public IntSupplier e;
+    public int f;
+    public int g;
+    public Integer h;
 
-    public final cu2 u(fu2 fu2Var) {
-        long j = this.d;
-        r(j >= this.e && j <= this.f, Long.valueOf(j));
-        final long j2 = this.d;
-        cu2 cu2Var = new cu2(s(), new LongSupplier() { // from class: au2
-            @Override // java.util.function.LongSupplier
-            public final long getAsLong() {
-                return j2;
-            }
-        }, this.e, this.f, this.a);
-        q(fu2Var, cu2Var);
+    public final void u() {
+        this.h = 25;
+    }
+
+    public final cu2 v(ju2 ju2Var) {
+        IntSupplier rx9Var;
+        IntSupplier intSupplier = this.e;
+        if (intSupplier != null) {
+            rx9Var = intSupplier;
+        } else {
+            int i = this.d;
+            r(i >= this.f && i <= this.g, Integer.valueOf(i));
+            rx9Var = new rx9(this.d);
+        }
+        cu2 cu2Var = new cu2(s(), rx9Var, this.f, this.g, this.h, this.a);
+        q(ju2Var, cu2Var);
         return cu2Var;
     }
 
-    public final void v() {
-        this.e = 0L;
-        this.f = Long.MAX_VALUE;
+    public final void w(int i) {
+        this.d = i;
+        this.e = null;
+    }
+
+    public final void x(int i, int i2) {
+        if (i > i2) {
+            eg6.i(f10.h(i, i2, "range ", ".."));
+        } else {
+            this.f = i;
+            this.g = i2;
+        }
     }
 }

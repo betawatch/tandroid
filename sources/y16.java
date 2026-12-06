@@ -1,33 +1,82 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class y16 {
-    public static final y16 a;
-    public static final y16 b;
-    public static final y16 c;
-    public static final y16 d;
-    public static final /* synthetic */ y16[] e;
+public final class y16 extends FrameLayout implements kvb {
+    public final tta a;
+    public final md0 b;
+    public boolean c;
+    public int d;
+    public final /* synthetic */ z16 e;
 
-    static {
-        y16 y16Var = new y16("STATE_FULLY_HIDDEN", 0);
-        a = y16Var;
-        y16 y16Var2 = new y16("STATE_ANIMATING_TO_FULLY_HIDDEN", 1);
-        b = y16Var2;
-        y16 y16Var3 = new y16("STATE_ANIMATING_TO_FULLY_VISIBLE", 2);
-        c = y16Var3;
-        y16 y16Var4 = new y16("STATE_FULLY_VISIBLE", 3);
-        d = y16Var4;
-        e = new y16[]{y16Var, y16Var2, y16Var3, y16Var4};
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y16(z16 z16Var, Context context) {
+        super(context);
+        this.e = z16Var;
+        int i = svb.i6;
+        this.d = svb.x0(null, i, false);
+        tta ttaVar = new tta(context);
+        this.a = ttaVar;
+        ttaVar.setTextSize(16);
+        ttaVar.setEllipsizeByGradient(true);
+        ttaVar.setRightPadding(ul.M(68.0f));
+        qwb.W(ttaVar, svb.j5, null);
+        addView(ttaVar, n0f.d(0, -2.0f, 19, 19.0f, 0.0f, 19.0f, 0.0f));
+        md0 md0Var = new md0(context, false);
+        this.b = md0Var;
+        md0Var.a.a = true;
+        md0Var.setStyle(11);
+        md0Var.setAvatarsTextSize(ul.M(22.0f));
+        addView(md0Var, n0f.d(56, -1.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
+        setBackground(svb.Y(svb.x0(null, i, false), 0, 4));
     }
 
-    public static y16 valueOf(String str) {
-        return (y16) Enum.valueOf(y16.class, str);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        View view = (View) getParent();
+        if (view != null && view.getWidth() > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), TLObject.FLAG_30);
+        }
+        this.c = true;
+        tta ttaVar = this.a;
+        ttaVar.setVisibility(8);
+        super.onMeasure(i, i2);
+        ttaVar.setVisibility(0);
+        ttaVar.getLayoutParams().width = getMeasuredWidth();
+        this.c = false;
+        this.e.g();
+        super.onMeasure(i, i2);
     }
 
-    public static y16[] values() {
-        return (y16[]) e.clone();
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.c) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override // kvb
+    public final void updateColors() {
+        try {
+            int x0 = svb.x0(null, svb.i6, false);
+            if (x0 != this.d) {
+                this.d = x0;
+                svb.H1(getBackground(), x0, true);
+                invalidate();
+            }
+        } catch (Exception e) {
+            if4.g(e, true);
+        }
+    }
+
+    @Override // kvb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

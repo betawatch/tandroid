@@ -1,13 +1,24 @@
 // default package
 
-import java.util.List;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public interface osf extends List {
-    Object b(int i);
+public enum osf {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(zqf.class, zqf.c),
+    s(Integer.class, null),
+    w(Object.class, null);
 
-    osf zzd();
+    public final Class a;
 
-    List zzh();
+    osf(Class cls, Serializable serializable) {
+        this.a = cls;
+    }
 }

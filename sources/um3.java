@@ -2,81 +2,43 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public final class um3 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ ue9 b;
-    public final /* synthetic */ View c;
-    public final /* synthetic */ ViewPropertyAnimator d;
-    public final /* synthetic */ qj3 e;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vm3 b;
 
-    public um3(qj3 qj3Var, ue9 ue9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
-        this.e = qj3Var;
-        this.b = ue9Var;
-        this.d = viewPropertyAnimator;
-        this.c = view;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                this.c.setAlpha(1.0f);
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
+    public /* synthetic */ um3(vm3 vm3Var, byte b) {
+        this.a = b;
+        this.b = vm3Var;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        ue9 ue9Var = this.b;
-        qj3 qj3Var = this.e;
-        ViewPropertyAnimator viewPropertyAnimator = this.d;
+        vm3 vm3Var = this.b;
         switch (b) {
             case 0:
-                viewPropertyAnimator.setListener(null);
-                this.c.setAlpha(1.0f);
-                qj3Var.d(ue9Var);
-                qj3Var.x.remove(ue9Var);
-                qj3Var.A();
+                Runnable runnable = vm3Var.b;
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (animator == vm3Var.e) {
+                    vm3Var.e = null;
+                    break;
+                }
                 break;
             default:
-                viewPropertyAnimator.setListener(null);
-                qj3Var.u(ue9Var);
-                qj3Var.v.remove(ue9Var);
-                qj3Var.A();
-                View view = ue9Var.a;
-                if (view instanceof mh3) {
-                    ((mh3) view).setMoving(false);
+                Runnable runnable2 = vm3Var.b;
+                if (runnable2 != null) {
+                    runnable2.run();
+                }
+                if (animator == vm3Var.e) {
+                    vm3Var.e = null;
                     break;
                 }
                 break;
         }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.e.y();
-                break;
-        }
-    }
-
-    public um3(qj3 qj3Var, ue9 ue9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
-        this.e = qj3Var;
-        this.b = ue9Var;
-        this.c = view;
-        this.d = viewPropertyAnimator;
-    }
-
-    private final void a(Animator animator) {
     }
 }

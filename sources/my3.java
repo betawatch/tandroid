@@ -1,76 +1,177 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class my3 extends r94 {
-    public final sta X;
-    public final /* synthetic */ ny3 Y;
+public final class my3 extends View {
+    public uo2 a;
+    public boolean b;
+    public final int c;
+    public jm d;
+    public final ny3 e;
+    public ImageReceiver f;
+    public long h;
+    public final ur5[] n;
+    public ImageReceiver r;
+    public final z51 s;
+    public boolean w;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public my3(ny3 ny3Var) {
-        super(100, true);
-        this.Y = ny3Var;
-        this.X = new sta();
-        this.O = new as1(this, (byte) 3);
+    public my3(Context context, ny3 ny3Var) {
+        super(context);
+        this.c = uic.t0;
+        this.n = new ur5[2];
+        this.s = new z51(this);
+        setPadding(ul.M(2.0f), ul.M(2.0f), ul.M(2.0f), ul.M(2.0f));
+        this.e = ny3Var;
     }
 
-    @Override // r94
-    public final sta B1(int i) {
-        TLRPC.Document document;
-        ArrayList<TLRPC.DocumentAttribute> arrayList;
-        TLRPC.PhotoSize x;
-        int i2;
-        int i3;
-        sta staVar = this.X;
-        staVar.c = false;
-        Object E = this.Y.c.E(i);
-        if (E instanceof TLRPC.BotInlineResult) {
-            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) E;
-            document = botInlineResult.document;
-            if (document != null) {
-                arrayList = document.attributes;
-            } else {
-                TLRPC.WebDocument webDocument = botInlineResult.content;
-                if (webDocument != null) {
-                    arrayList = webDocument.attributes;
-                } else {
-                    TLRPC.WebDocument webDocument2 = botInlineResult.thumb;
-                    arrayList = webDocument2 != null ? webDocument2.attributes : null;
-                }
+    public final void a(TLRPC.Document document, boolean z) {
+        if (this.h != (document == null ? 0L : document.id)) {
+            jm jmVar = this.d;
+            if (jmVar != null) {
+                jmVar.o(this);
             }
-        } else {
-            if (!(E instanceof TLRPC.Document)) {
-                staVar.c = true;
-                return staVar;
+            if (document == null) {
+                this.b = false;
+                this.h = 0L;
+                this.d = null;
+                return;
             }
-            document = (TLRPC.Document) E;
-            arrayList = document.attributes;
-        }
-        staVar.b = 100.0f;
-        staVar.a = 100.0f;
-        staVar.c = false;
-        if (document != null && (x = ze4.x(document.thumbs, 90, false, null, false)) != null && (i2 = x.w) != 0 && (i3 = x.h) != 0) {
-            staVar.a = i2;
-            staVar.b = i3;
-        }
-        if (arrayList != null) {
-            for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
-                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                    staVar.a = documentAttribute.w;
-                    staVar.b = documentAttribute.h;
-                    break;
-                }
+            this.b = true;
+            this.h = document.id;
+            int i = iz3.y1;
+            jm l = jm.l(this.c, wc6.e(z ? 1 : 16388) ? 3 : 13, document);
+            this.d = l;
+            if (this.w) {
+                l.b(this);
             }
         }
-        return staVar;
     }
 
-    @Override // fe9
-    public final int z() {
-        return A();
+    public float getScale() {
+        return this.s.a(0.15f);
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        this.e.invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.w = true;
+        jm jmVar = this.d;
+        if (jmVar != null) {
+            jmVar.b(this);
+        }
+        ImageReceiver imageReceiver = this.f;
+        if (imageReceiver != null) {
+            imageReceiver.I();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.w = false;
+        jm jmVar = this.d;
+        if (jmVar != null) {
+            jmVar.o(this);
+        }
+        ImageReceiver imageReceiver = this.f;
+        if (imageReceiver != null) {
+            imageReceiver.K();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        ImageReceiver imageReceiver = this.f;
+        if (imageReceiver != null) {
+            imageReceiver.i0(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            this.f.h(canvas, null);
+            return;
+        }
+        jm jmVar = this.d;
+        if (jmVar != null) {
+            jmVar.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            this.d.draw(canvas);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
+        super.onMeasure(makeMeasureSpec, makeMeasureSpec);
+    }
+
+    public void setDrawable(Drawable drawable) {
+        jm jmVar = this.d;
+        if (jmVar != null) {
+            jmVar.o(this);
+        }
+        this.d = null;
+        this.h = 0L;
+        this.b = false;
+        if (this.f == null) {
+            ImageReceiver imageReceiver = new ImageReceiver(null);
+            this.f = imageReceiver;
+            imageReceiver.m0(7);
+            ImageReceiver imageReceiver2 = this.f;
+            imageReceiver2.S0 = true;
+            if (this.w) {
+                imageReceiver2.I();
+            }
+        }
+        this.f.g0(drawable);
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        this.s.c(z);
+    }
+
+    public void setSticker(TLRPC.Document document) {
+        this.b = false;
+        if (document == null) {
+            ImageReceiver imageReceiver = this.f;
+            if (imageReceiver != null) {
+                this.h = 0L;
+                imageReceiver.f();
+                return;
+            }
+            return;
+        }
+        long j = this.h;
+        long j2 = document.id;
+        if (j != j2) {
+            this.h = j2;
+            if (this.f == null) {
+                ImageReceiver imageReceiver2 = new ImageReceiver(null);
+                this.f = imageReceiver2;
+                imageReceiver2.m0(7);
+                ImageReceiver imageReceiver3 = this.f;
+                imageReceiver3.S0 = true;
+                if (this.w) {
+                    imageReceiver3.I();
+                }
+            }
+            this.f.p0(!this.b ? this : this.e);
+            TLRPC.PhotoSize x = df4.x(document.thumbs, 90, false, null, false);
+            String str = "video/webm".equals(document.mime_type) ? "80_80_g" : "80_80";
+            if (!wc6.e(1)) {
+                str = str.concat("_firstframe");
+            }
+            this.f.Z(sr5.b(document), str, sr5.c(x, document), "80_80", null, 0L, null, document, 0);
+        }
     }
 }

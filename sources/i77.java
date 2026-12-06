@@ -1,23 +1,16 @@
 // default package
 
-import android.content.Context;
+import android.transition.Transition;
+import android.widget.PopupWindow;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public interface i77 {
-    boolean b(jlb jlbVar);
+public abstract class i77 {
+    public static void a(PopupWindow popupWindow, Transition transition) {
+        popupWindow.setEnterTransition(transition);
+    }
 
-    boolean c();
-
-    boolean d(s67 s67Var);
-
-    void f(o67 o67Var, boolean z);
-
-    void h(h77 h77Var);
-
-    boolean i(s67 s67Var);
-
-    void j();
-
-    void k(Context context, o67 o67Var);
+    public static void b(PopupWindow popupWindow, Transition transition) {
+        popupWindow.setExitTransition(transition);
+    }
 }

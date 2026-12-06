@@ -1,114 +1,57 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ab0 extends ni6 {
-    public final long a;
-    public final Integer b;
-    public final y80 c;
-    public final long d;
-    public final byte[] e;
-    public final String f;
-    public final long g;
-    public final db0 h;
-    public final ra0 i;
+public final class ab0 {
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public ab0(long j, Integer num, y80 y80Var, long j2, byte[] bArr, String str, long j3, db0 db0Var, ra0 ra0Var) {
-        this.a = j;
-        this.b = num;
-        this.c = y80Var;
-        this.d = j2;
-        this.e = bArr;
-        this.f = str;
-        this.g = j3;
-        this.h = db0Var;
-        this.i = ra0Var;
+    public ab0(String str, String str2, String str3) {
+        if (str == null) {
+            i8d.i("Null crashlyticsInstallId");
+            throw null;
+        }
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof ni6)) {
-            return false;
-        }
-        ni6 ni6Var = (ni6) obj;
-        ab0 ab0Var = (ab0) ni6Var;
-        if (this.a != ab0Var.a) {
-            return false;
-        }
-        Integer num = ab0Var.b;
-        Integer num2 = this.b;
-        if (num2 == null) {
-            if (num != null) {
-                return false;
+        if (obj instanceof ab0) {
+            ab0 ab0Var = (ab0) obj;
+            if (this.a.equals(ab0Var.a)) {
+                String str = ab0Var.b;
+                String str2 = this.b;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    String str3 = ab0Var.c;
+                    String str4 = this.c;
+                    if (str4 != null ? str4.equals(str3) : str3 == null) {
+                        return true;
+                    }
+                }
             }
-        } else if (!num2.equals(num)) {
-            return false;
         }
-        y80 y80Var = ab0Var.c;
-        y80 y80Var2 = this.c;
-        if (y80Var2 == null) {
-            if (y80Var != null) {
-                return false;
-            }
-        } else if (!y80Var2.equals(y80Var)) {
-            return false;
-        }
-        if (this.d != ab0Var.d) {
-            return false;
-        }
-        if (!Arrays.equals(this.e, (ni6Var instanceof ab0 ? (ab0) ni6Var : ab0Var).e)) {
-            return false;
-        }
-        String str = ab0Var.f;
-        String str2 = this.f;
-        if (str2 == null) {
-            if (str != null) {
-                return false;
-            }
-        } else if (!str2.equals(str)) {
-            return false;
-        }
-        if (this.g != ab0Var.g) {
-            return false;
-        }
-        db0 db0Var = ab0Var.h;
-        db0 db0Var2 = this.h;
-        if (db0Var2 == null) {
-            if (db0Var != null) {
-                return false;
-            }
-        } else if (!db0Var2.equals(db0Var)) {
-            return false;
-        }
-        ra0 ra0Var = ab0Var.i;
-        ra0 ra0Var2 = this.i;
-        return ra0Var2 == null ? ra0Var == null : ra0Var2.equals(ra0Var);
+        return false;
     }
 
     public final int hashCode() {
-        long j = this.a;
-        int i = (((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003;
-        Integer num = this.b;
-        int hashCode = (i ^ (num == null ? 0 : num.hashCode())) * 1000003;
-        y80 y80Var = this.c;
-        int hashCode2 = (hashCode ^ (y80Var == null ? 0 : y80Var.hashCode())) * 1000003;
-        long j2 = this.d;
-        int hashCode3 = (((hashCode2 ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ Arrays.hashCode(this.e)) * 1000003;
-        String str = this.f;
-        int hashCode4 = (hashCode3 ^ (str == null ? 0 : str.hashCode())) * 1000003;
-        long j3 = this.g;
-        int i2 = (hashCode4 ^ ((int) ((j3 >>> 32) ^ j3))) * 1000003;
-        db0 db0Var = this.h;
-        int hashCode5 = (i2 ^ (db0Var == null ? 0 : db0Var.hashCode())) * 1000003;
-        ra0 ra0Var = this.i;
-        return hashCode5 ^ (ra0Var != null ? ra0Var.hashCode() : 0);
+        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
+        String str = this.b;
+        int hashCode2 = (hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003;
+        String str2 = this.c;
+        return hashCode2 ^ (str2 != null ? str2.hashCode() : 0);
     }
 
     public final String toString() {
-        return "LogEvent{eventTimeMs=" + this.a + ", eventCode=" + this.b + ", complianceData=" + this.c + ", eventUptimeMs=" + this.d + ", sourceExtension=" + Arrays.toString(this.e) + ", sourceExtensionJsonProto3=" + this.f + ", timezoneOffsetSeconds=" + this.g + ", networkConnectionInfo=" + this.h + ", experimentIds=" + this.i + "}";
+        StringBuilder sb = new StringBuilder("InstallIds{crashlyticsInstallId=");
+        sb.append(this.a);
+        sb.append(", firebaseInstallationId=");
+        sb.append(this.b);
+        sb.append(", firebaseAuthenticationToken=");
+        return f10.k(sb, this.c, "}");
     }
 }

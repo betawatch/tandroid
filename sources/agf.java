@@ -1,21 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class agf {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
+    public final String a;
+    public final String b;
+    public final boolean c;
 
-    public /* synthetic */ agf(f2f f2fVar) {
-        this.a = f2fVar.a;
-        this.b = f2fVar.b;
-        this.c = f2fVar.c;
-        this.d = f2fVar.d;
-        this.e = f2fVar.e;
-        this.f = f2fVar.f;
+    public agf(String str, String str2, boolean z) {
+        r4f.f(str);
+        this.a = str;
+        r4f.f(str2);
+        this.b = str2;
+        this.c = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof agf)) {
+            return false;
+        }
+        agf agfVar = (agf) obj;
+        return o3f.a(this.a, agfVar.a) && o3f.a(this.b, agfVar.b) && o3f.a(null, null) && this.c == agfVar.c;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, 4225, Boolean.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        String str = this.a;
+        if (str != null) {
+            return str;
+        }
+        r4f.h(null);
+        throw null;
     }
 }

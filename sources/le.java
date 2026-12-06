@@ -1,104 +1,73 @@
 // default package
 
-import android.view.View;
+import j$.time.YearMonth;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class le implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
+public final /* synthetic */ class le implements Runnable {
+    public final /* synthetic */ ww7 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ ww7 c;
+    public final /* synthetic */ ww7 d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ int h;
 
-    public /* synthetic */ le(boolean[] zArr, byte b) {
-        this.a = b;
-        this.b = zArr;
+    public /* synthetic */ le(ww7 ww7Var, int i, ww7 ww7Var2, ww7 ww7Var3, int i2, int i3, int i4) {
+        this.a = ww7Var;
+        this.b = i;
+        this.c = ww7Var2;
+        this.d = ww7Var3;
+        this.e = i2;
+        this.f = i3;
+        this.h = i4;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                boolean z = !zArr[0];
-                zArr[0] = z;
-                ((ii2) view).c(z, true);
-                break;
-            case 1:
-                boolean z2 = !zArr[0];
-                zArr[0] = z2;
-                ((ii2) view).c(z2, true);
-                break;
-            case 2:
-                boolean z3 = !zArr[0];
-                zArr[0] = z3;
-                ((ii2) view).c(z3, true);
-                break;
-            case 3:
-                boolean z4 = !zArr[0];
-                zArr[0] = z4;
-                ((ii2) view).c(z4, true);
-                break;
-            case 4:
-                boolean z5 = !zArr[0];
-                zArr[0] = z5;
-                ((ii2) view).c(z5, true);
-                break;
-            case 5:
-                boolean z6 = !zArr[0];
-                zArr[0] = z6;
-                ((ii2) view).c(z6, true);
-                break;
-            case 6:
-                boolean z7 = !zArr[0];
-                zArr[0] = z7;
-                ((ii2) view).c(z7, true);
-                break;
-            case 7:
-                boolean z8 = !zArr[1];
-                zArr[1] = z8;
-                ((ii2) view).c(z8, true);
-                break;
-            case 8:
-                boolean z9 = !zArr[0];
-                zArr[0] = z9;
-                ((ii2) view).c(z9, true);
-                break;
-            case 9:
-                boolean z10 = !zArr[0];
-                zArr[0] = z10;
-                ((ii2) view).c(z10, true);
-                break;
-            case 10:
-                boolean z11 = !zArr[0];
-                zArr[0] = z11;
-                ((ii2) view).c(z11, true);
-                break;
-            case 11:
-                if (view.isEnabled()) {
-                    boolean z12 = !zArr[0];
-                    zArr[0] = z12;
-                    ((ii2) view).c(z12, true);
-                    break;
-                }
-                break;
-            case 12:
-                boolean z13 = !zArr[0];
-                zArr[0] = z13;
-                ((ii2) view).c(z13, true);
-                break;
-            case 13:
-                if (view.isEnabled()) {
-                    boolean z14 = !zArr[0];
-                    zArr[0] = z14;
-                    ((ii2) view).c(z14, true);
-                    break;
-                }
-                break;
-            default:
-                boolean z15 = !zArr[0];
-                zArr[0] = z15;
-                ((ii2) view).c(z15, true);
-                break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        ww7 ww7Var = this.a;
+        int value = ww7Var.getValue();
+        int i = this.b;
+        ww7 ww7Var2 = this.c;
+        ww7 ww7Var3 = this.d;
+        if (value == i) {
+            ww7Var2.setMinValue(1);
+            try {
+                ww7Var2.setMaxValue(YearMonth.of(2024, ww7Var3.getValue() + 1).lengthOfMonth());
+            } catch (Exception e) {
+                if4.g(e, true);
+                ww7Var2.setMaxValue(31);
+            }
+            ww7Var3.setMinValue(0);
+            ww7Var3.setMaxValue(11);
+            return;
+        }
+        if (ww7Var.getValue() != this.e) {
+            ww7Var2.setMinValue(1);
+            try {
+                ww7Var2.setMaxValue(YearMonth.of(ww7Var.getValue(), ww7Var3.getValue() + 1).lengthOfMonth());
+            } catch (Exception e2) {
+                if4.g(e2, true);
+                ww7Var2.setMaxValue(31);
+            }
+            ww7Var3.setMinValue(0);
+            ww7Var3.setMaxValue(11);
+            return;
+        }
+        ww7Var3.setMinValue(0);
+        int i2 = this.f;
+        ww7Var3.setMaxValue(i2);
+        if (ww7Var3.getValue() == i2) {
+            ww7Var2.setMinValue(1);
+            ww7Var2.setMaxValue(this.h);
+            return;
+        }
+        ww7Var2.setMinValue(1);
+        try {
+            ww7Var2.setMaxValue(YearMonth.of(ww7Var.getValue(), ww7Var3.getValue() + 1).lengthOfMonth());
+        } catch (Exception e3) {
+            if4.g(e3, true);
+            ww7Var2.setMaxValue(31);
         }
     }
 }

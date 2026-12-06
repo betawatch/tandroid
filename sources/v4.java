@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class v4 {
     public static int c;
@@ -299,7 +299,7 @@ public final class v4 {
         sb.append("; maxTextLength: ");
         sb.append(accessibilityNodeInfo.getMaxTextLength());
         sb.append("; stateDescription: ");
-        sb.append(i >= 30 ? jra.l(accessibilityNodeInfo) : accessibilityNodeInfo.getExtras().getCharSequence("androidx.view.accessibility.AccessibilityNodeInfoCompat.STATE_DESCRIPTION_KEY"));
+        sb.append(i >= 30 ? wra.l(accessibilityNodeInfo) : accessibilityNodeInfo.getExtras().getCharSequence("androidx.view.accessibility.AccessibilityNodeInfoCompat.STATE_DESCRIPTION_KEY"));
         sb.append("; contentDescription: ");
         sb.append(accessibilityNodeInfo.getContentDescription());
         sb.append("; tooltipText: ");
@@ -307,7 +307,7 @@ public final class v4 {
         sb.append("; viewIdResName: ");
         sb.append(accessibilityNodeInfo.getViewIdResourceName());
         sb.append("; uniqueId: ");
-        sb.append(i >= 33 ? t4.h(accessibilityNodeInfo) : accessibilityNodeInfo.getExtras().getString("androidx.view.accessibility.AccessibilityNodeInfoCompat.UNIQUE_ID_KEY"));
+        sb.append(i >= 33 ? t4.i(accessibilityNodeInfo) : accessibilityNodeInfo.getExtras().getString("androidx.view.accessibility.AccessibilityNodeInfoCompat.UNIQUE_ID_KEY"));
         sb.append("; checkable: ");
         sb.append(accessibilityNodeInfo.isCheckable());
         sb.append("; checked: ");
@@ -340,7 +340,7 @@ public final class v4 {
         sb.append("; visible: ");
         sb.append(accessibilityNodeInfo.isVisibleToUser());
         sb.append("; isTextSelectable: ");
-        sb.append(i >= 33 ? t4.i(accessibilityNodeInfo) : f(TLObject.FLAG_23));
+        sb.append(i >= 33 ? t4.j(accessibilityNodeInfo) : f(TLObject.FLAG_23));
         sb.append("; accessibilityDataSensitive: ");
         sb.append(i >= 34 ? u4.k(accessibilityNodeInfo) : f(64));
         sb.append("; [");

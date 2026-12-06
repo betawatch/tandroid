@@ -1,62 +1,71 @@
 // default package
 
-import android.util.LongSparseArray;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Log;
+import com.google.android.gms.wearable.internal.DataItemAssetParcelable;
+import java.util.HashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public abstract class n2e {
-    public static boolean a;
-    public static boolean b;
-    public static ArrayList c;
-    public static LongSparseArray d;
-    public static ArrayList e;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class n2e extends c4 {
+    public static final Parcelable.Creator<n2e> CREATOR = new u2e(0);
+    public final Uri a;
+    public final HashMap b;
+    public final byte[] c;
 
-    public static ArrayList a(fkc fkcVar) {
-        boolean z;
-        if (fkcVar == null || b) {
-            z = false;
-        } else {
-            ArrayList arrayList = e;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                e = arrayList;
-            }
-            arrayList.add(fkcVar);
-            z = true;
+    public n2e(Uri uri, Bundle bundle, byte[] bArr) {
+        this.a = uri;
+        HashMap hashMap = new HashMap();
+        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
+        r4f.h(classLoader);
+        bundle.setClassLoader(classLoader);
+        for (String str : bundle.keySet()) {
+            Parcelable parcelable = bundle.getParcelable(str);
+            r4f.h(parcelable);
+            hashMap.put(str, (DataItemAssetParcelable) parcelable);
         }
-        b();
-        if (z) {
-            return null;
-        }
-        return c;
+        this.b = hashMap;
+        this.c = bArr;
     }
 
-    public static void b() {
-        if (a || b) {
-            return;
+    public final String toString() {
+        boolean isLoggable = Log.isLoggable("DataItem", 3);
+        StringBuilder sb = new StringBuilder("DataItemParcelable[@");
+        sb.append(Integer.toHexString(hashCode()));
+        byte[] bArr = this.c;
+        sb.append(",dataSz=".concat((bArr == null ? "null" : Integer.valueOf(bArr.length)).toString()));
+        HashMap hashMap = this.b;
+        sb.append(", numAssets=" + hashMap.size());
+        sb.append(", uri=".concat(String.valueOf(this.a)));
+        if (!isLoggable) {
+            sb.append("]");
+            return sb.toString();
         }
-        a = true;
-        c = new ArrayList();
-        d = new LongSparseArray();
-        Utilities.e.b(new sc((byte) 12));
+        sb.append("]\n  assets: ");
+        for (String str : hashMap.keySet()) {
+            sb.append("\n    " + str + ": " + String.valueOf(hashMap.get(str)));
+        }
+        sb.append("\n  ]");
+        return sb.toString();
     }
 
-    public static void c(m11 m11Var) {
-        if (m11Var == null || m11Var.d == null) {
-            return;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.k(parcel, 2, this.a, i);
+        Bundle bundle = new Bundle();
+        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
+        r4f.h(classLoader);
+        bundle.setClassLoader(classLoader);
+        for (Map.Entry entry : this.b.entrySet()) {
+            bundle.putParcelable((String) entry.getKey(), new DataItemAssetParcelable((DataItemAssetParcelable) entry.getValue()));
         }
-        b();
-        m11 m11Var2 = (m11) d.get(m11Var.a);
-        if (m11Var2 != null) {
-            m11Var2.d = m11Var.d;
-        } else {
-            c.add(m11Var);
-            d.put(m11Var.a, m11Var);
-        }
-        byte b2 = 11;
-        pl.r(new sc(b2));
-        pl.f3(new sc(b2), 1000L);
+        u6f.b(parcel, 4, bundle);
+        u6f.c(parcel, 5, this.c);
+        u6f.s(parcel, r);
     }
 }

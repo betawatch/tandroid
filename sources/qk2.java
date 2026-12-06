@@ -1,43 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.util.Log;
+import android.app.Activity;
+import android.widget.LinearLayout;
 
-/* loaded from: classes.dex */
-public final class qk2 {
-    public static final no j = new no("ClearcutLogger.API", new vv5(10), new lo());
-    public final Context a;
-    public final String b;
-    public final int c;
-    public final String d;
-    public final int e;
-    public final dke f;
-    public final sd4 g;
-    public final aje h;
-    public final lkf i;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class qk2 extends LinearLayout {
+    public final /* synthetic */ tk2 a;
 
-    public qk2(Context context) {
-        sd4 sd4Var = new sd4(context, j, null, new arf((byte) 13));
-        aje ajeVar = aje.a;
-        lkf lkfVar = new lkf(context);
-        this.e = -1;
-        dke dkeVar = dke.b;
-        this.f = dkeVar;
-        this.a = context;
-        this.b = context.getPackageName();
-        int i = 0;
-        try {
-            i = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
-        } catch (PackageManager.NameNotFoundException e) {
-            Log.wtf("ClearcutLogger", "This can't happen.", e);
-        }
-        this.c = i;
-        this.e = -1;
-        this.d = "VISION";
-        this.g = sd4Var;
-        this.h = ajeVar;
-        this.f = dkeVar;
-        this.i = lkfVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qk2(tk2 tk2Var, Activity activity) {
+        super(activity);
+        this.a = tk2Var;
+    }
+
+    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a.y0();
     }
 }

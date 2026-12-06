@@ -1,37 +1,54 @@
 // default package
 
-import android.content.DialogInterface;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wy7 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class wy7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ az7 b;
 
-    public /* synthetic */ wy7(boolean[] zArr, long j, byte b) {
+    public /* synthetic */ wy7(az7 az7Var, byte b) {
         this.a = b;
-        this.b = zArr;
-        this.c = j;
+        this.b = az7Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        long j = this.c;
-        boolean[] zArr = this.b;
+        az7 az7Var = this.b;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    cz7.g(j);
+                if (az7Var.g2) {
+                    az7Var.g2 = false;
+                    az7Var.Y1.setLoading(false);
+                    az7Var.V0();
                     break;
                 }
                 break;
-            default:
-                if (!zArr[0]) {
-                    cz7.g(j);
-                    break;
+            case 1:
+                if (!az7Var.e2) {
+                    az7Var.e2 = true;
+                    az7Var.d2 = false;
+                    az7Var.c2 = false;
+                    az7Var.dismiss();
+                    Runnable runnable = az7Var.m2;
+                    if (runnable != null) {
+                        runnable.run();
+                    }
                 }
+                if (!az7Var.f2) {
+                    az7Var.f2 = true;
+                    ta5 ta5Var = az7Var.o2;
+                    if (ta5Var != null) {
+                        ta5Var.run();
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                az7Var.U0();
+                break;
+            default:
+                az7Var.dismiss();
                 break;
         }
     }

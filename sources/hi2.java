@@ -1,284 +1,499 @@
 // default package
 
 import android.content.Context;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.InsetDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.graphics.Shader;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.widget.RemoteViews;
+import android.widget.RemoteViewsService;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.p;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class hi2 extends LinearLayout {
-    public final /* synthetic */ byte a;
-    public Object b;
-    public Object c;
-    public View d;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class hi2 implements RemoteViewsService.RemoteViewsFactory {
+    public ArrayList a;
+    public Context b;
+    public int c;
+    public k5 d;
+    public Paint e;
+    public RectF f;
+    public qm6 g;
+    public qm6 h;
+    public boolean i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hi2(Context context, hvb hvbVar, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 7:
-                super(context);
-                setOrientation(1);
-                FrameLayout frameLayout = new FrameLayout(context);
-                frameLayout.setClipChildren(false);
-                frameLayout.setClipToPadding(false);
-                apb apbVar = new apb(context, 70, 0);
-                frameLayout.addView(apbVar, j0f.c(-1.0f, -1));
-                vzc vzcVar = new vzc(rt7.z2, context, false);
-                this.b = vzcVar;
-                vzcVar.setStarParticlesView(apbVar);
-                frameLayout.addView(vzcVar, j0f.d(rt7.z2, 170.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
-                vzcVar.setPaused(false);
-                addView(frameLayout, j0f.c(180.0f, -1));
-                TextView textView = new TextView(context);
-                this.c = textView;
-                zt2.s(textView, 1, 20.0f);
-                int i = lvb.j5;
-                jwb.X(textView, i, hvbVar);
-                textView.setGravity(17);
-                addView(textView, j0f.t(-2, -2, 1, 0, 2, 0, 0));
-                TextView textView2 = new TextView(context);
-                this.d = textView2;
-                textView2.setTextSize(1, 14.0f);
-                jwb.X(textView2, i, hvbVar);
-                textView2.setGravity(17);
-                addView(textView2, j0f.t(-2, -2, 1, 0, 9, 0, 18));
-                break;
-            default:
-                setOrientation(1);
-                FrameLayout frameLayout2 = new FrameLayout(context);
-                frameLayout2.setClipChildren(false);
-                frameLayout2.setClipToPadding(false);
-                frameLayout2.addView(new y5b(context, 70, 0), j0f.c(-1.0f, -1));
-                bf0 bf0Var = new bf0(context);
-                this.b = bf0Var;
-                bf0Var.setRoundRadius(pl.M(50.0f));
-                frameLayout2.addView(bf0Var, j0f.d(100, 100.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
-                addView(frameLayout2, j0f.c(150.0f, -1));
-                TextView textView3 = new TextView(context);
-                this.c = textView3;
-                zt2.s(textView3, 1, 20.0f);
-                int i2 = lvb.j5;
-                jwb.X(textView3, i2, hvbVar);
-                textView3.setGravity(17);
-                addView(textView3, j0f.t(-2, -2, 1, 0, 2, 0, 0));
-                ya6 ya6Var = new ya6(context, hvbVar);
-                this.d = ya6Var;
-                jwb.G(ya6Var, lvb.Xc, hvbVar);
-                ya6Var.setTextSize(1, 14.0f);
-                jwb.X(ya6Var, i2, hvbVar);
-                ya6Var.setGravity(17);
-                addView(ya6Var, j0f.t(-2, -2, 1, 0, 9, 0, 18));
-                break;
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final int getCount() {
+        if (this.i) {
+            return 1;
         }
+        return this.a.size() + 1;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        switch (this.a) {
-            case 1:
-                RectF rectF = (RectF) this.b;
-                Paint paint = (Paint) this.c;
-                p pVar = (p) this.d;
-                paint.setColor(lvb.v0(lvb.i5, pVar.e0));
-                int left = pVar.F[0].getLeft() - pl.M(13.0f);
-                float M = pl.M(91.0f);
-                d7 d7Var = pVar.G;
-                if (d7Var.getVisibility() == 0) {
-                    f = d7Var.getAlpha() * pl.M(25.0f);
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final long getItemId(int i) {
+        return i;
+    }
+
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final RemoteViews getLoadingView() {
+        return null;
+    }
+
+    /* JADX WARN: Can't wrap try/catch for region: R(9:117|(1:119)(2:128|(1:130)(9:131|(1:133)(1:135)|134|121|122|123|124|99|100))|120|121|122|123|124|99|100) */
+    /* JADX WARN: Code restructure failed: missing block: B:126:0x03dc, code lost:
+    
+        r0 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:127:0x03dd, code lost:
+    
+        if4.g(r0, true);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:55:0x028e, code lost:
+    
+        if ((r0 instanceof org.telegram.tgnet.TLRPC.TL_messageActionChannelMigrateFrom) == false) goto L110;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:194:0x0533  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x023f  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x0556  */
+    /* JADX WARN: Removed duplicated region for block: B:67:0x05a5  */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x05d2  */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x05d4  */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x05af  */
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final RemoteViews getViewAt(int i) {
+        TLRPC.Chat chat;
+        TLRPC.User user;
+        TLRPC.FileLocation fileLocation;
+        String str;
+        TLRPC.FileLocation fileLocation2;
+        TLRPC.ChatPhoto chatPhoto;
+        boolean z;
+        Bitmap decodeFile;
+        k97 k97Var;
+        TLRPC.Dialog dialog;
+        int i2;
+        int i3;
+        int i4;
+        TLRPC.Chat M0;
+        TLRPC.User user2;
+        CharSequence charSequence;
+        SpannableStringBuilder valueOf;
+        char c;
+        char c2;
+        String charSequence2;
+        char c3;
+        char c4;
+        SpannableStringBuilder spannableStringBuilder;
+        CharSequence charSequence3;
+        CharSequence charSequence4;
+        uc0 uc0Var;
+        TLRPC.UserProfilePhoto userProfilePhoto;
+        ArrayList arrayList = this.a;
+        Context context = this.b;
+        k5 k5Var = this.d;
+        if (this.i) {
+            RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.widget_deleted);
+            remoteViews.setTextViewText(R.id.widget_deleted_text, fg6.M0(2131742374, null));
+            return remoteViews;
+        }
+        if (i >= arrayList.size()) {
+            RemoteViews remoteViews2 = new RemoteViews(context.getPackageName(), R.layout.widget_edititem);
+            remoteViews2.setTextViewText(R.id.widget_edititem_text, fg6.M0(2131743852, null));
+            Bundle bundle = new Bundle();
+            bundle.putInt("appWidgetId", this.c);
+            bundle.putInt("appWidgetType", 0);
+            bundle.putInt("currentAccount", k5Var.a);
+            Intent intent = new Intent();
+            intent.putExtras(bundle);
+            remoteViews2.setOnClickFillInIntent(R.id.widget_edititem, intent);
+            return remoteViews2;
+        }
+        Long l = (Long) arrayList.get(i);
+        CharSequence charSequence5 = "";
+        if (ai3.D(l.longValue())) {
+            user = qh7.s1(k5Var.a).X1(l);
+            if (user != null) {
+                str = ijc.D(user) ? fg6.M0(2131745574, null) : ijc.B(user) ? fg6.M0(2131745939, null) : ijc.z(user) ? fg6.M0(2131749075, null) : nx2.m(0, user.first_name, user.last_name);
+                if (ijc.B(user) || ijc.D(user) || (userProfilePhoto = user.photo) == null || (fileLocation = userProfilePhoto.photo_small) == null || fileLocation.volume_id == 0 || fileLocation.local_id == 0) {
+                    chat = null;
+                    fileLocation = null;
                 } else {
-                    f = 0.0f;
+                    chat = null;
                 }
-                rectF.set(left, pl.M(5.0f), left + ((int) (M + f)), pl.M(37.0f));
-                canvas.drawRoundRect(rectF, pl.M(16.0f), pl.M(16.0f), paint);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(32.0f), TLObject.FLAG_30));
-                break;
-            case 4:
-                TextView textView = (TextView) this.c;
-                TextView textView2 = (TextView) this.b;
-                x89 x89Var = (x89) this.d;
-                int size = View.MeasureSpec.getSize(i2);
-                if (View.MeasureSpec.getMode(i2) != 0) {
-                    int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight()), TLObject.FLAG_31);
-                    textView2.measure(makeMeasureSpec, 0);
-                    textView.measure(makeMeasureSpec, 0);
-                    int y = a10.y(24.0f, (((size - getPaddingTop()) - getPaddingBottom()) - textView2.getMeasuredHeight()) - textView.getMeasuredHeight(), pl.M(130.0f));
-                    LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) x89Var.getLayoutParams();
-                    int i3 = y < pl.M(56.0f) ? 8 : 0;
-                    if (x89Var.getVisibility() != i3) {
-                        x89Var.setVisibility(i3);
-                    }
-                    int max = Math.max(0, y);
-                    layoutParams.height = max;
-                    layoutParams.width = max;
-                }
-                super.onMeasure(i, i2);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setOnClickListener(View.OnClickListener onClickListener) {
-        switch (this.a) {
-            case 5:
-                ((ImageView) this.b).setOnClickListener(onClickListener);
-                break;
-            default:
-                super.setOnClickListener(onClickListener);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hi2(p pVar, Context context) {
-        super(context);
-        this.a = (byte) 1;
-        this.d = pVar;
-        this.b = new RectF();
-        this.c = new Paint(1);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hi2(ii2 ii2Var, Context context, int i) {
-        super(context);
-        this.a = (byte) 0;
-        int i2 = lvb.G6;
-        hvb hvbVar = ii2Var.b;
-        lvb.v0(i2, hvbVar);
-        if (i != 0) {
-            ImageView imageView = new ImageView(context);
-            this.b = imageView;
-            jwb.s(imageView, i2, hvbVar, PorterDuff.Mode.MULTIPLY);
-            imageView.setImageResource(i);
-        }
-        vn vnVar = new vn(context, false, true, false);
-        this.c = vnVar;
-        vnVar.setTextSize(pl.M(13.0f));
-        jwb.U(vnVar, i2, hvbVar);
-        vnVar.setIncludeFontPadding(false);
-        vnVar.setTypeface(pl.o());
-        View view = new View(context);
-        this.d = view;
-        Drawable mutate = getContext().getResources().getDrawable(R.drawable.arrow_more).mutate();
-        jwb.x(this, mutate, i2, hvbVar, PorterDuff.Mode.MULTIPLY);
-        view.setBackground(mutate);
-        if (ag6.a0) {
-            addView(view, j0f.t(16, 16, 16, 11, 0, 3, 0));
-            addView(vnVar, j0f.t(-2, 16, 16, 0, 0, ((ImageView) this.b) != null ? 3 : 11, 0));
-            View view2 = (ImageView) this.b;
-            if (view2 != null) {
-                addView(view2, j0f.t(16, 16, 16, 0, 0, 11, 0));
+            } else {
+                chat = null;
+                fileLocation = null;
+                str = "";
             }
         } else {
-            View view3 = (ImageView) this.b;
-            if (view3 != null) {
-                addView(view3, j0f.t(16, 16, 16, 11, 0, 3, 0));
+            int i5 = k5Var.a;
+            int i6 = k5Var.a;
+            TLRPC.Chat M02 = qh7.s1(i5).M0(Long.valueOf(-l.longValue()));
+            if (M02 != null) {
+                if (se2.p0(M02)) {
+                    String j = vr4.j(i6, M02, false);
+                    TLRPC.Chat M03 = qh7.s1(i6).M0(Long.valueOf(M02.linked_monoforum_id));
+                    if (M03 == null || (chatPhoto = M03.photo) == null || (fileLocation2 = chatPhoto.photo_small) == null || fileLocation2.volume_id == 0 || fileLocation2.local_id == 0) {
+                        fileLocation2 = null;
+                    }
+                    fileLocation = fileLocation2;
+                    str = j;
+                } else {
+                    str = M02.title;
+                    TLRPC.ChatPhoto chatPhoto2 = M02.photo;
+                    if (chatPhoto2 == null || (fileLocation = chatPhoto2.photo_small) == null || fileLocation.volume_id == 0 || fileLocation.local_id == 0) {
+                        chat = M02;
+                        user = null;
+                        fileLocation = null;
+                    }
+                }
+                chat = M02;
+                user = null;
+            } else {
+                chat = M02;
+                user = null;
+                fileLocation = null;
+                str = "";
             }
-            addView(vnVar, j0f.t(-2, 16, 16, ((ImageView) this.b) == null ? 11 : 0, 0, 3, 0));
-            addView(view, j0f.t(16, 16, 16, 0, 0, 11, 0));
         }
-        int i3 = lvb.i6;
-        Drawable Y = lvb.Y(lvb.v0(i3, hvbVar), 16, 16);
-        fwb M = jwb.M(i3);
-        setBackground(Y);
-        jwb.j(this, Y, null, M, hvbVar);
-        setClickable(true);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hi2(Context context, TextView textView, TextView textView2, x89 x89Var) {
-        super(context);
-        this.a = (byte) 4;
-        this.b = textView;
-        this.c = textView2;
-        this.d = x89Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hi2(LaunchActivity launchActivity, int i, ox9 ox9Var, mm0 mm0Var, String str) {
-        super(launchActivity);
-        this.a = (byte) 5;
-        setOrientation(1);
-        setGravity(1);
-        ImageView imageView = new ImageView(launchActivity);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        imageView.setPadding(pl.M(17.0f), pl.M(17.0f), pl.M(17.0f), pl.M(17.0f));
-        hm0 c = ox9Var.c(imageView, mm0Var, false);
-        xq8.r(c, pl.M(26.0f), 3.0f);
-        this.c = c;
-        imageView.setBackground(c);
-        imageView.setForeground(new InsetDrawable((Drawable) lvb.h0(pl.M(52.0f), 0, mo2.o(-1, 51)), pl.M(3.0f)));
-        imageView.setColorFilter(-1);
-        addView(imageView, j0f.t(58, 58, 1, 0, 3, 0, 0));
-        TextView textView = new TextView(launchActivity);
-        this.d = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 12.0f);
-        textView.setSingleLine(true);
-        textView.setGravity(1);
-        addView(textView, j0f.t(-2, -2, 1, 0, 6, 0, 0));
-        imageView.setImageResource(i);
-        textView.setText(str);
-        setContentDescription(str);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hi2(Context context, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 3:
-                super(context);
-                setOrientation(1);
-                bf0 bf0Var = new bf0(context);
-                this.b = bf0Var;
-                bf0Var.setRoundRadius(pl.M(35.0f));
-                addView(bf0Var, j0f.r(70, 70, 1));
-                TextView textView = new TextView(context);
-                this.c = textView;
-                textView.setTypeface(pl.o());
-                textView.setTextSize(1, 20.0f);
-                textView.setGravity(17);
-                addView(textView, j0f.s(-1, -2, 0, 0.0f, 11.33f, 0.0f, 7.0f));
-                TextView textView2 = new TextView(context);
-                this.d = textView2;
-                textView2.setTextSize(1, 14.0f);
-                textView2.setLineSpacing(pl.M(2.0f), 1.0f);
-                textView2.setGravity(17);
-                addView(textView2, j0f.o(-1, -2));
-                break;
-            default:
-                break;
+        RemoteViews remoteViews3 = new RemoteViews(context.getPackageName(), R.layout.shortcut_widget_item);
+        remoteViews3.setTextViewText(R.id.shortcut_widget_item_text, str);
+        if (fileLocation != null) {
+            try {
+                df4.H(uic.t0);
+                decodeFile = BitmapFactory.decodeFile(df4.L(fileLocation, null, true, true).toString());
+            } catch (Throwable th) {
+                th = th;
+                z = true;
+                if4.g(th, z);
+                k97Var = (k97) this.h.f(l.longValue());
+                dialog = (TLRPC.Dialog) this.g.f(l.longValue());
+                if (k97Var != null) {
+                }
+                if (dialog != null) {
+                }
+                i3 = 0;
+                remoteViews3.setViewVisibility(R.id.shortcut_widget_item_badge, 8);
+                Bundle bundle2 = new Bundle();
+                if (ai3.D(l.longValue())) {
+                }
+                bundle2.putInt("currentAccount", k5Var.a);
+                Intent intent2 = new Intent();
+                intent2.putExtras(bundle2);
+                remoteViews3.setOnClickFillInIntent(R.id.shortcut_widget_item, intent2);
+                remoteViews3.setViewVisibility(R.id.shortcut_widget_item_divider, i == getCount() ? 8 : i3);
+                return remoteViews3;
+            }
+        } else {
+            decodeFile = null;
         }
+        try {
+            int M = ul.M(48.0f);
+            Bitmap createBitmap = Bitmap.createBitmap(M, M, Bitmap.Config.ARGB_8888);
+            createBitmap.eraseColor(0);
+            Canvas canvas = new Canvas(createBitmap);
+            if (decodeFile == null) {
+                if (user != null) {
+                    uc0Var = new uc0(0, user);
+                    if (ijc.B(user)) {
+                        uc0Var.f(12);
+                    } else if (ijc.D(user)) {
+                        uc0Var.f(1);
+                    }
+                } else {
+                    uc0Var = new uc0((nvb) null);
+                    int i7 = k5Var.a;
+                    uc0Var.p(chat);
+                }
+                uc0Var.setBounds(0, 0, M, M);
+                uc0Var.draw(canvas);
+            } else {
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(decodeFile, tileMode, tileMode);
+                if (this.e == null) {
+                    this.e = new Paint(1);
+                    this.f = new RectF();
+                }
+                float width = M / decodeFile.getWidth();
+                canvas.save();
+                canvas.scale(width, width);
+                this.e.setShader(bitmapShader);
+                this.f.set(0.0f, 0.0f, decodeFile.getWidth(), decodeFile.getHeight());
+                canvas.drawRoundRect(this.f, decodeFile.getWidth(), decodeFile.getHeight(), this.e);
+                canvas.restore();
+            }
+            canvas.setBitmap(null);
+            remoteViews3.setImageViewBitmap(R.id.shortcut_widget_item_avatar, createBitmap);
+        } catch (Throwable th2) {
+            th = th2;
+            z = true;
+            if4.g(th, z);
+            k97Var = (k97) this.h.f(l.longValue());
+            dialog = (TLRPC.Dialog) this.g.f(l.longValue());
+            if (k97Var != null) {
+            }
+            if (dialog != null) {
+            }
+            i3 = 0;
+            remoteViews3.setViewVisibility(R.id.shortcut_widget_item_badge, 8);
+            Bundle bundle22 = new Bundle();
+            if (ai3.D(l.longValue())) {
+            }
+            bundle22.putInt("currentAccount", k5Var.a);
+            Intent intent22 = new Intent();
+            intent22.putExtras(bundle22);
+            remoteViews3.setOnClickFillInIntent(R.id.shortcut_widget_item, intent22);
+            remoteViews3.setViewVisibility(R.id.shortcut_widget_item_divider, i == getCount() ? 8 : i3);
+            return remoteViews3;
+        }
+        k97Var = (k97) this.h.f(l.longValue());
+        dialog = (TLRPC.Dialog) this.g.f(l.longValue());
+        if (k97Var != null) {
+            long a1 = k97Var.a1();
+            if (ai3.D(a1)) {
+                user2 = qh7.s1(k5Var.a).X1(Long.valueOf(a1));
+                M0 = null;
+            } else {
+                M0 = qh7.s1(k5Var.a).M0(Long.valueOf(-a1));
+                user2 = null;
+            }
+            int color = context.getResources().getColor(R.color.widget_text);
+            if (k97Var.k instanceof TLRPC.TL_messageService) {
+                if (se2.T(chat)) {
+                    TLRPC.MessageAction messageAction = k97Var.k.action;
+                    charSequence4 = charSequence5;
+                    if (!(messageAction instanceof TLRPC.TL_messageActionHistoryClear)) {
+                        charSequence4 = charSequence5;
+                    }
+                    color = context.getResources().getColor(R.color.widget_action_text);
+                    charSequence3 = charSequence4;
+                }
+                charSequence4 = k97Var.v;
+                color = context.getResources().getColor(R.color.widget_action_text);
+                charSequence3 = charSequence4;
+            } else {
+                String str2 = "🎧 ";
+                if (chat == null || M0 != null || (se2.T(chat) && !se2.n0(chat))) {
+                    TLRPC.Message message = k97Var.k;
+                    TLRPC.MessageMedia messageMedia = message.media;
+                    if ((messageMedia instanceof TLRPC.TL_messageMediaPhoto) && (messageMedia.photo instanceof TLRPC.TL_photoEmpty) && messageMedia.ttl_seconds != 0) {
+                        charSequence3 = fg6.M0(2131753932, null);
+                    } else if ((messageMedia instanceof TLRPC.TL_messageMediaDocument) && (messageMedia.document instanceof TLRPC.TL_documentEmpty) && messageMedia.ttl_seconds != 0) {
+                        charSequence3 = fg6.M0(2131753917, null);
+                    } else if (k97Var.z != null) {
+                        if (k97.L4(message)) {
+                            str2 = "📹 ";
+                        } else if (k97.R4(k97Var.k)) {
+                            str2 = "🎤 ";
+                        } else if (!k97Var.J3()) {
+                            str2 = k97.S3(k97Var.k) ? "🖼 " : "📎 ";
+                        }
+                        charSequence3 = str2 + ((Object) k97Var.z);
+                    } else {
+                        if (messageMedia instanceof TLRPC.TL_messageMediaPoll) {
+                            charSequence = "📊 " + ((TLRPC.TL_messageMediaPoll) messageMedia).poll.question.text;
+                        } else if (messageMedia instanceof TLRPC.TL_messageMediaGame) {
+                            charSequence = "🎮 " + k97Var.k.media.game.title;
+                        } else if (k97Var.D == 14) {
+                            charSequence = xg4.q("🎧 ", k97Var.x1(true), " - ", k97Var.z1(true));
+                        } else {
+                            charSequence = k97Var.v;
+                            ul.x1(charSequence, k97Var.a2, null);
+                        }
+                        CharSequence charSequence6 = charSequence;
+                        charSequence3 = charSequence6;
+                        if (k97Var.k.media != null) {
+                            charSequence3 = charSequence6;
+                            if (!k97Var.G3()) {
+                                color = context.getResources().getColor(R.color.widget_action_text);
+                                charSequence3 = charSequence6;
+                            }
+                        }
+                    }
+                } else {
+                    String M04 = k97Var.P3() ? fg6.M0(2131750457, null) : user2 != null ? ijc.k(user2, true).replace("\n", "") : "DELETED";
+                    CharSequence charSequence7 = k97Var.z;
+                    try {
+                        if (charSequence7 != null) {
+                            String charSequence8 = charSequence7.toString();
+                            if (charSequence8.length() > 150) {
+                                charSequence8 = charSequence8.substring(0, yt7.f2);
+                            }
+                            if (k97.L4(k97Var.k)) {
+                                str2 = "📹 ";
+                            } else if (k97.R4(k97Var.k)) {
+                                str2 = "🎤 ";
+                            } else if (!k97Var.J3()) {
+                                str2 = k97.S3(k97Var.k) ? "🖼 " : "📎 ";
+                            }
+                            valueOf = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", str2 + charSequence8.replace('\n', ' '), M04));
+                        } else if (k97Var.k.media == null || k97Var.G3()) {
+                            String str3 = k97Var.k.message;
+                            if (str3 != null) {
+                                if (str3.length() > 150) {
+                                    c = 0;
+                                    str3 = str3.substring(0, yt7.f2);
+                                } else {
+                                    c = 0;
+                                }
+                                Object[] objArr = new Object[2];
+                                objArr[c] = str3.replace('\n', ' ').trim();
+                                objArr[1] = M04;
+                                valueOf = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", objArr));
+                            } else {
+                                valueOf = SpannableStringBuilder.valueOf("");
+                            }
+                        } else {
+                            color = context.getResources().getColor(R.color.widget_action_text);
+                            TLRPC.MessageMedia messageMedia2 = k97Var.k.media;
+                            if (messageMedia2 instanceof TLRPC.TL_messageMediaPoll) {
+                                charSequence2 = xg4.y("📊 \u2068", ((TLRPC.TL_messageMediaPoll) messageMedia2).poll.question.text, "\u2069");
+                            } else if (messageMedia2 instanceof TLRPC.TL_messageMediaGame) {
+                                charSequence2 = xg4.y("🎮 \u2068", messageMedia2.game.title, "\u2069");
+                            } else {
+                                if (k97Var.D == 14) {
+                                    c2 = 1;
+                                    charSequence2 = f10.j("🎧 \u2068", k97Var.x1(true), " - ", k97Var.z1(true), "\u2069");
+                                } else {
+                                    c2 = 1;
+                                    charSequence2 = k97Var.v.toString();
+                                }
+                                c3 = ' ';
+                                c4 = '\n';
+                                String replace = charSequence2.replace(c4, c3);
+                                Object[] objArr2 = new Object[2];
+                                objArr2[0] = replace;
+                                objArr2[c2] = M04;
+                                SpannableStringBuilder valueOf2 = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", objArr2));
+                                valueOf2.setSpan(new lr4(svb.o9, null), M04.length() + 2, valueOf2.length(), 33);
+                                spannableStringBuilder = valueOf2;
+                                spannableStringBuilder.setSpan(new lr4(svb.k9, null), 0, M04.length() + 1, 33);
+                                charSequence3 = spannableStringBuilder;
+                            }
+                            c3 = ' ';
+                            c4 = '\n';
+                            c2 = 1;
+                            String replace2 = charSequence2.replace(c4, c3);
+                            Object[] objArr22 = new Object[2];
+                            objArr22[0] = replace2;
+                            objArr22[c2] = M04;
+                            SpannableStringBuilder valueOf22 = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", objArr22));
+                            valueOf22.setSpan(new lr4(svb.o9, null), M04.length() + 2, valueOf22.length(), 33);
+                            spannableStringBuilder = valueOf22;
+                            spannableStringBuilder.setSpan(new lr4(svb.k9, null), 0, M04.length() + 1, 33);
+                            charSequence3 = spannableStringBuilder;
+                        }
+                        spannableStringBuilder.setSpan(new lr4(svb.k9, null), 0, M04.length() + 1, 33);
+                        charSequence3 = spannableStringBuilder;
+                    } catch (Exception e) {
+                        if4.g(e, true);
+                        charSequence3 = spannableStringBuilder;
+                    }
+                    spannableStringBuilder = valueOf;
+                }
+            }
+            remoteViews3.setTextViewText(R.id.shortcut_widget_item_time, fg6.e1(k97Var.k.date));
+            remoteViews3.setTextViewText(R.id.shortcut_widget_item_message, charSequence3.toString());
+            remoteViews3.setTextColor(R.id.shortcut_widget_item_message, color);
+        } else {
+            if (dialog == null || (i2 = dialog.last_message_date) == 0) {
+                remoteViews3.setTextViewText(R.id.shortcut_widget_item_time, "");
+            } else {
+                remoteViews3.setTextViewText(R.id.shortcut_widget_item_time, fg6.e1(i2));
+            }
+            remoteViews3.setTextViewText(R.id.shortcut_widget_item_message, "");
+        }
+        if (dialog != null || (i4 = dialog.unread_count) <= 0) {
+            i3 = 0;
+            remoteViews3.setViewVisibility(R.id.shortcut_widget_item_badge, 8);
+        } else {
+            i3 = 0;
+            remoteViews3.setTextViewText(R.id.shortcut_widget_item_badge, String.format("%d", Integer.valueOf(i4)));
+            remoteViews3.setViewVisibility(R.id.shortcut_widget_item_badge, 0);
+            if (qh7.s1(k5Var.a).p2(dialog.id, 0L, null)) {
+                remoteViews3.setInt(R.id.shortcut_widget_item_badge, "setBackgroundResource", R.drawable.widget_badge_muted_background);
+            } else {
+                remoteViews3.setInt(R.id.shortcut_widget_item_badge, "setBackgroundResource", R.drawable.widget_badge_background);
+            }
+        }
+        Bundle bundle222 = new Bundle();
+        if (ai3.D(l.longValue())) {
+            bundle222.putLong("userId", l.longValue());
+        } else {
+            bundle222.putLong("chatId", -l.longValue());
+        }
+        bundle222.putInt("currentAccount", k5Var.a);
+        Intent intent222 = new Intent();
+        intent222.putExtras(bundle222);
+        remoteViews3.setOnClickFillInIntent(R.id.shortcut_widget_item, intent222);
+        remoteViews3.setViewVisibility(R.id.shortcut_widget_item_divider, i == getCount() ? 8 : i3);
+        return remoteViews3;
+    }
+
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final int getViewTypeCount() {
+        return 2;
+    }
+
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final boolean hasStableIds() {
+        return true;
+    }
+
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final void onCreate() {
+        a.v();
+    }
+
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final void onDataSetChanged() {
+        ArrayList arrayList = this.a;
+        arrayList.clear();
+        qm6 qm6Var = this.h;
+        qm6Var.b();
+        k5 k5Var = this.d;
+        if (k5Var != null) {
+            int i = k5Var.a;
+            if (uic.h(i).o()) {
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                qm6 qm6Var2 = new qm6();
+                gk7 a0 = gk7.a0(i);
+                int i2 = this.c;
+                qm6 qm6Var3 = this.g;
+                CountDownLatch countDownLatch = new CountDownLatch(1);
+                a0.a.b(new oj7(a0, i2, arrayList, 0, qm6Var3, qm6Var2, arrayList3, arrayList2, countDownLatch));
+                try {
+                    countDownLatch.await();
+                } catch (Exception e) {
+                    a0.p(e, true);
+                }
+                qh7.s1(i).k4(arrayList2, true);
+                qh7.s1(i).d4(arrayList3, true);
+                qm6Var.b();
+                int m = qm6Var2.m();
+                for (int i3 = 0; i3 < m; i3++) {
+                    qm6Var.k(qm6Var2.j(i3), new k97(k5Var.a, (TLRPC.Message) qm6Var2.n(i3), (qm6) null, (qm6) null, false, true));
+                }
+            }
+        }
+    }
+
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final void onDestroy() {
     }
 }

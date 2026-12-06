@@ -1,18 +1,19 @@
 // default package
 
-import android.os.Build;
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class u07 {
-    public byte a = 1;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public Bundle e;
+public final /* synthetic */ class u07 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v07 b;
 
-    public u07() {
-        this.b = Build.VERSION.SDK_INT >= 30;
+    public /* synthetic */ u07(v07 v07Var, byte b) {
+        this.a = b;
+        this.b = v07Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        this.b.m();
     }
 }

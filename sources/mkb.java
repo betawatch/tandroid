@@ -1,13 +1,52 @@
 // default package
 
-import java.util.regex.Pattern;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class mkb {
-    public static final /* synthetic */ int a = 0;
+    public p9c b;
+    public ka4 c;
+    public zx7 d;
+    public long e;
+    public long f;
+    public long g;
+    public byte h;
+    public int i;
+    public long k;
+    public boolean l;
+    public boolean m;
+    public final xx7 a = new xx7();
+    public xp4 j = new xp4((byte) 28);
 
-    static {
-        Pattern.compile("\\$\\{(.*?)\\}");
+    public void a(long j) {
+        this.g = j;
+    }
+
+    public long b(r48 r48Var) {
+        byte[] bArr = r48Var.a;
+        if (bArr[0] != -1) {
+            return -1L;
+        }
+        int i = (bArr[2] & 255) >> 4;
+        if (i == 6 || i == 7) {
+            r48Var.O(4);
+            r48Var.I();
+        }
+        int b = eue.b(i, r48Var);
+        r48Var.N(0);
+        return b;
+    }
+
+    public abstract boolean c(r48 r48Var, long j, xp4 xp4Var);
+
+    public void d(boolean z) {
+        if (z) {
+            this.j = new xp4((byte) 28);
+            this.f = 0L;
+            this.h = (byte) 0;
+        } else {
+            this.h = (byte) 1;
+        }
+        this.e = -1L;
+        this.g = 0L;
     }
 }

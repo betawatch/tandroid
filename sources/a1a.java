@@ -1,36 +1,91 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public class a1a extends c2 implements tz2 {
-    public final wy2 e;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 
-    public a1a(wy2 wy2Var, jz2 jz2Var) {
-        super(jz2Var, true);
-        this.e = wy2Var;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class a1a extends Drawable {
+    public final RectF a = new RectF();
+    public final Paint b;
+    public final TextPaint c;
+    public int d;
+    public String e;
+    public final int f;
+    public int g;
+    public final short h;
+
+    public a1a(int i) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        this.g = yt7.d4;
+        this.h = (short) 255;
+        this.f = i;
+        to9.p(textPaint, ul.M(11.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(ul.M(1.0f));
+        this.e = i != 0 ? i != 2 ? fg6.M0(2131750801, null) : fg6.M0(2131744945, null) : fg6.M0(2131745535, null);
+        this.d = (int) Math.ceil(textPaint.measureText(r4));
     }
 
-    @Override // a06
-    public final boolean A() {
-        return true;
-    }
-
-    @Override // a06
-    public void f(Object obj) {
-        gfc.c(hye.a(this.e), b7e.a(obj));
-    }
-
-    @Override // a06
-    public void g(Object obj) {
-        this.e.resumeWith(b7e.a(obj));
-    }
-
-    @Override // tz2
-    public final tz2 getCallerFrame() {
-        wy2 wy2Var = this.e;
-        if (wy2Var instanceof tz2) {
-            return (tz2) wy2Var;
+    public final void a() {
+        int i = this.f;
+        String M0 = i != 0 ? i != 2 ? fg6.M0(2131750801, null) : fg6.M0(2131744945, null) : fg6.M0(2131745535, null);
+        if (M0.equals(this.e)) {
+            return;
         }
-        return null;
+        this.e = M0;
+        this.d = (int) Math.ceil(this.c.measureText(M0));
+    }
+
+    public final void b(int i) {
+        this.c.setColor(i);
+        this.b.setColor(i);
+        this.g = Color.alpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.a;
+        rectF.set(bounds);
+        canvas.drawRoundRect(rectF, ul.M(2.0f), ul.M(2.0f), this.b);
+        canvas.drawText(this.e, rectF.left + ul.M(5.0f), rectF.top + ul.M(12.0f), this.c);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return ul.M(16.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return ul.M(10.0f) + this.d;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        if (this.h != i) {
+            int i2 = (int) ((i / 255.0f) * this.g);
+            this.b.setAlpha(i2);
+            this.c.setAlpha(i2);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

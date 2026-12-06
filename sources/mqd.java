@@ -1,47 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public abstract class mqd {
-    public static final ct8 a = new ct8("NO_THREAD_ELEMENTS", 19);
-    public static final oo2 b = new oo2(6);
-    public static final oo2 c = new oo2(7);
-    public static final oo2 d = new oo2(8);
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 
-    public static final void a(jz2 jz2Var, Object obj) {
-        if (obj != a) {
-            if (!(obj instanceof syb)) {
-                jz2Var.fold(null, c).getClass();
-                ucc.d();
-                return;
-            }
-            fz2[] fz2VarArr = ((syb) obj).b;
-            int length = fz2VarArr.length - 1;
-            if (length < 0) {
-                return;
-            }
-            fz2 fz2Var = fz2VarArr[length];
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class mqd {
+    public final snd a;
+    public boolean b;
+    public long c;
+    public long d;
+
+    public mqd(snd sndVar) {
+        if (sndVar != null) {
+            this.a = sndVar;
+        } else {
+            i8d.i("ticker");
             throw null;
         }
     }
 
-    public static final Object b(jz2 jz2Var) {
-        Object fold = jz2Var.fold(0, b);
-        fold.getClass();
-        return fold;
+    public final void a() {
+        if (this.b) {
+            fpb.c("This stopwatch is already running.");
+        } else {
+            this.b = true;
+            this.d = this.a.a();
+        }
     }
 
-    public static final Object c(jz2 jz2Var, Object obj) {
-        if (obj == null) {
-            obj = b(jz2Var);
+    public final String toString() {
+        String str;
+        long a = this.b ? (this.a.a() - this.d) + this.c : this.c;
+        TimeUnit timeUnit = a / 86400000000000L > 0 ? TimeUnit.DAYS : a / 3600000000000L > 0 ? TimeUnit.HOURS : a / 60000000000L > 0 ? TimeUnit.MINUTES : a / 1000000000 > 0 ? TimeUnit.SECONDS : a / 1000000 > 0 ? TimeUnit.MILLISECONDS : a / 1000 > 0 ? TimeUnit.MICROSECONDS : TimeUnit.NANOSECONDS;
+        String format = String.format(Locale.ROOT, "%.4g", Double.valueOf(a / r2.convert(1L, timeUnit)));
+        switch (hqd.a[timeUnit.ordinal()]) {
+            case 1:
+                str = "ns";
+                break;
+            case 2:
+                str = "μs";
+                break;
+            case 3:
+                str = "ms";
+                break;
+            case 4:
+                str = "s";
+                break;
+            case 5:
+                str = "min";
+                break;
+            case 6:
+                str = "h";
+                break;
+            case 7:
+                str = "d";
+                break;
+            default:
+                ka5.h();
+                return null;
         }
-        if (obj == 0) {
-            return a;
-        }
-        if (obj instanceof Integer) {
-            return jz2Var.fold(new syb(((Number) obj).intValue(), jz2Var), d);
-        }
-        ucc.d();
-        return null;
+        return xg4.y(format, " ", str);
     }
 }

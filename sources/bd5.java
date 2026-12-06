@@ -1,163 +1,165 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RectF;
-import android.text.TextUtils;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class bd5 {
-    public final asb d;
-    public final asb e;
-    public final asb f;
-    public tb g;
-    public int j;
-    public final Paint a = new Paint(1);
-    public final Paint b = new Paint(1);
-    public final cd5[] c = new cd5[4];
-    public boolean h = true;
-    public final um i = new um(new xc5(this, 1), 320, j63.h, 0);
-    public final RectF k = new RectF();
-    public final RectF l = new RectF();
-    private final Path m = new Path();
+public final class bd5 extends ce9 {
+    public final LongSparseIntArray g3;
+    public final /* synthetic */ td5 h3;
 
-    public bd5() {
-        int i = 0;
-        while (true) {
-            cd5[] cd5VarArr = this.c;
-            if (i >= cd5VarArr.length) {
-                this.a.setColor(lvb.w0(null, lvb.kh, false));
-                this.d = new asb(ag6.M0(2131751778, null), 12.0f, pl.o());
-                asb asbVar = new asb(ag6.M0(2131751776, null), 11.0f, null);
-                asbVar.l(99);
-                asbVar.o(pl.M(200.0f));
-                asbVar.k(pl.M(2.66f));
-                this.e = asbVar;
-                this.f = new asb(ag6.M0(2131751777, null), 14.0f, pl.o());
-                b(null);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bd5(td5 td5Var, LaunchActivity launchActivity) {
+        super(launchActivity, null);
+        this.h3 = td5Var;
+        this.g3 = new LongSparseIntArray();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:31:0x008c  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x00ac  */
+    @Override // ce9, android.view.ViewGroup, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        int i;
+        int i2;
+        View view;
+        bd5 bd5Var = this;
+        td5 td5Var = bd5Var.h3;
+        RectF rectF = td5Var.l2;
+        LongSparseIntArray longSparseIntArray = td5Var.n4;
+        jd5 jd5Var = td5Var.M1;
+        boolean z = jd5Var.K != Float.MAX_VALUE;
+        LongSparseIntArray longSparseIntArray2 = bd5Var.g3;
+        longSparseIntArray2.clear();
+        for (int i3 = 0; i3 < longSparseIntArray.size(); i3++) {
+            longSparseIntArray2.put(longSparseIntArray.keyAt(i3), 1);
+        }
+        longSparseIntArray.clear();
+        int childCount = bd5Var.getChildCount();
+        float f2 = Float.MAX_VALUE;
+        float f3 = 0.0f;
+        int i4 = 0;
+        boolean z2 = false;
+        while (i4 < childCount) {
+            View childAt = bd5Var.getChildAt(i4);
+            ef9 H = bd5Var.H(childAt);
+            if (H == null || (i2 = H.f) == 3 || i2 == 4 || i2 == 5 || i2 == 6 || i2 == 7) {
+                i = childCount;
+            } else {
+                if (i2 == 1) {
+                    View view2 = H.a;
+                    if (view2 instanceof ig5) {
+                        ig5 ig5Var = (ig5) view2;
+                        view = childAt;
+                        i = childCount;
+                        longSparseIntArray.append(ig5Var.getPeerId(), 1);
+                        if (longSparseIntArray2.get(ig5Var.getPeerId(), 0) == 0) {
+                            z2 = true;
+                        } else {
+                            longSparseIntArray2.delete(ig5Var.getPeerId());
+                        }
+                        if (z) {
+                            f3 = Math.max(f3, view.getY() + view.getMeasuredHeight());
+                            f2 = Math.min(f2, Math.max(0.0f, view.getY()));
+                        } else if (!jd5Var.I.contains(H)) {
+                            f2 = Math.min(f2, Math.max(0, view.getTop()));
+                            f3 = Math.max(f3, view.getBottom());
+                        }
+                    }
+                }
+                i = childCount;
+                view = childAt;
+                if (z) {
+                }
+            }
+            i4++;
+            bd5Var = this;
+            childCount = i;
+        }
+        if (longSparseIntArray2.size() > 0) {
+            z2 = true;
+        }
+        if (z2) {
+            td5Var.H1();
+        }
+        if (z) {
+            float f4 = jd5Var.K;
+            float f5 = jd5Var.F;
+            float f6 = 1.0f - f5;
+            f = (f2 * f5) + (f4 * f6);
+            f3 = (f3 * f5) + (f6 * jd5Var.J);
+        } else {
+            f = f2;
+        }
+        if (f2 != Float.MAX_VALUE) {
+            rectF.set((getMeasuredWidth() - (ul.Q1() ? Math.min(ul.M(420.0f), getMeasuredWidth()) : getMeasuredWidth())) >> 1, f, getMeasuredWidth() - r4, Math.min(getMeasuredHeight() - getTranslationY(), f3));
+            canvas.drawRoundRect(rectF, ul.M(13.0f), ul.M(13.0f), td5Var.s2);
+        }
+        canvas.save();
+        canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.h3.I4) {
+            return false;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        super.onLayout(z, i, i2, i3, i4);
+        jd5 jd5Var = this.h3.M1;
+        HashSet hashSet = jd5Var.I;
+        td5 td5Var = jd5Var.L;
+        HashSet hashSet2 = jd5Var.H;
+        if (jd5Var.G == null) {
+            hashSet2.clear();
+            hashSet2.addAll(jd5Var.q);
+            hashSet.clear();
+            hashSet.addAll(jd5Var.p);
+            jd5Var.J = 0.0f;
+            jd5Var.K = Float.MAX_VALUE;
+            if (hashSet2.isEmpty() && hashSet.isEmpty()) {
                 return;
             }
-            cd5VarArr[i] = new cd5(i);
-            i++;
+            bd5 bd5Var = td5Var.F1;
+            int childCount = bd5Var.getChildCount();
+            for (int i6 = 0; i6 < childCount; i6++) {
+                View childAt = bd5Var.getChildAt(i6);
+                ef9 H = bd5Var.H(childAt);
+                if (H != null && (i5 = H.f) != 3 && i5 != 4 && i5 != 5 && i5 != 7 && !hashSet2.contains(H)) {
+                    jd5Var.J = Math.max(jd5Var.J, childAt.getY() + childAt.getMeasuredHeight());
+                    jd5Var.K = Math.min(jd5Var.K, Math.max(0.0f, childAt.getY()));
+                }
+            }
+            jd5Var.F = 0.0f;
+            bd5Var.invalidate();
         }
     }
 
-    public final boolean a(Canvas canvas, float f, float f2) {
-        canvas.save();
-        asb asbVar = this.d;
-        asbVar.p = f - pl.M(132.0f);
-        int f3 = mo2.f(f2, this.j, lvb.w0(null, lvb.kh, false));
-        Paint paint = this.a;
-        paint.setColor(f3);
-        float d = this.i.d(this.h);
-        float j = asbVar.j() + pl.M(86.0f) + pl.M(14.0f);
-        float M = pl.M(28.0f);
-        float M2 = pl.M(232.0f);
-        float h = this.e.h() + pl.M(54.0f) + pl.M(50.0f);
-        float T1 = pl.T1(j, M2, f2);
-        float T12 = pl.T1(M, h, f2);
-        float W1 = pl.W1(f2, pl.M(14.0f), pl.M(16.0f));
-        RectF rectF = pl.P;
-        rectF.set((f - T1) / 2.0f, 0.0f, (f + T1) / 2.0f, T12);
-        canvas.drawRoundRect(rectF, W1, W1, paint);
-        this.m.rewind();
-        this.m.addRoundRect(rectF, W1, W1, Path.Direction.CW);
-        canvas.clipPath(this.m);
-        int M3 = pl.M(18.0f);
-        int M4 = pl.M(30.0f);
-        int i = M3 / 2;
-        int centerY = ((int) rectF.centerY()) - i;
-        int centerY2 = ((int) rectF.centerY()) + i;
-        float M5 = pl.M(10.0f) + pl.M(7.0f) + ((int) rectF.left);
-        float f4 = M3 / 2.0f;
-        float f5 = centerY;
-        float f6 = centerY2;
-        RectF rectF2 = this.k;
-        rectF2.set(M5 - f4, f5, pl.M(10.0f) + pl.M(7.0f) + ((int) rectF.left) + f4, f6);
-        float f7 = f / 2.0f;
-        float f8 = f7 - (r4 << 1);
-        float M6 = (int) ((M2 - pl.M(32.0f)) / 4.0f);
-        float f9 = (int) ((0.5f * M6) + f8);
-        float f10 = M4 / 2.0f;
-        float M7 = (int) (rectF.top + pl.M(27.33f) + f10);
-        RectF rectF3 = this.l;
-        rectF3.set(f9 - f10, (int) ((rectF.top + pl.M(27.33f)) - f10), f9 + f10, M7);
-        pl.c2(f2, rectF2, rectF3, rectF3);
-        cd5[] cd5VarArr = this.c;
-        boolean b = cd5VarArr[0].b(canvas, rectF3, f2);
-        rectF2.set((pl.M(10.0f) + (pl.M(27.0f) + ((int) rectF.left))) - f4, f5, pl.M(10.0f) + pl.M(27.0f) + ((int) rectF.left) + f4, f6);
-        float f11 = (int) ((1.5f * M6) + f8);
-        boolean z = b;
-        rectF3.set(f11 - f10, (int) ((rectF.top + pl.M(27.33f)) - f10), f11 + f10, (int) (rectF.top + pl.M(27.33f) + f10));
-        pl.c2(f2, rectF2, rectF3, rectF3);
-        if (cd5VarArr[1].b(canvas, rectF3, f2)) {
-            z = true;
-        }
-        asbVar.c(f7 - (asbVar.j() / 2.0f), M / 2.0f, pl.T1(1.0f, 0.75f, d) * (1.0f - f2), -1, canvas);
-        rectF2.set((pl.M(10.0f) + (((int) rectF.right) - pl.M(47.0f))) - f4, f5, pl.M(10.0f) + (((int) rectF.right) - pl.M(47.0f)) + f4, f6);
-        float f12 = (int) ((M6 * 2.5f) + f8);
-        rectF3.set(f12 - f10, (int) ((rectF.top + pl.M(27.33f)) - f10), f12 + f10, (int) (rectF.top + pl.M(27.33f) + f10));
-        pl.c2(f2, rectF2, rectF3, rectF3);
-        if (cd5VarArr[2].b(canvas, rectF3, f2)) {
-            z = true;
-        }
-        rectF2.set((pl.M(10.0f) + (((int) rectF.right) - pl.M(27.0f))) - f4, f5, pl.M(10.0f) + (((int) rectF.right) - pl.M(27.0f)) + f4, f6);
-        float f13 = (int) ((M6 * 3.5f) + f8);
-        rectF3.set(f13 - f10, (int) ((rectF.top + pl.M(27.33f)) - f10), f13 + f10, (int) (rectF.top + pl.M(27.33f) + f10));
-        pl.c2(f2, rectF2, rectF3, rectF3);
-        boolean z2 = cd5VarArr[3].b(canvas, rectF3, f2) ? true : z;
-        if (f2 > 0.0f) {
-            this.e.c(pl.M(16.0f) + (rectF.centerX() - (M2 / 2.0f)), pl.M(54.0f), f2, -1, canvas);
-            Paint paint2 = this.b;
-            paint2.setColor(-16777216);
-            paint2.setAlpha((int) (255.0f * f2));
-            canvas.drawRect(rectF.left, h - pl.M(40.0f), rectF.right, pl.M(0.66f) + (h - pl.M(40.0f)), paint2);
-            this.f.c(rectF.centerX() - (this.f.j() / 2.0f), h - pl.M(20.0f), f2, -1, canvas);
-        }
-        canvas.restore();
-        return z2;
-    }
-
-    public final void b(String[] strArr) {
-        this.h = strArr == null;
-        for (int i = 0; i < 4; i++) {
-            cd5 cd5Var = this.c[i];
-            String str = strArr == null ? null : strArr[i];
-            wc2 wc2Var = cd5Var.k;
-            boolean z = cd5Var.f;
-            cd5Var.f = str != null;
-            if (str != null && (cd5Var.d == null || !TextUtils.equals(cd5Var.l, str))) {
-                em emVar = cd5Var.d;
-                if (emVar != null) {
-                    emVar.n(wc2Var);
-                }
-                cd5Var.c = ux3.g(str);
-                int k = nic.k();
-                em emVar2 = new em();
-                emVar2.l = 1.0f;
-                emVar2.n = null;
-                emVar2.o = null;
-                emVar2.g = 21;
-                emVar2.h = k;
-                emVar2.x();
-                em.w();
-                cd5Var.d = emVar2;
-                cd5Var.l = str;
-                emVar2.q(str);
-                cd5Var.c();
-                if (cd5Var.j) {
-                    cd5Var.d.a(wc2Var);
+    @Override // ce9, android.view.View
+    public final void setVisibility(int i) {
+        if (getVisibility() != i) {
+            for (int i2 = 0; i2 < getChildCount(); i2++) {
+                View childAt = getChildAt(i2);
+                if (childAt instanceof ae5) {
+                    this.h3.z0((ae5) childAt, childAt.isAttachedToWindow() && i == 0);
                 }
             }
-            if (cd5Var.f && !z) {
-                cd5Var.e = false;
-            }
         }
-        tb tbVar = this.g;
-        if (tbVar != null) {
-            tbVar.invalidate();
-        }
+        super.setVisibility(i);
     }
 }

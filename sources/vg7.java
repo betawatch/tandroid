@@ -1,19 +1,20 @@
 // default package
 
-import java.util.Arrays;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class vg7 {
-    public long a;
-    public long b;
-    public byte[] c;
+    public final TL_communities.CommunityPeer a;
+    public final TLRPC.Chat b;
+    public final TLRPC.User c;
+    public final TLRPC.Dialog d;
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof vg7)) {
-            return false;
-        }
-        vg7 vg7Var = (vg7) obj;
-        return this.a == vg7Var.a && this.b == vg7Var.b && Arrays.equals(this.c, vg7Var.c);
+    public vg7(TLRPC.Chat chat, TLRPC.Dialog dialog, TLRPC.User user, TL_communities.CommunityPeer communityPeer) {
+        this.a = communityPeer;
+        this.b = chat;
+        this.c = user;
+        this.d = dialog;
     }
 }

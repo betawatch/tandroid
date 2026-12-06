@@ -1,98 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.messenger.Utilities;
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class jx4 extends cx4 {
-    public final /* synthetic */ byte n0 = 0;
-    public final /* synthetic */ Object o0;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class jx4 extends AbstractList implements RandomAccess {
+    public final sw4[] a;
+    public final mx4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jx4(int i, Context context, w73 w73Var, float f, String str) {
-        super(i, context, w73Var, null, true, f, false, false);
-        this.o0 = str;
+    public jx4(sw4[] sw4VarArr, mx4 mx4Var) {
+        this.a = sw4VarArr;
+        this.b = mx4Var;
     }
 
-    @Override // cx4
-    public final void a() {
-        switch (this.n0) {
-            case 1:
-                bjb bjbVar = (bjb) this.o0;
-                bjbVar.N0.setTranslationY(bjbVar.n.getMeasuredHeight() - bjbVar.N0.h());
-                mhb mhbVar = bjbVar.r2;
-                if (mhbVar != null) {
-                    mhbVar.run();
-                    bjbVar.r2 = null;
-                    break;
-                }
-                break;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        return this.b.a(this.a[i]);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final int indexOf(Object obj) {
+        sw4 b = obj instanceof ct6 ? this.b.b((ct6) obj) : null;
+        if (b == null) {
+            return -1;
         }
-    }
-
-    @Override // cx4
-    public final void c(boolean z) {
-        switch (this.n0) {
-            case 1:
-                if (((bjb) this.o0).g0 == 0 && z) {
-                    pl.e3(new icb(this, (byte) 14));
-                    break;
-                }
-                break;
+        g23 g23Var = sw4.k;
+        sw4[] sw4VarArr = this.a;
+        int binarySearch = Arrays.binarySearch(sw4VarArr, b, g23Var);
+        if (binarySearch >= 0 && sw4VarArr[binarySearch] == b) {
+            return binarySearch;
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.n0) {
-            case 1:
-                if (motionEvent.getAction() != 0 || motionEvent.getY() >= h()) {
-                    return super.dispatchTouchEvent(motionEvent);
-                }
-                bjb bjbVar = (bjb) this.o0;
-                bjbVar.M0 = true;
-                bjbVar.d(false);
-                return true;
-            default:
-                return super.dispatchTouchEvent(motionEvent);
+        for (int i = 0; i < sw4VarArr.length; i++) {
+            if (sw4VarArr[i].a == b.a) {
+                return i;
+            }
         }
+        return -1;
     }
 
-    @Override // cx4
-    public final String getTitle() {
-        switch (this.n0) {
-            case 0:
-                return (String) this.o0;
-            default:
-                return super.getTitle();
-        }
+    @Override // java.util.AbstractList, java.util.List
+    public final int lastIndexOf(Object obj) {
+        return indexOf(obj);
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        switch (this.n0) {
-            case 1:
-                super.setTranslationY(f);
-                bjb bjbVar = (bjb) this.o0;
-                if (bjbVar.l2) {
-                    float i = Utilities.i(1.0f - (f / (bjbVar.n.getMeasuredHeight() - bjbVar.N0.h())), 1.0f, 0.0f);
-                    bjbVar.r.b(pl.M(-32.0f) * i);
-                    bjbVar.r.setAlpha(1.0f - (0.6f * i));
-                    bjbVar.j0.setAlpha(1.0f - i);
-                    break;
-                }
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jx4(bjb bjbVar, int i, Context context, w73 w73Var, ms6 ms6Var, boolean z, boolean z2, boolean z3) {
-        super(i, context, w73Var, ms6Var, z, 1.39f, z2, z3);
-        this.o0 = bjbVar;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.a.length;
     }
 }

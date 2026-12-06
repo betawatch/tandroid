@@ -1,83 +1,43 @@
 // default package
 
-import android.util.Property;
+import android.content.DialogInterface;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class sx1 extends Property {
+public final /* synthetic */ class sx1 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatActivityEnterView b;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ ut7 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sx1(ChatActivityEnterView chatActivityEnterView, byte b) {
-        super(Float.class, "attach_scale");
+    public /* synthetic */ sx1(ut7 ut7Var, boolean z, byte b) {
         this.a = b;
-        switch (b) {
-            case 1:
-                this.b = chatActivityEnterView;
-                super(Float.class, "emoji_button_alpha");
-                break;
-            case 2:
-                this.b = chatActivityEnterView;
-                super(Float.class, "attach_layout_translation_x");
-                break;
-            case 3:
-                this.b = chatActivityEnterView;
-                super(Float.class, "message_text_translation_x");
-                break;
-            case 4:
-                this.b = chatActivityEnterView;
-                super(Float.class, "emoji_button_scale");
-                break;
-            default:
-                this.b = chatActivityEnterView;
-                break;
-        }
+        this.c = ut7Var;
+        this.b = z;
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
+        boolean z = this.b;
+        ut7 ut7Var = this.c;
         switch (b) {
             case 0:
-                return Float.valueOf(chatActivityEnterView.F);
-            case 1:
-                return Float.valueOf(chatActivityEnterView.n);
-            case 2:
-                return Float.valueOf(chatActivityEnterView.y);
-            case 3:
-                return Float.valueOf(chatActivityEnterView.H);
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) ut7Var;
+                int i = ChatActivityEnterView.W7;
+                boolean z2 = pc.b(chatActivityEnterView.R, chatActivityEnterView.l()) != null;
+                if (z2 || z) {
+                    ul.f3(new cx1(chatActivityEnterView, z2, (byte) 0), 180L);
+                    break;
+                }
             default:
-                return Float.valueOf(chatActivityEnterView.h);
-        }
-    }
-
-    @Override // android.util.Property
-    public final void set(Object obj, Object obj2) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                chatActivityEnterView.F = ((Float) obj2).floatValue();
-                chatActivityEnterView.q2();
-                break;
-            case 1:
-                chatActivityEnterView.n = ((Float) obj2).floatValue();
-                chatActivityEnterView.v2();
-                break;
-            case 2:
-                chatActivityEnterView.y = ((Float) obj2).floatValue();
-                chatActivityEnterView.q2();
-                break;
-            case 3:
-                chatActivityEnterView.H = ((Float) obj2).floatValue();
-                chatActivityEnterView.z2();
-                break;
-            default:
-                chatActivityEnterView.h = ((Float) obj2).floatValue();
-                chatActivityEnterView.v2();
+                kjb kjbVar = (kjb) ut7Var;
+                kjbVar.B2 = false;
+                kjbVar.Y0.x(7, true);
+                if (z) {
+                    kjbVar.p(true);
+                    break;
+                }
                 break;
         }
     }

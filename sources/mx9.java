@@ -1,20 +1,35 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class mx9 extends ViewOutlineProvider {
-    public final /* synthetic */ wx9 a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class mx9 implements ty9 {
+    public final nx9 a;
+    public final ty9 b;
 
-    public mx9(wx9 wx9Var) {
-        this.a = wx9Var;
+    public mx9(nx9 nx9Var, ty9 ty9Var) {
+        this.a = nx9Var;
+        this.b = ty9Var;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), (1.0f - this.a.U) * pl.M(12.0f));
+    @Override // ty9
+    public final void a(int i, int i2) {
+        if (this.a.W != i || this.a.X != i2) {
+            this.a.W = i;
+            this.a.X = i2;
+            ul.e3(new lx9(this, (byte) 0));
+        }
+        this.b.a(i, i2);
+    }
+
+    @Override // ty9
+    public final boolean b() {
+        return this.b.b();
+    }
+
+    @Override // ty9
+    public final Surface getSurface() {
+        return this.b.getSurface();
     }
 }

@@ -1,58 +1,34 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.text.style.URLSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class np1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
+public final /* synthetic */ class np1 implements nkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ np1(int i, int i2, String str, boolean z) {
-        this.e = str;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
+    public /* synthetic */ np1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // nkc
+    public final Object a(Object obj) {
         byte b = this.a;
-        Object obj = this.e;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
         switch (b) {
             case 0:
-                bw1 bw1Var = (bw1) obj;
-                bw1Var.getMessagesController().b0(bw1Var.l6, ne2.T(bw1Var.e) ? bw1Var.l6 : 0L, this.b, this.d, this.c, new ho1(bw1Var, (byte) 24));
-                break;
+                gw1 gw1Var = (gw1) obj3;
+                View view = (View) obj2;
+                gw1Var.m6((URLSpan) obj, false, gw1Var.v5, view instanceof qd2 ? (qd2) view : null);
+                return Boolean.TRUE;
             default:
-                final String str = (String) obj;
-                TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
-                getuniquestargift.slug = str;
-                final int i = this.b;
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
-                final int i2 = this.d;
-                final boolean z = this.c;
-                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() { // from class: fz7
-                    @Override // org.telegram.tgnet.RequestDelegate
-                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        pl.e3(new d31(tLObject, i, z, i2, str));
-                    }
-                });
-                break;
+                return wn8.d((View) obj, (String) obj3, (String) obj2, null, null);
         }
-    }
-
-    public /* synthetic */ np1(bw1 bw1Var, int i, int i2, boolean z) {
-        this.e = bw1Var;
-        this.b = i;
-        this.d = i2;
-        this.c = z;
     }
 }

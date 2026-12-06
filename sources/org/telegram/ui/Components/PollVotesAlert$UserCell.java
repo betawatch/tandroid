@@ -12,17 +12,17 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public class PollVotesAlert$UserCell extends LinearLayout implements evb {
+public class PollVotesAlert$UserCell extends LinearLayout implements kvb {
     public ArrayList E;
-    public final /* synthetic */ jp8 F;
-    public final bf0 a;
-    public final gta b;
+    public final /* synthetic */ rp8 F;
+    public final gf0 a;
+    public final tta b;
     public final TextView c;
     public final TextView d;
-    public final pc0 e;
-    public final i9b f;
+    public final uc0 e;
+    public final r9b f;
     public TLRPC.User h;
     public TLRPC.Chat n;
     public CharSequence r;
@@ -32,43 +32,43 @@ public class PollVotesAlert$UserCell extends LinearLayout implements evb {
     public float y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public PollVotesAlert$UserCell(jp8 jp8Var, Context context) {
+    public PollVotesAlert$UserCell(rp8 rp8Var, Context context) {
         super(context);
-        this.F = jp8Var;
+        this.F = rp8Var;
         this.y = 1.0f;
         setOrientation(0);
         setLayoutDirection(3);
         setWillNotDraw(false);
-        setPadding(pl.M(12.0f), 0, pl.M(12.0f), 0);
-        this.e = new pc0((hvb) null);
-        bf0 bf0Var = new bf0(context);
-        this.a = bf0Var;
-        bf0Var.setRoundRadius(pl.M(18.0f));
-        addView(bf0Var, j0f.t(34, 34, 16, 0, 0, 11, 0));
-        gta gtaVar = new gta(context);
-        this.b = gtaVar;
-        int i = lvb.j5;
-        jwb.W(gtaVar, i, null);
-        gtaVar.setTypeface(pl.o());
-        gtaVar.setTextSize(16);
-        gtaVar.setGravity((ag6.a0 ? 5 : 3) | 16);
-        addView(gtaVar, j0f.q(0, 24, 1.0f, 16, 0, 0, 0, 0));
+        setPadding(ul.M(12.0f), 0, ul.M(12.0f), 0);
+        this.e = new uc0((nvb) null);
+        gf0 gf0Var = new gf0(context);
+        this.a = gf0Var;
+        gf0Var.setRoundRadius(ul.M(18.0f));
+        addView(gf0Var, n0f.t(34, 34, 16, 0, 0, 11, 0));
+        tta ttaVar = new tta(context);
+        this.b = ttaVar;
+        int i = svb.j5;
+        qwb.W(ttaVar, i, null);
+        ttaVar.setTypeface(ul.o());
+        ttaVar.setTextSize(16);
+        ttaVar.setGravity((fg6.a0 ? 5 : 3) | 16);
+        addView(ttaVar, n0f.q(0, 24, 1.0f, 16, 0, 0, 0, 0));
         TextView textView = new TextView(context);
         this.c = textView;
-        jwb.X(textView, lvb.r5, null);
+        qwb.X(textView, svb.r5, null);
         textView.setTextSize(1, 13.0f);
-        addView(textView, j0f.q(-2, -2, 0.0f, 21, 4, 0, 2, 0));
+        addView(textView, n0f.q(-2, -2, 0.0f, 21, 4, 0, 2, 0));
         TextView textView2 = new TextView(context);
         this.d = textView2;
-        jwb.X(textView2, i, null);
+        qwb.X(textView2, i, null);
         textView2.setTextSize(1, 13.0f);
-        addView(textView2, j0f.q(-2, -2, 0.0f, 21, 2, 0, 4, 0));
-        this.f = new i9b(20, gtaVar);
+        addView(textView2, n0f.q(-2, -2, 0.0f, 21, 2, 0, 4, 0));
+        this.f = new r9b(20, ttaVar);
     }
 
-    @Override // evb
+    @Override // kvb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(lvb.z9));
+        hashSet.add(Integer.valueOf(svb.z9));
     }
 
     public float getPlaceholderAlpha() {
@@ -98,46 +98,46 @@ public class PollVotesAlert$UserCell extends LinearLayout implements evb {
         int M2;
         int M3;
         int M4;
-        jp8 jp8Var = this.F;
-        RectF rectF = jp8Var.C1;
-        Paint paint = jp8Var.w1;
+        rp8 rp8Var = this.F;
+        RectF rectF = rp8Var.C1;
+        Paint paint = rp8Var.w1;
         if (this.x || this.y != 0.0f) {
             paint.setAlpha((int) (this.y * 255.0f));
-            bf0 bf0Var = this.a;
-            canvas.drawCircle((bf0Var.getMeasuredWidth() / 2) + bf0Var.getLeft(), (bf0Var.getMeasuredHeight() / 2) + bf0Var.getTop(), bf0Var.getMeasuredWidth() / 2, paint);
+            gf0 gf0Var = this.a;
+            canvas.drawCircle((gf0Var.getMeasuredWidth() / 2) + gf0Var.getLeft(), (gf0Var.getMeasuredHeight() / 2) + gf0Var.getTop(), gf0Var.getMeasuredWidth() / 2, paint);
             if (this.w % 2 == 0) {
-                M = pl.M(65.0f);
-                M2 = pl.M(48.0f);
+                M = ul.M(65.0f);
+                M2 = ul.M(48.0f);
             } else {
-                M = pl.M(65.0f);
-                M2 = pl.M(60.0f);
+                M = ul.M(65.0f);
+                M2 = ul.M(60.0f);
             }
-            if (ag6.a0) {
+            if (fg6.a0) {
                 M = (getMeasuredWidth() - M) - M2;
             }
-            rectF.set(M, r6 - pl.M(4.0f), M + M2, pl.M(4.0f) + r6);
-            canvas.drawRoundRect(rectF, pl.M(4.0f), pl.M(4.0f), paint);
+            rectF.set(M, r6 - ul.M(4.0f), M + M2, ul.M(4.0f) + r6);
+            canvas.drawRoundRect(rectF, ul.M(4.0f), ul.M(4.0f), paint);
             if (this.w % 2 == 0) {
-                M3 = pl.M(119.0f);
-                M4 = pl.M(60.0f);
+                M3 = ul.M(119.0f);
+                M4 = ul.M(60.0f);
             } else {
-                M3 = pl.M(131.0f);
-                M4 = pl.M(80.0f);
+                M3 = ul.M(131.0f);
+                M4 = ul.M(80.0f);
             }
-            if (ag6.a0) {
+            if (fg6.a0) {
                 M3 = (getMeasuredWidth() - M3) - M4;
             }
-            rectF.set(M3, r6 - pl.M(4.0f), M3 + M4, pl.M(4.0f) + r6);
-            canvas.drawRoundRect(rectF, pl.M(4.0f), pl.M(4.0f), paint);
+            rectF.set(M3, r6 - ul.M(4.0f), M3 + M4, ul.M(4.0f) + r6);
+            canvas.drawRoundRect(rectF, ul.M(4.0f), ul.M(4.0f), paint);
         }
         if (this.s) {
-            canvas.drawLine(ag6.a0 ? 0.0f : pl.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ag6.a0 ? pl.M(64.0f) : 0), getMeasuredHeight() - 1, lvb.j0);
+            canvas.drawLine(fg6.a0 ? 0.0f : ul.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (fg6.a0 ? ul.M(64.0f) : 0), getMeasuredHeight() - 1, svb.j0);
         }
     }
 
     @Override // android.widget.LinearLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(48.0f) + (this.s ? 1 : 0), TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ul.M(48.0f) + (this.s ? 1 : 0), TLObject.FLAG_30));
     }
 
     public void setPlaceholderAlpha(float f) {
@@ -145,25 +145,25 @@ public class PollVotesAlert$UserCell extends LinearLayout implements evb {
         invalidate();
     }
 
-    @Override // evb
+    @Override // kvb
     public final void updateColors() {
-        i9b i9bVar = this.f;
-        if (i9bVar != null) {
+        r9b r9bVar = this.f;
+        if (r9bVar != null) {
             try {
-                cm cmVar = i9bVar.a;
-                if (!(cmVar != null) || cmVar.G == null) {
+                hm hmVar = r9bVar.a;
+                if (!(hmVar != null) || hmVar.G == null) {
                     return;
                 }
-                int i = lvb.z9;
-                jp8 jp8Var = this.F;
-                dn dnVar = jp8.H1;
-                cmVar.k(Integer.valueOf(lvb.v0(i, jp8Var.H0)));
-                gta gtaVar = this.b;
-                if (gtaVar != null) {
-                    gtaVar.invalidate();
+                int i = svb.z9;
+                rp8 rp8Var = this.F;
+                in inVar = rp8.H1;
+                hmVar.k(Integer.valueOf(svb.w0(i, rp8Var.H0)));
+                tta ttaVar = this.b;
+                if (ttaVar != null) {
+                    ttaVar.invalidate();
                 }
             } catch (Exception e) {
-                ef4.g(e, true);
+                if4.g(e, true);
             }
         }
     }

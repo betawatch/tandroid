@@ -1,30 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.Map;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class d54 implements rz9 {
-    @Override // rz9
-    public final int a() {
-        return 0;
+public final class d54 extends zs5 {
+    public static final d54 h = new d54(ng9.h, 0);
+
+    @Override // zs5, r3
+    public final Map a() {
+        return this.e;
     }
 
-    @Override // rz9
-    public final boolean i() {
-        return true;
-    }
-
-    @Override // rz9
-    public final int m(long j) {
-        return 0;
-    }
-
-    @Override // rz9
-    public final int p(nm4 nm4Var, rb3 rb3Var, int i) {
-        rb3Var.setFlags(4);
-        return -4;
-    }
-
-    @Override // rz9
-    public final void g() {
+    @Override // zs5
+    /* renamed from: m */
+    public final ct5 a() {
+        return this.e;
     }
 }

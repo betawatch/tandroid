@@ -1,33 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hx5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m7 b;
+public final class hx5 extends FrameLayout {
+    public TextView a;
 
-    public /* synthetic */ hx5(m7 m7Var, byte b) {
-        this.a = b;
-        this.b = m7Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        m7 m7Var = this.b;
-        switch (b) {
-            case 0:
-                pl.G3(m7Var);
-                break;
-            case 1:
-                pl.G3(m7Var);
-                break;
-            case 2:
-                pl.G3(m7Var);
-                break;
-            default:
-                pl.G3(m7Var);
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(84.0f), TLObject.FLAG_30));
     }
 }

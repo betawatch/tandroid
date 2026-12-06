@@ -1,48 +1,49 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class f58 extends AnimatorListenerAdapter {
+public final class f58 implements ActionMode.Callback {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ g58 b;
 
-    public /* synthetic */ f58(g58 g58Var, byte b) {
-        this.a = b;
-        this.b = g58Var;
+    @Override // android.view.ActionMode.Callback
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        byte b = this.a;
+        return false;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        EditTextBoldCursor editTextBoldCursor;
+    @Override // android.view.ActionMode.Callback
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
         byte b = this.a;
-        g58 g58Var = this.b;
-        switch (b) {
-            case 0:
-                n58 n58Var = g58Var.d;
-                if (!n58Var.Q) {
-                    n58Var.b0 = 1.0f;
-                    n58Var.h(1.0f);
-                    break;
-                }
-                break;
-            default:
-                n58 n58Var2 = g58Var.d;
-                if (!n58Var2.Q) {
-                    oh5 oh5Var = g58Var.c;
-                    if (oh5Var != null) {
-                        oh5Var.run();
-                    }
-                    if (tla.p == 1 && n58Var2.y.getVisibility() != 0 && (editTextBoldCursor = n58Var2.r) != null) {
-                        editTextBoldCursor.requestFocus();
-                        pl.G3(n58Var2.r);
-                        break;
-                    }
-                }
-                break;
-        }
+        return false;
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        return false;
+    }
+
+    private final void a(ActionMode actionMode) {
+    }
+
+    private final void b(ActionMode actionMode) {
+    }
+
+    private final void c(ActionMode actionMode) {
+    }
+
+    private final void d(ActionMode actionMode) {
+    }
+
+    private final void e(ActionMode actionMode) {
     }
 }

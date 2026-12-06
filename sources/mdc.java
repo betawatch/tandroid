@@ -1,26 +1,67 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class mdc implements ValueAnimator.AnimatorUpdateListener {
-    public int a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ qdc c;
+public final class mdc extends zg4 {
+    public final /* synthetic */ vdc Y;
 
-    public mdc(qdc qdcVar, int i) {
-        this.c = qdcVar;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mdc(vdc vdcVar, int i, ldc ldcVar) {
+        super(5, i, ldcVar);
+        this.Y = vdcVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int floatValue = (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * this.b);
-        qdc qdcVar = this.c;
-        qdcVar.O = true;
-        qdcVar.n.scrollBy(0, floatValue - this.a);
-        qdcVar.O = false;
-        this.a = floatValue;
+    @Override // zg4
+    public final boolean A1() {
+        vdc vdcVar = this.Y;
+        return vdcVar.n.getAdapter() == vdcVar.w;
+    }
+
+    @Override // l96
+    public final boolean X0() {
+        return fg6.a0;
+    }
+
+    @Override // ba5, l96, pe9
+    public final int n0(int i, ij2 ij2Var, bf9 bf9Var) {
+        int i2;
+        View m;
+        vdc vdcVar = this.Y;
+        if (vdcVar.O) {
+            return super.n0(i, ij2Var, bf9Var);
+        }
+        int i3 = 0;
+        if (vdcVar.M != null) {
+            return 0;
+        }
+        if (vdcVar.N) {
+            while (true) {
+                i2 = 1;
+                if (i3 >= r()) {
+                    break;
+                }
+                ldc ldcVar = vdcVar.n;
+                View q = q(i3);
+                ldcVar.getClass();
+                int S = RecyclerView.S(q);
+                if (S < 1) {
+                    i2 = S;
+                    break;
+                }
+                i3++;
+            }
+            if (i2 == 0 && (m = vdcVar.r.m(i2)) != null && m.getTop() - i > ul.M(58.0f)) {
+                i = m.getTop() - ul.M(58.0f);
+            }
+        }
+        return super.n0(i, ij2Var, bf9Var);
+    }
+
+    @Override // ba5, l96, pe9
+    public final boolean x0() {
+        return false;
     }
 }

@@ -1,26 +1,25 @@
 // default package
 
-import android.content.Context;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class u7a extends aab {
-    public final /* synthetic */ x6a H3;
+public final class u7a extends FrameLayout {
+    public FrameLayout a;
+    public gj b;
+    public kr8 c;
+    public String d;
+    public ValueAnimator e;
+    public float f;
+    public Boolean h;
+    public ValueAnimator n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u7a(x6a x6aVar, Context context, int i, hvb hvbVar) {
-        super(i, hvbVar, context);
-        this.H3 = x6aVar;
-    }
-
-    @Override // aab
-    public final boolean H1() {
-        return rc6.e(16388) || this.H3.G.a0 == 4;
-    }
-
-    @Override // aab
-    public final void N1(int i) {
-        super.N1(i);
-        this.H3.d(false);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setPadding(ul.M(5.0f), ul.M(8.0f), ul.M(5.0f), ul.M(8.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + ul.M(44.0f), TLObject.FLAG_30));
     }
 }

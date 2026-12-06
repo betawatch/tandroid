@@ -1,157 +1,83 @@
 // default package
 
-import android.content.ActivityNotFoundException;
 import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-import android.webkit.RenderProcessGoneDetail;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.p;
+import android.view.View;
+import android.widget.LinearLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class v88 extends WebViewClient {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ p c;
+public final class v88 extends LinearLayout {
+    public boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int[] c;
+    public final /* synthetic */ int[] d;
 
-    public /* synthetic */ v88(p pVar, Context context, byte b) {
-        this.a = b;
-        this.c = pVar;
-        this.b = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v88(Context context, int i, int[] iArr, int[] iArr2) {
+        super(context);
+        this.b = i;
+        this.c = iArr;
+        this.d = iArr2;
     }
 
-    @Override // android.webkit.WebViewClient
-    public final void onPageFinished(WebView webView, String str) {
-        byte b = this.a;
-        p pVar = this.c;
-        switch (b) {
-            case 0:
-                super.onPageFinished(webView, str);
-                pVar.A0 = false;
-                pVar.N0(true, false);
-                pVar.Q0();
-                break;
-            default:
-                super.onPageFinished(webView, str);
-                pVar.A0 = false;
-                pVar.N0(true, false);
-                pVar.Q0();
-                break;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        this.a = true;
+        int M = ul.M(9.0f);
+        int i3 = this.b;
+        int i4 = i3 - 1;
+        int i5 = M * i4;
+        int[] iArr = this.c;
+        int i6 = (iArr[0] * i3) + i5;
+        float f = 1.0f;
+        if (i6 <= size) {
+            setWeightSum(1.0f);
+            int childCount = getChildCount();
+            for (int i7 = 0; i7 < childCount; i7++) {
+                getChildAt(i7).getLayoutParams().width = 0;
+                ((LinearLayout.LayoutParams) getChildAt(i7).getLayoutParams()).weight = 1.0f / childCount;
+            }
+        } else if (this.d[0] + i5 <= size) {
+            setWeightSum(1.0f);
+            int i8 = size - i5;
+            int childCount2 = getChildCount();
+            for (int i9 = 0; i9 < childCount2; i9++) {
+                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) getChildAt(i9).getLayoutParams();
+                layoutParams.width = 0;
+                float intValue = ((Integer) r9.getTag(R.id.width_tag)).intValue() / i8;
+                layoutParams.weight = intValue;
+                f -= intValue;
+            }
+            float f2 = f / i4;
+            if (f2 > 0.0f) {
+                int childCount3 = getChildCount();
+                for (int i10 = 0; i10 < childCount3; i10++) {
+                    View childAt = getChildAt(i10);
+                    LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) childAt.getLayoutParams();
+                    if (((Integer) childAt.getTag(R.id.width_tag)).intValue() != iArr[0]) {
+                        layoutParams2.weight += f2;
+                    }
+                }
+            }
+        } else {
+            setWeightSum(0.0f);
+            int childCount4 = getChildCount();
+            for (int i11 = 0; i11 < childCount4; i11++) {
+                getChildAt(i11).getLayoutParams().width = -2;
+                ((LinearLayout.LayoutParams) getChildAt(i11).getLayoutParams()).weight = 0.0f;
+            }
         }
+        this.a = false;
+        super.onMeasure(i, i2);
     }
 
-    @Override // android.webkit.WebViewClient
-    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
-        byte b = this.a;
-        p pVar = this.c;
-        switch (b) {
-            case 0:
-                try {
-                    if (pl.M1(pVar.getParentActivity())) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, pVar.Z0, pVar.getParentActivity());
-                        qd qdVar = alertDialog$Builder.a;
-                        qdVar.S = ag6.M0(2131752061, null);
-                        qdVar.U = pl.P2(ag6.M0(2131752062, null), -1, 0, new s58(this, (byte) 5), null);
-                        alertDialog$Builder.j(ag6.M0(2131747505, null), null);
-                        alertDialog$Builder.o();
-                        break;
-                    }
-                } catch (Exception e) {
-                    ef4.g(e, true);
-                    return false;
-                }
-                break;
-            default:
-                try {
-                    if (pl.M1(pVar.getParentActivity())) {
-                        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, pVar.Z0, pVar.getParentActivity());
-                        qd qdVar2 = alertDialog$Builder2.a;
-                        qdVar2.S = ag6.M0(2131752061, null);
-                        qdVar2.U = pl.P2(ag6.M0(2131752062, null), -1, 0, new s58(this, (byte) 7), null);
-                        alertDialog$Builder2.j(ag6.M0(2131747505, null), null);
-                        alertDialog$Builder2.o();
-                        break;
-                    }
-                } catch (Exception e2) {
-                    ef4.g(e2, true);
-                    return false;
-                }
-                break;
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.a) {
+            return;
         }
-        return false;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0081, code lost:
-    
-        r8 = super.shouldOverrideUrlLoading(r13, r14);
-     */
-    @Override // android.webkit.WebViewClient
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
-        Uri parse;
-        byte b = this.a;
-        Context context = this.b;
-        boolean z = true;
-        p pVar = this.c;
-        switch (b) {
-            case 0:
-                try {
-                    Uri parse2 = Uri.parse(str);
-                    if ("t.me".equals(parse2.getHost())) {
-                        pVar.i0();
-                    } else if (!p.i1.contains(parse2.getScheme())) {
-                        if (p.h1.contains(parse2.getScheme())) {
-                            return false;
-                        }
-                        try {
-                            if (pVar.getParentActivity() != null) {
-                                pVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse2), rt7.n3);
-                            }
-                        } catch (ActivityNotFoundException unused) {
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-                            qd qdVar = alertDialog$Builder.a;
-                            qdVar.S = pVar.q0;
-                            qdVar.U = ag6.M0(2131747103, null);
-                            alertDialog$Builder.j(ag6.M0(2131747505, null), null);
-                            alertDialog$Builder.o();
-                        }
-                    }
-                    return true;
-                } catch (Exception unused2) {
-                    return false;
-                }
-            default:
-                pVar.E = !str.equals(pVar.y);
-                try {
-                    parse = Uri.parse(str);
-                } catch (Exception unused3) {
-                    z = super.shouldOverrideUrlLoading(webView, str);
-                }
-                if ("t.me".equals(parse.getHost())) {
-                    pVar.i0();
-                } else if (!p.i1.contains(parse.getScheme())) {
-                    if (!p.h1.contains(parse.getScheme())) {
-                        try {
-                            if (pVar.getParentActivity() != null) {
-                                pVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse), rt7.n3);
-                            }
-                        } catch (ActivityNotFoundException unused4) {
-                            AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(context);
-                            qd qdVar2 = alertDialog$Builder2.a;
-                            qdVar2.S = pVar.q0;
-                            qdVar2.U = ag6.M0(2131747103, null);
-                            alertDialog$Builder2.j(ag6.M0(2131747505, null), null);
-                            alertDialog$Builder2.o();
-                        }
-                    }
-                    z = super.shouldOverrideUrlLoading(webView, str);
-                }
-                return z;
-        }
+        super.requestLayout();
     }
 }

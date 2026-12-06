@@ -1,152 +1,80 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ha8 extends FrameLayout implements evb {
-    public final TextView a;
-    public asb b;
-    public final cm c;
-    public final /* synthetic */ ia8 d;
+public final /* synthetic */ class ha8 implements mkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ia8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ha8(ia8 ia8Var, Context context) {
-        super(context);
-        this.d = ia8Var;
-        int i = lvb.d6;
-        pa8 pa8Var = ia8Var.q0;
-        jwb.h(i, pa8Var.getResourceProvider(), this);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextSize(1, 16.0f);
-        jwb.X(textView, lvb.G6, pa8Var.getResourceProvider());
-        boolean z = ia8Var.n0;
-        boolean z2 = pa8Var.a;
-        if (z) {
-            textView.setText(ag6.M0(z2 ? 2131752270 : 2131743326, null));
-        } else {
-            textView.setText(ag6.M0(z2 ? 2131752283 : 2131743329, null));
-        }
-        addView(textView, j0f.d(-1, -2.0f, 23, 20.0f, 0.0f, 20.0f, 0.0f));
-        this.c = new cm(pl.M(24.0f), 13, this, false);
+    public /* synthetic */ ha8(ia8 ia8Var, byte b) {
+        this.a = b;
+        this.b = ia8Var;
     }
 
-    public final int a() {
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x0077, code lost:
+    
+        if (r4.b.contains(java.lang.Long.valueOf(r9.id)) == false) goto L28;
+     */
+    @Override // mkc
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(Object obj) {
         int i;
-        bh7 bh7Var;
-        ah7 d;
-        int i2;
-        hvb hvbVar;
-        hvb hvbVar2;
-        hvb hvbVar3;
-        hvb hvbVar4;
-        ia8 ia8Var = this.d;
-        pa8 pa8Var = ia8Var.q0;
-        int i3 = ia8Var.h;
-        if (i3 >= 0) {
-            if (i3 < 7) {
-                return pa8Var.getThemedColor(lvb.r8[i3]);
-            }
-            if (ia8Var.n0) {
-                i2 = ((e) pa8Var).currentAccount;
-                bh7Var = kh7.s1(i2).H3;
-            } else {
-                i = ((e) pa8Var).currentAccount;
-                bh7Var = kh7.s1(i).I3;
-            }
-            return (bh7Var == null || (d = bh7Var.d(ia8Var.h)) == null) ? pa8Var.getThemedColor(lvb.r8[0]) : d.f();
+        ua8 ua8Var;
+        pa8 pa8Var;
+        byte b = this.a;
+        ia8 ia8Var = this.b;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj;
+                pa8 pa8Var2 = ia8Var.e;
+                TL_stars.StarGift starGift = num.intValue() == 0 ? null : (TL_stars.StarGift) pa8Var2.N.get(num);
+                pa8Var2.L = starGift;
+                wa8 wa8Var = pa8Var2.q0;
+                gk9 gk9Var = pa8Var2.K;
+                if (starGift != null) {
+                    if (gk9Var != null) {
+                        break;
+                    }
+                    i = ((e) wa8Var).currentAccount;
+                    gk9 gk9Var2 = new gk9(i, pa8Var2.L.id, new ha8(ia8Var, (byte) 2));
+                    gk9Var2.x = true;
+                    pa8Var2.K = gk9Var2;
+                    gk9Var2.o(false);
+                } else if (gk9Var != null) {
+                    gk9Var.i();
+                    pa8Var2.K = null;
+                }
+                pa8Var2.e();
+                (wa8Var.J.getCurrentPosition() == 1 ? wa8Var.n : wa8Var.h).d();
+                break;
+            case 1:
+                pa8 pa8Var3 = ia8Var.e;
+                pa8Var3.h = ((Integer) obj).intValue();
+                pa8Var3.r = null;
+                pa8Var3.s = null;
+                pa8Var3.J = null;
+                pa8Var3.j(true);
+                pa8Var3.i();
+                pa8Var3.f(true);
+                oa8 oa8Var = pa8Var3.E;
+                if (oa8Var != null) {
+                    oa8Var.invalidate();
+                }
+                wa8 wa8Var2 = pa8Var3.q0;
+                pa8 pa8Var4 = wa8Var2.n;
+                if (pa8Var4 != null && (ua8Var = pa8Var4.a) != null && (pa8Var = wa8Var2.h) != null) {
+                    ua8Var.a(pa8Var.h);
+                    break;
+                }
+                break;
+            default:
+                ia8Var.e.d();
+                break;
         }
-        int i4 = lvb.s8;
-        if (pl.B(pa8Var.getThemedColor(i4)) > 0.8f) {
-            int i5 = lvb.n6;
-            hvbVar4 = ((e) pa8Var).resourceProvider;
-            return lvb.v0(i5, hvbVar4);
-        }
-        if (pl.B(pa8Var.getThemedColor(i4)) < 0.2f) {
-            int i6 = lvb.A8;
-            hvbVar3 = ((e) pa8Var).resourceProvider;
-            return lvb.p1(0.5f, lvb.v0(i6, hvbVar3));
-        }
-        int i7 = lvb.d6;
-        hvbVar = ((e) pa8Var).resourceProvider;
-        int v0 = lvb.v0(i7, hvbVar);
-        hvbVar2 = ((e) pa8Var).resourceProvider;
-        return lvb.v(v0, lvb.p1(0.7f, pa8.z0(lvb.v0(i4, hvbVar2))));
-    }
-
-    public final void b(boolean z) {
-        ia8 ia8Var = this.d;
-        long j = ia8Var.n;
-        cm cmVar = this.c;
-        if (j != 0) {
-            cmVar.j(j, z);
-            this.b = null;
-        } else {
-            cmVar.g(null, z);
-            if (this.b == null) {
-                this.b = new asb(ag6.M0(ia8Var.q0.a ? 2131752269 : 2131743325, null), 16.0f, null);
-            }
-        }
-    }
-
-    public final void c() {
-        boolean z = ag6.a0;
-        cm cmVar = this.c;
-        int M = z ? pl.M(21.0f) : (getWidth() - cmVar.s) - pl.M(21.0f);
-        int height = getHeight();
-        int i = cmVar.s;
-        int i2 = cmVar.s;
-        cmVar.setBounds(M, (height - i) / 2, ag6.a0 ? pl.M(21.0f) + i2 : getWidth() - pl.M(21.0f), (getHeight() + i2) / 2);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        c();
-        Integer valueOf = Integer.valueOf(a());
-        cm cmVar = this.c;
-        cmVar.k(valueOf);
-        asb asbVar = this.b;
-        if (asbVar != null) {
-            asbVar.c((getMeasuredWidth() - this.b.j()) - pl.M(19.0f), getMeasuredHeight() / 2.0f, 1.0f, this.d.q0.getThemedColor(lvb.q6), canvas);
-        } else {
-            cmVar.draw(canvas);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.b();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(50.0f), TLObject.FLAG_30));
-    }
-
-    @Override // evb
-    public final void updateColors() {
-        pa8 pa8Var = this.d.q0;
-        setBackgroundColor(pa8Var.getThemedColor(lvb.d6));
-        this.a.setTextColor(pa8Var.getThemedColor(lvb.G6));
-    }
-
-    @Override // evb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,52 +1,85 @@
 // default package
 
-import android.view.WindowInsets;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.AccelerateInterpolator;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.PathInterpolator;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public class gad extends jad {
-    public final WindowInsets.Builder c;
+public final class gad extends jad {
+    public static final PathInterpolator e = new PathInterpolator(0.0f, 1.1f, 0.0f, 1.0f);
+    public static final bb4 f = new bb4((byte) 0);
+    public static final DecelerateInterpolator g = new DecelerateInterpolator(1.5f);
+    public static final AccelerateInterpolator h = new AccelerateInterpolator(1.5f);
 
-    public gad(tad tadVar) {
-        super(tadVar);
-        WindowInsets g = tadVar.g();
-        this.c = g != null ? wl1.i(g) : wl1.h();
+    public static void e(View view, kad kadVar) {
+        x9d i = i(view);
+        if (i != null) {
+            i.b(kadVar);
+            return;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                e(viewGroup.getChildAt(i2), kadVar);
+            }
+        }
     }
 
-    @Override // jad
-    public tad b() {
-        a();
-        tad h = tad.h(null, this.c.build());
-        h.a.q(this.b);
-        return h;
+    public static void f(View view, kad kadVar, zad zadVar, boolean z) {
+        x9d i = i(view);
+        if (i != null) {
+            i.a = zadVar;
+            if (!z) {
+                i.c(kadVar);
+                z = true;
+            }
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                f(viewGroup.getChildAt(i2), kadVar, zadVar, z);
+            }
+        }
     }
 
-    @Override // jad
-    public void d(nu5 nu5Var) {
-        this.c.setMandatorySystemGestureInsets(nu5Var.d());
+    public static void g(View view, zad zadVar, List list) {
+        x9d i = i(view);
+        if (i != null) {
+            i.d(zadVar, list);
+            return;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                g(viewGroup.getChildAt(i2), zadVar, list);
+            }
+        }
     }
 
-    @Override // jad
-    public void e(nu5 nu5Var) {
-        this.c.setStableInsets(nu5Var.d());
+    public static void h(View view, kad kadVar, cxa cxaVar) {
+        x9d i = i(view);
+        if (i != null) {
+            i.e(kadVar, cxaVar);
+            return;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                h(viewGroup.getChildAt(i2), kadVar, cxaVar);
+            }
+        }
     }
 
-    @Override // jad
-    public void f(nu5 nu5Var) {
-        this.c.setSystemGestureInsets(nu5Var.d());
-    }
-
-    @Override // jad
-    public void g(nu5 nu5Var) {
-        this.c.setSystemWindowInsets(nu5Var.d());
-    }
-
-    @Override // jad
-    public void h(nu5 nu5Var) {
-        this.c.setTappableElementInsets(nu5Var.d());
-    }
-
-    public gad() {
-        this.c = wl1.h();
+    public static x9d i(View view) {
+        Object tag = view.getTag(R.id.tag_window_insets_animation_callback);
+        if (tag instanceof fad) {
+            return ((fad) tag).a;
+        }
+        return null;
     }
 }

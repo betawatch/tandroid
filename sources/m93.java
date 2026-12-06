@@ -1,95 +1,148 @@
 // default package
 
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
+import android.graphics.Bitmap;
 import android.net.Uri;
-import j$.util.DesugarCollections;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
+import android.util.Log;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.concurrent.Callable;
+import org.telegram.ui.Dictation.DictationLid;
+import org.webrtc.EglBase;
+import org.webrtc.EglThread;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class m93 {
-    public static final /* synthetic */ int i = 0;
-    public final Uri a;
-    public final byte b;
-    public final byte[] c;
-    public final Map d;
-    public final long e;
-    public final long f;
-    public final String g;
-    public final byte h;
+public final /* synthetic */ class m93 implements Callable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    static {
-        ox6.a("media3.datasource");
+    public /* synthetic */ m93(byte[] bArr, int[] iArr) {
+        this.a = (byte) 2;
+        this.c = bArr;
+        this.b = iArr;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public m93(Uri uri, int i2, byte[] bArr, Map map, long j, long j2, String str, int i3) {
-        q4f.f(j >= 0);
-        q4f.f(j >= 0);
-        q4f.f(j2 > 0 || j2 == -1);
-        uri.getClass();
-        this.a = uri;
-        this.b = i2;
-        this.c = (bArr == null || bArr.length == 0) ? null : bArr;
-        this.d = DesugarCollections.unmodifiableMap(new HashMap(map));
-        this.e = j;
-        this.f = j2;
-        this.g = str;
-        this.h = i3;
-    }
-
-    public final l93 a() {
-        l93 l93Var = new l93();
-        l93Var.a = this.a;
-        l93Var.b = this.b;
-        l93Var.c = this.c;
-        l93Var.d = this.d;
-        l93Var.e = this.e;
-        l93Var.f = this.f;
-        l93Var.g = this.g;
-        l93Var.h = this.h;
-        return l93Var;
-    }
-
-    public final m93 b(long j) {
-        long j2 = this.f;
-        long j3 = j2 != -1 ? j2 - j : -1L;
-        if (j == 0 && j2 == j3) {
-            return this;
-        }
-        return new m93(this.a, this.b, this.c, this.d, this.e + j, j3, this.g, this.h);
-    }
-
-    public final String toString() {
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        EglBase.EglConnection lambda$create$0;
         String str;
-        StringBuilder sb = new StringBuilder("DataSpec[");
-        byte b = this.b;
-        if (b == 1) {
-            str = "GET";
-        } else if (b == 2) {
-            str = "POST";
-        } else {
-            if (b != 3) {
-                xob.b();
-                return null;
-            }
-            str = "HEAD";
+        ServiceInfo serviceInfo;
+        String str2;
+        String str3;
+        int i;
+        ComponentName startService;
+        int i2 = -1;
+        int i3 = 0;
+        switch (this.a) {
+            case 0:
+                n93 n93Var = (n93) this.b;
+                byte[] bArr = (byte[]) this.c;
+                return az.h(bArr.length, n93Var.c, bArr);
+            case 1:
+                n93 n93Var2 = (n93) this.b;
+                Uri uri = (Uri) this.c;
+                l93 createDataSource = n93Var2.b.createDataSource();
+                int i4 = n93Var2.c;
+                try {
+                    r93 r93Var = new r93(0L, uri);
+                    uc3 uc3Var = (uc3) createDataSource;
+                    uc3Var.open(r93Var);
+                    byte[] bArr2 = new byte[1024];
+                    int i5 = 0;
+                    while (i3 != -1) {
+                        if (i5 == bArr2.length) {
+                            bArr2 = Arrays.copyOf(bArr2, bArr2.length << 1);
+                        }
+                        i3 = uc3Var.read(bArr2, i5, bArr2.length - i5);
+                        if (i3 != -1) {
+                            i5 += i3;
+                        }
+                    }
+                    byte[] copyOf = Arrays.copyOf(bArr2, i5);
+                    Bitmap h = az.h(copyOf.length, i4, copyOf);
+                    uc3Var.close();
+                    return h;
+                } catch (Throwable th) {
+                    ((uc3) createDataSource).close();
+                    throw th;
+                }
+            case 2:
+                return DictationLid.e((byte[]) this.c, (int[]) this.b);
+            case 3:
+                lambda$create$0 = EglThread.lambda$create$0((EglBase.Context) this.b, (int[]) this.c);
+                return lambda$create$0;
+            default:
+                Context context = (Context) this.b;
+                Intent intent = (Intent) this.c;
+                zfa v = zfa.v();
+                if (Log.isLoggable("FirebaseMessaging", 3)) {
+                    Log.d("FirebaseMessaging", "Starting service");
+                }
+                ((ArrayDeque) v.d).offer(intent);
+                Intent intent2 = new Intent("com.google.firebase.MESSAGING_EVENT");
+                intent2.setPackage(context.getPackageName());
+                synchronized (v) {
+                    str = (String) v.a;
+                    if (str == null) {
+                        ResolveInfo resolveService = context.getPackageManager().resolveService(intent2, 0);
+                        str = null;
+                        if (resolveService == null || (serviceInfo = resolveService.serviceInfo) == null) {
+                            Log.e("FirebaseMessaging", "Failed to resolve target intent service, skipping classname enforcement");
+                        } else if (!context.getPackageName().equals(serviceInfo.packageName) || (str2 = serviceInfo.name) == null) {
+                            Log.e("FirebaseMessaging", "Error resolving target intent service, skipping classname enforcement. Resolved service was: " + serviceInfo.packageName + "/" + serviceInfo.name);
+                        } else {
+                            if (str2.startsWith(".")) {
+                                str3 = context.getPackageName() + serviceInfo.name;
+                                v.a = str3;
+                            } else {
+                                str3 = serviceInfo.name;
+                                v.a = str3;
+                            }
+                            str = str3;
+                        }
+                    }
+                }
+                if (str != null) {
+                    if (Log.isLoggable("FirebaseMessaging", 3)) {
+                        Log.d("FirebaseMessaging", "Restricting intent to a specific service: ".concat(str));
+                    }
+                    intent2.setClassName(context.getPackageName(), str);
+                }
+                try {
+                    if (v.x(context)) {
+                        startService = tqd.d(context, intent2);
+                    } else {
+                        startService = context.startService(intent2);
+                        Log.d("FirebaseMessaging", "Missing wake lock permission, service start may be delayed");
+                    }
+                    if (startService == null) {
+                        Log.e("FirebaseMessaging", "Error while delivering the message: ServiceIntent not found.");
+                        i2 = 404;
+                    }
+                } catch (IllegalStateException e) {
+                    Log.e("FirebaseMessaging", "Failed to start service while in background: " + e);
+                    i = 402;
+                    i2 = i;
+                    return Integer.valueOf(i2);
+                } catch (SecurityException e2) {
+                    Log.e("FirebaseMessaging", "Error while delivering the message to the serviceIntent", e2);
+                    i = 401;
+                    i2 = i;
+                    return Integer.valueOf(i2);
+                }
+                return Integer.valueOf(i2);
         }
-        sb.append(str);
-        sb.append(" ");
-        sb.append(this.a);
-        sb.append(", ");
-        sb.append(this.e);
-        sb.append(", ");
-        sb.append(this.f);
-        sb.append(", ");
-        sb.append(this.g);
-        sb.append(", ");
-        return io9.k(sb, this.h, "]");
     }
 
-    public m93(long j, Uri uri) {
-        this(uri, 1, null, Collections.EMPTY_MAP, j, -1L, null, 0);
+    public /* synthetic */ m93(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

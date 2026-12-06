@@ -1,15 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class iof {
-    public final jif a;
-    public final Long b;
-    public final kpf c;
+import android.os.Build;
 
-    public /* synthetic */ iof(c0e c0eVar) {
-        this.a = (jif) c0eVar.b;
-        this.b = (Long) c0eVar.c;
-        this.c = (kpf) c0eVar.d;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public abstract class iof {
+    public static final int a;
+
+    static {
+        a = Build.VERSION.SDK_INT >= 31 ? 33554432 : 0;
     }
 }

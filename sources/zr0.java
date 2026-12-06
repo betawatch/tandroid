@@ -1,29 +1,31 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class zr0 extends ds0 {
-    public final /* synthetic */ es0 w;
+public final /* synthetic */ class zr0 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ js0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zr0(es0 es0Var, Context context) {
-        super(es0Var, context);
-        this.w = es0Var;
+    public /* synthetic */ zr0(js0 js0Var, byte b) {
+        this.a = b;
+        this.b = js0Var;
     }
 
-    @Override // ds0, yd9
-    public final void f() {
-        super.f();
-        es0 es0Var = this.w;
-        if (es0Var.r.getVisibility() == 0) {
-            es0Var.x.f();
-        }
-        gab gabVar = es0Var.E;
-        if (gabVar != null) {
-            zcb zcbVar = this.e;
-            gabVar.e(zcbVar != null && zcbVar.C, true);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        js0 js0Var = this.b;
+        switch (b) {
+            case 0:
+                lna lnaVar = js0Var.a0;
+                idb idbVar = js0Var.a;
+                lnaVar.a(idbVar == null ? "" : idbVar.E);
+                break;
+            default:
+                js0Var.a0.b(js0Var.a.E);
+                break;
         }
     }
 }

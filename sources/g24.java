@@ -1,57 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class g24 extends FrameLayout {
-    public final Paint a;
-    public final /* synthetic */ s44 b;
+public final class g24 extends qp {
+    public final /* synthetic */ w44 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g24(s44 s44Var, Context context) {
-        super(context);
-        this.b = s44Var;
-        this.a = new Paint();
+    public g24(w44 w44Var) {
+        this.c = w44Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        s44 s44Var = this.b;
-        f24 f24Var = s44Var.C0;
-        float M = pl.M(50.0f) * s44Var.u1.o();
-        if (M > getMeasuredHeight()) {
-            return;
-        }
-        canvas.save();
-        if (M != 0.0f) {
-            canvas.clipRect(0.0f, M, getMeasuredWidth(), getMeasuredHeight());
-        }
-        int x = s44Var.x(lvb.zf);
-        Paint paint = this.a;
-        paint.setColor(x);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), f24Var.getExpandedOffset() + pl.M(36.0f), paint);
-        super.dispatchDraw(canvas);
-        if (f24Var.s != null) {
-            canvas.save();
-            float f = f24Var.d0 - f24Var.e0;
-            float f2 = f24Var.w;
-            if (f2 > 0.0f) {
-                f = ((f24Var.s.getX() - f24Var.getScrollX()) * f24Var.w) + ((1.0f - f2) * f);
+    @Override // qp
+    public final int i(int i) {
+        w44 w44Var = this.c;
+        r44 r44Var = w44Var.A0;
+        ie9 adapter = w44Var.E0.getAdapter();
+        o44 o44Var = w44Var.z0;
+        if (adapter != o44Var) {
+            if (i == r44Var.y || !(r44Var.r.get(i) == null || (r44Var.r.get(i) instanceof TLRPC.Document))) {
+                return o44Var.d;
             }
-            canvas.translate(f, 0.0f);
-            f24Var.s.draw(canvas);
-            canvas.restore();
+            return 1;
         }
-        canvas.restore();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.b.Z();
+        if (i == 0) {
+            return o44Var.d;
+        }
+        if (i == o44Var.s || !(o44Var.h.get(i) == null || (o44Var.h.get(i) instanceof TLRPC.Document))) {
+            return o44Var.d;
+        }
+        return 1;
     }
 }

@@ -1,131 +1,36 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Calendar;
-import org.telegram.messenger.Utilities;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class ol {
-    public int c;
-    public final ArrayList a = new ArrayList();
-    public String b = "";
-    public boolean d = true;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class ol extends ClickableSpan {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ nvb c;
+    public final /* synthetic */ Runnable d;
 
-    public final String a(boolean z) {
-        int indexOf = this.b.indexOf(58);
-        if (indexOf < 0) {
-            return "";
-        }
-        String substring = this.b.substring(0, indexOf);
-        if (this.c == 20) {
-            String[] split = substring.substring(2).split(";");
-            return z ? split[0] : split.length > 1 ? split[split.length - 1] : "";
-        }
-        String[] split2 = substring.split(";");
-        for (int i = 0; i < split2.length; i++) {
-            if (split2[i].indexOf(61) < 0) {
-                substring = split2[i];
-            }
-        }
-        return substring;
+    public ol(boolean z, int i, nvb nvbVar, Runnable runnable) {
+        this.a = z;
+        this.b = i;
+        this.c = nvbVar;
+        this.d = runnable;
     }
 
-    public final String[] b() {
-        byte[] I;
-        int indexOf = this.b.indexOf(58);
-        if (indexOf < 0) {
-            return new String[0];
-        }
-        String substring = this.b.substring(0, indexOf);
-        String substring2 = this.b.substring(indexOf + 1);
-        String str = null;
-        String str2 = "UTF-8";
-        for (String str3 : substring.split(";")) {
-            String[] split = str3.split("=");
-            if (split.length == 2) {
-                if (split[0].equals("CHARSET")) {
-                    str2 = split[1];
-                } else if (split[0].equals("ENCODING")) {
-                    str = split[1];
-                }
-            }
-        }
-        String[] split2 = substring2.split(";");
-        for (int i = 0; i < split2.length; i++) {
-            if (!TextUtils.isEmpty(split2[i]) && str != null && str.equalsIgnoreCase("QUOTED-PRINTABLE") && (I = pl.I(pl.i1(split2[i]))) != null && I.length != 0) {
-                try {
-                    split2[i] = new String(I, str2);
-                } catch (Exception unused) {
-                }
-            }
-        }
-        return split2;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.d.run();
     }
 
-    public final String c(boolean z) {
-        byte[] I;
-        StringBuilder sb = new StringBuilder();
-        int indexOf = this.b.indexOf(58);
-        if (indexOf < 0) {
-            return "";
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(false);
+        if (this.a) {
+            textPaint.setTypeface(ul.o());
         }
-        if (sb.length() > 0) {
-            sb.append(", ");
-        }
-        String substring = this.b.substring(0, indexOf);
-        String substring2 = this.b.substring(indexOf + 1);
-        String str = null;
-        String str2 = "UTF-8";
-        for (String str3 : substring.split(";")) {
-            String[] split = str3.split("=");
-            if (split.length == 2) {
-                if (split[0].equals("CHARSET")) {
-                    str2 = split[1];
-                } else if (split[0].equals("ENCODING")) {
-                    str = split[1];
-                }
-            }
-        }
-        String[] split2 = substring2.split(";");
-        boolean z2 = false;
-        for (int i = 0; i < split2.length; i++) {
-            if (!TextUtils.isEmpty(split2[i])) {
-                if (str != null && str.equalsIgnoreCase("QUOTED-PRINTABLE") && (I = pl.I(pl.i1(split2[i]))) != null && I.length != 0) {
-                    try {
-                        split2[i] = new String(I, str2);
-                    } catch (Exception unused) {
-                    }
-                }
-                if (z2 && sb.length() > 0) {
-                    sb.append(" ");
-                }
-                sb.append(split2[i]);
-                if (!z2) {
-                    z2 = split2[i].length() > 0;
-                }
-            }
-        }
-        if (z) {
-            int i2 = this.c;
-            if (i2 == 0) {
-                return nd8.g().f(sb.toString());
-            }
-            if (i2 == 5) {
-                String[] split3 = sb.toString().split("T");
-                if (split3.length > 0) {
-                    String[] split4 = split3[0].split("-");
-                    if (split4.length == 3) {
-                        Calendar calendar = Calendar.getInstance();
-                        calendar.set(1, Utilities.z(split4[0]).intValue());
-                        calendar.set(2, Utilities.z(split4[1]).intValue() - 1);
-                        calendar.set(5, Utilities.z(split4[2]).intValue());
-                        return ag6.D0().C0().format(calendar.getTime());
-                    }
-                }
-            }
-        }
-        return sb.toString();
+        textPaint.setColor(svb.w0(this.b, this.c));
     }
 }

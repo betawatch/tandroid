@@ -1,135 +1,82 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Editable;
+import android.text.style.ReplacementSpan;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.IdentityHashMap;
-import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class cq9 implements nt7 {
-    public final int a;
-    public final oo3 b;
-    public e97 c;
-    public emc d;
-    public String e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
+public final class cq9 extends ReplacementSpan {
+    public final TL_iv.textButton a;
+    public fr9 b;
+    public View c;
+    public int d = uic.t0;
+    public nvb e;
 
-    public cq9(int i, ws6 ws6Var, oo3 oo3Var) {
-        this.a = i;
-        this.b = oo3Var;
+    public cq9(TL_iv.textButton textbutton) {
+        this.a = textbutton;
     }
 
-    public static boolean c(ws6 ws6Var) {
-        if (!ws6Var.b) {
-            ArrayList arrayList = ws6Var.q;
-            ArrayList arrayList2 = (arrayList == null || arrayList.isEmpty()) ? ws6Var.p : ws6Var.q;
-            if (arrayList2 != null) {
-                int size = arrayList2.size();
-                for (int i = 0; i < size; i++) {
-                    cmc cmcVar = (cmc) arrayList2.get(i);
-                    if (cmcVar != null) {
-                        if (cmcVar.a == 0) {
-                            byte b = cmcVar.b;
-                            if ((b & 1) != 0 || (b & 4) != 0) {
-                                return true;
-                            }
-                        }
-                        ArrayList arrayList3 = cmcVar.k;
-                        if (arrayList3 != null && !arrayList3.isEmpty()) {
-                            return true;
-                        }
-                    }
+    public static boolean c(TL_keyboard.InlineButtonType inlineButtonType) {
+        return (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl) || (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy) || (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile);
+    }
+
+    public final void a(int i, nvb nvbVar, View view) {
+        View view2;
+        fr9 fr9Var = this.b;
+        if (fr9Var != null && (view2 = this.c) != null) {
+            fr9Var.h = null;
+            fr9Var.a.a.h(view2);
+        }
+        this.c = view;
+        this.d = i;
+        this.e = nvbVar;
+        this.b = null;
+        b();
+    }
+
+    public final fr9 b() {
+        if (this.b == null) {
+            int i = this.d;
+            int M = ul.M(240.0f);
+            fr9 fr9Var = new fr9(new gs9(i, M, this.e), M, this.a, Boolean.FALSE);
+            this.b = fr9Var;
+            View view = this.c;
+            if (view != null) {
+                fr9Var.a(view);
+            }
+        }
+        return this.b;
+    }
+
+    public final void d(Editable editable) {
+        int spanStart = editable.getSpanStart(this);
+        int spanEnd = editable.getSpanEnd(this);
+        if (spanStart < 0 || spanEnd <= spanStart) {
+            return;
+        }
+        for (ReplacementSpan replacementSpan : (ReplacementSpan[]) editable.getSpans(spanStart, spanEnd, ReplacementSpan.class)) {
+            if (replacementSpan != this) {
+                int spanStart2 = editable.getSpanStart(replacementSpan);
+                int spanEnd2 = editable.getSpanEnd(replacementSpan);
+                if (spanStart2 < spanEnd && spanEnd2 > spanStart) {
+                    editable.removeSpan(replacementSpan);
                 }
             }
         }
-        return false;
     }
 
-    public final void a() {
-        if (this.n || this.h) {
-            return;
-        }
-        this.h = true;
-        if (this.c != null && this.d != null) {
-            try {
-                MediaController.z().d(this.c);
-            } catch (Throwable unused) {
-            }
-        }
-        d();
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        b().draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
     }
 
-    public final void b() {
-        if (this.n) {
-            return;
-        }
-        this.n = true;
-        d();
-        oo3 oo3Var = this.b;
-        dp9 dp9Var = (dp9) oo3Var.d;
-        IdentityHashMap identityHashMap = dp9Var.i4;
-        y47 y47Var = (y47) oo3Var.b;
-        identityHashMap.remove(y47Var);
-        y47Var.a = (byte) 3;
-        dp9Var.x4((kl0) oo3Var.c, y47Var);
-        dp9Var.p3.onContentChanged();
-    }
-
-    public final void d() {
-        rt7 f = rt7.f(this.a);
-        f.n(this, rt7.c2);
-        f.n(this, rt7.d2);
-        f.n(this, rt7.e2);
-    }
-
-    @Override // nt7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        oo3 oo3Var = this.b;
-        kl0 kl0Var = (kl0) oo3Var.c;
-        y47 y47Var = (y47) oo3Var.b;
-        dp9 dp9Var = (dp9) oo3Var.d;
-        if (this.h || this.n || i2 != this.a || objArr.length == 0 || objArr[0] != this.c) {
-            return;
-        }
-        if (i != rt7.d2) {
-            if (i == rt7.e2) {
-                b();
-                return;
-            }
-            return;
-        }
-        long longValue = ((Long) objArr[3]).longValue();
-        y47Var.f = ((Float) objArr[4]).floatValue();
-        View I1 = dp9Var.I1(kl0Var);
-        if (I1 instanceof aq9) {
-            I1.requestLayout();
-            I1.invalidate();
-        }
-        if (longValue > 0) {
-            this.n = true;
-            d();
-            String str = this.e;
-            emc emcVar = this.d;
-            int i3 = emcVar.k;
-            int i4 = emcVar.l;
-            int ceil = (int) Math.ceil(emcVar.r / 1000.0d);
-            dp9Var.i4.remove(y47Var);
-            y47Var.b = true;
-            y47Var.e = str;
-            if (i3 > 0) {
-                y47Var.j = i3;
-            }
-            if (i4 > 0) {
-                y47Var.k = i4;
-            }
-            y47Var.l = 0;
-            y47Var.m = 0;
-            y47Var.f = 0.0f;
-            dp9Var.u4(kl0Var);
-            dp9Var.U4((kl0) oo3Var.c, y47Var, str, true, y47Var.j, y47Var.k, ceil);
-        }
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return b().getSize(paint, charSequence, i, i2, fontMetricsInt);
     }
 }

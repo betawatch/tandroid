@@ -1,43 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.text.TextUtils;
+import java.util.regex.Pattern;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class qkc {
-    public float a;
-    public float b;
-    public float c;
+    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
+    public static qkc c;
+    public final fje a;
 
-    public qkc(float f) {
-        d(f);
+    public qkc(fje fjeVar) {
+        this.a = fjeVar;
     }
 
-    public final boolean a(float f) {
-        float f2 = this.b;
-        float A = tg4.A(this.c, f2, f, f2);
-        if (this.a == A) {
-            return false;
+    public final boolean a(lb0 lb0Var) {
+        if (TextUtils.isEmpty(lb0Var.c)) {
+            return true;
         }
-        this.a = A;
-        return true;
-    }
-
-    public final boolean b(float f) {
-        return this.c != f;
-    }
-
-    public final void c(boolean z) {
-        if (!z) {
-            this.b = this.a;
-            return;
-        }
-        float f = this.c;
-        this.a = f;
-        this.b = f;
-    }
-
-    public final void d(float f) {
-        this.b = f;
-        this.c = f;
-        this.a = f;
+        long j = lb0Var.f + lb0Var.e;
+        this.a.getClass();
+        return j < (System.currentTimeMillis() / 1000) + 3600;
     }
 }

@@ -1,68 +1,48 @@
 // default package
 
-import android.os.Bundle;
-import android.os.SystemClock;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.os.Build;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class aha {
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public final int a;
-    public final Bundle b;
-    public final long c;
-    public final nga d;
+    public static final aha a = new aha();
+    public static final kt4 b;
 
     static {
-        String str = wjc.a;
-        e = "0";
-        f = "1";
-        g = "2";
-        h = "3";
+        g16 g16Var = new g16();
+        g16Var.a(zga.class, x80.a);
+        g16Var.a(fha.class, y80.a);
+        g16Var.a(x83.class, v80.a);
+        g16Var.a(ks.class, u80.a);
+        g16Var.a(mk.class, t80.a);
+        g16Var.a(iv8.class, w80.a);
+        g16Var.d = true;
+        b = new kt4((Object) g16Var, (byte) 8);
     }
 
-    public aha(int i, Bundle bundle, long j, nga ngaVar) {
-        boolean z = true;
-        if (ngaVar != null && i >= 0 && i != 1) {
-            z = false;
+    public static ks a(ol4 ol4Var) {
+        ol4Var.a();
+        Context context = ol4Var.a;
+        context.getClass();
+        String packageName = context.getPackageName();
+        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
+        String valueOf = Build.VERSION.SDK_INT >= 28 ? String.valueOf(packageInfo.getLongVersionCode()) : String.valueOf(packageInfo.versionCode);
+        ol4Var.a();
+        String str = ol4Var.c.b;
+        str.getClass();
+        Build.MODEL.getClass();
+        Build.VERSION.RELEASE.getClass();
+        packageName.getClass();
+        String str2 = packageInfo.versionName;
+        if (str2 == null) {
+            str2 = valueOf;
         }
-        q4f.f(z);
-        this.a = i;
-        this.b = new Bundle(bundle);
-        this.c = j;
-        if (ngaVar == null && i < 0) {
-            ngaVar = new nga(i);
-        }
-        this.d = ngaVar;
-    }
-
-    public static aha a(Bundle bundle) {
-        nga ngaVar;
-        int i = bundle.getInt(e, -1);
-        Bundle o = wjc.o(bundle.getBundle(f));
-        long j = bundle.getLong(g, SystemClock.elapsedRealtime());
-        Bundle bundle2 = bundle.getBundle(h);
-        if (bundle2 != null) {
-            int i2 = bundle2.getInt(nga.d, 1000);
-            String string = bundle2.getString(nga.e, "");
-            Bundle o2 = wjc.o(bundle2.getBundle(nga.f));
-            if (o2 == null) {
-                o2 = Bundle.EMPTY;
-            }
-            ngaVar = new nga(string, i2, o2);
-        } else {
-            ngaVar = i != 0 ? new nga(i) : null;
-        }
-        nga ngaVar2 = ngaVar;
-        if (o == null) {
-            o = Bundle.EMPTY;
-        }
-        return new aha(i, o, j, ngaVar2);
-    }
-
-    public aha(int i) {
-        this(i, Bundle.EMPTY, SystemClock.elapsedRealtime(), null);
+        Build.MANUFACTURER.getClass();
+        ol4Var.a();
+        iv8 g = t4.g(context);
+        ol4Var.a();
+        return new ks(str, new mk(packageName, str2, valueOf, g, t4.d(context)));
     }
 }

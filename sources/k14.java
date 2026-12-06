@@ -1,69 +1,76 @@
 // default package
 
-import android.os.Bundle;
-import android.util.SparseIntArray;
-import java.util.ArrayList;
+import android.os.SystemClock;
+import android.util.Pair;
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k14 implements Runnable {
+public final /* synthetic */ class k14 implements mkc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ s44 b;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ k14(s44 s44Var, byte b) {
+    public /* synthetic */ k14(Object obj, long j, byte b) {
         this.a = b;
-        this.b = s44Var;
+        this.c = obj;
+        this.b = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // mkc
+    public final void a(Object obj) {
+        int i;
+        long j;
         byte b = this.a;
-        s44 s44Var = this.b;
+        long j2 = this.b;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                s44Var.Y(false);
-                s44Var.C();
+                ResultCallback resultCallback = (ResultCallback) obj2;
+                j3d j3dVar = (j3d) obj;
+                if (resultCallback != null) {
+                    resultCallback.onComplete(new Pair(Long.valueOf(j2), j3dVar));
+                    break;
+                }
                 break;
             case 1:
-                c34 c34Var = s44Var.S;
-                if (c34Var != null) {
-                    c34Var.F(true);
+                jab jabVar = (jab) obj2;
+                TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
+                if (tL_messages_emojiGroups != null) {
+                    yt7.f(uic.t0).d(new qu6((Object) jabVar, (Object) tL_messages_emojiGroups, this.b, (byte) 29));
                     break;
                 }
                 break;
             case 2:
-                t34 t34Var = s44Var.u1;
-                if (t34Var != null) {
-                    t34Var.s(s44Var.S.h);
-                    break;
+                jhb jhbVar = (jhb) obj2;
+                TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) obj;
+                wd wdVar = jhbVar.H;
+                if (wdVar != null) {
+                    wdVar.d(350L);
+                    jhbVar.H = null;
                 }
-                break;
-            case 3:
-                ArrayList<g34> emojipacks = s44Var.getEmojipacks();
-                for (int i = 0; i < emojipacks.size(); i++) {
-                    if (emojipacks.get(i).i) {
-                        SparseIntArray sparseIntArray = s44Var.S.s;
-                        char[] cArr = oz3.a;
-                        int i2 = sparseIntArray.get(i + 8);
-                        s44Var.Q.G0();
-                        s44Var.V(i2);
-                        s44Var.E(i2, pl.M(-9.0f));
-                        s44Var.j(0, null);
+                if (tL_channels_channelParticipants != null && !tL_channels_channelParticipants.participants.isEmpty()) {
+                    TLRPC.TL_chatParticipants tL_chatParticipants = new TLRPC.TL_chatParticipants();
+                    while (i < tL_channels_channelParticipants.participants.size()) {
+                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
+                        TLRPC.TL_chatParticipant tL_chatParticipant = new TLRPC.TL_chatParticipant();
+                        TLRPC.Peer peer = channelParticipant.peer;
+                        if (peer != null) {
+                            j = ai3.n(peer);
+                            i = j < 0 ? i + 1 : 0;
+                        } else {
+                            j = channelParticipant.user_id;
+                        }
+                        tL_chatParticipant.user_id = j;
+                        tL_chatParticipants.participants.add(tL_chatParticipant);
                     }
-                }
-                break;
-            case 4:
-                t34 t34Var2 = s44Var.u1;
-                if (t34Var2 != null) {
-                    t34Var2.p();
+                    jhbVar.e(j2, tL_chatParticipants);
                     break;
                 }
                 break;
             default:
-                s44Var.getClass();
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", nic.h(s44Var.d1).e());
-                s44Var.Z1.presentFragment(new r24(bundle));
+                ul.f3(new bnc((svc) obj2, (String) obj, (byte) 22), Math.max(0L, (j2 + 1200) - SystemClock.uptimeMillis()));
                 break;
         }
     }

@@ -1,56 +1,43 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class jy8 extends View {
-    public int a;
-    public int b;
-    public final /* synthetic */ my8 c;
+public final /* synthetic */ class jy8 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vy8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jy8(my8 my8Var, Context context) {
-        super(context);
-        this.c = my8Var;
-        this.a = 0;
-        this.b = 0;
+    public /* synthetic */ jy8(vy8 vy8Var, byte b) {
+        this.a = b;
+        this.b = vy8Var;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = this.b;
-        ProfileActivity profileActivity = this.c.e;
-        if (i3 != profileActivity.a.getMeasuredHeight()) {
-            this.a = 0;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        vy8 vy8Var = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = vy8Var.f;
+                profileActivity.getMessagesController().H3(profileActivity, profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1)), null, profileActivity.getClassGuid(), null, false, false);
+                break;
+            default:
+                ProfileActivity profileActivity2 = vy8Var.f;
+                profileActivity2.S4 = !profileActivity2.S4;
+                if (!profileActivity2.R4) {
+                    profileActivity2.R4 = true;
+                }
+                profileActivity2.t3();
+                view.requestLayout();
+                profileActivity2.d.g(profileActivity2.P3);
+                int i = profileActivity2.J6;
+                if (i >= 0) {
+                    profileActivity2.c.g1(i, profileActivity2.K6 - profileActivity2.a.getPaddingTop());
+                    break;
+                }
+                break;
         }
-        this.b = profileActivity.a.getMeasuredHeight();
-        int childCount = profileActivity.a.getChildCount();
-        if (childCount != profileActivity.d.e.O2) {
-            setMeasuredDimension(profileActivity.a.getMeasuredWidth(), this.a);
-            return;
-        }
-        int i4 = 0;
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = profileActivity.a.getChildAt(i5);
-            profileActivity.a.getClass();
-            int S = RecyclerView.S(childAt);
-            if (S >= 0 && S != profileActivity.D3) {
-                i4 += profileActivity.a.getChildAt(i5).getMeasuredHeight();
-            }
-        }
-        View view = profileActivity.fragmentView;
-        int measuredHeight = (((view == null ? 0 : view.getMeasuredHeight()) - a.getCurrentActionBarHeight()) - pl.m) - i4;
-        if (measuredHeight > profileActivity.d2()) {
-            measuredHeight = 0;
-        }
-        int i6 = measuredHeight > 0 ? measuredHeight : 0;
-        int measuredWidth = profileActivity.a.getMeasuredWidth();
-        this.a = i6;
-        setMeasuredDimension(measuredWidth, i6);
     }
 }

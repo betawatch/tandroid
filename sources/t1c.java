@@ -1,52 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public enum t1c extends f4c {
-    public t1c() {
-        super("RCDATAEndTagName", 12);
+public enum t1c implements Parcelable {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7("present"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF17("supported"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27("not-supported");
+
+    public static final Parcelable.Creator<t1c> CREATOR = new pmd((byte) 8);
+    public final String a;
+
+    t1c(String str) {
+        this.a = str;
     }
 
-    public static void e(p1c p1cVar, jl1 jl1Var) {
-        p1cVar.h("</".concat(p1cVar.h.toString()));
-        jl1Var.q();
-        p1cVar.c = f4c.c;
+    public static t1c a(String str) {
+        for (t1c t1cVar : values()) {
+            if (str.equals(t1cVar.a)) {
+                return t1cVar;
+            }
+        }
+        throw new u1c(xg4.y("TokenBindingStatus ", str, " not supported"));
     }
 
-    @Override // f4c
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        if (jl1Var.o()) {
-            String e = jl1Var.e();
-            p1cVar.i.y(e);
-            p1cVar.h.append(e);
-            return;
-        }
-        char d = jl1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            if (p1cVar.n()) {
-                p1cVar.c = f4c.X;
-                return;
-            } else {
-                e(p1cVar, jl1Var);
-                return;
-            }
-        }
-        if (d == '/') {
-            if (p1cVar.n()) {
-                p1cVar.c = f4c.f0;
-                return;
-            } else {
-                e(p1cVar, jl1Var);
-                return;
-            }
-        }
-        if (d != '>') {
-            e(p1cVar, jl1Var);
-        } else if (!p1cVar.n()) {
-            e(p1cVar, jl1Var);
-        } else {
-            p1cVar.k();
-            p1cVar.c = f4c.a;
-        }
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

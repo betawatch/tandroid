@@ -1,98 +1,92 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class qmb extends Drawable {
-    public boolean a;
-    public final um b;
-    public final Drawable c;
-    public final Drawable d;
-    public int e = rt7.d4;
+public final class qmb extends View {
+    public static final /* synthetic */ int h = 0;
+    public String a;
+    public Drawable b;
+    public boolean c;
+    public int d;
+    public final zm e;
+    public final /* synthetic */ rmb f;
 
-    public qmb(ld2 ld2Var) {
-        this.b = new um(420L, ld2Var, j63.h);
-        this.c = ld2Var.getContext().getResources().getDrawable(R.drawable.summary_arrow);
-        this.d = ld2Var.getContext().getResources().getDrawable(R.drawable.summary_stars);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qmb(rmb rmbVar, Context context) {
+        super(context);
+        this.f = rmbVar;
+        this.d = 0;
+        this.e = new zm(350L, this, new OvershootInterpolator(5.0f));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        Drawable drawable = this.d;
-        drawable.setBounds(bounds);
-        drawable.setAlpha(this.e);
-        drawable.draw(canvas);
-        float d = this.b.d(this.a);
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float width = getBounds().width();
-        canvas.save();
-        if (d < 0.5f) {
-            float abs = Math.abs(d - 0.5f) + 0.5f;
-            canvas.scale(abs, abs, centerX, centerY);
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float e = ((1.0f - this.e.e(false, isPressed() ? 1.0f : 0.0f)) * 0.2f) + 0.8f;
+        if (this.b != null) {
+            int width = getWidth() / 2;
+            int paddingTop = (getPaddingTop() + (getHeight() - getPaddingBottom())) / 2;
+            this.b.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            canvas.scale(e, e, width, paddingTop);
+            Drawable drawable = this.b;
+            if (drawable instanceof jm) {
+                ((jm) drawable).p(System.currentTimeMillis());
+            }
+            this.b.draw(canvas);
         }
-        canvas.save();
-        if (d > 0.5f) {
-            float abs2 = Math.abs(d - 0.5f) + 0.5f;
-            float f = -abs2;
-            float f2 = width * 0.32f;
-            canvas.scale(f, f, getBounds().left + f2, getBounds().bottom - f2);
-            float f3 = 1.0f - abs2;
-            canvas.translate((-width) * f3 * 0.4f, f3 * width * 0.4f);
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        Drawable drawable = this.b;
+        if (drawable instanceof jm) {
+            ((jm) drawable).b(this);
         }
-        Rect bounds2 = getBounds();
-        Drawable drawable2 = this.c;
-        drawable2.setBounds(bounds2);
-        drawable2.setAlpha(this.e);
-        drawable2.draw(canvas);
-        canvas.restore();
-        canvas.save();
-        if (d > 0.5f) {
-            float f4 = -(Math.abs(d - 0.5f) + 0.5f);
-            float f5 = 0.32f * width;
-            canvas.scale(f4, f4, getBounds().right - f5, getBounds().top + f5);
+        this.c = true;
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        Drawable drawable = this.b;
+        if (drawable instanceof jm) {
+            ((jm) drawable).o(this);
         }
-        canvas.rotate(180.0f, centerX, centerY);
-        if (d > 0.5f) {
-            float abs3 = 1.0f - (Math.abs(d - 0.5f) + 0.5f);
-            canvas.translate((-width) * abs3 * 0.4f, width * abs3 * 0.4f);
+        this.c = false;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setPadding(ul.M(3.0f), ul.M((this.d == 0 ? 0.0f : 6.66f) + 3.0f), ul.M(3.0f), ul.M((this.d != 0 ? 0.0f : 6.66f) + 3.0f));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ul.M(44.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ul.M(52.0f), TLObject.FLAG_30));
+    }
+
+    public void setDirection(int i) {
+        this.d = i;
+        invalidate();
+    }
+
+    public void setImageDrawable(Drawable drawable) {
+        Drawable drawable2 = this.b;
+        if (drawable2 instanceof jm) {
+            ((jm) drawable2).o(this);
         }
-        drawable2.setBounds(getBounds());
-        drawable2.setAlpha(this.e);
-        drawable2.draw(canvas);
-        canvas.restore();
-        canvas.restore();
+        this.b = drawable;
+        if ((drawable instanceof jm) && this.c) {
+            ((jm) drawable).b(this);
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.c.getIntrinsicHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.c.getIntrinsicWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.e = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.d.setColorFilter(colorFilter);
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        invalidate();
     }
 }

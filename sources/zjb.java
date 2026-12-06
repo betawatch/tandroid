@@ -1,42 +1,11 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stories;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class zjb extends pr5 {
-    public final ArrayList a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
+public interface zjb {
+    void C(long j, int i, nc8 nc8Var);
 
-    public zjb(TL_stories.StoryItem storyItem) {
-        for (int i = 0; i < storyItem.media_areas.size(); i++) {
-            if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaSuggestedReaction) {
-                if (this.a == null) {
-                    this.a = new ArrayList();
-                }
-                this.a.add(new wjb(this, (TL_stories.TL_mediaAreaSuggestedReaction) storyItem.media_areas.get(i)));
-            } else if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaWeather) {
-                if (this.a == null) {
-                    this.a = new ArrayList();
-                }
-                this.a.add(new yjb(this, (TL_stories.TL_mediaAreaWeather) storyItem.media_areas.get(i)));
-            }
-        }
-    }
+    void h(boolean z);
 
-    @Override // pr5
-    public final void a(ImageReceiver imageReceiver) {
-        ArrayList arrayList = this.a;
-        if (arrayList != null) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                ((vjb) arrayList.get(i)).c(imageReceiver.e);
-                ((vjb) arrayList.get(i)).b(true);
-            }
-        }
-    }
+    boolean l(long j, int i, int i2, int i3, akb akbVar);
 }

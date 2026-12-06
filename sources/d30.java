@@ -1,36 +1,24 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.app.Activity;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d30 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f30 b;
-    public final /* synthetic */ String c;
+public final class d30 extends x5a {
+    public final /* synthetic */ l30 n0;
 
-    public /* synthetic */ d30(f30 f30Var, String str, byte b) {
-        this.a = b;
-        this.b = f30Var;
-        this.c = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d30(l30 l30Var, Activity activity, nvb nvbVar) {
+        super(nvbVar, activity, false);
+        this.n0 = l30Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                f30 f30Var = this.b;
-                String str = this.c;
-                f30Var.f = null;
-                pl.e3(new d30(f30Var, str, (byte) 1));
-                break;
-            default:
-                f30 f30Var2 = this.b;
-                String str2 = this.c;
-                f30Var2.getClass();
-                Utilities.g.b(new e30(f30Var2, str2, new ArrayList(f30Var2.n.m2)));
-                break;
+    @Override // x5a
+    public final boolean d(MotionEvent motionEvent) {
+        if (this.n0.w2 != 0) {
+            return false;
         }
+        return super.d(motionEvent);
     }
 }

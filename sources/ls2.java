@@ -1,12 +1,19 @@
 // default package
 
-import com.google.firebase.components.ComponentRegistrar;
-import java.util.List;
+import java.util.Set;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public interface ls2 {
-    public static final k32 q = new k32((byte) 29);
+    Object b(Class cls);
 
-    List f(ComponentRegistrar componentRegistrar);
+    Set c(l79 l79Var);
+
+    v39 e(Class cls);
+
+    n08 h(l79 l79Var);
+
+    v39 i(l79 l79Var);
+
+    Object j(l79 l79Var);
 }

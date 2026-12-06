@@ -1,30 +1,23 @@
 // default package
 
-import android.os.Bundle;
-import org.json.JSONObject;
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class uy4 extends i43 {
-    public final String e;
+public final class uy4 extends s43 {
+    public final Context e;
+    public j43 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final s33 i;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public uy4(String str) {
-        super("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", r2, new Bundle(), false, e54.a);
-        Bundle bundle = new Bundle();
-        bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-        this.e = str;
-        if (str.length() != 0) {
-            try {
-                new JSONObject(str);
-                return;
-            } catch (Exception unused) {
-            }
-        }
-        zf6.i("credentialJson must not be empty, and must be a valid JSON");
-        throw null;
+    public uy4(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new s33(this, new Handler(Looper.getMainLooper()), (byte) 4);
     }
 }

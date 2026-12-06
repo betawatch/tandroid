@@ -1,231 +1,352 @@
 // default package
 
-import android.util.Pair;
+import java.util.ArrayList;
+import java.util.BitSet;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class wp6 extends pbd {
-    public final boolean l;
-    public final mzb m;
-    public final kzb n;
-    public up6 o;
-    public tp6 p;
-    public boolean q;
-    public boolean r;
-    public boolean s;
+public final class wp6 implements cu5 {
+    public static final Pattern j = Pattern.compile("^[!\"#\\$%&'\\(\\)\\*\\+,\\-\\./:;<=>\\?@\\[\\\\\\]\\^_`\\{\\|\\}~\\p{Pc}\\p{Pd}\\p{Pe}\\p{Pf}\\p{Pi}\\p{Po}\\p{Ps}]");
+    public static final Pattern k = Pattern.compile("^ *(?:\n *)?");
+    public static final Pattern l = Pattern.compile("^[\\p{Zs}\t\r\n\f]");
+    public static final Pattern m = Pattern.compile("^[!\"#$%&'()*+,./:;<=>?@\\[\\\\\\]^_`{|}~-]");
+    public static final Pattern n = Pattern.compile("\\s+");
+    public final et4 a;
+    public final BitSet b;
+    public final HashMap c;
+    public final HashMap d;
+    public pn6 e;
+    public String f;
+    public int g;
+    public tg3 h;
+    public e01 i;
 
-    public wp6(qh0 qh0Var, boolean z) {
-        super(qh0Var);
-        this.l = z && qh0Var.j();
-        this.m = new mzb();
-        this.n = new kzb();
-        nzb h = qh0Var.h();
-        if (h == null) {
-            this.o = new up6(new vp6(qh0Var.i()), mzb.p, up6.h);
-        } else {
-            this.o = new up6(h, null, null);
-            this.s = true;
+    public wp6(et4 et4Var, ArrayList arrayList, ArrayList arrayList2) {
+        cya cyaVar;
+        this.a = et4Var;
+        HashMap hashMap = new HashMap(arrayList.size());
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            fu5 fu5Var = (fu5) obj;
+            char c = fu5Var.c();
+            List list = (List) hashMap.get(Character.valueOf(c));
+            if (list == null) {
+                list = new ArrayList(1);
+                hashMap.put(Character.valueOf(c), list);
+            }
+            list.add(fu5Var);
         }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0083  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x008f  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x00c9  */
-    @Override // pbd
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void A(nzb nzbVar) {
-        long j;
-        up6 up6Var;
-        tp6 tp6Var;
-        Object obj;
-        d47 a;
-        up6 up6Var2;
-        if (this.r) {
-            up6 up6Var3 = this.o;
-            this.o = new up6(nzbVar, up6Var3.f, up6Var3.g);
-            tp6 tp6Var2 = this.p;
-            if (tp6Var2 != null) {
-                D(tp6Var2.h);
-            }
-        } else if (nzbVar.p()) {
-            if (this.s) {
-                up6 up6Var4 = this.o;
-                up6Var2 = new up6(nzbVar, up6Var4.f, up6Var4.g);
-            } else {
-                up6Var2 = new up6(nzbVar, mzb.p, up6.h);
-            }
-            this.o = up6Var2;
-        } else {
-            mzb mzbVar = this.m;
-            nzbVar.n(0, mzbVar);
-            long j2 = mzbVar.k;
-            Object obj2 = mzbVar.a;
-            tp6 tp6Var3 = this.p;
-            kzb kzbVar = this.n;
-            if (tp6Var3 != null) {
-                long j3 = tp6Var3.b;
-                this.o.g(tp6Var3.a.a, kzbVar);
-                long j4 = kzbVar.e + j3;
-                this.o.m(0, mzbVar, 0L);
-                if (j4 != mzbVar.k) {
-                    j = j4;
-                    Pair i = nzbVar.i(mzbVar, kzbVar, 0, j);
-                    Object obj3 = i.first;
-                    long longValue = ((Long) i.second).longValue();
-                    if (this.s) {
-                        up6Var = new up6(nzbVar, obj2, obj3);
+        this.c = hashMap;
+        HashMap hashMap2 = new HashMap();
+        int size2 = arrayList2.size();
+        while (i < size2) {
+            Object obj2 = arrayList2.get(i);
+            i++;
+            ug3 ug3Var = (ug3) obj2;
+            char e = ug3Var.e();
+            char b = ug3Var.b();
+            if (e == b) {
+                ug3 ug3Var2 = (ug3) hashMap2.get(Character.valueOf(e));
+                if (ug3Var2 == null || ug3Var2.e() != ug3Var2.b()) {
+                    b(e, ug3Var, hashMap2);
+                } else {
+                    if (ug3Var2 instanceof cya) {
+                        cyaVar = (cya) ug3Var2;
                     } else {
-                        up6 up6Var5 = this.o;
-                        up6Var = new up6(nzbVar, up6Var5.f, up6Var5.g);
+                        cya cyaVar2 = new cya(e);
+                        cyaVar2.f(ug3Var2);
+                        cyaVar = cyaVar2;
                     }
-                    this.o = up6Var;
-                    tp6Var = this.p;
-                    if (tp6Var != null && D(longValue)) {
-                        d47 d47Var = tp6Var.a;
-                        obj = d47Var.a;
-                        if (this.o.g != null && obj.equals(up6.h)) {
-                            obj = this.o.g;
-                        }
-                        a = d47Var.a(obj);
-                        this.s = true;
-                        this.r = true;
-                        n(this.o);
-                        if (a != null) {
-                            tp6 tp6Var4 = this.p;
-                            tp6Var4.getClass();
-                            tp6Var4.b(a);
-                            return;
-                        }
-                        return;
-                    }
+                    cyaVar.f(ug3Var);
+                    hashMap2.put(Character.valueOf(e), cyaVar);
                 }
-            }
-            j = j2;
-            Pair i2 = nzbVar.i(mzbVar, kzbVar, 0, j);
-            Object obj32 = i2.first;
-            long longValue2 = ((Long) i2.second).longValue();
-            if (this.s) {
-            }
-            this.o = up6Var;
-            tp6Var = this.p;
-            if (tp6Var != null) {
-                d47 d47Var2 = tp6Var.a;
-                obj = d47Var2.a;
-                if (this.o.g != null) {
-                    obj = this.o.g;
-                }
-                a = d47Var2.a(obj);
-                this.s = true;
-                this.r = true;
-                n(this.o);
-                if (a != null) {
-                }
+            } else {
+                b(e, ug3Var, hashMap2);
+                b(b, ug3Var, hashMap2);
             }
         }
-        a = null;
-        this.s = true;
-        this.r = true;
-        n(this.o);
-        if (a != null) {
+        this.d = hashMap2;
+        Set keySet = this.c.keySet();
+        Set keySet2 = hashMap2.keySet();
+        BitSet bitSet = new BitSet();
+        Iterator it = keySet.iterator();
+        while (it.hasNext()) {
+            bitSet.set(((Character) it.next()).charValue());
         }
+        Iterator it2 = keySet2.iterator();
+        while (it2.hasNext()) {
+            bitSet.set(((Character) it2.next()).charValue());
+        }
+        this.b = bitSet;
     }
 
-    @Override // pbd
-    public final void B() {
-        if (this.l) {
+    public static void b(char c, ug3 ug3Var, HashMap hashMap) {
+        if (((ug3) hashMap.put(Character.valueOf(c), ug3Var)) == null) {
             return;
         }
-        this.q = true;
-        y(null, this.k);
+        throw new IllegalArgumentException("Delimiter processor conflict with delimiter char '" + c + "'");
     }
 
-    @Override // qh0
-    /* renamed from: C, reason: merged with bridge method [inline-methods] */
-    public final tp6 c(d47 d47Var, z17 z17Var, long j) {
-        tp6 tp6Var = new tp6(d47Var, z17Var, j);
-        q4f.p(tp6Var.d == null);
-        qh0 qh0Var = this.k;
-        tp6Var.d = qh0Var;
-        if (!this.r) {
-            this.p = tp6Var;
-            if (!this.q) {
-                this.q = true;
-                y(null, qh0Var);
+    @Override // cu5
+    public final void a(String str, pn6 pn6Var) {
+        pn6 isbVar;
+        boolean z;
+        boolean z2;
+        a12 a12Var;
+        this.f = str.trim();
+        this.g = 0;
+        this.h = null;
+        this.i = null;
+        this.e = pn6Var;
+        while (true) {
+            char d = d();
+            if (d == 0) {
+                isbVar = null;
+            } else {
+                List list = (List) this.c.get(Character.valueOf(d));
+                if (list != null) {
+                    int i = this.g;
+                    Iterator it = list.iterator();
+                    isbVar = null;
+                    while (true) {
+                        if (!it.hasNext()) {
+                            break;
+                        }
+                        fu5 fu5Var = (fu5) it.next();
+                        fu5Var.a = this;
+                        fu5Var.b = this.e;
+                        fu5Var.c = this.f;
+                        fu5Var.d = this.g;
+                        pn6 b = fu5Var.b();
+                        this.g = fu5Var.d;
+                        if (b != null) {
+                            isbVar = b;
+                            break;
+                        } else {
+                            this.g = i;
+                            isbVar = b;
+                        }
+                    }
+                } else {
+                    ug3 ug3Var = (ug3) this.d.get(Character.valueOf(d));
+                    int i2 = this.g;
+                    if (ug3Var != null) {
+                        int i3 = 0;
+                        while (d() == d) {
+                            i3++;
+                            this.g++;
+                        }
+                        if (i3 < ug3Var.c()) {
+                            this.g = i2;
+                            a12Var = null;
+                        } else {
+                            String substring = i2 == 0 ? "\n" : this.f.substring(i2 - 1, i2);
+                            char d2 = d();
+                            String valueOf = d2 != 0 ? String.valueOf(d2) : "\n";
+                            Pattern pattern = j;
+                            boolean matches = pattern.matcher(substring).matches();
+                            Pattern pattern2 = l;
+                            boolean matches2 = pattern2.matcher(substring).matches();
+                            boolean matches3 = pattern.matcher(valueOf).matches();
+                            boolean matches4 = pattern2.matcher(valueOf).matches();
+                            boolean z3 = !matches4 && (!matches3 || matches2 || matches);
+                            boolean z4 = !matches2 && (!matches || matches4 || matches3);
+                            if (d == '_') {
+                                z2 = z3 && (!z4 || matches);
+                                z = z4 && (!z3 || matches3);
+                            } else {
+                                boolean z5 = z3 && d == ug3Var.e();
+                                z = z4 && d == ug3Var.b();
+                                z2 = z5;
+                            }
+                            this.g = i2;
+                            a12Var = new a12(i3, z2, z);
+                        }
+                        if (a12Var != null) {
+                            int i4 = a12Var.a;
+                            int i5 = i2 + i4;
+                            this.g = i5;
+                            isb isbVar2 = new isb(this.f.substring(i2, i5));
+                            boolean z6 = a12Var.c;
+                            boolean z7 = a12Var.b;
+                            tg3 tg3Var = this.h;
+                            tg3 tg3Var2 = new tg3(isbVar2, d, z6, z7, tg3Var);
+                            this.h = tg3Var2;
+                            tg3Var2.g = i4;
+                            tg3Var2.h = i4;
+                            if (tg3Var != null) {
+                                tg3Var.f = tg3Var2;
+                            }
+                            isbVar = isbVar2;
+                        }
+                        isbVar = null;
+                    } else {
+                        int length = this.f.length();
+                        while (true) {
+                            int i6 = this.g;
+                            if (i6 == length) {
+                                break;
+                            }
+                            if (this.b.get(this.f.charAt(i6))) {
+                                break;
+                            } else {
+                                this.g++;
+                            }
+                        }
+                        int i7 = this.g;
+                        if (i2 != i7) {
+                            isbVar = new isb(this.f.substring(i2, i7));
+                        }
+                        isbVar = null;
+                    }
+                }
+                if (isbVar == null) {
+                    this.g++;
+                    isbVar = new isb(String.valueOf(d));
+                }
             }
-            return tp6Var;
+            if (isbVar == null) {
+                break;
+            } else {
+                pn6Var.b(isbVar);
+            }
         }
-        Object obj = d47Var.a;
-        if (this.o.g != null && obj.equals(up6.h)) {
-            obj = this.o.g;
+        e(null);
+        pn6 pn6Var2 = (pn6) pn6Var.c;
+        pn6 pn6Var3 = (pn6) pn6Var.d;
+        if (pn6Var2 == pn6Var3) {
+            return;
         }
-        tp6Var.b(d47Var.a(obj));
-        return tp6Var;
+        iye.b(pn6Var2, pn6Var3);
     }
 
-    public final boolean D(long j) {
-        tp6 tp6Var = this.p;
-        int b = this.o.b(tp6Var.a.a);
-        if (b == -1) {
-            return false;
+    public final String c(Pattern pattern) {
+        if (this.g >= this.f.length()) {
+            return null;
         }
-        up6 up6Var = this.o;
-        kzb kzbVar = this.n;
-        up6Var.f(b, kzbVar, false);
-        long j2 = kzbVar.d;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            j = Math.max(0L, j2 - 1);
+        Matcher matcher = pattern.matcher(this.f);
+        matcher.region(this.g, this.f.length());
+        if (!matcher.find()) {
+            return null;
         }
-        tp6Var.h = j;
-        return true;
+        this.g = matcher.end();
+        return matcher.group();
     }
 
-    @Override // pbd, qh0
-    public final boolean a(nx6 nx6Var) {
-        return this.k.a(nx6Var);
-    }
-
-    @Override // qh0
-    public final void o(gy6 gy6Var) {
-        tp6 tp6Var = (tp6) gy6Var;
-        if (tp6Var.e != null) {
-            qh0 qh0Var = tp6Var.d;
-            qh0Var.getClass();
-            qh0Var.o(tp6Var.e);
+    public final char d() {
+        if (this.g < this.f.length()) {
+            return this.f.charAt(this.g);
         }
-        if (gy6Var == this.p) {
-            this.p = null;
+        return (char) 0;
+    }
+
+    public final void e(tg3 tg3Var) {
+        boolean z;
+        pn6 pn6Var;
+        HashMap hashMap = new HashMap();
+        tg3 tg3Var2 = this.h;
+        while (tg3Var2 != null) {
+            tg3 tg3Var3 = tg3Var2.e;
+            if (tg3Var3 == tg3Var) {
+                break;
+            } else {
+                tg3Var2 = tg3Var3;
+            }
+        }
+        while (tg3Var2 != null) {
+            isb isbVar = tg3Var2.a;
+            char c = tg3Var2.b;
+            ug3 ug3Var = (ug3) this.d.get(Character.valueOf(c));
+            if (!tg3Var2.d || ug3Var == null) {
+                tg3Var2 = tg3Var2.f;
+            } else {
+                char e = ug3Var.e();
+                tg3 tg3Var4 = tg3Var2;
+                int i = 0;
+                boolean z2 = false;
+                while (true) {
+                    tg3Var4 = tg3Var4.e;
+                    if (tg3Var4 == null || tg3Var4 == tg3Var || tg3Var4 == hashMap.get(Character.valueOf(c))) {
+                        break;
+                    }
+                    if (tg3Var4.c && tg3Var4.b == e) {
+                        i = ug3Var.d(tg3Var4, tg3Var2);
+                        z2 = true;
+                        if (i > 0) {
+                            z = true;
+                            break;
+                        }
+                    }
+                }
+                z = z2;
+                z2 = false;
+                if (z2) {
+                    isb isbVar2 = tg3Var4.a;
+                    tg3Var4.g -= i;
+                    tg3Var2.g -= i;
+                    isbVar2.g = gu2.m(i, 0, isbVar2.g);
+                    isbVar.g = gu2.m(i, 0, isbVar.g);
+                    tg3 tg3Var5 = tg3Var2.e;
+                    while (tg3Var5 != null && tg3Var5 != tg3Var4) {
+                        tg3 tg3Var6 = tg3Var5.e;
+                        f(tg3Var5);
+                        tg3Var5 = tg3Var6;
+                    }
+                    if (isbVar2 != isbVar && (pn6Var = (pn6) isbVar2.f) != isbVar) {
+                        iye.b(pn6Var, (pn6) isbVar.e);
+                    }
+                    ug3Var.a(isbVar2, isbVar, i);
+                    if (tg3Var4.g == 0) {
+                        tg3Var4.a.g();
+                        f(tg3Var4);
+                    }
+                    if (tg3Var2.g == 0) {
+                        tg3 tg3Var7 = tg3Var2.f;
+                        isbVar.g();
+                        f(tg3Var2);
+                        tg3Var2 = tg3Var7;
+                    }
+                } else {
+                    if (!z) {
+                        hashMap.put(Character.valueOf(c), tg3Var2.e);
+                        if (!tg3Var2.c) {
+                            f(tg3Var2);
+                        }
+                    }
+                    tg3Var2 = tg3Var2.f;
+                }
+            }
+        }
+        while (true) {
+            tg3 tg3Var8 = this.h;
+            if (tg3Var8 == null || tg3Var8 == tg3Var) {
+                return;
+            } else {
+                f(tg3Var8);
+            }
         }
     }
 
-    @Override // ys2, qh0
-    public final void q() {
-        this.r = false;
-        this.q = false;
-        super.q();
-    }
-
-    @Override // pbd, qh0
-    public final void t(nx6 nx6Var) {
-        if (this.s) {
-            up6 up6Var = this.o;
-            nzb nzbVar = up6Var.e;
-            this.o = new up6(nzbVar instanceof yzb ? new yzb(((yzb) nzbVar).e, nx6Var) : new yzb(nzbVar, nx6Var), up6Var.f, up6Var.g);
+    public final void f(tg3 tg3Var) {
+        tg3 tg3Var2 = tg3Var.e;
+        if (tg3Var2 != null) {
+            tg3Var2.f = tg3Var.f;
+        }
+        tg3 tg3Var3 = tg3Var.f;
+        if (tg3Var3 == null) {
+            this.h = tg3Var2;
         } else {
-            this.o = new up6(new vp6(nx6Var), mzb.p, up6.h);
+            tg3Var3.e = tg3Var2;
         }
-        this.k.t(nx6Var);
-    }
-
-    @Override // pbd
-    public final d47 z(d47 d47Var) {
-        Object obj = d47Var.a;
-        Object obj2 = this.o.g;
-        if (obj2 != null && obj2.equals(obj)) {
-            obj = up6.h;
-        }
-        return d47Var.a(obj);
     }
 }

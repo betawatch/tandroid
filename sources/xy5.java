@@ -1,42 +1,14 @@
 // default package
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class xy5 implements Iterator {
-    public static final xy5 a;
-    public static final /* synthetic */ xy5[] b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public abstract class xy5 extends vy5 {
+    public byte e;
 
-    static {
-        xy5 xy5Var = new xy5("INSTANCE", 0);
-        a = xy5Var;
-        b = new xy5[]{xy5Var};
-    }
-
-    public static xy5 valueOf(String str) {
-        return (xy5) Enum.valueOf(xy5.class, str);
-    }
-
-    public static xy5[] values() {
-        return (xy5[]) b.clone();
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return false;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        throw new NoSuchElementException();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        q4f.o("no calls to next() since the last call to remove()", false);
+    @Override // vy5
+    public final int f(RecyclerView recyclerView, ef9 ef9Var) {
+        return vy5.m(ef9Var.f == 3 ? (byte) 0 : ((bcb) this).e, 0);
     }
 }

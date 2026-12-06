@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class mqe implements gx7 {
+public final class mqe implements nx7 {
     public static final mqe a = new mqe();
-    public static final ud4 b = new ud4("imageFormat", a10.n(wub.q(fvd.class, new atd(1))));
-    public static final ud4 c = new ud4("originalImageSize", a10.n(wub.q(fvd.class, new atd(2))));
-    public static final ud4 d = new ud4("compressedImageSize", a10.n(wub.q(fvd.class, new atd(3))));
-    public static final ud4 e = new ud4("isOdmlImage", a10.n(wub.q(fvd.class, new atd(4))));
 
-    @Override // p54
-    public final void a(Object obj, Object obj2) {
-        ngf ngfVar = (ngf) obj;
-        hx7 hx7Var = (hx7) obj2;
-        hx7Var.a(b, ngfVar.a);
-        hx7Var.a(c, ngfVar.b);
-        hx7Var.a(d, null);
-        hx7Var.a(e, null);
+    static {
+        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(1)), 2)));
+    }
+
+    @Override // t54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

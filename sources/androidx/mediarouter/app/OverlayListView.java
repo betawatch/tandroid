@@ -10,7 +10,7 @@ import android.widget.ListView;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class OverlayListView extends ListView {
     public final ArrayList a;
@@ -28,40 +28,40 @@ public final class OverlayListView extends ListView {
         if (arrayList.size() > 0) {
             Iterator it = arrayList.iterator();
             while (it.hasNext()) {
-                s08 s08Var = (s08) it.next();
-                BitmapDrawable bitmapDrawable = s08Var.a;
+                z08 z08Var = (z08) it.next();
+                BitmapDrawable bitmapDrawable = z08Var.a;
                 if (bitmapDrawable != null) {
                     bitmapDrawable.draw(canvas);
                 }
                 long drawingTime = getDrawingTime();
-                BitmapDrawable bitmapDrawable2 = s08Var.a;
-                Rect rect = s08Var.c;
-                if (s08Var.k) {
+                BitmapDrawable bitmapDrawable2 = z08Var.a;
+                Rect rect = z08Var.c;
+                if (z08Var.k) {
                     z = false;
                 } else {
-                    float x = s08Var.j ? wx6.x(drawingTime - s08Var.i, s08Var.e, 1.0f, 0.0f) : 0.0f;
-                    Interpolator interpolator = s08Var.d;
-                    float interpolation = interpolator == null ? x : interpolator.getInterpolation(x);
-                    int i = (int) (s08Var.g * interpolation);
-                    Rect rect2 = s08Var.f;
+                    float w = z08Var.j ? ez6.w(drawingTime - z08Var.i, z08Var.e, 1.0f, 0.0f) : 0.0f;
+                    Interpolator interpolator = z08Var.d;
+                    float interpolation = interpolator == null ? w : interpolator.getInterpolation(w);
+                    int i = (int) (z08Var.g * interpolation);
+                    Rect rect2 = z08Var.f;
                     rect.top = rect2.top + i;
                     rect.bottom = rect2.bottom + i;
-                    float A = tg4.A(s08Var.h, 1.0f, interpolation, 1.0f);
-                    s08Var.b = A;
+                    float A = xg4.A(z08Var.h, 1.0f, interpolation, 1.0f);
+                    z08Var.b = A;
                     if (bitmapDrawable2 != null) {
                         bitmapDrawable2.setAlpha((int) (A * 255.0f));
                         bitmapDrawable2.setBounds(rect);
                     }
-                    if (s08Var.j && x >= 1.0f) {
-                        s08Var.k = true;
-                        cq4 cq4Var = s08Var.l;
-                        if (cq4Var != null) {
-                            jz6 jz6Var = (jz6) cq4Var.c;
-                            jz6Var.a0.remove((r07) cq4Var.b);
-                            jz6Var.W.notifyDataSetChanged();
+                    if (z08Var.j && w >= 1.0f) {
+                        z08Var.k = true;
+                        et4 et4Var = z08Var.l;
+                        if (et4Var != null) {
+                            pz6 pz6Var = (pz6) et4Var.c;
+                            pz6Var.a0.remove((x07) et4Var.b);
+                            pz6Var.W.notifyDataSetChanged();
                         }
                     }
-                    z = !s08Var.k;
+                    z = !z08Var.k;
                 }
                 if (!z) {
                     it.remove();

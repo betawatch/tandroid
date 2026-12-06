@@ -1,75 +1,72 @@
 // default package
 
-import java.io.File;
-import java.util.ArrayList;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class zs3 implements fkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dt3 b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class zs3 {
+    public final ys3 b;
+    public final ys3 c;
+    public long e;
+    public final RenderNode a = cm1.k();
+    public final Rect d = new Rect();
 
-    public /* synthetic */ zs3(dt3 dt3Var, byte b) {
-        this.a = b;
-        this.b = dt3Var;
+    public zs3(at3 at3Var) {
+        boolean z = at3Var.a;
+        boolean z2 = at3Var.c;
+        if (!z) {
+            if (z2) {
+                ys3 ys3Var = new ys3(at3Var, "blur", 0, false);
+                this.b = ys3Var;
+                byte b = at3Var.b ? (byte) 16 : (byte) 8;
+                ys3Var.e = b;
+                ys3Var.f = b;
+                ys3Var.d(ul.O(40.0f), az.o());
+                this.c = null;
+                return;
+            }
+            ys3 ys3Var2 = new ys3(at3Var, "blur", 1, false);
+            this.b = ys3Var2;
+            ys3Var2.e = (byte) 8;
+            ys3Var2.f = (byte) 8;
+            ys3Var2.c(ul.O(40.0f));
+            ys3Var2.e(az.o());
+            this.c = null;
+            return;
+        }
+        if (z2) {
+            ys3 ys3Var3 = new ys3(at3Var, "glass", 0, true);
+            this.c = ys3Var3;
+            ys3Var3.e = (byte) 4;
+            ys3Var3.f = (byte) 4;
+            ys3Var3.d(ul.O(6.0f), az.o());
+        } else {
+            ys3 ys3Var4 = new ys3(at3Var, "glass", 1, true);
+            this.c = ys3Var4;
+            ys3Var4.e = (byte) 4;
+            ys3Var4.f = (byte) 4;
+            ys3Var4.c(ul.O(6.0f));
+            ys3Var4.e(az.o());
+        }
+        ys3 ys3Var5 = new ys3(at3Var, "blur", 0, false);
+        this.b = ys3Var5;
+        ys3Var5.e = (byte) 8;
+        ys3Var5.f = (byte) 8;
+        ys3Var5.c(ul.O(38.34f));
     }
 
-    @Override // fkc
-    public final void a(Object obj) {
-        File file;
-        File file2;
-        byte b = this.a;
-        dt3 dt3Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                long currentTimeMillis = System.currentTimeMillis();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    lfb a = ((ct3) arrayList.get(i)).a();
-                    if ((a.v() || ((file = a.L) != null && file.exists())) && currentTimeMillis - a.d <= 604800000) {
-                        arrayList4.add(a);
-                        arrayList2.add(Long.valueOf(a.b));
-                    } else {
-                        arrayList3.add(a);
-                    }
-                }
-                dt3Var.c(arrayList3);
-                dt3Var.f = false;
-                dt3Var.e = true;
-                mdb O1 = kh7.s1(dt3Var.a).O1();
-                int size = arrayList4.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj2 = arrayList4.get(i2);
-                    i2++;
-                    ldb ldbVar = new ldb(O1, (lfb) obj2);
-                    O1.c(ldbVar.K, ldbVar, O1.b, false);
-                }
-                rt7.f(O1.a).k(rt7.A5, new Object[0]);
-                break;
-            default:
-                ArrayList arrayList5 = (ArrayList) obj;
-                dt3Var.getClass();
-                long currentTimeMillis2 = System.currentTimeMillis();
-                ArrayList arrayList6 = new ArrayList();
-                ArrayList arrayList7 = new ArrayList();
-                for (int i3 = 0; i3 < arrayList5.size(); i3++) {
-                    lfb a2 = ((ct3) arrayList5.get(i3)).a();
-                    if ((a2.v() || ((file2 = a2.L) != null && file2.exists())) && (!a2.g ? currentTimeMillis2 - a2.d <= 604800000 : currentTimeMillis2 <= a2.J)) {
-                        dt3Var.b.add(a2);
-                        arrayList6.add(Long.valueOf(a2.b));
-                    } else {
-                        arrayList7.add(a2);
-                    }
-                }
-                dt3Var.c(arrayList7);
-                dt3Var.d = false;
-                dt3Var.c = true;
-                rt7.f(dt3Var.a).k(rt7.D5, new Object[0]);
-                break;
-        }
+    public final void a(RectF rectF) {
+        float f = rectF.left;
+        int round = Math.round(f - (f % 16.0f));
+        Rect rect = this.d;
+        rect.left = round;
+        float f2 = rectF.top;
+        rect.top = Math.round(f2 - (f2 % 16.0f));
+        float f3 = rectF.right;
+        rect.right = Math.round((16.0f - (f3 % 16.0f)) + f3);
+        float f4 = rectF.bottom;
+        rect.bottom = Math.round((16.0f - (f4 % 16.0f)) + f4);
     }
 }

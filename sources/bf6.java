@@ -2,23 +2,14 @@
 
 import java.io.IOException;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class bf6 extends IOException {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public bf6(Throwable th) {
-        super(r0.toString(), th);
-        String str;
-        StringBuilder sb = new StringBuilder("Unexpected ");
-        sb.append(th.getClass().getSimpleName());
-        if (th.getMessage() != null) {
-            str = ": " + th.getMessage();
-        } else {
-            str = "";
-        }
-        sb.append(str);
-    }
+public interface bf6 {
+    void K0(ef6 ef6Var, long j, long j2, int i);
+
+    cf6 b2(ef6 ef6Var, long j, long j2, IOException iOException, int i);
+
+    void e0(ef6 ef6Var, long j, long j2);
+
+    void w(ef6 ef6Var, long j, long j2, boolean z);
 }

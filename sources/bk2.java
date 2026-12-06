@@ -1,32 +1,32 @@
 // default package
 
-import java.lang.reflect.Method;
+import android.content.Context;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class bk2 {
-    public final byte a;
-    public final Method b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public abstract class bk2 extends cqc {
+    public ak2 x0;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public bk2(int i, Method method) {
-        this.a = i;
-        this.b = method;
-        method.setAccessible(true);
+    public bk2(Context context) {
+        super(context);
+        b(new zj2((g09) this, (byte) 0));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public void setAdapter(ak2 ak2Var) {
+        this.x0 = ak2Var;
+        super.setAdapter((h18) ak2Var);
+        if (ak2Var != null) {
+            x(ak2Var.j(), false);
         }
-        if (!(obj instanceof bk2)) {
-            return false;
-        }
-        bk2 bk2Var = (bk2) obj;
-        return this.a == bk2Var.a && this.b.getName().equals(bk2Var.b.getName());
     }
 
-    public final int hashCode() {
-        return this.b.getName().hashCode() + (this.a * 31);
+    @Override // cqc
+    @Deprecated
+    public void setAdapter(h18 h18Var) {
+        if (h18Var instanceof ak2) {
+            setAdapter((ak2) h18Var);
+        } else {
+            hb8.i();
+        }
     }
 }

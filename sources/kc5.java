@@ -1,36 +1,15 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class kc5 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nd5 b;
+public final class kc5 extends wu8 {
+    public final /* synthetic */ td5 F;
 
-    public /* synthetic */ kc5(nd5 nd5Var, byte b) {
-        this.a = b;
-        this.b = nd5Var;
-    }
-
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        nd5 nd5Var = this.b;
-        switch (b) {
-            case 0:
-                nd5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
-                nd5Var.P3.h(null);
-                pl.X3(nd5Var.a4);
-                nd5Var.b.requestLayout();
-                break;
-            default:
-                nd5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
-                nd5Var.P3.h(null);
-                pl.X3(nd5Var.a4);
-                nd5Var.b.requestLayout();
-                break;
-        }
-        return false;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kc5(td5 td5Var, LaunchActivity launchActivity, boolean z) {
+        super(launchActivity, z);
+        this.F = td5Var;
     }
 }

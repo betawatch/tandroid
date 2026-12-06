@@ -1,34 +1,22 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class uy1 implements hd9 {
-    public final /* synthetic */ ChatActivityEnterView a;
+public final class uy1 extends o8 {
+    public final /* synthetic */ ChatActivityEnterView p;
 
-    public uy1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uy1(ChatActivityEnterView chatActivityEnterView, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = chatActivityEnterView;
     }
 
-    @Override // hd9
-    public final void c(int i, View view) {
-        if (view instanceof aq0) {
-            String command = ((aq0) view).getCommand();
-            if (TextUtils.isEmpty(command)) {
-                return;
-            }
-            ChatActivityEnterView chatActivityEnterView = this.a;
-            if (chatActivityEnterView.c()) {
-                rj.I(chatActivityEnterView.D3, chatActivityEnterView.F3, new g11(this, command, (byte) 21), chatActivityEnterView.K4);
-                return;
-            }
-            bw1 bw1Var = chatActivityEnterView.E3;
-            if (bw1Var == null || !bw1Var.q5(view)) {
-                rj.X(chatActivityEnterView.R, chatActivityEnterView.F3, 1, new ty1(this, command, (byte) 0));
-            }
-        }
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        this.p.K0.invalidate();
     }
 }

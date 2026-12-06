@@ -1,73 +1,78 @@
 // default package
 
-import java.util.Random;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class vbd extends Random {
-    public long a;
-    public long b;
+public abstract class vbd extends ct2 {
+    public final uh0 k;
 
-    @Override // java.util.Random
-    public final int next(int i) {
-        return ((int) nextLong()) >>> (32 - i);
+    public vbd(uh0 uh0Var) {
+        this.k = uh0Var;
     }
 
-    @Override // java.util.Random
-    public final boolean nextBoolean() {
-        return nextLong() >= 0;
+    public void A(uzb uzbVar) {
+        n(new tm6(uzbVar, (byte) 0));
     }
 
-    @Override // java.util.Random
-    public final void nextBytes(byte[] bArr) {
-        int length = bArr.length;
-        int i = 0;
-        while (i < length) {
-            long nextLong = (int) nextLong();
-            int min = Math.min(length - i, 8);
-            while (true) {
-                int i2 = min - 1;
-                if (min > 0) {
-                    bArr[i] = (byte) nextLong;
-                    nextLong >>>= 8;
-                    i++;
-                    min = i2;
-                }
-            }
-        }
+    public void B() {
+        y(null, this.k);
     }
 
-    @Override // java.util.Random
-    public final double nextDouble() {
-        return (nextLong() >>> 11) * 1.1102230246251565E-16d;
+    @Override // uh0
+    public boolean a(tx6 tx6Var) {
+        return this.k.a(tx6Var);
     }
 
-    @Override // java.util.Random
-    public final float nextFloat() {
-        return (((int) nextLong()) >>> 8) * 5.9604645E-8f;
+    @Override // uh0
+    public uzb h() {
+        return this.k.h();
     }
 
-    @Override // java.util.Random
-    public final int nextInt() {
-        return (int) nextLong();
+    @Override // uh0
+    public final tx6 i() {
+        return this.k.i();
     }
 
-    @Override // java.util.Random
-    public final long nextLong() {
-        long j = this.a;
-        long j2 = this.b;
-        long j3 = j + j2;
-        long j4 = j2 ^ j;
-        this.a = (Long.rotateLeft(j, 55) ^ j4) ^ (j4 << 14);
-        this.b = Long.rotateLeft(j4, 36);
-        return j3;
+    @Override // uh0
+    public boolean j() {
+        return this.k.j();
     }
 
-    @Override // java.util.Random
-    public final void setSeed(long j) {
-        if (this.a == 0 && this.b == 0) {
-            return;
-        }
-        ol4.i("No seed set");
+    @Override // uh0
+    public final void m(nac nacVar) {
+        this.j = dkc.q(null);
+        B();
+    }
+
+    @Override // uh0
+    public void t(tx6 tx6Var) {
+        this.k.t(tx6Var);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // ct2
+    public final j47 u(Integer num, j47 j47Var) {
+        return z(j47Var);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // ct2
+    public final long v(long j, Integer num) {
+        return j;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // ct2
+    public final int w(int i, Integer num) {
+        return i;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // ct2
+    public final void x(Integer num, uh0 uh0Var, uzb uzbVar) {
+        A(uzbVar);
+    }
+
+    public j47 z(j47 j47Var) {
+        return j47Var;
     }
 }

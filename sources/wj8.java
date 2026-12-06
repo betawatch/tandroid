@@ -1,100 +1,121 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.a;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class wj8 extends FrameLayout {
-    public final xzb a;
-    public final b61 b;
-    public final ov3 c;
-    public bnc d;
-    public long e;
-    public float f;
-    public kx4 h;
-    public fkc n;
-    public Runnable r;
+public interface wj8 {
+    void A(int i);
 
-    public wj8(Context context, hvb hvbVar, rm0 rm0Var) {
-        super(context);
-        this.e = -1L;
-        this.f = 1.39f;
-        a aVar = new a(context, hvbVar);
-        aVar.setBackButtonImage(R.drawable.ic_ab_back);
-        aVar.setTitle(ag6.M0(2131751162, null));
-        aVar.L(-1, false);
-        aVar.K(587202559, false);
-        aVar.setActionBarMenuOnItemClick(new hw5(this, (byte) 22));
-        addView(aVar, j0f.e(-1, -2, 55));
-        xzb xzbVar = new xzb(context, null, null, hvbVar, rm0Var);
-        this.a = xzbVar;
-        xzbVar.Y0 = true;
-        addView(xzbVar, j0f.d(-1, 388.0f, 87, 0.0f, 0.0f, 0.0f, 74.0f));
-        b61 b61Var = new b61(hvbVar, context, true);
-        this.b = b61Var;
-        b61Var.i(ag6.M0(2131751163, null), false, true);
-        b61Var.f();
-        addView(b61Var, j0f.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 16.0f));
-        ov3 ov3Var = new ov3(context, ag6.M0(2131751164, null));
-        this.c = ov3Var;
-        ov3Var.setOnClickListener(new d05(this, context, hvbVar, (byte) 16));
-        addView(ov3Var, j0f.d(-1, 32.0f, 87, 60.0f, 0.0f, 60.0f, 134.0f));
-        xzbVar.setDelegate(new cq4(this));
-    }
+    CharSequence B(int i);
 
-    public final void a(ws6 ws6Var, bnc bncVar, hvb hvbVar) {
-        int i;
-        b61 b61Var = this.b;
-        b61Var.a = hvbVar;
-        b61Var.F = false;
-        b61Var.updateColors();
-        int i2 = ws6Var.F;
-        if (i2 <= 0 || (i = ws6Var.G) <= 0) {
-            this.f = 1.39f;
-        } else {
-            this.f = Utilities.i(i / i2, 1.39f, 0.85f);
-        }
-        this.d = bncVar;
-        long j = ws6Var.d;
-        if (j >= 0) {
-            this.e = j;
-            bncVar.p0(j, false);
-        } else {
-            this.e = bncVar.S();
-        }
-        String path = bncVar.G.getPath();
-        long U = bncVar.U();
-        t84 t84Var = bncVar.d;
-        t84Var.y1();
-        this.a.o(false, path, U, t84Var.b0);
-        long U2 = bncVar.U();
-        float max = 2.8f / Math.max(60L, U2);
-        float max2 = (1.0f - max) * (this.e / Math.max(1L, bncVar.U()));
-        xzb xzbVar = this.a;
-        xzbVar.setVideoLeft(max2);
-        xzbVar.setVideoRight(max2 + max);
-        xzbVar.a1 = 0L;
-        xzbVar.b1 = U2;
-        szb szbVar = xzbVar.h;
-        if (szbVar != null) {
-            szbVar.a(true);
-        }
-        xzbVar.k();
-    }
+    void C();
 
-    public long getTime() {
-        return this.e;
-    }
+    int D(int i, lmc lmcVar);
 
-    public void setOnClose(Runnable runnable) {
-        this.r = runnable;
-    }
+    void E(boolean z);
 
-    public void setOnGalleryImage(fkc fkcVar) {
-        this.n = fkcVar;
-    }
+    void F();
+
+    int G();
+
+    boolean H();
+
+    void I();
+
+    boolean J();
+
+    boolean K();
+
+    void L(int i, lmc lmcVar, boolean z, int i2, int i3, boolean z2);
+
+    xj8 M(k97 k97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2);
+
+    boolean N();
+
+    boolean O();
+
+    boolean P();
+
+    boolean Q();
+
+    int R(Object obj);
+
+    int S(int i);
+
+    boolean T();
+
+    boolean U();
+
+    k97 V();
+
+    void W();
+
+    void X(int i);
+
+    void Y(gw1 gw1Var);
+
+    void Z(int i);
+
+    long a();
+
+    boolean a0();
+
+    boolean b();
+
+    void b0(int i);
+
+    void c(lmc lmcVar);
+
+    String c0();
+
+    ArrayList d();
+
+    CharSequence d0(int i);
+
+    void e();
+
+    void f(CharSequence charSequence);
+
+    void g(String str, String str2, boolean z);
+
+    boolean h();
+
+    boolean i();
+
+    void j();
+
+    vr5 k(int i);
+
+    boolean l();
+
+    void m();
+
+    void n();
+
+    boolean o();
+
+    boolean p();
+
+    boolean q();
+
+    void r();
+
+    boolean s();
+
+    boolean t();
+
+    HashMap u();
+
+    boolean v();
+
+    boolean w(int i);
+
+    int x();
+
+    boolean y();
+
+    boolean z();
 }

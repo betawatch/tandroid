@@ -1,37 +1,122 @@
 // default package
 
-import java.util.Iterator;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class huf extends ppf {
-    public final transient xuf h;
-    public final transient quf n;
+public final class huf extends yhc {
+    public final /* synthetic */ byte b;
 
-    public huf(xuf xufVar, quf qufVar) {
-        super((byte) 2);
-        this.h = xufVar;
-        this.n = qufVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ huf(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
+    @Override // yhc
+    public final double k(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+        }
+        return Double.longBitsToDouble(unsafe.getLong(obj, j));
     }
 
-    @Override // yld
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
+    @Override // yhc
+    public final float p(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+        }
+        return Float.intBitsToFloat(unsafe.getInt(obj, j));
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
+    @Override // yhc
+    public final void s(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (!iuf.g) {
+                    iuf.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    iuf.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
+            default:
+                if (!iuf.g) {
+                    iuf.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    iuf.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
+        }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    @Override // yhc
+    public final void u(Object obj, long j, byte b) {
+        switch (this.b) {
+            case 0:
+                if (!iuf.g) {
+                    iuf.d(obj, j, b);
+                    break;
+                } else {
+                    iuf.c(obj, j, b);
+                    break;
+                }
+            default:
+                if (!iuf.g) {
+                    iuf.d(obj, j, b);
+                    break;
+                } else {
+                    iuf.c(obj, j, b);
+                    break;
+                }
+        }
+    }
+
+    @Override // yhc
+    public final void v(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+        }
+    }
+
+    @Override // yhc
+    public final void w(Object obj, long j, float f) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                break;
+            default:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                break;
+        }
+    }
+
+    @Override // yhc
+    public final boolean x(Object obj, long j) {
+        switch (this.b) {
+            case 0:
+                if (!iuf.g) {
+                    break;
+                } else {
+                    break;
+                }
+            default:
+                if (!iuf.g) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return iuf.k(obj, j);
     }
 }

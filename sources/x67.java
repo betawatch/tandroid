@@ -1,56 +1,9 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
 public interface x67 {
-    boolean a();
+    void e(u67 u67Var, y67 y67Var);
 
-    void b(wsa wsaVar, s7 s7Var);
-
-    boolean c(s7 s7Var, RectF rectF);
-
-    boolean d();
-
-    boolean e(s7 s7Var);
-
-    boolean g();
-
-    int getButtonsGlassBackgroundColor();
-
-    zl0 getButtonsGlassColorProvider();
-
-    int getMenuAnchorTint();
-
-    int getMenuDimAlpha();
-
-    int getMenuExtraBelow();
-
-    zl0 getMenuGlassColorProvider();
-
-    View getMenuHostView();
-
-    int getMenuMaxHeight();
-
-    hvb getMenuResourcesProvider();
-
-    int getMenuRise();
-
-    View getMenuView();
-
-    wsa getOpenMenuOverlay();
-
-    boolean h();
-
-    boolean i();
-
-    boolean j(s7 s7Var);
-
-    hm0 k(wsa wsaVar);
-
-    boolean l();
-
-    void setMenuGlassFrostedProgress(float f);
+    void n(u67 u67Var, y67 y67Var);
 }

@@ -1,73 +1,28 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class u82 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ j92 b;
-    public final /* synthetic */ kl0 c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class u82 extends m96 {
+    public final /* synthetic */ d42 r;
 
-    public /* synthetic */ u82(j92 j92Var, kl0 kl0Var, byte b) {
-        this.a = b;
-        this.b = j92Var;
-        this.c = kl0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u82(d42 d42Var, Context context) {
+        super(context);
+        this.r = d42Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        kl0 kl0Var = this.c;
-        j92 j92Var = this.b;
-        switch (b) {
-            case 0:
-                dp9 dp9Var = j92Var.K;
-                View I1 = dp9Var.I1(kl0Var);
-                if (!(I1 instanceof up9)) {
-                    dp9Var.g3.O(false);
-                    break;
-                } else {
-                    ((up9) I1).g(kl0Var, dp9Var.getMapDelegate());
-                    break;
-                }
-            case 1:
-                j92Var.K.f5(kl0Var, 0);
-                break;
-            case 2:
-                j92Var.K.f5(kl0Var, 1);
-                break;
-            case 3:
-                j92Var.K.f5(kl0Var, 2);
-                break;
-            case 4:
-                j92Var.K.f5(kl0Var, 3);
-                break;
-            case 5:
-                j92Var.K.e5(kl0Var, new TL_iv.pageBlockParagraph());
-                break;
-            case 6:
-                dp9 dp9Var2 = j92Var.K;
-                ArrayList arrayList = dp9.A4;
-                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
-                pageblockblockquote.caption = new TL_iv.textEmpty();
-                dp9Var2.d5(this.c, pageblockblockquote, 0, 0, false, false);
-                break;
-            case 7:
-                dp9 dp9Var3 = j92Var.K;
-                ArrayList arrayList2 = dp9.A4;
-                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
-                pageblockpullquote.caption = new TL_iv.textEmpty();
-                dp9Var3.d5(this.c, pageblockpullquote, 0, 0, false, false);
-                break;
-            case 8:
-                j92Var.K.e5(kl0Var, new TL_iv.pageBlockPreformatted());
-                break;
-            default:
-                j92Var.K.e5(kl0Var, new TL_iv.pageBlockFooter());
-                break;
-        }
+    @Override // m96
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        y82 y82Var = (y82) this.r.V;
+        return to9.f(8.0f, y82Var.L.getPaddingTop() - y82Var.d.T.c, k);
+    }
+
+    @Override // m96
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

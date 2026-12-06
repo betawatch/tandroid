@@ -1,48 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.content.Context;
+import android.hardware.fingerprint.FingerprintManager;
+import android.os.Build;
+import android.os.CancellationSignal;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public class il4 extends t40 {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public il4(int i, String str) {
-        super(str, r0);
-        String str2;
-        switch (i) {
-            case 55501:
-                str2 = "The carrier associated with this SIM is not supported.";
-                break;
-            case 55502:
-                str2 = "Invalid digital credential response.";
-                break;
-            case 55503:
-                str2 = "Integrity check failed in an unexpected place.";
-                break;
-            case 55504:
-                str2 = "Preflight check failed - we could not mint a digital credentials request on the server.";
-                break;
-            case 55505:
-                str2 = "The API is not supported - this API with the specified parameters is not intended to be called at this time.";
-                break;
-            case 55506:
-                str2 = "The Android Credential Manager has failed unexpectedly.";
-                break;
-            case 55507:
-                str2 = "Invalid test number ID(s) - might be empty, expired or duplicated.";
-                break;
-            case 55508:
-                str2 = "Test session already enabled - `enableTestSession` should only be called once.";
-                break;
-            case 55509:
-                str2 = "An Activity context is required to call this API.";
-                break;
-            default:
-                str2 = "An unexpected error has occurred.";
-                break;
+public abstract class il4 {
+    public static void a(Object obj, Object obj2, CancellationSignal cancellationSignal, hl4 hl4Var) {
+        ((FingerprintManager) obj).authenticate((FingerprintManager.CryptoObject) obj2, cancellationSignal, 0, hl4Var, null);
+    }
+
+    public static FingerprintManager.CryptoObject b(Object obj) {
+        return ((FingerprintManager.AuthenticationResult) obj).getCryptoObject();
+    }
+
+    public static FingerprintManager c(Context context) {
+        int i = Build.VERSION.SDK_INT;
+        if (i == 23) {
+            return (FingerprintManager) context.getSystemService(FingerprintManager.class);
         }
-        Throwable th = new Throwable(str2);
-        n4f.g(str, "Detail message must not be empty");
+        if (i <= 23 || !context.getPackageManager().hasSystemFeature("android.hardware.fingerprint")) {
+            return null;
+        }
+        return (FingerprintManager) context.getSystemService(FingerprintManager.class);
+    }
+
+    public static boolean d(Object obj) {
+        return ((FingerprintManager) obj).hasEnrolledFingerprints();
+    }
+
+    public static boolean e(Object obj) {
+        return ((FingerprintManager) obj).isHardwareDetected();
+    }
+
+    public static uo3 f(Object obj) {
+        FingerprintManager.CryptoObject cryptoObject = (FingerprintManager.CryptoObject) obj;
+        if (cryptoObject == null) {
+            return null;
+        }
+        if (cryptoObject.getCipher() != null) {
+            return new uo3(cryptoObject.getCipher());
+        }
+        if (cryptoObject.getSignature() != null) {
+            return new uo3(cryptoObject.getSignature());
+        }
+        if (cryptoObject.getMac() != null) {
+            return new uo3(cryptoObject.getMac());
+        }
+        return null;
+    }
+
+    public static FingerprintManager.CryptoObject g(uo3 uo3Var) {
+        if (uo3Var == null) {
+            return null;
+        }
+        Mac mac = (Mac) uo3Var.d;
+        Signature signature = (Signature) uo3Var.b;
+        Cipher cipher = (Cipher) uo3Var.c;
+        if (cipher != null) {
+            return new FingerprintManager.CryptoObject(cipher);
+        }
+        if (signature != null) {
+            return new FingerprintManager.CryptoObject(signature);
+        }
+        if (mac != null) {
+            return new FingerprintManager.CryptoObject(mac);
+        }
+        return null;
     }
 }

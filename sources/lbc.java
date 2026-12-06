@@ -1,128 +1,141 @@
 // default package
 
-import android.animation.TimeInterpolator;
-import android.content.Context;
-import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.ImageView;
-import android.widget.TextView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class lbc extends qfc {
-    static {
-        qfc.h(new lbc());
-    }
+public final /* synthetic */ class lbc implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tbc b;
 
-    public static rfc i(int i, CharSequence charSequence, boolean z, View.OnClickListener onClickListener, xa6 xa6Var, View.OnClickListener onClickListener2) {
-        rfc L = rfc.L(lbc.class);
-        L.d = i;
-        L.m = charSequence;
-        L.f = z;
-        L.u = false;
-        L.E = onClickListener;
-        L.H = xa6Var;
-        L.F = onClickListener2;
-        return L;
+    public /* synthetic */ lbc(tbc tbcVar, byte b) {
+        this.a = b;
+        this.b = tbcVar;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // qfc
-    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
-        int i;
-        ImageView imageView;
-        mbc mbcVar = (mbc) view;
-        CharSequence charSequence = rfcVar.m;
-        boolean z2 = rfcVar.f;
-        View.OnClickListener onClickListener = rfcVar.E;
-        Object obj = rfcVar.H;
-        xa6 xa6Var = obj != null ? (xa6) obj : null;
-        boolean z3 = rfcVar.u;
-        View.OnClickListener onClickListener2 = rfcVar.F;
-        ImageView imageView2 = mbcVar.n;
-        TextView textView = mbcVar.d;
-        jbc jbcVar = mbcVar.c;
-        kbc kbcVar = mbcVar.f;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence == null ? "" : pm.cloneSpans(charSequence));
-        int i2 = 0;
-        jf6[] jf6VarArr = (jf6[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), jf6.class);
-        if (jf6VarArr != null) {
-            while (i2 < jf6VarArr.length) {
-                int spanStart = spannableStringBuilder.getSpanStart(jf6VarArr[i2]);
-                int spanEnd = spannableStringBuilder.getSpanEnd(jf6VarArr[i2]);
-                boolean z4 = z3;
-                spannableStringBuilder.removeSpan(jf6VarArr[i2]);
-                int i3 = i2;
-                jf6 jf6Var = jf6VarArr[i3];
-                View.OnClickListener onClickListener3 = onClickListener2;
-                jf6 jf6Var2 = new jf6(kbcVar, jf6Var.a, jf6Var.d, null);
-                jf6 jf6Var3 = jf6VarArr[i3];
-                jf6Var2.f = jf6Var3.f;
-                jf6Var2.h = jf6Var3.h;
-                jf6Var2.n = jf6Var3.n;
-                if (!jf6Var3.n || mo2.h(lvb.v0(lvb.G6, mbcVar.a)) <= 0.5d) {
-                    imageView = imageView2;
-                } else {
-                    float max = Math.max(0.05f, jf6VarArr[i3].h);
-                    imageView = imageView2;
-                    jf6Var2.a(lvb.p1(Math.min(1.0f, 0.07f / max), -1), lvb.p1(Math.min(1.0f, 0.115f / max), -1));
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        tbc tbcVar = this.b;
+        switch (b) {
+            case 0:
+                tbcVar.dismiss();
+                break;
+            case 1:
+                tbcVar.dismiss();
+                break;
+            case 2:
+                tbcVar.dismiss();
+                break;
+            case 3:
+                CharSequence charSequence = tbcVar.T1;
+                if (charSequence != null) {
+                    tbcVar.U1.a(charSequence);
                 }
-                spannableStringBuilder.setSpan(jf6Var2, spanStart, spanEnd, 33);
-                i2 = i3 + 1;
-                z3 = z4;
-                onClickListener2 = onClickListener3;
-                imageView2 = imageView;
-            }
+                tbcVar.dismiss();
+                break;
+            default:
+                final tbc tbcVar2 = this.b;
+                sy5 I = sy5.I(tbcVar2.c, tbcVar2.H0, view);
+                I.p0 = ul.M(450.0f);
+                int i = 0;
+                I.t = false;
+                final byte b2 = 1;
+                I.q0 = true;
+                ScrollView scrollView = new ScrollView(tbcVar2.getContext());
+                LinearLayout linearLayout = new LinearLayout(tbcVar2.getContext());
+                linearLayout.setOrientation(1);
+                scrollView.addView(linearLayout);
+                I.q(scrollView);
+                int i2 = 0;
+                while (i2 < tbcVar2.Y1.length) {
+                    tbcVar2.T0(I, linearLayout, tbcVar2.X1 == i2, tbcVar2.Z1[i2], new ej7(tbcVar2, i2, (byte) 28));
+                    i2++;
+                }
+                View l8Var = new l8(tbcVar2.getContext(), tbcVar2.H0);
+                l8Var.setTag(R.id.fit_width_tag, 1);
+                linearLayout.addView(l8Var, n0f.o(-1, 8));
+                ArrayList o = tcc.o(null);
+                ArrayList n = tcc.n();
+                if (!TextUtils.isEmpty(tbcVar2.W1)) {
+                    tbcVar2.T0(I, linearLayout, true, jbc.A0(jbc.F0(tbcVar2.W1, null, null, false)), null);
+                }
+                int size = o.size();
+                int i3 = 0;
+                while (i3 < size) {
+                    int i4 = i3 + 1;
+                    final lcc lccVar = (lcc) o.get(i3);
+                    if (!TextUtils.equals(lccVar.a, tbcVar2.W1)) {
+                        String str = lccVar.b;
+                        final Object[] objArr = null == true ? 1 : 0;
+                        tbcVar2.T0(I, linearLayout, false, str, new Runnable() { // from class: kbc
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b3 = objArr;
+                                lcc lccVar2 = lccVar;
+                                tbc tbcVar3 = tbcVar2;
+                                switch (b3) {
+                                    case 0:
+                                        tbcVar3.U0();
+                                        String str2 = lccVar2.a;
+                                        tbcVar3.W1 = str2;
+                                        jbc.K0(str2);
+                                        tbcVar3.V0();
+                                        break;
+                                    default:
+                                        tbcVar3.U0();
+                                        String str3 = lccVar2.a;
+                                        tbcVar3.W1 = str3;
+                                        jbc.K0(str3);
+                                        tbcVar3.V0();
+                                        break;
+                                }
+                            }
+                        });
+                    }
+                    i3 = i4;
+                }
+                View l8Var2 = new l8(tbcVar2.getContext(), tbcVar2.H0);
+                l8Var2.setTag(R.id.fit_width_tag, 1);
+                linearLayout.addView(l8Var2, n0f.o(-1, 8));
+                int size2 = n.size();
+                while (i < size2) {
+                    Object obj = n.get(i);
+                    i++;
+                    final lcc lccVar2 = (lcc) obj;
+                    tbcVar2.T0(I, linearLayout, TextUtils.equals(lccVar2.a, tbcVar2.W1), lccVar2.b, new Runnable() { // from class: kbc
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b3 = b2;
+                            lcc lccVar22 = lccVar2;
+                            tbc tbcVar3 = tbcVar2;
+                            switch (b3) {
+                                case 0:
+                                    tbcVar3.U0();
+                                    String str2 = lccVar22.a;
+                                    tbcVar3.W1 = str2;
+                                    jbc.K0(str2);
+                                    tbcVar3.V0();
+                                    break;
+                                default:
+                                    tbcVar3.U0();
+                                    String str3 = lccVar22.a;
+                                    tbcVar3.W1 = str3;
+                                    jbc.K0(str3);
+                                    tbcVar3.V0();
+                                    break;
+                            }
+                        }
+                    });
+                }
+                I.c0();
+                break;
         }
-        View.OnClickListener onClickListener4 = onClickListener2;
-        boolean z5 = z3;
-        ImageView imageView3 = imageView2;
-        if (!mbcVar.h || z2) {
-            i = 0;
-            jbcVar.setVisibility(z2 ? 0 : 8);
-            kbcVar.setVisibility(!z2 ? 0 : 8);
-        } else {
-            i = 0;
-            jbcVar.setVisibility(0);
-            kbcVar.setVisibility(0);
-            ViewPropertyAnimator withEndAction = jbcVar.animate().alpha(0.0f).withEndAction(new pub(mbcVar, (byte) 13));
-            TimeInterpolator timeInterpolator = j63.h;
-            withEndAction.setInterpolator(timeInterpolator).setDuration(320L).start();
-            kbcVar.animate().alpha(1.0f).setInterpolator(timeInterpolator).setDuration(320L).start();
-        }
-        mbcVar.h = z2;
-        textView.setVisibility(z2 ? i : 8);
-        textView.setOnClickListener(onClickListener);
-        mbcVar.setClipChildren(z2);
-        jbcVar.setText(spannableStringBuilder);
-        kbcVar.setText(spannableStringBuilder);
-        kbcVar.setTextIsSelectable((z5 || !(jf6VarArr == null || jf6VarArr.length == 0)) ? i : 1);
-        kbcVar.setOnLinkPressListener(xa6Var);
-        imageView3.setVisibility(onClickListener4 != null ? i : 8);
-        imageView3.setOnClickListener(onClickListener4);
-        mbcVar.b = z;
-        mbcVar.setWillNotDraw(!z);
-    }
-
-    @Override // qfc
-    public final boolean c(rfc rfcVar, rfc rfcVar2) {
-        return TextUtils.equals(rfcVar.m, rfcVar2.m) && rfcVar.f == rfcVar2.f;
-    }
-
-    @Override // qfc
-    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
-        return new mbc(context, hvbVar);
-    }
-
-    @Override // qfc
-    public final boolean e(rfc rfcVar, rfc rfcVar2) {
-        return rfcVar.d == rfcVar2.d;
-    }
-
-    @Override // qfc
-    public final boolean f() {
-        return false;
     }
 }

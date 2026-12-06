@@ -1,44 +1,6 @@
 // default package
 
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.l;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class hy1 implements nc9, pj {
-    public final /* synthetic */ ChatActivityEnterView a;
-
-    public /* synthetic */ hy1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
-    }
-
-    public final void a(boolean z) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        sc scVar = chatActivityEnterView.W1;
-        l lVar = chatActivityEnterView.D2;
-        if (lVar != null) {
-            lVar.invalidate();
-        }
-        if (z) {
-            return;
-        }
-        uvc uvcVar = chatActivityEnterView.S1;
-        if (uvcVar != null) {
-            oc9 oc9Var = chatActivityEnterView.i1;
-            uvcVar.c(Math.round(Math.max(1.0f, (oc9Var.w - oc9Var.s) * oc9Var.r)));
-        }
-        pl.r(scVar);
-        pl.f3(scVar, 300L);
-    }
-
-    @Override // pj
-    public final void y(int i, int i2, boolean z) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.E1(z, i, i2, 0L, true);
-        eb7 eb7Var = chatActivityEnterView.M0;
-        if (eb7Var != null) {
-            eb7Var.g();
-            chatActivityEnterView.M0 = null;
-        }
-    }
+public final class hy1 extends ml2 {
 }

@@ -1,119 +1,270 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.PhotoViewer;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class qj8 extends View {
-    public final Paint a;
-    public final TextPaint b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public final String h;
-    public final String n;
-    public int r;
-    public final /* synthetic */ PhotoViewer s;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qj8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.s = photoViewer;
-        this.a = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        textPaint.setTextSize(pl.M(14.0f));
-        textPaint.setColor(-3289651);
-        this.h = ag6.M0(2131754732, "AccDescrVideoCompressLow");
-        this.n = ag6.M0(2131754733, "AccDescrVideoCompressHigh");
-        setImportantForAccessibility(1);
-        setFocusable(true);
-        setAccessibilityDelegate(new vc6(this, (byte) 1));
+public class qj8 implements wj8 {
+    @Override // wj8
+    public CharSequence B(int i) {
+        return null;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.s.f8 != 1) {
-            this.f = (((getMeasuredWidth() - (this.c * this.s.f8)) - (((this.s.f8 << 1) - 2) * this.d)) - (this.e << 1)) / (this.s.f8 - 1);
-        } else {
-            this.f = ((getMeasuredWidth() - (this.c * this.s.f8)) - (this.d << 1)) - (this.e << 1);
-        }
-        int M = pl.M(6.0f) + (getMeasuredHeight() / 2);
-        int i = 0;
-        while (i < this.s.f8) {
-            int i2 = this.e;
-            int i3 = this.f + (this.d << 1);
-            int i4 = this.c;
-            int i5 = (i4 / 2) + ((i3 + i4) * i) + i2;
-            int i6 = this.s.e8;
-            Paint paint = this.a;
-            if (i <= i6) {
-                paint.setColor(-11292945);
-            } else {
-                paint.setColor(1728053247);
-            }
-            canvas.drawCircle(i5, M, i == this.s.e8 ? pl.M(6.0f) : this.c / 2, this.a);
-            if (i != 0) {
-                canvas.drawRect((i == this.s.e8 + 1 ? pl.O(2.0f) : 0.0f) + (((i5 - (this.c / 2)) - this.d) - this.f), M - pl.M(1.0f), (r4 + this.f) - (i == this.s.e8 ? pl.O(2.0f) : 0.0f), pl.M(2.0f) + M, this.a);
-            }
-            i++;
-        }
-        canvas.drawText(this.h, this.e, M - pl.M(16.0f), this.b);
-        canvas.drawText(this.n, (getMeasuredWidth() - this.e) - this.b.measureText(this.n), M - pl.M(16.0f), this.b);
+    @Override // wj8
+    public int D(int i, lmc lmcVar) {
+        return -1;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.c = pl.M(8.0f);
-        this.d = pl.M(2.0f);
-        this.e = pl.M(18.0f);
+    @Override // wj8
+    public int G() {
+        return 0;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float x = motionEvent.getX();
-        if (motionEvent.getAction() == 0) {
-            this.r = this.s.e8;
-            getParent().requestDisallowInterceptTouchEvent(true);
-        }
-        int i = 0;
-        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
-            while (true) {
-                if (i >= this.s.f8) {
-                    break;
-                }
-                int i2 = this.e;
-                int i3 = this.f;
-                int i4 = this.d;
-                int i5 = this.c;
-                int i6 = (((i4 << 1) + i3 + i5) * i) + i2;
-                int i7 = i5 / 2;
-                int i8 = i6 + i7;
-                int i9 = (i3 / 2) + i7 + i4;
-                if (x <= i8 - i9 || x >= i8 + i9) {
-                    i++;
-                } else if (this.s.e8 != i) {
-                    this.s.e8 = i;
-                    this.s.O();
-                    invalidate();
-                    return true;
-                }
-            }
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (this.s.e8 != this.r) {
-                this.s.x1(1);
-            }
-            this.s.K6 = false;
-            return true;
-        }
+    @Override // wj8
+    public boolean H() {
         return true;
+    }
+
+    @Override // wj8
+    public boolean J() {
+        return false;
+    }
+
+    @Override // wj8
+    public boolean K() {
+        return this instanceof fu1;
+    }
+
+    @Override // wj8
+    public xj8 M(k97 k97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return null;
+    }
+
+    @Override // wj8
+    public boolean N() {
+        return true;
+    }
+
+    @Override // wj8
+    public boolean O() {
+        return false;
+    }
+
+    @Override // wj8
+    public boolean P() {
+        return false;
+    }
+
+    @Override // wj8
+    public boolean Q() {
+        return this instanceof ybb;
+    }
+
+    @Override // wj8
+    public int R(Object obj) {
+        return -1;
+    }
+
+    @Override // wj8
+    public int S(int i) {
+        return -1;
+    }
+
+    @Override // wj8
+    public boolean T() {
+        return !(this instanceof au1);
+    }
+
+    @Override // wj8
+    public final boolean U() {
+        return !(this instanceof cu1);
+    }
+
+    @Override // wj8
+    public k97 V() {
+        return null;
+    }
+
+    @Override // wj8
+    public long a() {
+        return 0L;
+    }
+
+    @Override // wj8
+    public boolean a0() {
+        return false;
+    }
+
+    @Override // wj8
+    public boolean b() {
+        return false;
+    }
+
+    @Override // wj8
+    public String c0() {
+        return null;
+    }
+
+    @Override // wj8
+    public ArrayList d() {
+        return null;
+    }
+
+    @Override // wj8
+    public CharSequence d0(int i) {
+        return null;
+    }
+
+    @Override // wj8
+    public boolean h() {
+        return !(this instanceof au1);
+    }
+
+    @Override // wj8
+    public boolean i() {
+        return false;
+    }
+
+    @Override // wj8
+    public vr5 k(int i) {
+        return null;
+    }
+
+    @Override // wj8
+    public boolean l() {
+        return false;
+    }
+
+    @Override // wj8
+    public boolean o() {
+        return false;
+    }
+
+    @Override // wj8
+    public boolean p() {
+        return false;
+    }
+
+    @Override // wj8
+    public boolean q() {
+        return false;
+    }
+
+    @Override // wj8
+    public boolean s() {
+        return !(this instanceof wa2);
+    }
+
+    @Override // wj8
+    public boolean t() {
+        return !(this instanceof a72);
+    }
+
+    @Override // wj8
+    public HashMap u() {
+        return null;
+    }
+
+    @Override // wj8
+    public boolean v() {
+        return false;
+    }
+
+    @Override // wj8
+    public boolean w(int i) {
+        return false;
+    }
+
+    @Override // wj8
+    public int x() {
+        return -1;
+    }
+
+    @Override // wj8
+    public boolean y() {
+        return !(this instanceof s12);
+    }
+
+    @Override // wj8
+    public boolean z() {
+        return false;
+    }
+
+    @Override // wj8
+    public void A(int i) {
+    }
+
+    @Override // wj8
+    public void C() {
+    }
+
+    @Override // wj8
+    public void E(boolean z) {
+    }
+
+    @Override // wj8
+    public void F() {
+    }
+
+    @Override // wj8
+    public void I() {
+    }
+
+    @Override // wj8
+    public void W() {
+    }
+
+    @Override // wj8
+    public void X(int i) {
+    }
+
+    @Override // wj8
+    public void Y(gw1 gw1Var) {
+    }
+
+    @Override // wj8
+    public void Z(int i) {
+    }
+
+    @Override // wj8
+    public void b0(int i) {
+    }
+
+    @Override // wj8
+    public void c(lmc lmcVar) {
+    }
+
+    @Override // wj8
+    public void e() {
+    }
+
+    @Override // wj8
+    public void f(CharSequence charSequence) {
+    }
+
+    @Override // wj8
+    public void j() {
+    }
+
+    @Override // wj8
+    public void m() {
+    }
+
+    @Override // wj8
+    public void n() {
+    }
+
+    @Override // wj8
+    public void r() {
+    }
+
+    @Override // wj8
+    public void g(String str, String str2, boolean z) {
+    }
+
+    @Override // wj8
+    public void L(int i, lmc lmcVar, boolean z, int i2, int i3, boolean z2) {
     }
 }

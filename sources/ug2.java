@@ -1,61 +1,59 @@
 // default package
 
-import android.view.View;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ug2 implements uj7, nd, id9, jd9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rh2 b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class ug2 implements yq6 {
+    public long a;
+    public long b;
+    public boolean c;
+    public Object d;
+    public Object e;
 
-    public /* synthetic */ ug2(rh2 rh2Var, byte b) {
-        this.a = b;
-        this.b = rh2Var;
-    }
-
-    @Override // jd9
-    public final boolean c(int i, View view) {
-        rh2 rh2Var = this.b;
-        if (rh2Var.getParentActivity() != null) {
-            yd9 adapter = rh2Var.c.getAdapter();
-            nh2 nh2Var = rh2Var.a;
-            if (adapter == nh2Var) {
-                return rh2Var.i0(nh2Var.E(i), false, view);
-            }
-        }
-        return false;
-    }
-
-    @Override // id9
-    public final boolean e0(View view) {
-        return false;
-    }
-
-    @Override // id9
-    public final void f(float f, float f2, int i, View view) {
-        this.b.s0(i, view);
-    }
-
-    @Override // nd
-    public final void n(qd qdVar, int i) {
-        byte b = this.a;
-        rh2 rh2Var = this.b;
-        switch (b) {
-            case 1:
-                rh2Var.y0();
-                break;
-            default:
-                rh2Var.finishFragment();
-                break;
+    public final void a(long j) {
+        this.a = j;
+        if (this.c) {
+            ((mob) this.d).getClass();
+            this.b = SystemClock.elapsedRealtime();
         }
     }
 
-    @Override // uj7
-    public final void run(long j) {
-        this.b.t0(j);
+    public final void b() {
+        if (this.c) {
+            return;
+        }
+        ((mob) this.d).getClass();
+        this.b = SystemClock.elapsedRealtime();
+        this.c = true;
     }
 
-    @Override // id9
-    public final void H(View view, float f, float f2) {
+    @Override // yq6
+    public final void c(im8 im8Var) {
+        if (this.c) {
+            a(k());
+        }
+        this.e = im8Var;
+    }
+
+    @Override // yq6
+    public final im8 j() {
+        return (im8) this.e;
+    }
+
+    @Override // yq6
+    public final long k() {
+        long j = this.a;
+        if (!this.c) {
+            return j;
+        }
+        ((mob) this.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
+        return (((im8) this.e).a == 1.0f ? dkc.T(elapsedRealtime) : elapsedRealtime * r6.c) + j;
+    }
+
+    @Override // yq6
+    public final boolean l() {
+        return false;
     }
 }

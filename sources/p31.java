@@ -1,49 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.widget.LinearLayout;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class p31 extends p21 {
-    public final bf0 a;
-    public final ya6 b;
-    public final ya6 c;
+public final class p31 extends FrameLayout {
+    public final zm a;
+    public final zm b;
+    public final Paint c;
+    public final RectF d;
+    public final long e;
+    public final /* synthetic */ q31 f;
 
-    public p31(Context context, hvb hvbVar) {
-        super(context, hvbVar);
-        int i = lvb.yj;
-        getThemedColor(i);
-        setBackground(getThemedColor(lvb.wj));
-        bf0 bf0Var = new bf0(context);
-        this.a = bf0Var;
-        addView(bf0Var, j0f.i(32.0f, 32.0f, 8388627, 12.0f, 0.0f, 12.0f, 0.0f));
-        getThemedColor(i);
-        int i2 = lvb.xj;
-        getThemedColor(i2);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, j0f.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
-        ya6 ya6Var = new ya6(context, null);
-        this.b = ya6Var;
-        ya6Var.setPadding(pl.M(4.0f), 0, pl.M(4.0f), 0);
-        jwb.X(ya6Var, i, hvbVar);
-        ya6Var.setTextSize(1, 14.0f);
-        ya6Var.setTypeface(pl.o());
-        linearLayout.addView(ya6Var);
-        ya6 ya6Var2 = new ya6(context, null);
-        this.c = ya6Var2;
-        ya6Var2.setPadding(pl.M(4.0f), 0, pl.M(4.0f), 0);
-        jwb.X(ya6Var2, i, hvbVar);
-        jwb.G(ya6Var2, i2, hvbVar);
-        ya6Var2.setTypeface(Typeface.SANS_SERIF);
-        ya6Var2.setTextSize(1, 13.0f);
-        linearLayout.addView(ya6Var2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p31(q31 q31Var, Activity activity) {
+        super(activity);
+        this.f = q31Var;
+        n63 n63Var = n63.h;
+        this.a = new zm(320L, this, n63Var);
+        this.b = new zm(320L, this, n63Var);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(268435455);
+        paint.setStrokeWidth(ul.M(1.66f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.d = new RectF();
+        this.e = System.currentTimeMillis();
     }
 
-    @Override // y21
-    public CharSequence getAccessibilityText() {
-        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        q31 q31Var = this.f;
+        float e = this.a.e(false, q31Var.a);
+        float d = this.b.d(q31Var.a >= 1.0f);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float O = width - ul.O(13.0f);
+        float O2 = height - ul.O(13.0f);
+        float O3 = ul.O(13.0f) + width;
+        float O4 = ul.O(13.0f) + height;
+        RectF rectF = this.d;
+        rectF.set(O, O2, O3, O4);
+        float currentTimeMillis = ((System.currentTimeMillis() - this.e) * 0.45f) % 5400.0f;
+        float max = Math.max(0.0f, ((1520.0f * currentTimeMillis) / 5400.0f) - 20.0f);
+        for (int i = 0; i < 4; i++) {
+            bb4 bb4Var = xj2.h;
+            bb4Var.getInterpolation((currentTimeMillis - (i * 1350)) / 667.0f);
+            max += bb4Var.getInterpolation((currentTimeMillis - (r8 + 667)) / 667.0f) * 250.0f;
+        }
+        int r1 = svb.r1((1.0f - d) * 1.0f, -1);
+        Paint paint = this.c;
+        paint.setColor(r1);
+        canvas.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, e) * (-360.0f), false, paint);
+        if (e < 1.0f && d < 1.0f) {
+            invalidate();
+        }
+        super.onDraw(canvas);
     }
 }

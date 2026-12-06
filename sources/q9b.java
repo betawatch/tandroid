@@ -1,27 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class q9b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r9b b;
+import android.net.Uri;
+import java.util.Collections;
+import java.util.Map;
 
-    public /* synthetic */ q9b(r9b r9bVar, byte b) {
-        this.a = b;
-        this.b = r9bVar;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class q9b implements l93 {
+    public final l93 a;
+    public long b;
+    public Uri c;
+    public Map d;
+
+    public q9b(l93 l93Var) {
+        l93Var.getClass();
+        this.a = l93Var;
+        this.c = Uri.EMPTY;
+        this.d = Collections.EMPTY_MAP;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        r9b r9bVar = this.b;
-        switch (b) {
-            case 0:
-                r9bVar.b();
-                break;
-            default:
-                r9bVar.b();
-                break;
+    @Override // l93
+    public final void addTransferListener(nac nacVar) {
+        nacVar.getClass();
+        this.a.addTransferListener(nacVar);
+    }
+
+    @Override // l93
+    public final void close() {
+        this.a.close();
+    }
+
+    @Override // l93
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
+
+    @Override // l93
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override // l93
+    public final long open(r93 r93Var) {
+        l93 l93Var = this.a;
+        this.c = r93Var.a;
+        this.d = Collections.EMPTY_MAP;
+        try {
+            return l93Var.open(r93Var);
+        } finally {
+            Uri uri = l93Var.getUri();
+            if (uri != null) {
+                this.c = uri;
+            }
+            this.d = l93Var.getResponseHeaders();
         }
+    }
+
+    @Override // d93
+    public final int read(byte[] bArr, int i, int i2) {
+        int read = this.a.read(bArr, i, i2);
+        if (read != -1) {
+            this.b += read;
+        }
+        return read;
     }
 }

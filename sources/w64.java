@@ -1,46 +1,50 @@
 // default package
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class w64 {
-    public static final Pattern a = Pattern.compile("[\\\\&]");
-    public static final Pattern b = Pattern.compile("\\\\[!\"#$%&'()*+,./:;<=>?@\\[\\\\\\]^_`{|}~-]|&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
-    public static final Pattern c;
-    public static final aje d;
+public enum w64 implements Parcelable {
+    b(9),
+    c(11),
+    d(18),
+    e(19),
+    f(20),
+    h(23),
+    n(27),
+    r(28),
+    s(29),
+    w(30),
+    x(35),
+    y(36);
 
-    static {
-        Pattern.compile("(%[a-fA-F0-9]{0,2}|[^:/?#@!$&'()*+,;=a-zA-Z0-9\\-._~])");
-        c = Pattern.compile("[ \t\r\n]+");
-        d = new aje();
+    public static final Parcelable.Creator<w64> CREATOR = new zsf(7);
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    w64(int i) {
+        this.a = i;
     }
 
-    public static String a(String str) {
-        if (!a.matcher(str).find()) {
-            return str;
-        }
-        Matcher matcher = b.matcher(str);
-        if (!matcher.find()) {
-            return str;
-        }
-        StringBuilder sb = new StringBuilder(str.length() + 16);
-        int i = 0;
-        do {
-            sb.append((CharSequence) str, i, matcher.start());
-            String group = matcher.group();
-            d.getClass();
-            if (group.charAt(0) == '\\') {
-                sb.append((CharSequence) group, 1, group.length());
-            } else {
-                sb.append(gm5.a(group));
+    public static w64 a(int i) {
+        for (w64 w64Var : values()) {
+            if (i == w64Var.a) {
+                return w64Var;
             }
-            i = matcher.end();
-        } while (matcher.find());
-        if (i != str.length()) {
-            sb.append((CharSequence) str, i, str.length());
         }
-        return sb.toString();
+        Locale locale = Locale.US;
+        throw new v64(xg4.n(i, "Error code ", " is not supported"));
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
     }
 }

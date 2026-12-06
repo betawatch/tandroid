@@ -1,31 +1,23 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.NumberTextView;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class dcb implements TextWatcher {
-    public final /* synthetic */ NumberTextView a;
-    public final /* synthetic */ ccb b;
+public final class dcb extends nab {
+    public final /* synthetic */ ecb P;
 
-    public dcb(NumberTextView numberTextView, ccb ccbVar) {
-        this.a = numberTextView;
-        this.b = ccbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dcb(ecb ecbVar, Context context, nvb nvbVar) {
+        super(nvbVar, context, false);
+        this.P = ecbVar;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        this.a.a(50 - Character.codePointCount(editable, 0, editable.length()), true);
-        this.b.setErrorText(null);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        icb icbVar = this.P.r;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(icbVar.E1, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(icbVar.E1, TLObject.FLAG_30));
     }
 }

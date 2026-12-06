@@ -1,9 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.graphics.Bitmap;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class zk0 {
-    public byte a = 100;
-    public boolean b = false;
-    public boolean c;
+public final class zk0 extends yb3 {
+    public Bitmap a;
+    public final /* synthetic */ bl0 b;
+
+    public zk0(bl0 bl0Var) {
+        this.b = bl0Var;
+    }
+
+    @Override // yb3, a21
+    public final void clear() {
+        this.a = null;
+        super.clear();
+    }
+
+    @Override // yb3
+    public final void release() {
+        this.b.o(this);
+    }
 }

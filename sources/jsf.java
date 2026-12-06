@@ -1,29 +1,31 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
 import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class jsf extends bcd implements lsf {
-    public final hsf Z(ix7 ix7Var, rsf rsfVar) {
-        hsf hsfVar;
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        int i = vtd.a;
-        obtain.writeStrongBinder(ix7Var);
-        obtain.writeInt(1);
-        rsfVar.writeToParcel(obtain, 0);
-        Parcel T = T(obtain, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        if (readStrongBinder == null) {
-            hsfVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter");
-            hsfVar = queryLocalInterface instanceof hsf ? (hsf) queryLocalInterface : new hsf(readStrongBinder, "com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter", (byte) 8);
-        }
-        T.recycle();
-        return hsfVar;
+public final class jsf extends c4 {
+    public static final Parcelable.Creator<jsf> CREATOR = new zsf((byte) 4);
+
+    public final boolean equals(Object obj) {
+        return obj instanceof jsf;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.FALSE});
+    }
+
+    public final String toString() {
+        return "DevicePublicKeyExtension{devicePublicKey=false}";
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 1, 4);
+        parcel.writeInt(0);
+        u6f.s(parcel, r);
     }
 }

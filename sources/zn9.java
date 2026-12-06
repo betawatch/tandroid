@@ -1,33 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class zn9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dp9 b;
-    public final /* synthetic */ de9 c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class zn9 {
+    public static final zn9 e = new zn9(-1, 0, 0, -1);
+    public final long a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public /* synthetic */ zn9(dp9 dp9Var, de9 de9Var, byte b) {
-        this.a = b;
-        this.b = dp9Var;
-        this.c = de9Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        de9 de9Var = this.c;
-        dp9 dp9Var = this.b;
-        switch (b) {
-            case 0:
-                dp9Var.setItemAnimator(de9Var);
-                break;
-            case 1:
-                dp9Var.setItemAnimator(de9Var);
-                break;
-            default:
-                dp9Var.setItemAnimator(de9Var);
-                break;
-        }
+    public zn9(int i, int i2, int i3, long j) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 }

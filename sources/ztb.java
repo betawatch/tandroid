@@ -1,46 +1,52 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ztb implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ aub b;
+public class ztb extends Path {
+    public static ArrayList d;
+    public float a;
+    public final ArrayList b;
+    public int c;
 
-    public /* synthetic */ ztb(aub aubVar, byte b) {
-        this.a = b;
-        this.b = aubVar;
+    private ztb() {
+        this.a = 0.0f;
+        this.b = new ArrayList(1);
+        this.c = 0;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        aub aubVar = this.b;
-        switch (b) {
-            case 0:
-                aubVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                aubVar.invalidate();
-                break;
-            case 1:
-                aubVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                aubVar.invalidate();
-                break;
-            case 2:
-                aubVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                aubVar.invalidate();
-                break;
-            case 3:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                aubVar.s = floatValue;
-                aubVar.x = (int) ((aubVar.h * floatValue) + 0.0f);
-                aubVar.invalidate();
-                break;
-            default:
-                aubVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                aubVar.y = aubVar.r + ((int) Math.ceil((aubVar.n - r0) * r4));
-                aubVar.invalidate();
-                break;
+    @Override // android.graphics.Path
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        ArrayList arrayList = d;
+        RectF rectF = (arrayList == null || arrayList.size() <= 0) ? new RectF() : (RectF) d.remove(0);
+        rectF.set(f, f2, f3, f4);
+        this.b.add(rectF);
+        this.c++;
+        super.addRect(f, f2, f3, f4, direction);
+        if (f4 > this.a) {
+            this.a = f4;
         }
+    }
+
+    @Override // android.graphics.Path
+    public final void reset() {
+        super.reset();
+        ArrayList arrayList = d;
+        ArrayList arrayList2 = this.b;
+        if (arrayList == null) {
+            arrayList = new ArrayList(arrayList2.size());
+            d = arrayList;
+        }
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        this.c = 0;
+        this.a = 0.0f;
+    }
+
+    public /* synthetic */ ztb(int i) {
+        this();
     }
 }

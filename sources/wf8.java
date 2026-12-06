@@ -1,49 +1,65 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class wf8 extends FrameLayout {
-    private Path a;
-    public final float[] b;
-    public final RectF c;
-    public final Paint d;
+public final class wf8 implements re8 {
+    public final /* synthetic */ v30 a;
 
-    public wf8(Context context) {
-        super(context);
-        this.a = new Path();
-        this.b = new float[8];
-        this.c = new RectF();
-        this.d = new Paint(1);
+    public wf8(v30 v30Var) {
+        this.a = v30Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.c;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        float[] fArr = this.b;
-        fArr[3] = 0.0f;
-        fArr[2] = 0.0f;
-        fArr[1] = 0.0f;
-        fArr[0] = 0.0f;
-        float M = pl.M(4.0f);
-        fArr[7] = M;
-        fArr[6] = M;
-        fArr[5] = M;
-        fArr[4] = M;
-        this.a.reset();
-        this.a.addRoundRect(rectF, fArr, Path.Direction.CW);
-        this.a.close();
-        Paint paint = this.d;
-        paint.setColor(2130706432);
-        canvas.drawPath(this.a, paint);
+    public final void a() {
+        gw1 gw1Var;
+        TLRPC.Chat chat;
+        zf8 zf8Var = (zf8) this.a.e;
+        if (!zf8Var.J || (gw1Var = zf8Var.V) == null || (chat = gw1Var.e) == null || se2.N(chat) || !chat.slowmode_enabled || zf8Var.X == 2) {
+            return;
+        }
+        xj.r0(zf8Var, fg6.M0(2131744983, null), fg6.M0(2131744976, null), null);
+        if (zf8Var.X == 1) {
+            zf8Var.X = (byte) 2;
+        }
+    }
+
+    @Override // re8
+    public final void c(se8 se8Var) {
+        boolean z;
+        int intValue = ((Integer) se8Var.getTag()).intValue();
+        zf8 zf8Var = (zf8) this.a.e;
+        ss6 ss6Var = zf8Var.K;
+        int i = -1;
+        if (ss6Var != null) {
+            ct6 ct6Var = (ct6) ss6Var.e.get(intValue);
+            boolean containsKey = zf8Var.b.containsKey(Integer.valueOf(ct6Var.C));
+            z = !containsKey;
+            if (!containsKey && zf8Var.I > 0 && zf8Var.b.size() >= zf8Var.I) {
+                a();
+                return;
+            }
+            if (zf8Var.e && !containsKey) {
+                i = zf8Var.c.size();
+            }
+            se8Var.c(i, z, true);
+            zf8Var.b0(intValue, ct6Var);
+        } else {
+            ul.v1(zf8Var.getParentActivity().getCurrentFocus());
+            gt6 gt6Var = (gt6) zf8Var.f.get(intValue);
+            boolean containsKey2 = zf8Var.b.containsKey(gt6Var.B);
+            z = !containsKey2;
+            if (!containsKey2 && zf8Var.I > 0 && zf8Var.b.size() >= zf8Var.I) {
+                a();
+                return;
+            }
+            if (zf8Var.e && !containsKey2) {
+                i = zf8Var.c.size();
+            }
+            se8Var.c(i, z, true);
+            zf8Var.b0(intValue, gt6Var);
+        }
+        zf8Var.n0(z ? 1 : 2);
+        zf8Var.t0.g();
     }
 }

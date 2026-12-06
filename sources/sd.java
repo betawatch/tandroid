@@ -1,58 +1,32 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Build;
 import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.WindowInsets;
+import android.view.WindowInsetsAnimation;
+import android.view.WindowInsetsAnimation$Callback;
+import java.util.List;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sd implements ux7, sra {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class sd extends WindowInsetsAnimation$Callback {
+    public final /* synthetic */ View a;
+    public final /* synthetic */ ed b;
 
-    public /* synthetic */ sd(FrameLayout frameLayout, byte b) {
-        this.a = b;
-        this.b = frameLayout;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sd(View view, ed edVar) {
+        super(0);
+        this.a = view;
+        this.b = edVar;
     }
 
-    @Override // ux7
-    public final tad A0(View view, tad tadVar) {
-        Rect rect = new Rect();
-        int i = Build.VERSION.SDK_INT;
-        qad qadVar = tadVar.a;
-        if (i >= 30) {
-            nu5 f = qadVar.f(527);
-            rect.set(f.a, f.b, f.c, f.d);
-        } else {
-            rect.set(qadVar.i().a, qadVar.i().b, qadVar.i().c, qadVar.i().d);
+    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
+        if ((windowInsetsAnimation.getTypeMask() & WindowInsets.Type.ime()) != 0) {
+            this.a.setWindowInsetsAnimationCallback(null);
+            this.b.run();
         }
-        int i2 = rect.left;
-        int i3 = rect.top;
-        int i4 = rect.right;
-        int i5 = rect.bottom + pl.n;
-        FrameLayout frameLayout = this.b;
-        frameLayout.setPadding(i2, i3, i4, i5);
-        frameLayout.requestLayout();
-        return tadVar;
     }
 
-    @Override // sra
-    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 1:
-                td9 td9Var = (td9) recyclerView;
-                sl0.a(td9Var, canvas, rectF, td9Var, frameLayout);
-                break;
-            default:
-                td9 td9Var2 = (td9) recyclerView;
-                sl0.a(td9Var2, canvas, rectF, td9Var2, frameLayout);
-                break;
-        }
+    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
+        return windowInsets;
     }
 }

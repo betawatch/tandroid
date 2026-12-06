@@ -1,26 +1,81 @@
 // default package
 
-import android.text.style.ClickableSpan;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class rc2 extends ClickableSpan {
-    public final TLRPC.User a;
-    public final /* synthetic */ sc2 b;
+public final class rc2 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ce3 b;
+    public final /* synthetic */ ViewPropertyAnimator c;
+    public final /* synthetic */ View d;
+    public final /* synthetic */ uc2 e;
 
-    public rc2(sc2 sc2Var, TLRPC.User user) {
-        this.b = sc2Var;
-        this.a = user;
+    public /* synthetic */ rc2(uc2 uc2Var, ce3 ce3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
+        this.a = b;
+        this.e = uc2Var;
+        this.b = ce3Var;
+        this.c = viewPropertyAnimator;
+        this.d = view;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        ld2 ld2Var = this.b.a;
-        fd2 fd2Var = ld2Var.ib;
-        if (fd2Var != null) {
-            fd2Var.W(ld2Var, this.a, 0.0f, 0.0f);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        View view = this.d;
+        ViewPropertyAnimator viewPropertyAnimator = this.c;
+        uc2 uc2Var = this.e;
+        ce3 ce3Var = this.b;
+        switch (b) {
+            case 0:
+                viewPropertyAnimator.setListener(null);
+                view.setAlpha(1.0f);
+                view.setScaleX(1.0f);
+                view.setScaleX(1.0f);
+                if (view instanceof qd2) {
+                    ((qd2) view).setAnimationOffsetX(0.0f);
+                } else {
+                    view.setTranslationX(0.0f);
+                }
+                view.setTranslationY(0.0f);
+                if (uc2Var.B.remove(ce3Var.a)) {
+                    uc2Var.d(ce3Var.a);
+                    uc2Var.G();
+                    break;
+                }
+                break;
+            default:
+                viewPropertyAnimator.setListener(null);
+                view.setAlpha(1.0f);
+                view.setScaleX(1.0f);
+                view.setScaleX(1.0f);
+                if (view instanceof qd2) {
+                    ((qd2) view).setAnimationOffsetX(0.0f);
+                } else {
+                    view.setTranslationX(0.0f);
+                }
+                view.setTranslationY(0.0f);
+                if (uc2Var.B.remove(ce3Var.b)) {
+                    uc2Var.d(ce3Var.b);
+                    uc2Var.G();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                ef9 ef9Var = this.b.a;
+                break;
+            default:
+                ef9 ef9Var2 = this.b.b;
+                break;
         }
     }
 }

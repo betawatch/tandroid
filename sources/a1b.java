@@ -1,228 +1,164 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class a1b extends FrameLayout {
-    public final h15 a;
-    public final FrameLayout b;
-    public final bf0 c;
-    public final TextView d;
-    public final FrameLayout e;
-    public final ImageView f;
-    public TL_stars.StarGift h;
-    public boolean n;
+public final /* synthetic */ class a1b implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l1b b;
 
-    public a1b(Context context) {
-        super(context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        addView(frameLayout, j0f.d(-1, -1.0f, rt7.D1, 6.0f, 6.0f, 6.0f, 6.0f));
-        frameLayout.setBackground(lvb.b0(pl.M(18.0f), lvb.p1(0.12f, -4530177)));
-        frameLayout.setForeground(new q1b(pl.M(18.0f), 0));
-        ImageView imageView = new ImageView(context);
-        imageView.setImageResource(R.drawable.filled_add_album);
-        imageView.setScaleX(1.25f);
-        imageView.setScaleY(1.25f);
-        frameLayout.addView(imageView, j0f.e(24, 24, 17));
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.b = frameLayout2;
-        h15 h15Var = new h15(frameLayout2, null, false);
-        this.a = h15Var;
-        frameLayout2.setBackground(h15Var);
-        h15Var.t = pl.M(18.0f);
-        h15Var.w = false;
-        frameLayout.addView(frameLayout2, j0f.e(-1, -1, rt7.D1));
-        frameLayout2.setAlpha(0.0f);
-        frameLayout2.setScaleX(0.6f);
-        frameLayout2.setScaleY(0.6f);
-        bf0 bf0Var = new bf0(context);
-        this.c = bf0Var;
-        frameLayout2.addView(bf0Var, j0f.e(52, 52, 17));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setPadding(pl.M(5.0f), 0, pl.M(5.0f), 0);
-        textView.setGravity(17);
-        textView.setTypeface(pl.o());
-        textView.setTextSize(1, 10.0f);
-        textView.setTextColor(-1);
-        textView.setAlpha(0.0f);
-        addView(textView, j0f.d(-2, 15.33f, 51, 2.0f, 0.0f, 2.0f, 0.0f));
-        FrameLayout frameLayout3 = new FrameLayout(context);
-        this.e = frameLayout3;
-        frameLayout3.setAlpha(0.0f);
-        addView(frameLayout3, j0f.d(20, 20.0f, 53, 2.0f, 0.0f, 2.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.f = imageView2;
-        imageView2.setImageResource(R.drawable.msg_close);
-        imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        frameLayout3.addView(imageView2, j0f.e(12, 12, 17));
-        b(false, false);
+    public /* synthetic */ a1b(l1b l1bVar, byte b) {
+        this.a = b;
+        this.b = l1bVar;
     }
 
-    public final void a(TL_stars.StarGift starGift, boolean z) {
-        boolean z2;
-        this.h = starGift;
-        if (starGift != null) {
-            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) o4b.i(starGift.attributes, TL_stars.starGiftAttributeBackdrop.class);
-            TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) o4b.i(starGift.attributes, TL_stars.starGiftAttributePattern.class);
-            TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) o4b.i(starGift.attributes, TL_stars.starGiftAttributeModel.class);
-            h15 h15Var = this.a;
-            h15Var.d(stargiftattributebackdrop);
-            h15Var.e(stargiftattributepattern);
-            t6b.e1(this.c.getImageReceiver(), stargiftattributemodel.document, 52);
-            int a = lvb.a(-0.05f, -0.15f, lvb.p1(0.88f, stargiftattributebackdrop.edge_color | (-16777216)));
-            String J0 = cc.J0(starGift.craft_chance_permille);
-            TextView textView = this.d;
-            textView.setText(J0);
-            textView.setBackground(new q1b(pl.M(10.0f), a));
-            this.e.setBackground(new q1b(pl.M(10.0f), a));
-            z2 = true;
-        } else {
-            z2 = false;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        j1b j1bVar;
+        byte b = this.a;
+        boolean z = true;
+        l1b l1bVar = this.b;
+        switch (b) {
+            case 0:
+                if (l1bVar.Q.getAlpha() >= 1.0f) {
+                    l1bVar.h0.run();
+                    break;
+                }
+                break;
+            case 1:
+                if (l1bVar.Q.getAlpha() >= 1.0f) {
+                    l1bVar.h0.run();
+                    break;
+                }
+                break;
+            case 2:
+                l1bVar.b((b1b) view);
+                break;
+            case 3:
+                l1bVar.b((b1b) view);
+                break;
+            case 4:
+                l1b l1bVar2 = this.b;
+                LinearLayout linearLayout = l1bVar2.H;
+                j1b[] j1bVarArr = l1bVar2.n;
+                if (l1bVar2.getAlpha() >= 1.0f && !l1bVar2.i0) {
+                    if (l1bVar2.k0) {
+                        l1bVar2.a(l1bVar2.a0, l1bVar2.b0, l1bVar2.c0, l1bVar2.d0);
+                        break;
+                    } else {
+                        ArrayList arrayList = new ArrayList();
+                        for (j1b j1bVar2 : j1bVarArr) {
+                            if (j1bVar2 != null) {
+                                TL_stars.StarGift starGift = j1bVar2.h;
+                                if ((starGift != null ? starGift : null) != null) {
+                                    if (starGift == null) {
+                                        starGift = null;
+                                    }
+                                    arrayList.add(starGift);
+                                }
+                            }
+                        }
+                        if (!arrayList.isEmpty() && l1bVar2.f0 != null) {
+                            TextView textView = l1bVar2.L;
+                            l1bVar2.i0 = true;
+                            l1bVar2.k0 = false;
+                            uk5 uk5Var = l1bVar2.U;
+                            if (uk5Var != null) {
+                                uk5Var.f(true);
+                                l1bVar2.U = null;
+                            }
+                            textView.setText("");
+                            l1bVar2.M.setText(fg6.a0(null, null, 2131749715, ec.J0(l1bVar2.getGiftsSuccessChance())));
+                            for (int i = 0; i < j1bVarArr.length; i++) {
+                                j1b j1bVar3 = j1bVarArr[i];
+                                if (j1bVar3 != null) {
+                                    j1bVar3.setClickable(false);
+                                    j1b j1bVar4 = j1bVarArr[i];
+                                    TL_stars.StarGift starGift2 = j1bVar4.h;
+                                    if (starGift2 == null) {
+                                        starGift2 = null;
+                                    }
+                                    if (starGift2 == null) {
+                                        j1bVar4.animate().alpha(0.0f).start();
+                                    }
+                                }
+                            }
+                            int i2 = 0;
+                            while (true) {
+                                if (i2 < j1bVarArr.length) {
+                                    j1b j1bVar5 = j1bVarArr[i2];
+                                    if (j1bVar5 != null) {
+                                        TL_stars.StarGift starGift3 = j1bVar5.h;
+                                        if ((starGift3 != null ? starGift3 : null) != null) {
+                                            if (starGift3 == null) {
+                                                starGift3 = null;
+                                            }
+                                            textView.setText(starGift3.title + " #" + fg6.E(starGift3.num, ','));
+                                        }
+                                    }
+                                    i2++;
+                                }
+                            }
+                            l1bVar2.R.animate().alpha(0.0f).start();
+                            linearLayout.animate().alpha(0.0f).start();
+                            l1bVar2.S.animate().alpha(1.0f).start();
+                            l1bVar2.Q.animate().alpha(0.25f).start();
+                            l1bVar2.K.d();
+                            ArrayList arrayList2 = new ArrayList();
+                            for (j1b j1bVar6 : j1bVarArr) {
+                                TL_stars.StarGift starGift4 = j1bVar6.h;
+                                if ((starGift4 != null ? starGift4 : null) != null) {
+                                    if (starGift4 == null) {
+                                        starGift4 = null;
+                                    }
+                                    arrayList2.add(starGift4);
+                                }
+                            }
+                            l1bVar2.f0.a(arrayList2, new ff7(l1bVar2, arrayList2, (byte) 12), new kna(l1bVar2, (byte) 14));
+                            break;
+                        } else {
+                            ul.D3(linearLayout);
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                j1b j1bVar7 = (j1b) view;
+                TL_stars.StarGift starGift5 = j1bVar7.h;
+                if (starGift5 == null) {
+                    starGift5 = null;
+                }
+                if (starGift5 != null && !j1bVar7.n) {
+                    j1bVar7.a(null, true);
+                    l1bVar.d(true);
+                    break;
+                } else {
+                    int i3 = 0;
+                    while (true) {
+                        j1b[] j1bVarArr2 = l1bVar.n;
+                        if (i3 < j1bVarArr2.length && (j1bVar = j1bVarArr2[i3]) != view) {
+                            if (j1bVar != null) {
+                                TL_stars.StarGift starGift6 = j1bVar.h;
+                                if (starGift6 == null) {
+                                    starGift6 = null;
+                                }
+                                if (starGift6 != null) {
+                                    z = false;
+                                }
+                            }
+                            i3++;
+                        }
+                    }
+                    l1bVar.g0.a(new iy9(l1bVar, j1bVar7, (byte) 11), Boolean.valueOf(z));
+                    break;
+                }
+                break;
         }
-        b(z2, z);
-    }
-
-    public final void b(final boolean z, boolean z2) {
-        FrameLayout frameLayout = this.b;
-        frameLayout.animate().cancel();
-        TextView textView = this.d;
-        textView.animate().cancel();
-        FrameLayout frameLayout2 = this.e;
-        frameLayout2.animate().cancel();
-        if (!z2) {
-            frameLayout.setVisibility(z ? 0 : 8);
-            frameLayout.setScaleX(z ? 1.0f : 0.6f);
-            frameLayout.setScaleY(z ? 1.0f : 0.6f);
-            frameLayout.setAlpha(z ? 1.0f : 0.0f);
-            textView.setVisibility(z ? 0 : 8);
-            textView.setAlpha(z ? 1.0f : 0.0f);
-            frameLayout2.setVisibility(z ? (byte) 0 : (byte) 8);
-            frameLayout2.setAlpha(z ? 1.0f : 0.0f);
-            return;
-        }
-        frameLayout.setVisibility(0);
-        ViewPropertyAnimator alpha = frameLayout.animate().scaleX(z ? 1.0f : 0.6f).scaleY(z ? 1.0f : 0.6f).alpha(z ? 1.0f : 0.0f);
-        j63 j63Var = j63.h;
-        alpha.setInterpolator(j63Var).setDuration(420L).withEndAction(new Runnable(this) { // from class: z0b
-            public final /* synthetic */ a1b b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b = r3;
-                boolean z3 = z;
-                a1b a1bVar = this.b;
-                switch (b) {
-                    case 0:
-                        if (!z3) {
-                            a1bVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        if (!z3) {
-                            a1bVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    default:
-                        if (!z3) {
-                            a1bVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                }
-            }
-        }).start();
-        textView.setVisibility(0);
-        final byte b = 1;
-        textView.animate().alpha(z ? 1.0f : 0.0f).setInterpolator(j63Var).setDuration(420L).withEndAction(new Runnable(this) { // from class: z0b
-            public final /* synthetic */ a1b b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b2 = b;
-                boolean z3 = z;
-                a1b a1bVar = this.b;
-                switch (b2) {
-                    case 0:
-                        if (!z3) {
-                            a1bVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        if (!z3) {
-                            a1bVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    default:
-                        if (!z3) {
-                            a1bVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                }
-            }
-        }).start();
-        frameLayout2.setVisibility(0);
-        final byte b2 = 2;
-        frameLayout2.animate().alpha(z ? 1.0f : 0.0f).setInterpolator(j63Var).setDuration(420L).withEndAction(new Runnable(this) { // from class: z0b
-            public final /* synthetic */ a1b b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b2;
-                boolean z3 = z;
-                a1b a1bVar = this.b;
-                switch (b22) {
-                    case 0:
-                        if (!z3) {
-                            a1bVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        if (!z3) {
-                            a1bVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    default:
-                        if (!z3) {
-                            a1bVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                }
-            }
-        }).start();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pl.M(76.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(76.0f), TLObject.FLAG_30));
     }
 }

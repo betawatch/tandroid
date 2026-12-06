@@ -1,43 +1,28 @@
 // default package
 
-import org.telegram.ui.DataSettingsActivity;
+import java.io.Serializable;
+import java.util.Iterator;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class a93 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ DataSettingsActivity b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class a93 extends cz2 {
+    public Serializable a;
+    public Iterator b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ esf d;
+    public int e;
 
-    public /* synthetic */ a93(DataSettingsActivity dataSettingsActivity, byte b) {
-        this.a = b;
-        this.b = dataSettingsActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a93(esf esfVar, cz2 cz2Var) {
+        super(cz2Var);
+        this.d = esfVar;
     }
 
-    /* JADX WARN: Type inference failed for: r9v3, types: [boolean] */
-    @Override // java.lang.Runnable
-    public final void run() {
-        ?? r9;
-        byte b = this.a;
-        DataSettingsActivity dataSettingsActivity = this.b;
-        byte b2 = 1;
-        switch (b) {
-            case 0:
-                dataSettingsActivity.getMediaDataController().G(true);
-                break;
-            case 1:
-                dataSettingsActivity.X = true;
-                if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
-                    dataSettingsActivity.s0(r9 == true ? 1 : 0);
-                    break;
-                }
-                break;
-            default:
-                y71.k0 = null;
-                DataSettingsActivity dataSettingsActivity2 = this.b;
-                a93 a93Var = new a93(dataSettingsActivity2, b2);
-                pl.f3(a93Var, 100L);
-                y71.d0(new bcc((Object) dataSettingsActivity2, (Object) a93Var, System.currentTimeMillis(), (byte) 1));
-                break;
-        }
+    @Override // tg0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.P(null, null, this);
     }
 }

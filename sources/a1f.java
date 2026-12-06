@@ -1,23 +1,12 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class a1f {
-    public static ArrayList a(Object... objArr) {
-        int length = objArr.length;
-        u4e.b(length, "arraySize");
-        ArrayList arrayList = new ArrayList(kye.d(length + 5 + (length / 10)));
-        Collections.addAll(arrayList, objArr);
-        return arrayList;
-    }
-
-    public static AbstractList b(List list, fv4 fv4Var) {
-        return list instanceof RandomAccess ? new pc6(list, fv4Var) : new qc6(list, fv4Var);
+    public static final void a(int i) {
+        if (i >= 1) {
+            return;
+        }
+        dma.i(to9.k(i, "Expected positive parallelism level, but got "));
     }
 }

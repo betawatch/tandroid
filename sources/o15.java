@@ -1,27 +1,36 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.NinePatchDrawable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class o15 {
-    public NinePatchDrawable b;
-    public NinePatchDrawable d;
-    public NinePatchDrawable f;
-    public final float[] g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public final Bitmap[] a = new Bitmap[1];
-    public final Bitmap[] c = new Bitmap[1];
-    public final Bitmap[] e = new Bitmap[1];
+public final /* synthetic */ class o15 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q15 b;
+    public final /* synthetic */ boolean c;
 
-    public o15() {
-        float[] fArr = new float[8];
-        this.g = fArr;
-        Arrays.fill(fArr, pl.M(11.0f));
+    public /* synthetic */ o15(q15 q15Var, boolean z, byte b) {
+        this.a = b;
+        this.b = q15Var;
+        this.c = z;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        q15 q15Var = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    q15Var.H.setVisibility(8);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    q15Var.w.setVisibility(8);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,55 +1,18 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class xyb extends l99 {
-    public static final String d;
-    public static final String e;
-    public final boolean b;
-    public final boolean c;
+public abstract class xyb {
+    public static final ThreadLocal a = new ThreadLocal();
 
-    static {
-        String str = wjc.a;
-        d = "1";
-        e = "2";
-    }
-
-    public xyb() {
-        this.b = false;
-        this.c = false;
-    }
-
-    @Override // l99
-    public final boolean b() {
-        return this.b;
-    }
-
-    @Override // l99
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(l99.a, 3);
-        bundle.putBoolean(d, this.b);
-        bundle.putBoolean(e, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof xyb)) {
-            return false;
+    public static e74 a() {
+        ThreadLocal threadLocal = a;
+        e74 e74Var = (e74) threadLocal.get();
+        if (e74Var != null) {
+            return e74Var;
         }
-        xyb xybVar = (xyb) obj;
-        return this.c == xybVar.c && this.b == xybVar.b;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
-    }
-
-    public xyb(boolean z) {
-        this.b = true;
-        this.c = z;
+        ul0 ul0Var = new ul0(Thread.currentThread());
+        threadLocal.set(ul0Var);
+        return ul0Var;
     }
 }

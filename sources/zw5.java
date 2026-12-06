@@ -1,45 +1,35 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class zw5 implements da6 {
-    public final /* synthetic */ ax5 a;
+public final class zw5 extends ClickableSpan {
+    public final /* synthetic */ qy0[] a;
+    public final /* synthetic */ TLRPC.TL_chatInviteImporter b;
 
-    public zw5(ax5 ax5Var) {
-        this.a = ax5Var;
+    public zw5(qy0[] qy0VarArr, TLRPC.TL_chatInviteImporter tL_chatInviteImporter) {
+        this.a = qy0VarArr;
+        this.b = tL_chatInviteImporter;
     }
 
-    @Override // da6
-    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
-        int i;
-        mg1 mg1Var = this.a.a.c.Z1;
-        if (mg1Var != null) {
-            TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = new TLRPC.TL_channelAdminLogEvent();
-            TLRPC.TL_channelAdminLogEventActionExportedInviteEdit tL_channelAdminLogEventActionExportedInviteEdit = new TLRPC.TL_channelAdminLogEventActionExportedInviteEdit();
-            tL_channelAdminLogEventActionExportedInviteEdit.new_invite = tL_chatInviteExported;
-            tL_channelAdminLogEventActionExportedInviteEdit.prev_invite = tL_chatInviteExported;
-            tL_channelAdminLogEvent.action = tL_channelAdminLogEventActionExportedInviteEdit;
-            tL_channelAdminLogEvent.date = (int) (System.currentTimeMillis() / 1000);
-            xg1 xg1Var = mg1Var.a;
-            tL_channelAdminLogEvent.user_id = nic.h(xg1Var.getAccountInstance().a).n;
-            i = ((e) xg1Var).currentAccount;
-            if (new e97(i, tL_channelAdminLogEvent, xg1Var.p0, xg1Var.o0, xg1Var.f, xg1Var.U, true).U >= 0) {
-                xg1Var.O0();
-                xg1Var.F.f();
-                xg1Var.Y0();
-            }
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        e S = LaunchActivity.S();
+        if (S != null) {
+            S.presentFragment(ProfileActivity.a3(this.b.user_id));
         }
     }
 
-    @Override // da6
-    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override // da6
-    public final void c(TLObject tLObject) {
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

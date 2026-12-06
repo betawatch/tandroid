@@ -1,149 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
+import android.graphics.Point;
 import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class ylc extends View {
-    public final un a;
-    public final un b;
-    public final Paint c;
-    public final Paint d;
-    public final Paint e;
-    public boolean f;
-    public final um h;
-    public final int[] n;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class ylc implements View.OnLayoutChangeListener {
+    public Boolean a;
+    public boolean b;
+    public final /* synthetic */ ou9 c;
 
-    public ylc(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        Paint paint3 = new Paint(1);
-        this.e = paint3;
-        j63 j63Var = j63.h;
-        this.h = new um(this, 0L, 300L, j63Var);
-        this.n = new int[]{rt7.Z1, rt7.O3, 360, 480, 720, 1080, 1440, 2160};
-        un unVar = new un(true, false, false);
-        this.a = unVar;
-        unVar.n(0.4f, 360L, j63Var);
-        unVar.x(pl.p1("fonts/num.otf"));
-        unVar.u(-1);
-        unVar.w(pl.O(10.6f));
-        unVar.setCallback(this);
-        unVar.b = 17;
-        un unVar2 = new un(true, false, false);
-        this.b = unVar2;
-        unVar2.n(0.2f, 360L, j63Var);
-        unVar2.x(pl.p1("fonts/num.otf"));
-        unVar2.u(-1);
-        unVar2.w(pl.O(8.6f));
-        unVar2.setCallback(this);
-        unVar2.b = 5;
-        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
-        unVar2.a.setXfermode(new PorterDuffXfermode(mode));
-        unVar2.N = pl.q.x;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint2.setColor(-1);
-        paint3.setXfermode(new PorterDuffXfermode(mode));
+    public ylc(ou9 ou9Var, View view) {
+        this.c = ou9Var;
+        jxa jxaVar = new jxa((Object) view, (yn4) jxa.p, 0.0f);
+        ou9Var.c = jxaVar;
+        jxaVar.m.a(1.0f);
+        ((jxa) ou9Var.c).m.b(350.0f);
     }
 
-    public final void a(int i, boolean z, boolean z2) {
-        this.f = !z || z2;
-        un unVar = this.b;
-        un unVar2 = this.a;
-        if (z2) {
-            unVar2.t("GIF", true, true);
-            unVar.t("", true, true);
-        } else {
-            unVar2.t(i >= 720 ? "HD" : "SD", true, true);
-            int[] iArr = this.n;
-            int length = iArr.length - 1;
-            while (true) {
-                if (length < 0) {
-                    length = -1;
-                    break;
-                } else if (i >= iArr[length]) {
-                    break;
-                } else {
-                    length--;
-                }
-            }
-            if (length < 0) {
-                unVar.t("", true, true);
-            } else if (length == 6) {
-                unVar.t("2K", TextUtils.isEmpty(unVar.i), true);
-            } else if (length == 7) {
-                unVar.t("4K", TextUtils.isEmpty(unVar.i), true);
-            } else {
-                unVar.t(String.valueOf(iArr[length]), TextUtils.isEmpty(unVar.i), true);
-            }
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        Point point = ul.q;
+        boolean z = point.x > point.y;
+        Boolean bool = this.a;
+        if (bool == null || bool.booleanValue() != z) {
+            this.a = Boolean.valueOf(z);
+            this.b = true;
         }
-        setClickable(!this.f);
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), rt7.d4, 31);
-        float B = wub.B(this.h.d(this.f), 0.35f, 1.0f, 255.0f);
-        int i = (int) B;
-        Paint paint = this.c;
-        paint.setAlpha(i);
-        paint.setStrokeWidth(pl.O(1.33f));
-        float O = pl.O(21.33f);
-        float O2 = pl.O(6.0f);
-        un unVar = this.a;
-        float max = Math.max(O, unVar.c() + O2);
-        float O3 = pl.O(17.33f);
-        RectF rectF = pl.P;
-        rectF.set((getWidth() - max) / 2.0f, (getHeight() - O3) / 2.0f, (getWidth() + max) / 2.0f, (getHeight() + O3) / 2.0f);
-        canvas.drawRoundRect(rectF, pl.O(4.0f), pl.O(4.0f), paint);
-        Rect rect = pl.Q;
-        rect.set(0, (int) ((getHeight() - O3) / 2.0f), getWidth(), (int) ((getHeight() + O3) / 2.0f));
-        unVar.setBounds(rect);
-        unVar.C = i;
-        unVar.draw(canvas);
-        un unVar2 = this.b;
-        rect.set((int) ((pl.O(16.0f) + (getWidth() / 2.0f)) - (unVar2.c() + (pl.O(2.0f) * unVar2.i()))), (int) ((getHeight() / 2.0f) - pl.O(14.0f)), (int) (pl.O(16.0f) + (getWidth() / 2.0f)), (int) (((getHeight() / 2.0f) - pl.O(14.0f)) + pl.O(8.33f)));
-        rectF.set(rect);
-        rectF.inset(-pl.O(1.33f), -pl.O(1.33f));
-        canvas.drawRoundRect(rectF, pl.O(1.66f), pl.O(1.66f), this.e);
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), rt7.d4, 31);
-        rectF.set(rect);
-        int i2 = (int) (unVar2.i() * B);
-        Paint paint2 = this.d;
-        paint2.setAlpha(i2);
-        canvas.drawRoundRect(rectF, pl.O(1.66f), pl.O(1.66f), paint2);
-        rect.offset((int) (-pl.O(1.33f)), 0);
-        canvas.save();
-        unVar2.setBounds(rect);
-        unVar2.draw(canvas);
-        canvas.restore();
-        canvas.restore();
-        canvas.restore();
-    }
-
-    public void setPhotoState(boolean z) {
-        this.f = false;
-        this.a.t(z ? "HD" : "SD", true, true);
-        this.b.t("", false, true);
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.a == drawable || this.b == drawable || super.verifyDrawable(drawable);
+        if (i6 == 0 || i6 == i2 || this.b) {
+            this.b = false;
+            return;
+        }
+        ou9 ou9Var = this.c;
+        ((jxa) ou9Var.c).d();
+        if (view.getVisibility() != 0) {
+            view.setTranslationY(0.0f);
+            return;
+        }
+        ((jxa) ou9Var.c).m.i = 0.0d;
+        view.setTranslationY((i6 - i2) + 0.0f);
+        ((jxa) ou9Var.c).h();
     }
 }

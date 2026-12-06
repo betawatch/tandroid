@@ -1,91 +1,36 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Process;
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class vq3 extends Thread {
-    public volatile Handler a;
-    public final Object b = new Object();
-    public ArrayList c = new ArrayList();
-    public final CountDownLatch d = new CountDownLatch(1);
-    public final int e = -1000;
+public final class vq3 implements Executor {
+    public static final vq3 a;
+    public static final /* synthetic */ vq3[] b;
 
-    public vq3(String str) {
-        setName(str);
-        start();
+    static {
+        vq3 vq3Var = new vq3("INSTANCE", 0);
+        a = vq3Var;
+        b = new vq3[]{vq3Var};
     }
 
-    public final void a(Runnable runnable) {
-        Handler handler = this.a;
-        if (handler != null) {
-            handler.removeCallbacks(runnable);
-            return;
-        }
-        synchronized (this.b) {
-            ArrayList arrayList = this.c;
-            if (arrayList == null) {
-                this.a.removeCallbacks(runnable);
-                return;
-            }
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                if (((uq3) this.c.get(size)).b == runnable) {
-                    this.c.remove(size);
-                }
-            }
-        }
+    public static vq3 valueOf(String str) {
+        return (vq3) Enum.valueOf(vq3.class, str);
     }
 
-    public final void b(Runnable runnable) {
-        SystemClock.elapsedRealtime();
-        c(runnable, 0L);
+    public static vq3[] values() {
+        return (vq3[]) b.clone();
     }
 
-    public final boolean c(Runnable runnable, long j) {
-        Handler handler = this.a;
-        if (handler != null) {
-            return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
-        }
-        long max = Math.max(0L, j) + SystemClock.uptimeMillis();
-        synchronized (this.b) {
-            ArrayList arrayList = this.c;
-            if (arrayList == null) {
-                return this.a.postAtTime(runnable, max);
-            }
-            arrayList.add(new uq3(0, max, runnable));
-            return true;
-        }
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        runnable.run();
     }
 
-    @Override // java.lang.Thread, java.lang.Runnable
-    public final void run() {
-        Looper.prepare();
-        Handler handler = new Handler(Looper.myLooper(), new tq3());
-        synchronized (this.b) {
-            for (int i = 0; i < this.c.size(); i++) {
-                uq3 uq3Var = (uq3) this.c.get(i);
-                boolean z = uq3Var.a;
-                if (!z) {
-                    handler.postAtTime(uq3Var.b, uq3Var.c);
-                } else if (z) {
-                    handler.postAtFrontOfQueue(uq3Var.b);
-                } else {
-                    handler.sendMessageAtTime(null, uq3Var.c);
-                }
-            }
-            this.c = null;
-            this.a = handler;
-        }
-        this.d.countDown();
-        int i2 = this.e;
-        if (i2 != -1000) {
-            Process.setThreadPriority(i2);
-        }
-        Looper.loop();
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "DirectExecutor";
     }
 }

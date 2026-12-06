@@ -1,27 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class l7b extends yr4 {
-    public final /* synthetic */ s5a b;
-    public final /* synthetic */ oi2 c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l7b(oi2 oi2Var, s5a s5aVar, s5a s5aVar2) {
-        super(s5aVar);
-        this.c = oi2Var;
-        this.b = s5aVar2;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class l7b extends AnimatorListenerAdapter {
+    public final /* synthetic */ ub9 a;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ yd6[] c;
+    public final /* synthetic */ boolean[] d;
+    public final /* synthetic */ RectF e;
+    public final /* synthetic */ t4b f;
+    public final /* synthetic */ t7b h;
+
+    public l7b(t7b t7bVar, ub9 ub9Var, View view, yd6[] yd6VarArr, boolean[] zArr, RectF rectF, t4b t4bVar) {
+        this.h = t7bVar;
+        this.a = ub9Var;
+        this.b = view;
+        this.c = yd6VarArr;
+        this.d = zArr;
+        this.e = rectF;
+        this.f = t4bVar;
     }
 
-    @Override // yr4, s5a
-    public final r5a e(long j) {
-        r5a e = this.b.e(j);
-        u5a u5aVar = e.a;
-        long j2 = u5aVar.a;
-        long j3 = u5aVar.b;
-        long j4 = this.c.b;
-        u5a u5aVar2 = new u5a(j2, j3 + j4);
-        u5a u5aVar3 = e.b;
-        return new r5a(u5aVar2, new u5a(u5aVar3.a, u5aVar3.b + j4));
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        k66 k66Var;
+        t7b t7bVar = this.h;
+        mb4 mb4Var = t7bVar.A1;
+        mb4Var.setVisibility(4);
+        mb4Var.setPaused(true);
+        ub9 ub9Var = this.a;
+        if (ub9Var != null) {
+            ub9Var.k = true;
+        }
+        View view = this.b;
+        if (view != null) {
+            view.invalidate();
+        }
+        yd6 yd6Var = this.c[0];
+        if (yd6Var != null) {
+            yd6Var.setDrawStar(true);
+        }
+        super/*qy0*/.E();
+        boolean[] zArr = this.d;
+        if (!zArr[0]) {
+            zArr[0] = true;
+            RectF rectF = this.e;
+            LaunchActivity.a0(rectF.centerX(), rectF.centerY(), 1.5f);
+            try {
+                t7bVar.c.performHapticFeedback(0, 1);
+            } catch (Exception unused) {
+            }
+            t4b t4bVar = this.f;
+            if (t4bVar != null) {
+                t4bVar.run();
+            }
+        }
+        LaunchActivity launchActivity = LaunchActivity.H1;
+        if (launchActivity == null || (k66Var = launchActivity.w0) == null) {
+            return;
+        }
+        k66Var.c(true);
     }
 }

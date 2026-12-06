@@ -1,41 +1,35 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y05 implements fkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
+public final class y05 extends xfc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ y05(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    static {
+        xfc.h(new y05());
     }
 
-    @Override // fkc
-    public final void a(Object obj) {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                zg0 zg0Var = new zg0();
-                zg0Var.a = true;
-                eVar.showAsSheet((e) obj, zg0Var);
-                break;
-            default:
-                Long l = (Long) obj;
-                if (!eVar.isFinished) {
-                    if (l != null && l.longValue() != Long.MAX_VALUE) {
-                        eVar.presentFragment(ProfileActivity.Q2(l.longValue()), true);
-                        break;
-                    } else {
-                        pl.e3(new cl6((byte) 17));
-                        break;
-                    }
-                }
-                break;
+    @Override // xfc
+    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
+        haa haaVar = (haa) view;
+        haaVar.setUser((TLRPC.User) yfcVar.H);
+        CharSequence charSequence = yfcVar.n;
+        if (charSequence != null) {
+            haaVar.setSubtitle(charSequence);
+            haaVar.setSubtitleColorKey(svb.r5);
         }
+        haaVar.setOptions(yfcVar.E);
+        haaVar.setDivider(z);
+    }
+
+    @Override // xfc
+    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        haa haaVar = new haa(context, false, false, nvbVar, false);
+        haaVar.setCellBackgroundVisible(false);
+        return haaVar;
     }
 }

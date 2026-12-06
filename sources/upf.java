@@ -1,39 +1,80 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class upf extends c4 {
-    public static final Parcelable.Creator<upf> CREATOR = new zcf((byte) 25);
-    public final ArrayList a;
+public final class upf extends rhc implements ListIterator {
+    public final int b;
+    public int c;
+    public final lsf d;
 
-    public upf(ArrayList arrayList) {
-        n4f.h(arrayList);
-        this.a = arrayList;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof upf)) {
-            return false;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public upf(lsf lsfVar, int i) {
+        super((byte) 4);
+        int size = lsfVar.size();
+        if (i < 0 || i > size) {
+            du3.g(ngf.c(i, size, "index"));
+            throw null;
         }
-        ArrayList arrayList = ((upf) obj).a;
-        ArrayList arrayList2 = this.a;
-        return arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
+        this.b = size;
+        this.c = i;
+        this.d = lsfVar;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{new HashSet(this.a)});
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.p(parcel, 1, this.a);
-        q6f.s(parcel, r);
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            ka5.n();
+            return null;
+        }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            ka5.n();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

@@ -1,89 +1,91 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Process;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ar3 extends cr3 implements tz2, wy2 {
-    public static final /* synthetic */ long n = rx.a.objectFieldOffset(ar3.class.getDeclaredField("_reusableCancellableContinuation$volatile"));
-    private volatile /* synthetic */ Object _reusableCancellableContinuation$volatile;
-    public final mz2 d;
-    public final xy2 e;
-    public Object f;
-    public final Object h;
+public final class ar3 extends Thread {
+    public volatile Handler a;
+    public final Object b = new Object();
+    public ArrayList c = new ArrayList();
+    public final CountDownLatch d = new CountDownLatch(1);
+    public final int e = -1000;
 
-    public ar3(mz2 mz2Var, xy2 xy2Var) {
-        super(-1);
-        this.d = mz2Var;
-        this.e = xy2Var;
-        this.f = gfc.a;
-        this.h = mqd.b(xy2Var.getContext());
+    public ar3(String str) {
+        setName(str);
+        start();
     }
 
-    @Override // tz2
-    public final tz2 getCallerFrame() {
-        return this.e;
-    }
-
-    @Override // wy2
-    public final jz2 getContext() {
-        return this.e.getContext();
-    }
-
-    @Override // cr3
-    public final Object i() {
-        Object obj = this.f;
-        this.f = gfc.a;
-        return obj;
-    }
-
-    @Override // wy2
-    public final void resumeWith(Object obj) {
-        Throwable a = yk9.a(obj);
-        Object pr2Var = a == null ? obj : new pr2(a, false);
-        xy2 xy2Var = this.e;
-        jz2 context = xy2Var.getContext();
-        mz2 mz2Var = this.d;
-        if (mz2Var.d(context)) {
-            this.f = pr2Var;
-            this.c = 0;
-            mz2Var.c(xy2Var.getContext(), this);
+    public final void a(Runnable runnable) {
+        Handler handler = this.a;
+        if (handler != null) {
+            handler.removeCallbacks(runnable);
             return;
         }
-        a74 a2 = qyb.a();
-        if (a2.c >= 4294967296L) {
-            this.f = pr2Var;
-            this.c = 0;
-            xs xsVar = a2.e;
-            if (xsVar == null) {
-                xsVar = new xs();
-                a2.e = xsVar;
+        synchronized (this.b) {
+            ArrayList arrayList = this.c;
+            if (arrayList == null) {
+                this.a.removeCallbacks(runnable);
+                return;
             }
-            xsVar.addLast(this);
-            return;
-        }
-        a2.g(true);
-        try {
-            jz2 context2 = xy2Var.getContext();
-            Object c = mqd.c(context2, this.h);
-            try {
-                xy2Var.resumeWith(obj);
-                while (a2.i()) {
+            for (int size = arrayList.size() - 1; size >= 0; size--) {
+                if (((zq3) this.c.get(size)).b == runnable) {
+                    this.c.remove(size);
                 }
-            } finally {
-                mqd.a(context2, c);
-            }
-        } finally {
-            try {
-            } finally {
             }
         }
     }
 
-    public final String toString() {
-        return "DispatchedContinuation[" + this.d + ", " + kb3.d(this.e) + ']';
+    public final void b(Runnable runnable) {
+        SystemClock.elapsedRealtime();
+        c(runnable, 0L);
     }
 
-    @Override // cr3
-    public final wy2 d() {
-        return this;
+    public final boolean c(Runnable runnable, long j) {
+        Handler handler = this.a;
+        if (handler != null) {
+            return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
+        }
+        long max = Math.max(0L, j) + SystemClock.uptimeMillis();
+        synchronized (this.b) {
+            ArrayList arrayList = this.c;
+            if (arrayList == null) {
+                return this.a.postAtTime(runnable, max);
+            }
+            arrayList.add(new zq3(0, max, runnable));
+            return true;
+        }
+    }
+
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        Looper.prepare();
+        Handler handler = new Handler(Looper.myLooper(), new yq3());
+        synchronized (this.b) {
+            for (int i = 0; i < this.c.size(); i++) {
+                zq3 zq3Var = (zq3) this.c.get(i);
+                boolean z = zq3Var.a;
+                if (!z) {
+                    handler.postAtTime(zq3Var.b, zq3Var.c);
+                } else if (z) {
+                    handler.postAtFrontOfQueue(zq3Var.b);
+                } else {
+                    handler.sendMessageAtTime(null, zq3Var.c);
+                }
+            }
+            this.c = null;
+            this.a = handler;
+        }
+        this.d.countDown();
+        int i2 = this.e;
+        if (i2 != -1000) {
+            Process.setThreadPriority(i2);
+        }
+        Looper.loop();
     }
 }

@@ -1,40 +1,90 @@
 // default package
 
-import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
-import java.util.concurrent.Callable;
+import android.location.Address;
+import android.location.Geocoder;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class ira implements Callable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ira implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FrameLayout b;
+    public final /* synthetic */ double c;
+    public final /* synthetic */ double d;
 
-    public /* synthetic */ ira(fl7 fl7Var, lu5 lu5Var) {
-        this.b = fl7Var;
-        this.c = lu5Var;
+    public /* synthetic */ ira(FrameLayout frameLayout, double d, double d2, byte b) {
+        this.a = b;
+        this.b = frameLayout;
+        this.c = d;
+        this.d = d2;
     }
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                return (kra) ((ShortcutInfoCompatSaverImpl) obj).b.get((String) obj2);
+                kra kraVar = (kra) this.b;
+                double d = this.c;
+                double d2 = this.d;
+                try {
+                    List<Address> fromLocation = new Geocoder(a.b, fg6.D0().y).getFromLocation(d, d2, 1);
+                    if (fromLocation.isEmpty()) {
+                        String c = zh6.c(d2, d);
+                        kraVar.L = c;
+                        if (c == null) {
+                            kraVar.L = "";
+                        } else {
+                            kraVar.L = "🌊 " + ((Object) kraVar.L);
+                        }
+                    } else {
+                        Address address = fromLocation.get(0);
+                        StringBuilder sb = new StringBuilder();
+                        HashSet hashSet = new HashSet();
+                        hashSet.add(address.getSubAdminArea());
+                        hashSet.add(address.getAdminArea());
+                        hashSet.add(address.getLocality());
+                        hashSet.add(address.getCountryName());
+                        Iterator it = hashSet.iterator();
+                        while (it.hasNext()) {
+                            String str = (String) it.next();
+                            if (!TextUtils.isEmpty(str)) {
+                                if (sb.length() > 0) {
+                                    sb.append(", ");
+                                }
+                                sb.append(str);
+                            }
+                        }
+                        kraVar.L = sb.toString();
+                        String b = zh6.b(address.getCountryCode());
+                        if (b != null && yx3.g(b) != null) {
+                            kraVar.L = b + " " + ((Object) kraVar.L);
+                        }
+                    }
+                } catch (Exception unused) {
+                }
+                ul.e3(new ira(kraVar, d, d2, (byte) 1));
+                break;
+            case 1:
+                kra kraVar2 = (kra) this.b;
+                double d3 = this.c;
+                double d4 = this.d;
+                kraVar2.I = d3;
+                kraVar2.J = d4;
+                kraVar2.H = false;
+                CharSequence charSequence = kraVar2.L;
+                tta ttaVar = kraVar2.d;
+                CharSequence m = yx3.m(charSequence, ttaVar.getPaint().getFontMetricsInt(), false, null, 0);
+                kraVar2.L = m;
+                ttaVar.l(m, false);
+                break;
             default:
-                int i = gcf.a;
-                fff.O3();
-                int i2 = bff.a;
-                fff.O3();
-                int i3 = gcf.a;
-                return ((fl7) obj2).b.h((lu5) obj);
+                ((h62) this.b).v0(this.c, this.d);
+                break;
         }
-    }
-
-    public ira(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, String str) {
-        this.c = shortcutInfoCompatSaverImpl;
-        this.b = str;
     }
 }

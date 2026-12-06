@@ -1,39 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class gl1 implements eq8 {
-    public static gl1 a(String str) {
-        int length = str.length();
-        if (length != 0) {
-            return length != 1 ? length != 2 ? new bl1(str) : new el1(str.charAt(0), str.charAt(1)) : new dl1(str.charAt(0), (byte) 0);
+public final class gl1 extends il1 {
+    public static final gl1 c = new gl1("CharMatcher.any()", (byte) 0);
+    public static final gl1 d = new gl1("CharMatcher.ascii()", (byte) 1);
+    public static final gl1 e = new gl1("CharMatcher.javaIsoControl()", (byte) 2);
+    public static final gl1 f = new gl1("CharMatcher.none()", (byte) 3);
+    public final String a;
+    public final /* synthetic */ byte b;
+
+    public gl1(String str, byte b) {
+        this.b = b;
+        this.a = str;
+    }
+
+    @Override // ml1
+    public final boolean b(char c2) {
+        switch (this.b) {
+            case 0:
+                return true;
+            case 1:
+                return c2 <= 127;
+            case 2:
+                return c2 <= 31 || (c2 >= 127 && c2 <= 159);
+            default:
+                return false;
         }
-        return al1.f;
     }
 
-    public static String d(char c) {
-        char[] cArr = new char[6];
-        cArr[0] = '\\';
-        cArr[1] = 'u';
-        cArr[2] = 0;
-        cArr[3] = 0;
-        cArr[4] = 0;
-        cArr[5] = 0;
-        for (int i = 0; i < 4; i++) {
-            cArr[5 - i] = "0123456789ABCDEF".charAt(c & 15);
-            c = (char) (c >> 4);
+    @Override // il1, ml1
+    public final ml1 c() {
+        switch (this.b) {
+            case 0:
+                return f;
+            case 3:
+                return c;
+            default:
+                return super.c();
         }
-        return String.copyValueOf(cArr);
     }
 
-    @Override // eq8
-    public final boolean apply(Object obj) {
-        return b(((Character) obj).charValue());
-    }
-
-    public abstract boolean b(char c);
-
-    public gl1 c() {
-        return new bl1(this);
+    public final String toString() {
+        return this.a;
     }
 }

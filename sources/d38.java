@@ -1,28 +1,96 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class d38 extends eh9 {
-    public final /* synthetic */ fib F;
+public final class d38 implements hb9 {
+    public an0 a;
+    private final Path b = new Path();
+    public final /* synthetic */ an0 c;
+    public final /* synthetic */ Paint d;
+    public final /* synthetic */ q38 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d38(fib fibVar, Context context, u38 u38Var, Bitmap bitmap, Bitmap bitmap2, rm0 rm0Var) {
-        super(context, u38Var, bitmap, bitmap2, rm0Var);
-        this.F = fibVar;
+    public d38(q38 q38Var, an0 an0Var, Paint paint) {
+        this.e = q38Var;
+        this.c = an0Var;
+        this.d = paint;
     }
 
-    @Override // eh9
-    public final void g(u11 u11Var) {
-        int indexOf = u11.a.indexOf(u11Var);
-        int i = indexOf + 1;
-        if (i <= 1) {
-            indexOf = i;
+    @Override // hb9
+    public final boolean E() {
+        return true;
+    }
+
+    @Override // hb9
+    public final void p(View view, wb9 wb9Var, boolean z, boolean z2) {
+        q38 q38Var = this.e;
+        ta9 ta9Var = q38Var.A1;
+        if (ta9Var == null) {
+            return;
         }
-        fib fibVar = this.F;
-        fibVar.e1.b(indexOf);
-        fibVar.s(u11Var);
+        ta9Var.s(wb9Var, true);
+        q38Var.I0(false);
+    }
+
+    @Override // hb9
+    public final boolean r() {
+        return true;
+    }
+
+    @Override // hb9
+    public final boolean s() {
+        return false;
+    }
+
+    @Override // hb9
+    public final void v(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        Paint paint;
+        wm0 wm0Var;
+        an0 an0Var = this.c;
+        Paint paint2 = this.d;
+        q38 q38Var = this.e;
+        if (!z && (wm0Var = q38Var.E1) != null && wm0Var.c()) {
+            if (z) {
+                an0Var = this.a;
+            }
+            this.b.rewind();
+            this.b.addRoundRect(rectF, f, f, Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.b);
+            an0Var.b(canvas, true);
+            paint2.setAlpha((int) (i * 0.4f));
+            canvas.drawPaint(paint2);
+            canvas.restore();
+            return;
+        }
+        if (z) {
+            an0 an0Var2 = this.a;
+            if (an0Var2 == null) {
+                an0Var2 = new an0(q38Var.E1, q38Var.z1.getReactionsWindow().c, 0, false);
+                this.a = an0Var2;
+            }
+            float f4 = -f2;
+            float f5 = -f3;
+            an0Var2.e(f4, f5, q38Var.getMeasuredWidth() + f4, q38Var.getMeasuredHeight() + f5);
+            paint = this.a.h;
+        } else {
+            float f6 = -f2;
+            float f7 = -f3;
+            an0Var.e(f6, f7, q38Var.getMeasuredWidth() + f6, q38Var.getMeasuredHeight() + f7);
+            paint = an0Var.h;
+        }
+        paint.setAlpha(i);
+        paint2.setAlpha((int) (i * 0.4f));
+        canvas.drawRoundRect(rectF, f, f, paint);
+        canvas.drawRoundRect(rectF, f, f, paint2);
+    }
+
+    @Override // hb9
+    public final void z() {
     }
 }

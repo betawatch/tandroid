@@ -1,20 +1,35 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class xjd {
-    public static final xjd a;
-    public static final /* synthetic */ xjd[] b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    static {
-        xjd xjdVar = new xjd("DEFAULT", 0);
-        a = xjdVar;
-        b = new xjd[]{xjdVar, new xjd("SIGNED", 1), new xjd("FIXED", 2)};
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class xjd extends c4 {
+    public static final Parcelable.Creator<xjd> CREATOR = new yhd((byte) 18);
+    public final String a;
+
+    public xjd(String str) {
+        r4f.h(str);
+        this.a = str;
     }
 
-    public static xjd[] values() {
-        return (xjd[]) b.clone();
+    public final boolean equals(Object obj) {
+        if (obj instanceof xjd) {
+            return this.a.equals(((xjd) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 1, this.a);
+        u6f.s(parcel, r);
     }
 }

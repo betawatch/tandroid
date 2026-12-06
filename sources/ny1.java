@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class ny1 implements uu3 {
-    public boolean a = false;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ ysa c;
+import android.view.View;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-    public ny1(float f, ysa ysaVar) {
-        this.b = f;
-        this.c = ysaVar;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class ny1 implements sd9 {
+    public final /* synthetic */ ChatActivityEnterView a;
+
+    public /* synthetic */ ny1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
     }
 
-    @Override // uu3
-    public final void a(axa axaVar, float f, float f2) {
-        if (this.a || f < this.b) {
-            return;
+    @Override // sd9
+    public final boolean d(int i, View view) {
+        if (!(view instanceof fq0)) {
+            return false;
         }
-        this.a = true;
-        try {
-            this.c.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
-        }
+        String str = ((fq0) view).getCommand() + " ";
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        chatActivityEnterView.setFieldText(str);
+        chatActivityEnterView.n0.c();
+        return true;
     }
 }

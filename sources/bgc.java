@@ -1,35 +1,59 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class bgc implements Executor {
-    public static final bgc a;
-    public static final Handler b;
-    public static final /* synthetic */ bgc[] c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class bgc extends MetricAffectingSpan {
+    public final CharSequence a;
+    public final int b;
+    public final int c;
+    public final byte d;
+    public final jub e;
 
-    static {
-        bgc bgcVar = new bgc("INSTANCE", 0);
-        a = bgcVar;
-        c = new bgc[]{bgcVar};
-        b = new Handler(Looper.getMainLooper());
+    public bgc(CharSequence charSequence, int i, int i2, byte b, jub jubVar) {
+        this.a = charSequence;
+        this.b = i;
+        this.c = i2;
+        this.d = b;
+        this.e = jubVar;
     }
 
-    public static bgc valueOf(String str) {
-        return (bgc) Enum.valueOf(bgc.class, str);
+    public final void a() {
+        ul.g(this.a.subSequence(this.b, this.c).toString());
     }
 
-    public static bgc[] values() {
-        return (bgc[]) c.clone();
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setTextSize(ul.M(fma.R0 - 1));
+        byte b = this.d;
+        if (b == 2) {
+            textPaint.setColor(-1);
+        } else if (b == 1) {
+            textPaint.setColor(svb.x0(null, svb.Wc, false));
+        } else {
+            textPaint.setColor(svb.x0(null, svb.Vc, false));
+        }
+        jub jubVar = this.e;
+        if (jubVar != null) {
+            jubVar.a(textPaint);
+        } else {
+            textPaint.setTypeface(Typeface.MONOSPACE);
+            textPaint.setUnderlineText(false);
+        }
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        b.post(runnable);
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTextSize(ul.M(fma.R0 - 1));
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        jub jubVar = this.e;
+        if (jubVar != null) {
+            jubVar.a(textPaint);
+        } else {
+            textPaint.setTypeface(Typeface.MONOSPACE);
+        }
     }
 }

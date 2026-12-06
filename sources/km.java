@@ -1,40 +1,104 @@
 // default package
 
 import android.graphics.Rect;
-import android.text.Layout;
-import android.view.View;
-import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class km implements mm {
-    public final WeakReference a;
-    public final boolean b;
-    public Layout c;
-    public pm d;
-    public Rect e;
-    public em f;
-    public qx3 h;
-    public boolean n;
-    public float r;
-    public float s;
-    public boolean w;
+public final class km {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public long i;
+    public boolean j;
+    public float k;
+    public final /* synthetic */ lm l;
 
-    public km(View view, boolean z) {
-        this.a = new WeakReference(view);
-        this.b = z;
+    public km(lm lmVar) {
+        this.l = lmVar;
     }
 
-    @Override // mm
-    public final void invalidate() {
-        View view = (View) this.a.get();
-        if (view == null) {
-            return;
+    public final void a() {
+        long j;
+        lm lmVar = this.l;
+        boolean z = lmVar.f;
+        ArrayList arrayList = lmVar.c;
+        Rect rect = lmVar.b;
+        float f = 0.0f;
+        this.h = 0.0f;
+        float b = b();
+        float c = c();
+        for (int i = 0; i < 20; i++) {
+            float b2 = b();
+            float c2 = c();
+            float f2 = 2.1474836E9f;
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                float f3 = ((km) arrayList.get(i2)).c - b2;
+                float f4 = ((km) arrayList.get(i2)).d - c2;
+                float f5 = (f4 * f4) + (f3 * f3);
+                if (f5 < f2) {
+                    f2 = f5;
+                }
+            }
+            if (f2 > f) {
+                b = b2;
+                c = c2;
+                f = f2;
+            }
         }
-        if (!this.b || view.getParent() == null) {
-            view.invalidate();
+        float f6 = z ? 0.8f : 0.5f;
+        this.c = b;
+        if (b > rect.width() * f6) {
+            this.a = rect.width() * f6;
         } else {
-            ((View) view.getParent()).invalidate();
+            float width = rect.width() * f6;
+            this.a = width;
+            if (this.c > width) {
+                this.c = width - 0.1f;
+            }
         }
+        float height = rect.height() * 0.1f;
+        bcd bcdVar = Utilities.c;
+        this.b = f10.B(Math.abs(((int) bcdVar.nextLong()) % 100), 100.0f, height, rect.height() * 0.45f);
+        if (z) {
+            float B = f10.B(Math.abs(((int) bcdVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
+            this.f = B;
+            this.g = (((Math.abs(((int) bcdVar.nextLong()) % 100) / 100.0f) * 1.5f) + 1.5f) * B;
+            this.d = f10.B(Math.abs(((int) bcdVar.nextLong()) % 100), 100.0f, rect.height() * 0.1f, this.f / 2.0f);
+            this.e = rect.height() + this.f;
+            j = Math.abs(((int) bcdVar.nextLong()) % 600) + 1000;
+            this.i = j;
+        } else {
+            float B2 = f10.B(Math.abs(((int) bcdVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
+            this.f = B2;
+            this.g = (((Math.abs(((int) bcdVar.nextLong()) % 100) / 100.0f) * 0.5f) + 1.5f) * B2;
+            this.d = c;
+            this.e = c + rect.height();
+            j = 1800;
+            this.i = 1800L;
+        }
+        this.i = (long) (j / 1.75f);
+        this.j = bcdVar.nextBoolean();
+        this.k = ((((int) bcdVar.nextLong()) % 100) / 100.0f) * 20.0f;
+    }
+
+    public final float b() {
+        lm lmVar = this.l;
+        boolean z = lmVar.f;
+        Rect rect = lmVar.b;
+        if (!z) {
+            return (Math.abs(((int) Utilities.c.nextLong()) % 100) / 100.0f) * rect.width();
+        }
+        return f10.B(Math.abs(((int) Utilities.c.nextLong()) % 100), 100.0f, rect.width() * 1.5f, rect.width() * (-0.25f));
+    }
+
+    public final float c() {
+        return (Math.abs(((int) Utilities.c.nextLong()) % 100) / 100.0f) * this.l.b.height() * 0.5f;
     }
 }

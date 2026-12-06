@@ -1,42 +1,40 @@
 // default package
 
+import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class lhd {
-    public Boolean a;
-    public boolean b;
-    public final /* synthetic */ gh0 c;
-    public final int d;
-    public final Bundle e;
-    public final /* synthetic */ gh0 f;
+    public static final pi0 a = new pi0("GoogleSignInCommon", new String[0]);
 
-    public lhd(gh0 gh0Var, int i, Bundle bundle) {
-        this.f = gh0Var;
-        Boolean bool = Boolean.TRUE;
-        this.c = gh0Var;
-        this.a = bool;
-        this.b = false;
-        this.d = i;
-        this.e = bundle;
+    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
+        a.a("getSignInIntent()", new Object[0]);
+        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
+        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
+        intent.setPackage(context.getPackageName());
+        intent.setClass(context, SignInHubActivity.class);
+        Bundle bundle = new Bundle();
+        bundle.putParcelable("config", signInConfiguration);
+        intent.putExtra("config", bundle);
+        return intent;
     }
 
-    public abstract boolean a();
-
-    public abstract void b(su2 su2Var);
-
-    public final void c() {
-        d();
-        gh0 gh0Var = this.c;
-        synchronized (gh0Var.q) {
-            gh0Var.q.remove(this);
+    public static void b(Context context) {
+        mhd.M(context).N();
+        Set set = l45.a;
+        synchronized (set) {
         }
-    }
-
-    public final void d() {
-        synchronized (this) {
-            this.a = null;
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            ((l45) it.next()).b();
         }
+        m45.a();
     }
 }

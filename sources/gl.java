@@ -1,43 +1,21 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
 import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class gl extends ClickableSpan {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ hvb c;
-    public final /* synthetic */ Runnable d;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class gl implements View.OnLayoutChangeListener {
+    public final /* synthetic */ ce9 a;
+    public final /* synthetic */ Runnable b;
 
-    public gl(int i, int i2, hvb hvbVar, Runnable runnable) {
-        this.a = i;
-        this.b = i2;
-        this.c = hvbVar;
-        this.d = runnable;
+    public gl(ce9 ce9Var, Runnable runnable) {
+        this.a = ce9Var;
+        this.b = runnable;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        Runnable runnable = this.d;
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.a;
-        textPaint.setUnderlineText(i == 4);
-        int i2 = this.b;
-        if (i2 >= 0) {
-            textPaint.setColor(lvb.v0(i2, this.c));
-        }
-        if (i == 2) {
-            textPaint.setTypeface(pl.o());
-        }
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        this.a.removeOnLayoutChangeListener(this);
+        this.b.run();
     }
 }

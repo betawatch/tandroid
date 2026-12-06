@@ -1,20 +1,30 @@
 // default package
 
-import org.telegram.tgnet.RequestTimeDelegate;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class q6d implements RequestTimeDelegate {
-    public final /* synthetic */ s6d a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class q6d extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
     public final /* synthetic */ r6d b;
 
-    public /* synthetic */ q6d(s6d s6dVar, r6d r6dVar) {
-        this.a = s6dVar;
+    public /* synthetic */ q6d(r6d r6dVar, byte b) {
+        this.a = b;
         this.b = r6dVar;
     }
 
-    @Override // org.telegram.tgnet.RequestTimeDelegate
-    public final void run(long j) {
-        pl.e3(new tcb((Object) this.a, (Object) this.b, j, (byte) 15));
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        r6d r6dVar = this.b;
+        switch (b) {
+            case 0:
+                r6dVar.E = null;
+                break;
+            default:
+                r6dVar.E = null;
+                break;
+        }
     }
 }

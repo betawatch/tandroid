@@ -1,39 +1,19 @@
 // default package
 
-import java.io.Serializable;
+import android.content.res.ColorStateList;
+import android.content.res.Configuration;
+import android.content.res.Resources;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class yk9 implements Serializable {
-    public final Object a;
+public final class yk9 {
+    public final ColorStateList a;
+    public final Configuration b;
+    public final int c;
 
-    public static final Throwable a(Object obj) {
-        if (obj instanceof xk9) {
-            return ((xk9) obj).a;
-        }
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof yk9) {
-            return yv5.a(this.a, ((yk9) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        if (obj == null) {
-            return 0;
-        }
-        return obj.hashCode();
-    }
-
-    public final String toString() {
-        Object obj = this.a;
-        if (obj instanceof xk9) {
-            return ((xk9) obj).toString();
-        }
-        return "Success(" + obj + ')';
+    public yk9(ColorStateList colorStateList, Configuration configuration, Resources.Theme theme) {
+        this.a = colorStateList;
+        this.b = configuration;
+        this.c = theme == null ? 0 : theme.hashCode();
     }
 }

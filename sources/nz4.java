@@ -1,31 +1,30 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nz4 implements View.OnClickListener {
+public final /* synthetic */ class nz4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rz4 b;
-    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ pz4 b;
 
-    public /* synthetic */ nz4(rz4 rz4Var, Runnable runnable, byte b) {
+    public /* synthetic */ nz4(pz4 pz4Var, byte b) {
         this.a = b;
-        this.b = rz4Var;
-        this.c = runnable;
+        this.b = pz4Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.c;
-        rz4 rz4Var = this.b;
+        pz4 pz4Var = this.b;
         switch (b) {
             case 0:
-                rz4Var.c(runnable);
+                pz4Var.E();
                 break;
             default:
-                rz4Var.c(runnable);
+                String str = "https://t.me/giftcode/" + pz4Var.h;
+                xl3 xl3Var = new xl3(xg4.j(3, "onlySelect", "dialogsType", true));
+                xl3Var.E2 = new c64(pz4Var, str, (byte) 4);
+                pz4Var.e.presentFragment(xl3Var);
+                ((qz4) pz4Var).r.dismiss();
                 break;
         }
     }

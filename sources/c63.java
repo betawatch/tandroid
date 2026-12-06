@@ -1,75 +1,80 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import android.graphics.Matrix;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class c63 implements Drawable.Callback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d63 b;
+public final class c63 {
+    public float a;
+    public float b;
+    public float f;
+    public float h;
+    public boolean j;
+    public final /* synthetic */ e63 l;
+    public float c = 0.0f;
+    public float d = 0.0f;
+    public float e = 1.0f;
+    public final float g = 0.0f;
+    public float i = 0.0f;
+    public final Matrix k = new Matrix();
 
-    public /* synthetic */ c63(d63 d63Var, byte b) {
-        this.a = b;
-        this.b = d63Var;
+    public c63(e63 e63Var, int i, int i2) {
+        this.l = e63Var;
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        byte b = this.a;
-        d63 d63Var = this.b;
-        switch (b) {
-            case 0:
-                if (d63Var.c < 1.0f) {
-                    d63Var.invalidateSelf();
-                    break;
-                }
-                break;
-            default:
-                if (d63Var.c > 0.0f) {
-                    d63Var.invalidateSelf();
-                    break;
-                }
-                break;
-        }
+    public final float a() {
+        return (this.h + this.g) % 180.0f != 0.0f ? this.a : this.b;
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        byte b = this.a;
-        d63 d63Var = this.b;
-        switch (b) {
-            case 0:
-                if (d63Var.c < 1.0f) {
-                    d63Var.scheduleSelf(runnable, j);
-                    break;
-                }
-                break;
-            default:
-                if (d63Var.c > 0.0f) {
-                    d63Var.scheduleSelf(runnable, j);
-                    break;
-                }
-                break;
-        }
+    public final float b() {
+        return (this.h + this.g) % 180.0f != 0.0f ? this.b : this.a;
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        byte b = this.a;
-        d63 d63Var = this.b;
-        switch (b) {
-            case 0:
-                if (d63Var.c < 1.0f) {
-                    d63Var.unscheduleSelf(runnable);
-                    break;
-                }
-                break;
-            default:
-                if (d63Var.c > 0.0f) {
-                    d63Var.unscheduleSelf(runnable);
-                    break;
-                }
-                break;
+    public final boolean c() {
+        return Math.abs(this.c) > 1.0E-5f || Math.abs(this.d) > 1.0E-5f || Math.abs(this.e - this.f) > 1.0E-5f || Math.abs(this.i) > 1.0E-5f || Math.abs(this.h) > 1.0E-5f;
+    }
+
+    public final void d(float f) {
+        Matrix matrix = this.k;
+        matrix.reset();
+        this.c = 0.0f;
+        this.d = 0.0f;
+        this.i = 0.0f;
+        this.h = f;
+        h();
+        float f2 = this.f;
+        this.e = f2;
+        matrix.postScale(f2, f2);
+    }
+
+    public final void e(float f) {
+        this.i += f;
+        this.k.postRotate(f, 0.0f, 0.0f);
+    }
+
+    public final void f(float f, float f2, float f3) {
+        this.e *= f;
+        this.k.postScale(f, f, f2, f3);
+    }
+
+    public final void g(float f, float f2) {
+        this.c += f;
+        this.d += f2;
+        this.k.postTranslate(f, f2);
+    }
+
+    public final void h() {
+        float f = this.h;
+        float f2 = this.g;
+        float f3 = (f + f2) % 180.0f != 0.0f ? this.b : this.a;
+        float f4 = (f + f2) % 180.0f != 0.0f ? this.a : this.b;
+        e63 e63Var = this.l;
+        if (e63Var.y) {
+            this.f = e63Var.a.getCropWidth() / f3;
+        } else {
+            this.f = Math.max(e63Var.a.getCropWidth() / f3, e63Var.a.getCropHeight() / f4);
         }
     }
 }

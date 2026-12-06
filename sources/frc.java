@@ -1,142 +1,95 @@
 // default package
 
-import android.opengl.EGL14;
-import android.opengl.EGLSurface;
-import android.opengl.GLES20;
-import org.telegram.tgnet.TLObject;
-import org.webrtc.GlUtil;
-import org.webrtc.Logging;
-import org.webrtc.VideoFrame;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class frc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ irc b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public class frc {
+    public static long g;
+    public final vdb a;
+    public final int b;
+    public final long c;
+    public int d;
+    public boolean e;
+    public final unc f = new unc(this, (byte) 2);
 
-    public /* synthetic */ frc(irc ircVar, byte b) {
-        this.a = b;
-        this.b = ircVar;
+    public frc(int i, long j, vdb vdbVar) {
+        this.b = i;
+        this.a = vdbVar;
+        this.c = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean z;
-        float f;
-        float f2;
-        float f3;
-        EGLSurface eGLSurface;
-        byte b = this.a;
-        irc ircVar = this.b;
-        switch (b) {
-            case 0:
-                synchronized (ircVar.y) {
-                    VideoFrame videoFrame = ircVar.E;
-                    if (videoFrame == null) {
-                        return;
-                    }
-                    ircVar.E = null;
-                    erc ercVar = ircVar.r;
-                    if (ercVar == null || !ercVar.hasSurface()) {
-                        ircVar.c("Dropping frame - No surface");
-                        return;
-                    }
-                    synchronized (ircVar.f) {
-                        long j = ircVar.n;
-                        if (j != Long.MAX_VALUE) {
-                            if (j > 0) {
-                                long nanoTime = System.nanoTime();
-                                long j2 = ircVar.h;
-                                if (nanoTime >= j2) {
-                                    long j3 = j2 + ircVar.n;
-                                    ircVar.h = j3;
-                                    ircVar.h = Math.max(j3, nanoTime);
-                                }
-                            }
-                            z = true;
-                        }
-                        z = false;
-                    }
-                    System.nanoTime();
-                    boolean z2 = Math.abs(ircVar.I) == 90 || Math.abs(ircVar.I) == 270;
-                    float rotatedHeight = (z2 ? videoFrame.getRotatedHeight() : videoFrame.getRotatedWidth()) / (z2 ? videoFrame.getRotatedWidth() : videoFrame.getRotatedHeight());
-                    synchronized (ircVar.F) {
-                        f = ircVar.G;
-                        if (f == 0.0f) {
-                            f = rotatedHeight;
-                        }
-                    }
-                    if (rotatedHeight > f) {
-                        f3 = f / rotatedHeight;
-                        f2 = 1.0f;
-                    } else {
-                        f2 = rotatedHeight / f;
-                        f3 = 1.0f;
-                    }
-                    ircVar.x.reset();
-                    ircVar.x.preTranslate(0.5f, 0.5f);
-                    ircVar.x.preRotate(ircVar.I);
-                    ircVar.x.preScale(ircVar.H ? -1.0f : 1.0f, 1.0f);
-                    ircVar.x.preScale(f3, f2);
-                    ircVar.x.preTranslate(-0.5f, -0.5f);
-                    if (z) {
-                        try {
-                            try {
-                                ircVar.s.a(videoFrame, ircVar.w, ircVar.x, ircVar.r.surfaceWidth(), ircVar.r.surfaceHeight(), z2, false);
-                                erc ercVar2 = ircVar.r;
-                                EGLSurface eGLSurface2 = ercVar2.e;
-                                if (eGLSurface2 != EGL14.EGL_NO_SURFACE) {
-                                    ercVar2.c(eGLSurface2);
-                                    ircVar.s.a(videoFrame, ircVar.w, ircVar.x, ircVar.r.surfaceWidth(), ircVar.r.surfaceHeight(), z2, true);
-                                    ircVar.r.e(true);
-                                    ircVar.r.makeCurrent();
-                                }
-                                System.nanoTime();
-                                ircVar.r.e(false);
-                                if (!ircVar.a) {
-                                    ircVar.a = true;
-                                    pl.e3(new icb((lub) ircVar, (byte) 29));
-                                }
-                            } catch (GlUtil.GlOutOfMemoryException e) {
-                                Logging.e("VoIPEglRenderer", ircVar.b + "Error while drawing frame", e);
-                                ircVar.w.d();
-                                fuc fucVar = ircVar.s;
-                                euc eucVar = fucVar.d;
-                                eucVar.a = null;
-                                int[] iArr = eucVar.b;
-                                if (iArr != null) {
-                                    GLES20.glDeleteTextures(3, iArr, 0);
-                                    eucVar.b = null;
-                                }
-                                fucVar.e = null;
-                                ircVar.J.release();
-                            }
-                        } finally {
-                            videoFrame.release();
-                        }
-                    }
-                    ircVar.d(z);
-                    return;
-                }
-            default:
-                erc ercVar3 = ircVar.r;
-                if (ercVar3 != null && ercVar3.hasSurface()) {
-                    ircVar.c("clearSurface");
-                    GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-                    GLES20.glClear(TLObject.FLAG_14);
-                    ircVar.r.e(false);
-                }
-                erc ercVar4 = ircVar.r;
-                if (ercVar4 == null || (eGLSurface = ercVar4.e) == EGL14.EGL_NO_SURFACE) {
-                    return;
-                }
-                ercVar4.c(eGLSurface);
-                ircVar.c("clearSurface in background");
-                GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-                GLES20.glClear(TLObject.FLAG_14);
-                ircVar.r.e(true);
-                ircVar.r.makeCurrent();
-                return;
+    public void a(ArrayList arrayList) {
+        TL_stories.PeerStories x = this.a.x(this.c);
+        if (x == null || x.stories == null) {
+            return;
         }
+        int i = 0;
+        while (i < x.stories.size()) {
+            i = xg4.g(x.stories.get(i).id, i, 1, arrayList);
+        }
+    }
+
+    public final void b(boolean z) {
+        if (this.e == z) {
+            return;
+        }
+        if (z) {
+            this.e = true;
+            c();
+        } else {
+            this.e = false;
+            ul.r(this.f);
+            ConnectionsManager.getInstance(this.b).cancelRequest(this.d, false);
+            this.d = 0;
+        }
+    }
+
+    public final void c() {
+        if (this.e) {
+            long currentTimeMillis = 10000 - (System.currentTimeMillis() - g);
+            if (currentTimeMillis > 0) {
+                unc uncVar = this.f;
+                ul.r(uncVar);
+                ul.f3(uncVar, currentTimeMillis);
+                return;
+            }
+            if (this.d == 0) {
+                TL_stories.TL_stories_getStoriesViews tL_stories_getStoriesViews = new TL_stories.TL_stories_getStoriesViews();
+                a(tL_stories_getStoriesViews.id);
+                if (!tL_stories_getStoriesViews.id.isEmpty()) {
+                    int i = this.b;
+                    tL_stories_getStoriesViews.peer = qh7.s1(i).j1(this.c);
+                    this.d = ConnectionsManager.getInstance(i).sendRequest(tL_stories_getStoriesViews, new xza(this, tL_stories_getStoriesViews, (byte) 22));
+                    return;
+                }
+            }
+            this.d = 0;
+            this.e = false;
+        }
+    }
+
+    public boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
+        byte b = 0;
+        if (tL_stories_storyViews != null && tL_stories_storyViews.views != null) {
+            long j = this.c;
+            vdb vdbVar = this.a;
+            TL_stories.PeerStories x = vdbVar.x(j);
+            if (x != null && !x.stories.isEmpty()) {
+                for (int i = 0; i < tL_stories_storyViews.views.size(); i++) {
+                    for (int i2 = 0; i2 < x.stories.size(); i2++) {
+                        if (x.stories.get(i2).id == ((Integer) arrayList.get(i)).intValue()) {
+                            x.stories.get(i2).views = tL_stories_storyViews.views.get(i);
+                        }
+                    }
+                }
+                heb hebVar = vdbVar.k;
+                hebVar.b.a.b(new feb(hebVar, x, b));
+                return true;
+            }
+        }
+        return false;
     }
 }

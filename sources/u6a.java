@@ -1,42 +1,37 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class u6a extends v95 {
-    public final /* synthetic */ byte Q;
-    public final /* synthetic */ g8a R;
+public final /* synthetic */ class u6a implements td, fd9 {
+    public final /* synthetic */ r8a a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ u6a(g8a g8aVar, byte b) {
-        super(40);
-        this.Q = b;
-        this.R = g8aVar;
+    public /* synthetic */ u6a(r8a r8aVar) {
+        this.a = r8aVar;
     }
 
-    @Override // fe9
-    public final void u0(RecyclerView recyclerView, re9 re9Var, int i) {
-        switch (this.Q) {
-            case 0:
-                try {
-                    gy3 gy3Var = new gy3((byte) 3, recyclerView.getContext(), this);
-                    gy3Var.a = i;
-                    v0(gy3Var);
-                    break;
-                } catch (Exception e) {
-                    ef4.g(e, true);
-                }
-            default:
-                try {
-                    gy3 gy3Var2 = new gy3((byte) 5, recyclerView.getContext(), this);
-                    gy3Var2.a = i;
-                    v0(gy3Var2);
-                    break;
-                } catch (Exception e2) {
-                    ef4.g(e2, true);
-                    return;
-                }
+    @Override // fd9
+    public final void e() {
+        this.a.l();
+    }
+
+    @Override // td
+    public final void r(wd wdVar, int i) {
+        r8a r8aVar = this.a;
+        int i2 = r8aVar.W;
+        ConnectionsManager.getInstance(i2).sendRequest(new TL_account.clearRecentEmojiStatuses(), null);
+        yw6 d0 = yw6.d0(i2);
+        ArrayList[] arrayListArr = d0.F0;
+        ArrayList arrayList = arrayListArr[0];
+        if (arrayList != null) {
+            arrayList.clear();
         }
+        d0.E0[0] = 0;
+        d0.getMessagesStorage().a.b(new xt6(d0, (byte) 9));
+        ArrayList arrayList2 = arrayListArr[0];
+        r8aVar.B(false, true, true);
     }
 }

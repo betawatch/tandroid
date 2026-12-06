@@ -1,39 +1,21 @@
 // default package
 
-import java.util.Set;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class gs5 extends xp {
-    public final xf9 D() {
-        if (this.b == 0) {
-            return xf9.r;
-        }
-        return new xf9(this.b, (Object[]) this.c);
-    }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class gs5 {
+    public final TLObject a;
+    public TLRPC.User b;
+    public final byte c;
+    public final boolean d;
+    public boolean e;
 
-    public final void F(f9c f9cVar, String str) {
-        super.x(f9cVar, str);
-    }
-
-    public final void G(Set set) {
-        super.y(set);
-    }
-
-    @Override // xp
-    public final vs5 f() {
-        throw new UnsupportedOperationException("Not supported for bimaps");
-    }
-
-    @Override // xp
-    public final xp x(Object obj, Object obj2) {
-        super.x(obj, obj2);
-        return this;
-    }
-
-    @Override // xp
-    public final xp y(Set set) {
-        super.y(set);
-        return this;
+    /* JADX WARN: Multi-variable type inference failed */
+    public gs5(int i, TLObject tLObject) {
+        this.a = tLObject;
+        this.c = i;
+        this.d = (tLObject instanceof TLRPC.User) && ((TLRPC.User) tLObject).self;
     }
 }

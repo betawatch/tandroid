@@ -1,264 +1,187 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.os.Build;
 import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ak3 implements zz1, sib {
-    public final /* synthetic */ rl3 a;
+public final class ak3 extends ue9 {
+    public boolean a;
+    public final /* synthetic */ wl3 b;
+    public final /* synthetic */ xl3 c;
 
-    public /* synthetic */ ak3(rl3 rl3Var) {
-        this.a = rl3Var;
+    public ak3(xl3 xl3Var, wl3 wl3Var) {
+        this.c = xl3Var;
+        this.b = wl3Var;
     }
 
-    @Override // zz1
-    public final int A0() {
-        return 0;
-    }
-
-    @Override // zz1
-    public final TL_stories.StoryItem E0() {
-        return null;
-    }
-
-    @Override // zz1
-    public final boolean F0(long j) {
-        return false;
-    }
-
-    @Override // zz1
-    public final boolean G0() {
-        return false;
-    }
-
-    @Override // zz1
-    public final void I0(CharSequence charSequence, boolean z, boolean z2) {
-        rl3 rl3Var = this.a;
-        pl.f3(new aj3(rl3Var, (byte) 18), 100L);
-        nla nlaVar = rl3Var.I2;
-        if (nlaVar != null) {
-            if (z) {
-                if (nlaVar.h) {
-                    nlaVar.e(charSequence, true);
+    @Override // ue9
+    public final void a(RecyclerView recyclerView, int i) {
+        boolean z;
+        xl3 xl3Var = this.c;
+        if (i == 1) {
+            this.a = true;
+            xl3Var.g3 = true;
+            cq cqVar = xl3Var.f0[0].b;
+            ValueAnimator valueAnimator = (ValueAnimator) cqVar.c;
+            if (valueAnimator != null) {
+                valueAnimator.removeAllListeners();
+                ((ValueAnimator) cqVar.c).cancel();
+                cqVar.c = null;
+            }
+            if (xl3Var.Y.r.getText().length() == 0 && xl3Var.Y.r.hasFocus()) {
+                ul.v1(xl3Var.Y.r);
+                xl3Var.Y.r.clearFocus();
+            }
+        } else {
+            xl3Var.g3 = false;
+        }
+        if (i == 0) {
+            this.a = false;
+            xl3Var.g2 = false;
+            boolean z2 = xl3Var.d1;
+            wl3 wl3Var = this.b;
+            if (z2) {
+                xl3Var.d1 = false;
+                if (xl3Var.f1) {
+                    tl3 tl3Var = wl3Var.a;
+                    int i2 = tl3.D3;
+                    tl3Var.K1();
+                    xl3Var.f1 = false;
                 }
-            } else {
-                ui3 ui3Var = rl3Var.J2;
-                if (ui3Var != null) {
-                    pl.r(ui3Var);
-                }
-                ui3 ui3Var2 = new ui3(this, charSequence, (byte) 3);
-                rl3Var.J2 = ui3Var2;
-                pl.f3(ui3Var2, 1000L);
+                wl3Var.d.f();
+            }
+            xl3Var.I2(wl3Var);
+        }
+        z = ((e) xl3Var).isPaused;
+        if (z) {
+            return;
+        }
+        xl3Var.w4();
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r10v4, types: [boolean] */
+    @Override // ue9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        at3 at3Var;
+        tl3 tl3Var;
+        a aVar;
+        a aVar2;
+        View childAt;
+        boolean z;
+        Object[] objArr;
+        wl3 wl3Var = this.b;
+        wj3 wj3Var = wl3Var.y;
+        int i3 = -i2;
+        ArrayList arrayList = wj3Var.x;
+        ArrayList arrayList2 = wj3Var.o;
+        if (!arrayList2.isEmpty()) {
+            int size = arrayList2.size();
+            for (int i4 = 0; i4 < size; i4++) {
+                View view = ((ef9) arrayList2.get(i4)).a;
+                view.setTranslationY(view.getTranslationY() + i3);
             }
         }
-    }
-
-    @Override // zz1
-    public final qv1 J() {
-        return null;
-    }
-
-    @Override // zz1
-    public final boolean S0() {
-        return false;
-    }
-
-    @Override // sib
-    public final wib a(long j) {
-        gk3 gk3Var = this.a.F0;
-        return wib.c(gk3Var != null ? gk3Var.e(j) : null);
-    }
-
-    @Override // sib
-    public final void b(long j, uxa uxaVar) {
-        rl3 rl3Var = this.a;
-        if (rl3Var.F0 == null) {
-            uxaVar.run();
+        if (!arrayList.isEmpty()) {
+            int size2 = arrayList.size();
+            for (int i5 = 0; i5 < size2; i5++) {
+                View view2 = ((ef9) arrayList.get(i5)).a;
+                view2.setTranslationY(view2.getTranslationY() + i3);
+            }
+        }
+        int i6 = -1;
+        int i7 = -1;
+        for (int i8 = 0; i8 < recyclerView.getChildCount(); i8++) {
+            int S = RecyclerView.S(recyclerView.getChildAt(i8));
+            if (S >= 0) {
+                if (i6 == -1 || S > i6) {
+                    i6 = S;
+                }
+                if (i7 == -1 || S < i7) {
+                    i7 = S;
+                }
+            }
+        }
+        xl3 xl3Var = this.c;
+        xl3Var.L2(wl3Var);
+        xl3Var.R = true;
+        View view3 = xl3Var.fragmentView;
+        if (view3 != null) {
+            view3.invalidate();
+        }
+        if (xl3Var.T0 != 10 && this.a && recyclerView.getChildCount() > 0 && i7 != -1) {
+            ef9 L = recyclerView.L(i7);
+            if (!xl3Var.x3() || (L != null && L.b() >= 0)) {
+                int top = L != null ? L.a.getTop() : 0;
+                int i9 = xl3Var.a2;
+                if (i9 == i7) {
+                    int i10 = xl3Var.b2;
+                    int i11 = i10 - top;
+                    z = top < i10;
+                    if (Math.abs(i11) <= 1) {
+                        objArr = false;
+                        if (objArr != false && xl3Var.c2 && (z || xl3Var.g3)) {
+                            xl3Var.A3(z);
+                        }
+                        xl3Var.a2 = i7;
+                        xl3Var.b2 = top;
+                        xl3Var.c2 = true;
+                    }
+                } else {
+                    z = i7 > i9;
+                }
+                objArr = true;
+                if (objArr != false) {
+                    xl3Var.A3(z);
+                }
+                xl3Var.a2 = i7;
+                xl3Var.b2 = top;
+                xl3Var.c2 = true;
+            }
+        }
+        if (!xl3Var.L && recyclerView == xl3Var.f0[0].a && !xl3Var.l2) {
+            aVar = ((e) xl3Var).actionBar;
+            if (aVar != null) {
+                aVar2 = ((e) xl3Var).actionBar;
+                if (!aVar2.C() && !xl3Var.g2 && !xl3Var.H3.c()) {
+                    if (i2 > 0 && xl3Var.x3() && xl3Var.f0[0].s == 0 && (childAt = recyclerView.getChildAt(0)) != null && recyclerView.U(childAt).b() == 0) {
+                        int top2 = (childAt.getTop() - recyclerView.getPaddingTop()) + childAt.getMeasuredHeight();
+                        if (top2 + i2 > 0) {
+                            if (top2 >= 0) {
+                                return;
+                            } else {
+                                i2 = -top2;
+                            }
+                        }
+                    }
+                    xl3Var.R = true;
+                    View view4 = xl3Var.fragmentView;
+                    if (view4 != null) {
+                        view4.invalidate();
+                    }
+                }
+            }
+        }
+        pk3 pk3Var = xl3Var.H3;
+        if (pk3Var != null && pk3Var.c() && (tl3Var = wl3Var.a) != null) {
+            tl3Var.invalidate();
+        }
+        mk3 mk3Var = xl3Var.F0;
+        if (mk3Var != null && mk3Var.getPremiumHint() != null && xl3Var.F0.getPremiumHint().W) {
+            xl3Var.F0.getPremiumHint().f(true);
+        }
+        ?? x3 = xl3Var.x3();
+        View childAt2 = wl3Var.a.getChildAt(x3 == true ? 1 : 0);
+        xl3Var.e.a(i7 > x3 || (((float) (childAt2 != null ? childAt2.getTop() : 0)) - xl3Var.O) + ((float) ul.M(5.0f)) < ((float) wl3Var.a.getPaddingTop()), true);
+        if (i2 == 0 || (at3Var = xl3Var.r4) == null || Build.VERSION.SDK_INT < 31) {
             return;
         }
-        rl3Var.R4(false, true);
-        rl3Var.R = true;
-        rl3Var.fragmentView.invalidate();
-        if (j == 0 || j == rl3Var.getUserConfig().e()) {
-            rl3Var.F0.T.g1(0, 0);
-        } else {
-            rl3Var.F0.k(j);
-        }
-        rl3Var.f0[0].a.getViewTreeObserver().addOnPreDrawListener(new z(this, uxaVar, (byte) 2));
-    }
-
-    @Override // zz1
-    public final boolean b0() {
-        return true;
-    }
-
-    @Override // zz1
-    public final boolean d1() {
-        return false;
-    }
-
-    @Override // zz1
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // zz1
-    public final int j() {
-        return 0;
-    }
-
-    @Override // zz1
-    public final TLRPC.Peer k() {
-        return null;
-    }
-
-    @Override // zz1
-    public final void w(CharSequence charSequence, boolean z, int i, int i2, long j) {
-        rl3 rl3Var = this.a;
-        ArrayList arrayList = rl3Var.K2;
-        if (rl3Var.E2 == null || arrayList.isEmpty()) {
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            arrayList2.add(zj7.a(((Long) rl3Var.K2.get(i3)).longValue(), 0L));
-        }
-        rl3Var.E2.r(rl3Var, arrayList2, charSequence, false, z, i, i2, null);
-    }
-
-    @Override // zz1
-    public final TLRPC.TL_channels_sendAsPeers x() {
-        return null;
-    }
-
-    @Override // zz1
-    public final void B() {
-    }
-
-    @Override // zz1
-    public final void C(boolean z) {
-    }
-
-    @Override // zz1
-    public final void C1(int i) {
-    }
-
-    @Override // zz1
-    public final void D1() {
-    }
-
-    @Override // zz1
-    public final void E1(boolean z) {
-    }
-
-    @Override // zz1
-    public final void I() {
-    }
-
-    @Override // zz1
-    public final void I1() {
-    }
-
-    @Override // zz1
-    public final void L() {
-    }
-
-    @Override // zz1
-    public final void M0() {
-    }
-
-    @Override // zz1
-    public final void P1() {
-    }
-
-    @Override // zz1
-    public final void R1() {
-    }
-
-    @Override // zz1
-    public final void V0() {
-    }
-
-    @Override // zz1
-    public final void W0() {
-    }
-
-    @Override // zz1
-    public final void Y0() {
-    }
-
-    @Override // zz1
-    public final void c() {
-    }
-
-    @Override // zz1
-    public final void c1(CharSequence charSequence) {
-    }
-
-    @Override // zz1
-    public final void e() {
-    }
-
-    @Override // zz1
-    public final void e0() {
-    }
-
-    @Override // zz1
-    public final void e1() {
-    }
-
-    @Override // zz1
-    public final void f0() {
-    }
-
-    @Override // zz1
-    public final void h1() {
-    }
-
-    @Override // zz1
-    public final void m() {
-    }
-
-    @Override // zz1
-    public final void n(float f) {
-    }
-
-    @Override // zz1
-    public final void o(boolean z) {
-    }
-
-    @Override // zz1
-    public final void p0() {
-    }
-
-    @Override // zz1
-    public final void q() {
-    }
-
-    @Override // zz1
-    public final void v() {
-    }
-
-    @Override // zz1
-    public final void y1() {
-    }
-
-    @Override // zz1
-    public final void z0(int i) {
-    }
-
-    @Override // zz1
-    public final void y(float f, int i) {
-    }
-
-    @Override // zz1
-    public final void a1(View view, CharSequence charSequence, boolean z) {
-    }
-
-    @Override // zz1
-    public final void F1(int i, int i2, int i3, long j, long j2, boolean z) {
+        at3Var.f(i, i2);
     }
 }

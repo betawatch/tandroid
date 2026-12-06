@@ -1,20 +1,32 @@
 // default package
 
-import android.content.Context;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class edd implements cm4 {
-    public static final ki0 b = new ki0("fpnvsdk", "FirebasePhoneNumberVerificationImpl");
-    public final zbd a;
+public final class edd extends c4 {
+    public static final Parcelable.Creator<edd> CREATOR = new a27((byte) 22);
+    public final int a;
+    public final String b;
+    public final int c;
 
-    public edd(Context context, zbd zbdVar, g43 g43Var, xcd xcdVar, String str, String str2) {
-        context.getClass();
+    public edd(int i, int i2, String str) {
         str.getClass();
-        str2.getClass();
-        this.a = zbdVar;
-        umb umbVar = new umb();
-        pe3 pe3Var = dr3.a;
-        yle.c(umbVar, kn6.a);
+        this.a = i;
+        this.b = str;
+        this.c = i2;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        u6f.l(parcel, 2, this.b);
+        u6f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        u6f.s(parcel, r);
     }
 }

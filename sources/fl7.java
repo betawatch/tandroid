@@ -1,47 +1,32 @@
 // default package
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.io.Closeable;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class fl7 implements Closeable, o76 {
-    public static final w23 e = new w23("MobileVisionBase", "", (byte) 1);
-    public final AtomicBoolean a = new AtomicBoolean(false);
-    public final cn6 b;
-    public final CancellationTokenSource c;
-    public final Executor d;
+public final class fl7 extends wfa {
+    public final ArrayList a;
 
-    public fl7(cn6 cn6Var, Executor executor) {
-        this.b = cn6Var;
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        this.c = cancellationTokenSource;
-        this.d = executor;
-        ((AtomicInteger) cn6Var.b).incrementAndGet();
-        cn6Var.a(executor, nod.a, cancellationTokenSource.getToken()).addOnFailureListener(fff.f);
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public fl7(String str, ArrayList arrayList) {
+        super(r3, null);
+        String str2;
+        str.getClass();
+        if (arrayList.size() == 1) {
+            str2 = "Field '" + ((String) arrayList.get(0)) + "' is required for type with serial name '" + str + "', but it was missing";
+        } else {
+            str2 = "Fields " + arrayList + " are required for type with serial name '" + str + "', but they were missing";
+        }
+        this.a = arrayList;
     }
 
-    public final synchronized Task c(lu5 lu5Var) {
-        if (this.a.get()) {
-            return Tasks.forException(new bl7("This detector is already closed!", 14));
-        }
-        if (lu5Var.b < 32 || lu5Var.c < 32) {
-            return Tasks.forException(new bl7("InputImage width and height should be at least 32!", 3));
-        }
-        return this.b.a(this.d, new ira(this, lu5Var), this.c.getToken());
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    @ly7(f76.ON_DESTROY)
-    public synchronized void close() {
-        if (!this.a.getAndSet(true)) {
-            this.c.cancel();
-            this.b.g(this.d);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fl7(ArrayList arrayList, String str, fl7 fl7Var) {
+        super(str, fl7Var);
+        arrayList.getClass();
+        this.a = arrayList;
     }
 }

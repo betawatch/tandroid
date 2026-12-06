@@ -1,69 +1,24 @@
 // default package
 
-import android.os.Bundle;
-import java.io.Serializable;
+import android.content.Context;
+import android.view.View;
+import android.widget.ScrollView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class r95 implements nd, dkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s95 b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class r95 extends ScrollView {
+    public final /* synthetic */ short a;
 
-    public /* synthetic */ r95(s95 s95Var, byte b) {
-        this.a = b;
-        this.b = s95Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public r95(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 
-    @Override // dkc
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        rfc rfcVar = (rfc) obj;
-        s95 s95Var = this.b;
-        if (s95Var.c.h(rfcVar)) {
-            return;
-        }
-        int i = rfcVar.d;
-        if (i == 2 || rfcVar.a == 17) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("user_id", s95Var.getUserConfig().e());
-            bundle.putInt("chatMode", 5);
-            bundle.putString("quick_reply", "hello");
-            s95Var.presentFragment(new bw1(bundle));
-            return;
-        }
-        if (i == 1) {
-            s95Var.r = !s95Var.r;
-            s95Var.b.g3.O(true);
-            s95Var.Z(true);
-        } else {
-            if (i == 3) {
-                t51 t51Var = s95Var.c;
-                s95Var.s = true;
-                t51Var.h = true;
-                s95Var.b.g3.O(true);
-                s95Var.Z(true);
-                return;
-            }
-            if (i == 4) {
-                t51 t51Var2 = s95Var.c;
-                s95Var.s = false;
-                t51Var2.h = false;
-                s95Var.b.g3.O(true);
-                s95Var.Z(true);
-            }
-        }
-    }
-
-    @Override // nd
-    public final void n(qd qdVar, int i) {
-        byte b = this.a;
-        s95 s95Var = this.b;
-        switch (b) {
-            case 0:
-                s95Var.c0();
-                break;
-            default:
-                s95Var.finishFragment();
-                break;
-        }
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), ul.M(this.a)), TLObject.FLAG_31));
     }
 }

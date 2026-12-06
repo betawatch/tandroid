@@ -1,46 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class zc4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ jd4 c;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-    public /* synthetic */ zc4(String str, jd4 jd4Var, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = jd4Var;
-    }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class zc4 {
+    public final String a;
+    public final String b;
+    public String c;
+    public boolean d;
+    public cr7 e;
+    public Boolean f;
+    public String g;
+    public rq7 h;
+    public mkc k;
+    public Runnable m;
+    public final ArrayList i = new ArrayList();
+    public final HashSet j = new HashSet();
+    public final ArrayList l = new ArrayList();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jd4 jd4Var = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                ld4 h = gd4.h(str);
-                h.b();
-                jd4 jd4Var2 = h.l;
-                if (jd4Var2 != null && jd4Var2.c == jd4Var.c) {
-                    h.l = null;
-                }
-                h.b.add(jd4Var);
-                h.c();
-                if (h.h) {
-                    gd4.e.cancelRunnable(h.d);
-                    h.g = false;
-                    h.h = false;
-                }
-                h.d(1000L);
-                break;
-            default:
-                ld4 h2 = gd4.h(str);
-                h2.b();
-                h2.l = jd4Var;
-                h2.c();
-                break;
-        }
+    public zc4(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 }

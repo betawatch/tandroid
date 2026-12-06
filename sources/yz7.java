@@ -1,6 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public abstract class yz7 {
+import android.view.View;
+import android.widget.TextView;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yz7 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b08 b;
+
+    public /* synthetic */ yz7(b08 b08Var, byte b) {
+        this.a = b;
+        this.b = b08Var;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        b08 b08Var = this.b;
+        switch (b) {
+            case 0:
+                TextView textView = b08Var.q1;
+                sy5 I = sy5.I(b08Var.c, b08Var.H0, textView);
+                int[] iArr = b08.v1;
+                for (int i = 0; i < 6; i++) {
+                    int i2 = iArr[i];
+                    I.h(new ej7((Object) b08Var, i2, (byte) 7), fg6.G(i2 / 3600, "GiftOfferHours", new Object[0]), i2 == b08Var.t1);
+                }
+                I.Y(5);
+                b08Var.w0(textView, I, true);
+                break;
+            case 1:
+                b08 b08Var2 = this.b;
+                g61 g61Var = b08Var2.r1;
+                if (g61Var.e0 && !g61Var.R) {
+                    if (qh7.s1(b08Var2.a).x2()) {
+                        i5.b(b08Var2.a);
+                        break;
+                    } else {
+                        ul.v1(b08Var2.n1);
+                        long j = b08Var2.s1;
+                        int i3 = b08Var2.t1;
+                        g61Var.setLoading(true);
+                        int i4 = b08Var2.a;
+                        String str = b08Var2.h1.slug;
+                        vr7 vr7Var = new vr7(b08Var2, j, i3, (byte) 1);
+                        HashMap hashMap = jz7.a;
+                        vea.B(i4);
+                        long D = vea.D();
+                        gk7 a0 = gk7.a0(i4);
+                        a0.a.b(new ce2(a0, D, str, j, i3, vr7Var));
+                        break;
+                    }
+                }
+                break;
+            default:
+                wyc.O0(b08Var.a, b08Var.H0, b08Var.getContext());
+                break;
+        }
+    }
 }

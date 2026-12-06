@@ -1,138 +1,19 @@
 // default package
 
-import android.net.Uri;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedList;
-import java.util.List;
+import java.io.Closeable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class y73 implements lj4 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public final boolean d;
-    public final long e;
-    public final long f;
-    public final long g;
-    public final long h;
-    public final w23 i;
-    public final gx6 j;
-    public final k29 k;
-    public final List l;
-    public final rs5 m;
+public final class y73 implements Closeable {
+    public u39 a;
+    public ad3 b;
+    public u39 c;
+    public sg9 d;
+    public u39 e;
+    public u39 f;
 
-    public y73(long j, long j2, long j3, boolean z, long j4, long j5, long j6, long j7, k29 k29Var, w23 w23Var, gx6 gx6Var, ArrayList arrayList, List list) {
-        rs5 q;
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = z;
-        this.e = j4;
-        this.f = j5;
-        this.g = j6;
-        this.h = j7;
-        this.k = k29Var;
-        this.i = w23Var;
-        this.j = gx6Var;
-        this.l = arrayList;
-        if (list == null) {
-            ps5 ps5Var = rs5.b;
-            q = yf9.e;
-        } else {
-            q = rs5.q(list);
-        }
-        this.m = q;
-        if (list == null || list.isEmpty()) {
-            return;
-        }
-        Uri uri = ((ig6) oye.b(list)).a;
-    }
-
-    @Override // lj4
-    public final Object a(List list) {
-        int i;
-        long j;
-        LinkedList linkedList = new LinkedList(list);
-        Collections.sort(linkedList);
-        linkedList.add(new bkb(-1, -1, -1));
-        ArrayList arrayList = new ArrayList();
-        long j2 = 0;
-        int i2 = 0;
-        while (true) {
-            if (i2 >= this.l.size()) {
-                break;
-            }
-            bkb bkbVar = (bkb) linkedList.peek();
-            bkbVar.getClass();
-            if (bkbVar.a != i2) {
-                long c = c(i2);
-                if (c != -9223372036854775807L) {
-                    j2 += c;
-                }
-            } else {
-                dd8 b = b(i2);
-                List list2 = b.c;
-                bkb bkbVar2 = (bkb) linkedList.poll();
-                bkbVar2.getClass();
-                int i3 = bkbVar2.a;
-                ArrayList arrayList2 = new ArrayList();
-                while (true) {
-                    int i4 = bkbVar2.b;
-                    fa faVar = (fa) list2.get(i4);
-                    List list3 = faVar.c;
-                    ArrayList arrayList3 = new ArrayList();
-                    while (true) {
-                        arrayList3.add((li9) list3.get(bkbVar2.c));
-                        bkbVar2 = (bkb) linkedList.poll();
-                        bkbVar2.getClass();
-                        i = bkbVar2.a;
-                        j = j2;
-                        if (i != i3 || bkbVar2.b != i4) {
-                            break;
-                        }
-                        j2 = j;
-                    }
-                    arrayList2.add(new fa(faVar.a, faVar.b, arrayList3, faVar.d, faVar.e, faVar.f));
-                    if (i != i3) {
-                        break;
-                    }
-                    j2 = j;
-                }
-                linkedList.addFirst(bkbVar2);
-                arrayList.add(new dd8(b.a, b.b - j, arrayList2, b.d));
-                j2 = j;
-            }
-            i2++;
-        }
-        long j3 = j2;
-        long j4 = this.b;
-        return new y73(this.a, j4 != -9223372036854775807L ? j4 - j3 : -9223372036854775807L, this.c, this.d, this.e, this.f, this.g, this.h, this.k, this.i, this.j, arrayList, this.m);
-    }
-
-    public final dd8 b(int i) {
-        return (dd8) this.l.get(i);
-    }
-
-    public final long c(int i) {
-        long j;
-        long j2;
-        List list = this.l;
-        if (i == list.size() - 1) {
-            j = this.b;
-            if (j == -9223372036854775807L) {
-                return -9223372036854775807L;
-            }
-            j2 = ((dd8) list.get(i)).b;
-        } else {
-            j = ((dd8) list.get(i + 1)).b;
-            j2 = ((dd8) list.get(i)).b;
-        }
-        return j - j2;
-    }
-
-    public final long d(int i) {
-        return wjc.T(c(i));
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        ((fz9) this.e.get()).close();
     }
 }

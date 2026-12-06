@@ -1,10 +1,14 @@
 // default package
 
-import android.view.animation.Animation;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.util.SparseIntArray;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ud implements Animation.AnimationListener {
+public final class ud implements nvb {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -13,58 +17,220 @@ public final class ud implements Animation.AnimationListener {
         this.b = obj;
     }
 
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationEnd(Animation animation) {
+    @Override // nvb
+    public final boolean b() {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((wd) obj).o1.setAlpha(0.0f);
-                break;
             case 1:
-                ((lp4) obj).f.post(new qk4(this, (byte) 6));
-                break;
+            case 2:
             default:
-                e07 e07Var = ((c07) obj).x;
-                e07Var.P = false;
-                e07Var.o();
-                break;
+                return svb.I.o();
+            case 3:
+                return ((wa8) obj).T;
+            case 4:
+                return ((fyb) obj).f.a.b();
         }
     }
 
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationRepeat(Animation animation) {
-        byte b = this.a;
+    @Override // nvb
+    public final void c(float f, float f2, int i, int i2) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            default:
+                svb.q(f, f2, i, i2);
+                break;
+            case 4:
+                kxb kxbVar = ((fyb) this.b).f.a;
+                if (kxbVar == null) {
+                    svb.q(f, f2, i, i2);
+                    break;
+                } else {
+                    kxbVar.c(f, f2, i, i2);
+                    break;
+                }
+        }
     }
 
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationStart(Animation animation) {
+    @Override // nvb
+    public final ColorFilter d() {
+        byte b = this.a;
+        return svb.v3;
+    }
+
+    @Override // nvb
+    public final Paint e(String str) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            default:
+                return svb.U0(str);
+            case 3:
+                return svb.U0(str);
+            case 4:
+                return ((fyb) this.b).f.a.e(str);
+        }
+    }
+
+    @Override // nvb
+    public final boolean f() {
+        byte b = this.a;
+        return fma.C0;
+    }
+
+    @Override // nvb
+    public final int g(int i) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                break;
+                return ((wd) obj).h(i);
             case 1:
-                lp4 lp4Var = (lp4) obj;
-                lp4Var.i.setEnabled(false);
-                lp4Var.g.setVisibility(0);
-                lp4Var.h.setVisibility(0);
-                break;
+                return ((e) obj).getThemedColor(i);
+            case 2:
+                return ((gw1) obj).getThemedColor(i);
+            case 3:
+                return j(i);
+            case 4:
+                return ((fyb) obj).f.a.j(i);
             default:
-                ((c07) obj).x.P = true;
-                break;
+                return ((hhc) obj).I(i);
         }
     }
 
-    private final void a(Animation animation) {
+    @Override // nvb
+    public final Drawable getDrawable(String str) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+            case 1:
+            case 2:
+                return null;
+            case 3:
+                wa8 wa8Var = (wa8) obj;
+                if (str.equals("drawableMsgIn")) {
+                    return wa8Var.x;
+                }
+                if (str.equals("drawableMsgInSelected")) {
+                    return wa8Var.y;
+                }
+                nvb nvbVar = wa8Var.s;
+                return nvbVar != null ? nvbVar.getDrawable(str) : svb.Q0(str);
+            case 4:
+                jyb jybVar = ((fyb) obj).f;
+                if (str.equals("drawableMsgOut")) {
+                    return jybVar.T;
+                }
+                if (str.equals("drawableMsgOutSelected")) {
+                    return jybVar.U;
+                }
+                if (str.equals("drawableMsgOutMedia")) {
+                    return jybVar.V;
+                }
+                if (str.equals("drawableMsgOutMediaSelected")) {
+                    return jybVar.W;
+                }
+                kxb kxbVar = jybVar.a;
+                return kxbVar != null ? kxbVar.getDrawable(str) : svb.Q0(str);
+            default:
+                return null;
+        }
     }
 
-    private final void b(Animation animation) {
+    @Override // nvb
+    public final boolean h() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                return false;
+            case 4:
+                return ((fyb) this.b).f.a.h();
+            default:
+                return false;
+        }
     }
 
-    private final void c(Animation animation) {
+    @Override // nvb
+    public final nvb i() {
+        byte b = this.a;
+        return this;
     }
 
-    private final void d(Animation animation) {
+    @Override // nvb
+    public final int j(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((wd) obj).h(i);
+            case 1:
+                return ((e) obj).getThemedColor(i);
+            case 2:
+                return ((gw1) obj).getThemedColor(i);
+            case 3:
+                wa8 wa8Var = (wa8) obj;
+                SparseIntArray sparseIntArray = wa8Var.w;
+                int indexOfKey = sparseIntArray.indexOfKey(i);
+                if (indexOfKey >= 0) {
+                    return sparseIntArray.valueAt(indexOfKey);
+                }
+                nvb nvbVar = wa8Var.s;
+                return nvbVar != null ? nvbVar.j(i) : svb.x0(null, i, false);
+            case 4:
+                return ((fyb) obj).f.a.j(i);
+            default:
+                return ((hhc) obj).I(i);
+        }
+    }
+
+    @Override // nvb
+    public final void k(int i, int i2) {
+        byte b = this.a;
+    }
+
+    @Override // nvb
+    public final int l(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((wd) obj).h(i);
+            case 1:
+                return ((e) obj).getThemedColor(i);
+            case 2:
+                return ((gw1) obj).getThemedColor(i);
+            case 3:
+                return j(i);
+            case 4:
+                return ((fyb) obj).f.a.l(i);
+            default:
+                return ((hhc) obj).I(i);
+        }
+    }
+
+    private final void a(int i, int i2) {
+    }
+
+    private final void m(int i, int i2) {
+    }
+
+    private final void n(int i, int i2) {
+    }
+
+    private final void o(int i, int i2) {
+    }
+
+    private final void p(int i, int i2) {
+    }
+
+    private final void q(int i, int i2) {
     }
 }

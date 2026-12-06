@@ -1,35 +1,64 @@
 // default package
 
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public abstract class an5 {
-    public String G;
-    public int H;
-    public n8 I;
-    public ly0 J;
-    public za6 b;
-    public ow d;
-    public int e;
-    public View f;
-    public boolean h;
-    public TLRPC.Chat n;
-    public boolean r;
-    public View s;
-    public gf6 w;
-    public VideoPlayerHolderBase x;
-    public kw y;
-    public int a = 0;
-    public final va6 c = new va6();
-    public final lm6 E = new lm6();
-    public ArrayList F = new ArrayList();
+    public static Runnable c;
+    public static Boolean h;
+    public static final HashSet a = new HashSet();
+    public static volatile boolean b = false;
+    public static boolean d = true;
+    public static boolean e = false;
+    public static boolean f = false;
+    public static boolean g = false;
 
-    public abstract void a(qx qxVar, atb atbVar);
+    public static void a() {
+        uy2 uy2Var = rr5.z().p;
+        CountDownLatch countDownLatch = (CountDownLatch) uy2Var.c;
+        if (countDownLatch != null) {
+            countDownLatch.countDown();
+            uy2Var.c = null;
+        }
+        b = false;
+        e = false;
+        g = false;
+        c = null;
+        Iterator it = a.iterator();
+        while (it.hasNext()) {
+            ((View) it.next()).invalidate();
+        }
+        a.clear();
+    }
 
-    public abstract boolean b(qx qxVar, TL_iv.PageBlock pageBlock);
+    public static boolean b(View view) {
+        if (b) {
+            a.add(view);
+        }
+        return b;
+    }
+
+    public static boolean c(View... viewArr) {
+        Boolean bool = h;
+        if (bool == null) {
+            bool = Boolean.valueOf(fma.o() != 2);
+            h = bool;
+        }
+        if (!bool.booleanValue()) {
+            return false;
+        }
+        if (b) {
+            a.addAll(Arrays.asList(viewArr));
+        }
+        return b;
+    }
+
+    public static boolean d() {
+        return b || e || g;
+    }
 }

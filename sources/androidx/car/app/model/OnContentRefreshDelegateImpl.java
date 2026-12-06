@@ -5,17 +5,17 @@ import androidx.car.app.IOnDoneCallback;
 import androidx.car.app.model.IOnContentRefreshListener;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public class OnContentRefreshDelegateImpl implements hy7 {
+public class OnContentRefreshDelegateImpl implements oy7 {
     private final IOnContentRefreshListener mListener;
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+    /* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
     static class OnContentRefreshListenerStub extends IOnContentRefreshListener.Stub {
-        private final iy7 mOnContentRefreshListener;
+        private final py7 mOnContentRefreshListener;
 
-        public OnContentRefreshListenerStub(iy7 iy7Var) {
+        public OnContentRefreshListenerStub(py7 py7Var) {
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -29,21 +29,21 @@ public class OnContentRefreshDelegateImpl implements hy7 {
         }
     }
 
-    private OnContentRefreshDelegateImpl(iy7 iy7Var) {
-        this.mListener = new OnContentRefreshListenerStub(iy7Var);
+    private OnContentRefreshDelegateImpl(py7 py7Var) {
+        this.mListener = new OnContentRefreshListenerStub(py7Var);
     }
 
-    public static hy7 create(iy7 iy7Var) {
-        return new OnContentRefreshDelegateImpl(iy7Var);
+    public static oy7 create(py7 py7Var) {
+        return new OnContentRefreshDelegateImpl(py7Var);
     }
 
-    public void sendContentRefreshRequested(jy7 jy7Var) {
+    public void sendContentRefreshRequested(qy7 qy7Var) {
         try {
             IOnContentRefreshListener iOnContentRefreshListener = this.mListener;
             Objects.requireNonNull(iOnContentRefreshListener);
             iOnContentRefreshListener.onContentRefreshRequested(androidx.car.app.utils.e.a());
         } catch (RemoteException e) {
-            xob.d(e);
+            fpb.d(e);
         }
     }
 

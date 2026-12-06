@@ -1,14 +1,106 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.drawable.BitmapDrawable;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public interface qr5 {
-    void L(ImageReceiver imageReceiver);
+public final class qr5 implements Runnable {
+    public final File a;
+    public final byte b;
+    public final pr5 c;
+    public final /* synthetic */ rr5 d;
 
-    void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3);
+    /* JADX WARN: Multi-variable type inference failed */
+    public qr5(rr5 rr5Var, int i, File file, pr5 pr5Var) {
+        this.d = rr5Var;
+        this.b = i;
+        this.a = file;
+        this.c = pr5Var;
+    }
 
-    void z0(int i, Drawable drawable);
+    public final void a() {
+        this.d.s.b(new uh5(this, df4.s(null, this.c.a), (byte) 10));
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        int min;
+        Bitmap createScaledBitmap;
+        File file = this.a;
+        pr5 pr5Var = this.c;
+        try {
+            String str = "q_" + pr5Var.a.dc_id + "_" + pr5Var.a.id;
+            File file2 = new File(df4.A(4), str.concat(".jpg"));
+            try {
+                if (file2.exists() || !file.exists()) {
+                    a();
+                    return;
+                }
+                if (pr5Var.e) {
+                    Point point = ul.q;
+                    min = Math.max(point.x, point.y);
+                } else {
+                    Point point2 = ul.q;
+                    min = Math.min(yt7.J2, Math.min(point2.x, point2.y) / 4);
+                }
+                byte b = this.b;
+                Bitmap bitmap = null;
+                if (b == 0) {
+                    float f = min;
+                    bitmap = rr5.H(file.toString(), null, f, f, false);
+                } else {
+                    if (b == 2) {
+                        bitmap = vea.q(pr5Var.e ? 2 : 1, file.toString());
+                    } else if (b == 3) {
+                        String lowerCase = file.toString().toLowerCase();
+                        if (lowerCase.endsWith("mp4")) {
+                            bitmap = vea.q(pr5Var.e ? 2 : 1, file.toString());
+                        } else if (lowerCase.endsWith(".jpg") || lowerCase.endsWith(".jpeg") || lowerCase.endsWith(".png") || lowerCase.endsWith(".gif")) {
+                            float f2 = min;
+                            bitmap = rr5.H(lowerCase, null, f2, f2, false);
+                        }
+                    }
+                }
+                if (bitmap == null) {
+                    a();
+                    return;
+                }
+                int width = bitmap.getWidth();
+                int height = bitmap.getHeight();
+                if (width == 0 || height == 0) {
+                    a();
+                    return;
+                }
+                float f3 = width;
+                float f4 = min;
+                float f5 = height;
+                float min2 = Math.min(f3 / f4, f5 / f4);
+                if (min2 > 1.0f && (createScaledBitmap = Bitmap.createScaledBitmap(bitmap, (int) (f3 / min2), (int) (f5 / min2), true)) != bitmap) {
+                    bitmap.recycle();
+                    bitmap = createScaledBitmap;
+                }
+                FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                bitmap.compress(Bitmap.CompressFormat.JPEG, pr5Var.e ? 83 : 60, fileOutputStream);
+                try {
+                    fileOutputStream.close();
+                } catch (Exception e) {
+                    if4.g(e, true);
+                }
+                ul.e3(new r05((Object) this, (Object) str, (Object) new ArrayList(pr5Var.c), (Object) new BitmapDrawable(bitmap), (Object) new ArrayList(pr5Var.d), (byte) 9));
+            } catch (Throwable th) {
+                th = th;
+                if4.g(th, true);
+                a();
+            }
+        } catch (Throwable th2) {
+            th = th2;
+            if4.g(th, true);
+            a();
+        }
+    }
 }

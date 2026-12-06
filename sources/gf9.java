@@ -1,168 +1,116 @@
 // default package
 
-import java.lang.ref.Reference;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.concurrent.Semaphore;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class gf9 implements Iterable {
-    public final boolean a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public boolean e;
-    public final Semaphore f;
-    public gf9 h;
-    public ff9 n;
+public final class gf9 extends r4 {
+    public final RecyclerView d;
+    public final ff9 e = new ff9(this);
 
-    public gf9(int i, boolean z) {
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.f = z ? new Semaphore(1) : null;
-        this.a = true;
-        this.b = new ArrayList();
+    public gf9(RecyclerView recyclerView) {
+        this.d = recyclerView;
     }
 
-    public final boolean add(Object obj) {
-        synchronized (this.b) {
-            boolean z = false;
-            if (indexOf(obj) != -1) {
-                return false;
-            }
-            if (!this.e) {
-                this.b.add(new WeakReference(obj));
-                return true;
-            }
-            ArrayList arrayList = this.d;
-            boolean z2 = false;
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                Reference reference = (Reference) arrayList.get(size);
-                Object obj2 = reference != null ? reference.get() : null;
-                if (obj2 == null) {
-                    arrayList.remove(size);
-                } else if (obj2 == obj) {
-                    z2 = true;
+    @Override // r4
+    public final void b(View view, AccessibilityEvent accessibilityEvent) {
+        super.b(view, accessibilityEvent);
+        if (!(view instanceof RecyclerView) || e()) {
+            return;
+        }
+        RecyclerView recyclerView = (RecyclerView) view;
+        if (recyclerView.getLayoutManager() != null) {
+            l96 l96Var = (l96) recyclerView.getLayoutManager();
+            RecyclerView recyclerView2 = l96Var.b;
+            ij2 ij2Var = recyclerView2.b;
+            if (accessibilityEvent != null) {
+                boolean z = true;
+                if (!recyclerView2.canScrollVertically(1) && !l96Var.b.canScrollVertically(-1) && !l96Var.b.canScrollHorizontally(-1) && !l96Var.b.canScrollHorizontally(1)) {
+                    z = false;
+                }
+                accessibilityEvent.setScrollable(z);
+                ie9 ie9Var = l96Var.b.x;
+                if (ie9Var != null) {
+                    accessibilityEvent.setItemCount(ie9Var.b());
                 }
             }
-            if (!z2) {
-                arrayList.add(new WeakReference(obj));
-                z = true;
-            }
-            v5f.a(this.c, obj);
-            return z;
-        }
-    }
-
-    public final void clear() {
-        synchronized (this.b) {
-            boolean z = this.e;
-            ArrayList arrayList = this.b;
-            if (z) {
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    Reference reference = (Reference) obj;
-                    if (!this.c.contains(reference)) {
-                        this.c.add(reference);
-                    }
-                    v5f.a(this.d, reference.get());
-                }
-            } else {
-                arrayList.clear();
+            if (l96Var.r() > 0) {
+                accessibilityEvent.setFromIndex(l96Var.K0());
+                accessibilityEvent.setToIndex(l96Var.M0());
             }
         }
     }
 
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
+    @Override // r4
+    public final void c(View view, v4 v4Var) {
+        this.a.onInitializeAccessibilityNodeInfo(view, v4Var.a);
+        if (e()) {
+            return;
         }
-        ArrayList arrayList = this.b;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (((Reference) arrayList.get(size)).get() == obj) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    public final boolean isEmpty() {
-        synchronized (this.b) {
-            boolean z = this.e;
-            ArrayList arrayList = this.b;
-            if (z) {
-                return arrayList.isEmpty() && this.d.isEmpty();
-            }
-            if (arrayList != null) {
-                for (int size = arrayList.size() - 2; size >= 0; size--) {
-                    if (((Reference) arrayList.get(size)).get() == null) {
-                        arrayList.remove(size);
-                    }
-                }
-            }
-            return this.b.isEmpty();
+        RecyclerView recyclerView = this.d;
+        if (recyclerView.getLayoutManager() != null) {
+            pe9 layoutManager = recyclerView.getLayoutManager();
+            RecyclerView recyclerView2 = layoutManager.b;
+            layoutManager.R(recyclerView2.b, recyclerView2.v0, v4Var);
         }
     }
 
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        ff9 ff9Var;
-        Semaphore semaphore = this.f;
-        if (semaphore != null) {
-            semaphore.acquireUninterruptibly();
-        }
-        synchronized (this.b) {
-            if (!this.a) {
-                if (this.b.isEmpty()) {
-                    return Collections.emptyIterator();
-                }
-                return new ff9(this);
-            }
-            if (this.e) {
-                throw new IllegalStateException();
-            }
-            this.e = true;
-            ff9 ff9Var2 = this.n;
-            if (ff9Var2 == null) {
-                ff9Var = new ff9(this);
-                this.n = ff9Var;
-            } else {
-                ff9Var2.a = this.b.size();
-                ff9Var = this.n;
-                ff9Var.b = null;
-            }
-            return ff9Var;
-        }
-    }
-
-    public final boolean remove(Object obj) {
-        synchronized (this.b) {
-            int indexOf = indexOf(obj);
-            if (indexOf == -1) {
-                return false;
-            }
-            boolean z = this.e;
-            ArrayList arrayList = this.b;
-            if (z) {
-                Reference reference = (Reference) arrayList.get(indexOf);
-                if (!this.c.contains(reference)) {
-                    this.c.add(reference);
-                }
-                v5f.a(this.d, reference.get());
-            } else {
-                arrayList.remove(indexOf);
-            }
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0082 A[ADDED_TO_REGION] */
+    @Override // r4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean d(View view, int i, Bundle bundle) {
+        int E;
+        int C;
+        if (super.d(view, i, bundle)) {
             return true;
         }
+        if (!e()) {
+            RecyclerView recyclerView = this.d;
+            if (recyclerView.getLayoutManager() != null) {
+                pe9 layoutManager = recyclerView.getLayoutManager();
+                RecyclerView recyclerView2 = layoutManager.b;
+                ij2 ij2Var = recyclerView2.b;
+                if (i == 4096) {
+                    E = recyclerView2.canScrollVertically(1) ? (layoutManager.n - layoutManager.E()) - layoutManager.B() : 0;
+                    if (layoutManager.b.canScrollHorizontally(1)) {
+                        C = (layoutManager.m - layoutManager.C()) - layoutManager.D();
+                        if (E == 0) {
+                        }
+                        layoutManager.b.A0(C, E, null);
+                        return true;
+                    }
+                    C = 0;
+                    if (E == 0) {
+                    }
+                    layoutManager.b.A0(C, E, null);
+                    return true;
+                }
+                if (i != 8192) {
+                    E = 0;
+                    C = 0;
+                } else {
+                    E = recyclerView2.canScrollVertically(-1) ? -((layoutManager.n - layoutManager.E()) - layoutManager.B()) : 0;
+                    if (layoutManager.b.canScrollHorizontally(-1)) {
+                        C = -((layoutManager.m - layoutManager.C()) - layoutManager.D());
+                    }
+                    C = 0;
+                }
+                if (E == 0 || C != 0) {
+                    layoutManager.b.A0(C, E, null);
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
-    public gf9() {
-        this(0, false);
+    public final boolean e() {
+        RecyclerView recyclerView = this.d;
+        return recyclerView.b0() || recyclerView.v0.g;
     }
 }

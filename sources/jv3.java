@@ -1,34 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.util.AttributeSet;
-import android.widget.EdgeEffect;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class jv3 {
-    public static EdgeEffect a(Context context, AttributeSet attributeSet) {
-        try {
-            return new EdgeEffect(context, attributeSet);
-        } catch (Throwable unused) {
-            return new EdgeEffect(context);
-        }
+public final class jv3 extends f2 {
+    public static final /* synthetic */ xu4 n;
+    public static final /* synthetic */ xu4 r;
+
+    static {
+        ya4 ya4Var = new ya4(jv3.class, "ESDescriptorBox.java");
+        ya4Var.e(ya4Var.d("getEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor"));
+        ya4Var.e(ya4Var.d("setEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor", "esDescriptor", "void"));
+        n = ya4Var.e(ya4Var.d("equals", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "java.lang.Object", "o", "boolean"));
+        r = ya4Var.e(ya4Var.d("hashCode", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "int"));
     }
 
-    public static float b(EdgeEffect edgeEffect) {
-        try {
-            return edgeEffect.getDistance();
-        } catch (Throwable unused) {
-            return 0.0f;
+    public final boolean equals(Object obj) {
+        iq1.s(ya4.c(n, this, this, obj));
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || jv3.class != obj.getClass()) {
+            return false;
+        }
+        ByteBuffer byteBuffer = this.e;
+        ByteBuffer byteBuffer2 = ((jv3) obj).e;
+        return byteBuffer != null ? byteBuffer.equals(byteBuffer2) : byteBuffer2 == null;
     }
 
-    public static float c(EdgeEffect edgeEffect, float f, float f2) {
-        try {
-            return edgeEffect.onPullDistance(f, f2);
-        } catch (Throwable unused) {
-            edgeEffect.onPull(f, f2);
-            return 0.0f;
+    public final int hashCode() {
+        iq1.s(ya4.b(r, this, this));
+        ByteBuffer byteBuffer = this.e;
+        if (byteBuffer != null) {
+            return byteBuffer.hashCode();
         }
+        return 0;
     }
 }

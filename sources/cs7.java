@@ -1,86 +1,64 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_feed;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cs7 implements RequestDelegate {
+public final /* synthetic */ class cs7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ fkc c;
+    public final /* synthetic */ hs7 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ cs7(int i, fkc fkcVar, byte b) {
+    public /* synthetic */ cs7(hs7 hs7Var, String str, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = fkcVar;
+        this.b = hs7Var;
+        this.c = str;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final fkc fkcVar = this.c;
-        final int i = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                final byte b2 = 0;
-                pl.e3(new Runnable() { // from class: ds7
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        fkc fkcVar2 = fkcVar;
-                        int i2 = i;
-                        TLObject tLObject2 = tLObject;
-                        switch (b3) {
-                            case 0:
-                                TL_feed.FeedSettings n = tLObject2 instanceof TL_feed.FeedMessages ? es7.n((TL_feed.FeedMessages) tLObject2) : null;
-                                es7.a(i2, n);
-                                fkcVar2.a(Boolean.valueOf(n != null));
-                                break;
-                            default:
-                                boolean z = tLObject2 instanceof TL_feed.FeedSettings;
-                                if (z) {
-                                    es7.a(i2, (TL_feed.FeedSettings) tLObject2);
-                                }
-                                if (fkcVar2 != null) {
-                                    fkcVar2.a(Boolean.valueOf(z));
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
+                q11.u(this.b.a.getParentActivity(), "tel:".concat(this.c));
+                break;
+            case 1:
+                hs7 hs7Var = this.b;
+                ul.g(this.c);
+                h41.b0(hs7Var.a).i(fg6.M0(2131746970, null)).j();
+                break;
+            case 2:
+                q11.u(this.b.a.getParentActivity(), "tel:".concat(this.c));
+                break;
+            case 3:
+                hs7 hs7Var2 = this.b;
+                ul.g(this.c);
+                h41.b0(hs7Var2.a).i(fg6.M0(2131746970, null)).j();
+                break;
+            case 4:
+                this.b.a.presentFragment(new e2d(this.c));
+                break;
+            case 5:
+                hs7 hs7Var3 = this.b;
+                String str = this.c;
+                String str2 = hs7Var3.a().n4.R1.f;
+                if (TextUtils.isEmpty(str2)) {
+                    str2 = "https://tonviewer.com/";
+                } else if (!str2.endsWith("/")) {
+                    str2 = str2.concat("/");
+                }
+                q11.w(hs7Var3.a.getParentActivity(), str2 + Uri.encode(str), false);
+                break;
+            case 6:
+                q11.u(this.b.a.getParentActivity(), "https://fragment.com/username/".concat(this.c));
                 break;
             default:
-                final byte b3 = 1;
-                pl.e3(new Runnable() { // from class: ds7
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        fkc fkcVar2 = fkcVar;
-                        int i2 = i;
-                        TLObject tLObject2 = tLObject;
-                        switch (b32) {
-                            case 0:
-                                TL_feed.FeedSettings n = tLObject2 instanceof TL_feed.FeedMessages ? es7.n((TL_feed.FeedMessages) tLObject2) : null;
-                                es7.a(i2, n);
-                                fkcVar2.a(Boolean.valueOf(n != null));
-                                break;
-                            default:
-                                boolean z = tLObject2 instanceof TL_feed.FeedSettings;
-                                if (z) {
-                                    es7.a(i2, (TL_feed.FeedSettings) tLObject2);
-                                }
-                                if (fkcVar2 != null) {
-                                    fkcVar2.a(Boolean.valueOf(z));
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
+                hs7 hs7Var4 = this.b;
+                String str3 = this.c;
+                rr7 rr7Var = hs7Var4.a;
+                o.c(str3, rr7Var.getCurrentAccount(), (FrameLayout) rr7Var.getFragmentView(), null, hs7Var4.b);
                 break;
         }
     }

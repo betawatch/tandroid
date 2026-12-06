@@ -1,58 +1,51 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class yg6 implements roa {
-    public final /* synthetic */ gh6 a;
+public final class yg6 extends ue9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lh6 b;
 
-    public yg6(gh6 gh6Var) {
-        this.a = gh6Var;
+    public /* synthetic */ yg6(lh6 lh6Var, byte b) {
+        this.a = b;
+        this.b = lh6Var;
     }
 
-    @Override // roa
-    public final void W() {
-        gh6 gh6Var = this.a;
-        zg6 zg6Var = gh6Var.R0;
-        int Y = zg6Var == null ? 0 : zg6Var.Y(8);
-        gh6Var.S0.setText(ag6.G(Y, "LocationStories", new Object[0]));
-        wg6 wg6Var = gh6Var.Q;
-        boolean z = Y > 0;
-        if (wg6Var.a0 != z) {
-            wg6Var.a0 = z;
-            wg6Var.f();
-            gh6Var.R.A0(0, pl.M(200.0f), null);
+    @Override // ue9
+    public final void a(RecyclerView recyclerView, int i) {
+        byte b = this.a;
+        lh6 lh6Var = this.b;
+        switch (b) {
+            case 0:
+                if (i == 1 && lh6Var.u0 && lh6Var.v0) {
+                    ul.v1(lh6Var.getParentActivity().getCurrentFocus());
+                    break;
+                }
+                break;
+            default:
+                boolean z = i != 0;
+                lh6Var.N = z;
+                if (!z && lh6Var.I != null) {
+                    lh6Var.I = null;
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // roa
-    public final boolean Y() {
-        return false;
-    }
-
-    @Override // roa
-    public final td9 e() {
-        return this.a.R;
-    }
-
-    @Override // roa
-    public final TLRPC.Chat f() {
-        return null;
-    }
-
-    @Override // roa
-    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        return false;
-    }
-
-    @Override // roa
-    public final boolean u() {
-        return true;
-    }
-
-    @Override // roa
-    public final void K() {
+    @Override // ue9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                lh6 lh6Var = this.b;
+                lh6Var.N0(false);
+                if (lh6Var.I != null) {
+                    lh6Var.K += i2;
+                    break;
+                }
+                break;
+        }
     }
 }

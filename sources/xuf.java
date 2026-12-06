@@ -1,43 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.HashSet;
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class xuf extends ekd {
-    public final transient Object[] e;
+public final class xuf {
+    public final /* synthetic */ se1 a;
 
-    public xuf(Object[] objArr) {
-        super((byte) 5);
-        this.e = objArr;
+    public xuf(se1 se1Var) {
+        this.a = se1Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:7:0x001b A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x001c A[RETURN] */
-    @Override // ekd, java.util.Map
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object get(Object obj) {
-        Object obj2;
-        if (obj != null) {
-            Object[] objArr = this.e;
-            Object obj3 = objArr[0];
-            obj3.getClass();
-            if (obj3.equals(obj)) {
-                obj2 = objArr[1];
-                obj2.getClass();
-                if (obj2 != null) {
-                    return null;
-                }
-                return obj2;
-            }
-        }
-        obj2 = null;
-        if (obj2 != null) {
+    public final void a() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((xuf) it.next()).a();
         }
     }
 
-    @Override // java.util.Map
-    public final int size() {
-        return 1;
+    public final void b(int i) {
+        se1 se1Var = this.a;
+        se1.g(se1Var, i);
+        se1Var.d(i);
+        Iterator it = new HashSet(se1Var.d).iterator();
+        while (it.hasNext()) {
+            ((xuf) it.next()).b(i);
+        }
+    }
+
+    public final void c() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((xuf) it.next()).c();
+        }
+    }
+
+    public final void d() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((xuf) it.next()).d();
+        }
+    }
+
+    public final void e() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((xuf) it.next()).e();
+        }
+    }
+
+    public final void f() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((xuf) it.next()).f();
+        }
     }
 }

@@ -1,23 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public interface xne {
-    void a(Object obj, byte[] bArr, int i, int i2, zp6 zp6Var);
+public final class xne {
+    public final v4e a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-    boolean b(afe afeVar, afe afeVar2);
+    public xne(v4e v4eVar, String str, Object[] objArr) {
+        this.a = v4eVar;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
+        }
+        int i = charAt & 8191;
+        int i2 = 1;
+        int i3 = 13;
+        while (true) {
+            int i4 = i2 + 1;
+            char charAt2 = str.charAt(i2);
+            if (charAt2 < 55296) {
+                this.d = i | (charAt2 << i3);
+                return;
+            } else {
+                i |= (charAt2 & 8191) << i3;
+                i3 += 13;
+                i2 = i4;
+            }
+        }
+    }
 
-    int c(afe afeVar);
-
-    boolean d(Object obj);
-
-    int e(afe afeVar);
-
-    void f(Object obj, wyd wydVar);
-
-    afe zze();
-
-    void zzf(Object obj);
-
-    void zzg(Object obj, Object obj2);
+    public final int a() {
+        int i = this.d;
+        if ((i & 1) != 0) {
+            return 1;
+        }
+        return (i & 4) == 4 ? 3 : 2;
+    }
 }

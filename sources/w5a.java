@@ -1,25 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class w5a extends od0 implements x5a {
-    @Override // x5a
-    public final long a() {
-        return -1L;
-    }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public interface w5a {
+    CharSequence getContentDescription();
 
-    @Override // x5a
-    public final long b() {
-        return 0L;
-    }
+    int h0();
 
-    @Override // x5a
-    public final long f(long j) {
-        return 0L;
-    }
+    void n(boolean z, float f);
 
-    @Override // x5a
-    public final int g() {
-        return -2147483647;
-    }
+    void x();
 }

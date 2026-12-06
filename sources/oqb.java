@@ -1,78 +1,41 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class oqb extends FrameLayout {
-    public final rqb a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
+public final class oqb {
+    public static final oqb e = new oqb(false, new lqb(TLObject.FLAG_31, -2147483647), rqb.U, 0.0f);
+    public final boolean a;
+    public final lqb b;
+    public final dqb c;
+    public final float d;
 
-    public oqb(rqb rqbVar, View view, boolean z) {
-        super(rqbVar.getContext());
-        this.d = false;
-        this.e = true;
-        this.a = rqbVar;
-        setWillNotDraw(false);
-        if (!z) {
-            setPadding(pl.M(12.66f), pl.M(9.33f), pl.M(12.66f), pl.M(9.33f));
-        }
-        addView(view, j0f.c(-1.0f, -1));
+    public oqb(boolean z, lqb lqbVar, dqb dqbVar, float f) {
+        this.a = z;
+        this.b = lqbVar;
+        this.c = dqbVar;
+        this.d = f;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        Path path;
-        Path path2;
-        Path path3;
-        boolean z = this.b;
-        rqb rqbVar = this.a;
-        if (z || this.c) {
-            canvas2 = canvas;
-            float M = pl.M(10.0f);
-            float[] fArr = rqbVar.c;
-            float f = rqbVar.h;
-            boolean z2 = this.b;
-            float f2 = (z2 && this.d) ? M : 0.0f;
-            fArr[1] = f2;
-            fArr[0] = f2;
-            float f3 = (z2 && this.e) ? M : 0.0f;
-            fArr[3] = f3;
-            fArr[2] = f3;
-            boolean z3 = this.c;
-            float f4 = (z3 && this.e) ? M : 0.0f;
-            fArr[5] = f4;
-            fArr[4] = f4;
-            if (!z3 || !this.d) {
-                M = 0.0f;
-            }
-            fArr[7] = M;
-            fArr[6] = M;
-            path = rqbVar.b;
-            path.rewind();
-            RectF rectF = pl.P;
-            rectF.set(f, f, getWidth() - f, ((this.c ? -1.0f : 1.0f) * f) + getHeight());
-            if (!this.e) {
-                rectF.right += rqbVar.f;
-            }
-            path2 = rqbVar.b;
-            path2.addRoundRect(rectF, rqbVar.c, Path.Direction.CW);
-            path3 = rqbVar.b;
-            canvas2.drawPath(path3, rqbVar.e);
-        } else {
-            float f5 = rqbVar.h;
-            float f6 = rqbVar.h;
-            canvas2 = canvas;
-            canvas2.drawRect(f5, f5, getWidth() - f6, getHeight() + f6, rqbVar.e);
+    public final dqb a(boolean z) {
+        dqb dqbVar = rqb.U;
+        dqb dqbVar2 = this.c;
+        return dqbVar2 != dqbVar ? dqbVar2 : this.d == 0.0f ? z ? rqb.V : rqb.W : rqb.a0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        super.onDraw(canvas2);
+        if (obj == null || oqb.class != obj.getClass()) {
+            return false;
+        }
+        oqb oqbVar = (oqb) obj;
+        return this.c.equals(oqbVar.c) && this.b.equals(oqbVar.b);
+    }
+
+    public final int hashCode() {
+        return this.c.hashCode() + (this.b.hashCode() * 31);
     }
 }

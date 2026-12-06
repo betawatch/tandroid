@@ -1,103 +1,31 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
+import android.text.SpannableStringBuilder;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class c2b extends View implements evb {
-    public final ImageReceiver a;
-    public final ImageReceiver b;
-    private final Path c;
-    public final Paint d;
+public final class c2b extends c61 {
+    public final nvb Q;
+    public String R;
+    public int S;
 
-    public c2b(Context context, TLObject tLObject, TLObject tLObject2) {
+    public c2b(Context context, nvb nvbVar) {
         super(context);
-        Path path = new Path();
-        this.c = path;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        iwb iwbVar = jwb.a;
-        pc0 pc0Var = new pc0((hvb) null);
-        pc0Var.k(tLObject);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.a = imageReceiver;
-        imageReceiver.q0(pl.M(30.0f));
-        imageReceiver.U(tLObject, pc0Var, null);
-        pc0 pc0Var2 = new pc0((hvb) null);
-        pc0Var2.k(tLObject2);
-        ImageReceiver imageReceiver2 = new ImageReceiver(this);
-        this.b = imageReceiver2;
-        imageReceiver2.q0(pl.M(30.0f));
-        imageReceiver2.U(tLObject2, pc0Var2, null);
-        paint.setColor(lvb.w0(null, lvb.E6, false));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(pl.M(2.0f));
-        path.rewind();
-        path.moveTo(0.0f, -pl.M(8.0f));
-        path.lineTo(pl.M(6.166f), 0.0f);
-        path.lineTo(0.0f, pl.M(8.0f));
+        this.Q = nvbVar;
+        qwb.X(this, svb.G6, nvbVar);
+        setTextSize(1, 14.0f);
+        setPadding(0, ul.M(4.0f), 0, ul.M(4.0f));
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.I();
-        this.b.I();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.K();
-        this.b.K();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int width = (getWidth() / 2) - (pl.M(156.0f) / 2);
-        float height = (getHeight() / 2) - pl.M(30.0f);
-        float M = pl.M(60.0f);
-        float M2 = pl.M(60.0f);
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(width, height, M, M2);
-        imageReceiver.h(canvas, null);
-        canvas.save();
-        canvas.translate((getWidth() / 2.0f) - (pl.M(6.166f) / 2.0f), getHeight() / 2.0f);
-        canvas.drawPath(this.c, this.d);
-        canvas.restore();
-        float M3 = pl.M(96.0f) + width;
-        float M4 = pl.M(60.0f);
-        float M5 = pl.M(60.0f);
-        ImageReceiver imageReceiver2 = this.b;
-        imageReceiver2.i0(M3, height, M4, M5);
-        imageReceiver2.h(canvas, null);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(100.0f), TLObject.FLAG_30));
-    }
-
-    @Override // evb
-    public final void updateColors() {
-        try {
-            this.d.setColor(lvb.w0(null, lvb.E6, false));
-            invalidate();
-        } catch (Exception e) {
-            ef4.g(e, true);
+    public final void e(String str, int i, dza dzaVar) {
+        if (str == this.R && this.S == i) {
+            return;
         }
-    }
-
-    @Override // evb
-    public final void addColorKeys(HashSet hashSet) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(yx3.m(str, getPaint().getFontMetricsInt(), false, null, 0));
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) d61.b(ec.J0(i), dzaVar != null ? new j69(this, dzaVar, i, (byte) 14) : null, this.Q, null));
+        setText(spannableStringBuilder);
+        this.R = str;
+        this.S = i;
     }
 }

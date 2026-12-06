@@ -1,32 +1,40 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.SQLite.SQLitePreparedStatement;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class qv6 implements fkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sw6 b;
-    public final /* synthetic */ TLRPC.StickerSet c;
+public final /* synthetic */ class qv6 implements Runnable {
+    public final /* synthetic */ yw6 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ double d;
 
-    public /* synthetic */ qv6(sw6 sw6Var, TLRPC.StickerSet stickerSet, byte b) {
-        this.a = b;
-        this.b = sw6Var;
-        this.c = stickerSet;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ qv6(yw6 yw6Var, long j, int i, double d) {
+        this.a = yw6Var;
+        this.b = j;
+        this.c = i;
+        this.d = d;
     }
 
-    @Override // fkc
-    public final void a(Object obj) {
-        byte b = this.a;
-        TLRPC.StickerSet stickerSet = this.c;
-        sw6 sw6Var = this.b;
-        switch (b) {
-            case 0:
-                sw6Var.h1(stickerSet.id, false);
-                break;
-            default:
-                sw6Var.i1(stickerSet.id, false);
-                break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        yw6 yw6Var = this.a;
+        long j = this.b;
+        byte b = this.c;
+        double d = this.d;
+        try {
+            SQLitePreparedStatement executeFast = yw6Var.getMessagesStorage().b.executeFast("REPLACE INTO chat_hints VALUES(?, ?, ?, ?)");
+            executeFast.requery();
+            executeFast.bindLong(1, j);
+            executeFast.bindInteger(2, b);
+            executeFast.bindDouble(3, d);
+            executeFast.bindInteger(4, ((int) System.currentTimeMillis()) / 1000);
+            executeFast.step();
+            executeFast.dispose();
+        } catch (Exception e) {
+            if4.g(e, true);
         }
     }
 }

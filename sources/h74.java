@@ -1,39 +1,93 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class h74 {
-    public final String a;
-    public final long b;
-    public final Map c;
+public abstract class h74 implements Runnable, Comparable, lr3 {
+    private volatile Object _heap;
+    public long a;
+    public int b = -1;
 
-    public h74(String str, long j, Map map) {
-        map.getClass();
-        this.a = str;
-        this.b = j;
-        this.c = map;
+    public h74(long j) {
+        this.a = j;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final yyb b() {
+        Object obj = this._heap;
+        if (obj instanceof yyb) {
+            return (yyb) obj;
         }
-        if (!(obj instanceof h74)) {
-            return false;
+        return null;
+    }
+
+    public final int c(long j, i74 i74Var, j74 j74Var) {
+        synchronized (this) {
+            if (this._heap == fmd.a) {
+                return 2;
+            }
+            synchronized (i74Var) {
+                h74[] h74VarArr = i74Var.a;
+                h74 h74Var = h74VarArr != null ? h74VarArr[0] : null;
+                int i = j74.s;
+                if (wx.a.getIntVolatile(j74Var, j74.n) != 0) {
+                    return 1;
+                }
+                if (h74Var == null) {
+                    i74Var.c = j;
+                } else {
+                    long j2 = h74Var.a;
+                    if (j2 - j < 0) {
+                        j = j2;
+                    }
+                    long j3 = i74Var.c;
+                    if (j - j3 > 0) {
+                        i74Var.c = j;
+                    } else {
+                        j = j3;
+                    }
+                }
+                if (this.a - j < 0) {
+                    this.a = j;
+                }
+                i74Var.a(this);
+                return 0;
+            }
         }
-        h74 h74Var = (h74) obj;
-        return this.a.equals(h74Var.a) && this.b == h74Var.b && yv5.a(this.c, h74Var.c);
     }
 
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        long j = this.b;
-        return this.c.hashCode() + ((hashCode + ((int) (j ^ (j >>> 32)))) * 31);
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        long j = this.a - ((h74) obj).a;
+        if (j > 0) {
+            return 1;
+        }
+        return j < 0 ? -1 : 0;
     }
 
-    public final String toString() {
-        return "EventMetadata(sessionId=" + this.a + ", timestamp=" + this.b + ", additionalCustomKeys=" + this.c + ')';
+    public final void d(i74 i74Var) {
+        if (this._heap != fmd.a) {
+            this._heap = i74Var;
+        } else {
+            eg6.i("Failed requirement.");
+        }
+    }
+
+    @Override // lr3
+    public final void dispose() {
+        synchronized (this) {
+            Object obj = this._heap;
+            xu5 xu5Var = fmd.a;
+            if (obj == xu5Var) {
+                return;
+            }
+            i74 i74Var = obj instanceof i74 ? (i74) obj : null;
+            if (i74Var != null) {
+                i74Var.c(this);
+            }
+            this._heap = xu5Var;
+        }
+    }
+
+    public String toString() {
+        return "Delayed[nanos=" + this.a + ']';
     }
 }

@@ -1,73 +1,67 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.os.Environment;
+import android.text.TextUtils;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.FilesMigrationService;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yg4 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nh4 b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class yg4 extends Thread {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ yg4(nh4 nh4Var, byte b) {
-        this.a = b;
-        this.b = nh4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yg4(nta ntaVar) {
+        super("ExoPlayer:SimpleDecoder");
+        this.b = ntaVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final nh4 nh4Var = this.b;
-        switch (b) {
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                final byte b2 = 0;
-                pl.e3(new Runnable() { // from class: zg4
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        nh4 nh4Var2 = nh4Var;
-                        switch (b3) {
-                            case 0:
-                                nh4Var2.F = 0;
-                                if (tL_error2 == null) {
-                                    zt2.u(null, 2131750699, c41.b0(nh4Var2), R.raw.contact_check, 36);
-                                    break;
-                                }
-                                break;
-                            default:
-                                nh4Var2.g0(tL_error2);
-                                break;
+                FilesMigrationService filesMigrationService = (FilesMigrationService) this.b;
+                File externalStorageDirectory = Environment.getExternalStorageDirectory();
+                if (!TextUtils.isEmpty(fma.d0)) {
+                    ArrayList e1 = ul.e1();
+                    int size = e1.size();
+                    int i = 0;
+                    while (true) {
+                        if (i < size) {
+                            File file = (File) e1.get(i);
+                            if (file.getAbsolutePath().startsWith(fma.d0)) {
+                                externalStorageDirectory = file;
+                            } else {
+                                i++;
+                            }
                         }
                     }
-                });
+                }
+                File file2 = new File(a.b.getExternalFilesDir(null), "Telegram");
+                File file3 = new File(externalStorageDirectory, "Telegram");
+                filesMigrationService.a = FilesMigrationService.b(file3);
+                long currentTimeMillis = System.currentTimeMillis();
+                if (file3.canRead() && file3.canWrite()) {
+                    filesMigrationService.c(file3, file2);
+                }
+                if4.b("move time = " + (System.currentTimeMillis() - currentTimeMillis));
+                a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("migration_to_scoped_storage_finished", true).apply();
+                ul.e3(new dy3((Object) this, (byte) 22));
                 break;
             default:
-                nh4Var.getClass();
-                final byte b3 = 1;
-                pl.e3(new Runnable() { // from class: zg4
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        nh4 nh4Var2 = nh4Var;
-                        switch (b32) {
-                            case 0:
-                                nh4Var2.F = 0;
-                                if (tL_error2 == null) {
-                                    zt2.u(null, 2131750699, c41.b0(nh4Var2), R.raw.contact_check, 36);
-                                    break;
-                                }
-                                break;
-                            default:
-                                nh4Var2.g0(tL_error2);
-                                break;
-                        }
+                do {
+                    try {
+                    } catch (InterruptedException e) {
+                        dma.k(e);
                     }
-                });
-                break;
+                } while (((nta) this.b).j());
         }
+    }
+
+    public yg4(FilesMigrationService filesMigrationService) {
+        this.b = filesMigrationService;
     }
 }

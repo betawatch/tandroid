@@ -1,29 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public class woa extends td9 implements sdb {
-    public int f3;
-    public int g3;
-    public int h3;
-    public int i3;
-    public boolean j3;
+import android.content.Context;
+import android.os.Bundle;
 
-    @Override // sdb
-    public final void b(int[] iArr) {
-        if (this.j3) {
-            iArr[0] = getPaddingTop() - pl.M(2.0f);
-            iArr[1] = getMeasuredHeight() - getPaddingBottom();
-        } else {
-            iArr[0] = (getPaddingTop() - pl.M(2.0f)) - this.h3;
-            iArr[1] = (getMeasuredHeight() - getPaddingBottom()) - this.i3;
-        }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class woa extends ow1 {
+    public final /* synthetic */ oqa f;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public woa(oqa oqaVar, Context context, fp5 fp5Var, Bundle bundle) {
+        super(context, fp5Var, bundle);
+        this.f = oqaVar;
     }
 
-    @Override // android.view.View
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        this.f3 = i2;
-        this.g3 = i4;
-        super.setPadding(i, i2, i3, i4);
+    @Override // ow1
+    public final void b(boolean z) {
+        t7 t7Var = this.f.q0;
+        if (t7Var != null) {
+            t7Var.setShowSearchProgress(z);
+        }
     }
 }

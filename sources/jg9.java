@@ -1,53 +1,38 @@
 // default package
 
-import com.google.android.gms.cast.MediaError;
-import java.util.ArrayList;
+import j$.util.Objects;
+import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class jg9 {
-    public void a() {
+public final class jg9 extends ys5 {
+    public final /* synthetic */ kg9 c;
+
+    public jg9(kg9 kg9Var) {
+        this.c = kg9Var;
     }
 
-    public void c() {
+    @Override // java.util.List
+    public final Object get(int i) {
+        kg9 kg9Var = this.c;
+        u4f.j(i, kg9Var.h);
+        Object[] objArr = kg9Var.e;
+        int i2 = i << 1;
+        boolean z = kg9Var.f;
+        Object obj = objArr[i2 + (z ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    public void d() {
+    @Override // ss5
+    public final boolean m() {
+        return true;
     }
 
-    public void e() {
-    }
-
-    public void f() {
-    }
-
-    public void g() {
-    }
-
-    public void o() {
-    }
-
-    public void b(MediaError mediaError) {
-    }
-
-    public void i(int[] iArr) {
-    }
-
-    public void k(ny6[] ny6VarArr) {
-    }
-
-    public void l(int[] iArr) {
-    }
-
-    public void n(int[] iArr) {
-    }
-
-    public void j(int[] iArr, int i) {
-    }
-
-    public void m(ArrayList arrayList, ArrayList arrayList2, int i) {
-    }
-
-    public void h(String str, long j, int i, long j2, long j3) {
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c.h;
     }
 }

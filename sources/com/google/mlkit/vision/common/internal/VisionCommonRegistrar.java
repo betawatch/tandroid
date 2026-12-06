@@ -3,23 +3,23 @@ package com.google.mlkit.vision.common.internal;
 import com.google.firebase.components.ComponentRegistrar;
 import java.util.List;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public class VisionCommonRegistrar implements ComponentRegistrar {
     @Override // com.google.firebase.components.ComponentRegistrar
     public final List getComponents() {
-        vr2 b = wr2.b(en7.class);
-        b.a(new pg3(2, 0, dn7.class));
-        b.f = arf.e;
+        zr2 b = as2.b(kn7.class);
+        b.a(new vg3(2, 0, jn7.class));
+        b.f = grf.e;
         Object[] objArr = {b.b()};
         for (int i = 0; i < 1; i++) {
-            qff qffVar = ckf.f;
+            wff wffVar = ikf.f;
             if (objArr[i] == null) {
-                b8d.i(io9.j(i, "at index "));
+                i8d.i(to9.k(i, "at index "));
                 return null;
             }
         }
-        qff qffVar2 = ckf.f;
-        return new gsf(1, objArr);
+        wff wffVar2 = ikf.f;
+        return new msf(1, objArr);
     }
 }

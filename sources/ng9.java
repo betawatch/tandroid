@@ -1,936 +1,276 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.os.Looper;
-import android.text.SpannableStringBuilder;
-import android.util.Log;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import androidx.appcompat.widget.ActionBarContextView;
-import androidx.media3.decoder.ffmpeg.FfmpegAudioRenderer;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import java.io.FileInputStream;
-import java.lang.reflect.Method;
-import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-import java.util.WeakHashMap;
-import java.util.concurrent.Callable;
-import java.util.concurrent.TimeoutException;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ThemeActivity;
+import j$.util.Objects;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public class ng9 implements ux7, dr, jx7, m5a, lb1, h67, id9, qra, ev5, xe9, vq2, z53, s40, i2a, wk8 {
-    public static ng9 d;
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public static final Object c = new Object();
-    public static final o0f e = new o0f(1);
+public final class ng9 extends ct5 {
+    public static final ng9 h = new ng9(null, new Object[0], 0);
+    public final transient Object d;
+    public final transient Object[] e;
+    public final transient int f;
 
-    public ng9(byte b) {
-        b7f b7fVar;
-        this.a = b;
-        switch (b) {
-            case 3:
-                if (Build.VERSION.SDK_INT < 26) {
-                    this.b = new w4(this);
-                    break;
-                } else {
-                    this.b = new x4(this);
-                    break;
-                }
-            case 26:
-                this.b = new ConcurrentHashMap(16);
-                break;
-            default:
-                try {
-                    b7fVar = (b7f) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-                } catch (Exception unused) {
-                    b7fVar = e;
-                }
-                b7f[] b7fVarArr = {o0f.b, b7fVar};
-                t5f t5fVar = new t5f();
-                t5fVar.a = b7fVarArr;
-                Charset charset = e1f.a;
-                this.b = t5fVar;
-                break;
-        }
+    public ng9(Object obj, Object[] objArr, int i) {
+        this.d = obj;
+        this.e = objArr;
+        this.f = i;
     }
 
-    public static ng9 H0() {
-        ng9 ng9Var;
-        synchronized (c) {
-            ng9Var = d;
-            if (ng9Var == null) {
-                HandlerThread handlerThread = new HandlerThread("MLHandler", 9);
-                handlerThread.start();
-                ng9 ng9Var2 = new ng9(handlerThread.getLooper());
-                d = ng9Var2;
-                ng9Var = ng9Var2;
+    public static ng9 g(int i, Object[] objArr, cq cqVar) {
+        if (i == 0) {
+            return h;
+        }
+        if (i == 1) {
+            Objects.requireNonNull(objArr[0]);
+            Objects.requireNonNull(objArr[1]);
+            return new ng9(null, objArr, 1);
+        }
+        u4f.m(i, objArr.length >> 1);
+        Object h2 = h(objArr, i, kt5.o(i), 0);
+        if (h2 instanceof Object[]) {
+            Object[] objArr2 = (Object[]) h2;
+            bt5 bt5Var = (bt5) objArr2[2];
+            if (cqVar == null) {
+                throw bt5Var.a();
             }
+            cqVar.d = bt5Var;
+            Object obj = objArr2[0];
+            int intValue = ((Integer) objArr2[1]).intValue();
+            objArr = Arrays.copyOf(objArr, intValue << 1);
+            h2 = obj;
+            i = intValue;
         }
-        return ng9Var;
+        return new ng9(h2, objArr, i);
     }
 
-    public static ng9 I0(int i) {
-        Point point = pl.q;
-        int i2 = (int) (point.x * 0.5f);
-        int i3 = (int) (point.y * 0.5f);
-        if (i2 == i3) {
-            return new ng9(i2, i3, new int[0]);
+    public static Object h(Object[] objArr, int i, int i2, int i3) {
+        int i4;
+        bt5 bt5Var = null;
+        int i5 = 1;
+        if (i == 1) {
+            Objects.requireNonNull(objArr[i3]);
+            Objects.requireNonNull(objArr[i3 ^ 1]);
+            return null;
         }
-        if (i == 3) {
-            return new ng9(i2, i3, new int[]{i3, i2});
-        }
-        return (i == 1) == (i2 < i3) ? new ng9(i2, i3, new int[0]) : new ng9(i3, i2, new int[0]);
-    }
-
-    public static Task N0(Callable callable) {
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        wub.c(1, new syd(callable, taskCompletionSource, (byte) 18));
-        return taskCompletionSource.getTask();
-    }
-
-    @Override // wk8
-    public final boolean A(boolean z, float f, v5a v5aVar) {
-        return false;
-    }
-
-    @Override // ux7
-    public final tad A0(View view, tad tadVar) {
-        boolean z;
-        int b;
-        int c2;
-        boolean z2;
-        int d2 = tadVar.d();
-        op opVar = (op) this.b;
-        Context context = opVar.e;
-        int d3 = tadVar.d();
-        ActionBarContextView actionBarContextView = opVar.E;
-        if (actionBarContextView == null || !(actionBarContextView.getLayoutParams() instanceof ViewGroup.MarginLayoutParams)) {
-            z = false;
-        } else {
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) opVar.E.getLayoutParams();
-            if (opVar.E.isShown()) {
-                if (opVar.m0 == null) {
-                    opVar.m0 = new Rect();
-                    opVar.n0 = new Rect();
-                }
-                Rect rect = opVar.m0;
-                Rect rect2 = opVar.n0;
-                rect.set(tadVar.b(), tadVar.d(), tadVar.c(), tadVar.a());
-                ViewGroup viewGroup = opVar.K;
-                Method method = wqc.a;
-                if (method != null) {
-                    try {
-                        method.invoke(viewGroup, rect, rect2);
-                    } catch (Exception e2) {
-                        Log.d("ViewUtils", "Could not invoke computeFitSystemWindows", e2);
-                    }
-                }
-                int i = rect.top;
-                int i2 = rect.left;
-                int i3 = rect.right;
-                ViewGroup viewGroup2 = opVar.K;
-                WeakHashMap weakHashMap = zoc.a;
-                tad a = soc.a(viewGroup2);
-                if (a == null) {
-                    c2 = 0;
-                    b = 0;
-                } else {
-                    b = a.b();
-                    c2 = a.c();
-                }
-                if (marginLayoutParams.topMargin == i && marginLayoutParams.leftMargin == i2 && marginLayoutParams.rightMargin == i3) {
-                    z2 = false;
-                } else {
-                    marginLayoutParams.topMargin = i;
-                    marginLayoutParams.leftMargin = i2;
-                    marginLayoutParams.rightMargin = i3;
-                    z2 = true;
-                }
-                if (i <= 0 || opVar.M != null) {
-                    View view2 = opVar.M;
-                    if (view2 != null) {
-                        ViewGroup.MarginLayoutParams marginLayoutParams2 = (ViewGroup.MarginLayoutParams) view2.getLayoutParams();
-                        int i4 = marginLayoutParams2.height;
-                        int i5 = marginLayoutParams.topMargin;
-                        if (i4 != i5 || marginLayoutParams2.leftMargin != b || marginLayoutParams2.rightMargin != c2) {
-                            marginLayoutParams2.height = i5;
-                            marginLayoutParams2.leftMargin = b;
-                            marginLayoutParams2.rightMargin = c2;
-                            opVar.M.setLayoutParams(marginLayoutParams2);
+        int i6 = i2 - 1;
+        if (i2 <= 128) {
+            byte[] bArr = new byte[i2];
+            Arrays.fill(bArr, (byte) -1);
+            int i7 = 0;
+            for (int i8 = 0; i8 < i; i8++) {
+                int i9 = (i8 << 1) + i3;
+                int i10 = (i7 << 1) + i3;
+                Object obj = objArr[i9];
+                Objects.requireNonNull(obj);
+                Object obj2 = objArr[i9 ^ 1];
+                Objects.requireNonNull(obj2);
+                int a = twe.a(obj.hashCode());
+                while (true) {
+                    int i11 = a & i6;
+                    int i12 = bArr[i11] & 255;
+                    if (i12 == 255) {
+                        bArr[i11] = (byte) i10;
+                        if (i7 < i8) {
+                            objArr[i10] = obj;
+                            objArr[i10 ^ 1] = obj2;
                         }
+                        i7++;
+                    } else {
+                        if (obj.equals(objArr[i12])) {
+                            int i13 = i12 ^ 1;
+                            Object obj3 = objArr[i13];
+                            Objects.requireNonNull(obj3);
+                            bt5Var = new bt5(obj, obj2, obj3);
+                            objArr[i13] = obj2;
+                            break;
+                        }
+                        a = i11 + 1;
                     }
-                } else {
-                    View view3 = new View(context);
-                    opVar.M = view3;
-                    view3.setVisibility(8);
-                    FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, marginLayoutParams.topMargin, 51);
-                    layoutParams.leftMargin = b;
-                    layoutParams.rightMargin = c2;
-                    opVar.K.addView(opVar.M, -1, layoutParams);
                 }
-                View view4 = opVar.M;
-                r7 = view4 != null;
-                if (r7 && view4.getVisibility() != 0) {
-                    View view5 = opVar.M;
-                    view5.setBackgroundColor((view5.getWindowSystemUiVisibility() & TLObject.FLAG_13) != 0 ? context.getColor(R.color.abc_decor_view_status_guard_light) : context.getColor(R.color.abc_decor_view_status_guard));
-                }
-                if (!opVar.R && r7) {
-                    d3 = 0;
-                }
-                z = r7;
-                r7 = z2;
-            } else if (marginLayoutParams.topMargin != 0) {
-                marginLayoutParams.topMargin = 0;
-                z = false;
-            } else {
-                z = false;
-                r7 = false;
             }
-            if (r7) {
-                opVar.E.setLayoutParams(marginLayoutParams);
-            }
+            return i7 == i ? bArr : new Object[]{bArr, Integer.valueOf(i7), bt5Var};
         }
-        View view6 = opVar.M;
-        if (view6 != null) {
-            view6.setVisibility(z ? 0 : 8);
-        }
-        return zoc.i(view, d2 != d3 ? tadVar.f(tadVar.b(), d3, tadVar.c(), tadVar.a()) : tadVar);
-    }
-
-    @Override // wk8
-    public final boolean B() {
-        return false;
-    }
-
-    @Override // wk8
-    public final boolean B0() {
-        return false;
-    }
-
-    @Override // lb1
-    public final boolean C(String str, eb1 eb1Var) {
-        return false;
-    }
-
-    @Override // jx7
-    public final void C0(Object obj) {
-        CharSequence charSequence = (CharSequence) obj;
-        ak0 ak0Var = (ak0) this.b;
-        if (charSequence != null) {
-            if (ak0Var.S()) {
-                ak0Var.X(charSequence);
-            }
-            lk0 lk0Var = ak0Var.m0;
-            do7 do7Var = lk0Var.q;
-            if (do7Var == null) {
-                do7Var = new do7();
-                lk0Var.q = do7Var;
-            }
-            lk0.f(do7Var, null);
-        }
-    }
-
-    @Override // vq2
-    public final void D(long j) {
-        ((zp2) this.b).presentFragment(bw1.ga(j));
-    }
-
-    @Override // i2a
-    public final boolean D1(int i) {
-        return i == ((z3a) this.b).e0;
-    }
-
-    @Override // wk8
-    public final void E(Rect rect) {
-        rect.setEmpty();
-    }
-
-    @Override // i2a
-    public final lm6 E0() {
-        return null;
-    }
-
-    @Override // wk8
-    public final View F(LaunchActivity launchActivity) {
-        return null;
-    }
-
-    public v4 G0(int i) {
-        return null;
-    }
-
-    @Override // s40
-    public final void I(tj5 tj5Var) {
-        aj2 aj2Var = ((FfmpegAudioRenderer) this.b).K;
-        Handler handler = (Handler) aj2Var.b;
-        if (handler != null) {
-            handler.post(new k40(aj2Var, tj5Var, (byte) 1));
-        }
-    }
-
-    @Override // wk8
-    public final View K() {
-        return ((nx3) this.b).J1;
-    }
-
-    public final void K0(hd1 hd1Var, Thread thread, Throwable th) {
-        u03 u03Var = (u03) this.b;
-        synchronized (u03Var) {
-            String str = "Handling uncaught exception \"" + th + "\" from thread " + thread.getName();
-            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                Log.d("FirebaseCrashlytics", str, null);
-            }
-            bne.a();
-            try {
-                try {
-                    kkc.a(((e23) u03Var.e.b).b(new s03(u03Var, System.currentTimeMillis(), th, thread, hd1Var)));
-                } catch (TimeoutException unused) {
-                    Log.e("FirebaseCrashlytics", "Cannot send reports. Timed out while fetching settings.", null);
-                }
-            } catch (Exception e2) {
-                Log.e("FirebaseCrashlytics", "Error handling uncaught exception", e2);
-            }
-        }
-    }
-
-    @Override // wk8
-    public final boolean L() {
-        return false;
-    }
-
-    public boolean L0(int i, int i2, Bundle bundle) {
-        return false;
-    }
-
-    public final JSONObject M0() {
-        FileInputStream fileInputStream;
-        JSONObject jSONObject;
-        FileInputStream fileInputStream2 = null;
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", "Checking for cached settings...", null);
-        }
-        try {
-            File file = (File) this.b;
-            if (file.exists()) {
-                fileInputStream = new FileInputStream(file);
-                try {
-                    try {
-                        jSONObject = new JSONObject(zo2.l(fileInputStream));
-                        fileInputStream2 = fileInputStream;
-                    } catch (Exception e2) {
-                        e = e2;
-                        Log.e("FirebaseCrashlytics", "Failed to fetch cached settings", e);
-                        zo2.b(fileInputStream, "Error while closing settings cache file.");
-                        return null;
+        if (i2 <= 32768) {
+            short[] sArr = new short[i2];
+            Arrays.fill(sArr, (short) -1);
+            int i14 = 0;
+            for (int i15 = 0; i15 < i; i15++) {
+                int i16 = (i15 << 1) + i3;
+                int i17 = (i14 << 1) + i3;
+                Object obj4 = objArr[i16];
+                Objects.requireNonNull(obj4);
+                Object obj5 = objArr[i16 ^ 1];
+                Objects.requireNonNull(obj5);
+                int a2 = twe.a(obj4.hashCode());
+                while (true) {
+                    int i18 = a2 & i6;
+                    int i19 = sArr[i18] & 65535;
+                    if (i19 == 65535) {
+                        sArr[i18] = (short) i17;
+                        if (i14 < i15) {
+                            objArr[i17] = obj4;
+                            objArr[i17 ^ 1] = obj5;
+                        }
+                        i14++;
+                    } else {
+                        if (obj4.equals(objArr[i19])) {
+                            int i20 = i19 ^ 1;
+                            Object obj6 = objArr[i20];
+                            Objects.requireNonNull(obj6);
+                            bt5Var = new bt5(obj4, obj5, obj6);
+                            objArr[i20] = obj5;
+                            break;
+                        }
+                        a2 = i18 + 1;
                     }
-                } catch (Throwable th) {
-                    th = th;
-                    fileInputStream2 = fileInputStream;
-                    zo2.b(fileInputStream2, "Error while closing settings cache file.");
-                    throw th;
                 }
-            } else {
-                if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-                    Log.v("FirebaseCrashlytics", "Settings file does not exist.", null);
-                }
-                jSONObject = null;
             }
-            zo2.b(fileInputStream2, "Error while closing settings cache file.");
-            return jSONObject;
-        } catch (Exception e3) {
-            e = e3;
-            fileInputStream = null;
-        } catch (Throwable th2) {
-            th = th2;
-            zo2.b(fileInputStream2, "Error while closing settings cache file.");
-            throw th;
+            return i14 == i ? sArr : new Object[]{sArr, Integer.valueOf(i14), bt5Var};
         }
-    }
-
-    @Override // wk8
-    public final int N() {
-        return 0;
-    }
-
-    @Override // z53
-    public final void O() {
-        ((p53) this.b).e.invalidate();
-    }
-
-    @Override // wk8
-    public final int Q() {
-        return ((nx3) this.b).K1;
-    }
-
-    @Override // vq2
-    public final void S() {
-        zp2 zp2Var = (zp2) this.b;
-        dn0 dn0Var = zp2Var.a;
-        wq2 wq2Var = zp2Var.w;
-        dn0Var.a(wq2Var.n && wq2Var.l == 0, true);
-        zp2Var.d.g3.O(true);
-    }
-
-    @Override // wk8
-    public final boolean T() {
-        return false;
-    }
-
-    @Override // wk8
-    public final boolean U() {
-        return false;
-    }
-
-    @Override // lb1
-    public final String V() {
-        return ((pw0) this.b).j0;
-    }
-
-    @Override // s40
-    public final void W() {
-        ((FfmpegAudioRenderer) this.b).u();
-    }
-
-    @Override // h67
-    public final Paint.FontMetricsInt X() {
-        return ((qc1) this.b).f.getEditText().getPaint().getFontMetricsInt();
-    }
-
-    @Override // wk8
-    public final qm8 Y() {
-        return null;
-    }
-
-    @Override // i2a
-    public final void Y1(ArrayList arrayList) {
-        z3a z3aVar = (z3a) this.b;
-        for (int i = 0; i < arrayList.size(); i++) {
-            z3aVar.K.add(((h2a) arrayList.get(i)).a);
-        }
-        al3 al3Var = z3aVar.V;
-        if (al3Var != null) {
-            al3Var.d(z3aVar.E0 > 0, false);
-        }
-        z3aVar.f();
-    }
-
-    @Override // wk8
-    public final boolean a0() {
-        return false;
-    }
-
-    @Override // wk8
-    public final void b() {
-        o6d o6dVar = ((nx3) this.b).i1;
-        if (o6dVar == null || !o6dVar.x) {
-            return;
-        }
-        o6dVar.a.f0();
-        o6dVar.n();
-        o6dVar.g0.d(true, true);
-    }
-
-    @Override // qra
-    public final float b0() {
-        return a10.d(9.66f, dh0.h(((jk1) this.b).U0), 0);
-    }
-
-    @Override // xe9
-    public final void c(boolean z) {
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.b;
-        chatAttachAlertPhotoLayout.a0 = z ? (byte) 1 : (byte) 0;
-        chatAttachAlertPhotoLayout.Q.h1(true);
-    }
-
-    @Override // wk8
-    public final void c0() {
-        nx3 nx3Var = (nx3) this.b;
-        nx3Var.I1 = null;
-        nx3Var.z0();
-    }
-
-    @Override // i2a
-    public final lm6 c1() {
-        return null;
-    }
-
-    @Override // vq2
-    public final void close() {
-        ((zp2) this.b).finishFragment();
-    }
-
-    @Override // s40
-    public final void d0(Exception exc) {
-        qnd.d("DecoderAudioRenderer", "Audio sink error", exc);
-        aj2 aj2Var = ((FfmpegAudioRenderer) this.b).K;
-        Handler handler = (Handler) aj2Var.b;
-        if (handler != null) {
-            handler.post(new h40(aj2Var, exc, (byte) 1));
-        }
-    }
-
-    @Override // s40
-    public final void e(int i) {
-        aj2 aj2Var = ((FfmpegAudioRenderer) this.b).K;
-        Handler handler = (Handler) aj2Var.b;
-        if (handler != null) {
-            handler.post(new he((Object) aj2Var, i, (byte) 4));
-        }
-    }
-
-    @Override // id9
-    public final boolean e0(View view) {
-        return false;
-    }
-
-    @Override // id9
-    public final void f(float f, float f2, int i, View view) {
-        e97 messageObject;
-        xg1 xg1Var = (xg1) this.b;
-        HashSet hashSet = xg1Var.r0;
-        if ((view instanceof em1) && (messageObject = ((em1) view).getMessageObject()) != null) {
-            long j = messageObject.J0;
-            if (j != -1) {
-                if (hashSet.contains(Long.valueOf(j))) {
-                    hashSet.remove(Long.valueOf(messageObject.J0));
+        int[] iArr = new int[i2];
+        Arrays.fill(iArr, -1);
+        int i21 = 0;
+        int i22 = 0;
+        while (i21 < i) {
+            int i23 = (i21 << 1) + i3;
+            int i24 = (i22 << 1) + i3;
+            Object obj7 = objArr[i23];
+            Objects.requireNonNull(obj7);
+            Object obj8 = objArr[i23 ^ i5];
+            Objects.requireNonNull(obj8);
+            int a3 = twe.a(obj7.hashCode());
+            while (true) {
+                int i25 = a3 & i6;
+                int i26 = iArr[i25];
+                if (i26 == -1) {
+                    iArr[i25] = i24;
+                    if (i22 < i21) {
+                        objArr[i24] = obj7;
+                        objArr[i24 ^ 1] = obj8;
+                    }
+                    i22++;
+                    i4 = i5;
                 } else {
-                    hashSet.add(Long.valueOf(messageObject.J0));
+                    i4 = i5;
+                    if (obj7.equals(objArr[i26])) {
+                        int i27 = i26 ^ 1;
+                        Object obj9 = objArr[i27];
+                        Objects.requireNonNull(obj9);
+                        bt5Var = new bt5(obj7, obj8, obj9);
+                        objArr[i27] = obj8;
+                        break;
+                    }
+                    a3 = i25 + 1;
+                    i5 = i4;
                 }
-                xg1Var.a1(true);
-                xg1Var.O0();
-                xg1Var.F.f();
-                return;
             }
+            i21++;
+            i5 = i4;
         }
-        xg1Var.M0(view, f, f2);
+        int i28 = i5;
+        if (i22 == i) {
+            return iArr;
+        }
+        Integer valueOf = Integer.valueOf(i22);
+        Object[] objArr2 = new Object[3];
+        objArr2[0] = iArr;
+        objArr2[i28] = valueOf;
+        objArr2[2] = bt5Var;
+        return objArr2;
     }
 
-    @Override // s40
-    public final void f0() {
-        ((FfmpegAudioRenderer) this.b).b0 = true;
-    }
-
-    @Override // wk8
-    public final boolean g() {
-        return false;
-    }
-
-    @Override // qra
-    public final int g0() {
-        jk1 jk1Var = (jk1) this.b;
-        return jk1Var.V0 + jk1Var.W0;
-    }
-
-    @Override // m5a
-    public final CharSequence getContentDescription() {
-        switch (this.a) {
-            case 11:
+    public static Object i(Object obj, Object[] objArr, int i, int i2, Object obj2) {
+        if (obj2 == null) {
+            return null;
+        }
+        if (i == 1) {
+            Object obj3 = objArr[i2];
+            Objects.requireNonNull(obj3);
+            if (!obj3.equals(obj2)) {
                 return null;
-            default:
-                return " ";
-        }
-    }
-
-    @Override // wk8
-    public final long getDuration() {
-        return 0L;
-    }
-
-    @Override // xe9
-    public final boolean h(int i) {
-        return ((ChatAttachAlertPhotoLayout) this.b).S.d(i) == 0;
-    }
-
-    @Override // xe9
-    public final void h0(View view, boolean z) {
-        if (z == ((ChatAttachAlertPhotoLayout) this.b).W && (view instanceof le8)) {
-            le8 le8Var = (le8) view;
-            le8Var.y.d(le8Var);
-        }
-    }
-
-    @Override // s40
-    public final void i(boolean z) {
-        aj2 aj2Var = ((FfmpegAudioRenderer) this.b).K;
-        Handler handler = (Handler) aj2Var.b;
-        if (handler != null) {
-            handler.post(new mic((byte) 3, aj2Var, z));
-        }
-    }
-
-    @Override // m5a
-    public final int i0() {
-        byte b = this.a;
-        return 0;
-    }
-
-    @Override // wk8
-    public final long k() {
-        return 0L;
-    }
-
-    @Override // wk8
-    public final void l0() {
-        ((nx3) this.b).A0();
-    }
-
-    @Override // s40
-    public final void m(long j) {
-        FfmpegAudioRenderer ffmpegAudioRenderer = (FfmpegAudioRenderer) this.b;
-        ffmpegAudioRenderer.i0 = true;
-        aj2 aj2Var = ffmpegAudioRenderer.K;
-        Handler handler = (Handler) aj2Var.b;
-        if (handler != null) {
-            handler.post(new wt((Object) aj2Var, j, (byte) 2));
-        }
-    }
-
-    @Override // m5a
-    public final void n(boolean z, float f) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 11:
-                wl0.j1 = f;
-                bua buaVar = ((wl0) obj).h1;
-                buaVar.L();
-                buaVar.N();
-                break;
-            default:
-                yvb yvbVar = (yvb) ((b01) obj);
-                int i = (int) (lvb.q * 100.0f);
-                int i2 = (int) (f * 100.0f);
-                lvb.q = f;
-                if (i != i2) {
-                    ThemeActivity themeActivity = yvbVar.f.e;
-                    dd9 dd9Var = (dd9) themeActivity.b.L(themeActivity.g0);
-                    if (dd9Var != null) {
-                        ((tsb) dd9Var.a).setText(ag6.a0("AutoNightBrightnessInfo", null, 2131753779, Integer.valueOf((int) (lvb.q * 100.0f))));
-                    }
-                    lvb.E(true);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // wk8
-    public final int n0() {
-        return ((nx3) this.b).L1;
-    }
-
-    @Override // i2a
-    public final void o(int i) {
-        z3a z3aVar = (z3a) this.b;
-        z3aVar.E0--;
-        z3aVar.f0 = i;
-        if (z3aVar.g0 != i) {
-            z3aVar.s.clear();
-        }
-        if (z3aVar.h0 != i) {
-            z3aVar.J.clear();
-        }
-        z3aVar.O = true;
-        al3 al3Var = z3aVar.V;
-        if (al3Var != null) {
-            al3Var.d(z3aVar.E0 > 0, true);
-        }
-        z3aVar.f();
-        al3 al3Var2 = z3aVar.V;
-        if (al3Var2 != null) {
-            al3Var2.c();
-        }
-    }
-
-    @Override // wk8
-    public final float o0() {
-        return 0.0f;
-    }
-
-    @Override // lb1
-    public final void onDismiss() {
-        pw0 pw0Var = (pw0) this.b;
-        pw0Var.v("scan_qr_popup_closed", null);
-        pw0Var.i0 = false;
-    }
-
-    @Override // wk8
-    public final int p() {
-        return 0;
-    }
-
-    @Override // s40
-    public final void r(tj5 tj5Var) {
-        aj2 aj2Var = ((FfmpegAudioRenderer) this.b).K;
-        Handler handler = (Handler) aj2Var.b;
-        if (handler != null) {
-            handler.post(new k40(aj2Var, tj5Var, (byte) 0));
-        }
-    }
-
-    @Override // xe9
-    public final boolean r0(int i) {
-        ws6 M = ((ChatAttachAlertPhotoLayout) this.b).S.M(i);
-        return M != null && ChatAttachAlertPhotoLayout.L1.containsKey(Integer.valueOf(M.C));
-    }
-
-    @Override // wk8
-    public final boolean s() {
-        return false;
-    }
-
-    @Override // qra
-    public final void t(boolean z) {
-        Runnable runnable = ((jk1) this.b).S0;
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    @Override // s40
-    public final void u() {
-        ((FfmpegAudioRenderer) this.b).h0 = true;
-    }
-
-    @Override // lb1
-    public final void v(String str) {
-        pw0 pw0Var = (pw0) this.b;
-        try {
-            pw0Var.Q = System.currentTimeMillis();
-            pw0Var.v("qr_text_received", new JSONObject().put("data", str));
-        } catch (JSONException e2) {
-            ef4.g(e2, true);
-        }
-    }
-
-    @Override // wk8
-    public final boolean w0() {
-        return true;
-    }
-
-    @Override // m5a
-    public final void x() {
-        switch (this.a) {
-            case 11:
-                ((wl0) this.b).h1.N();
-                break;
-        }
-    }
-
-    public v4 x0(int i) {
-        return null;
-    }
-
-    @Override // h67
-    public final void y0(int i, int i2, CharSequence charSequence, boolean z) {
-        kc1 kc1Var = ((qc1) this.b).f;
-        if (kc1Var == null) {
-            return;
-        }
-        try {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(kc1Var.getText());
-            spannableStringBuilder.replace(i, i2 + i, charSequence);
-            if (z) {
-                ux3.l(spannableStringBuilder, kc1Var.getEditText().getPaint().getFontMetricsInt(), false);
             }
-            kc1Var.setText(spannableStringBuilder);
-            kc1Var.setSelection(i + charSequence.length());
-        } catch (Exception e2) {
-            ef4.g(e2, true);
+            Object obj4 = objArr[i2 ^ 1];
+            Objects.requireNonNull(obj4);
+            return obj4;
+        }
+        if (obj == null) {
+            return null;
+        }
+        if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            int length = bArr.length - 1;
+            int a = twe.a(obj2.hashCode());
+            while (true) {
+                int i3 = a & length;
+                int i4 = bArr[i3] & 255;
+                if (i4 == 255) {
+                    return null;
+                }
+                if (obj2.equals(objArr[i4])) {
+                    return objArr[i4 ^ 1];
+                }
+                a = i3 + 1;
+            }
+        } else if (obj instanceof short[]) {
+            short[] sArr = (short[]) obj;
+            int length2 = sArr.length - 1;
+            int a2 = twe.a(obj2.hashCode());
+            while (true) {
+                int i5 = a2 & length2;
+                int i6 = sArr[i5] & 65535;
+                if (i6 == 65535) {
+                    return null;
+                }
+                if (obj2.equals(objArr[i6])) {
+                    return objArr[i6 ^ 1];
+                }
+                a2 = i5 + 1;
+            }
+        } else {
+            int[] iArr = (int[]) obj;
+            int length3 = iArr.length - 1;
+            int a3 = twe.a(obj2.hashCode());
+            while (true) {
+                int i7 = a3 & length3;
+                int i8 = iArr[i7];
+                if (i8 == -1) {
+                    return null;
+                }
+                if (obj2.equals(objArr[i8])) {
+                    return objArr[i8 ^ 1];
+                }
+                a3 = i7 + 1;
+            }
         }
     }
 
-    @Override // wk8
-    public final boolean z() {
-        nx3 nx3Var = (nx3) this.b;
-        return (nx3Var.J1 == nx3Var.h1 && nx3Var.t1 && "inapp".equals(kh7.s1(nx3Var.a).n4.T0.f)) ? false : true;
+    @Override // ct5
+    public final kg9 c() {
+        return new kg9(this, this.e, 0, this.f);
     }
 
-    @Override // s40
-    public final void z0(long j, int i, long j2) {
-        aj2 aj2Var = ((FfmpegAudioRenderer) this.b).K;
-        Handler handler = (Handler) aj2Var.b;
-        if (handler != null) {
-            handler.post(new j40((Object) aj2Var, i, j, j2, (byte) 0));
+    @Override // ct5
+    public final lg9 d() {
+        return new lg9(this, new mg9(0, this.f, this.e));
+    }
+
+    @Override // ct5
+    public final ss5 e() {
+        return new mg9(1, this.f, this.e);
+    }
+
+    @Override // ct5, java.util.Map
+    public final Object get(Object obj) {
+        Object i = i(this.d, this.e, this.f, 0, obj);
+        if (i == null) {
+            return null;
         }
+        return i;
     }
 
-    private final void J0() {
-    }
-
-    @Override // wk8
-    public final void P() {
-    }
-
-    @Override // wk8
-    public final void j() {
-    }
-
-    @Override // s40
-    public final void t0() {
-    }
-
-    @Override // z53
-    public final void v0() {
-    }
-
-    @Override // s40
-    public final void y() {
-    }
-
-    @Override // wk8
-    public final void D0(int i) {
-    }
-
-    @Override // h67
-    public final void F0(String str) {
-    }
-
-    @Override // wk8
-    public final void G(View view) {
-    }
-
-    @Override // wk8
-    public final void J(View view) {
-    }
-
-    @Override // wk8
-    public final void M(al8 al8Var) {
-    }
-
-    @Override // wk8
-    public final void R(float f) {
-    }
-
-    @Override // z53
-    public final void Z(boolean z) {
-    }
-
-    public void a(int i) {
-    }
-
-    @Override // wk8
-    public final void d(long j) {
-    }
-
-    @Override // wk8
-    public final void j0(View view) {
-    }
-
-    @Override // wk8
-    public final void l(View view) {
-    }
-
-    @Override // lb1
-    public final void m0(sm7 sm7Var) {
-    }
-
-    public void p0(int i) {
-    }
-
-    @Override // z53
-    public final void q0(boolean z) {
-    }
-
-    @Override // wk8
-    public final void q(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-    }
-
-    @Override // wk8
-    public final void s0(int i, ArrayList arrayList) {
-    }
-
-    @Override // id9
-    public final void H(View view, float f, float f2) {
-    }
-
-    @Override // h67
-    public final void k0(TLRPC.TL_document tL_document, String str, Object obj) {
-    }
-
-    @Override // wk8
-    public final void u0(Canvas canvas, int i, int i2) {
-    }
-
-    @Override // h67
-    public final void w(TLRPC.BotInlineResult botInlineResult, boolean z, int i) {
-    }
-
-    public ng9(Looper looper) {
-        this.a = (byte) 1;
-        qf9 qf9Var = new qf9(looper);
-        Looper.getMainLooper();
-        this.b = qf9Var;
-    }
-
-    public ng9(Set set) {
-        this.a = (byte) 0;
-        this.b = new HashMap();
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            mg9 mg9Var = (mg9) it.next();
-            HashMap hashMap = (HashMap) this.b;
-            mg9Var.getClass();
-            hashMap.put(m73.class, mg9Var.a);
-        }
-    }
-
-    public /* synthetic */ ng9(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    public ng9(jg4 jg4Var) {
-        this.a = (byte) 14;
-        this.b = new File((File) jg4Var.c, "com.crashlytics.settings.json");
-    }
-
-    public ng9(boolean z) {
-        this.a = (byte) 7;
-        this.b = new AtomicBoolean(z);
-    }
-
-    public ng9(int i, int i2, int[] iArr) {
-        this.a = (byte) 9;
-        pv5[] pv5VarArr = new pv5[(iArr.length / 2) + 1];
-        this.b = pv5VarArr;
-        pv5 pv5Var = new pv5(i, i2);
-        int i3 = 0;
-        pv5VarArr[0] = pv5Var;
-        while (i3 < iArr.length / 2) {
-            int i4 = i3 + 1;
-            int i5 = i3 << 1;
-            ((pv5[]) this.b)[i4] = new pv5(iArr[i5], iArr[i5 + 1]);
-            i3 = i4;
-        }
+    @Override // java.util.Map
+    public final int size() {
+        return this.f;
     }
 }

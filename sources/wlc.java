@@ -1,40 +1,85 @@
 // default package
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
+import android.os.Parcel;
+import android.util.SparseIntArray;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class wlc implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ VideoCapturerDevice b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
+public final class wlc extends vlc {
+    public final SparseIntArray d;
+    public final Parcel e;
+    public final int f;
+    public final int g;
+    public final String h;
+    public int i;
+    public int j;
+    public int k;
 
-    public /* synthetic */ wlc(VideoCapturerDevice videoCapturerDevice, int i, long j) {
-        this.b = videoCapturerDevice;
-        this.d = i;
-        this.c = j;
+    public wlc(Parcel parcel) {
+        this(parcel, parcel.dataPosition(), parcel.dataSize(), "", new ht(0), new ht(0), new ht(0));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        VideoCapturerDevice videoCapturerDevice = this.b;
-        switch (b) {
-            case 0:
-                videoCapturerDevice.lambda$onStateChanged$6(i, j);
-                break;
-            default:
-                videoCapturerDevice.lambda$onStateChanged$7(j, i);
-                break;
+    @Override // vlc
+    public final wlc a() {
+        Parcel parcel = this.e;
+        int dataPosition = parcel.dataPosition();
+        int i = this.j;
+        if (i == this.f) {
+            i = this.g;
+        }
+        return new wlc(parcel, dataPosition, i, f10.k(new StringBuilder(), this.h, "  "), this.a, this.b, this.c);
+    }
+
+    @Override // vlc
+    public final boolean e(int i) {
+        while (true) {
+            int i2 = this.j;
+            int i3 = this.k;
+            if (i2 >= this.g) {
+                return i3 == i;
+            }
+            if (i3 == i) {
+                return true;
+            }
+            if (String.valueOf(i3).compareTo(String.valueOf(i)) > 0) {
+                return false;
+            }
+            int i4 = this.j;
+            Parcel parcel = this.e;
+            parcel.setDataPosition(i4);
+            int readInt = parcel.readInt();
+            this.k = parcel.readInt();
+            this.j += readInt;
         }
     }
 
-    public /* synthetic */ wlc(VideoCapturerDevice videoCapturerDevice, long j, int i) {
-        this.b = videoCapturerDevice;
-        this.c = j;
-        this.d = i;
+    @Override // vlc
+    public final void i(int i) {
+        int i2 = this.i;
+        SparseIntArray sparseIntArray = this.d;
+        Parcel parcel = this.e;
+        if (i2 >= 0) {
+            int i3 = sparseIntArray.get(i2);
+            int dataPosition = parcel.dataPosition();
+            parcel.setDataPosition(i3);
+            parcel.writeInt(dataPosition - i3);
+            parcel.setDataPosition(dataPosition);
+        }
+        this.i = i;
+        sparseIntArray.put(i, parcel.dataPosition());
+        parcel.writeInt(0);
+        parcel.writeInt(i);
+    }
+
+    public wlc(Parcel parcel, int i, int i2, String str, ht htVar, ht htVar2, ht htVar3) {
+        super(htVar, htVar2, htVar3);
+        this.d = new SparseIntArray();
+        this.i = -1;
+        this.k = -1;
+        this.e = parcel;
+        this.f = i;
+        this.g = i2;
+        this.j = i;
+        this.h = str;
     }
 }

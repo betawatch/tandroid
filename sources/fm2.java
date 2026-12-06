@@ -1,43 +1,33 @@
 // default package
 
-import android.os.IBinder;
-import android.os.RemoteException;
-import android.util.Log;
-import java.util.HashMap;
-import java.util.Map;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class fm2 {
-    public final HashMap a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class fm2 extends MetricAffectingSpan {
+    public static final Typeface[] c;
+    public final int a;
+    public final int b;
 
-    public fm2(byte b) {
-        switch (b) {
-            case 1:
-                this.a = new HashMap();
-                break;
-            default:
-                this.a = new HashMap();
-                break;
-        }
+    static {
+        Typeface typeface = Typeface.MONOSPACE;
+        c = new Typeface[]{typeface, Typeface.create(typeface, 1), Typeface.create(typeface, 2), Typeface.create(typeface, 3)};
     }
 
-    public final void a(IBinder iBinder) {
-        synchronized (this.a) {
-            if (iBinder != null) {
-                iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
-            }
-            new dve();
-            for (Map.Entry entry : this.a.entrySet()) {
-                if (entry.getValue() != null) {
-                    throw new ClassCastException();
-                }
-                try {
-                    throw null;
-                } catch (RemoteException unused) {
-                    Log.w("WearableClient", "onPostInitHandler: Didn't add: " + String.valueOf(entry.getKey()) + "/null");
-                }
-            }
-        }
+    public fm2(int i) {
+        this.b = i;
+        this.a = ((i & 256) != 0 ? 1 : 0) | ((i & 512) != 0 ? 2 : 0);
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        updateMeasureState(textPaint);
+    }
+
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTypeface(c[this.a]);
     }
 }

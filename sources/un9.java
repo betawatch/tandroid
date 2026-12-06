@@ -1,54 +1,131 @@
 // default package
 
-import android.text.SpannableString;
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_iv;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.ViewPropertyAnimator;
+import android.widget.ImageView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class un9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zs9 b;
+public final class un9 extends ImageView implements kvb {
+    public final int a;
+    public int b;
+    public boolean c;
+    public boolean d;
+    public byte e;
+    public int f;
+    public final nvb h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
 
-    public /* synthetic */ un9(zs9 zs9Var, byte b) {
-        this.a = b;
-        this.b = zs9Var;
+    public un9(int i, nvb nvbVar, Context context) {
+        super(context);
+        this.e = (byte) 20;
+        this.f = svb.d6;
+        this.n = true;
+        this.s = true;
+        this.b = i;
+        this.a = i;
+        this.h = nvbVar;
+        if (i != 0) {
+            setImageResource(i);
+        }
+        setScaleType(ImageView.ScaleType.CENTER);
+        b7f.a(this);
+        updateColors();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.w();
-                break;
-            default:
-                zs9 zs9Var = this.b;
-                zs9Var.H = null;
-                kl0 kl0Var = zs9Var.y;
-                if (kl0Var != null) {
-                    TL_iv.PageBlock pageBlock = kl0Var.b;
-                    if ((pageBlock instanceof TL_iv.pageBlockPreformatted) && !TextUtils.isEmpty(((TL_iv.pageBlockPreformatted) pageBlock).language)) {
-                        String obj = zs9Var.f.getText().toString();
-                        if (!obj.equals(zs9Var.I)) {
-                            kl0 kl0Var2 = zs9Var.y;
-                            String str = ((TL_iv.pageBlockPreformatted) kl0Var2.b).language;
-                            int i = zs9Var.J + 1;
-                            zs9Var.J = i;
-                            qq2 qq2Var = new qq2(zs9Var, i, kl0Var2, obj, (byte) 6);
-                            nt8 nt8Var = cm2.a;
-                            SpannableString spannableString = new SpannableString(obj);
-                            String b = nt8.b(str);
-                            if (!b.isEmpty() && spannableString.length() != 0) {
-                                cm2.a.d(spannableString.toString(), b, new e92((Object) spannableString, (Object) qq2Var, (byte) 8));
-                                break;
-                            } else {
-                                pl.e3(new xb2(qq2Var, spannableString, (byte) 19));
-                                break;
-                            }
-                        }
-                    }
-                }
-                break;
+    public final void a() {
+        e(this.a);
+    }
+
+    @Override // kvb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(svb.Di));
+        hashSet.add(Integer.valueOf(svb.G6));
+        hashSet.add(Integer.valueOf(svb.i6));
+        hashSet.add(Integer.valueOf(this.f));
+    }
+
+    public final void b() {
+        if (this.s) {
+            this.s = false;
+            updateColors();
+        }
+    }
+
+    public final void c(int i) {
+        if (this.f == i) {
+            return;
+        }
+        this.f = i;
+        updateColors();
+    }
+
+    public final void d() {
+        this.c = true;
+        wn9 wn9Var = new wn9(getContext(), this.b);
+        wn9Var.d = this.f;
+        wn9Var.a(this.d);
+        setImageDrawable(wn9Var);
+    }
+
+    public final void e(int i) {
+        if (this.b == i) {
+            return;
+        }
+        this.b = i;
+        if (!this.c) {
+            ul.N3(this, i);
+            return;
+        }
+        wn9 wn9Var = new wn9(getContext(), i);
+        wn9Var.d = this.f;
+        wn9Var.a(this.d);
+        ul.O3(this, wn9Var);
+    }
+
+    @Override // android.view.View
+    public void setEnabled(boolean z) {
+        if (this.n == z) {
+            return;
+        }
+        setClickable(z);
+        ViewPropertyAnimator animate = animate();
+        this.n = z;
+        animate.alpha(z ? 1.0f : 0.5f).setDuration(320L).setInterpolator(n63.h).start();
+    }
+
+    public void setPremiumLocked(boolean z) {
+        this.d = z;
+        if (getDrawable() instanceof wn9) {
+            ((wn9) getDrawable()).a(z);
+        }
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public void setSelected(boolean z) {
+        if (this.r == z) {
+            return;
+        }
+        this.r = z;
+        updateColors();
+    }
+
+    @Override // kvb
+    public final void updateColors() {
+        boolean z = this.r;
+        nvb nvbVar = this.h;
+        if (!z) {
+            setBackground(svb.Z(svb.w0(this.f, nvbVar), svb.w0(svb.i6, nvbVar), ul.M(this.e), ul.M(this.e)));
+            setColorFilter(new PorterDuffColorFilter(svb.w0(svb.G6, nvbVar), PorterDuff.Mode.SRC_IN));
+        } else {
+            int x0 = svb.x0(null, this.s ? svb.Di : svb.G6, false);
+            setBackground(svb.Z(svb.v(svb.w0(this.f, nvbVar), svb.r1(0.1f, x0)), svb.r1(0.1f, x0), ul.M(this.e), ul.M(this.e)));
+            setColorFilter(new PorterDuffColorFilter(x0, PorterDuff.Mode.SRC_IN));
         }
     }
 }

@@ -1,46 +1,18 @@
 // default package
 
 import android.content.Context;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class v71 extends y61 {
-    public final /* synthetic */ w71 f0;
+public final class v71 extends s71 {
+    public final /* synthetic */ d81 d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v71(w71 w71Var, Context context) {
-        super(context, 11, y61.a0, 0, y61.b0);
-        this.f0 = w71Var;
-    }
-
-    @Override // y61
-    public final void c(int i, boolean z) {
-        y71 y71Var = (y71) this.f0.f;
-        if (!z) {
-            y71Var.b.s1();
-            return;
-        }
-        int i2 = -1;
-        if (i == 8) {
-            i = -1;
-        }
-        int i3 = 0;
-        while (true) {
-            if (i3 < y71Var.g0.size()) {
-                u71 u71Var = (u71) y71Var.g0.get(i3);
-                if (u71Var != null && u71Var.a == 11 && u71Var.f == i) {
-                    i2 = i3;
-                    break;
-                }
-                i3++;
-            } else {
-                break;
-            }
-        }
-        if (i2 >= 0) {
-            y71Var.b.j1(new ge(i2, (byte) 2), 0, true);
-        } else {
-            y71Var.b.s1();
-        }
+    public v71(d81 d81Var, Context context) {
+        super(context);
+        this.d = d81Var;
+        ((ViewGroup.MarginLayoutParams) this.a.getLayoutParams()).topMargin = ul.M(5.0f);
+        this.a.setOnClickListener(new k1(this, (byte) 27));
     }
 }

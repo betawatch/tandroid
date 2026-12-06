@@ -1,33 +1,60 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.Comparator;
+import org.telegram.messenger.support.LongSparseIntArray;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class th4 implements RequestDelegate {
+public final /* synthetic */ class th4 implements Comparator {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ri4 b;
+    public final /* synthetic */ LongSparseIntArray b;
 
-    public /* synthetic */ th4(ri4 ri4Var, byte b) {
+    public /* synthetic */ th4(LongSparseIntArray longSparseIntArray, byte b) {
         this.a = b;
-        this.b = ri4Var;
+        this.b = longSparseIntArray;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
         byte b = this.a;
-        byte b2 = 29;
-        ri4 ri4Var = this.b;
+        LongSparseIntArray longSparseIntArray = this.b;
+        Long l = (Long) obj;
+        Long l2 = (Long) obj2;
         switch (b) {
             case 0:
-                pl.e3(new d24(ri4Var, tLObject, (byte) 29));
+                int i = longSparseIntArray.get(l.longValue());
+                int i2 = longSparseIntArray.get(l2.longValue());
+                if (i <= i2) {
+                    if (i < i2) {
+                        break;
+                    }
+                } else {
+                    break;
+                }
+                break;
+            case 1:
+                int i3 = longSparseIntArray.get(l.longValue());
+                int i4 = longSparseIntArray.get(l2.longValue());
+                if (i3 <= i4) {
+                    if (i3 < i4) {
+                        break;
+                    }
+                } else {
+                    break;
+                }
                 break;
             default:
-                ri4Var.getClass();
-                pl.e3(new dx2(ri4Var, tL_error, tLObject, b2));
+                int i5 = longSparseIntArray.get(l.longValue());
+                int i6 = longSparseIntArray.get(l2.longValue());
+                if (i5 >= i6) {
+                    if (i5 > i6) {
+                        break;
+                    }
+                } else {
+                    break;
+                }
                 break;
         }
+        return -1;
     }
 }

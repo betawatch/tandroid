@@ -1,26 +1,22 @@
 // default package
 
-import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.Intent;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class p00 extends BroadcastReceiver {
-    public final o84 a;
-    public final gob b;
-    public final /* synthetic */ bl4 c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class p00 extends View {
+    public final /* synthetic */ float a;
 
-    public p00(bl4 bl4Var, gob gobVar, o84 o84Var) {
-        this.c = bl4Var;
-        this.b = gobVar;
-        this.a = o84Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p00(Context context, float f) {
+        super(context);
+        this.a = f;
     }
 
-    @Override // android.content.BroadcastReceiver
-    public final void onReceive(Context context, Intent intent) {
-        if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
-            this.b.e(new f00(this, (byte) 2));
-        }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.a), TLObject.FLAG_30), i2);
     }
 }

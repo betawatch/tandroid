@@ -1,31 +1,132 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import org.telegram.messenger.beta.R;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class y12 extends c02 {
-    public final /* synthetic */ w22 z0;
+public final class y12 extends tw3 {
+    public boolean d0;
+    public int e0;
+    public int f0;
+    public ValueAnimator g0;
+    public final /* synthetic */ b32 h0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y12(w22 w22Var, hvb hvbVar, Context context) {
-        super(R.drawable.send_plane_24, hvbVar, context, false);
-        this.z0 = w22Var;
+    public y12(b32 b32Var, Context context, k22 k22Var, nvb nvbVar) {
+        super(context, k22Var, null, 1, true, nvbVar);
+        this.h0 = b32Var;
     }
 
-    @Override // c02
-    public final boolean b() {
-        return false;
+    @Override // tw3
+    public final void c() {
+        this.h0.M1.invalidate();
     }
 
-    @Override // c02
-    public final boolean c() {
-        return !this.z0.d2;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.d0) {
+            fw3 editText = this.h0.N1.getEditText();
+            editText.setOffsetY(editText.getOffsetY() - ((this.f0 - editText.getScrollY()) + (this.e0 - editText.getMeasuredHeight())));
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
+            ofFloat.addUpdateListener(new zk(this, editText, (byte) 8));
+            ValueAnimator valueAnimator = this.g0;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.g0 = ofFloat;
+            ofFloat.setDuration(200L);
+            ofFloat.setInterpolator(n63.f);
+            ofFloat.start();
+            this.d0 = false;
+        }
+        super.dispatchDraw(canvas);
     }
 
-    @Override // c02
-    public final int getFillColor() {
-        return lvb.v0(lvb.S5, this.z0.a);
+    @Override // tw3
+    public final void f() {
+        super/*cz*/.dismiss();
+    }
+
+    @Override // tw3
+    public final void g() {
+        super.g();
+        w44 emojiView = getEmojiView();
+        if (emojiView != null) {
+            emojiView.x0 = false;
+            emojiView.x2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(this.h0.T.e);
+        }
+    }
+
+    @Override // tw3
+    public final void j(ActionMode actionMode, Menu menu) {
+        e eVar = this.h0.k1;
+        if (eVar instanceof gw1) {
+            gw1.E6(menu, ((gw1) eVar).h, true, true, true, true);
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        b32 b32Var = this.h0;
+        y12 y12Var = b32Var.N1;
+        if (!b32Var.A2) {
+            if (motionEvent.getX() <= y12Var.getEditText().getLeft() || motionEvent.getX() >= y12Var.getEditText().getRight() || motionEvent.getY() <= y12Var.getEditText().getTop() || motionEvent.getY() >= y12Var.getEditText().getBottom()) {
+                b32Var.A0(y12Var.getEditText(), false);
+            } else {
+                b32Var.A0(y12Var.getEditText(), true);
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.h0.l1();
+    }
+
+    @Override // tw3
+    public final void r() {
+        this.h0.i1();
+    }
+
+    @Override // tw3
+    public final void t(int i, int i2) {
+        b32 b32Var = this.h0;
+        v12 v12Var = b32Var.M1;
+        boolean z = false;
+        if (TextUtils.isEmpty(getEditText().getText())) {
+            getEditText().animate().cancel();
+            getEditText().setOffsetY(0.0f);
+            this.d0 = false;
+        } else {
+            this.d0 = true;
+            this.e0 = getEditText().getMeasuredHeight();
+            this.f0 = getEditText().getScrollY();
+            invalidate();
+        }
+        if (!b32Var.h1) {
+            if (i2 > 2 && !TextUtils.isEmpty(getEditText().getText().toString().trim())) {
+                z = true;
+            }
+            b32Var.Z0(z);
+        }
+        b32Var.a3 = v12Var.getTop() + b32Var.o3.a + b32Var.Z2;
+        v12Var.invalidate();
+        b32Var.l1();
+    }
+
+    @Override // tw3
+    public final void x() {
+        this.h0.q3 = true;
     }
 }

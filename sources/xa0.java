@@ -1,44 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class xa0 {
-    public final String a;
-    public final long b;
-    public final long c;
+public final class xa0 extends ga4 {
+    public final Integer a;
 
-    public xa0(long j, long j2, String str) {
-        this.a = str;
-        this.b = j;
-        this.c = j2;
+    public xa0(Integer num) {
+        this.a = num;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof xa0) {
-            xa0 xa0Var = (xa0) obj;
-            if (this.a.equals(xa0Var.a) && this.b == xa0Var.b && this.c == xa0Var.c) {
-                return true;
-            }
+        if (!(obj instanceof ga4)) {
+            return false;
         }
-        return false;
+        Integer num = this.a;
+        xa0 xa0Var = (xa0) ((ga4) obj);
+        return num == null ? xa0Var.a == null : num.equals(xa0Var.a);
     }
 
     public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        long j = this.b;
-        long j2 = this.c;
-        return ((hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
+        Integer num = this.a;
+        return 1000003 ^ (num == null ? 0 : num.hashCode());
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("InstallationTokenResult{token=");
-        sb.append(this.a);
-        sb.append(", tokenExpirationTimestamp=");
-        sb.append(this.b);
-        sb.append(", tokenCreationTimestamp=");
-        return wx6.q(sb, this.c, "}");
+        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
     }
 }

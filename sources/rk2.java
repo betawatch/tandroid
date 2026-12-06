@@ -1,31 +1,27 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class rk2 implements mua {
+    public final /* synthetic */ pk2 a;
+    public final /* synthetic */ tk2 b;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public interface rk2 {
-    void E1(View view, float f, float f2);
+    public rk2(tk2 tk2Var, pk2 pk2Var) {
+        this.b = tk2Var;
+        this.a = pk2Var;
+    }
 
-    void I(float f, float f2);
+    @Override // mua
+    public final void j(int i) {
+        tk2 tk2Var = this.b;
+        tk2Var.p1 = i;
+        tk2Var.z0(true);
+    }
 
-    boolean W0(float f, float f2);
-
-    boolean Y0(View view, float f, float f2);
-
-    boolean Z1();
-
-    boolean e0();
-
-    long getLongPressDuration();
-
-    void j(View view, float f, float f2);
-
-    void m(float f, float f2);
-
-    void p0();
-
-    void s(View view, float f, float f2);
-
-    void w0();
+    @Override // mua
+    public final void n() {
+        int measuredHeight = this.b.j1.getMeasuredHeight();
+        pk2 pk2Var = this.a;
+        pk2Var.z(0 - pk2Var.getScrollX(), measuredHeight - pk2Var.getScrollY(), false);
+    }
 }

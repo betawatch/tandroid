@@ -1,13 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public abstract class frb implements Runnable {
-    public long a;
-    public boolean b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-    public frb(long j, boolean z) {
-        this.a = j;
-        this.b = z;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class frb extends ReplacementSpan {
+    public float a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Paint d;
+
+    public frb(int i, Paint paint, String str) {
+        this.b = str;
+        this.c = i;
+        this.d = paint;
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2 = (i3 + i5) / 2.0f;
+        float M = ul.M(19.0f);
+        paint.setColor(this.c);
+        float f3 = M / 2.0f;
+        canvas.drawRoundRect(f, f2 - f3, f + this.a + ul.M(11.33f), f2 + f3, f3, f3, this.d);
+        canvas.drawText(this.b, ul.O(5.66f) + f, i5 - ul.M(6.0f), paint);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        float O = ul.O(11.33f);
+        float measureText = paint.measureText(this.b);
+        this.a = measureText;
+        return (int) (O + measureText);
     }
 }

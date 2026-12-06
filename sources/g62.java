@@ -1,71 +1,50 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g62 implements pj, jd9, wbd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatAttachAlertPhotoLayout b;
+public final class g62 implements TextureView.SurfaceTextureListener {
+    public final TextureView.SurfaceTextureListener a;
+    public final /* synthetic */ h62 b;
 
-    public /* synthetic */ g62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
-        this.a = b;
-        this.b = chatAttachAlertPhotoLayout;
+    public g62(h62 h62Var, TextureView.SurfaceTextureListener surfaceTextureListener) {
+        this.b = h62Var;
+        this.a = surfaceTextureListener;
     }
 
-    @Override // wbd
-    public final void b(float f) {
-        boolean z = ChatAttachAlertPhotoLayout.J1;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
-        c72 c72Var = chatAttachAlertPhotoLayout.e0;
-        if (c72Var != null) {
-            chatAttachAlertPhotoLayout.N0 = f;
-            c72Var.setZoom(f);
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
         }
-        chatAttachAlertPhotoLayout.M0(true);
     }
 
-    @Override // jd9
-    public final boolean c(int i, View view) {
-        boolean z = ChatAttachAlertPhotoLayout.J1;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
-        w22 w22Var = chatAttachAlertPhotoLayout.d;
-        if (!w22Var.c2) {
-            if (i == 0 && chatAttachAlertPhotoLayout.f1 == chatAttachAlertPhotoLayout.g1) {
-                q22 q22Var = w22Var.d3;
-                if (q22Var != null) {
-                    q22Var.u0(0, false, true, 0, 0, 0L, w22Var.w0(), false, 0L);
-                }
-                return true;
-            }
-            if (view instanceof le8) {
-                ye9 ye9Var = chatAttachAlertPhotoLayout.U;
-                boolean z2 = !((le8) view).b();
-                chatAttachAlertPhotoLayout.W = z2;
-                ye9Var.d(i, view, z2);
-            }
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        return surfaceTextureListener == null || surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
         }
-        return false;
     }
 
-    @Override // pj
-    public final void y(int i, int i2, boolean z) {
-        byte b = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
-        switch (b) {
-            case 0:
-                boolean z2 = ChatAttachAlertPhotoLayout.J1;
-                w22 w22Var = chatAttachAlertPhotoLayout.d;
-                w22Var.C();
-                w22Var.d3.u0(7, false, z, i, 0, 0L, w22Var.w0(), false, 0L);
-                break;
-            default:
-                boolean z3 = ChatAttachAlertPhotoLayout.J1;
-                w22 w22Var2 = chatAttachAlertPhotoLayout.d;
-                w22Var2.C();
-                w22Var2.d3.u0(4, true, z, i, 0, 0L, w22Var2.w0(), false, 0L);
-                break;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
+        }
+        h62 h62Var = this.b;
+        if (h62Var.S && t25.f().a) {
+            h62Var.d.e.g();
         }
     }
 }

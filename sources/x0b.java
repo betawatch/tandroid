@@ -1,49 +1,206 @@
 // default package
 
 import android.content.Context;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.Path;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public final class x0b extends View {
-    public final Paint a;
-    public final um b;
-    public final um c;
-    public float d;
-    public float e;
+    public final TextPaint a;
+    public final ta6 b;
+    public final Paint c;
+    public final Paint d;
+    public StaticLayout e;
+    public boolean f;
+    public int h;
+    public int n;
+    public BitmapShader r;
+    public Matrix s;
+    public Matrix w;
+    public CharSequence x;
 
     public x0b(Context context) {
         super(context);
+        this.h = ul.M(6.0f);
+        this.n = ul.M(2.0f);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(ul.M(13.0f));
         Paint paint = new Paint(1);
-        this.a = paint;
-        yma ymaVar = new yma(this, (byte) 17);
-        j63 j63Var = j63.h;
-        this.b = new um(ymaVar, 420L, j63Var, 0);
-        this.c = new um(new yma(this, (byte) 17), 420L, j63Var, 0);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.c = paint;
+        paint.setPathEffect(new CornerPathEffect(ul.M(9.66f)));
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        paint2.setPathEffect(new CornerPathEffect(ul.M(9.66f)));
+        this.b = new ta6(true);
+    }
+
+    public final void a(int i, CharSequence charSequence) {
+        if (i <= 0) {
+            this.x = charSequence;
+            return;
+        }
+        this.e = new StaticLayout(charSequence, this.a, i - ul.M(18.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        ta6 ta6Var = this.b;
+        ta6Var.rewind();
+        int i2 = this.h;
+        int i3 = this.n;
+        ta6Var.e = i2;
+        ta6Var.f = i3;
+        if (this.f) {
+            ta6Var.e(null, 0, 0.0f, 0.0f);
+            float width = this.e.getWidth();
+            float f = Float.MIN_VALUE;
+            float f2 = 0.0f;
+            for (int i4 = 0; i4 < this.e.getLineCount(); i4++) {
+                width = Math.min(width, this.e.getLineLeft(i4));
+                f = Math.min(f, this.e.getLineTop(i4));
+                f2 = Math.max(f2, this.e.getLineRight(i4));
+                this.e.getLineBottom(i4);
+            }
+            this.b.addRect(width, f, f2, this.e.getHeight(), Path.Direction.CW);
+        } else {
+            ta6Var.e(this.e, 0, 0.0f, 0.0f);
+            StaticLayout staticLayout = this.e;
+            staticLayout.getSelectionPath(0, staticLayout.getText().length(), ta6Var);
+            ta6Var.a();
+        }
+        invalidate();
+    }
+
+    public final void b(int i, TL_stars.SavedStarGift savedStarGift) {
+        if (savedStarGift == null || savedStarGift.from_id == null || !(savedStarGift.gift instanceof TL_stars.TL_starGiftUnique)) {
+            setVisibility(8);
+            return;
+        }
+        setVisibility(0);
+        long e = uic.h(i).e();
+        long n = ai3.n(savedStarGift.from_id);
+        long n2 = ai3.n(savedStarGift.gift.owner_id);
+        if (e == n) {
+            set(ul.U2(fg6.a0(null, null, savedStarGift.gift.crafted ? 2131749390 : 2131749391, fg6.r(savedStarGift.date, false))));
+        } else if (e == n2) {
+            set(ul.U2(fg6.a0(null, null, 2131749357, ai3.r(i, n), fg6.r(savedStarGift.date, false))));
+        } else {
+            set(ul.U2(fg6.a0(null, null, 2131749356, ai3.r(i, n), ai3.r(i, n2), fg6.r(savedStarGift.date, false))));
+        }
     }
 
     @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float e = this.b.e(false, this.d);
-        float d = this.c.d(this.d > 0.0f);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float f = this.e;
-        RectF rectF = pl.P;
-        rectF.set(width - f, height - f, width + f, height + f);
-        int p1 = lvb.p1(0.25f, -1);
-        Paint paint = this.a;
-        paint.setColor(p1);
-        canvas.drawArc(rectF, 135.0f, 270.0f, false, paint);
-        if (d > 0.0f) {
-            paint.setColor(lvb.p1(d, -1));
-            canvas.drawArc(rectF, 135.0f, e * 270.0f, false, paint);
+    public final void onDraw(Canvas canvas) {
+        Matrix matrix;
+        super.onDraw(canvas);
+        if (this.e != null) {
+            canvas.save();
+            canvas.translate((getWidth() - this.e.getWidth()) / 2.0f, ul.M(16.0f));
+            Matrix matrix2 = this.s;
+            if (matrix2 != null) {
+                matrix2.reset();
+                this.w.reset();
+                View view = this;
+                while (true) {
+                    matrix = this.w;
+                    if (view == null) {
+                        break;
+                    }
+                    matrix.postConcat(view.getMatrix());
+                    view = view.getParent() instanceof View ? (View) view.getParent() : null;
+                }
+                matrix.invert(this.s);
+                this.s.preTranslate((-this.h) / 2, -ul.M(16.0f));
+                this.s.preScale(12.0f, 12.0f);
+                this.r.setLocalMatrix(this.s);
+            }
+            Paint paint = this.c;
+            ta6 ta6Var = this.b;
+            canvas.drawPath(ta6Var, paint);
+            int r1 = svb.r1(0.35f, -16777216);
+            Paint paint2 = this.d;
+            paint2.setColor(r1);
+            canvas.drawPath(ta6Var, paint2);
+            this.e.draw(canvas);
+            canvas.restore();
         }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        CharSequence charSequence = this.x;
+        if (charSequence != null) {
+            a(size, charSequence);
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
+        StaticLayout staticLayout = this.e;
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(staticLayout == null ? 0 : staticLayout.getHeight() + ul.M(32.0f), TLObject.FLAG_30));
+        setPivotX(getMeasuredWidth() / 2.0f);
+        setPivotY(getMeasuredHeight());
+    }
+
+    public void set(k97 k97Var) {
+        TLRPC.Message message;
+        if (k97Var == null || (message = k97Var.k) == null || message.action == null) {
+            setVisibility(8);
+            return;
+        }
+        int i = k97Var.K1;
+        long e = uic.h(i).e();
+        TLRPC.MessageAction messageAction = k97Var.k.action;
+        if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
+            setVisibility(8);
+            return;
+        }
+        if (!(messageAction instanceof TLRPC.TL_messageActionStarGiftUnique)) {
+            setVisibility(8);
+            return;
+        }
+        TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
+        TLRPC.Peer peer = tL_messageActionStarGiftUnique.from_id;
+        if (peer == null) {
+            setVisibility(8);
+            return;
+        }
+        long n = ai3.n(peer);
+        long n2 = ai3.n(tL_messageActionStarGiftUnique.peer);
+        if (e == n) {
+            set(ul.U2(fg6.a0(null, null, (tL_messageActionStarGiftUnique.craft || tL_messageActionStarGiftUnique.gift.crafted) ? 2131749390 : 2131749391, fg6.r(k97Var.k.date, false))));
+        } else if (e == n2) {
+            set(ul.U2(fg6.a0(null, null, 2131749357, ai3.r(i, n), fg6.r(k97Var.k.date, false))));
+        } else {
+            set(ul.U2(fg6.a0(null, null, 2131749356, ai3.r(i, n), ai3.r(i, n2), fg6.r(k97Var.k.date, false))));
+        }
+        setVisibility(0);
+    }
+
+    public void setFullRect(boolean z) {
+        this.f = z;
+    }
+
+    public void setRoundRadius(float f) {
+        this.c.setPathEffect(new CornerPathEffect(f));
+        this.d.setPathEffect(new CornerPathEffect(f));
+    }
+
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        invalidate();
+    }
+
+    public void set(CharSequence charSequence) {
+        a(getMeasuredWidth(), charSequence);
     }
 }

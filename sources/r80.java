@@ -1,21 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class r80 implements gx7 {
+public final class r80 implements nx7 {
     public static final r80 a = new r80();
-    public static final ud4 b = ud4.c("processName");
-    public static final ud4 c = ud4.c("pid");
-    public static final ud4 d = ud4.c("importance");
-    public static final ud4 e = ud4.c("defaultProcess");
+    public static final yd4 b = yd4.c("rolloutId");
+    public static final yd4 c = yd4.c("parameterKey");
+    public static final yd4 d = yd4.c("parameterValue");
+    public static final yd4 e = yd4.c("variantId");
+    public static final yd4 f = yd4.c("templateVersion");
 
-    @Override // p54
+    @Override // t54
     public final void a(Object obj, Object obj2) {
-        dv8 dv8Var = (dv8) obj;
-        hx7 hx7Var = (hx7) obj2;
-        hx7Var.a(b, dv8Var.a);
-        hx7Var.e(c, dv8Var.b);
-        hx7Var.e(d, dv8Var.c);
-        hx7Var.d(e, dv8Var.d);
+        au9 au9Var = (au9) obj;
+        ox7 ox7Var = (ox7) obj2;
+        ox7Var.a(b, ((nb0) au9Var).b);
+        nb0 nb0Var = (nb0) au9Var;
+        ox7Var.a(c, nb0Var.c);
+        ox7Var.a(d, nb0Var.d);
+        ox7Var.a(e, nb0Var.e);
+        ox7Var.g(f, nb0Var.f);
     }
 }

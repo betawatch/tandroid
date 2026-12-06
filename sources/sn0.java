@@ -1,29 +1,46 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.Calendar;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sn0 implements Runnable {
+public final /* synthetic */ class sn0 implements sw7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicBoolean b;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Calendar c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ sn0(AtomicBoolean atomicBoolean, byte b) {
+    public /* synthetic */ sn0(long j, Calendar calendar, int i, byte b) {
         this.a = b;
-        this.b = atomicBoolean;
+        this.b = j;
+        this.c = calendar;
+        this.d = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // sw7
+    public final String d(int i) {
         byte b = this.a;
-        AtomicBoolean atomicBoolean = this.b;
+        int i2 = this.d;
+        Calendar calendar = this.c;
+        long j = this.b;
         switch (b) {
             case 0:
-                atomicBoolean.set(true);
-                break;
+                if (i == 0) {
+                    return fg6.M0(2131748275, "MessageScheduleToday");
+                }
+                long j2 = (i * 86400000) + j;
+                calendar.setTimeInMillis(j2);
+                return calendar.get(1) == i2 ? fg6.D0().v0().format(j2) : fg6.D0().x0().format(j2);
             default:
-                atomicBoolean.set(true);
-                break;
+                if (i == 0) {
+                    return fg6.M0(2131748275, null);
+                }
+                long j3 = (i * 86400000) + j;
+                calendar.setTimeInMillis(j3);
+                if (calendar.get(1) != i2) {
+                    return fg6.D0().x0().format(j3);
+                }
+                return fg6.D0().z0().format(j3) + " " + fg6.D0().v0().format(j3);
         }
     }
 }

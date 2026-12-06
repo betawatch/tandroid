@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class z9f implements gx7 {
-    public static final z9f a = new z9f();
+public interface z9f {
+    boolean a(Object obj);
 
-    static {
-        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
+    void b(Object obj);
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, ynd yndVar);
+
+    void d(Object obj, sg9 sg9Var);
+
+    void e(p0f p0fVar, p0f p0fVar2);
+
+    boolean f(p0f p0fVar, p0f p0fVar2);
+
+    int g(p0f p0fVar);
+
+    Object zza();
+
+    int zzb(Object obj);
 }

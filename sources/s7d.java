@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class s7d {
-    public final l63 a;
-    public final long b;
-    public final long c;
+import android.webkit.WebView;
+import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
+import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
 
-    public s7d(l63 l63Var, long j, long j2) {
-        this.a = l63Var;
-        this.b = j;
-        this.c = j2;
-    }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public interface s7d {
+    String[] P0();
+
+    WebViewProviderBoundaryInterface createWebView(WebView webView);
+
+    StaticsBoundaryInterface getStatics();
 }

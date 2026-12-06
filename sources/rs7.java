@@ -1,51 +1,21 @@
 // default package
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class rs7 {
-    public static final rs7[] g = new rs7[4];
-    public final int a;
-    public boolean c;
-    public boolean d;
-    public qs7 f;
-    public final su4 b = new su4(64, 0.75f, true, (byte) 2);
-    public final ArrayList e = new ArrayList();
+public final class rs7 extends obc {
+    public final /* synthetic */ ss7 x;
 
-    public rs7(int i) {
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rs7(ss7 ss7Var, Activity activity, nvb nvbVar) {
+        super(activity, nvbVar);
+        this.x = ss7Var;
     }
 
-    public static rs7 b(int i) {
-        rs7[] rs7VarArr = g;
-        if (rs7VarArr[i] == null) {
-            rs7VarArr[i] = new rs7(i);
-        }
-        return rs7VarArr[i];
-    }
-
-    public final File a() {
-        return new File(a.h(), io9.k(new StringBuilder("news_translations_"), this.a, ".dat"));
-    }
-
-    public final void c(Runnable runnable) {
-        if (this.c) {
-            if (runnable != null) {
-                runnable.run();
-            }
-        } else {
-            if (runnable != null) {
-                this.e.add(runnable);
-            }
-            if (this.d) {
-                return;
-            }
-            this.d = true;
-            Utilities.e.b(new qs7(this, (byte) 1));
-        }
+    @Override // obc, kvb
+    public final void updateColors() {
+        super.updateColors();
+        this.c.setTextColor(svb.w0(svb.L6, this.x.getResourceProvider()));
     }
 }

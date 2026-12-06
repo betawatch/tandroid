@@ -1,72 +1,55 @@
 // default package
 
-import j$.util.Objects;
+import android.view.View;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class yv7 extends ka {
-    public int c;
-    public int d;
-    public String e;
-    public String f;
-    public dw7 g;
-    public int h;
-    public boolean i;
+public final /* synthetic */ class yv7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ NotificationsCustomSettingsActivity b;
+    public final /* synthetic */ kw7 c;
+    public final /* synthetic */ View d;
 
-    public static yv7 b(int i, String str, boolean z) {
-        yv7 yv7Var = new yv7(1, true);
-        yv7Var.c = i;
-        yv7Var.e = str;
-        yv7Var.i = z;
-        return yv7Var;
+    public /* synthetic */ yv7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, kw7 kw7Var, View view, int i, byte b) {
+        this.a = b;
+        this.b = notificationsCustomSettingsActivity;
+        this.c = kw7Var;
+        this.d = view;
     }
 
-    public static yv7 c(int i, String str, String str2) {
-        yv7 yv7Var = new yv7(5, true);
-        yv7Var.c = i;
-        yv7Var.e = str;
-        yv7Var.f = str2;
-        return yv7Var;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        View view = this.d;
+        kw7 kw7Var = this.c;
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                notificationsCustomSettingsActivity.p0(kw7Var, view, false);
+                break;
+            case 1:
+                notificationsCustomSettingsActivity.f0(kw7Var, view);
+                break;
+            case 2:
+                notificationsCustomSettingsActivity.l0(kw7Var, view);
+                break;
+            case 3:
+                notificationsCustomSettingsActivity.m0(kw7Var, view);
+                break;
+            case 4:
+                notificationsCustomSettingsActivity.f0(kw7Var, view);
+                break;
+            default:
+                notificationsCustomSettingsActivity.p0(kw7Var, view, true);
+                break;
+        }
     }
 
-    public static yv7 d(int i, String str) {
-        yv7 yv7Var = new yv7(4, true);
-        yv7Var.c = i;
-        yv7Var.e = str;
-        return yv7Var;
-    }
-
-    @Override // ka
-    public final boolean a(ka kaVar) {
-        if (this == kaVar) {
-            return true;
-        }
-        if (yv7.class != kaVar.getClass()) {
-            return false;
-        }
-        yv7 yv7Var = (yv7) kaVar;
-        return this.c == yv7Var.c && this.d == yv7Var.d && this.h == yv7Var.h && this.i == yv7Var.i && Objects.equals(this.e, yv7Var.e) && Objects.equals(this.f, yv7Var.f) && this.g == yv7Var.g;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || yv7.class != obj.getClass()) {
-            return false;
-        }
-        yv7 yv7Var = (yv7) obj;
-        if (this.c != yv7Var.c || this.h != yv7Var.h) {
-            return false;
-        }
-        if (this.a != 8) {
-            if (this.d != yv7Var.d || !Objects.equals(this.e, yv7Var.e)) {
-                return false;
-            }
-            if (this.a != 6 && !Objects.equals(this.f, yv7Var.f)) {
-                return false;
-            }
-        }
-        return this.g == yv7Var.g;
+    public /* synthetic */ yv7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, kw7 kw7Var, View view, boolean z, byte b) {
+        this.a = b;
+        this.b = notificationsCustomSettingsActivity;
+        this.c = kw7Var;
+        this.d = view;
     }
 }

@@ -1,99 +1,91 @@
 // default package
 
+import android.content.Context;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class du0 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ju0 b;
+public final class du0 extends FrameLayout {
+    public final int a;
+    public final ArrayList b;
+    public final mhc c;
+    public String d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public final ys0 n;
+    public final /* synthetic */ eu0 r;
 
-    public /* synthetic */ du0(ju0 ju0Var, byte b) {
-        this.a = b;
-        this.b = ju0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public du0(eu0 eu0Var, Context context, int i) {
+        super(context);
+        int i2;
+        nvb nvbVar;
+        t25 t25Var;
+        this.r = eu0Var;
+        this.b = new ArrayList();
+        this.d = "";
+        this.n = new ys0(this, (byte) 1);
+        this.a = i;
+        setClipChildren(false);
+        setClipToPadding(false);
+        i2 = ((e) eu0Var).currentAccount;
+        int classGuid = eu0Var.getClassGuid();
+        c cVar = new c(this, (byte) 18);
+        wh0 wh0Var = new wh0(this, (byte) 12);
+        nvbVar = ((e) eu0Var).resourceProvider;
+        mhc mhcVar = new mhc(context, i2, classGuid, true, cVar, wh0Var, null, nvbVar);
+        this.c = mhcVar;
+        mhcVar.z1(ul.M(12.0f), ul.M(16.0f), false);
+        mhcVar.h3.r = false;
+        mhcVar.setCaptureSectionsDecoratorAllowed(true);
+        mhcVar.setClipToPadding(false);
+        mhcVar.setOverScrollMode(0);
+        addView(mhcVar, n0f.c(-1.0f, -1));
+        t25Var = ((e) eu0Var).glassEngine;
+        t25Var.b(mhcVar);
+        mhcVar.j(new y(this, (byte) 8));
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final ju0 ju0Var = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 1;
-                pl.e3(new Runnable() { // from class: bu0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        ju0 ju0Var2 = ju0Var;
-                        switch (b3) {
-                            case 0:
-                                ju0Var2.j = new ArrayList();
-                                ju0Var2.i = false;
-                                if (tLObject2 instanceof Vector) {
-                                    Vector vector = (Vector) tLObject2;
-                                    for (int i = 0; i < vector.objects.size(); i++) {
-                                        ju0Var2.j.add((TLRPC.User) vector.objects.get(i));
-                                    }
-                                    kh7.s1(ju0Var2.a).k4(ju0Var2.j, false);
-                                    break;
-                                }
-                                break;
-                            default:
-                                int i2 = ju0Var2.a;
-                                ju0Var2.l = new ArrayList();
-                                ju0Var2.k = false;
-                                if (tLObject2 instanceof TLRPC.messages_Chats) {
-                                    TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject2;
-                                    kh7.s1(i2).d4(messages_chats.chats, false);
-                                    ju0Var2.l.addAll(messages_chats.chats);
-                                }
-                                rt7.f(i2).k(rt7.Q3, new Object[0]);
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 0;
-                pl.e3(new Runnable() { // from class: bu0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        ju0 ju0Var2 = ju0Var;
-                        switch (b32) {
-                            case 0:
-                                ju0Var2.j = new ArrayList();
-                                ju0Var2.i = false;
-                                if (tLObject2 instanceof Vector) {
-                                    Vector vector = (Vector) tLObject2;
-                                    for (int i = 0; i < vector.objects.size(); i++) {
-                                        ju0Var2.j.add((TLRPC.User) vector.objects.get(i));
-                                    }
-                                    kh7.s1(ju0Var2.a).k4(ju0Var2.j, false);
-                                    break;
-                                }
-                                break;
-                            default:
-                                int i2 = ju0Var2.a;
-                                ju0Var2.l = new ArrayList();
-                                ju0Var2.k = false;
-                                if (tLObject2 instanceof TLRPC.messages_Chats) {
-                                    TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject2;
-                                    kh7.s1(i2).d4(messages_chats.chats, false);
-                                    ju0Var2.l.addAll(messages_chats.chats);
-                                }
-                                rt7.f(i2).k(rt7.Q3, new Object[0]);
-                                break;
-                        }
-                    }
-                });
-                break;
+    public final void a() {
+        int i;
+        int i2;
+        int i3;
+        eu0 eu0Var = this.r;
+        if (eu0Var.P || this.e || this.f || this.h) {
+            return;
         }
+        this.e = true;
+        TL_stars.TL_payments_getStarsTransactions tL_payments_getStarsTransactions = new TL_stars.TL_payments_getStarsTransactions();
+        tL_payments_getStarsTransactions.ton = true;
+        int i4 = this.a;
+        tL_payments_getStarsTransactions.inbound = i4 == 1;
+        tL_payments_getStarsTransactions.outbound = i4 == 2;
+        i = ((e) eu0Var).currentAccount;
+        tL_payments_getStarsTransactions.peer = qh7.s1(i).j1(eu0Var.b);
+        String str = this.d;
+        tL_payments_getStarsTransactions.offset = str;
+        tL_payments_getStarsTransactions.limit = 20;
+        this.c.h3.O(false);
+        i2 = ((e) eu0Var).currentAccount;
+        int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(tL_payments_getStarsTransactions, new dm(this, str, (byte) 6));
+        i3 = ((e) eu0Var).currentAccount;
+        ConnectionsManager.getInstance(i3).bindRequestToGuid(sendRequest, eu0Var.getClassGuid());
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        post(this.n);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        removeCallbacks(this.n);
+        super.onDetachedFromWindow();
     }
 }

@@ -1,107 +1,91 @@
 // default package
 
-import java.io.File;
-import java.util.HashMap;
-import java.util.Iterator;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class srb implements vv9, nt7 {
-    public final int a;
-    public final boolean b;
-    public final HashMap c = new HashMap();
-    public boolean d;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class srb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public srb(int i, boolean z) {
-        this.a = i;
-        this.b = z;
-        rt7.f(i).a(this, rt7.W1);
+    public /* synthetic */ srb(int i, String str, VoIPService voIPService, TLObject tLObject, TLRPC.TL_error tL_error) {
+        this.a = (byte) 1;
+        this.c = voIPService;
+        this.d = tLObject;
+        this.b = i;
+        this.e = str;
+        this.f = tL_error;
     }
 
-    public final synchronized void a(long j, File file, long j2, long j3) {
-        qrb qrbVar = (qrb) this.c.get(Long.valueOf(j));
-        if (this.d || qrbVar == null || qrbVar.e) {
-            return;
-        }
-        e(qrbVar);
-        qrbVar.b = Math.max(qrbVar.b, j2 + j3);
-        ze4.H(this.a).o(file.getAbsolutePath(), this.b, qrbVar.b, 0L, null);
-    }
-
-    public final synchronized void b(long j, long j2, File file) {
-        qrb qrbVar = (qrb) this.c.get(Long.valueOf(j));
-        if (this.d || qrbVar == null || qrbVar.e) {
-            return;
-        }
-        e(qrbVar);
-        qrbVar.b = Math.max(qrbVar.b, j2);
-        qrbVar.c = j2;
-        ze4.H(this.a).o(file.getAbsolutePath(), this.b, qrbVar.b, j2, null);
-    }
-
-    public final synchronized void c(long j) {
-        qrb qrbVar = (qrb) this.c.remove(Long.valueOf(j));
-        if (qrbVar == null) {
-            return;
-        }
-        qrbVar.e = true;
-        if (qrbVar.d) {
-            ze4.H(this.a).b(qrbVar.a.getAbsolutePath(), this.b);
-        }
-    }
-
-    public final synchronized void d(boolean z) {
-        if (this.d) {
-            return;
-        }
-        this.d = true;
-        rt7.f(this.a).n(this, rt7.W1);
-        if (z) {
-            Iterator it = this.c.values().iterator();
-            while (it.hasNext()) {
-                qrb qrbVar = (qrb) it.next();
-                if (qrbVar.d && !qrbVar.e) {
-                    ze4.H(this.a).b(qrbVar.a.getAbsolutePath(), this.b);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        int i = this.b;
+        Object obj4 = this.c;
+        switch (b) {
+            case 0:
+                vrb vrbVar = (vrb) obj4;
+                ArrayList arrayList = (ArrayList) obj3;
+                qm6 qm6Var = (qm6) obj2;
+                qm6 qm6Var2 = (qm6) obj;
+                ArrayList arrayList2 = vrbVar.o;
+                qm6 qm6Var3 = vrbVar.i;
+                qm6 qm6Var4 = vrbVar.h;
+                ArrayList arrayList3 = vrbVar.g;
+                if (i == vrbVar.c) {
+                    arrayList3.clear();
+                    arrayList3.addAll(arrayList);
+                    qm6Var4.b();
+                    for (int i2 = 0; i2 < qm6Var.m(); i2++) {
+                        qm6Var4.k(qm6Var.j(i2), (TLRPC.User) qm6Var.n(i2));
+                    }
+                    qm6Var3.b();
+                    for (int i3 = 0; i3 < qm6Var2.m(); i3++) {
+                        qm6Var3.k(qm6Var2.j(i3), (TLRPC.Chat) qm6Var2.n(i3));
+                    }
+                    vrbVar.e = true;
+                    vrbVar.f = false;
+                    if (vrbVar.d == 0 && !arrayList3.isEmpty()) {
+                        vrbVar.d = ((Long) arrayList3.get(0)).longValue();
+                    }
+                    ArrayList arrayList4 = new ArrayList(arrayList2);
+                    arrayList2.clear();
+                    for (int i4 = 0; i4 < arrayList4.size(); i4++) {
+                        trb trbVar = (trb) arrayList4.get(i4);
+                        vrbVar.c(trbVar.a, trbVar.b);
+                    }
+                    break;
                 }
-                it.remove();
-            }
+                break;
+            case 1:
+                ((VoIPService) obj4).lambda$startConferenceGroupCall$36((TLObject) obj3, i, (String) obj2, (TLRPC.TL_error) obj);
+                break;
+            default:
+                uc0 uc0Var = (uc0) obj3;
+                TLRPC.User user = (TLRPC.User) obj2;
+                ((int[]) obj4)[0] = i;
+                uc0Var.q(user);
+                ((gf0) obj).g(user, uc0Var);
+                break;
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0038, code lost:
-    
-        r0.f = (org.telegram.tgnet.TLRPC.InputFile) r6[1];
-        r0.g = (org.telegram.tgnet.TLRPC.InputEncryptedFile) r6[2];
-        r0.h = (byte[]) r6[3];
-        r0.i = (byte[]) r6[4];
-        r0.c = java.lang.Math.max(r0.c, ((java.lang.Long) r6[5]).longValue());
-     */
-    @Override // nt7
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final synchronized void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (this.d || i != rt7.W1 || objArr.length < 6) {
-            return;
-        }
-        String str = (String) objArr[0];
-        Iterator it = this.c.values().iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                break;
-            }
-            qrb qrbVar = (qrb) it.next();
-            if (!qrbVar.e && qrbVar.a.getAbsolutePath().equals(str)) {
-                break;
-            }
-        }
-    }
-
-    public final void e(qrb qrbVar) {
-        if (qrbVar.d) {
-            return;
-        }
-        qrbVar.d = true;
-        ze4.H(this.a).i0(qrbVar.a.getAbsolutePath(), this.b, false, 1L, 33554432, false);
+    public /* synthetic */ srb(Object obj, int i, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = obj4;
     }
 }

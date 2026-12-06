@@ -1,38 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class hgf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = qgf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    zf6.i(io9.j(i2, "negative size: "));
-                    return;
-                }
-                a = qgf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
-        }
+public final class hgf extends xrf {
+    private static final hgf zzb;
+    private int zzd;
+    private int zze;
+    private boolean zzf;
+    private int zzg;
+    private boolean zzh;
+    private fsf zzi;
+    private fsf zzj;
+    private String zzk;
+
+    static {
+        hgf hgfVar = new hgf();
+        zzb = hgfVar;
+        xrf.e(hgf.class, hgfVar);
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : qgf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
+    public hgf() {
+        ttf ttfVar = ttf.d;
+        this.zzi = ttfVar;
+        this.zzj = ttfVar;
+        this.zzk = "";
     }
 
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return qgf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    @Override // xrf
+    public final Object h(int i, xrf xrfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (i2 >= 0) {
-            return qgf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        if (i2 == 2) {
+            return new utf(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", ol7.h, "zzf", "zzg", ll2.r, "zzh", "zzi", amf.class, "zzj", amf.class, "zzk"});
         }
-        zf6.i(io9.j(i2, "negative size: "));
-        return null;
+        if (i2 == 3) {
+            return new hgf();
+        }
+        if (i2 == 4) {
+            return new xle(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

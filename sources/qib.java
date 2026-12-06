@@ -1,65 +1,77 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.Matrix;
-import android.view.View;
+import android.app.Dialog;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class qib extends dt8 {
-    public final /* synthetic */ bjb D0;
+public final class qib extends e {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kjb b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qib(bjb bjbVar, Activity activity, rm0 rm0Var, m10 m10Var) {
-        super(activity, rm0Var, m10Var);
-        this.D0 = bjbVar;
+    public qib(kjb kjbVar, byte b) {
+        super(null);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = kjbVar;
+                super(null);
+                this.currentAccount = kjbVar.c;
+                break;
+            default:
+                this.b = kjbVar;
+                break;
+        }
     }
 
-    @Override // dt8
-    public final void a() {
-        lfb lfbVar = this.d;
-        if (lfbVar != null && !lfbVar.u) {
-            if (this.n != null) {
-                Matrix matrix = lfbVar.n0;
-                Matrix matrix2 = this.a0;
-                matrix2.set(matrix);
-                float width = 1.0f / getWidth();
-                int i = this.d.k0;
-                if (i < 0) {
-                    i = this.f;
-                }
-                float f = width * i;
-                float height = 1.0f / getHeight();
-                int i2 = this.d.l0;
-                if (i2 < 0) {
-                    i2 = this.h;
-                }
-                matrix2.preScale(f, height * i2);
-                matrix2.postScale(getWidth() / this.d.i0, getHeight() / this.d.j0);
-                Matrix matrix3 = this.k0;
-                matrix3.reset();
-                this.j0.invert(matrix3);
-                this.n.setTransform(matrix2);
-                this.n.invalidate();
-            }
-            invalidate();
+    @Override // org.telegram.ui.ActionBar.e, hv5
+    public final Activity getParentActivity() {
+        byte b = this.a;
+        kjb kjbVar = this.b;
+        switch (b) {
         }
-        this.D0.h();
+        return kjbVar.b;
     }
 
-    @Override // dt8
-    public final void h() {
-        fib fibVar;
-        bjb bjbVar = this.D0;
-        lfb lfbVar = bjbVar.L1;
-        if (lfbVar == null || !lfbVar.u || !lfbVar.K || (fibVar = bjbVar.w1) == null || fibVar.L0 == null) {
-            return;
+    @Override // org.telegram.ui.ActionBar.e
+    public final nvb getResourceProvider() {
+        byte b = this.a;
+        kjb kjbVar = this.b;
+        switch (b) {
+            case 0:
+                return new tv0(kjbVar.a, (byte) 8);
+            default:
+                return new tv0(kjbVar.a, (byte) 9);
         }
-        for (int i = 0; i < bjbVar.w1.L0.getChildCount(); i++) {
-            View childAt = bjbVar.w1.L0.getChildAt(i);
-            if (childAt instanceof o87) {
-                ((o87) childAt).s();
-            }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean presentFragment(e eVar) {
+        switch (this.a) {
+            case 0:
+                this.b.T();
+                return false;
+            default:
+                return super.presentFragment(eVar);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final Dialog showDialog(Dialog dialog) {
+        switch (this.a) {
+            case 1:
+                dialog.show();
+                return dialog;
+            default:
+                return super.showDialog(dialog);
         }
     }
 }

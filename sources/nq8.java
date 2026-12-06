@@ -1,35 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class nq8 extends h36 implements tu4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ Object d;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ nq8(byte b, Context context, Object obj) {
-        super(0);
-        this.b = b;
-        this.c = context;
-        this.d = obj;
+public enum nq8 extends rq8 {
+    public nq8() {
+        super("ALWAYS_TRUE", 0);
     }
 
-    @Override // tu4
-    public final Object invoke() {
-        byte b = this.b;
-        Object obj = this.d;
-        Context context = this.c;
-        switch (b) {
-            case 0:
-                return xpe.a(context, ((String) ((q66) obj).a).concat(".preferences_pb"));
-            default:
-                SharedPreferences sharedPreferences = context.getSharedPreferences((String) obj, 0);
-                sharedPreferences.getClass();
-                return sharedPreferences;
-        }
+    @Override // lq8
+    public final boolean apply(Object obj) {
+        return true;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "Predicates.alwaysTrue()";
     }
 }

@@ -1,57 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_stories;
+import android.graphics.Bitmap;
+import android.graphics.drawable.NinePatchDrawable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class u15 extends kic {
-    public final zz2 c0;
-    public TL_stories.PrepaidGiveaway d0;
+public final class u15 {
+    public NinePatchDrawable b;
+    public NinePatchDrawable d;
+    public NinePatchDrawable f;
+    public final float[] g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public final Bitmap[] a = new Bitmap[1];
+    public final Bitmap[] c = new Bitmap[1];
+    public final Bitmap[] e = new Bitmap[1];
 
-    public u15(Context context) {
-        super(context, 0, 0, false);
-        this.c0 = new zz2(context);
-    }
-
-    public TL_stories.PrepaidGiveaway getPrepaidGiveaway() {
-        return this.d0;
-    }
-
-    @Override // kic, android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.T) {
-            canvas.drawLine(ag6.a0 ? 0.0f : pl.M(70.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ag6.a0 ? pl.M(70.0f) : 0), getMeasuredHeight() - 1, lvb.j0);
-        }
-    }
-
-    public void setImage(TL_stories.PrepaidGiveaway prepaidGiveaway) {
-        this.d0 = prepaidGiveaway;
-        boolean z = prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway;
-        zz2 zz2Var = this.c0;
-        pc0 pc0Var = this.F;
-        if (z) {
-            pc0Var.f(26);
-            String valueOf = String.valueOf(((TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway).stars / 500);
-            zz2Var.c = valueOf;
-            zz2Var.e = zz2Var.b.measureText(valueOf);
-            zz2Var.invalidateSelf();
-        } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidGiveaway) {
-            pc0Var.f(16);
-            int i = ((TL_stories.TL_prepaidGiveaway) prepaidGiveaway).months;
-            if (i == 12) {
-                pc0Var.h(-31392, -2796986);
-            } else if (i == 6) {
-                pc0Var.h(-10703110, -12481584);
-            } else {
-                pc0Var.h(-6631068, -11945404);
-            }
-            String valueOf2 = String.valueOf(mo0.h() * prepaidGiveaway.quantity);
-            zz2Var.c = valueOf2;
-            zz2Var.e = zz2Var.b.measureText(valueOf2);
-            zz2Var.invalidateSelf();
-        }
-        this.b.i(zz2Var);
+    public u15() {
+        float[] fArr = new float[8];
+        this.g = fArr;
+        Arrays.fill(fArr, ul.M(11.0f));
     }
 }

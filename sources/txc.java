@@ -2,68 +2,120 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import java.nio.charset.StandardCharsets;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class txc extends EditTextBoldCursor {
-    public int N1;
-    public final tl O1;
-    public final un P1;
-    public final /* synthetic */ hvb Q1;
+public final class txc extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wyc b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public txc(Context context, hvb hvbVar) {
+    public /* synthetic */ txc(wyc wycVar, Context context, byte b) {
         super(context);
-        this.Q1 = hvbVar;
-        this.N1 = 960;
-        this.O1 = new tl(this);
-        un unVar = new un(false, true, true);
-        this.P1 = unVar;
-        unVar.n(0.2f, 160L, j63.h);
-        unVar.w(pl.M(15.33f));
-        unVar.b = 5;
-        unVar.setCallback(this);
+        this.a = b;
+        this.b = wycVar;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int a = this.O1.a(lvb.v0(this.N1 <= 0 ? lvb.p7 : lvb.P5, this.Q1), false);
-        un unVar = this.P1;
-        unVar.u(a);
-        int M = pl.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
-        int height = getHeight() + getScrollY();
-        unVar.setBounds(M - pl.M(48.0f), height - Math.min(pl.M(44.0f), getHeight()), M, height);
-        unVar.draw(canvas);
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, fw3, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
-        super.onDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, fw3, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        un unVar = this.P1;
-        if (unVar == null) {
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchSetPressed(boolean z) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                super.dispatchSetPressed(z);
+                break;
         }
-        this.N1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-        unVar.a();
-        int i4 = this.N1;
-        unVar.t(i4 <= 100 ? Integer.toString(i4) : "", isAttachedToWindow(), true);
-        invalidate();
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.P1 || super.verifyDrawable(drawable);
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        int i;
+        switch (this.a) {
+            case 0:
+                wyc wycVar = this.b;
+                if (wycVar.v0) {
+                    ya yaVar = wycVar.a;
+                    i = -(yaVar != null ? yaVar.getPaddingTop() : 0);
+                } else {
+                    i = 0;
+                }
+                canvas.save();
+                int width = getWidth();
+                int height = getHeight();
+                ya yaVar2 = wycVar.a;
+                canvas.clipRect(0, i, width, (yaVar2 != null ? yaVar2.getPaddingBottom() : 0) + height);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 0:
+                super.onAttachedToWindow();
+                if (getParent() instanceof ViewGroup) {
+                    ((ViewGroup) getParent()).setClipChildren(false);
+                    break;
+                }
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                wyc wycVar = this.b;
+                os1 os1Var = wycVar.x0;
+                ya yaVar = wycVar.a;
+                int i5 = -(yaVar != null ? yaVar.getPaddingTop() : 0);
+                int i6 = i3 - i;
+                int i7 = i4 - i2;
+                ya yaVar2 = wycVar.a;
+                os1Var.layout(0, i5, i6, (yaVar2 != null ? yaVar2.getPaddingBottom() : 0) + i7);
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        wyc wycVar = this.b;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                setMeasuredDimension(size, size2);
+                wycVar.h1(0);
+                wycVar.h1(1);
+                os1 os1Var = wycVar.x0;
+                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
+                ya yaVar = wycVar.a;
+                int paddingTop = (yaVar != null ? yaVar.getPaddingTop() : 0) + size2;
+                ya yaVar2 = wycVar.a;
+                os1Var.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec((yaVar2 != null ? yaVar2.getPaddingBottom() : 0) + paddingTop, TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                setMeasuredDimension(getMeasuredWidth(), (int) Math.ceil(wycVar.T.c(ul.M(4.0f))));
+                break;
+        }
+    }
+
+    private final void a(boolean z) {
     }
 }

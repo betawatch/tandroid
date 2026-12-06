@@ -1,27 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class em3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jm3 b;
+import android.content.Context;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
 
-    public /* synthetic */ em3(jm3 jm3Var, byte b) {
-        this.a = b;
-        this.b = jm3Var;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class em3 extends atb {
+    public long E;
+    public int F;
+    public int G;
+    public final /* synthetic */ im3 H;
+    public boolean x;
+    public float y;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public em3(im3 im3Var, Context context) {
+        super(context);
+        this.H = im3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jm3 jm3Var = this.b;
-        switch (b) {
-            case 0:
-                jm3Var.X(false);
-                break;
-            default:
-                jm3Var.O(true);
-                break;
+    @Override // atb
+    public final void a() {
+        im3 im3Var = this.H;
+        Drawable drawable = im3Var.P;
+        if (drawable != null) {
+            Rect bounds = drawable.getBounds();
+            Drawable drawable2 = im3Var.P;
+            int i = this.F;
+            drawable2.setBounds(i, this.G, bounds.width() + i, bounds.height() + this.G);
+        }
+    }
+
+    @Override // atb
+    public final void b() {
+        im3 im3Var = this.H;
+        Drawable drawable = im3Var.P;
+        if (drawable != null) {
+            Rect bounds = drawable.getBounds();
+            int M = (int) (this.y * ul.M(3.0f));
+            int i = bounds.left;
+            this.F = i;
+            int i2 = bounds.top;
+            this.G = i2;
+            im3Var.P.setBounds(i + M, ul.M(1.0f) + i2, bounds.width() + this.F + M, bounds.height() + ul.M(1.0f) + this.G);
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = elapsedRealtime - this.E;
+            if (j > 17) {
+                j = 17;
+            }
+            this.E = elapsedRealtime;
+            boolean z = this.x;
+            float f = this.y;
+            if (z) {
+                float f2 = f - (j / 664.0f);
+                this.y = f2;
+                if (f2 <= 0.0f) {
+                    this.x = false;
+                    this.y = 0.0f;
+                }
+            } else {
+                float f3 = (j / 664.0f) + f;
+                this.y = f3;
+                if (f3 >= 1.0f) {
+                    this.x = true;
+                    this.y = 1.0f;
+                }
+            }
+            getTextView().invalidate();
         }
     }
 }

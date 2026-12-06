@@ -1,204 +1,237 @@
 // default package
 
-import android.util.Log;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.NoSuchElementException;
+import java.util.Random;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class se3 {
-    public final ViewGroup a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public boolean d;
-    public boolean e;
+    public static final o50 h = new o50((byte) 2);
+    public static final Random i = new Random();
+    public jy6 d;
+    public String f;
+    public final tzb a = new tzb();
+    public final rzb b = new rzb();
+    public final HashMap c = new HashMap();
+    public uzb e = uzb.a;
+    public long g = -1;
 
-    public se3(ViewGroup viewGroup) {
-        viewGroup.getClass();
-        this.a = viewGroup;
-        this.b = new ArrayList();
-        this.c = new ArrayList();
+    public final void a(re3 re3Var) {
+        long j = re3Var.c;
+        if (j != -1 && re3Var.e) {
+            this.g = j;
+        }
+        this.f = null;
     }
 
-    public final void a(ArrayList arrayList, boolean z) {
-        if (lt4.K(2)) {
-            Log.v("FragmentManager", "Collecting Effects");
+    public final synchronized void b(ik ikVar) {
+        jy6 jy6Var;
+        String str = this.f;
+        if (str != null) {
+            re3 re3Var = (re3) this.c.get(str);
+            re3Var.getClass();
+            a(re3Var);
         }
-        Iterator it = arrayList.iterator();
-        if (it.hasNext()) {
-            throw null;
+        Iterator it = this.c.values().iterator();
+        while (it.hasNext()) {
+            re3 re3Var2 = (re3) it.next();
+            it.remove();
+            if (re3Var2.e && (jy6Var = this.d) != null) {
+                jy6Var.p(ikVar, re3Var2.a);
+            }
         }
-        ListIterator listIterator = arrayList.listIterator(arrayList.size());
-        if (listIterator.hasPrevious()) {
-            throw null;
-        }
-        if (lt4.K(2)) {
-            Log.v("FragmentManager", "Executing operations from null to null");
-        }
-        if (arrayList.isEmpty()) {
-            throw new NoSuchElementException("List is empty.");
-        }
-        throw null;
     }
 
-    public final void b() {
-        if (!this.a.isAttachedToWindow()) {
-            c();
-            this.e = false;
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x0048, code lost:
+    
+        if (r12 == (-1)) goto L14;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x008c  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x009d A[ADDED_TO_REGION, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final re3 c(int i2, j47 j47Var) {
+        long j;
+        long j2;
+        long j3;
+        HashMap hashMap = this.c;
+        re3 re3Var = null;
+        long j4 = Long.MAX_VALUE;
+        for (re3 re3Var2 : hashMap.values()) {
+            long j5 = re3Var2.c;
+            j47 j47Var2 = re3Var2.d;
+            if (j5 == -1 && i2 == re3Var2.b && j47Var != null) {
+                long j6 = j47Var.d;
+                se3 se3Var = re3Var2.g;
+                j = -1;
+                re3 re3Var3 = (re3) se3Var.c.get(se3Var.f);
+                if (re3Var3 != null) {
+                    j3 = re3Var3.c;
+                }
+                j3 = se3Var.g + 1;
+                if (j6 >= j3) {
+                    re3Var2.c = j6;
+                }
+            } else {
+                j = -1;
+            }
+            if (j47Var != null) {
+                long j7 = j47Var.d;
+                if (j7 != j) {
+                    if (j47Var2 == null) {
+                        if (!j47Var.c() && j7 == re3Var2.c) {
+                            j2 = re3Var2.c;
+                            if (j2 == j || j2 < j4) {
+                                re3Var = re3Var2;
+                                j4 = j2;
+                            } else if (j2 == j4) {
+                                String str = dkc.a;
+                                if (re3Var.d != null && j47Var2 != null) {
+                                    re3Var = re3Var2;
+                                }
+                            }
+                        }
+                    } else if (j7 == j47Var2.d && j47Var.b == j47Var2.b && j47Var.c == j47Var2.c) {
+                        j2 = re3Var2.c;
+                        if (j2 == j) {
+                        }
+                        re3Var = re3Var2;
+                        j4 = j2;
+                    }
+                }
+            }
+            if (i2 == re3Var2.b) {
+                j2 = re3Var2.c;
+                if (j2 == j) {
+                }
+                re3Var = re3Var2;
+                j4 = j2;
+            }
+        }
+        if (re3Var != null) {
+            return re3Var;
+        }
+        String str2 = (String) h.get();
+        re3 re3Var4 = new re3(this, str2, i2, j47Var);
+        hashMap.put(str2, re3Var4);
+        return re3Var4;
+    }
+
+    public final synchronized String d(uzb uzbVar, j47 j47Var) {
+        return c(uzbVar.g(j47Var.a, this.b).c, j47Var).a;
+    }
+
+    public final void e(ik ikVar) {
+        j47 j47Var;
+        uzb uzbVar = ikVar.b;
+        int i2 = ikVar.c;
+        j47 j47Var2 = ikVar.d;
+        boolean p = uzbVar.p();
+        String str = this.f;
+        HashMap hashMap = this.c;
+        if (p) {
+            if (str != null) {
+                re3 re3Var = (re3) hashMap.get(str);
+                re3Var.getClass();
+                a(re3Var);
+                return;
+            }
             return;
         }
-        synchronized (this.b) {
-            ArrayList arrayList = new ArrayList(this.c);
-            this.c.clear();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                vva vvaVar = (vva) obj;
-                if (!this.b.isEmpty()) {
-                    throw null;
+        re3 re3Var2 = (re3) hashMap.get(str);
+        this.f = c(i2, j47Var2).a;
+        f(ikVar);
+        if (j47Var2 != null) {
+            long j = j47Var2.d;
+            if (j47Var2.c()) {
+                if (re3Var2 != null && re3Var2.c == j && (j47Var = re3Var2.d) != null && j47Var.b == j47Var2.b && j47Var.c == j47Var2.c) {
+                    return;
                 }
-                vvaVar.getClass();
+                c(i2, new j47(j, j47Var2.a));
+                this.d.getClass();
             }
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                vva vvaVar2 = (vva) obj2;
-                if (this.d) {
-                    if (lt4.K(2)) {
-                        Log.v("FragmentManager", "SpecialEffectsController: Completing non-seekable operation " + vvaVar2);
-                    }
-                    vvaVar2.b();
-                    throw null;
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x002c, code lost:
+    
+        if (r4 == (-1)) goto L15;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final synchronized void f(ik ikVar) {
+        long j;
+        this.d.getClass();
+        if (ikVar.b.p()) {
+            return;
+        }
+        j47 j47Var = ikVar.d;
+        if (j47Var != null) {
+            long j2 = j47Var.d;
+            if (j2 != -1) {
+                re3 re3Var = (re3) this.c.get(this.f);
+                if (re3Var != null) {
+                    j = re3Var.c;
                 }
-                if (lt4.K(2)) {
-                    Log.v("FragmentManager", "SpecialEffectsController: Cancelling operation " + vvaVar2);
+                j = this.g + 1;
+                if (j2 < j) {
+                    return;
                 }
-                vvaVar2.a(this.a);
-                this.d = false;
-                this.c.add(vvaVar2);
             }
-            if (this.b.isEmpty()) {
+            re3 re3Var2 = (re3) this.c.get(this.f);
+            if (re3Var2 != null && re3Var2.c == -1 && re3Var2.b != ikVar.c) {
                 return;
             }
-            e();
-            ArrayList arrayList2 = new ArrayList(this.b);
-            if (arrayList2.isEmpty()) {
-                return;
+        }
+        re3 c = c(ikVar.c, ikVar.d);
+        if (this.f == null) {
+            this.f = c.a;
+        }
+        j47 j47Var2 = ikVar.d;
+        if (j47Var2 != null && j47Var2.c()) {
+            j47 j47Var3 = ikVar.d;
+            re3 c2 = c(ikVar.c, new j47(j47Var3.a, j47Var3.d, j47Var3.b));
+            if (!c2.e) {
+                c2.e = true;
+                ikVar.b.g(ikVar.d.a, this.b);
+                this.b.d(ikVar.d.b);
+                String str = dkc.a;
+                this.d.getClass();
             }
-            this.b.clear();
-            this.c.addAll(arrayList2);
-            if (lt4.K(2)) {
-                Log.v("FragmentManager", "SpecialEffectsController: Executing pending operations");
-            }
-            a(arrayList2, this.e);
-            throw null;
+        }
+        if (!c.e) {
+            c.e = true;
+            this.d.getClass();
+        }
+        if (c.a.equals(this.f) && !c.f) {
+            c.f = true;
+            this.d.o(ikVar, c.a);
         }
     }
 
-    public final void c() {
-        String str;
-        String str2;
-        if (lt4.K(2)) {
-            Log.v("FragmentManager", "SpecialEffectsController: Forcing all operations to complete");
-        }
-        boolean isAttachedToWindow = this.a.isAttachedToWindow();
-        synchronized (this.b) {
-            e();
-            d(this.b);
-            ArrayList arrayList = new ArrayList(this.c);
-            int size = arrayList.size();
-            int i = 0;
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                ((vva) obj).getClass();
-            }
-            int size2 = arrayList.size();
-            int i3 = 0;
-            while (i3 < size2) {
-                Object obj2 = arrayList.get(i3);
-                i3++;
-                vva vvaVar = (vva) obj2;
-                if (lt4.K(2)) {
-                    if (isAttachedToWindow) {
-                        str2 = "";
-                    } else {
-                        str2 = "Container " + this.a + " is not attached to window. ";
-                    }
-                    Log.v("FragmentManager", "SpecialEffectsController: " + str2 + "Cancelling running operation " + vvaVar);
+    public final synchronized void g(ik ikVar, int i2) {
+        this.d.getClass();
+        boolean z = i2 == 0;
+        Iterator it = this.c.values().iterator();
+        while (it.hasNext()) {
+            re3 re3Var = (re3) it.next();
+            if (re3Var.a(ikVar)) {
+                it.remove();
+                boolean equals = re3Var.a.equals(this.f);
+                if (equals) {
+                    a(re3Var);
                 }
-                vvaVar.a(this.a);
-            }
-            ArrayList arrayList2 = new ArrayList(this.b);
-            int size3 = arrayList2.size();
-            int i4 = 0;
-            while (i4 < size3) {
-                Object obj3 = arrayList2.get(i4);
-                i4++;
-                ((vva) obj3).getClass();
-            }
-            int size4 = arrayList2.size();
-            while (i < size4) {
-                Object obj4 = arrayList2.get(i);
-                i++;
-                vva vvaVar2 = (vva) obj4;
-                if (lt4.K(2)) {
-                    if (isAttachedToWindow) {
-                        str = "";
-                    } else {
-                        str = "Container " + this.a + " is not attached to window. ";
+                if (re3Var.e) {
+                    if (z && equals) {
+                        boolean z2 = re3Var.f;
                     }
-                    Log.v("FragmentManager", "SpecialEffectsController: " + str + "Cancelling pending operation " + vvaVar2);
+                    this.d.p(ikVar, re3Var.a);
                 }
-                vvaVar2.a(this.a);
             }
         }
-    }
-
-    public final void d(ArrayList arrayList) {
-        if (arrayList.size() > 0) {
-            throw null;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((vva) obj).getClass();
-            pn2.d(null, arrayList2);
-        }
-        List k = jn2.k(jn2.m(arrayList2));
-        int size2 = k.size();
-        for (int i2 = 0; i2 < size2; i2++) {
-            uva uvaVar = (uva) k.get(i2);
-            uvaVar.getClass();
-            ViewGroup viewGroup = this.a;
-            viewGroup.getClass();
-            if (!uvaVar.a) {
-                uvaVar.c(viewGroup);
-            }
-            uvaVar.a = true;
-        }
-    }
-
-    public final void e() {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((vva) obj).getClass();
-        }
+        e(ikVar);
     }
 }

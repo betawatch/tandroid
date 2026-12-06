@@ -1,27 +1,115 @@
 // default package
 
-import j$.util.Objects;
-import java.util.List;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class uq4 {
-    public String a;
-    public String b;
-    public List c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class uq4 extends Drawable {
+    public final Drawable a;
+    private final Path b;
+    public boolean c = true;
+    public final Paint d;
+    public final Paint e;
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public uq4(Context context, int i, int i2) {
+        this.a = context.getResources().getDrawable(i);
+        if (i2 < 0) {
+            this.b = null;
+            this.d = null;
+            this.e = null;
+            return;
         }
-        if (!(obj instanceof uq4)) {
-            return false;
-        }
-        uq4 uq4Var = (uq4) obj;
-        return Objects.equals(this.a, uq4Var.a) && Objects.equals(this.b, uq4Var.b) && Objects.equals(this.c, uq4Var.c);
+        this.b = new Path();
+        Paint paint = new Paint(1);
+        this.d = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-16777216);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        paint.setPathEffect(new CornerPathEffect(ul.M(1.0f)));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        paint2.setStyle(Paint.Style.FILL);
+        int[] iArr = svb.r8;
+        paint2.setColor(svb.x0(null, iArr[i2 % iArr.length], false));
+        paint2.setPathEffect(new CornerPathEffect(ul.M(1.0f)));
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
+    public final int a(float f) {
+        return ul.W1(f, getBounds().left, getBounds().right);
+    }
+
+    public final int b(float f) {
+        return ul.W1(f, getBounds().top, getBounds().bottom);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Path path = this.b;
+        Drawable drawable = this.a;
+        if (path == null) {
+            drawable.setBounds(getBounds());
+            drawable.draw(canvas);
+            return;
+        }
+        canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, yt7.d4);
+        drawable.setBounds(getBounds());
+        drawable.draw(canvas);
+        boolean z = this.c;
+        Paint paint = this.d;
+        if (z) {
+            this.b.rewind();
+            this.b.moveTo(a(0.4871f), b(0.6025f));
+            this.b.lineTo(a(0.8974f), b(0.6025f));
+            this.b.lineTo(a(1.0f), b(0.7564f));
+            this.b.lineTo(a(0.8974f), b(0.9102f));
+            this.b.lineTo(a(0.4871f), b(0.9102f));
+            this.b.close();
+            this.c = false;
+            paint.setStrokeWidth(ul.M(3.0f));
+        }
+        canvas.drawPath(this.b, paint);
+        canvas.drawPath(this.b, this.e);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.a.getIntrinsicHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.a.getIntrinsicWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return this.a.getOpacity();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        this.c = true;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

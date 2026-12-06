@@ -1,45 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ozb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xzb b;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.List;
 
-    public /* synthetic */ ozb(xzb xzbVar, byte b) {
-        this.a = b;
-        this.b = xzbVar;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class ozb extends h2 {
+    public static final /* synthetic */ xu4 f;
+    public static final /* synthetic */ xu4 h;
+    public List e;
+
+    static {
+        ya4 ya4Var = new ya4(ozb.class, "TimeToSampleBox.java");
+        ya4Var.e(ya4Var.d("getEntries", "com.coremedia.iso.boxes.TimeToSampleBox", "", "", "java.util.List"));
+        f = ya4Var.e(ya4Var.d("setEntries", "com.coremedia.iso.boxes.TimeToSampleBox", "java.util.List", "entries", "void"));
+        h = ya4Var.e(ya4Var.d("toString", "com.coremedia.iso.boxes.TimeToSampleBox", "", "", "java.lang.String"));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xzb xzbVar = this.b;
-        switch (b) {
-            case 0:
-                vzb vzbVar = xzbVar.N;
-                if (vzbVar != null) {
-                    long j = vzbVar.a;
-                    if (j > 0) {
-                        xzbVar.I = j;
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                rzb rzbVar = xzbVar.a;
-                if (rzbVar != null) {
-                    rzbVar.T1();
-                    break;
-                }
-                break;
-            default:
-                rzb rzbVar2 = xzbVar.a;
-                if (rzbVar2 != null) {
-                    rzbVar2.V();
-                    break;
-                }
-                break;
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = z3e.a(pye.g(byteBuffer));
+        this.e = new ArrayList(a);
+        for (int i = 0; i < a; i++) {
+            this.e.add(new nzb(pye.g(byteBuffer), pye.g(byteBuffer)));
         }
+    }
+
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.size());
+        for (nzb nzbVar : this.e) {
+            byteBuffer.putInt((int) nzbVar.a);
+            byteBuffer.putInt((int) nzbVar.b);
+        }
+    }
+
+    @Override // z1
+    public final long getContentSize() {
+        return (this.e.size() << 3) + 8;
+    }
+
+    public final String toString() {
+        z6d b = ya4.b(h, this, this);
+        bj9.a().getClass();
+        bj9.b(b);
+        return "TimeToSampleBox[entryCount=" + this.e.size() + "]";
     }
 }

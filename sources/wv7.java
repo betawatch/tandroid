@@ -1,18 +1,33 @@
 // default package
 
-import org.telegram.ui.NotificationsCustomSettingsActivity;
+import android.util.Pair;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class wv7 extends yd3 {
-    public final /* synthetic */ NotificationsCustomSettingsActivity F;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class wv7 {
+    public final long a;
+    public String b;
+    public final HashMap c;
+    public boolean d;
+    public long e;
 
-    public wv7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity) {
-        this.F = notificationsCustomSettingsActivity;
+    public wv7(String str, long j, int i, long j2, long j3) {
+        HashMap hashMap = new HashMap();
+        this.c = hashMap;
+        this.a = j;
+        this.b = str;
+        hashMap.put(Integer.valueOf(i), new Pair(Long.valueOf(j2), Long.valueOf(j3)));
+        this.e = j2;
     }
 
-    @Override // yd3
-    public final void P(ue9 ue9Var) {
-        this.F.a.invalidate();
+    public final long a() {
+        long j = -1;
+        for (Pair pair : this.c.values()) {
+            if (j == -1 || j > ((Long) pair.first).longValue()) {
+                j = ((Long) pair.first).longValue();
+            }
+        }
+        return j;
     }
 }

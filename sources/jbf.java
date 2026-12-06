@@ -1,19 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class jbf implements gx7 {
-    public static final jbf a = new jbf();
+import org.telegram.ui.Dictation.DictationAsr;
 
-    static {
-        wub.z(wub.q(fvd.class, new atd(1)));
-    }
-
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public abstract class jbf {
+    public static boolean a() {
+        return qh7.e1().getBoolean("asr_live_text", true) && DictationAsr.N();
     }
 }

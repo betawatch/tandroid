@@ -1,38 +1,182 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tt8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PrivacyControlActivity b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class tt8 implements AutoCloseable {
+    public long e;
+    public boolean f;
+    public yl2 h;
+    public Throwable n;
+    public volatile Set r;
+    public final Object a = new Object();
+    public final LinkedHashMap c = new LinkedHashMap(16, 0.75f, true);
+    public final HashMap d = new HashMap();
+    public final ExecutorService b = Executors.newSingleThreadExecutor(new a40((byte) 4));
 
-    public /* synthetic */ tt8(PrivacyControlActivity privacyControlActivity, byte b) {
-        this.a = b;
-        this.b = privacyControlActivity;
+    public tt8(p32 p32Var, p32 p32Var2) {
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        PrivacyControlActivity privacyControlActivity = this.b;
-        switch (b) {
-            case 0:
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                break;
-            case 1:
-                privacyControlActivity.G0();
-                break;
-            case 2:
-                privacyControlActivity.getClass();
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                break;
+    public static String b(String str) {
+        String lowerCase;
+        if (str == null) {
+            return "";
+        }
+        lowerCase = str.trim().toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        switch (lowerCase) {
+            case "c#":
+                return "csharp";
+            case "fc":
+                return "func";
+            case "c++":
+                return "cpp";
+            case "fif":
+                return "fift";
+            case "tl-b":
+                return "tlb";
             default:
-                privacyControlActivity.getClass();
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
-                break;
+                return lowerCase;
+        }
+    }
+
+    public final boolean a() {
+        synchronized (this.a) {
+            if (this.f) {
+                return false;
+            }
+            if (this.h != null) {
+                return true;
+            }
+            if (this.n == null) {
+                try {
+                    try {
+                        yl2 a = p32.a();
+                        try {
+                            LinkedHashSet linkedHashSet = new LinkedHashSet();
+                            Collections.addAll(linkedHashSet, a.a.a());
+                            if (linkedHashSet.contains("func")) {
+                                linkedHashSet.add("fc");
+                            }
+                            if (linkedHashSet.contains("fift")) {
+                                linkedHashSet.add("fif");
+                            }
+                            if (linkedHashSet.contains("tlb")) {
+                                linkedHashSet.add("tl-b");
+                            }
+                            this.r = DesugarCollections.unmodifiableSet(linkedHashSet);
+                            this.h = a;
+                            return true;
+                        } catch (Error | RuntimeException e) {
+                            a.close();
+                            throw e;
+                        }
+                    } catch (Exception e2) {
+                        e = e2;
+                        this.n = e;
+                        try {
+                            if4.g(e, true);
+                        } catch (LinkageError | RuntimeException unused) {
+                        }
+                        return false;
+                    }
+                } catch (LinkageError e3) {
+                    e = e3;
+                    this.n = e;
+                    if4.g(e, true);
+                    return false;
+                } catch (OutOfMemoryError e4) {
+                    e = e4;
+                    this.n = e;
+                    if4.g(e, true);
+                    return false;
+                }
+            }
+            return false;
+        }
+    }
+
+    public final void c(rt8 rt8Var, et4 et4Var) {
+        pt8 pt8Var = new pt8(rt8Var, et4Var);
+        long j = pt8Var.b;
+        if (j > 8388608) {
+            return;
+        }
+        LinkedHashMap linkedHashMap = this.c;
+        linkedHashMap.put(rt8Var, pt8Var);
+        this.e += j;
+        while (true) {
+            if (linkedHashMap.size() <= 256 && this.e <= 8388608) {
+                return;
+            }
+            Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
+            this.e -= ((pt8) entry.getValue()).b;
+            linkedHashMap.remove(entry.getKey());
+        }
+    }
+
+    @Override // java.lang.AutoCloseable
+    public final void close() {
+        synchronized (this.a) {
+            if (this.f) {
+                return;
+            }
+            this.f = true;
+            Iterator it = this.d.values().iterator();
+            while (true) {
+                int i = 0;
+                if (!it.hasNext()) {
+                    this.d.clear();
+                    this.c.clear();
+                    this.e = 0L;
+                    this.b.execute(new ot8(this, (byte) 0));
+                    this.b.shutdown();
+                    return;
+                }
+                ArrayList arrayList = (ArrayList) it.next();
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((st8) obj).a = null;
+                }
+            }
+        }
+    }
+
+    public final st8 d(String str, String str2, qt8 qt8Var) {
+        if (str == null) {
+            throw null;
+        }
+        rt8 rt8Var = new rt8(str, b(str2));
+        st8 st8Var = new st8();
+        st8Var.a = qt8Var;
+        synchronized (this.a) {
+            if (this.f) {
+                throw new IllegalStateException("Service is closed");
+            }
+            ArrayList arrayList = (ArrayList) this.d.get(rt8Var);
+            if (arrayList != null) {
+                arrayList.add(st8Var);
+                return st8Var;
+            }
+            ArrayList arrayList2 = new ArrayList();
+            arrayList2.add(st8Var);
+            this.d.put(rt8Var, arrayList2);
+            this.b.execute(new yo8(this, rt8Var, (byte) 8));
+            return st8Var;
         }
     }
 }

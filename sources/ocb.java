@@ -1,102 +1,209 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ocb extends FrameLayout implements evb {
-    public bub E;
-    public float F;
-    public float G;
-    public ValueAnimator H;
-    public ValueAnimator I;
-    public bl4 J;
-    public float K;
-    public boolean L;
-    public gf1 M;
-    public Paint a;
-    public Paint b;
-    public Paint c;
-    public Paint d;
-    public boolean e;
-    public fx8 f;
-    public TextView h;
-    public TextView n;
-    public TextView r;
-    public TextView s;
-    public TextView w;
-    public View x;
-    public int y;
+public final class ocb implements Runnable {
+    public final /* synthetic */ pcb a;
 
-    @Override // android.view.View
-    public final void invalidate() {
-        TextView textView = this.s;
-        TextView textView2 = this.r;
-        TextView textView3 = this.n;
-        TextView textView4 = this.h;
-        super.invalidate();
-        this.f.invalidate();
-        int i = this.y;
-        int i2 = lvb.Mj;
-        if (i != lvb.w0(null, i2, false)) {
-            this.y = lvb.w0(null, i2, false);
-            textView4.setCompoundDrawablesWithIntrinsicBounds(lvb.K(pl.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
-            textView4.setCompoundDrawablePadding(pl.M(6.0f));
-            textView3.setCompoundDrawablesWithIntrinsicBounds(lvb.K(pl.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
-            textView3.setCompoundDrawablePadding(pl.M(6.0f));
-            textView2.setCompoundDrawablesWithIntrinsicBounds(lvb.K(pl.M(10.0f), mo2.o(this.y, 64)), (Drawable) null, (Drawable) null, (Drawable) null);
-            textView2.setCompoundDrawablePadding(pl.M(6.0f));
-            textView.setCompoundDrawablesWithIntrinsicBounds(lvb.K(pl.M(10.0f), mo2.o(this.y, rt7.K1)), (Drawable) null, (Drawable) null, (Drawable) null);
-            textView.setCompoundDrawablePadding(pl.M(6.0f));
-        }
-        jwb.X(this.E.getTextView(), lvb.G6, null);
-        jwb.h(lvb.d7, null, this.x);
+    public ocb(pcb pcbVar) {
+        this.a = pcbVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        bl4 bl4Var = this.J;
-        if (bl4Var != null) {
-            bl4Var.a = true;
-            AnimatorSet animatorSet = (AnimatorSet) bl4Var.d;
-            if (animatorSet.isRunning()) {
-                return;
+    public final void a() {
+        pcb pcbVar = this.a;
+        if (pcbVar.R) {
+            return;
+        }
+        pcbVar.R = true;
+        pcbVar.J.clear();
+        pcbVar.K.clear();
+        pcbVar.G.clear();
+        pcbVar.F.clear();
+        pcbVar.H.clear();
+        pcbVar.I.clear();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x007d, code lost:
+    
+        if (r14.charAt(r7) <= 57343) goto L25;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:26:0x009a, code lost:
+    
+        if (r14.charAt(r7) != 9794) goto L28;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r7v27, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r7v37, types: [java.lang.CharSequence] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        int i;
+        int i2;
+        int A1;
+        HashMap hashMap;
+        int A12;
+        int i3;
+        String str;
+        pcb pcbVar = this.a;
+        HashMap hashMap2 = pcbVar.H;
+        HashMap hashMap3 = pcbVar.I;
+        HashMap hashMap4 = pcbVar.J;
+        ArrayList arrayList = pcbVar.G;
+        jdc jdcVar = pcbVar.e;
+        int i4 = pcbVar.c;
+        if (TextUtils.isEmpty(pcbVar.S)) {
+            return;
+        }
+        ml2 progressDrawable = jdcVar.b.h.getProgressDrawable();
+        progressDrawable.e = true;
+        progressDrawable.b = System.currentTimeMillis();
+        progressDrawable.invalidateSelf();
+        pcbVar.R = false;
+        int i5 = pcbVar.Q + 1;
+        pcbVar.Q = i5;
+        ArrayList arrayList2 = new ArrayList(0);
+        LongSparseArray longSparseArray = new LongSparseArray(0);
+        HashMap hashMap5 = yw6.d0(i4).e0;
+        if (pcbVar.S.length() <= 14) {
+            String str2 = pcbVar.S;
+            int length = str2.length();
+            i2 = 1;
+            int i6 = 0;
+            while (i6 < length) {
+                int i7 = i4;
+                if (i6 < length - 1) {
+                    if (str2.charAt(i6) == 55356) {
+                        int i8 = i6 + 1;
+                        i3 = length;
+                        if (str2.charAt(i8) >= 57339) {
+                        }
+                    } else {
+                        i3 = length;
+                    }
+                    if (str2.charAt(i6) == 8205) {
+                        int i9 = i6 + 1;
+                        if (str2.charAt(i9) != 9792) {
+                        }
+                        length = i3 - 2;
+                        str = TextUtils.concat(str2.subSequence(0, i6), str2.subSequence(i6 + 2, str2.length()));
+                        i6--;
+                        str2 = str;
+                        i6++;
+                        i4 = i7;
+                    }
+                } else {
+                    i3 = length;
+                }
+                if (str2.charAt(i6) == 65039) {
+                    length = i3 - 1;
+                    str = TextUtils.concat(str2.subSequence(0, i6), str2.subSequence(i6 + 1, str2.length()));
+                    i6--;
+                    str2 = str;
+                    i6++;
+                    i4 = i7;
+                } else {
+                    length = i3;
+                    i6++;
+                    i4 = i7;
+                }
             }
-            animatorSet.start();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        bl4 bl4Var = this.J;
-        if (bl4Var != null) {
-            bl4Var.a = false;
-            ((AnimatorSet) bl4Var.d).cancel();
-        }
-    }
-
-    @Override // evb
-    public final void updateColors() {
-        try {
-            if (this.f == null || this.h == null || this.y == lvb.w0(null, lvb.Mj, false)) {
-                return;
+            i = i4;
+            ArrayList arrayList3 = hashMap5 != null ? (ArrayList) hashMap5.get(str2.toString()) : null;
+            if (arrayList3 != null && !arrayList3.isEmpty()) {
+                a();
+                arrayList2.addAll(arrayList3);
+                int i10 = 0;
+                for (int size = arrayList3.size(); i10 < size; size = size) {
+                    TLRPC.Document document = (TLRPC.Document) arrayList3.get(i10);
+                    longSparseArray.put(document.id, document);
+                    i10++;
+                    arrayList3 = arrayList3;
+                }
+                hashMap4.put(arrayList2, pcbVar.S);
+                pcbVar.K.add(arrayList2);
             }
-            invalidate();
-        } catch (Exception e) {
-            ef4.g(e, true);
+        } else {
+            i = i4;
+            i2 = 1;
         }
-    }
-
-    @Override // evb
-    public final void addColorKeys(HashSet hashSet) {
+        if (hashMap5 != null && !hashMap5.isEmpty() && pcbVar.S.length() > i2) {
+            String[] G0 = ul.G0();
+            if (!Arrays.equals(jdcVar.a.b(), G0)) {
+                yw6.d0(i).O(G0, false);
+            }
+            jdcVar.a.i(G0);
+            yw6.d0(i).W(jdcVar.a.b(), pcbVar.S, false, new qf(this, i5, hashMap5, (byte) 19), false);
+        }
+        ArrayList t0 = yw6.d0(i).t0(0);
+        int size2 = t0.size();
+        int i11 = 0;
+        while (i11 < size2) {
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) t0.get(i11);
+            int A13 = ul.A1(tL_messages_stickerSet.set.title, pcbVar.S);
+            if (A13 >= 0) {
+                if (A13 != 0) {
+                    hashMap = hashMap4;
+                    if (tL_messages_stickerSet.set.title.charAt(A13 - 1) != ' ') {
+                    }
+                } else {
+                    hashMap = hashMap4;
+                }
+                a();
+                arrayList.add(tL_messages_stickerSet);
+                hashMap3.put(tL_messages_stickerSet, Integer.valueOf(A13));
+            } else {
+                hashMap = hashMap4;
+                String str3 = tL_messages_stickerSet.set.short_name;
+                if (str3 != null && (A12 = ul.A1(str3, pcbVar.S)) >= 0 && (A12 == 0 || tL_messages_stickerSet.set.short_name.charAt(A12 - 1) == ' ')) {
+                    a();
+                    arrayList.add(tL_messages_stickerSet);
+                    hashMap2.put(tL_messages_stickerSet, Boolean.TRUE);
+                }
+            }
+            i11++;
+            hashMap4 = hashMap;
+        }
+        HashMap hashMap6 = hashMap4;
+        ArrayList t02 = yw6.d0(i).t0(3);
+        int size3 = t02.size();
+        for (int i12 = 0; i12 < size3; i12++) {
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) t02.get(i12);
+            int A14 = ul.A1(tL_messages_stickerSet2.set.title, pcbVar.S);
+            if (A14 < 0) {
+                String str4 = tL_messages_stickerSet2.set.short_name;
+                if (str4 != null && (A1 = ul.A1(str4, pcbVar.S)) >= 0 && (A1 == 0 || tL_messages_stickerSet2.set.short_name.charAt(A1 - 1) == ' ')) {
+                    a();
+                    arrayList.add(tL_messages_stickerSet2);
+                    hashMap2.put(tL_messages_stickerSet2, Boolean.TRUE);
+                }
+            } else if (A14 == 0 || tL_messages_stickerSet2.set.title.charAt(A14 - 1) == ' ') {
+                a();
+                arrayList.add(tL_messages_stickerSet2);
+                hashMap3.put(tL_messages_stickerSet2, Integer.valueOf(A14));
+            }
+        }
+        if (!arrayList.isEmpty() || !hashMap6.isEmpty()) {
+            jdcVar.b(true);
+        }
+        TLRPC.TL_messages_searchStickerSets tL_messages_searchStickerSets = new TLRPC.TL_messages_searchStickerSets();
+        tL_messages_searchStickerSets.q = pcbVar.S;
+        pcbVar.O = ConnectionsManager.getInstance(i).sendRequest(tL_messages_searchStickerSets, new xza(this, tL_messages_searchStickerSets, (byte) 8));
+        if (yx3.h(pcbVar.S)) {
+            TLRPC.TL_messages_getStickers tL_messages_getStickers = new TLRPC.TL_messages_getStickers();
+            tL_messages_getStickers.emoticon = pcbVar.S;
+            tL_messages_getStickers.hash = 0L;
+            pcbVar.P = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getStickers, new ev0((Object) this, (Object) tL_messages_getStickers, (Object) arrayList2, (Object) longSparseArray, (byte) 26));
+        }
+        pcbVar.f();
     }
 }

@@ -1,69 +1,31 @@
 // default package
 
-import android.content.Context;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class ta3 {
+    public static final f23 b = new f23();
+    public static final String c = a("hts/cahyiseot-agolai.o/1frlglgc/aclg", "tp:/rsltcrprsp.ogepscmv/ieo/eaybtho");
+    public static final String d = a("AzSBpY4F0rHiHFdinTvM", "IayrSTFL9eJ69YeSUO2");
+    public static final iw2 e = new iw2((byte) 16);
+    public final ti9 a;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class ta3 extends y61 {
-    public final /* synthetic */ ua3 f0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ta3(ua3 ua3Var, Context context, int i, int[] iArr, int[] iArr2) {
-        super(context, i, iArr, 1, iArr2);
-        this.f0 = ua3Var;
+    public ta3(ti9 ti9Var) {
+        this.a = ti9Var;
     }
 
-    @Override // y61
-    public final int b() {
-        return rt7.s3;
-    }
-
-    @Override // y61
-    public final void c(int i, boolean z) {
-        int i2;
-        wa3 wa3Var = (wa3) this.f0.e;
-        if (!z) {
-            wa3Var.s1();
-            return;
+    public static String a(String str, String str2) {
+        int length = str.length() - str2.length();
+        if (length < 0 || length > 1) {
+            eg6.i("Invalid input received");
+            return null;
         }
-        if (i < 0 || i >= wa3Var.o3.length) {
-            return;
-        }
-        int i3 = 0;
-        while (true) {
-            va3[] va3VarArr = wa3Var.o3;
-            i2 = -1;
-            if (i3 >= va3VarArr.length) {
-                i3 = -1;
-                break;
-            } else if (va3VarArr[i3].d == i) {
-                break;
-            } else {
-                i3++;
+        StringBuilder sb = new StringBuilder(str2.length() + str.length());
+        for (int i = 0; i < str.length(); i++) {
+            sb.append(str.charAt(i));
+            if (str2.length() > i) {
+                sb.append(str2.charAt(i));
             }
         }
-        int i4 = 0;
-        while (true) {
-            if (i4 < wa3Var.k3.size()) {
-                ra3 ra3Var = (ra3) wa3Var.k3.get(i4);
-                if (ra3Var != null && ra3Var.a == 2 && ra3Var.h == i3) {
-                    i2 = i4;
-                    break;
-                }
-                i4++;
-            } else {
-                break;
-            }
-        }
-        if (i2 >= 0) {
-            wa3Var.j1(new ge(i2, (byte) 2), 0, true);
-        } else {
-            wa3Var.s1();
-        }
-    }
-
-    @Override // y61
-    public final int d() {
-        return 10;
+        return sb.toString();
     }
 }

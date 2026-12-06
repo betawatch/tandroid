@@ -1,11 +1,10 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class tuc extends AnimatorListenerAdapter {
+public final /* synthetic */ class tuc implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ vuc b;
 
@@ -14,17 +13,38 @@ public final class tuc extends AnimatorListenerAdapter {
         this.b = vucVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
         vuc vucVar = this.b;
         switch (b) {
             case 0:
-                vucVar.r = 0;
+                vucVar.getClass();
+                vucVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                vucVar.invalidate();
+                vucVar.U.c();
+                break;
+            case 1:
+                vucVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vucVar.invalidate();
+                vucVar.U.c();
+                break;
+            case 2:
+                vucVar.getClass();
+                vucVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                vucVar.invalidate();
+                vucVar.U.c();
+                break;
+            case 3:
+                vucVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                vucVar.invalidate();
+                break;
+            case 4:
+                vucVar.G = ((Integer) valueAnimator.getAnimatedValue()).intValue();
                 vucVar.invalidate();
                 break;
             default:
-                vucVar.s = 0;
+                vucVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
                 vucVar.invalidate();
                 break;
         }

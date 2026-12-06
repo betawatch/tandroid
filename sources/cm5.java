@@ -1,205 +1,125 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
+import j$.util.Objects;
+import java.io.EOFException;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class cm5 extends HorizontalScrollView {
-    public static final RectF w = new RectF();
-    public final hvb a;
-    public final um b;
-    public final um c;
-    public final LinearLayout d;
-    public final Paint e;
-    public final TextPaint f;
-    public boolean h;
-    public int n;
-    private final Path r;
-    private final Path s;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class cm5 implements p9c {
+    public static final or4 f;
+    public static final or4 g;
+    public final p9c a;
+    public final or4 b;
+    public or4 c;
+    public byte[] d;
+    public int e;
 
-    public cm5(Context context, hvb hvbVar) {
-        super(context);
-        final byte b = 1;
-        this.e = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.f = textPaint;
-        this.r = new Path();
-        this.s = new Path();
-        this.a = hvbVar;
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.d = linearLayout;
-        final byte b2 = 0;
-        linearLayout.setLayerType(0, null);
-        linearLayout.setOrientation(0);
-        addView(linearLayout, j0f.x(-1, -1, 8388611));
-        textPaint.setTextSize(pl.M(13.0f));
-        textPaint.setTypeface(pl.o());
-        um umVar = new um(new Runnable(this) { // from class: bm5
-            public final /* synthetic */ cm5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b3 = b2;
-                int i = 0;
-                cm5 cm5Var = this.b;
-                switch (b3) {
-                    case 0:
-                        cm5Var.invalidate();
-                        LinearLayout linearLayout2 = cm5Var.d;
-                        linearLayout2.invalidate();
-                        while (i < linearLayout2.getChildCount()) {
-                            linearLayout2.getChildAt(i).invalidate();
-                            i++;
-                        }
-                        break;
-                    default:
-                        cm5Var.invalidate();
-                        LinearLayout linearLayout3 = cm5Var.d;
-                        linearLayout3.invalidate();
-                        while (i < linearLayout3.getChildCount()) {
-                            linearLayout3.getChildAt(i).invalidate();
-                            i++;
-                        }
-                        break;
-                }
-            }
-        });
-        this.b = umVar;
-        umVar.g = 180L;
-        um umVar2 = new um(new Runnable(this) { // from class: bm5
-            public final /* synthetic */ cm5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b3 = b;
-                int i = 0;
-                cm5 cm5Var = this.b;
-                switch (b3) {
-                    case 0:
-                        cm5Var.invalidate();
-                        LinearLayout linearLayout2 = cm5Var.d;
-                        linearLayout2.invalidate();
-                        while (i < linearLayout2.getChildCount()) {
-                            linearLayout2.getChildAt(i).invalidate();
-                            i++;
-                        }
-                        break;
-                    default:
-                        cm5Var.invalidate();
-                        LinearLayout linearLayout3 = cm5Var.d;
-                        linearLayout3.invalidate();
-                        while (i < linearLayout3.getChildCount()) {
-                            linearLayout3.getChildAt(i).invalidate();
-                            i++;
-                        }
-                        break;
-                }
-            }
-        });
-        this.c = umVar2;
-        umVar2.g = 180L;
-        setVerticalScrollBarEnabled(false);
-        setHorizontalScrollBarEnabled(false);
+    static {
+        nr4 nr4Var = new nr4();
+        nr4Var.s = al7.n("application/id3");
+        f = new or4(nr4Var);
+        nr4 nr4Var2 = new nr4();
+        nr4Var2.s = al7.n("application/x-emsg");
+        g = new or4(nr4Var2);
     }
 
-    public final void a(int i, boolean z) {
-        this.n = i;
-        LinearLayout linearLayout = this.d;
-        boolean z2 = !z;
-        this.b.e(z2, linearLayout.getChildAt(i).getLeft());
-        this.c.e(z2, linearLayout.getChildAt(i).getRight());
-    }
-
-    public final void b(ArrayList arrayList, tj7 tj7Var) {
-        LinearLayout linearLayout = this.d;
-        linearLayout.removeAllViews();
-        for (int i = 0; i < arrayList.size(); i++) {
-            CharSequence charSequence = (CharSequence) arrayList.get(i);
-            tb tbVar = new tb(getContext(), (byte) 16);
-            tbVar.setDrawingCacheEnabled(false);
-            tbVar.setOnClickListener(new ie((Object) this, i, (Object) tj7Var, (byte) 8));
-            tbVar.setPadding(pl.M(12.0f), pl.M(5.0f), pl.M(12.0f), pl.M(5.0f));
-            LinearLayout.LayoutParams o = j0f.o(-2, -2);
-            if (i < arrayList.size() - 1) {
-                o.rightMargin = pl.M(4.0f);
+    public cm5(p9c p9cVar, int i) {
+        this.a = p9cVar;
+        if (i == 1) {
+            this.b = f;
+        } else {
+            if (i != 3) {
+                eg6.i(to9.k(i, "Unknown metadataType: "));
+                throw null;
             }
-            tbVar.b = new asb(charSequence, this.f);
-            linearLayout.addView(tbVar, o);
+            this.b = g;
         }
+        this.d = new byte[0];
+        this.e = 0;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float c = this.b.c();
-        float c2 = this.c.c();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = w;
-        rectF.set(c, 0.0f, c2, measuredHeight);
-        this.r.rewind();
-        Path path = this.r;
-        float M = pl.M(13.0f);
-        float M2 = pl.M(13.0f);
-        Path.Direction direction = Path.Direction.CW;
-        path.addRoundRect(rectF, M, M2, direction);
-        this.r.close();
-        this.s.rewind();
-        Path path2 = this.s;
-        LinearLayout linearLayout = this.d;
-        path2.addRect(0.0f, 0.0f, linearLayout.getMeasuredWidth(), getMeasuredHeight(), direction);
-        this.s.addRoundRect(rectF, pl.M(13.0f), pl.M(13.0f), Path.Direction.CCW);
-        this.s.close();
-        boolean z = this.h;
-        hvb hvbVar = this.a;
-        int p1 = z ? lvb.p1(0.1f, lvb.v0(lvb.Fi, hvbVar)) : lvb.v0(lvb.y6, hvbVar) & 520093695;
-        Paint paint = this.e;
-        paint.setColor(p1);
-        canvas.drawPath(this.r, paint);
-        int v0 = lvb.v0(lvb.y6, hvbVar);
-        TextPaint textPaint = this.f;
-        textPaint.setColor(v0);
-        canvas.save();
-        canvas.clipPath(this.s);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-        textPaint.setColor(this.h ? lvb.v0(lvb.Fi, hvbVar) : lvb.v0(lvb.Y8, hvbVar));
-        canvas.save();
-        canvas.clipPath(this.r);
-        for (int i = 0; i < linearLayout.getChildCount(); i++) {
-            View childAt = linearLayout.getChildAt(i);
-            if (rectF.right >= childAt.getLeft() && rectF.left <= childAt.getRight()) {
-                canvas.save();
-                canvas.translate(childAt.getLeft(), childAt.getTop());
-                childAt.draw(canvas);
-                canvas.restore();
+    @Override // p9c
+    public final void a(long j, int i, int i2, int i3, o9c o9cVar) {
+        this.c.getClass();
+        int i4 = this.e - i3;
+        r48 r48Var = new r48(Arrays.copyOfRange(this.d, i4 - i2, i4));
+        byte[] bArr = this.d;
+        System.arraycopy(bArr, i4, bArr, 0, i3);
+        this.e = i3;
+        String str = this.c.t;
+        or4 or4Var = this.b;
+        String str2 = or4Var.t;
+        String str3 = or4Var.t;
+        if (!Objects.equals(str, str2)) {
+            if (!"application/x-emsg".equals(this.c.t)) {
+                vnd.f("HlsSampleStreamWrapper", "Ignoring sample for unsupported format: " + this.c.t);
+                return;
             }
+            k74 c = is.c(r48Var);
+            or4 a = c.a();
+            if (a == null || !Objects.equals(str3, a.t)) {
+                vnd.f("HlsSampleStreamWrapper", "Ignoring EMSG. Expected it to contain wrapped " + str3 + " but actual wrapped format: " + c.a());
+                return;
+            }
+            byte[] c2 = c.c();
+            c2.getClass();
+            r48Var = new r48(c2);
         }
-        canvas.restore();
+        int a2 = r48Var.a();
+        p9c p9cVar = this.a;
+        p9cVar.e(a2, r48Var);
+        p9cVar.a(j, i, a2, 0, o9cVar);
     }
 
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a(this.n, false);
+    @Override // p9c
+    public final void b(r48 r48Var, int i, int i2) {
+        int i3 = this.e + i;
+        byte[] bArr = this.d;
+        if (bArr.length < i3) {
+            bArr = Arrays.copyOf(bArr, (i3 / 2) + i3);
+            this.d = bArr;
+        }
+        r48Var.k(this.e, i, bArr);
+        this.e += i;
     }
 
-    public void setAccent(boolean z) {
-        this.h = z;
+    @Override // p9c
+    public final int c(d93 d93Var, int i, boolean z) {
+        int i2 = this.e + i;
+        byte[] bArr = this.d;
+        if (bArr.length < i2) {
+            bArr = Arrays.copyOf(bArr, (i2 / 2) + i2);
+            this.d = bArr;
+        }
+        int read = d93Var.read(bArr, this.e, i);
+        if (read != -1) {
+            this.e += read;
+            return read;
+        }
+        if (z) {
+            return -1;
+        }
+        throw new EOFException();
+    }
+
+    @Override // p9c
+    public final /* synthetic */ void e(int i, r48 r48Var) {
+        pvb.b(this, r48Var, i);
+    }
+
+    @Override // p9c
+    public final int f(d93 d93Var, int i, boolean z) {
+        return c(d93Var, i, z);
+    }
+
+    @Override // p9c
+    public final void g(or4 or4Var) {
+        this.c = or4Var;
+        this.a.g(this.b);
+    }
+
+    @Override // p9c
+    public final void d(long j) {
     }
 }

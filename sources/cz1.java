@@ -1,70 +1,57 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
+import android.view.KeyEvent;
+import android.widget.TextView;
+import androidx.appcompat.widget.SearchView;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cz1 implements qz4 {
+public final class cz1 implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ c b;
-    public final /* synthetic */ FrameLayout c;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ cz1(c cVar, FrameLayout frameLayout, byte b) {
+    public /* synthetic */ cz1(Object obj, byte b) {
         this.a = b;
-        this.b = cVar;
-        this.c = frameLayout;
+        this.b = obj;
     }
 
-    @Override // qz4
-    public final void a(Canvas canvas) {
-        wr1 wr1Var;
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        FrameLayout frameLayout = this.c;
-        c cVar = this.b;
-        cVar.getClass();
+        Object obj = this.b;
         switch (b) {
             case 0:
-                frameLayout.getLocationInWindow(new int[2]);
-                ChatActivityEnterView chatActivityEnterView = cVar.a;
-                bua buaVar = chatActivityEnterView.b2;
-                buaVar.getLocationInWindow(new int[2]);
-                canvas.save();
-                canvas.translate(r4[0] - r0[0], r4[1] - r0[1]);
-                Drawable backgroundImage = buaVar.getBackgroundImage();
-                if (backgroundImage != null) {
-                    backgroundImage.draw(canvas);
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                if (i == 4) {
+                    chatActivityEnterView.D1();
+                } else if (keyEvent != null && i == 0 && !keyEvent.isShiftPressed()) {
+                    if (chatActivityEnterView.q3) {
+                        if (keyEvent.isCtrlPressed()) {
+                        }
+                    } else if (!keyEvent.isCtrlPressed()) {
+                    }
+                    if (keyEvent.getAction() == 0 && chatActivityEnterView.O2 == null) {
+                        chatActivityEnterView.D1();
+                    }
                 }
-                bw1 bw1Var = chatActivityEnterView.E3;
-                wr1Var = bw1Var != null ? bw1Var.A0 : null;
-                if (wr1Var != null && wr1Var.getWidth() > 0) {
-                    canvas.translate(wr1Var.getX(), wr1Var.getY());
-                    wr1Var.draw(canvas);
+                break;
+            case 1:
+                if (i == 6) {
+                    ((hf3) obj).run();
+                    break;
                 }
-                canvas.restore();
+                break;
+            case 2:
+                if (i == 6) {
+                    ((Runnable) obj).run();
+                    break;
+                }
                 break;
             default:
-                frameLayout.getLocationInWindow(new int[2]);
-                ChatActivityEnterView chatActivityEnterView2 = cVar.a;
-                bua buaVar2 = chatActivityEnterView2.b2;
-                buaVar2.getLocationInWindow(new int[2]);
-                canvas.save();
-                canvas.translate(r4[0] - r0[0], r4[1] - r0[1]);
-                Drawable backgroundImage2 = buaVar2.getBackgroundImage();
-                if (backgroundImage2 != null) {
-                    backgroundImage2.draw(canvas);
-                }
-                bw1 bw1Var2 = chatActivityEnterView2.E3;
-                wr1Var = bw1Var2 != null ? bw1Var2.A0 : null;
-                if (wr1Var != null && wr1Var.getWidth() > 0) {
-                    canvas.translate(wr1Var.getX(), wr1Var.getY());
-                    wr1Var.draw(canvas);
-                }
-                canvas.restore();
+                ((SearchView) obj).p();
                 break;
         }
+        return true;
     }
 }

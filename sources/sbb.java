@@ -1,59 +1,31 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class sbb extends sy5 {
-    public int f;
-    public final /* synthetic */ zbb g;
+public final class sbb extends sdc {
+    public final /* synthetic */ StickersActivity b;
 
-    public sbb(zbb zbbVar) {
-        this.g = zbbVar;
-        this.e = (byte) 15;
-        this.f = -1;
+    public sbb(StickersActivity stickersActivity) {
+        this.b = stickersActivity;
     }
 
-    @Override // qy5
-    public final boolean o(RecyclerView recyclerView, ue9 ue9Var, ue9 ue9Var2) {
-        int i = ue9Var.f;
-        if (i == 3 || i != ue9Var2.f) {
-            return false;
-        }
-        zbb zbbVar = this.g;
-        if (zbbVar.I1 == null) {
-            return false;
-        }
-        int b = ue9Var.b();
-        int b2 = ue9Var2.b();
-        zbbVar.I1.documents.add(b2, zbbVar.I1.documents.remove(b));
-        zbbVar.j1.j(b, b2);
-        this.f = b2;
-        return true;
+    @Override // sdc
+    public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
+        int i;
+        StickersActivity stickersActivity = this.b;
+        i = ((e) stickersActivity).currentAccount;
+        yw6.d0(i).i2(stickersActivity.getParentActivity(), stickerSetCovered, 2, this.b, false, false);
     }
 
-    @Override // qy5
-    public final void q(ue9 ue9Var, int i) {
-        zbb zbbVar = this.g;
-        if (i != 0 || zbbVar.l1 == null || this.f <= 0) {
-            if (i == 2) {
-                zbbVar.l1 = ((eab) ue9Var.a).getSticker();
-            }
-        } else {
-            TLRPC.TL_stickers_changeStickerPosition tL_stickers_changeStickerPosition = new TLRPC.TL_stickers_changeStickerPosition();
-            tL_stickers_changeStickerPosition.position = this.f;
-            tL_stickers_changeStickerPosition.sticker = sw6.c0(zbbVar.l1, "").document;
-            this.f = -1;
-            zbbVar.l1 = null;
-        }
-    }
-
-    @Override // qy5
-    public final void r(ue9 ue9Var) {
-    }
-
-    @Override // qy5
-    public final void p(RecyclerView recyclerView, ue9 ue9Var, ue9 ue9Var2, int i, int i2, int i3) {
+    @Override // sdc
+    public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
+        int i;
+        StickersActivity stickersActivity = this.b;
+        i = ((e) stickersActivity).currentAccount;
+        yw6.d0(i).i2(stickersActivity.getParentActivity(), stickerSetCovered, 0, this.b, false, false);
     }
 }

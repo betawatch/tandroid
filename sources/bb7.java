@@ -1,35 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bb7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cb7 b;
+import android.content.Context;
 
-    public /* synthetic */ bb7(cb7 cb7Var, byte b) {
-        this.a = b;
-        this.b = cb7Var;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class bb7 extends h02 {
+    public final /* synthetic */ boolean A0;
+    public final /* synthetic */ kb7 B0;
+    public final /* synthetic */ h02 z0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bb7(kb7 kb7Var, Context context, int i, nvb nvbVar, h02 h02Var, boolean z) {
+        super(i, nvbVar, context, false);
+        this.B0 = kb7Var;
+        this.z0 = h02Var;
+        this.A0 = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        cb7 cb7Var = this.b;
-        switch (b) {
-            case 0:
-                cb7Var.W = null;
-                if (e21.a) {
-                    ef4.b("chatItemAnimator enable notifications");
-                    break;
-                }
-                break;
-            default:
-                cb7Var.W = null;
-                if (e21.a) {
-                    ef4.b("chatItemAnimator enable notifications");
-                    break;
-                }
-                break;
-        }
+    @Override // h02
+    public final boolean b() {
+        return this.z0.b();
+    }
+
+    @Override // h02
+    public final boolean c() {
+        return this.z0.c();
+    }
+
+    @Override // h02
+    public final boolean f() {
+        return (this.A0 && this.B0.u0 && this.w <= 0) ? false : true;
+    }
+
+    @Override // h02
+    public final int getFillColor() {
+        return this.z0.getFillColor();
+    }
+
+    @Override // h02
+    public final boolean j() {
+        return this.z0.j();
     }
 }

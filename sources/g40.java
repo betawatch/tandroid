@@ -1,16 +1,9 @@
 // default package
 
-import java.nio.ShortBuffer;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
 public interface g40 {
-    public static final fff i = new fff((byte) 18);
-    public static final aje j = new aje();
-    public static final tj5 k = new tj5(23);
-    public static final gl2 l = new gl2(27);
+    void a(String str);
 
-    void i0(ShortBuffer shortBuffer, int i2, ShortBuffer shortBuffer2, int i3);
-
-    int p1(int i2, int i3, int i4);
+    void r(String str, Throwable th);
 }

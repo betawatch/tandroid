@@ -1,33 +1,35 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.NotificationsSettingsActivity;
+import java.util.function.ToDoubleFunction;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bw7 implements id9, nd {
-    public final /* synthetic */ NotificationsSettingsActivity a;
+public final /* synthetic */ class bw7 implements ToDoubleFunction {
+    public final /* synthetic */ byte a;
 
-    public /* synthetic */ bw7(NotificationsSettingsActivity notificationsSettingsActivity) {
-        this.a = notificationsSettingsActivity;
+    public /* synthetic */ bw7(byte b) {
+        this.a = b;
     }
 
-    @Override // id9
-    public final boolean e0(View view) {
-        return false;
-    }
-
-    @Override // id9
-    public final void f(float f, float f2, int i, View view) {
-        this.a.z0(f, i, view);
-    }
-
-    @Override // nd
-    public final void n(qd qdVar, int i) {
-        this.a.B0();
-    }
-
-    @Override // id9
-    public final void H(View view, float f, float f2) {
+    @Override // java.util.function.ToDoubleFunction
+    public final double applyAsDouble(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 1:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 2:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 3:
+                return vya.U0((TL_stars.starGiftAttributeBackdrop) obj);
+            case 4:
+                return vya.U0((TL_stars.starGiftAttributePattern) obj);
+            case 5:
+                return vya.U0((TL_stars.starGiftAttributeModel) obj);
+            default:
+                return ((aoc) obj).a;
+        }
     }
 }

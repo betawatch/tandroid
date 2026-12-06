@@ -1,19 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class gr4 implements dr4 {
-    public final wq4 a;
-    public final wq4 b;
-    public final int c;
-    public final int d;
-    public final String e;
+public final class gr4 implements fr4 {
+    public final hr4[] a;
 
-    public gr4(wq4 wq4Var, wq4 wq4Var2, int i, int i2, String str) {
-        this.a = wq4Var;
-        this.b = wq4Var2;
-        this.d = i;
-        this.c = i2;
-        this.e = str;
+    public gr4(hr4[] hr4VarArr) {
+        this.a = hr4VarArr;
     }
 }

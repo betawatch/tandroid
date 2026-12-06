@@ -1,31 +1,40 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class buc implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class buc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cuc b;
+    public final /* synthetic */ VoIPService b;
 
-    public /* synthetic */ buc(cuc cucVar, byte b) {
+    public /* synthetic */ buc(VoIPService voIPService, byte b) {
         this.a = b;
-        this.b = cucVar;
+        this.b = voIPService;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        cuc cucVar = this.b;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                cucVar.getClass();
-                cucVar.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cucVar.a(cucVar.S, cucVar.T);
+                voIPService.destroyConverting();
+                break;
+            case 1:
+                voIPService.lambda$updateConnectionState$79();
+                break;
+            case 2:
+                voIPService.lambda$updateConnectionState$80();
+                break;
+            case 3:
+                voIPService.lambda$playConnectedSound$85();
+                break;
+            case 4:
+                voIPService.lambda$onConnectionStateChanged$114();
                 break;
             default:
-                cucVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cucVar.invalidate();
+                voIPService.lambda$onConnectionStateChanged$115();
                 break;
         }
     }

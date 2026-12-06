@@ -1,25 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class wd3 {
-    public ue9 a;
-    public ue9 b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+import android.animation.ValueAnimator;
 
-    public wd3(ue9 ue9Var, ue9 ue9Var2, int i, int i2, int i3, int i4) {
-        this.a = ue9Var;
-        this.b = ue9Var2;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wd3 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ee3 b;
+
+    public /* synthetic */ wd3(ee3 ee3Var, ef9 ef9Var, byte b) {
+        this.a = b;
+        this.b = ee3Var;
     }
 
-    public final String toString() {
-        return "ChangeInfo{oldHolder=" + this.a + ", newHolder=" + this.b + ", fromX=" + this.c + ", fromY=" + this.d + ", toX=" + this.e + ", toY=" + this.f + '}';
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ee3 ee3Var = this.b;
+        switch (b) {
+            case 0:
+                ee3Var.Q();
+                break;
+            default:
+                ee3Var.M();
+                break;
+        }
     }
 }

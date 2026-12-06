@@ -1,31 +1,32 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
+import android.view.PixelCopy;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class dl extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class dl implements PixelCopy.OnPixelCopyFinishedListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ View b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ dl(View view, byte b) {
+    public /* synthetic */ dl(Object obj, byte b) {
         this.a = b;
-        this.b = view;
+        this.b = obj;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        switch (this.a) {
+    @Override // android.view.PixelCopy.OnPixelCopyFinishedListener
+    public final void onPixelCopyFinished(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                this.b.setTranslationX(0.0f);
+                ((CountDownLatch) obj).countDown();
                 break;
             case 1:
-                pl.D2(this.b);
+                ((CountDownLatch) obj).countDown();
                 break;
             default:
-                pl.D2(this.b);
+                ((Runnable) obj).run();
                 break;
         }
     }

@@ -1,78 +1,79 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.util.LruCache;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class ajc {
-    public final int a;
-    public final LruCache b = new LruCache(100);
-    public final HashMap c = new HashMap();
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class ajc extends LinearLayout implements kvb {
+    public final nvb a;
+    public final ImageView b;
+    public final LinearLayout c;
+    public final TextView d;
+    public final TextView e;
+    public final ImageView f;
+    public boolean h;
+    public boolean n;
+    public int r;
 
-    public ajc(int i) {
-        this.a = i;
+    public ajc(Context context, nvb nvbVar) {
+        super(context);
+        setOrientation(0);
+        this.a = nvbVar;
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        addView(imageView, n0f.t(40, 40, 19, 12, 0, 12, 0));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.c = linearLayout;
+        linearLayout.setOrientation(1);
+        linearLayout.setPadding(0, ul.M(10.0f), 0, ul.M(10.0f));
+        addView(linearLayout, n0f.q(0, -2, 1.0f, 23, 0, 0, 32, 0));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView m = er8.m(linearLayout, textView, n0f.t(-1, -2, 7, 0, 0, 0, 0), context);
+        this.e = m;
+        m.setTextSize(1, 13.0f);
+        linearLayout.addView(m, n0f.s(-1, -2, 7, 0.0f, 4.33f, 0.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.f = imageView2;
+        imageView2.setScaleType(scaleType);
+        addView(imageView2, n0f.t(40, 40, 21, 12, 0, 12, 0));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final yic a(String str, String str2, fkc fkcVar) {
-        TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername;
-        if (TextUtils.isEmpty(str2)) {
-            LruCache lruCache = this.b;
-            zic zicVar = (zic) lruCache.get(str);
-            if (zicVar != null) {
-                long j = zicVar.a;
-                if (System.currentTimeMillis() - zicVar.b < 3600000) {
-                    fkcVar.a(Long.valueOf(j));
-                    ef4.b("resolve username from cache " + str + " " + j);
-                    return null;
-                }
-                lruCache.remove(str);
-            }
-        }
-        HashMap hashMap = this.c;
-        ArrayList arrayList = (ArrayList) hashMap.get(str);
-        if (arrayList != null) {
-            arrayList.add(fkcVar);
-            return null;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        arrayList2.add(fkcVar);
-        hashMap.put(str, arrayList2);
-        Typeface typeface = pl.a;
-        try {
-            Double.parseDouble(str);
-            TLRPC.TL_contacts_resolvePhone tL_contacts_resolvePhone = new TLRPC.TL_contacts_resolvePhone();
-            tL_contacts_resolvePhone.phone = str;
-            tL_contacts_resolveUsername = tL_contacts_resolvePhone;
-        } catch (NumberFormatException unused) {
-            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername2 = new TLRPC.TL_contacts_resolveUsername();
-            tL_contacts_resolveUsername2.username = str;
-            if (!TextUtils.isEmpty(str2)) {
-                tL_contacts_resolveUsername2.flags |= 1;
-                tL_contacts_resolveUsername2.referer = str2;
-            }
-            tL_contacts_resolveUsername = tL_contacts_resolveUsername2;
-        }
-        return new yic(this, str, ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_resolveUsername, new oza(this, str, (byte) 21)));
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    public final void b(TLRPC.User user, TLRPC.User user2) {
-        String str;
-        if (user == null || user2 == null || (str = user.username) == null || TextUtils.equals(str, user2.username)) {
-            return;
+    @Override // kvb
+    public final void updateColors() {
+        int i = this.n ? svb.q7 : this.h ? svb.n6 : svb.G6;
+        nvb nvbVar = this.a;
+        int w0 = svb.w0(i, nvbVar);
+        int i2 = this.r;
+        ImageView imageView = this.f;
+        ImageView imageView2 = this.b;
+        if (w0 != i2 || imageView2.getColorFilter() == null || imageView.getColorFilter() == null) {
+            this.r = w0;
+            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+            imageView2.setColorFilter(new PorterDuffColorFilter(w0, mode));
+            imageView.setColorFilter(new PorterDuffColorFilter(w0, mode));
         }
-        String str2 = user.username;
-        LruCache lruCache = this.b;
-        lruCache.remove(str2);
-        String str3 = user2.username;
-        if (str3 != null) {
-            lruCache.put(str3, new zic(user2.id));
-        }
+        this.d.setTextColor(svb.w0(this.n ? svb.p7 : this.h ? svb.n6 : svb.G6, nvbVar));
+        this.e.setTextColor(svb.w0(this.n ? svb.p7 : this.h ? svb.n6 : svb.y6, nvbVar));
+    }
+
+    @Override // kvb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

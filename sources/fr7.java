@@ -1,20 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.content.Context;
+import android.view.MotionEvent;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class fr7 extends g96 {
-    public final /* synthetic */ int I;
-    public final /* synthetic */ gr7 J;
+public final class fr7 extends cd4 {
+    public final /* synthetic */ int F;
+    public final /* synthetic */ eo0 G;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fr7(gr7 gr7Var, int i) {
-        super(1, false);
-        this.J = gr7Var;
-        this.I = i;
+    public fr7(eo0 eo0Var, Context context, mr7 mr7Var, nvb nvbVar, ej7 ej7Var, int i) {
+        super(context, mr7Var, nvbVar, ej7Var);
+        this.G = eo0Var;
+        this.F = i;
     }
 
-    @Override // g96, fe9
-    public final boolean e() {
-        return !this.J.E3.T0(this.I) && super.e();
+    @Override // cd4, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return !((rr7) this.G.c).T0(this.F) && super.onInterceptTouchEvent(motionEvent);
     }
 }

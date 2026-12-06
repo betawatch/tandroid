@@ -1,19 +1,13 @@
 // default package
 
-import android.graphics.Rect;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class hb5 extends ee9 {
-    @Override // ee9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, re9 re9Var) {
-        RecyclerView.S(view);
-        if (nd5.q5) {
-            rect.set(0, pl.M(4.0f), 0, pl.M(4.0f));
-        } else {
-            rect.set(pl.M(4.0f), 0, pl.M(4.0f), 0);
-        }
+public final class hb5 extends View {
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), a.getCurrentActionBarHeight());
     }
 }

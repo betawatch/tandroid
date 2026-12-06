@@ -1,524 +1,633 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Shader;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-import org.telegram.messenger.beta.R;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public class fyb extends LinearLayout {
-    public final pub E;
-    public Drawable F;
-    public boolean G;
-    public final um H;
-    public ve0 a;
-    public ve0 b;
-    public Drawable c;
-    public Drawable d;
-    public ColorDrawable e;
-    public boolean f;
-    public boolean h;
-    public final ld2[] n;
-    public final Drawable r;
-    public final zo5 s;
-    public final int w;
-    public e x;
-    public int y;
+public final class fyb extends be9 {
+    public final Context c;
+    public final ArrayList d;
+    public final boolean e;
+    public final /* synthetic */ jyb f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0423  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x047e A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public fyb(Context context, zo5 zo5Var, int i, long j, hvb hvbVar) {
-        super(context);
-        String M0;
-        String sb;
+    public fyb(jyb jybVar, Context context) {
+        int i;
         int i2;
-        String str;
-        e97 e97Var;
-        e97 e97Var2;
         int i3;
-        ld2[] ld2VarArr;
-        Context context2 = context;
-        int i4 = i;
-        this.n = new ld2[2];
-        this.y = -1;
-        this.E = new pub(this, (byte) 2);
-        this.H = new um(this, 0L, 350L, j63.h);
-        this.w = i4;
-        int i5 = nic.t0;
-        this.s = zo5Var;
-        setWillNotDraw(false);
-        setOrientation(1);
-        setPadding(0, pl.M(11.0f), 0, pl.M(11.0f));
-        hvb hvbVar2 = hvbVar;
-        this.r = lvb.V0(context2, R.drawable.greydivider_bottom, lvb.v0(lvb.b7, hvbVar2));
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        int i11;
+        int i12;
+        int i13;
+        int i14;
+        int i15;
+        int i16;
+        int i17;
+        int i18;
+        dyb dybVar;
+        int i19;
+        int i20;
+        int i21;
+        int i22;
+        int i23;
+        int i24;
+        int i25;
+        int i26;
+        this.f = jybVar;
+        byte b = jybVar.b;
+        boolean z = b == 0 && Utilities.b.nextInt(100) <= 1;
+        this.e = z;
+        this.c = context;
+        ArrayList arrayList = new ArrayList();
+        this.d = arrayList;
         int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
-        if (i4 == 3) {
-            boolean z = j < 0;
-            TLRPC.TL_message tL_message = new TLRPC.TL_message();
-            tL_message.message = ag6.M0(z ? 2131752399 : 2131743347, null);
-            TLRPC.TL_messageReplyHeader tL_messageReplyHeader = new TLRPC.TL_messageReplyHeader();
-            tL_message.reply_to = tL_messageReplyHeader;
-            tL_messageReplyHeader.flags |= 1;
-            if (j == 0) {
-                tL_messageReplyHeader.reply_to_peer_id = new TLRPC.TL_peerUser();
-                tL_message.reply_to.reply_to_peer_id.user_id = nic.h(nic.t0).e();
-            } else {
-                tL_messageReplyHeader.reply_to_peer_id = new TLRPC.TL_peerChannel();
-                tL_message.reply_to.reply_to_peer_id.channel_id = -j;
-            }
-            TLRPC.Message message = new TLRPC.Message();
-            tL_message.replyMessage = message;
-            message.media = new TLRPC.TL_messageMediaEmpty();
-            TLRPC.Message message2 = tL_message.replyMessage;
-            if (j == 0) {
-                message2.from_id = new TLRPC.TL_peerUser();
-                tL_message.replyMessage.from_id.user_id = nic.h(nic.t0).e();
-                tL_message.replyMessage.peer_id = new TLRPC.TL_peerUser();
-                tL_message.replyMessage.peer_id.user_id = nic.h(nic.t0).e();
-            } else {
-                message2.from_id = new TLRPC.TL_peerChannel();
-                TLRPC.Message message3 = tL_message.replyMessage;
-                long j2 = -j;
-                message3.from_id.channel_id = j2;
-                message3.peer_id = new TLRPC.TL_peerChannel();
-                tL_message.replyMessage.peer_id.channel_id = j2;
-            }
-            tL_message.replyMessage.message = ag6.M0(z ? 2131752396 : 2131743344, null);
-            TLRPC.TL_messageMediaWebPage tL_messageMediaWebPage = new TLRPC.TL_messageMediaWebPage();
-            tL_message.media = tL_messageMediaWebPage;
-            tL_messageMediaWebPage.webpage = new TLRPC.TL_webPage();
-            TLRPC.WebPage webPage = tL_message.media.webpage;
-            webPage.embed_url = "https://telegram.org/";
-            webPage.flags |= 2;
-            webPage.site_name = ag6.M0(R.string.AppName, null);
-            TLRPC.WebPage webPage2 = tL_message.media.webpage;
-            webPage2.flags |= 4;
-            webPage2.title = ag6.M0(z ? 2131752397 : 2131743345, null);
-            TLRPC.WebPage webPage3 = tL_message.media.webpage;
-            webPage3.flags |= 8;
-            webPage3.description = ag6.M0(z ? 2131752398 : 2131743346, null);
-            tL_message.date = currentTimeMillis - 3540;
-            tL_message.dialog_id = 1L;
-            tL_message.flags = rt7.h4;
-            if (j == 0) {
+        int i27 = currentTimeMillis - 3600;
+        if (b == 2) {
+            if (jybVar.L1 >= 0) {
+                TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                if (jybVar.D1 instanceof k4d) {
+                    tL_message.message = fg6.M0(2131753732, null);
+                } else {
+                    tL_message.message = fg6.M0(2131753724, null);
+                }
+                tL_message.date = currentTimeMillis - 3540;
+                tL_message.dialog_id = 1L;
+                tL_message.flags = yt7.h4;
+                tL_message.id = 1;
+                tL_message.media = new TLRPC.TL_messageMediaEmpty();
+                tL_message.out = true;
                 TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
                 tL_message.from_id = tL_peerUser;
-                tL_peerUser.user_id = nic.h(nic.t0).e();
-            } else {
-                TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
-                tL_message.from_id = tL_peerChannel;
-                tL_peerChannel.channel_id = -j;
-            }
-            tL_message.id = 1;
-            tL_message.out = false;
-            if (j == 0) {
+                i24 = ((e) jybVar).currentAccount;
+                tL_peerUser.user_id = uic.h(i24).e();
                 TLRPC.TL_peerUser tL_peerUser2 = new TLRPC.TL_peerUser();
                 tL_message.peer_id = tL_peerUser2;
-                tL_peerUser2.user_id = 0L;
-            } else {
-                TLRPC.TL_peerChannel tL_peerChannel2 = new TLRPC.TL_peerChannel();
-                tL_message.peer_id = tL_peerChannel2;
-                tL_peerChannel2.channel_id = -j;
+                i25 = ((e) jybVar).currentAccount;
+                tL_peerUser2.user_id = uic.h(i25).e();
+                i26 = ((e) jybVar).currentAccount;
+                cyb cybVar = new cyb(i26, tL_message, true, false);
+                cybVar.T = 1L;
+                cybVar.S1 = false;
+                arrayList.add(cybVar);
             }
-            e97 e97Var3 = new e97(nic.t0, tL_message, true, false);
-            e97Var3.w1 = true;
-            e97Var3.l2 = true;
-            e97Var3.S1 = false;
-            e97Var3.T = 1L;
-            e97Var2 = e97Var3;
-        } else if (i4 == 2) {
             TLRPC.TL_message tL_message2 = new TLRPC.TL_message();
-            tL_message2.message = ag6.M0(2131751310, null);
-            tL_message2.date = currentTimeMillis - 3540;
+            TLRPC.Chat M0 = jybVar.L1 < 0 ? jybVar.getMessagesController().M0(Long.valueOf(-jybVar.L1)) : null;
+            if (M0 != null) {
+                tL_message2.message = fg6.M0(2131752423, null);
+                TLRPC.TL_message tL_message3 = new TLRPC.TL_message();
+                tL_message3.message = fg6.M0(2131752421, null);
+                i23 = ((e) jybVar).currentAccount;
+                dyb dybVar2 = new dyb(i23, tL_message3, true, false);
+                TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
+                tL_message2.from_id = tL_peerChannel;
+                tL_peerChannel.channel_id = M0.id;
+                TLRPC.TL_peerChannel tL_peerChannel2 = new TLRPC.TL_peerChannel();
+                tL_message2.peer_id = tL_peerChannel2;
+                tL_peerChannel2.channel_id = M0.id;
+                dybVar = dybVar2;
+            } else {
+                if (jybVar.L1 != 0) {
+                    tL_message2.message = fg6.M0(2131753731, null);
+                } else if (jybVar.D1 instanceof k4d) {
+                    tL_message2.message = fg6.M0(2131753733, null);
+                } else {
+                    tL_message2.message = fg6.M0(2131753725, null);
+                }
+                tL_message2.from_id = new TLRPC.TL_peerUser();
+                TLRPC.TL_peerUser tL_peerUser3 = new TLRPC.TL_peerUser();
+                tL_message2.peer_id = tL_peerUser3;
+                i18 = ((e) jybVar).currentAccount;
+                tL_peerUser3.user_id = uic.h(i18).e();
+                dybVar = null;
+            }
+            int i28 = currentTimeMillis - 3540;
+            tL_message2.date = i28;
             tL_message2.dialog_id = 1L;
-            tL_message2.flags = rt7.h4;
-            TLRPC.TL_peerUser tL_peerUser3 = new TLRPC.TL_peerUser();
-            tL_message2.from_id = tL_peerUser3;
-            tL_peerUser3.user_id = nic.h(nic.t0).e();
+            tL_message2.flags = yt7.n4;
             tL_message2.id = 1;
             tL_message2.media = new TLRPC.TL_messageMediaEmpty();
             tL_message2.out = false;
-            TLRPC.TL_peerUser tL_peerUser4 = new TLRPC.TL_peerUser();
-            tL_message2.peer_id = tL_peerUser4;
-            tL_peerUser4.user_id = 0L;
-            e97Var2 = new e97(nic.t0, tL_message2, true, false);
-            e97Var2.S1 = false;
-            e97Var2.T = 1L;
-            e97Var2.G = ag6.M0(2131751308, null);
-            e97Var2.m2 = context2.getDrawable(R.drawable.dino_pic);
-            e97Var2.e1 = 5;
-            e97Var2.f1 = 0L;
-        } else {
-            TLRPC.TL_message tL_message3 = new TLRPC.TL_message();
-            if (i4 == 0) {
-                M0 = ag6.M0(2131750557, null);
-                tL_message3.message = M0;
-            } else {
-                M0 = ag6.M0(2131747997, null);
-                tL_message3.message = M0;
+            i19 = ((e) jybVar).currentAccount;
+            eyb eybVar = new eyb(i19, tL_message2, dybVar, true, false);
+            if (dybVar != null) {
+                eybVar.D0 = fg6.M0(2131752422, null);
             }
-            int indexOf = M0.indexOf("👋");
-            if (indexOf >= 0) {
-                TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
-                tL_messageEntityCustomEmoji.offset = indexOf;
-                tL_messageEntityCustomEmoji.length = 2;
-                tL_messageEntityCustomEmoji.document_id = 5386654653003864312L;
-                tL_message3.entities.add(tL_messageEntityCustomEmoji);
-            }
-            int i6 = currentTimeMillis - 3540;
-            tL_message3.date = i6;
-            tL_message3.dialog_id = 1L;
-            tL_message3.flags = rt7.h4;
-            TLRPC.TL_peerUser tL_peerUser5 = new TLRPC.TL_peerUser();
-            tL_message3.from_id = tL_peerUser5;
-            tL_peerUser5.user_id = nic.h(nic.t0).e();
-            tL_message3.id = 1;
-            tL_message3.media = new TLRPC.TL_messageMediaEmpty();
-            tL_message3.out = true;
-            TLRPC.TL_peerUser tL_peerUser6 = new TLRPC.TL_peerUser();
-            tL_message3.peer_id = tL_peerUser6;
-            tL_peerUser6.user_id = 0L;
-            e97 e97Var4 = new e97(nic.t0, tL_message3, true, false);
-            TLRPC.TL_message tL_message4 = new TLRPC.TL_message();
-            if (i4 == 0) {
-                sb = ag6.M0(2131750559, null);
-                tL_message4.message = sb;
-            } else {
-                String M02 = ag6.M0(2131747999, null);
-                StringBuilder sb2 = new StringBuilder(M02);
-                int indexOf2 = M02.indexOf(42);
-                int lastIndexOf = M02.lastIndexOf(42);
-                if (indexOf2 != -1 && lastIndexOf != -1) {
-                    sb2.replace(lastIndexOf, lastIndexOf + 1, "");
-                    sb2.replace(indexOf2, indexOf2 + 1, "");
-                    TLRPC.TL_messageEntityTextUrl tL_messageEntityTextUrl = new TLRPC.TL_messageEntityTextUrl();
-                    tL_messageEntityTextUrl.offset = indexOf2;
-                    tL_messageEntityTextUrl.length = (lastIndexOf - indexOf2) - 1;
-                    tL_messageEntityTextUrl.url = "https://telegram.org";
-                    tL_message4.entities.add(tL_messageEntityTextUrl);
-                }
-                sb = sb2.toString();
-                tL_message4.message = sb;
-            }
-            int indexOf3 = sb.indexOf("😎");
-            if (indexOf3 >= 0) {
-                TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji2 = new TLRPC.TL_messageEntityCustomEmoji();
-                tL_messageEntityCustomEmoji2.offset = indexOf3;
-                tL_messageEntityCustomEmoji2.length = 2;
-                tL_messageEntityCustomEmoji2.document_id = 5373141891321699086L;
-                tL_message4.entities.add(tL_messageEntityCustomEmoji2);
-            }
-            tL_message4.date = currentTimeMillis - 2640;
-            tL_message4.dialog_id = 1L;
-            tL_message4.flags = rt7.h4;
-            TLRPC.TL_peerUser tL_peerUser7 = new TLRPC.TL_peerUser();
-            tL_message4.from_id = tL_peerUser7;
-            tL_peerUser7.user_id = nic.h(nic.t0).e();
-            tL_message4.id = 1;
-            tL_message4.media = new TLRPC.TL_messageMediaEmpty();
-            tL_message4.out = true;
-            TLRPC.TL_peerUser tL_peerUser8 = new TLRPC.TL_peerUser();
-            tL_message4.peer_id = tL_peerUser8;
-            tL_peerUser8.user_id = 0L;
-            e97 e97Var5 = new e97(nic.t0, tL_message4, true, false);
-            e97Var5.S1 = false;
-            e97Var5.e1 = 5;
-            e97Var5.f1 = 0L;
-            e97Var5.T = 1L;
-            TLRPC.TL_message tL_message5 = new TLRPC.TL_message();
-            if (i4 == 0) {
-                tL_message5.message = ag6.M0(2131750560, null);
-            } else {
-                tL_message5.message = ag6.M0(2131748000, null);
-            }
-            tL_message5.date = i6;
-            tL_message5.dialog_id = 1L;
-            tL_message5.flags = rt7.n4;
-            tL_message5.from_id = new TLRPC.TL_peerUser();
-            tL_message5.id = 1;
-            TLRPC.TL_messageReplyHeader tL_messageReplyHeader2 = new TLRPC.TL_messageReplyHeader();
-            tL_message5.reply_to = tL_messageReplyHeader2;
-            tL_messageReplyHeader2.flags |= 16;
-            tL_messageReplyHeader2.reply_to_msg_id = 5;
-            tL_message5.media = new TLRPC.TL_messageMediaEmpty();
-            i2 = 0;
-            tL_message5.out = false;
-            TLRPC.TL_peerUser tL_peerUser9 = new TLRPC.TL_peerUser();
-            tL_message5.peer_id = tL_peerUser9;
-            tL_peerUser9.user_id = nic.h(nic.t0).e();
-            e97 e97Var6 = new e97(nic.t0, tL_message5, true, false);
-            if (i4 == 0) {
-                str = null;
-            } else {
-                str = null;
-                e97Var6.D0 = ag6.M0(2131747998, null);
-            }
-            e97Var6.T = 1L;
-            e97Var6.S1 = false;
-            e97Var6.C = e97Var4;
-            if (i4 == 4) {
-                TLRPC.TL_user tL_user = new TLRPC.TL_user();
-                String M03 = ag6.M0(2131749141, str);
-                tL_user.first_name = M03;
-                e97Var6.G = M03;
-                e97Var6.m2 = new pc0(0, tL_user);
-            }
-            e97Var = e97Var6;
-            e97Var2 = e97Var5;
-            i3 = i2;
-            while (true) {
-                ld2VarArr = this.n;
-                if (i3 < ld2VarArr.length) {
-                    return;
-                }
-                int i7 = i4;
-                ld2VarArr[i3] = new eyb(this, context2, i5, hvbVar2, context, i7);
-                this.n[i3].setDelegate(new ct8(this, (byte) 21));
-                ld2 ld2Var = this.n[i3];
-                ld2Var.i6 = (i7 == 2 || i7 == 4) ? 1 : i2;
-                ld2Var.setFullyDraw(true);
-                e97 e97Var7 = i3 == 0 ? e97Var : e97Var2;
-                if (e97Var7 != null) {
-                    this.n[i3].z3(e97Var7, null, false, false, false, false);
-                    addView(this.n[i3], j0f.o(-1, -2));
-                }
-                i3++;
-                context2 = context;
-                hvbVar2 = hvbVar;
-                i4 = i7;
-            }
-        }
-        e97Var = null;
-        i2 = 0;
-        i3 = i2;
-        while (true) {
-            ld2VarArr = this.n;
-            if (i3 < ld2VarArr.length) {
-            }
-            i3++;
-            context2 = context;
-            hvbVar2 = hvbVar;
-            i4 = i7;
-        }
-    }
-
-    private Drawable getCompactBackground() {
-        int w0 = lvb.w0(null, lvb.ua, false);
-        ColorDrawable colorDrawable = this.e;
-        if (colorDrawable == null || colorDrawable.getColor() != w0) {
-            this.e = new ColorDrawable(w0);
-        }
-        return this.e;
-    }
-
-    public final boolean a() {
-        int i = this.w;
-        return i == 3 || i == 0;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.w == 2 || a()) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
-    }
-
-    public ld2[] getCells() {
-        return this.n;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        int i = 0;
-        while (true) {
-            ld2[] ld2VarArr = this.n;
-            if (i >= ld2VarArr.length) {
+            eybVar.T = 1L;
+            eybVar.S1 = false;
+            arrayList.add(eybVar);
+            if (jybVar.L1 == 0 || jybVar.s0 != null) {
                 return;
             }
-            ld2VarArr[i].invalidate();
-            i++;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        Drawable drawable = this.F;
-        if (drawable instanceof u92) {
-            ((u92) drawable).f(this);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ve0 ve0Var = this.a;
-        if (ve0Var != null) {
-            ve0Var.dispose();
-            this.a = null;
-        }
-        ve0 ve0Var2 = this.b;
-        if (ve0Var2 != null) {
-            ve0Var2.dispose();
-            this.b = null;
-        }
-        Drawable drawable = this.F;
-        if (drawable instanceof u92) {
-            ((u92) drawable).g(this);
-        }
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Drawable drawable = this.F;
-        if (drawable == null) {
-            drawable = lvb.s0();
-        }
-        if (lvb.d != null) {
-            invalidate();
-        }
-        boolean z = this.F == null && tla.C0;
-        if (z) {
-            drawable = getCompactBackground();
-        }
-        if (this.f != z) {
-            this.f = z;
-            this.h = this.c != null;
-        }
-        Drawable drawable2 = this.c;
-        um umVar = this.H;
-        if (drawable != drawable2 && drawable != null) {
-            if (lvb.f1() || this.G || this.h) {
-                this.d = this.c;
-                this.b = this.a;
+            TLRPC.User X1 = jybVar.getMessagesController().X1(Long.valueOf(jybVar.L1));
+            TLRPC.TL_message tL_message4 = new TLRPC.TL_message();
+            tL_message4.message = "";
+            i20 = ((e) jybVar).currentAccount;
+            k97 k97Var = new k97(i20, tL_message4, true, false);
+            k97Var.T = 1L;
+            k97Var.U = 5;
+            arrayList.add(k97Var);
+            TLRPC.TL_message tL_message5 = new TLRPC.TL_message();
+            if (X1 != null) {
+                tL_message5.message = fg6.a0(null, null, 2131752201, ijc.k(X1, true));
             } else {
-                ve0 ve0Var = this.a;
-                if (ve0Var != null) {
-                    ve0Var.dispose();
-                    this.a = null;
-                }
+                tL_message5.message = fg6.M0(2131752424, null);
             }
-            this.c = drawable;
-            umVar.e(true, 0.0f);
-        }
-        boolean z2 = this.G;
-        zo5 zo5Var = this.s;
-        float e = (z2 || this.h) ? umVar.e(false, 1.0f) : zo5Var.getThemeAnimationValue();
-        int i = 0;
-        while (i < 2) {
-            Drawable drawable3 = i == 0 ? this.d : this.c;
-            if (drawable3 != null) {
-                int i2 = (i != 1 || this.d == null || (zo5Var == null && !this.G)) ? rt7.d4 : (int) (255.0f * e);
-                if (i2 > 0) {
-                    drawable3.setAlpha(i2);
-                    if ((drawable3 instanceof ColorDrawable) || (drawable3 instanceof GradientDrawable) || (drawable3 instanceof yl7)) {
-                        drawable3.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-                        if (drawable3 instanceof we0) {
-                            this.a = ((we0) drawable3).b(canvas, this);
-                        } else {
-                            drawable3.draw(canvas);
-                        }
-                    } else if (drawable3 instanceof BitmapDrawable) {
-                        BitmapDrawable bitmapDrawable = (BitmapDrawable) drawable3;
-                        bitmapDrawable.setFilterBitmap(true);
-                        if (bitmapDrawable.getTileModeX() == Shader.TileMode.REPEAT) {
-                            canvas.save();
-                            float f = 2.0f / pl.p;
-                            canvas.scale(f, f);
-                            drawable3.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
-                        } else {
-                            int measuredHeight = getMeasuredHeight();
-                            float max = Math.max(getMeasuredWidth() / drawable3.getIntrinsicWidth(), measuredHeight / drawable3.getIntrinsicHeight());
-                            int ceil = (int) Math.ceil(drawable3.getIntrinsicWidth() * max);
-                            int ceil2 = (int) Math.ceil(drawable3.getIntrinsicHeight() * max);
-                            int measuredWidth = (getMeasuredWidth() - ceil) / 2;
-                            int i3 = (measuredHeight - ceil2) / 2;
-                            canvas.save();
-                            canvas.clipRect(0, 0, ceil, getMeasuredHeight());
-                            drawable3.setBounds(measuredWidth, i3, ceil + measuredWidth, ceil2 + i3);
-                        }
-                        drawable3.draw(canvas);
-                        canvas.restore();
-                    } else {
-                        lfb.j(canvas, drawable3, getWidth(), getHeight());
-                    }
-                    if (i == 0 && this.d != null && e >= 1.0f) {
-                        ve0 ve0Var2 = this.b;
-                        if (ve0Var2 != null) {
-                            ve0Var2.dispose();
-                            this.b = null;
-                        }
-                        this.d = null;
-                        this.h = false;
-                        invalidate();
-                    }
-                }
-            }
-            i++;
-        }
-        if ((getParent() instanceof td9) && ((td9) getParent()).f1()) {
+            tL_message5.date = i28;
+            tL_message5.dialog_id = 1L;
+            tL_message5.flags = yt7.n4;
+            tL_message5.from_id = new TLRPC.TL_peerUser();
+            tL_message5.id = 1;
+            tL_message5.media = new TLRPC.TL_messageMediaEmpty();
+            tL_message5.out = false;
+            TLRPC.TL_peerUser tL_peerUser4 = new TLRPC.TL_peerUser();
+            tL_message5.peer_id = tL_peerUser4;
+            i21 = ((e) jybVar).currentAccount;
+            tL_peerUser4.user_id = uic.h(i21).e();
+            i22 = ((e) jybVar).currentAccount;
+            k97 k97Var2 = new k97(i22, tL_message5, true, false);
+            k97Var2.T = 1L;
+            k97Var2.S1 = false;
+            k97Var2.U = 1;
+            arrayList.add(k97Var2);
             return;
         }
-        int measuredWidth2 = getMeasuredWidth();
-        int measuredHeight2 = getMeasuredHeight();
-        Drawable drawable4 = this.r;
-        drawable4.setBounds(0, 0, measuredWidth2, measuredHeight2);
-        drawable4.draw(canvas);
+        boolean z2 = z;
+        if (b == 1) {
+            TLRPC.TL_message tL_message6 = new TLRPC.TL_message();
+            TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+            tL_message6.media = tL_messageMediaDocument;
+            tL_messageMediaDocument.document = new TLRPC.TL_document();
+            TLRPC.Document document = tL_message6.media.document;
+            document.mime_type = "audio/mp3";
+            document.file_reference = new byte[0];
+            document.id = -2147483648L;
+            document.size = 2621440L;
+            document.dc_id = TLObject.FLAG_31;
+            TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
+            tL_documentAttributeFilename.file_name = fg6.M0(2131747997, null).concat(".mp3");
+            tL_message6.media.document.attributes.add(tL_documentAttributeFilename);
+            int i29 = currentTimeMillis - 3540;
+            tL_message6.date = i29;
+            tL_message6.dialog_id = 1L;
+            tL_message6.flags = yt7.h4;
+            TLRPC.TL_peerUser tL_peerUser5 = new TLRPC.TL_peerUser();
+            tL_message6.from_id = tL_peerUser5;
+            tL_peerUser5.user_id = uic.h(uic.t0).e();
+            tL_message6.id = 1;
+            tL_message6.out = true;
+            TLRPC.TL_peerUser tL_peerUser6 = new TLRPC.TL_peerUser();
+            tL_message6.peer_id = tL_peerUser6;
+            tL_peerUser6.user_id = 0L;
+            k97 k97Var3 = new k97(uic.t0, tL_message6, true, false);
+            boolean z3 = j21.a;
+            TLRPC.TL_message tL_message7 = new TLRPC.TL_message();
+            String M02 = fg6.M0(2131748000, null);
+            StringBuilder sb = new StringBuilder(M02);
+            int indexOf = M02.indexOf(42);
+            int lastIndexOf = M02.lastIndexOf(42);
+            if (indexOf != -1 && lastIndexOf != -1) {
+                sb.replace(lastIndexOf, lastIndexOf + 1, "");
+                sb.replace(indexOf, indexOf + 1, "");
+                TLRPC.TL_messageEntityTextUrl tL_messageEntityTextUrl = new TLRPC.TL_messageEntityTextUrl();
+                tL_messageEntityTextUrl.offset = indexOf;
+                tL_messageEntityTextUrl.length = (lastIndexOf - indexOf) - 1;
+                tL_messageEntityTextUrl.url = "https://telegram.org";
+                tL_message7.entities.add(tL_messageEntityTextUrl);
+            }
+            tL_message7.message = sb.toString();
+            tL_message7.date = currentTimeMillis - 2640;
+            tL_message7.dialog_id = 1L;
+            tL_message7.flags = yt7.h4;
+            TLRPC.TL_peerUser tL_peerUser7 = new TLRPC.TL_peerUser();
+            tL_message7.from_id = tL_peerUser7;
+            tL_peerUser7.user_id = uic.h(uic.t0).e();
+            tL_message7.id = 1;
+            tL_message7.media = new TLRPC.TL_messageMediaEmpty();
+            tL_message7.out = true;
+            TLRPC.TL_peerUser tL_peerUser8 = new TLRPC.TL_peerUser();
+            tL_message7.peer_id = tL_peerUser8;
+            tL_peerUser8.user_id = 0L;
+            k97 k97Var4 = new k97(uic.t0, tL_message7, true, false);
+            k97Var4.S1 = false;
+            k97Var4.T = 1L;
+            arrayList.add(k97Var4);
+            TLRPC.TL_message tL_message8 = new TLRPC.TL_message();
+            tL_message8.message = fg6.M0(2131748001, null);
+            tL_message8.date = i29;
+            tL_message8.dialog_id = 1L;
+            tL_message8.flags = yt7.n4;
+            tL_message8.from_id = new TLRPC.TL_peerUser();
+            tL_message8.id = 1;
+            TLRPC.TL_messageReplyHeader tL_messageReplyHeader = new TLRPC.TL_messageReplyHeader();
+            tL_message8.reply_to = tL_messageReplyHeader;
+            tL_messageReplyHeader.flags |= 16;
+            tL_messageReplyHeader.reply_to_msg_id = 5;
+            tL_message8.media = new TLRPC.TL_messageMediaEmpty();
+            tL_message8.out = false;
+            TLRPC.TL_peerUser tL_peerUser9 = new TLRPC.TL_peerUser();
+            tL_message8.peer_id = tL_peerUser9;
+            tL_peerUser9.user_id = uic.h(uic.t0).e();
+            k97 k97Var5 = new k97(uic.t0, tL_message8, true, false);
+            k97Var5.D0 = fg6.M0(2131747999, null);
+            k97Var4.D0 = "Test User";
+            k97Var5.T = 1L;
+            k97Var5.S1 = false;
+            k97Var5.C = k97Var3;
+            k97Var4.C = k97Var5;
+            arrayList.add(k97Var5);
+            arrayList.add(k97Var3);
+            TLRPC.TL_message tL_message9 = new TLRPC.TL_message();
+            tL_message9.date = currentTimeMillis - 3480;
+            tL_message9.dialog_id = 1L;
+            tL_message9.flags = yt7.h4;
+            tL_message9.out = false;
+            tL_message9.from_id = new TLRPC.TL_peerUser();
+            tL_message9.id = 1;
+            TLRPC.TL_messageMediaDocument tL_messageMediaDocument2 = new TLRPC.TL_messageMediaDocument();
+            tL_message9.media = tL_messageMediaDocument2;
+            tL_messageMediaDocument2.flags |= 3;
+            tL_messageMediaDocument2.document = new TLRPC.TL_document();
+            TLRPC.Document document2 = tL_message9.media.document;
+            document2.mime_type = "audio/ogg";
+            document2.file_reference = new byte[0];
+            TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
+            tL_documentAttributeAudio.flags = 1028;
+            tL_documentAttributeAudio.duration = 3.0d;
+            tL_documentAttributeAudio.voice = true;
+            tL_documentAttributeAudio.waveform = new byte[]{0, 4, 17, -50, -93, 86, -103, -45, -12, -26, 63, -25, -3, 109, -114, -54, -4, -1, -1, -1, -1, -29, -1, -1, -25, -1, -1, -97, -43, 57, -57, -108, 1, -91, -4, -47, 21, 99, 10, 97, 43, 45, 115, -112, -77, 51, -63, 66, 40, 34, -122, -116, 48, -124, 16, 66, -120, 16, 68, 16, 33, 4, 1};
+            tL_message9.media.document.attributes.add(tL_documentAttributeAudio);
+            tL_message9.out = true;
+            TLRPC.TL_peerUser tL_peerUser10 = new TLRPC.TL_peerUser();
+            tL_message9.peer_id = tL_peerUser10;
+            tL_peerUser10.user_id = 0L;
+            i17 = ((e) jybVar).currentAccount;
+            k97 k97Var6 = new k97(i17, tL_message9, true, false);
+            k97Var6.i0 = 1;
+            k97Var6.b0 = 0.3f;
+            k97Var6.E0 = true;
+            arrayList.add(k97Var6);
+            return;
+        }
+        if (z2) {
+            TLRPC.TL_user tL_user = new TLRPC.TL_user();
+            tL_user.id = 2147483647L;
+            tL_user.first_name = "Me";
+            TLRPC.TL_user tL_user2 = new TLRPC.TL_user();
+            tL_user2.id = 2147483646L;
+            tL_user2.first_name = "Serj";
+            ArrayList arrayList2 = new ArrayList();
+            arrayList2.add(tL_user);
+            arrayList2.add(tL_user2);
+            i13 = ((e) jybVar).currentAccount;
+            qh7.s1(i13).k4(arrayList2, true);
+            TLRPC.TL_message tL_message10 = new TLRPC.TL_message();
+            tL_message10.message = "Guess why Half-Life 3 was never released.";
+            int i30 = currentTimeMillis - 2640;
+            tL_message10.date = i30;
+            tL_message10.dialog_id = -1L;
+            tL_message10.flags = yt7.h4;
+            tL_message10.id = 2147483646;
+            tL_message10.media = new TLRPC.TL_messageMediaEmpty();
+            tL_message10.out = false;
+            TLRPC.TL_peerChat tL_peerChat = new TLRPC.TL_peerChat();
+            tL_message10.peer_id = tL_peerChat;
+            tL_peerChat.chat_id = 1L;
+            TLRPC.TL_peerUser tL_peerUser11 = new TLRPC.TL_peerUser();
+            tL_message10.from_id = tL_peerUser11;
+            tL_peerUser11.user_id = tL_user2.id;
+            i14 = ((e) jybVar).currentAccount;
+            arrayList.add(new k97(i14, tL_message10, true, false));
+            TLRPC.TL_message tL_message11 = new TLRPC.TL_message();
+            tL_message11.message = "No.\nAnd every unnecessary ping of the dev delays the release for 10 days.\nEvery request for ETA delays the release for 2 weeks.";
+            tL_message11.date = i30;
+            tL_message11.dialog_id = -1L;
+            tL_message11.flags = yt7.h4;
+            tL_message11.id = 1;
+            tL_message11.media = new TLRPC.TL_messageMediaEmpty();
+            tL_message11.out = false;
+            TLRPC.TL_peerChat tL_peerChat2 = new TLRPC.TL_peerChat();
+            tL_message11.peer_id = tL_peerChat2;
+            tL_peerChat2.chat_id = 1L;
+            TLRPC.TL_peerUser tL_peerUser12 = new TLRPC.TL_peerUser();
+            tL_message11.from_id = tL_peerUser12;
+            tL_peerUser12.user_id = tL_user2.id;
+            i15 = ((e) jybVar).currentAccount;
+            arrayList.add(new k97(i15, tL_message11, true, false));
+            TLRPC.TL_message tL_message12 = new TLRPC.TL_message();
+            tL_message12.message = "Is source code for Android coming anytime soon?";
+            tL_message12.date = currentTimeMillis - 3000;
+            tL_message12.dialog_id = -1L;
+            tL_message12.flags = yt7.h4;
+            tL_message12.id = 1;
+            tL_message12.media = new TLRPC.TL_messageMediaEmpty();
+            tL_message12.out = false;
+            TLRPC.TL_peerChat tL_peerChat3 = new TLRPC.TL_peerChat();
+            tL_message12.peer_id = tL_peerChat3;
+            tL_peerChat3.chat_id = 1L;
+            TLRPC.TL_peerUser tL_peerUser13 = new TLRPC.TL_peerUser();
+            tL_message12.from_id = tL_peerUser13;
+            tL_peerUser13.user_id = tL_user.id;
+            i16 = ((e) jybVar).currentAccount;
+            arrayList.add(new k97(i16, tL_message12, true, false));
+            return;
+        }
+        TLRPC.TL_message tL_message13 = new TLRPC.TL_message();
+        tL_message13.message = fg6.M0(2131743750, null);
+        int i31 = currentTimeMillis - 3540;
+        tL_message13.date = i31;
+        tL_message13.dialog_id = 1L;
+        tL_message13.flags = yt7.h4;
+        TLRPC.TL_peerUser tL_peerUser14 = new TLRPC.TL_peerUser();
+        tL_message13.from_id = tL_peerUser14;
+        i = ((e) jybVar).currentAccount;
+        tL_peerUser14.user_id = uic.h(i).e();
+        tL_message13.id = 1;
+        tL_message13.media = new TLRPC.TL_messageMediaEmpty();
+        tL_message13.out = true;
+        TLRPC.TL_peerUser tL_peerUser15 = new TLRPC.TL_peerUser();
+        tL_message13.peer_id = tL_peerUser15;
+        tL_peerUser15.user_id = 0L;
+        i2 = ((e) jybVar).currentAccount;
+        k97 k97Var7 = new k97(i2, tL_message13, true, false);
+        TLRPC.TL_message tL_message14 = new TLRPC.TL_message();
+        tL_message14.message = fg6.M0(2131743749, null);
+        tL_message14.date = currentTimeMillis - 2640;
+        tL_message14.dialog_id = 1L;
+        tL_message14.flags = yt7.h4;
+        TLRPC.TL_peerUser tL_peerUser16 = new TLRPC.TL_peerUser();
+        tL_message14.from_id = tL_peerUser16;
+        i3 = ((e) jybVar).currentAccount;
+        tL_peerUser16.user_id = uic.h(i3).e();
+        tL_message14.id = 1;
+        tL_message14.media = new TLRPC.TL_messageMediaEmpty();
+        tL_message14.out = true;
+        TLRPC.TL_peerUser tL_peerUser17 = new TLRPC.TL_peerUser();
+        tL_message14.peer_id = tL_peerUser17;
+        tL_peerUser17.user_id = 0L;
+        i4 = ((e) jybVar).currentAccount;
+        arrayList.add(new k97(i4, tL_message14, true, false));
+        TLRPC.TL_message tL_message15 = new TLRPC.TL_message();
+        tL_message15.date = currentTimeMillis - 3470;
+        tL_message15.dialog_id = 1L;
+        tL_message15.flags = yt7.h4;
+        tL_message15.from_id = new TLRPC.TL_peerUser();
+        tL_message15.id = 5;
+        TLRPC.TL_messageMediaDocument tL_messageMediaDocument3 = new TLRPC.TL_messageMediaDocument();
+        tL_message15.media = tL_messageMediaDocument3;
+        tL_messageMediaDocument3.flags |= 3;
+        tL_messageMediaDocument3.document = new TLRPC.TL_document();
+        TLRPC.Document document3 = tL_message15.media.document;
+        document3.mime_type = "audio/mp4";
+        document3.file_reference = new byte[0];
+        TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio2 = new TLRPC.TL_documentAttributeAudio();
+        tL_documentAttributeAudio2.duration = 243.0d;
+        tL_documentAttributeAudio2.performer = fg6.M0(2131743745, null);
+        tL_documentAttributeAudio2.title = fg6.M0(2131743744, null);
+        tL_message15.media.document.attributes.add(tL_documentAttributeAudio2);
+        tL_message15.out = false;
+        TLRPC.TL_peerUser tL_peerUser18 = new TLRPC.TL_peerUser();
+        tL_message15.peer_id = tL_peerUser18;
+        i5 = ((e) jybVar).currentAccount;
+        tL_peerUser18.user_id = uic.h(i5).e();
+        i6 = ((e) jybVar).currentAccount;
+        arrayList.add(new k97(i6, tL_message15, true, false));
+        TLRPC.TL_message tL_message16 = new TLRPC.TL_message();
+        tL_message16.message = fg6.M0(2131743748, null);
+        tL_message16.date = i31;
+        tL_message16.dialog_id = 1L;
+        tL_message16.flags = yt7.n4;
+        tL_message16.from_id = new TLRPC.TL_peerUser();
+        tL_message16.id = 1;
+        TLRPC.TL_messageReplyHeader tL_messageReplyHeader2 = new TLRPC.TL_messageReplyHeader();
+        tL_message16.reply_to = tL_messageReplyHeader2;
+        tL_messageReplyHeader2.flags |= 16;
+        tL_messageReplyHeader2.reply_to_msg_id = 5;
+        tL_message16.media = new TLRPC.TL_messageMediaEmpty();
+        tL_message16.out = false;
+        TLRPC.TL_peerUser tL_peerUser19 = new TLRPC.TL_peerUser();
+        tL_message16.peer_id = tL_peerUser19;
+        i7 = ((e) jybVar).currentAccount;
+        tL_peerUser19.user_id = uic.h(i7).e();
+        i8 = ((e) jybVar).currentAccount;
+        k97 k97Var8 = new k97(i8, tL_message16, true, false);
+        k97Var8.D0 = fg6.M0(2131743747, null);
+        k97Var8.C = k97Var7;
+        arrayList.add(k97Var8);
+        TLRPC.TL_message tL_message17 = new TLRPC.TL_message();
+        tL_message17.date = currentTimeMillis - 3480;
+        tL_message17.dialog_id = 1L;
+        tL_message17.flags = yt7.h4;
+        TLRPC.TL_peerUser tL_peerUser20 = new TLRPC.TL_peerUser();
+        tL_message17.from_id = tL_peerUser20;
+        i9 = ((e) jybVar).currentAccount;
+        tL_peerUser20.user_id = uic.h(i9).e();
+        tL_message17.id = 1;
+        TLRPC.TL_messageMediaDocument tL_messageMediaDocument4 = new TLRPC.TL_messageMediaDocument();
+        tL_message17.media = tL_messageMediaDocument4;
+        tL_messageMediaDocument4.flags |= 3;
+        tL_messageMediaDocument4.document = new TLRPC.TL_document();
+        TLRPC.Document document4 = tL_message17.media.document;
+        document4.mime_type = "audio/ogg";
+        document4.file_reference = new byte[0];
+        TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio3 = new TLRPC.TL_documentAttributeAudio();
+        tL_documentAttributeAudio3.flags = 1028;
+        tL_documentAttributeAudio3.duration = 3.0d;
+        tL_documentAttributeAudio3.voice = true;
+        tL_documentAttributeAudio3.waveform = new byte[]{0, 4, 17, -50, -93, 86, -103, -45, -12, -26, 63, -25, -3, 109, -114, -54, -4, -1, -1, -1, -1, -29, -1, -1, -25, -1, -1, -97, -43, 57, -57, -108, 1, -91, -4, -47, 21, 99, 10, 97, 43, 45, 115, -112, -77, 51, -63, 66, 40, 34, -122, -116, 48, -124, 16, 66, -120, 16, 68, 16, 33, 4, 1};
+        tL_message17.media.document.attributes.add(tL_documentAttributeAudio3);
+        tL_message17.out = true;
+        TLRPC.TL_peerUser tL_peerUser21 = new TLRPC.TL_peerUser();
+        tL_message17.peer_id = tL_peerUser21;
+        tL_peerUser21.user_id = 0L;
+        i10 = ((e) jybVar).currentAccount;
+        k97 k97Var9 = new k97(i10, tL_message17, true, false);
+        k97Var9.i0 = 1;
+        k97Var9.b0 = 0.3f;
+        k97Var9.E0 = true;
+        arrayList.add(k97Var9);
+        arrayList.add(k97Var7);
+        TLRPC.TL_message tL_message18 = new TLRPC.TL_message();
+        tL_message18.date = currentTimeMillis - 3590;
+        tL_message18.dialog_id = 1L;
+        tL_message18.flags = yt7.f4;
+        tL_message18.from_id = new TLRPC.TL_peerUser();
+        tL_message18.id = 1;
+        TLRPC.TL_messageMediaPhoto tL_messageMediaPhoto = new TLRPC.TL_messageMediaPhoto();
+        tL_message18.media = tL_messageMediaPhoto;
+        tL_messageMediaPhoto.flags |= 3;
+        tL_messageMediaPhoto.photo = new TLRPC.TL_photo();
+        TLRPC.Photo photo = tL_message18.media.photo;
+        photo.file_reference = new byte[0];
+        photo.has_stickers = false;
+        photo.id = 1L;
+        photo.access_hash = 0L;
+        photo.date = i27;
+        TLRPC.TL_photoSize tL_photoSize = new TLRPC.TL_photoSize();
+        tL_photoSize.size = 0;
+        tL_photoSize.w = 500;
+        tL_photoSize.h = yt7.Y4;
+        tL_photoSize.type = "s";
+        tL_photoSize.location = new TLRPC.TL_fileLocationUnavailable();
+        tL_message18.media.photo.sizes.add(tL_photoSize);
+        tL_message18.message = fg6.M0(2131743746, null);
+        tL_message18.out = false;
+        TLRPC.TL_peerUser tL_peerUser22 = new TLRPC.TL_peerUser();
+        tL_message18.peer_id = tL_peerUser22;
+        i11 = ((e) jybVar).currentAccount;
+        tL_peerUser22.user_id = uic.h(i11).e();
+        i12 = ((e) jybVar).currentAccount;
+        k97 k97Var10 = new k97(i12, tL_message18, true, false);
+        k97Var10.E0 = true;
+        arrayList.add(k97Var10);
     }
 
-    @Override // android.view.ViewGroup
-    public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.w == 2 || a()) {
-            return super.onInterceptTouchEvent(motionEvent);
-        }
+    @Override // be9
+    public final boolean D(ef9 ef9Var) {
         return false;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.w == 2 || a()) {
-            return super.onTouchEvent(motionEvent);
+    public final boolean E() {
+        jyb jybVar = this.f;
+        byte b = jybVar.b;
+        if (jybVar.B0 == null || b != 1 || jybVar.n != 3 || jybVar.w.g == 0) {
+            if (jybVar.A0 == null) {
+                return false;
+            }
+            if (b != 2 && (b != 1 || jybVar.n != 2)) {
+                return false;
+            }
         }
-        return false;
+        return true;
     }
 
-    public void setOverrideBackground(Drawable drawable) {
-        this.F = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this);
+    @Override // ie9
+    public final int b() {
+        int size = this.d.size();
+        return E() ? size + 1 : size;
+    }
+
+    @Override // ie9
+    public final int d(int i) {
+        if (E()) {
+            if (i == 0) {
+                return this.f.n == 3 ? 3 : 2;
+            }
+            i--;
         }
-        if ((this.F instanceof u92) && isAttachedToWindow()) {
-            ((u92) this.F).f(this);
+        if (i < 0) {
+            return 4;
         }
-        invalidate();
+        ArrayList arrayList = this.d;
+        if (i < arrayList.size()) {
+            return ((k97) arrayList.get(i)).U;
+        }
+        return 4;
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.F || drawable == this.d || super.verifyDrawable(drawable);
+    @Override // ie9
+    public final void t(ef9 ef9Var, int i) {
+        boolean z;
+        boolean z2;
+        int i2 = ef9Var.f;
+        if (i2 == 2 || i2 == 3) {
+            return;
+        }
+        if (E()) {
+            i--;
+        }
+        ArrayList arrayList = this.d;
+        k97 k97Var = (k97) arrayList.get(i);
+        View view = ef9Var.a;
+        boolean z3 = view instanceof qd2;
+        jyb jybVar = this.f;
+        if (!z3) {
+            if (view instanceof km1) {
+                km1 km1Var = (km1) view;
+                km1Var.setMessageObject(k97Var);
+                km1Var.setAlpha(1.0f);
+                jybVar.X0();
+                return;
+            }
+            return;
+        }
+        qd2 qd2Var = (qd2) view;
+        qd2Var.h6 = false;
+        int i3 = i - 1;
+        int d = d(i3);
+        int i4 = i + 1;
+        int d2 = d(i4);
+        if (!(k97Var.k.reply_markup instanceof TLRPC.TL_replyInlineMarkup) && d == ef9Var.f) {
+            k97 k97Var2 = (k97) arrayList.get(i3);
+            if (k97Var2.P3() == k97Var.P3() && Math.abs(k97Var2.k.date - k97Var.k.date) <= 300) {
+                z = true;
+                if (d2 == ef9Var.f || i4 >= arrayList.size()) {
+                    z2 = false;
+                } else {
+                    k97 k97Var3 = (k97) arrayList.get(i4);
+                    z2 = !(k97Var3.k.reply_markup instanceof TLRPC.TL_replyInlineMarkup) && k97Var3.P3() == k97Var.P3() && Math.abs(k97Var3.k.date - k97Var.k.date) <= 300;
+                }
+                qd2Var.h6 = !this.e || jybVar.L1 < 0;
+                qd2Var.setFullyDraw(true);
+                qd2Var.w3(k97Var, null, z, z2, false, false);
+            }
+        }
+        z = false;
+        if (d2 == ef9Var.f) {
+        }
+        z2 = false;
+        qd2Var.h6 = !this.e || jybVar.L1 < 0;
+        qd2Var.setFullyDraw(true);
+        qd2Var.w3(k97Var, null, z, z2, false, false);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchSetPressed(boolean z) {
-    }
-
-    public fyb(Context context, zo5 zo5Var, int i) {
-        this(context, zo5Var, i, 0L, null);
+    @Override // ie9
+    public final ef9 x(ViewGroup viewGroup, int i) {
+        gy8 gy8Var;
+        View view;
+        int i2;
+        jyb jybVar = this.f;
+        if (i == 0) {
+            i2 = ((e) jybVar).currentAccount;
+            qd2 qd2Var = new qd2(this.c, i2, false, null, new ud(this, (byte) 4));
+            qd2Var.setDelegate(new lff((byte) 27));
+            view = qd2Var;
+        } else {
+            Context context = this.c;
+            if (i == 1) {
+                km1 km1Var = new km1(jybVar.a, context, false);
+                km1Var.setDelegate(new rif((byte) 27));
+                view = km1Var;
+            } else {
+                if (i == 2) {
+                    if (jybVar.A0.getParent() != null) {
+                        ((ViewGroup) jybVar.A0.getParent()).removeView(jybVar.A0);
+                    }
+                    gy8Var = new gy8(context, (byte) 15);
+                    gy8Var.addView(jybVar.A0, n0f.e(-1, 76, 17));
+                } else if (i == 5) {
+                    view = new m82(jybVar.getParentActivity(), (byte) 28);
+                } else {
+                    if (jybVar.B0.getParent() != null) {
+                        ((ViewGroup) jybVar.B0.getParent()).removeView(jybVar.B0);
+                    }
+                    gy8Var = new gy8(context, (byte) 16);
+                    gy8Var.addView(jybVar.B0, n0f.e(-1, 76, 17));
+                }
+                view = gy8Var;
+            }
+        }
+        return ez6.h(view, view, -1, -2);
     }
 }

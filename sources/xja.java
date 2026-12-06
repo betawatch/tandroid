@@ -1,96 +1,64 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import java.util.ArrayList;
+import android.content.Context;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class xja {
-    public eh9 a;
-    public yg9 b;
-    public Paint c;
-    public Paint d;
-    public Paint e;
-    public Paint f;
-    public Paint g;
-    public oja h;
-    public float i;
-    public float j;
-    public wja k;
-    public tja l;
-    public ArrayList m;
-    public ArrayList n;
-    public Matrix o;
-    public float[] p;
+public final class xja extends View {
+    public int a;
+    public final int b;
+    public boolean c;
+    public boolean d;
 
-    public static float a(float f, float f2, float f3, float f4, float f5, float f6) {
-        float f7 = f5 - f3;
-        float f8 = f6 - f4;
-        float max = Math.max(Math.min((((f2 - f4) * f8) + ((f - f3) * f7)) / ((f8 * f8) + (f7 * f7)), 1.0f), 0.0f);
-        float f9 = ((f7 * max) + f3) - f;
-        float f10 = ((max * f8) + f4) - f2;
-        return (float) Math.sqrt((f10 * f10) + (f9 * f9));
-    }
-
-    public final void b(Canvas canvas, sta staVar, wja wjaVar) {
-        float width = (wjaVar.d / staVar.a) * canvas.getWidth();
-        float height = (wjaVar.e / staVar.b) * canvas.getHeight();
-        float M = pl.M(5.0f);
-        boolean z = wjaVar.a;
-        canvas.drawCircle(width, height, M, z ? this.d : this.f);
-        canvas.drawCircle((wjaVar.d / staVar.a) * canvas.getWidth(), (wjaVar.e / staVar.b) * canvas.getHeight(), pl.M(5.0f), z ? this.e : this.g);
-    }
-
-    public final void c(float f, float f2, boolean z) {
-        float[] fArr = this.p;
-        fArr[0] = f;
-        fArr[1] = f2;
-        d(z);
-    }
-
-    public final void d(boolean z) {
-        float[] fArr = this.p;
-        oja ojaVar = this.h;
-        if (ojaVar != null) {
-            float f = ojaVar.h;
-            if (f != 0.0f) {
-                float f2 = fArr[0] - ojaVar.b;
-                fArr[0] = f2;
-                fArr[1] = fArr[1] - ojaVar.c;
-                double d = f * (z ? -1 : 1);
-                float cos = (float) ((Math.cos(d) * f2) - (Math.sin(d) * fArr[1]));
-                float d2 = (float) xq8.d(d, fArr[1], Math.sin(d) * fArr[0]);
-                oja ojaVar2 = this.h;
-                fArr[0] = cos + ojaVar2.b;
-                fArr[1] = d2 + ojaVar2.c;
-            }
+    public xja(Context context, to9 to9Var) {
+        super(context);
+        this.c = true;
+        this.d = true;
+        this.a = 12;
+        int i = this.b;
+        if (i == 0) {
+            setBackground(null);
+        } else {
+            setBackgroundColor(i);
         }
     }
 
-    public final void e() {
-        oja ojaVar;
-        eh9 eh9Var = this.a;
-        if (eh9Var == null || eh9Var.getPainting() == null || (ojaVar = this.h) == null) {
-            return;
+    private int getBackgroundResId() {
+        boolean z = this.c;
+        boolean z2 = this.d;
+        return z ? z2 ? R.drawable.greydivider : R.drawable.greydivider_bottom : z2 ? R.drawable.greydivider_top : R.drawable.transparent;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ul.M(this.a), TLObject.FLAG_30));
+    }
+
+    public void setSize(int i) {
+        this.a = i;
+    }
+
+    public xja(Context context, Object obj) {
+        this(context, (to9) null);
+    }
+
+    public xja(Context context) {
+        this(context, (to9) null);
+    }
+
+    public xja(Context context, int i, int i2) {
+        super(context);
+        this.c = true;
+        this.d = true;
+        this.b = i;
+        this.a = 12;
+        if (i == 0) {
+            setBackground(null);
+        } else {
+            setBackgroundColor(i);
         }
-        ojaVar.f = eh9Var.getCurrentWeight();
-        u38 painting = eh9Var.getPainting();
-        oja ojaVar2 = this.h;
-        int currentColor = eh9Var.getCurrentColor();
-        if (ojaVar2 == null) {
-            painting.getClass();
-        } else if (painting.r != null) {
-            painting.f.f(new na5((Object) painting, (Object) ojaVar2, currentColor, (byte) 22));
-        }
-        this.m.clear();
-        this.n.clear();
-        this.h = null;
-        dh9 dh9Var = eh9Var.a;
-        if (dh9Var != null) {
-            dh9Var.v();
-        }
-        eh9Var.e.z = true;
     }
 }

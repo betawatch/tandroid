@@ -1,31 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hz4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jz4 b;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-    public /* synthetic */ hz4(jz4 jz4Var, byte b) {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class hz4 implements fkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mkc b;
+
+    public /* synthetic */ hz4(mkc mkcVar, byte b) {
         this.a = b;
-        this.b = jz4Var;
+        this.b = mkcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // fkc
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        jz4 jz4Var = this.b;
+        mkc mkcVar = this.b;
         switch (b) {
             case 0:
-                jz4Var.E();
-                break;
+                TL_stars.starGiftUpgradeAttributes stargiftupgradeattributes = (TL_stars.starGiftUpgradeAttributes) obj;
+                if (stargiftupgradeattributes == null) {
+                    mkcVar.a(null);
+                    break;
+                } else {
+                    mkcVar.a(stargiftupgradeattributes.attributes);
+                    break;
+                }
             default:
-                String str = "https://t.me/giftcode/" + jz4Var.h;
-                rl3 rl3Var = new rl3(tg4.j(3, "onlySelect", "dialogsType", true));
-                rl3Var.E2 = new y54(jz4Var, str, (byte) 4);
-                jz4Var.e.presentFragment(rl3Var);
-                ((kz4) jz4Var).r.dismiss();
-                break;
+                TLRPC.messages_FoundStickerSets messages_foundstickersets = (TLRPC.messages_FoundStickerSets) obj;
+                if (!(messages_foundstickersets instanceof TLRPC.TL_messages_foundStickerSets)) {
+                    mkcVar.a(new ArrayList());
+                    break;
+                } else {
+                    mkcVar.a(((TLRPC.TL_messages_foundStickerSets) messages_foundstickersets).sets);
+                    break;
+                }
         }
     }
 }

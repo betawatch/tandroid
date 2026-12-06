@@ -1,12 +1,17 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.CancellationSignal;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import androidx.credentials.playservices.controllers.identityauth.HiddenActivity;
+import androidx.credentials.playservices.controllers.identitycredentials.IdentityCredentialApiHiddenActivity;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class o43 implements tu4 {
+public final /* synthetic */ class o43 implements av4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -17,45 +22,76 @@ public final /* synthetic */ class o43 implements tu4 {
         this.c = obj2;
     }
 
-    @Override // tu4
-    public final Object invoke() {
-        String[] names;
+    @Override // av4
+    public final Object invoke(Object obj) {
         byte b = this.a;
-        vgc vgcVar = vgc.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
+        chc chcVar = chc.a;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
         switch (b) {
             case 0:
-                ((vu4) obj2).invoke(((ef9) obj).a);
-                return vgcVar;
-            case 1:
-                ((vu4) obj2).invoke(((ef9) obj).a);
-                return vgcVar;
-            default:
-                ifa ifaVar = (ifa) obj2;
-                LinkedHashMap linkedHashMap = new LinkedHashMap();
-                mnd.a((w06) obj, ifaVar);
-                int f = ifaVar.f();
-                for (int i = 0; i < f; i++) {
-                    List h = ifaVar.h(i);
-                    ArrayList arrayList = new ArrayList();
-                    for (Object obj3 : h) {
-                        if (obj3 instanceof f16) {
-                            arrayList.add(obj3);
-                        }
-                    }
-                    f16 f16Var = (f16) (arrayList.size() == 1 ? arrayList.get(0) : null);
-                    if (f16Var != null && (names = f16Var.names()) != null) {
-                        for (String str : names) {
-                            String str2 = yv5.a(ifaVar.e(), kfa.c) ? "enum value" : "property";
-                            if (linkedHashMap.containsKey(str)) {
-                                throw new e16("The suggested name '" + str + "' for " + str2 + ' ' + ifaVar.g(i) + " is already one of the names for " + str2 + ' ' + ifaVar.g(((Number) fp6.a(linkedHashMap, str)).intValue()) + " in " + ifaVar);
-                            }
-                            linkedHashMap.put(str, Integer.valueOf(i));
+                CancellationSignal cancellationSignal = (CancellationSignal) obj3;
+                q43 q43Var = (q43) obj2;
+                Context context = q43Var.e;
+                mi0 mi0Var = (mi0) obj;
+                CredentialProviderPlayServicesImpl.Companion.getClass();
+                if (!g53.a(cancellationSignal)) {
+                    Intent intent = new Intent(context, (Class<?>) HiddenActivity.class);
+                    s43.a(q43Var.i, intent, "BEGIN_SIGN_IN");
+                    intent.putExtra("EXTRA_FLOW_PENDING_INTENT", mi0Var.a);
+                    try {
+                        context.startActivity(intent);
+                    } catch (Exception unused) {
+                        CredentialProviderPlayServicesImpl.Companion.getClass();
+                        if (!g53.a(cancellationSignal)) {
+                            q43Var.f().execute(new ge2(q43Var, (byte) 22));
                         }
                     }
                 }
-                return linkedHashMap.isEmpty() ? c54.a : linkedHashMap;
+                return chcVar;
+            case 1:
+                CancellationSignal cancellationSignal2 = (CancellationSignal) obj3;
+                x43 x43Var = (x43) obj2;
+                Context context2 = x43Var.e;
+                PendingIntent pendingIntent = (PendingIntent) obj;
+                pendingIntent.getClass();
+                CredentialProviderPlayServicesImpl.Companion.getClass();
+                if (!g53.a(cancellationSignal2)) {
+                    Intent intent2 = new Intent(context2, (Class<?>) HiddenActivity.class);
+                    s43.a(x43Var.i, intent2, "CREATE_PUBLIC_KEY_CREDENTIAL");
+                    intent2.putExtra("EXTRA_FLOW_PENDING_INTENT", pendingIntent);
+                    try {
+                        context2.startActivity(intent2);
+                    } catch (Exception unused2) {
+                        CredentialProviderPlayServicesImpl.Companion.getClass();
+                        if (!g53.a(cancellationSignal2)) {
+                            Executor executor = x43Var.g;
+                            if (executor == null) {
+                                dw5.e("executor");
+                                throw null;
+                            }
+                            executor.execute(new v43(x43Var, (byte) 0));
+                        }
+                    }
+                }
+                return chcVar;
+            case 2:
+                d53 d53Var = (d53) obj2;
+                Context context3 = d53Var.e;
+                ed8 ed8Var = (ed8) obj;
+                CredentialProviderPlayServicesImpl.Companion.getClass();
+                if (!g53.a((CancellationSignal) obj3)) {
+                    Intent intent3 = new Intent(context3, (Class<?>) IdentityCredentialApiHiddenActivity.class);
+                    intent3.setFlags(65536);
+                    intent3.putExtra("RESULT_RECEIVER", s43.c(d53Var.i));
+                    intent3.putExtra("EXTRA_FLOW_PENDING_INTENT", ed8Var.a);
+                    intent3.putExtra("EXTRA_ERROR_NAME", "GET_UNKNOWN");
+                    context3.startActivity(intent3);
+                }
+                return chcVar;
+            default:
+                ((ui5) obj3).c.removeCallbacks((xyd) obj2);
+                return chcVar;
         }
     }
 }

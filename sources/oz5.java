@@ -1,43 +1,30 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.nio.ByteBuffer;
+import org.webrtc.JniCommon;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public class oz5 extends a06 {
-    public final boolean d;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class oz5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ByteBuffer b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oz5() {
-        super(true);
-        boolean z = true;
-        y(null);
-        Unsafe unsafe = rx.a;
-        long j = a06.a;
-        mi2 mi2Var = (mi2) unsafe.getObjectVolatile(this, j);
-        ni2 ni2Var = mi2Var instanceof ni2 ? (ni2) mi2Var : null;
-        if (ni2Var != null) {
-            a06 j2 = ni2Var.j();
-            while (!j2.s()) {
-                mi2 mi2Var2 = (mi2) rx.a.getObjectVolatile(j2, j);
-                ni2 ni2Var2 = mi2Var2 instanceof ni2 ? (ni2) mi2Var2 : null;
-                if (ni2Var2 != null) {
-                    j2 = ni2Var2.j();
-                }
-            }
-            this.d = z;
+    public /* synthetic */ oz5(ByteBuffer byteBuffer, byte b) {
+        this.a = b;
+        this.b = byteBuffer;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ByteBuffer byteBuffer = this.b;
+        switch (b) {
+            case 0:
+                JniCommon.nativeFreeByteBuffer(byteBuffer);
+                break;
+            default:
+                JniCommon.nativeFreeByteBuffer(byteBuffer);
+                break;
         }
-        z = false;
-        this.d = z;
-    }
-
-    @Override // a06
-    public final boolean s() {
-        return this.d;
-    }
-
-    @Override // a06
-    public final boolean t() {
-        return true;
     }
 }

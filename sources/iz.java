@@ -1,41 +1,45 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class iz implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tz b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public enum iz implements Parcelable {
+    b("none"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF19("indirect"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF29("direct");
 
-    public /* synthetic */ iz(tz tzVar, byte b) {
-        this.a = b;
-        this.b = tzVar;
+    public static final Parcelable.Creator<iz> CREATOR = new pmd((byte) 10);
+    public final String a;
+
+    iz(String str) {
+        this.a = str;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        tz tzVar = this.b;
-        switch (b) {
-            case 0:
-                tzVar.dismiss();
-                break;
-            case 1:
-                int value = tzVar.T1.getValue();
-                int e = (int) tzVar.c2.e();
-                if (value >= e) {
-                    tzVar.W0(value);
-                    break;
-                } else {
-                    pl.B3(tzVar.R1);
-                    a10.v(ag6.G(e, "Gift2AuctionMinimumBidIncreased", new Object[0]), new c41(tzVar.c, tzVar.H0), R.raw.info, 36);
-                    break;
-                }
-            default:
-                tzVar.T1.setValueAnimated((int) tzVar.c2.e());
-                break;
+    public static iz a(String str) {
+        for (iz izVar : values()) {
+            if (str.equals(izVar.a)) {
+                return izVar;
+            }
         }
+        throw new hz(xg4.y("Attestation conveyance preference ", str, " not supported"));
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

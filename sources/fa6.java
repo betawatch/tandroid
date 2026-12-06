@@ -1,60 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fa6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ na6 b;
-    public final /* synthetic */ String c;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-    public /* synthetic */ fa6(na6 na6Var, String str, byte b) {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class fa6 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ja6 b;
+
+    public /* synthetic */ fa6(ja6 ja6Var, byte b) {
         this.a = b;
-        this.b = na6Var;
-        this.c = str;
+        this.b = ja6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        String str = this.c;
-        na6 na6Var = this.b;
+        ja6 ja6Var = this.b;
         switch (b) {
             case 0:
-                if ("disable".equalsIgnoreCase(str)) {
-                    na6Var.x("disablePasscodeRow");
-                }
-                if ("change".equalsIgnoreCase(str)) {
-                    na6Var.x("changePasscodeRow");
-                }
-                if ("auto-lock".equalsIgnoreCase(str)) {
-                    na6Var.x("autoLockRow");
-                }
-                if ("fingerprint".equalsIgnoreCase(str)) {
-                    na6Var.x("fingerprintRow");
-                    break;
-                }
-                break;
-            case 1:
-                na6Var.w(str);
-                break;
-            case 2:
-                if ("disable".equalsIgnoreCase(str)) {
-                    na6Var.x("turnPasswordOffRow");
-                }
-                if ("change".equalsIgnoreCase(str)) {
-                    na6Var.x("changePasswordRow");
-                }
-                if ("change-email".equalsIgnoreCase(str)) {
-                    na6Var.x("emailRow");
-                    break;
+                if (!ja6Var.O) {
+                    if (editable.toString().equals("0")) {
+                        ja6Var.G.setText("");
+                        break;
+                    } else {
+                        try {
+                            int parseInt = Integer.parseInt(editable.toString());
+                            if (parseInt <= 100000) {
+                                ja6Var.b0(parseInt);
+                                break;
+                            } else {
+                                ja6Var.c0();
+                                break;
+                            }
+                        } catch (NumberFormatException unused) {
+                            ja6Var.c0();
+                            return;
+                        }
+                    }
                 }
                 break;
             default:
-                if (na6Var.a()) {
-                    na6Var.w(str);
-                    break;
-                }
+                yx3.l(editable, ja6Var.L.getPaint().getFontMetricsInt(), false);
                 break;
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

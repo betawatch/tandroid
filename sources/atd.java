@@ -1,49 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class atd implements fvd {
-    public final short a;
+public final class atd extends gqd {
+    public final transient ktd h;
+    public final transient etd n;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public atd(int i) {
-        this.a = i;
+    public atd(ktd ktdVar, etd etdVar) {
+        super((byte) 1);
+        this.h = ktdVar;
+        this.n = etdVar;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return fvd.class;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.h.get(obj) != null;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof fvd)) {
-            return false;
-        }
-        fvd fvdVar = (fvd) obj;
-        return this.a == fvdVar.zza() && zud.a.equals(fvdVar.zzb());
+    @Override // dmd
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (zud.a.hashCode() ^ 2041407134);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.n.listIterator(0);
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + zud.a + ')';
-    }
-
-    @Override // fvd
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // fvd
-    public final zud zzb() {
-        return zud.a;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

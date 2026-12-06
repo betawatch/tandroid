@@ -1,82 +1,69 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class u90 extends m13 {
-    public final List a;
-    public final w90 b;
-    public final y03 c;
-    public final d13 d;
-    public final x90 e;
-    public final List f;
+public final class u90 extends l13 {
+    public final int a;
+    public final String b;
+    public final int c;
+    public final long d;
+    public final long e;
+    public final boolean f;
+    public final int g;
+    public final String h;
+    public final String i;
 
-    public u90(List list, w90 w90Var, y03 y03Var, d13 d13Var, x90 x90Var, List list2) {
-        this.a = list;
-        this.b = w90Var;
-        this.c = y03Var;
-        this.d = d13Var;
-        this.e = x90Var;
-        this.f = list2;
+    public u90(int i, String str, int i2, long j, long j2, boolean z, int i3, String str2, String str3) {
+        this.a = i;
+        this.b = str;
+        this.c = i2;
+        this.d = j;
+        this.e = j2;
+        this.f = z;
+        this.g = i3;
+        this.h = str2;
+        this.i = str3;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof m13)) {
-            return false;
-        }
-        m13 m13Var = (m13) obj;
-        List list = this.a;
-        if (list == null) {
-            if (((u90) m13Var).a != null) {
-                return false;
+        if (obj instanceof l13) {
+            u90 u90Var = (u90) ((l13) obj);
+            if (this.a == u90Var.a && this.b.equals(u90Var.b) && this.c == u90Var.c && this.d == u90Var.d && this.e == u90Var.e && this.f == u90Var.f && this.g == u90Var.g && this.h.equals(u90Var.h) && this.i.equals(u90Var.i)) {
+                return true;
             }
-        } else if (!list.equals(((u90) m13Var).a)) {
-            return false;
         }
-        w90 w90Var = this.b;
-        if (w90Var == null) {
-            if (((u90) m13Var).b != null) {
-                return false;
-            }
-        } else if (!w90Var.equals(((u90) m13Var).b)) {
-            return false;
-        }
-        y03 y03Var = this.c;
-        if (y03Var == null) {
-            if (((u90) m13Var).c != null) {
-                return false;
-            }
-        } else if (!y03Var.equals(((u90) m13Var).c)) {
-            return false;
-        }
-        d13 d13Var = this.d;
-        if (d13Var == null) {
-            if (((u90) m13Var).d != null) {
-                return false;
-            }
-        } else if (!d13Var.equals(((u90) m13Var).d)) {
-            return false;
-        }
-        u90 u90Var = (u90) m13Var;
-        return this.e.equals(u90Var.e) && this.f.equals(u90Var.f);
+        return false;
     }
 
     public final int hashCode() {
-        List list = this.a;
-        int hashCode = ((list == null ? 0 : list.hashCode()) ^ 1000003) * 1000003;
-        w90 w90Var = this.b;
-        int hashCode2 = (hashCode ^ (w90Var == null ? 0 : w90Var.hashCode())) * 1000003;
-        y03 y03Var = this.c;
-        int hashCode3 = (hashCode2 ^ (y03Var == null ? 0 : y03Var.hashCode())) * 1000003;
-        d13 d13Var = this.d;
-        return ((((hashCode3 ^ (d13Var != null ? d13Var.hashCode() : 0)) * 1000003) ^ this.e.hashCode()) * 1000003) ^ this.f.hashCode();
+        int hashCode = (((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c) * 1000003;
+        long j = this.d;
+        int i = (hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003;
+        long j2 = this.e;
+        return ((((((((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ (this.f ? 1231 : 1237)) * 1000003) ^ this.g) * 1000003) ^ this.h.hashCode()) * 1000003) ^ this.i.hashCode();
     }
 
     public final String toString() {
-        return "Execution{threads=" + this.a + ", exception=" + this.b + ", appExitInfo=" + this.c + ", profilingManagerInfo=" + this.d + ", signal=" + this.e + ", binaries=" + this.f + "}";
+        StringBuilder sb = new StringBuilder("Device{arch=");
+        sb.append(this.a);
+        sb.append(", model=");
+        sb.append(this.b);
+        sb.append(", cores=");
+        sb.append(this.c);
+        sb.append(", ram=");
+        sb.append(this.d);
+        sb.append(", diskSpace=");
+        sb.append(this.e);
+        sb.append(", simulator=");
+        sb.append(this.f);
+        sb.append(", state=");
+        sb.append(this.g);
+        sb.append(", manufacturer=");
+        sb.append(this.h);
+        sb.append(", modelClass=");
+        return f10.k(sb, this.i, "}");
     }
 }

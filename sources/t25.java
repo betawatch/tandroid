@@ -1,190 +1,170 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.Build;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class t25 extends c25 {
-    public u25 E;
-    public u25 F;
-    public u25 G;
-    public h35 H;
-    public int I;
-    public short J;
-    public int K;
-    public short L;
-    public final RectF M;
-    public final f35 f;
-    public final o25 h;
-    public final ewe n;
-    public final ewe r;
-    public ewe s;
-    public boolean w = true;
-    public boolean x = true;
-    public int y = 1;
+public final class t25 {
+    public static k35 H;
+    public static int I;
+    public boolean A;
+    public int B;
+    public int C;
+    public p25 a;
+    public boolean f;
+    public long g;
+    public long h;
+    public long i;
+    public int j;
+    public int k;
+    public int l;
+    public View m;
+    public d12 p;
+    public ar q;
+    public long r;
+    public long s;
+    public long t;
+    public long u;
+    public long v;
+    public int w;
+    public final k25 b = new k25(this);
+    public final ArrayList c = new ArrayList();
+    public final f35 d = new f35(e35.c, new e35(true, 48.0f));
+    public final RectF e = new RectF();
+    public final qf9 n = new qf9(0, false);
+    public final ArrayList o = new ArrayList();
+    public final RectF x = new RectF();
+    public final Rect y = new Rect();
+    public final Rect z = new Rect();
+    public final d35 D = new d35();
+    public final d35 E = new d35();
+    public final d35 F = new d35();
+    public final ArrayList G = new ArrayList();
 
-    public t25(f35 f35Var) {
-        u25 u25Var = u25.b;
-        this.E = u25Var;
-        this.F = u25Var;
-        this.G = u25Var;
-        this.J = (short) 255;
-        this.L = (short) 255;
-        this.M = new RectF();
-        this.f = f35Var;
-        this.h = f35Var instanceof o25 ? (o25) f35Var : null;
-        char c = f35Var instanceof j35 ? (char) 2 : (char) 1;
-        int i = Build.VERSION.SDK_INT;
-        if (c == 2) {
-            ewe q25Var = i >= 29 ? new q25(this) : new p25(this, false);
-            this.n = q25Var;
-            this.r = q25Var;
-        } else if (i >= 33) {
-            this.n = new s25(this);
-            this.r = new q25(this);
-        } else if (i >= 31) {
-            this.n = new r25(this);
-            this.r = new q25(this);
-        } else {
-            this.n = new p25(this, true);
-            this.r = new p25(this, false);
+    public static k35 f() {
+        boolean e = wc6.e(256);
+        boolean e2 = wc6.e(262144);
+        k35 k35Var = H;
+        if (k35Var != null && k35Var.a == e && k35Var.b == e2) {
+            return k35Var;
         }
-        g(this.b);
+        k35 k35Var2 = new k35(e, e2);
+        H = k35Var2;
+        I++;
+        return k35Var2;
     }
 
-    public static float k(float f, int i, int i2) {
-        return (((float) Math.floor((f - r3) / r4)) * i2) + i;
+    public final void a(at3 at3Var) {
+        this.o.add(at3Var);
     }
 
-    @Override // c25
-    public final void a() {
-        Rect bounds = getBounds();
-        if (bounds.isEmpty()) {
-            this.s.b();
+    public final void b(ce9 ce9Var) {
+        if (ce9Var == null) {
             return;
         }
-        RectF rectF = this.M;
-        rectF.set(bounds);
-        rectF.offset(this.d, this.e);
-        this.s.a(bounds, rectF);
+        this.n.add(ce9Var);
+        ce9Var.E2.b.add(new ov3(this, (byte) 1));
+        m25 m25Var = new m25(this);
+        ArrayList arrayList = ce9Var.Q;
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            ce9Var.Q = arrayList;
+        }
+        arrayList.add(m25Var);
+        ce9Var.j(new lq2(this, (byte) 15));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x002a, code lost:
-    
-        if ((r0 instanceof p25) != false) goto L10;
-     */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        if (bounds.isEmpty() || this.c <= 0) {
+    public final void c(tqc tqcVar) {
+        if (tqcVar != null) {
+            j25 j25Var = new j25(this);
+            ArrayList arrayList = tqcVar.S;
+            if (arrayList.contains(j25Var)) {
+                return;
+            }
+            arrayList.add(j25Var);
+        }
+    }
+
+    public final n35 d(q25 q25Var) {
+        n35 n35Var = new n35();
+        this.G.add(new r25(n35Var, q25Var));
+        n35Var.a(q25Var.i());
+        return n35Var;
+    }
+
+    public final d35 e() {
+        d35 d35Var = this.F;
+        d35 d35Var2 = this.E;
+        if (d35Var == d35Var2) {
+            d35Var.getClass();
+            return d35Var;
+        }
+        d35Var.b = 0;
+        int i = d35Var2.b;
+        for (int i2 = 0; i2 < i; i2++) {
+            RectF rectF = (RectF) d35Var2.a.get(i2);
+            d35Var.a(rectF.left, rectF.top, rectF.right, rectF.bottom);
+        }
+        return d35Var;
+    }
+
+    public final void g() {
+        this.i++;
+    }
+
+    public final void h(int i, int i2) {
+        if (i == 0 && i2 == 0) {
             return;
         }
-        canvas.save();
-        canvas.clipRect(bounds);
-        canvas.translate(bounds.left, bounds.top);
-        if (!canvas.isHardwareAccelerated()) {
-            ewe eweVar = this.s;
-            eweVar.getClass();
-        }
-        this.s.c(canvas);
-        canvas.restore();
+        this.g++;
+        this.k += i;
+        this.l += i2;
     }
 
-    @Override // c25
-    public final boolean e() {
-        return this.s.d();
-    }
-
-    @Override // c25
-    public final void f(int i) {
-        this.s.e(i / 255.0f);
-        invalidateSelf();
-    }
-
-    @Override // c25
-    public final void g(e35 e35Var) {
-        boolean z = e35Var.a;
-        ewe eweVar = this.r;
-        ewe eweVar2 = z ? this.n : eweVar;
-        ewe eweVar3 = this.s;
-        if (eweVar3 != eweVar2) {
-            if (eweVar3 != null) {
-                eweVar3.b();
+    public final void i(View view) {
+        rpc a;
+        tpc tpcVar;
+        View view2 = this.m;
+        if (view2 != view) {
+            k25 k25Var = this.b;
+            if (view2 != null && (tpcVar = (tpc) view2.getTag(R.id.tag_view_on_post_draw_state)) != null) {
+                ArrayList arrayList = tpcVar.a;
+                if (arrayList.remove(k25Var)) {
+                    rpc rpcVar = tpcVar.b;
+                    if (rpcVar != null) {
+                        ((qf9) rpcVar.a.b).remove(k25Var);
+                    }
+                    if (arrayList.isEmpty()) {
+                        tpcVar.b = null;
+                        view2.removeOnAttachStateChangeListener(tpcVar.c);
+                        view2.setTag(R.id.tag_view_on_post_draw_state, null);
+                    }
+                }
             }
-            this.s = eweVar2;
-            eweVar2.e(this.c / 255.0f);
-            if (this.s == eweVar) {
-                this.x = true;
-            } else {
-                this.w = true;
+            if (view != null) {
+                if (view.isAttachedToWindow() && view == view.getRootView()) {
+                    eg6.i("Cannot add OnPostDrawListener to root view");
+                    return;
+                }
+                tpc tpcVar2 = (tpc) view.getTag(R.id.tag_view_on_post_draw_state);
+                if (tpcVar2 == null) {
+                    tpcVar2 = new tpc();
+                    view.setTag(R.id.tag_view_on_post_draw_state, tpcVar2);
+                    view.addOnAttachStateChangeListener(tpcVar2.c);
+                }
+                ArrayList arrayList2 = tpcVar2.a;
+                if (!arrayList2.contains(k25Var)) {
+                    arrayList2.add(k25Var);
+                    if (view.isAttachedToWindow() && (a = hbf.a(view, tpcVar2)) != null) {
+                        ((qf9) a.a.b).add(k25Var);
+                    }
+                }
             }
-            invalidateSelf();
+            this.m = view;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // c25
-    public final boolean j() {
-        this.s.getClass();
-        return !(r0 instanceof p25);
-    }
-
-    public final LinearGradient l(u25 u25Var, float f, float f2, int i, int i2) {
-        int i3 = u25Var == null ? -1 : u25Var.a;
-        float f3 = 0.0f;
-        float f4 = f - 0.0f;
-        float max = Math.max(0.0f, f4 - f2);
-        if (i3 != -1) {
-            max = Math.min(i3, max);
-        }
-        float f5 = 1.0f / i2;
-        int i4 = this.y;
-        boolean z = i4 == 1 || i4 == 2;
-        if (z) {
-            f3 = -0.0f;
-        } else {
-            f4 = 0.0f;
-        }
-        float f6 = (f4 + f3) * f5;
-        float max2 = (Math.max(max * f5, 0.001f) * (z ? -1.0f : 1.0f)) + f6;
-        int[] iArr = new int[8];
-        g55.a(g55.i, i, iArr);
-        int i5 = this.y;
-        return (i5 == 1 || i5 == 4) ? new LinearGradient(0.0f, max2, 0.0f, f6, iArr, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(max2, 0.0f, f6, 0.0f, iArr, (float[]) null, Shader.TileMode.CLAMP);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.w = true;
-        this.x = true;
-    }
-
-    @Override // c25, evb
-    public final void updateColors() {
-        h35 h35Var = this.H;
-        if (h35Var != null) {
-            this.I = lvb.p1(this.J / 255.0f, h35Var.b);
-            this.K = lvb.p1(this.L / 255.0f, this.H.b);
-        }
-        this.w = true;
-        this.x = true;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

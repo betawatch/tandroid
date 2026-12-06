@@ -1,105 +1,94 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.text.TextUtils;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ts extends sd9 {
-    public final Context c;
+public final class ts extends na {
     public final /* synthetic */ us d;
 
-    public ts(us usVar, Context context) {
+    public ts(us usVar) {
         this.d = usVar;
-        this.c = context;
     }
 
-    @Override // sd9
-    public final boolean D(ue9 ue9Var) {
-        return ue9Var.f == 0;
+    @Override // be9
+    public final boolean D(ef9 ef9Var) {
+        int i = ef9Var.f;
+        return (i == 2 || i == 0) ? false : true;
     }
 
-    @Override // yd9
+    @Override // ie9
     public final int b() {
-        return this.d.H;
+        return this.d.h.size();
     }
 
-    @Override // yd9
+    @Override // ie9
     public final int d(int i) {
-        us usVar = this.d;
-        if (i >= usVar.y && i < usVar.E) {
+        ArrayList arrayList = this.d.h;
+        if (i < 0 || i >= arrayList.size()) {
             return 0;
         }
-        if (i == usVar.F) {
-            return 1;
-        }
-        return (i == usVar.G || i == usVar.x) ? 2 : 0;
+        return ((ss) arrayList.get(i)).a;
     }
 
-    @Override // yd9
-    public final void t(ue9 ue9Var, int i) {
-        int i2;
-        View view = ue9Var.a;
-        us usVar = this.d;
-        ArrayList arrayList = usVar.h;
-        if (d(i) != 0) {
-            if (d(i) == 2) {
-                tsb tsbVar = (tsb) view;
-                if (i == usVar.x) {
-                    tsbVar.setTopPadding(17);
-                    tsbVar.setBottomPadding(10);
-                    tsbVar.setText(ag6.M0(usVar.I == 5 ? 2131754120 : 2131754109, null));
-                    return;
-                } else {
-                    tsbVar.setTopPadding(10);
-                    tsbVar.setBottomPadding(17);
-                    tsbVar.setText(null);
-                    return;
-                }
-            }
+    @Override // ie9
+    public final void t(ef9 ef9Var, int i) {
+        boolean z;
+        if (i < 0 || i >= this.d.h.size()) {
             return;
         }
-        int i3 = i - usVar.y;
-        rs rsVar = (rs) view;
-        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i3);
-        rsVar.b(stickerSetCovered, i3 != arrayList.size() - 1);
-        l29 l29Var = rsVar.f;
-        i2 = ((e) usVar).currentAccount;
-        boolean D0 = sw6.d0(i2).D0(stickerSetCovered.set.id, true);
-        rsVar.a(D0, false, false);
-        lm6 lm6Var = usVar.a;
-        if (D0) {
-            lm6Var.l(stickerSetCovered.set.id);
-            if (l29Var != null) {
-                l29Var.a(false, false);
-            }
-        } else {
-            boolean z = lm6Var.h(stickerSetCovered.set.id) >= 0;
-            if (l29Var != null) {
-                l29Var.a(z, false);
+        ss ssVar = (ss) this.d.h.get(i);
+        int i2 = i + 1;
+        int i3 = 0;
+        boolean z2 = i2 < this.d.h.size() && ((ss) this.d.h.get(i2)).a == ssVar.a;
+        int i4 = ef9Var.f;
+        if (i4 == 0) {
+            ((vj5) ef9Var.a).setText(ssVar.c);
+            return;
+        }
+        if (i4 == 2) {
+            atb atbVar = (atb) ef9Var.a;
+            if (TextUtils.isEmpty(ssVar.c)) {
+                atbVar.setFixedSize(12);
+                atbVar.setText(null);
+                return;
+            } else {
+                atbVar.setFixedSize(0);
+                atbVar.setText(ssVar.c);
+                return;
             }
         }
-        rsVar.setOnCheckedChangeListener(new o(this, stickerSetCovered, (byte) 13));
+        if (i4 == 1) {
+            osb osbVar = (osb) ef9Var.a;
+            byte b = ssVar.d;
+            if (b == 1) {
+                z = this.d.d.keep_archived_unmuted;
+                osbVar.setCheckBoxIcon(0);
+            } else if (b == 4) {
+                z = this.d.d.keep_archived_folders;
+                osbVar.setCheckBoxIcon(0);
+            } else {
+                if (b != 7) {
+                    return;
+                }
+                us usVar = this.d;
+                boolean z3 = usVar.d.archive_and_mute_new_noncontact_peers;
+                if (!usVar.getUserConfig().p() && !this.d.getMessagesController().n4.W0.f) {
+                    i3 = R.drawable.permission_locked;
+                }
+                osbVar.setCheckBoxIcon(i3);
+                z = z3;
+            }
+            osbVar.f(ssVar.c, z, z2);
+        }
     }
 
-    @Override // yd9
-    public final ue9 x(ViewGroup viewGroup, int i) {
-        Context context = this.c;
-        View view = null;
-        if (i == 0) {
-            rs rsVar = new rs(context, true);
-            jwb.h(lvb.d6, null, rsVar);
-            view = rsVar;
-        } else if (i == 1) {
-            view = new ff6(context);
-        } else if (i == 2) {
-            view = new tsb(context);
-        }
-        view.setLayoutParams(new ge9(-1, -2));
-        return new dd9(view);
+    @Override // ie9
+    public final ef9 x(ViewGroup viewGroup, int i) {
+        us usVar = this.d;
+        return new md9(i == 0 ? new vj5(usVar.getParentActivity()) : i == 1 ? new osb(usVar.getParentActivity()) : new atb(usVar.getParentActivity()));
     }
 }

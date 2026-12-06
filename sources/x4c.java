@@ -1,98 +1,34 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.Window;
 import androidx.appcompat.widget.Toolbar;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class x4c implements yb3 {
-    public Toolbar a;
-    public int b;
-    public View c;
-    public Drawable d;
-    public Drawable e;
-    public Drawable f;
-    public boolean g;
-    public CharSequence h;
-    public CharSequence i;
-    public CharSequence j;
-    public Window.Callback k;
-    public boolean l;
-    public c9 m;
-    public int n;
-    public Drawable o;
+public final /* synthetic */ class x4c implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Toolbar b;
 
-    public final void a(int i) {
-        View view;
-        Toolbar toolbar = this.a;
-        int i2 = this.b ^ i;
-        this.b = i;
-        if (i2 != 0) {
-            if ((i2 & 4) != 0) {
-                if ((i & 4) != 0) {
-                    b();
-                }
-                if ((this.b & 4) != 0) {
-                    Drawable drawable = this.f;
-                    if (drawable == null) {
-                        drawable = this.o;
-                    }
-                    toolbar.setNavigationIcon(drawable);
-                } else {
-                    toolbar.setNavigationIcon((Drawable) null);
-                }
-            }
-            if ((i2 & 3) != 0) {
-                c();
-            }
-            if ((i2 & 8) != 0) {
-                if ((i & 8) != 0) {
-                    toolbar.setTitle(this.h);
-                    toolbar.setSubtitle(this.i);
-                } else {
-                    toolbar.setTitle((CharSequence) null);
-                    toolbar.setSubtitle((CharSequence) null);
-                }
-            }
-            if ((i2 & 16) == 0 || (view = this.c) == null) {
-                return;
-            }
-            if ((i & 16) != 0) {
-                toolbar.addView(view);
-            } else {
-                toolbar.removeView(view);
-            }
-        }
+    public /* synthetic */ x4c(Toolbar toolbar, byte b) {
+        this.a = b;
+        this.b = toolbar;
     }
 
-    public final void b() {
-        if ((this.b & 4) != 0) {
-            boolean isEmpty = TextUtils.isEmpty(this.j);
-            Toolbar toolbar = this.a;
-            if (isEmpty) {
-                toolbar.setNavigationContentDescription(this.n);
-            } else {
-                toolbar.setNavigationContentDescription(this.j);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Toolbar toolbar = this.b;
+        switch (b) {
+            case 0:
+                z4c z4cVar = toolbar.f0;
+                y67 y67Var = z4cVar == null ? null : z4cVar.b;
+                if (y67Var != null) {
+                    y67Var.collapseActionView();
+                    break;
+                }
+                break;
+            default:
+                toolbar.m();
+                break;
         }
-    }
-
-    public final void c() {
-        Drawable drawable;
-        int i = this.b;
-        if ((i & 2) == 0) {
-            drawable = null;
-        } else if ((i & 1) != 0) {
-            drawable = this.e;
-            if (drawable == null) {
-                drawable = this.d;
-            }
-        } else {
-            drawable = this.d;
-        }
-        this.a.setLogo(drawable);
     }
 }

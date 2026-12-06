@@ -1,98 +1,43 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class lw2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ix2 b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class lw2 extends ue9 {
+    public boolean a;
+    public boolean b;
+    public final /* synthetic */ ContactsActivity c;
 
-    public /* synthetic */ lw2(ix2 ix2Var, byte b) {
-        this.a = b;
-        this.b = ix2Var;
+    public lw2(ContactsActivity contactsActivity) {
+        this.c = contactsActivity;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final byte b2 = 1;
-        final ix2 ix2Var = this.b;
-        switch (b) {
-            case 0:
-                pl.e3(new Runnable() { // from class: ow2
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ix2 ix2Var2 = ix2Var;
-                        switch (b3) {
-                            case 0:
-                                if (tL_error2 == null) {
-                                    ix2Var2.I = ((TLRPC.TL_accountDaysTTL) tLObject2).days;
-                                    ix2Var2.H = (byte) 2;
-                                } else {
-                                    ix2Var2.H = (byte) 0;
-                                }
-                                ix2Var2.getNotificationCenter().k(50, new Object[0]);
-                                break;
-                            default:
-                                if (tL_error2 == null) {
-                                    ix2Var2.Y = (TLRPC.GlobalPrivacySettings) tLObject2;
-                                    ix2Var2.G = (byte) 2;
-                                } else {
-                                    ix2Var2.G = (byte) 0;
-                                }
-                                ix2Var2.getNotificationCenter().k(50, new Object[0]);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                if (tLObject != null) {
-                    TLRPC.TL_help_inviteText tL_help_inviteText = (TLRPC.TL_help_inviteText) tLObject;
-                    if (tL_help_inviteText.message.length() != 0) {
-                        pl.e3(new lg2(ix2Var, tL_help_inviteText, b2));
-                        break;
-                    }
-                }
-                break;
-            default:
-                final byte b3 = 0;
-                pl.e3(new Runnable() { // from class: ow2
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ix2 ix2Var2 = ix2Var;
-                        switch (b32) {
-                            case 0:
-                                if (tL_error2 == null) {
-                                    ix2Var2.I = ((TLRPC.TL_accountDaysTTL) tLObject2).days;
-                                    ix2Var2.H = (byte) 2;
-                                } else {
-                                    ix2Var2.H = (byte) 0;
-                                }
-                                ix2Var2.getNotificationCenter().k(50, new Object[0]);
-                                break;
-                            default:
-                                if (tL_error2 == null) {
-                                    ix2Var2.Y = (TLRPC.GlobalPrivacySettings) tLObject2;
-                                    ix2Var2.G = (byte) 2;
-                                } else {
-                                    ix2Var2.G = (byte) 0;
-                                }
-                                ix2Var2.getNotificationCenter().k(50, new Object[0]);
-                                break;
-                        }
-                    }
-                });
-                break;
+    @Override // ue9
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i != 1) {
+            this.b = false;
+            return;
         }
+        ContactsActivity contactsActivity = this.c;
+        if (contactsActivity.E && contactsActivity.y) {
+            ul.v1(contactsActivity.getParentActivity().getCurrentFocus());
+        }
+        this.b = true;
+    }
+
+    @Override // ue9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        ContactsActivity contactsActivity = this.c;
+        if (contactsActivity.s == null || contactsActivity.E) {
+            return;
+        }
+        boolean z = i2 > 0;
+        if (i2 != 0 && this.a && (z || this.b)) {
+            contactsActivity.w = !z;
+            contactsActivity.e0();
+        }
+        this.a = true;
     }
 }

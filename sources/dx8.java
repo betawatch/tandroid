@@ -1,72 +1,72 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class dx8 extends qk8 {
-    public final /* synthetic */ ProfileActivity T;
+public final class dx8 extends ue9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dx8(ProfileActivity profileActivity, ViewGroup viewGroup, ViewGroup viewGroup2) {
-        super(viewGroup, viewGroup2);
-        this.T = profileActivity;
+    public /* synthetic */ dx8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
-    @Override // qk8
-    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        if (f > 0.0f) {
-            RectF rectF = pl.P;
-            ProfileActivity profileActivity = this.T;
-            rectF.set(0.0f, 0.0f, profileActivity.o0.getMeasuredWidth(), pl.M(30.0f) + profileActivity.o0.getMeasuredHeight());
-            canvas.saveLayerAlpha(rectF, (int) (255.0f * f), 31);
-            profileActivity.Z.draw(canvas);
-            canvas.save();
-            aVar = ((e) profileActivity).actionBar;
-            float x = aVar.getX();
-            aVar2 = ((e) profileActivity).actionBar;
-            canvas.translate(x, aVar2.getY());
-            aVar3 = ((e) profileActivity).actionBar;
-            aVar3.draw(canvas);
-            canvas.restore();
-            x89 x89Var = profileActivity.s;
-            if (x89Var != null && x89Var.getVisibility() == 0 && profileActivity.s.getAlpha() > 0.0f) {
-                canvas.save();
-                float f6 = (f * 0.5f) + 0.5f;
-                canvas.scale(f6, f6, (profileActivity.s.getMeasuredWidth() / 2.0f) + profileActivity.s.getX(), (profileActivity.s.getMeasuredHeight() / 2.0f) + profileActivity.s.getY());
-                canvas.translate(profileActivity.s.getX(), profileActivity.s.getY());
-                profileActivity.s.draw(canvas);
-                canvas.restore();
-            }
-            canvas.restore();
+    @Override // ue9
+    public final void a(RecyclerView recyclerView, int i) {
+        View m;
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                if (i == 1) {
+                    ul.v1(profileActivity.getParentActivity().getCurrentFocus());
+                    break;
+                }
+                break;
+            default:
+                if (i == 1) {
+                    ul.v1(profileActivity.getParentActivity().getCurrentFocus());
+                }
+                if (profileActivity.G0 && i != 2) {
+                    profileActivity.G0 = false;
+                }
+                if (i == 0 && !profileActivity.G1 && (m = profileActivity.c.m(0)) != null) {
+                    profileActivity.K3(m, 0.0f);
+                }
+                hta htaVar = profileActivity.U0;
+                if (htaVar != null) {
+                    boolean z = i != 0;
+                    profileActivity.z1 = z;
+                    htaVar.setEnabled((z || profileActivity.q2) ? false : true);
+                }
+                vw8 vw8Var = profileActivity.O;
+                boolean z2 = profileActivity.a.J1;
+                vw8Var.getClass();
+                break;
         }
     }
 
-    @Override // qk8
-    public final void f() {
-        super.f();
-        ProfileActivity profileActivity = this.T;
-        profileActivity.fragmentView.invalidate();
-        for (int i = 0; i < profileActivity.o0.getChildCount(); i++) {
-            profileActivity.o0.getChildAt(i).invalidate();
+    @Override // ue9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                ProfileActivity profileActivity = this.b;
+                uk5 uk5Var = profileActivity.X;
+                if (uk5Var != null) {
+                    uk5Var.f(true);
+                }
+                profileActivity.L1();
+                if (profileActivity.C1 != null && !profileActivity.D1 && profileActivity.c.M0() > profileActivity.y4 - 8) {
+                    profileActivity.h2(false);
+                }
+                vw8 vw8Var = profileActivity.O;
+                vw8Var.setPinnedToTop(vw8Var.getY() <= 0.0f);
+                profileActivity.T3();
+                break;
         }
-        x89 x89Var = profileActivity.s;
-        if (x89Var != null) {
-            x89Var.invalidate();
-        }
-    }
-
-    @Override // qk8
-    public final boolean j(ViewGroup viewGroup, ImageReceiver imageReceiver) {
-        return super.j(viewGroup, imageReceiver) && this.T.a.getScrollState() != 1;
     }
 }

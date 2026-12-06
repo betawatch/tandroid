@@ -1,44 +1,40 @@
 // default package
 
-import java.util.List;
+import java.io.File;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class g90 extends b13 {
-    public final List a;
+public final class g90 {
+    public final f90 a;
     public final String b;
+    public final File c;
 
-    public g90(String str, List list) {
-        this.a = list;
+    public g90(f90 f90Var, String str, File file) {
+        this.a = f90Var;
+        if (str == null) {
+            i8d.i("Null sessionId");
+            throw null;
+        }
         this.b = str;
+        this.c = file;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof b13)) {
+        if (!(obj instanceof g90)) {
             return false;
         }
-        g90 g90Var = (g90) ((b13) obj);
-        if (!this.a.equals(g90Var.a)) {
-            return false;
-        }
-        String str = g90Var.b;
-        String str2 = this.b;
-        return str2 == null ? str == null : str2.equals(str);
+        g90 g90Var = (g90) obj;
+        return this.a.equals(g90Var.a) && this.b.equals(g90Var.b) && this.c.equals(g90Var.c);
     }
 
     public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        String str = this.b;
-        return hashCode ^ (str == null ? 0 : str.hashCode());
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("FilesPayload{files=");
-        sb.append(this.a);
-        sb.append(", orgId=");
-        return a10.k(sb, this.b, "}");
+        return "CrashlyticsReportWithSessionId{report=" + this.a + ", sessionId=" + this.b + ", reportFile=" + this.c + "}";
     }
 }

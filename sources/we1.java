@@ -1,173 +1,66 @@
 // default package
 
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.UnderlineSpan;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import java.util.AbstractCollection;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.util.Iterator;
+import java.util.Random;
+import java.util.regex.Pattern;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class we1 {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final StringBuilder c;
-    public int d;
-    public int e;
-    public int f;
-    public byte g;
-    public byte h;
+public abstract class we1 {
+    public static final Pattern a = Pattern.compile("urn:x-cast:[-A-Za-z0-9_]+(\\.[-A-Za-z0-9_]+)*");
+    public static final Random b = new Random(SystemClock.elapsedRealtime());
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public we1(int i, int i2) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        ArrayList arrayList2 = new ArrayList();
-        this.b = arrayList2;
-        StringBuilder sb = new StringBuilder();
-        this.c = sb;
-        this.g = i;
-        arrayList.clear();
-        arrayList2.clear();
-        sb.setLength(0);
-        this.d = 15;
-        this.e = 0;
-        this.f = 0;
-        this.h = i2;
-    }
-
-    public final void a(char c) {
-        StringBuilder sb = this.c;
-        if (sb.length() < 32) {
-            sb.append(c);
-        }
-    }
-
-    public final void b() {
-        StringBuilder sb = this.c;
-        int length = sb.length();
-        if (length > 0) {
-            sb.delete(length - 1, length);
-            ArrayList arrayList = this.a;
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                ve1 ve1Var = (ve1) arrayList.get(size);
-                int i = ve1Var.c;
-                if (i != length) {
-                    return;
-                }
-                ve1Var.c = i - 1;
-            }
-        }
-    }
-
-    public final l63 c(int i) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            spannableStringBuilder.append((CharSequence) arrayList.get(i2));
-            spannableStringBuilder.append('\n');
-            i2++;
-        }
-        spannableStringBuilder.append((CharSequence) d());
-        if (spannableStringBuilder.length() == 0) {
+    public static String a(String str, JSONObject jSONObject) {
+        if (jSONObject == null || !jSONObject.has(str)) {
             return null;
         }
-        int i3 = this.e + this.f;
-        int length = (32 - i3) - spannableStringBuilder.length();
-        int i4 = i3 - length;
-        int i5 = i;
-        if (i5 == Integer.MIN_VALUE) {
-            i5 = (this.g != 2 || (Math.abs(i4) >= 3 && length >= 0)) ? (this.g != 2 || i4 <= 0) ? 0 : 2 : 1;
-        }
-        float B = i5 != 1 ? i5 != 2 ? a10.B(i3, 32.0f, 0.8f, 0.1f) : a10.B(32 - length, 32.0f, 0.8f, 0.1f) : 0.5f;
-        int i6 = this.d;
-        if (i6 > 7) {
-            i6 -= 17;
-        } else if (this.g == 1) {
-            i6 -= this.h - 1;
-        }
-        return new l63(spannableStringBuilder, Layout.Alignment.ALIGN_NORMAL, null, null, i6, 1, TLObject.FLAG_31, B, i5, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
+        return jSONObject.optString(str);
     }
 
-    public final SpannableString d() {
-        int i;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.c);
-        int length = spannableStringBuilder.length();
-        int i2 = -1;
-        int i3 = -1;
-        int i4 = -1;
-        int i5 = -1;
-        int i6 = 0;
-        int i7 = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i6 >= arrayList.size()) {
-                break;
+    public static void b(String str) {
+        if (TextUtils.isEmpty(str)) {
+            eg6.i("Namespace cannot be null or empty");
+            return;
+        }
+        if (str.length() > 128) {
+            eg6.i("Invalid namespace length");
+        } else if (!str.startsWith("urn:x-cast:")) {
+            eg6.i("Namespace must begin with the prefix \"urn:x-cast:\"");
+        } else {
+            if (str.length() != 11) {
+                return;
             }
-            ve1 ve1Var = (ve1) arrayList.get(i6);
-            boolean z2 = ve1Var.b;
-            int i8 = ve1Var.a;
-            if (i8 != 8) {
-                if (i8 == 7) {
-                    z = true;
-                } else {
-                    i5 = xe1.B[i8];
-                    z = false;
-                }
-            }
-            int i9 = ve1Var.c;
-            i6++;
-            if (i9 != (i6 < arrayList.size() ? ((ve1) arrayList.get(i6)).c : length)) {
-                if (i2 == -1) {
-                    i = 33;
-                    if (z2) {
-                        i2 = i9;
-                    }
-                } else if (z2) {
-                    i = 33;
-                } else {
-                    i = 33;
-                    spannableStringBuilder.setSpan(new UnderlineSpan(), i2, i9, 33);
-                    i2 = -1;
-                }
-                if (i3 != -1) {
-                    if (!z) {
-                        spannableStringBuilder.setSpan(new StyleSpan(2), i3, i9, i);
-                        i3 = -1;
-                    }
-                } else if (z) {
-                    i3 = i9;
-                }
-                if (i5 != i4) {
-                    if (i4 != -1) {
-                        spannableStringBuilder.setSpan(new ForegroundColorSpan(i4), i7, i9, 33);
-                    }
-                    i4 = i5;
-                    i7 = i9;
-                }
-            }
+            eg6.i("Namespace must begin with the prefix \"urn:x-cast:\" and have non-empty suffix");
         }
-        if (i2 != -1 && i2 != length) {
-            spannableStringBuilder.setSpan(new UnderlineSpan(), i2, length, 33);
-        }
-        if (i3 != -1 && i3 != length) {
-            spannableStringBuilder.setSpan(new StyleSpan(2), i3, length, 33);
-        }
-        if (i7 != length && i4 != -1) {
-            spannableStringBuilder.setSpan(new ForegroundColorSpan(i4), i7, length, 33);
-        }
-        return new SpannableString(spannableStringBuilder);
     }
 
-    public final boolean e() {
-        return this.a.isEmpty() && this.b.isEmpty() && this.c.length() == 0;
+    public static ArrayList c(int[] iArr) {
+        ArrayList arrayList = new ArrayList();
+        int length = iArr.length;
+        int i = 0;
+        while (i < length) {
+            i = xg4.g(iArr[i], i, 1, arrayList);
+        }
+        return arrayList;
+    }
+
+    public static boolean d(Object obj, Object obj2) {
+        return obj == null ? obj2 == null : obj2 != null && obj.equals(obj2);
+    }
+
+    public static int[] e(AbstractCollection abstractCollection) {
+        int[] iArr = new int[abstractCollection.size()];
+        Iterator it = abstractCollection.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            iArr[i] = ((Integer) it.next()).intValue();
+            i++;
+        }
+        return iArr;
     }
 }

@@ -1,177 +1,169 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Set;
-import org.telegram.tgnet.TLObject;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final /* synthetic */ class pc7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kh7 b;
-    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ qh7 b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ pc7(kh7 kh7Var, TLObject tLObject, byte b) {
+    public /* synthetic */ pc7(qh7 qh7Var, long j, byte b) {
         this.a = b;
-        this.b = kh7Var;
-        this.c = tLObject;
+        this.b = qh7Var;
+        this.c = j;
     }
 
+    /* JADX WARN: Code restructure failed: missing block: B:49:0x00cd, code lost:
+    
+        if (r6 == null) goto L40;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x00e0  */
+    /* JADX WARN: Removed duplicated region for block: B:56:? A[SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r6v0, types: [qh7, ug0] */
+    /* JADX WARN: Type inference failed for: r6v10 */
+    /* JADX WARN: Type inference failed for: r6v11 */
+    /* JADX WARN: Type inference failed for: r6v2 */
+    /* JADX WARN: Type inference failed for: r6v5, types: [org.telegram.SQLite.SQLiteCursor] */
+    /* JADX WARN: Type inference failed for: r6v8 */
+    /* JADX WARN: Type inference failed for: r6v9 */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
-        Set set;
+        Throwable th;
+        SQLiteCursor sQLiteCursor;
         byte b = this.a;
-        kh7 kh7Var = this.b;
-        TLObject tLObject = this.c;
+        long j = this.c;
+        ?? r6 = this.b;
         switch (b) {
             case 0:
-                kh7Var.n2 = false;
-                SharedPreferences.Editor edit = kh7Var.Z3.edit();
-                edit.putBoolean("EnableContactJoined", tLObject instanceof TLRPC.TL_boolFalse);
-                edit.commit();
-                kh7Var.getUserConfig().U = true;
-                kh7Var.getUserConfig().u(false);
-                break;
+                yt7.f(r6.currentAccount).k(yt7.J5, Long.valueOf(j));
+                return;
             case 1:
-                if (tLObject instanceof TL_account.contentSettings) {
-                    kh7Var.e5 = (TL_account.contentSettings) tLObject;
-                    kh7Var.d5 = System.currentTimeMillis();
-                }
-                kh7Var.b5 = false;
-                TL_account.contentSettings contentsettings = kh7Var.e5;
-                if (contentsettings != null && (set = kh7Var.N3) != null) {
-                    if (contentsettings.sensitive_enabled) {
-                        set.add("sensitive");
-                    } else {
-                        set.remove("sensitive");
-                    }
-                    SharedPreferences sharedPreferences = kh7Var.a4;
-                    if (sharedPreferences != null) {
-                        sharedPreferences.edit().putStringSet("ignoreRestrictionReasons", kh7Var.N3).apply();
-                    }
-                }
-                ArrayList arrayList = kh7Var.c5;
-                if (arrayList != null) {
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        ((fkc) obj).a(kh7Var.e5);
-                    }
-                    kh7Var.c5.clear();
-                    kh7Var.c5 = null;
-                }
-                kh7Var.getNotificationCenter().k(rt7.W3, new Object[0]);
-                break;
+                yt7.f(r6.currentAccount).k(yt7.J5, Long.valueOf(j));
+                return;
             case 2:
-                TLRPC.TL_help_recentMeUrls tL_help_recentMeUrls = (TLRPC.TL_help_recentMeUrls) tLObject;
-                kh7Var.k4(tL_help_recentMeUrls.users, false);
-                kh7Var.d4(tL_help_recentMeUrls.chats, false);
-                ArrayList arrayList2 = kh7Var.s;
-                arrayList2.clear();
-                arrayList2.addAll(tL_help_recentMeUrls.urls);
-                kh7Var.getNotificationCenter().k(3, new Object[0]);
-                break;
+                yt7.f(r6.currentAccount).k(yt7.J5, Long.valueOf(j));
+                return;
             case 3:
-                kh7Var.m2--;
-                if (tLObject instanceof TL_account.TL_reactionsNotifySettings) {
-                    TL_account.TL_reactionsNotifySettings tL_reactionsNotifySettings = (TL_account.TL_reactionsNotifySettings) tLObject;
-                    SharedPreferences.Editor edit2 = kh7Var.Z3.edit();
-                    edit2.putBoolean("EnableReactionsMessages", tL_reactionsNotifySettings.messages_notify_from != null);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom = tL_reactionsNotifySettings.messages_notify_from;
-                    if (reactionNotificationsFrom != null) {
-                        edit2.putBoolean("EnableReactionsMessagesContacts", reactionNotificationsFrom instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit2.putBoolean("EnableReactionsStories", tL_reactionsNotifySettings.stories_notify_from != null);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom2 = tL_reactionsNotifySettings.stories_notify_from;
-                    if (reactionNotificationsFrom2 != null) {
-                        edit2.putBoolean("EnableReactionsStoriesContacts", reactionNotificationsFrom2 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit2.putBoolean("EnableReactionsPreview", tL_reactionsNotifySettings.show_previews);
-                    kh7Var.getNotificationsController().h0.a(tL_reactionsNotifySettings.sound, edit2, 0L, 0L, 4);
-                    edit2.apply();
-                }
-                if (kh7Var.m2 == 0) {
-                    kh7Var.getUserConfig().T = true;
-                    kh7Var.getUserConfig().u(false);
-                    break;
-                }
-                break;
+                yt7.f(r6.currentAccount).k(yt7.J5, Long.valueOf(j));
+                return;
             case 4:
-                if (tLObject instanceof Vector) {
-                    Vector vector = (Vector) tLObject;
-                    int size2 = vector.objects.size();
-                    int i2 = 0;
-                    while (true) {
-                        kh7 kh7Var2 = this.b;
-                        if (i2 >= size2) {
-                            kh7Var2.getUserConfig().x = true;
-                            kh7Var2.getUserConfig().u(false);
-                            kh7Var2.getNotificationCenter().k(2, 256);
-                            kh7Var2.Y1 = false;
-                            break;
-                        } else {
-                            TLRPC.DialogPeer dialogPeer = (TLRPC.DialogPeer) vector.objects.get(i2);
-                            if (dialogPeer instanceof TLRPC.TL_dialogPeer) {
-                                TLRPC.Peer peer = ((TLRPC.TL_dialogPeer) dialogPeer).peer;
-                                long j = peer.user_id;
-                                if (j == 0) {
-                                    long j2 = peer.chat_id;
-                                    j = j2 != 0 ? -j2 : -peer.channel_id;
-                                }
-                                long j3 = j;
-                                kh7Var2.getMessagesStorage().I1(j3, true);
-                                TLRPC.Dialog dialog = (TLRPC.Dialog) kh7Var2.T.f(j3);
-                                if (dialog != null && !dialog.unread_mark) {
-                                    dialog.unread_mark = true;
-                                    if (dialog.unread_count == 0) {
-                                        kh7Var2.p2(j3, 0L, null);
-                                    }
+                yt7.f(r6.currentAccount).k(yt7.J5, Long.valueOf(j));
+                return;
+            case 5:
+                yt7.f(r6.currentAccount).k(yt7.J5, Long.valueOf(j));
+                return;
+            case 6:
+                r6.e3(0, j, true);
+                return;
+            case 7:
+                long j2 = -j;
+                r6.R0.delete(j2);
+                r6.s0.delete(j2);
+                r6.t0.e(j2);
+                r6.u0.delete(j2);
+                r6.v0.e(j2);
+                return;
+            case 8:
+                r6.getNotificationCenter().k(82, Long.valueOf(j));
+                return;
+            case 9:
+                long j3 = this.c;
+                qh7 qh7Var = this.b;
+                SQLiteCursor sQLiteCursor2 = null;
+                r1 = null;
+                r1 = null;
+                r1 = null;
+                TLRPC.messages_SavedReactionTags messages_savedreactiontags = null;
+                try {
+                    try {
+                        sQLiteCursor = qh7Var.getMessagesStorage().b.queryFinalized("SELECT data FROM saved_reaction_tags WHERE topic_id = ?", Long.valueOf(j3));
+                        try {
+                            boolean next = sQLiteCursor.next();
+                            r6 = sQLiteCursor;
+                            if (next) {
+                                NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(0);
+                                r6 = sQLiteCursor;
+                                if (byteBufferValue != null) {
+                                    messages_savedreactiontags = TLRPC.messages_SavedReactionTags.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(true), true);
+                                    r6 = sQLiteCursor;
                                 }
                             }
-                            i2++;
+                        } catch (Exception e) {
+                            e = e;
+                            if4.g(e, true);
+                            r6 = sQLiteCursor;
+                            break;
                         }
+                    } catch (Throwable th2) {
+                        th = th2;
+                        sQLiteCursor2 = r6;
+                        if (sQLiteCursor2 != null) {
+                            throw th;
+                        }
+                        sQLiteCursor2.dispose();
+                        throw th;
+                    }
+                } catch (Exception e2) {
+                    e = e2;
+                    sQLiteCursor = null;
+                } catch (Throwable th3) {
+                    th = th3;
+                    if (sQLiteCursor2 != null) {
                     }
                 }
-                break;
-            case 5:
-                if (tLObject instanceof TL_account.TL_reactionsNotifySettings) {
-                    TL_account.TL_reactionsNotifySettings tL_reactionsNotifySettings2 = (TL_account.TL_reactionsNotifySettings) tLObject;
-                    SharedPreferences.Editor edit3 = kh7Var.Z3.edit();
-                    edit3.putBoolean("EnableReactionsMessages", tL_reactionsNotifySettings2.messages_notify_from != null);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom3 = tL_reactionsNotifySettings2.messages_notify_from;
-                    if (reactionNotificationsFrom3 != null) {
-                        edit3.putBoolean("EnableReactionsMessagesContacts", reactionNotificationsFrom3 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit3.putBoolean("EnableReactionsStories", tL_reactionsNotifySettings2.stories_notify_from != null);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom4 = tL_reactionsNotifySettings2.stories_notify_from;
-                    if (reactionNotificationsFrom4 != null) {
-                        edit3.putBoolean("EnableReactionsStoriesContacts", reactionNotificationsFrom4 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit3.putBoolean("EnableReactionsPreview", tL_reactionsNotifySettings2.show_previews);
-                    kh7Var.getNotificationsController().h0.a(tL_reactionsNotifySettings2.sound, edit3, 0L, 0L, 4);
-                    edit3.apply();
-                    kh7Var.getNotificationCenter().k(45, new Object[0]);
-                    break;
-                }
-                break;
-            case 6:
-                kh7Var.M0 = false;
-                ArrayList arrayList3 = kh7Var.O0;
-                arrayList3.clear();
-                if (tLObject instanceof Vector) {
-                    arrayList3.addAll(((Vector) tLObject).objects);
-                }
-                kh7Var.getNotificationCenter().k(rt7.T2, new Object[0]);
-                break;
+                r6.dispose();
+                ul.e3(new qu6((Object) qh7Var, (Object) messages_savedreactiontags, j3, (byte) 3));
+                return;
+            case 10:
+                r6.e3(0, j, true);
+                return;
+            case 11:
+                r6.n.remove(Long.valueOf(j));
+                return;
+            case 12:
+                r6.getNotificationCenter().k(28, Long.valueOf(j));
+                return;
+            case 13:
+                r6.getNotificationCenter().k(yt7.b4, Long.valueOf(j));
+                return;
+            case 14:
+                r6.e3(0, j, true);
+                return;
+            case 15:
+                ul.e3(new pc7(r6, j, (byte) 5));
+                return;
+            case 16:
+                r6.e3(0, j, true);
+                return;
+            case 17:
+                r6.getNotificationCenter().k(yt7.c5, Long.valueOf(j), 0L);
+                return;
+            case 18:
+                ul.e3(new pc7(r6, j, (byte) 23));
+                return;
+            case 19:
+                r6.e3(0, j, true);
+                return;
+            case 20:
+                r6.e3(0, j, true);
+                return;
+            case 21:
+                r6.e3(0, j, true);
+                return;
+            case 22:
+                r6.e3(0, j, true);
+                return;
             default:
-                kh7Var.Z3((TLRPC.Updates) tLObject, false);
-                break;
+                r6.getNotificationsController().N(j);
+                return;
         }
     }
 }

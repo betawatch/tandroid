@@ -1,28 +1,199 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class pgb extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
+public abstract class pgb extends FrameLayout implements tn4 {
+    public final ogb a;
+    public final FrameLayout b;
+    public final TextView c;
+    public final FrameLayout d;
+    public final TextView e;
+    public final FrameLayout f;
+    public final TextView h;
+    public float n;
+    public float r;
+    public int s;
+    public ValueAnimator w;
+    public mkc x;
+    public mkc y;
 
-    public pgb(hvb hvbVar, Context context, boolean z) {
-        super(context);
-        setOrientation(1);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        tg4.x(textView, lvb.j5, hvbVar, 1, 20.0f);
-        addView(textView, j0f.t(-1, -2, 55, 27, 16, 27, z ? 4 : 13));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        jwb.X(textView2, lvb.q5, hvbVar);
+    public pgb(Activity activity) {
+        super(activity);
+        ogb ogbVar = new ogb(this, activity);
+        this.a = ogbVar;
+        final byte b = 0;
+        ogbVar.setOrientation(0);
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.b = frameLayout;
+        TextView textView = new TextView(activity);
+        this.c = textView;
+        final byte b2 = 1;
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(ul.o());
+        textView.setTextColor(-1);
+        textView.setText(fg6.M0(2131744227, null));
+        frameLayout.addView(textView, n0f.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        ogbVar.addView(frameLayout, n0f.s(-2, -1, yt7.w1, 0.0f, 0.0f, 6.66f, 0.0f));
+        frameLayout.setOnClickListener(new View.OnClickListener(this) { // from class: ngb
+            public final /* synthetic */ pgb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                pgb pgbVar = this.b;
+                switch (b3) {
+                    case 0:
+                        pgbVar.b(-1);
+                        break;
+                    case 1:
+                        pgbVar.b(0);
+                        break;
+                    default:
+                        pgbVar.b(1);
+                        break;
+                }
+            }
+        });
+        b7f.a(frameLayout);
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        this.d = frameLayout2;
+        TextView textView2 = new TextView(activity);
+        this.e = textView2;
         textView2.setTextSize(1, 14.0f);
-        if (z) {
-            addView(textView2, j0f.t(-1, -2, 55, 27, 0, 27, 13));
+        textView2.setTypeface(ul.o());
+        textView2.setTextColor(-1);
+        textView2.setText(fg6.M0(2131744181, null));
+        frameLayout2.addView(textView2, n0f.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        ogbVar.addView(frameLayout2, n0f.s(-2, -1, yt7.w1, 0.0f, 0.0f, 6.66f, 0.0f));
+        frameLayout2.setOnClickListener(new View.OnClickListener(this) { // from class: ngb
+            public final /* synthetic */ pgb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                pgb pgbVar = this.b;
+                switch (b3) {
+                    case 0:
+                        pgbVar.b(-1);
+                        break;
+                    case 1:
+                        pgbVar.b(0);
+                        break;
+                    default:
+                        pgbVar.b(1);
+                        break;
+                }
+            }
+        });
+        b7f.a(frameLayout2);
+        FrameLayout frameLayout3 = new FrameLayout(activity);
+        this.f = frameLayout3;
+        TextView textView3 = new TextView(activity);
+        this.h = textView3;
+        textView3.setTextSize(1, 14.0f);
+        textView3.setTypeface(ul.o());
+        textView3.setTextColor(-1);
+        textView3.setText(fg6.M0(2131744046, null));
+        frameLayout3.addView(textView3, n0f.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        ogbVar.addView(frameLayout3, n0f.t(-2, -1, yt7.w1, 0, 0, 0, 0));
+        final byte b3 = 2;
+        frameLayout3.setOnClickListener(new View.OnClickListener(this) { // from class: ngb
+            public final /* synthetic */ pgb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b3;
+                pgb pgbVar = this.b;
+                switch (b32) {
+                    case 0:
+                        pgbVar.b(-1);
+                        break;
+                    case 1:
+                        pgbVar.b(0);
+                        break;
+                    default:
+                        pgbVar.b(1);
+                        break;
+                }
+            }
+        });
+        b7f.a(frameLayout3);
+        addView(ogbVar, n0f.e(-2, -1, yt7.x1));
+    }
+
+    public final void a(int i) {
+        if (this.s == i) {
+            return;
         }
+        this.s = i;
+        ValueAnimator valueAnimator = this.w;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.r, i);
+        this.w = ofFloat;
+        ofFloat.addUpdateListener(new dba(this, (byte) 25));
+        this.w.setDuration(320L);
+        this.w.setInterpolator(n63.h);
+        this.w.start();
+    }
+
+    public final void b(int i) {
+        if (this.s != i) {
+            a(i);
+            mkc mkcVar = this.x;
+            if (mkcVar != null) {
+                mkcVar.a(Integer.valueOf(i));
+            }
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (((hib) this).E.H()) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View, tn4
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+    }
+
+    @Override // tn4
+    public void setInvert(float f) {
+        this.n = f;
+        this.c.setTextColor(qo2.f(f, -1, -16777216));
+        this.e.setTextColor(qo2.f(f, -1, -16777216));
+        this.h.setTextColor(qo2.f(f, -1, -16777216));
+    }
+
+    public void setOnSwitchModeListener(mkc mkcVar) {
+        this.x = mkcVar;
+    }
+
+    public void setOnSwitchingModeListener(mkc mkcVar) {
+        this.y = mkcVar;
     }
 }

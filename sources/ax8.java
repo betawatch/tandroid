@@ -1,66 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ax8 extends sl {
-    public final /* synthetic */ ProfileActivity W0;
+public final /* synthetic */ class ax8 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cx8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ax8(ProfileActivity profileActivity, Context context) {
-        super(context);
-        this.W0 = profileActivity;
+    public /* synthetic */ ax8(cx8 cx8Var, byte b) {
+        this.a = b;
+        this.b = cx8Var;
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        RectF rectF = ProfileActivity.a7;
-        this.W0.I1();
-    }
-
-    @Override // gta
-    public final void setTextColor(int i) {
-        int p1;
-        ProfileActivity profileActivity = this.W0;
-        profileActivity.K5 = i;
-        int f = mo2.f(profileActivity.G5, i, lvb.v0(lvb.y6, profileActivity.A0));
-        super.setTextColor(f);
-        yy8 yy8Var = profileActivity.G6;
-        if (yy8Var == null || yy8Var.c == (p1 = lvb.p1(1.4f, lvb.a(-0.02f, 0.15f, f)))) {
-            return;
-        }
-        yy8Var.c = p1;
-        yy8Var.invalidateSelf();
-    }
-
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        super.setTranslationX(f);
-        RectF rectF = ProfileActivity.a7;
-        ProfileActivity profileActivity = this.W0;
-        profileActivity.l2();
-        p2b p2bVar = profileActivity.T;
-        if (p2bVar != null) {
-            p2bVar.setTranslationX(f - profileActivity.l2());
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        RectF rectF = ProfileActivity.a7;
-        ProfileActivity profileActivity = this.W0;
-        if (profileActivity.T != null) {
-            pl.M(3.0f);
-            profileActivity.T.getVisibilityFactor();
-        }
-        p2b p2bVar = profileActivity.T;
-        if (p2bVar != null) {
-            p2bVar.setTranslationY(f - pl.M(5.0f));
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        byte b2 = 1;
+        cx8 cx8Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
+                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
+                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
+                cx8Var.c.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new ax8(cx8Var, b2));
+                break;
+            default:
+                cx8Var.c.getMessagesController().a3(true);
+                break;
         }
     }
 }

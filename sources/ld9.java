@@ -1,55 +1,44 @@
 // default package
 
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.ViewParent;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ld9 implements Runnable {
-    public final /* synthetic */ View a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ md9 e;
+public final class ld9 implements View.OnTouchListener {
+    public float a;
+    public float b;
+    public boolean c;
 
-    public ld9(md9 md9Var, View view, int i, float f, float f2) {
-        this.e = md9Var;
-        this.a = view;
-        this.b = i;
-        this.c = f;
-        this.d = f2;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        oy5 oy5Var = this.e.b;
-        td9 td9Var = (td9) oy5Var.b;
-        if (this == td9Var.R1) {
-            td9Var.R1 = null;
-        }
-        View view = this.a;
-        if (view != null) {
-            td9Var.q1(view, 0.0f, 0.0f, false);
-            if (((td9) oy5Var.b).Q1) {
-                return;
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        ViewParent parent = view.getParent();
+        if (parent != null) {
+            if (motionEvent.getAction() == 0) {
+                this.a = motionEvent.getX();
+                this.b = motionEvent.getY();
+                this.c = true;
+                parent.requestDisallowInterceptTouchEvent(true);
             }
-            try {
-                view.playSoundEffect(0);
-            } catch (Exception unused) {
-            }
-            view.sendAccessibilityEvent(1);
-            int i = this.b;
-            if (i != -1) {
-                td9 td9Var2 = (td9) oy5Var.b;
-                hd9 hd9Var = td9Var2.U0;
-                if (hd9Var != null) {
-                    hd9Var.c(i, view);
-                    return;
+            if (motionEvent.getAction() == 2) {
+                float x = this.a - motionEvent.getX();
+                float y = this.b - motionEvent.getY();
+                float scaledTouchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
+                if (this.c) {
+                    if (Math.sqrt((y * y) + (x * x)) > scaledTouchSlop) {
+                        this.c = false;
+                        parent.requestDisallowInterceptTouchEvent(false);
+                        return false;
+                    }
                 }
-                id9 id9Var = td9Var2.V0;
-                if (id9Var != null) {
-                    id9Var.f(this.c - view.getX(), this.d - view.getY(), i, view);
-                }
+            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                this.c = false;
+                parent.requestDisallowInterceptTouchEvent(false);
+                return false;
             }
         }
+        return false;
     }
 }

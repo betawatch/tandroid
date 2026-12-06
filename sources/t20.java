@@ -1,157 +1,53 @@
 // default package
 
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.PhotoViewer;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class t20 extends fo {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Object c;
+public final class t20 extends ce9 {
+    public boolean g3;
+    public final /* synthetic */ l30 h3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t20(h3d h3dVar) {
-        super("progress", (byte) 0);
-        this.b = (byte) 5;
-        this.c = h3dVar;
+    public t20(l30 l30Var, Activity activity) {
+        super(activity, null);
+        this.h3 = l30Var;
     }
 
-    @Override // fo
-    public final void c(Object obj, float f) {
-        byte b = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                a aVar = (a) obj;
-                g30 g30Var = (g30) obj2;
-                g30Var.G2 = f;
-                gta titleTextView = aVar.getTitleTextView();
-                ImageView backButton = aVar.getBackButton();
-                float f2 = 1.0f - f;
-                titleTextView.setTranslationX(pl.M(-52.0f) * f2);
-                backButton.setTranslationX(pl.M(-52.0f) * f2);
-                s7 s7Var = g30Var.a2;
-                if (s7Var != null && s7Var.getSearchContainer() != null) {
-                    s7Var.getSearchContainer().setClipChildren(false);
-                    s7Var.getSearchContainer().setClipToPadding(false);
-                    s7Var.getSearchContainer().setPadding(0, 0, pl.M(pl.Q1() ? 74.0f : 66.0f), 0);
-                    s7Var.getSearchContainer().setTranslationX((pl.M(-52.0f) * f2) + pl.M(pl.Q1() ? 74.0f : 66.0f));
-                    if (s7Var.getSearchClearButton() != null) {
-                        s7Var.getSearchClearButton().setTranslationX(pl.M(52.0f) * f2);
-                    }
-                }
-                backButton.setScaleX(pl.T1(0.6f, 1.0f, f));
-                backButton.setScaleY(pl.T1(0.6f, 1.0f, f));
-                backButton.setAlpha(pl.T1(0.0f, 1.0f, f));
-                g30Var.b.invalidate();
-                break;
-            case 1:
-                bw1.Nd = f;
-                bw1 bw1Var = (bw1) obj2;
-                ColorMatrix colorMatrix = bw1Var.j7;
-                colorMatrix.setSaturation(f);
-                bw1Var.i7.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-                break;
-            case 2:
-                sy2 sy2Var = (sy2) obj2;
-                sy2Var.i0 = f;
-                sy2Var.invalidate();
-                break;
-            case 3:
-                kj4 kj4Var = (kj4) obj2;
-                kj4Var.y0 = f;
-                int i = kj4Var.W;
-                hvb hvbVar = kj4Var.a;
-                kj4Var.V.setColor(mo2.f(f, lvb.v0(i, hvbVar), lvb.v0(kj4Var.e0, hvbVar)));
-                su suVar = kj4Var.G;
-                suVar.l1();
-                suVar.invalidate();
-                ((kj4) obj).invalidate();
-                break;
-            case 4:
-                ((View) obj).setAlpha(f);
-                se8 se8Var = ((PhotoViewer) obj2).D1;
-                if (se8Var != null) {
-                    se8Var.setVideoThumbFlashAlpha(f);
-                    break;
-                }
-                break;
-            case 5:
-                h3d h3dVar = (h3d) obj2;
-                h3dVar.y = f;
-                h3dVar.invalidate();
-                break;
-            default:
-                xbd xbdVar = (xbd) obj2;
-                xbdVar.F = f;
-                wbd wbdVar = xbdVar.M;
-                if (wbdVar != null) {
-                    wbdVar.b(f);
-                }
-                xbdVar.invalidate();
-                break;
+    @Override // ce9
+    public final boolean J0(float f) {
+        l30 l30Var = this.h3;
+        return f < l30Var.t1.getY() - ((float) l30Var.n1.getTop());
+    }
+
+    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        l30 l30Var = this.h3;
+        int i5 = l30Var.h2;
+        if (i5 != -1 && !l30Var.i1.o0) {
+            this.g3 = true;
+            l30Var.o1.g1(i5, l30Var.i2 - l30Var.n1.getPaddingTop());
+            super.onLayout(false, i, i2, i3, i4);
+            this.g3 = false;
+            l30Var.h2 = -1;
+            return;
+        }
+        if (l30Var.g2) {
+            l30Var.g2 = false;
+            this.g3 = true;
+            if (l30Var.H0(true)) {
+                super.onLayout(false, i, i2, i3, i4);
+            }
+            this.g3 = false;
         }
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        byte b = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                return Float.valueOf(((g30) obj2).G2);
-            case 1:
-                return Float.valueOf(bw1.Nd);
-            case 2:
-                return Float.valueOf(((sy2) obj2).i0);
-            case 3:
-                return Float.valueOf(((kj4) obj2).y0);
-            case 4:
-                return Float.valueOf(((View) obj).getAlpha());
-            case 5:
-                return Float.valueOf(((h3d) obj2).y);
-            default:
-                return Float.valueOf(((xbd) obj2).F);
+    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.g3) {
+            return;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ t20(FrameLayout frameLayout, byte b) {
-        super("animationValue", (byte) 0);
-        this.b = b;
-        this.c = frameLayout;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t20(xbd xbdVar) {
-        super("clipProgress", (byte) 0);
-        this.b = (byte) 6;
-        this.c = xbdVar;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t20(PhotoViewer photoViewer) {
-        super("flashViewAlpha", (byte) 0);
-        this.b = (byte) 4;
-        this.c = photoViewer;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t20(bw1 bw1Var) {
-        super("", (byte) 0);
-        this.b = (byte) 1;
-        this.c = bw1Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t20(g30 g30Var) {
-        super("actionBarSlide", (byte) 0);
-        this.b = (byte) 0;
-        this.c = g30Var;
+        super.requestLayout();
     }
 }

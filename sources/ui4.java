@@ -1,59 +1,44 @@
 // default package
 
-import org.telegram.utils.twidget.z;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ui4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
+public final class ui4 extends ReplacementSpan {
+    public final nvb a;
+    public final Paint b;
+    public final int c;
+    public final hsb d;
 
-    public /* synthetic */ ui4(Object obj, boolean z, boolean z2, boolean z3, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = z;
-        this.c = z2;
-        this.d = z3;
+    public ui4(String str, int i, nvb nvbVar) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.a = nvbVar;
+        this.c = i;
+        this.d = new hsb(str, 9.33f, ul.o());
+        paint.setStyle(Paint.Style.FILL);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        z8d z8dVar;
-        e9d e9dVar;
-        switch (this.a) {
-            case 0:
-                vi4 vi4Var = (vi4) this.e;
-                boolean z = this.b;
-                boolean z2 = this.c;
-                boolean z3 = this.d;
-                if (z) {
-                    zi4 zi4Var = vi4Var.K;
-                    zi4Var.a = true;
-                    zi4Var.b = true;
-                }
-                if (z2) {
-                    vi4Var.y = true;
-                }
-                long currentTimeMillis = System.currentTimeMillis();
-                if (z3 || Math.abs(vi4Var.b0 - currentTimeMillis) > 30) {
-                    vi4Var.b0 = currentTimeMillis;
-                    vi4Var.e0.run();
-                    break;
-                }
-                break;
-            default:
-                z zVar = (z) this.e;
-                boolean z4 = this.b;
-                boolean z5 = this.c;
-                boolean z6 = this.d;
-                if (!zVar.A && (z8dVar = zVar.R) != null && (e9dVar = z8dVar.g) != null && e9dVar.w && !e9dVar.x) {
-                    e9dVar.l(z4, z5, z6);
-                    break;
-                }
-                break;
-        }
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int w0 = svb.w0(this.c, this.a);
+        int r1 = svb.r1(0.15f, w0);
+        Paint paint2 = this.b;
+        paint2.setColor(r1);
+        float f2 = (i5 + i3) / 2.0f;
+        float M = ul.M(14.66f);
+        RectF rectF = ul.P;
+        float f3 = M / 2.0f;
+        rectF.set(f, f2 - f3, this.d.j() + f + ul.M(9.33f), f3 + f2);
+        canvas.drawRoundRect(rectF, ul.M(4.0f), ul.M(4.0f), paint2);
+        this.d.c(f + ul.M(4.66f), f2, 1.0f, w0, canvas);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) (this.d.j() + ul.M(9.33f));
     }
 }

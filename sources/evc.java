@@ -1,67 +1,66 @@
 // default package
 
-import java.util.Locale;
+import android.graphics.Rect;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class evc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lvc b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class evc {
+    public boolean d;
+    public boolean e;
+    public int[] f;
+    public int g;
+    public int h;
+    public Rect i;
+    public long b = -9223372036854775807L;
+    public long c = -9223372036854775807L;
+    public final int[] a = new int[4];
+    public int j = -1;
+    public int k = -1;
 
-    public /* synthetic */ evc(lvc lvcVar, byte b) {
-        this.a = b;
-        this.b = lvcVar;
+    public static int a(int[] iArr, int i) {
+        return (i < 0 || i >= iArr.length) ? iArr[0] : iArr[i];
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        lvc lvcVar = this.b;
-        switch (b) {
-            case 0:
-                if (lvcVar.c == 2) {
-                    if (lvcVar.y != 0) {
-                        StringBuilder sb = new StringBuilder("VoiceLive: self-check ok: chunks=");
-                        sb.append(lvcVar.y);
-                        sb.append(" in=");
-                        sb.append(lvcVar.w);
-                        sb.append("B out=");
-                        sb.append(lvcVar.x);
-                        sb.append("B (ratio ");
-                        sb.append(lvcVar.x > 0 ? String.format(Locale.US, "%.2f", Double.valueOf(lvcVar.w / lvcVar.x)) : "-");
-                        sb.append(", expect 3.00 at 48 kHz) source=");
-                        byte b2 = lvcVar.F;
-                        io9.r(b2 == 1 ? "MediaController" : b2 == 2 ? "AudioRecorderV2" : "none", sb);
-                        break;
-                    } else {
-                        ef4.l("VoiceLive: SELF-CHECK FAILED: no PCM from the recorder tap 1.5 s after lock (neither MediaController nor AudioCapture fed it)");
+    public static int c(int i, int i2) {
+        return (i & 16777215) | ((i2 * 17) << 24);
+    }
+
+    public final void b(ef1 ef1Var, boolean z, Rect rect, int[] iArr) {
+        int i;
+        int i2;
+        int width = rect.width();
+        int height = rect.height();
+        int i3 = !z ? 1 : 0;
+        int i4 = i3 * width;
+        while (true) {
+            int i5 = 0;
+            do {
+                int i6 = 0;
+                for (int i7 = 1; i6 < i7 && i7 <= 64; i7 <<= 2) {
+                    if (ef1Var.b() < 4) {
+                        i = -1;
+                        i2 = 0;
                         break;
                     }
+                    i6 = (i6 << 4) | ef1Var.f(4);
                 }
-                break;
-            case 1:
-                if (lvcVar.c == 2) {
-                    lvcVar.u();
-                    break;
+                i = i6 & 3;
+                i2 = i6 < 4 ? width : i6 >> 2;
+                int min = Math.min(i2, width - i5);
+                if (min > 0) {
+                    int i8 = i4 + min;
+                    Arrays.fill(iArr, i4, i8, this.a[i]);
+                    i5 += min;
+                    i4 = i8;
                 }
-                break;
-            case 2:
-                lvcVar.t();
-                bw1 bw1Var = lvcVar.b.a.E3;
-                if (bw1Var != null) {
-                    bw1Var.presentFragment(new bwa());
-                    break;
-                }
-                break;
-            default:
-                boolean z = lvcVar.c == 4;
-                lvcVar.i("field send preview", false);
-                dvc dvcVar = lvcVar.L;
-                if (dvcVar != null) {
-                    pl.f3(new umc(lvcVar, dvcVar, (byte) 20), z ? 470L : 60L);
-                    break;
-                }
-                break;
+            } while (i5 < width);
+            i3 += 2;
+            if (i3 >= height) {
+                return;
+            }
+            i4 = i3 * width;
+            ef1Var.c();
         }
     }
 }

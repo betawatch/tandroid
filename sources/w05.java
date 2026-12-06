@@ -1,42 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w05 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q15 b;
-    public final /* synthetic */ fkc c;
+import android.content.Context;
+import android.view.View;
 
-    public /* synthetic */ w05(q15 q15Var, fkc fkcVar, byte b) {
-        this.a = b;
-        this.b = q15Var;
-        this.c = fkcVar;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class w05 extends xfc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        xfc.h(new w05());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fkc fkcVar = this.c;
-        q15 q15Var = this.b;
-        switch (b) {
-            case 0:
-                if (fkcVar != null) {
-                    fkcVar.a(Boolean.FALSE);
-                }
-                q15Var.dismiss();
-                break;
-            case 1:
-                if (fkcVar != null) {
-                    fkcVar.a(Boolean.FALSE);
-                }
-                q15Var.dismiss();
-                break;
-            default:
-                if (fkcVar != null) {
-                    fkcVar.a(Boolean.FALSE);
-                }
-                q15Var.dismiss();
-                break;
+    @Override // xfc
+    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
+        haa haaVar = (haa) view;
+        uo2 uo2Var = yfcVar.l;
+        CharSequence charSequence = yfcVar.m;
+        CharSequence charSequence2 = yfcVar.n;
+        haaVar.x.setVisibility(8);
+        haaVar.I = null;
+        haaVar.J = null;
+        gf0 gf0Var = haaVar.c;
+        gf0Var.setRoundRadius(ul.M(20.0f));
+        gf0Var.setImageDrawable(uo2Var);
+        ig0 ig0Var = haaVar.d;
+        ig0Var.k(charSequence);
+        boolean[] zArr = haaVar.s;
+        zArr[0] = false;
+        haaVar.setSubtitle(charSequence2);
+        qwb.W(haaVar.e, zArr[0] ? svb.n5 : svb.r5, haaVar.a);
+        ii2 ii2Var = haaVar.w;
+        if (ii2Var != null) {
+            ii2Var.setAlpha(1.0f);
         }
+        ig0Var.i(null);
+        haaVar.setDivider(z);
+    }
+
+    @Override // xfc
+    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        haa haaVar = new haa(context, false, false, nvbVar, false);
+        haaVar.setCellBackgroundVisible(false);
+        return haaVar;
     }
 }

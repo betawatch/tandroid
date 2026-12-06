@@ -1,55 +1,27 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class id0 implements ib6, ug3 {
-    public final ImageReceiver a;
-    public final pc0 b;
-    public long c;
-    public boolean d;
-    public final /* synthetic */ jd0 e;
-
-    public id0(jd0 jd0Var, View view) {
-        this.e = jd0Var;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.a = imageReceiver;
-        imageReceiver.q0(jd0Var.e / 2);
-        pc0 pc0Var = new pc0((hvb) null);
-        this.b = pc0Var;
-        pc0Var.s(pl.M(22.0f));
-    }
-
-    @Override // ug3
+public final class id0 extends dd0 {
+    @Override // dd0
     public final void a() {
-        if (this.d) {
-            this.d = false;
-            this.a.K();
+        qh7.s1(uic.t0).o3(this.d, (TLRPC.User) this.c, false);
+    }
+
+    @Override // dd0
+    public final void b(Object... objArr) {
+        if (((Long) objArr[0]).longValue() == ((TLRPC.User) this.c).id) {
+            TLRPC.UserFull userFull = (TLRPC.UserFull) objArr[1];
+            boolean z = this.g;
+            if (z) {
+                if (z) {
+                    this.g = false;
+                    this.b.n(this.a, this.e);
+                }
+                this.f.accept(userFull);
+            }
         }
-        this.c = 0L;
-    }
-
-    @Override // ib6
-    public final int b(boolean z) {
-        if (z) {
-            return 0;
-        }
-        return -this.e.f;
-    }
-
-    public final boolean equals(Object obj) {
-        return (obj instanceof id0) && this.c == ((id0) obj).c;
-    }
-
-    @Override // ib6
-    public final int getHeight() {
-        return this.e.e;
-    }
-
-    @Override // ib6
-    public final int getWidth() {
-        return this.e.e;
     }
 }

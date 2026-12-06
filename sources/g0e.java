@@ -1,128 +1,85 @@
 // default package
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.content.Intent;
-import android.content.IntentSender;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.Task;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class g0e extends Fragment {
-    public static final /* synthetic */ int d = 0;
-    public int a;
-    public dud b;
-    public boolean c;
+public final class g0e {
+    public final /* synthetic */ byte a;
+    public Object b;
+    public Object c;
+    public Object d;
 
-    public final void a(Task task) {
-        if (this.c) {
-            return;
-        }
-        int i = 1;
-        this.c = true;
-        Activity activity = getActivity();
-        activity.getFragmentManager().beginTransaction().remove(this).commit();
-        int i2 = this.a;
-        if (task == null) {
-            l80.b(activity, i2, 0, new Intent());
-            return;
-        }
-        int i3 = l80.b;
-        if (activity.isFinishing()) {
-            if (Log.isLoggable("AutoResolveHelper", 3)) {
-                Log.d("AutoResolveHelper", "Ignoring task result for, Activity is finishing.");
-                return;
-            }
-            return;
-        }
-        Exception exception = task.getException();
-        if (exception instanceof ik9) {
-            try {
-                ((ik9) exception).getStatus().c(activity, i2);
-                return;
-            } catch (IntentSender.SendIntentException e) {
-                if (Log.isLoggable("AutoResolveHelper", 6)) {
-                    Log.e("AutoResolveHelper", "Error starting pending intent!", e);
-                    return;
-                }
-                return;
-            }
-        }
-        Intent intent = new Intent();
-        if (task.isSuccessful()) {
-            d88 d88Var = (d88) task.getResult();
-            d88Var.getClass();
-            Parcel obtain = Parcel.obtain();
-            d88Var.writeToParcel(obtain, 0);
-            byte[] marshall = obtain.marshall();
-            obtain.recycle();
-            intent.putExtra("com.google.android.gms.wallet.PaymentData", marshall);
-            i = -1;
-        } else if (exception instanceof oo) {
-            oo ooVar = (oo) exception;
-            intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(ooVar.getStatusCode(), ooVar.getMessage(), null, null));
-        } else {
-            if (Log.isLoggable("AutoResolveHelper", 6)) {
-                Log.e("AutoResolveHelper", "Unexpected non API exception!", exception);
-            }
-            intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(8, "Unexpected non API exception when trying to deliver the task result to an activity!", null, null));
-        }
-        l80.b(activity, i2, i, intent);
-    }
-
-    @Override // android.app.Fragment
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        this.a = getArguments().getInt("requestCode");
-        if (l80.a != getArguments().getLong("initializationElapsedRealtime")) {
-            this.b = null;
-        } else {
-            this.b = (dud) dud.e.get(getArguments().getInt("resolveCallId"));
-        }
+    public /* synthetic */ g0e(String str, byte b) {
+        this.a = b;
         boolean z = false;
-        if (bundle != null && bundle.getBoolean("delivered")) {
-            z = true;
-        }
-        this.c = z;
-    }
-
-    @Override // android.app.Fragment
-    public final void onPause() {
-        super.onPause();
-        dud dudVar = this.b;
-        if (dudVar == null || dudVar.b != this) {
-            return;
-        }
-        dudVar.b = null;
-    }
-
-    @Override // android.app.Fragment
-    public final void onResume() {
-        super.onResume();
-        dud dudVar = this.b;
-        if (dudVar != null) {
-            dudVar.b = this;
-            dudVar.a();
-        } else {
-            if (Log.isLoggable("AutoResolveHelper", 5)) {
-                Log.w("AutoResolveHelper", "Sending canceled result for garbage collected task!");
-            }
-            a(null);
+        switch (b) {
+            case 5:
+                ou9 ou9Var = new ou9((byte) 29, z);
+                this.c = ou9Var;
+                this.d = ou9Var;
+                this.b = str;
+                break;
+            default:
+                ou9 ou9Var2 = new ou9((byte) 27, z);
+                this.c = ou9Var2;
+                this.d = ou9Var2;
+                this.b = str;
+                break;
         }
     }
 
-    @Override // android.app.Fragment
-    public final void onSaveInstanceState(Bundle bundle) {
-        super.onSaveInstanceState(bundle);
-        bundle.putBoolean("delivered", this.c);
-        dud dudVar = this.b;
-        if (dudVar == null || dudVar.b != this) {
-            return;
+    public final String toString() {
+        String str = "";
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder(32);
+                sb.append((String) this.b);
+                sb.append('{');
+                ou9 ou9Var = (ou9) ((ou9) this.c).d;
+                while (ou9Var != null) {
+                    Object obj = ou9Var.c;
+                    sb.append(str);
+                    String str2 = (String) ou9Var.b;
+                    if (str2 != null) {
+                        sb.append(str2);
+                        sb.append('=');
+                    }
+                    if (obj == null || !obj.getClass().isArray()) {
+                        sb.append(obj);
+                    } else {
+                        sb.append((CharSequence) Arrays.deepToString(new Object[]{obj}), 1, r5.length() - 1);
+                    }
+                    ou9Var = (ou9) ou9Var.d;
+                    str = ", ";
+                }
+                sb.append('}');
+                return sb.toString();
+            case 5:
+                StringBuilder sb2 = new StringBuilder(32);
+                sb2.append((String) this.b);
+                sb2.append('{');
+                ou9 ou9Var2 = (ou9) ((ou9) this.c).d;
+                while (ou9Var2 != null) {
+                    Object obj2 = ou9Var2.c;
+                    sb2.append(str);
+                    String str3 = (String) ou9Var2.b;
+                    if (str3 != null) {
+                        sb2.append(str3);
+                        sb2.append('=');
+                    }
+                    if (obj2 == null || !obj2.getClass().isArray()) {
+                        sb2.append(obj2);
+                    } else {
+                        sb2.append((CharSequence) Arrays.deepToString(new Object[]{obj2}), 1, r5.length() - 1);
+                    }
+                    ou9Var2 = (ou9) ou9Var2.d;
+                    str = ", ";
+                }
+                sb2.append('}');
+                return sb2.toString();
+            default:
+                return super.toString();
         }
-        dudVar.b = null;
     }
 }

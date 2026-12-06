@@ -1,263 +1,247 @@
 // default package
 
+import android.content.ComponentName;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.Switch;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
+import android.os.DeadObjectException;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Message;
+import android.os.RemoteException;
+import android.provider.Settings;
+import android.util.Log;
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public class cv7 extends FrameLayout {
-    public final TextView a;
-    public final vn b;
-    public final TextView c;
-    public final ImageView d;
-    public final bv7 e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public final byte r;
-    public boolean s;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public cv7(Context context, int i, int i2, boolean z, hvb hvbVar) {
-        super(context);
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        this.h = true;
-        setWillNotDraw(false);
-        this.r = i2;
-        if (z) {
-            ImageView imageView = new ImageView(context);
-            this.d = imageView;
-            imageView.setFocusable(false);
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            addView(imageView, j0f.d(48, 48.0f, (ag6.a0 ? 5 : 3) | 16, 8.0f, 0.0f, 8.0f, 0.0f));
-        }
-        TextView textView = new TextView(context);
-        this.a = textView;
-        jwb.X(textView, lvb.G6, hvbVar);
-        xq8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setGravity((ag6.a0 ? 5 : 3) | 16);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z2 = ag6.a0;
-        int i3 = (z2 ? 5 : 3) | 48;
-        if (z2) {
-            f = 80.0f;
-        } else {
-            f = z ? 64 : i;
-        }
-        int i4 = (i2 - 70) / 2;
-        float f7 = i4 + 13;
-        if (z2) {
-            f2 = z ? 64 : i;
-        } else {
-            f2 = 80.0f;
-        }
-        addView(textView, j0f.d(-1, -2.0f, i3, f, f7, f2, 0.0f));
-        vn vnVar = new vn(context, false, false, false);
-        this.b = vnVar;
-        vnVar.b(0.55f, 320L, j63.h);
-        int i5 = lvb.z6;
-        jwb.U(vnVar, i5, hvbVar);
-        vnVar.setTextSize(pl.M(13.0f));
-        vnVar.setGravity(ag6.a0 ? 5 : 3);
-        vnVar.setPadding(0, 0, 0, 0);
-        vnVar.setEllipsizeByGradient(true);
-        boolean z3 = ag6.a0;
-        int i6 = (z3 ? 5 : 3) | 48;
-        if (z3) {
-            f3 = 80.0f;
-        } else {
-            f3 = z ? 64 : i;
-        }
-        float f8 = (29 - (z ? 2 : 0)) + i4;
-        if (z3) {
-            f4 = z ? 64 : i;
-        } else {
-            f4 = 80.0f;
-        }
-        addView(vnVar, j0f.d(-1, -2.0f, i6, f3, f8, f4, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        jwb.X(textView2, i5, hvbVar);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setGravity(ag6.a0 ? 5 : 3);
-        textView2.setLines(0);
-        textView2.setMaxLines(0);
-        textView2.setSingleLine(false);
-        textView2.setEllipsize(null);
-        textView2.setPadding(0, 0, 0, 0);
-        textView2.setVisibility(8);
-        boolean z4 = ag6.a0;
-        int i7 = (z4 ? 5 : 3) | 48;
-        if (z4) {
-            f5 = 80.0f;
-        } else {
-            f5 = z ? 64 : i;
-        }
-        float f9 = (38 - (z ? 2 : 0)) + i4;
-        if (z4) {
-            f6 = z ? 64 : i;
-        } else {
-            f6 = 80.0f;
-        }
-        addView(textView2, j0f.d(-2, -2.0f, i7, f5, f9, f6, 0.0f));
-        bv7 bv7Var = new bv7(this, context, hvbVar);
-        this.e = bv7Var;
-        int i8 = lvb.M6;
-        int i9 = lvb.N6;
-        int i10 = lvb.d6;
-        bv7Var.d(i8, i9, i10, i10);
-        addView(bv7Var, j0f.d(37, 40.0f, (ag6.a0 ? 3 : 5) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
-        bv7Var.setFocusable(false);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b(CharSequence charSequence, CharSequence charSequence2, int i, boolean z, int i2, boolean z2, boolean z3, boolean z4) {
-        this.a.setText(charSequence);
-        ImageView imageView = this.d;
-        if (imageView != null) {
-            imageView.setImageResource(i);
-            jwb.s(imageView, lvb.J5, null, PorterDuff.Mode.MULTIPLY);
-        }
-        boolean z5 = this.s;
-        bv7 bv7Var = this.e;
-        bv7Var.b(i2, z, z5);
-        setMultiline(z2);
-        boolean z6 = this.n;
-        vn vnVar = this.b;
-        TextView textView = this.c;
-        if (z6) {
-            textView.setText(charSequence2);
-        } else {
-            vnVar.c(charSequence2, z4, true);
-        }
-        if (this.n) {
-            vnVar = textView;
-        }
-        vnVar.setVisibility(0);
-        bv7Var.setContentDescription(charSequence);
-        this.f = z3;
-    }
-
-    public Switch getCheckBox() {
-        return this.e;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.f) {
-            boolean z = ag6.a0;
-            ImageView imageView = this.d;
-            if (z) {
-                M = 0.0f;
-            } else {
-                M = pl.M(imageView != null ? 64.0f : 20.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (ag6.a0) {
-                i = pl.M(imageView != null ? 64.0f : 20.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, lvb.j0);
-        }
-        if (this.h) {
-            int M2 = ag6.a0 ? pl.M(76.0f) : wx6.y(76.0f, getMeasuredWidth(), 1);
-            canvas.drawRect(M2, xq8.D(22.0f, getMeasuredHeight(), 2), M2 + 2, pl.M(22.0f) + r0, lvb.j0);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Switch");
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a.getText());
-        if (this.n) {
-            TextView textView = this.c;
-            if (textView != null && !TextUtils.isEmpty(textView.getText())) {
-                sb.append("\n");
-                sb.append(textView.getText());
-            }
-        } else {
-            vn vnVar = this.b;
-            if (vnVar != null && !TextUtils.isEmpty(vnVar.getText())) {
-                sb.append("\n");
-                sb.append(vnVar.getText());
-            }
-        }
-        accessibilityNodeInfo.setContentDescription(sb);
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.e.h);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.n) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(this.r), TLObject.FLAG_30));
-        }
-    }
-
-    public void setAnimationsEnabled(boolean z) {
-        this.s = z;
-    }
-
-    public void setChecked(boolean z) {
-        this.e.c(z, true);
-    }
-
-    public void setDrawLine(boolean z) {
-        this.h = z;
-    }
-
-    public void setMultiline(boolean z) {
-        this.n = z;
-        vn vnVar = this.b;
-        TextView textView = this.c;
-        if (z) {
-            textView.setVisibility(0);
-            vnVar.setVisibility(8);
-            textView.setPadding(0, 0, 0, pl.M(14.0f));
-        } else {
-            textView.setVisibility(8);
-            vnVar.setVisibility(0);
-            vnVar.setPadding(0, 0, 0, 0);
-        }
-    }
-
-    public void setValue(CharSequence charSequence) {
-        if (this.n) {
-            this.c.setText(charSequence);
-        } else {
-            this.b.c(charSequence, true, true);
-        }
-    }
-
-    public int a(int i) {
-        return i;
-    }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class cv7 implements Handler.Callback, ServiceConnection {
+    public final Context a;
+    public final Handler b;
+    public final HashMap c = new HashMap();
+    public HashSet d = new HashSet();
 
     public cv7(Context context) {
-        this(context, 21, 70, false, null);
+        this.a = context;
+        HandlerThread handlerThread = new HandlerThread("NotificationManagerCompat");
+        handlerThread.start();
+        this.b = new Handler(handlerThread.getLooper(), this);
+    }
+
+    public final void a(bv7 bv7Var) {
+        boolean z;
+        ArrayDeque arrayDeque = bv7Var.d;
+        ComponentName componentName = bv7Var.a;
+        if (Log.isLoggable("NotifManCompat", 3)) {
+            Log.d("NotifManCompat", "Processing component " + componentName + ", " + arrayDeque.size() + " queued tasks");
+        }
+        if (arrayDeque.isEmpty()) {
+            return;
+        }
+        if (bv7Var.b) {
+            z = true;
+        } else {
+            Intent component = new Intent("android.support.BIND_NOTIFICATION_SIDE_CHANNEL").setComponent(componentName);
+            Context context = this.a;
+            boolean bindService = context.bindService(component, this, 33);
+            bv7Var.b = bindService;
+            if (bindService) {
+                bv7Var.e = 0;
+            } else {
+                Log.w("NotifManCompat", "Unable to bind to listener " + componentName);
+                context.unbindService(this);
+            }
+            z = bv7Var.b;
+        }
+        if (!z || bv7Var.c == null) {
+            b(bv7Var);
+            return;
+        }
+        while (true) {
+            zu7 zu7Var = (zu7) arrayDeque.peek();
+            if (zu7Var == null) {
+                break;
+            }
+            try {
+                if (Log.isLoggable("NotifManCompat", 3)) {
+                    Log.d("NotifManCompat", "Sending task " + zu7Var);
+                }
+                zu7Var.a(bv7Var.c);
+                arrayDeque.remove();
+            } catch (DeadObjectException unused) {
+                if (Log.isLoggable("NotifManCompat", 3)) {
+                    Log.d("NotifManCompat", "Remote service has died: " + componentName);
+                }
+            } catch (RemoteException e) {
+                Log.w("NotifManCompat", "RemoteException communicating with " + componentName, e);
+            }
+        }
+        if (arrayDeque.isEmpty()) {
+            return;
+        }
+        b(bv7Var);
+    }
+
+    public final void b(bv7 bv7Var) {
+        ComponentName componentName = bv7Var.a;
+        ArrayDeque arrayDeque = bv7Var.d;
+        Handler handler = this.b;
+        if (handler.hasMessages(3, componentName)) {
+            return;
+        }
+        int i = bv7Var.e;
+        int i2 = i + 1;
+        bv7Var.e = i2;
+        if (i2 <= 6) {
+            int i3 = (1 << i) * 1000;
+            if (Log.isLoggable("NotifManCompat", 3)) {
+                Log.d("NotifManCompat", "Scheduling retry for " + i3 + " ms");
+            }
+            handler.sendMessageDelayed(handler.obtainMessage(3, componentName), i3);
+            return;
+        }
+        Log.w("NotifManCompat", "Giving up on delivering " + arrayDeque.size() + " tasks to " + componentName + " after " + bv7Var.e + " retries");
+        arrayDeque.clear();
+    }
+
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        HashSet hashSet;
+        int i = message.what;
+        ip5 ip5Var = null;
+        if (i == 0) {
+            zu7 zu7Var = (zu7) message.obj;
+            String string = Settings.Secure.getString(this.a.getContentResolver(), "enabled_notification_listeners");
+            synchronized (dv7.c) {
+                if (string != null) {
+                    if (!string.equals(dv7.d)) {
+                        String[] split = string.split(":", -1);
+                        HashSet hashSet2 = new HashSet(split.length);
+                        for (String str : split) {
+                            ComponentName unflattenFromString = ComponentName.unflattenFromString(str);
+                            if (unflattenFromString != null) {
+                                hashSet2.add(unflattenFromString.getPackageName());
+                            }
+                        }
+                        dv7.e = hashSet2;
+                        dv7.d = string;
+                    }
+                }
+                hashSet = dv7.e;
+            }
+            if (!hashSet.equals(this.d)) {
+                this.d = hashSet;
+                List<ResolveInfo> queryIntentServices = this.a.getPackageManager().queryIntentServices(new Intent().setAction("android.support.BIND_NOTIFICATION_SIDE_CHANNEL"), 0);
+                HashSet hashSet3 = new HashSet();
+                for (ResolveInfo resolveInfo : queryIntentServices) {
+                    if (hashSet.contains(resolveInfo.serviceInfo.packageName)) {
+                        ServiceInfo serviceInfo = resolveInfo.serviceInfo;
+                        ComponentName componentName = new ComponentName(serviceInfo.packageName, serviceInfo.name);
+                        if (resolveInfo.serviceInfo.permission != null) {
+                            Log.w("NotifManCompat", "Permission present on component " + componentName + ", not adding listener record.");
+                        } else {
+                            hashSet3.add(componentName);
+                        }
+                    }
+                }
+                Iterator it = hashSet3.iterator();
+                while (it.hasNext()) {
+                    ComponentName componentName2 = (ComponentName) it.next();
+                    if (!this.c.containsKey(componentName2)) {
+                        if (Log.isLoggable("NotifManCompat", 3)) {
+                            Log.d("NotifManCompat", "Adding listener record for " + componentName2);
+                        }
+                        this.c.put(componentName2, new bv7(componentName2));
+                    }
+                }
+                Iterator it2 = this.c.entrySet().iterator();
+                while (it2.hasNext()) {
+                    Map.Entry entry = (Map.Entry) it2.next();
+                    if (!hashSet3.contains(entry.getKey())) {
+                        if (Log.isLoggable("NotifManCompat", 3)) {
+                            Log.d("NotifManCompat", "Removing listener record for " + entry.getKey());
+                        }
+                        bv7 bv7Var = (bv7) entry.getValue();
+                        if (bv7Var.b) {
+                            this.a.unbindService(this);
+                            bv7Var.b = false;
+                        }
+                        bv7Var.c = null;
+                        it2.remove();
+                    }
+                }
+            }
+            for (bv7 bv7Var2 : this.c.values()) {
+                bv7Var2.d.add(zu7Var);
+                a(bv7Var2);
+            }
+        } else if (i == 1) {
+            av7 av7Var = (av7) message.obj;
+            ComponentName componentName3 = av7Var.a;
+            IBinder iBinder = av7Var.b;
+            bv7 bv7Var3 = (bv7) this.c.get(componentName3);
+            if (bv7Var3 != null) {
+                int i2 = hp5.a;
+                if (iBinder != null) {
+                    IInterface queryLocalInterface = iBinder.queryLocalInterface(ip5.g);
+                    if (queryLocalInterface == null || !(queryLocalInterface instanceof ip5)) {
+                        gp5 gp5Var = new gp5();
+                        gp5Var.a = iBinder;
+                        ip5Var = gp5Var;
+                    } else {
+                        ip5Var = (ip5) queryLocalInterface;
+                    }
+                }
+                bv7Var3.c = ip5Var;
+                bv7Var3.e = 0;
+                a(bv7Var3);
+                return true;
+            }
+        } else if (i == 2) {
+            bv7 bv7Var4 = (bv7) this.c.get((ComponentName) message.obj);
+            if (bv7Var4 != null) {
+                if (bv7Var4.b) {
+                    this.a.unbindService(this);
+                    bv7Var4.b = false;
+                }
+                bv7Var4.c = null;
+                return true;
+            }
+        } else {
+            if (i != 3) {
+                return false;
+            }
+            bv7 bv7Var5 = (bv7) this.c.get((ComponentName) message.obj);
+            if (bv7Var5 != null) {
+                a(bv7Var5);
+                return true;
+            }
+        }
+        return true;
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (Log.isLoggable("NotifManCompat", 3)) {
+            Log.d("NotifManCompat", "Connected to service " + componentName);
+        }
+        this.b.obtainMessage(1, new av7(componentName, iBinder)).sendToTarget();
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        if (Log.isLoggable("NotifManCompat", 3)) {
+            Log.d("NotifManCompat", "Disconnected from service " + componentName);
+        }
+        this.b.obtainMessage(2, componentName).sendToTarget();
     }
 }

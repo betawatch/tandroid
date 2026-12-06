@@ -1,50 +1,24 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public abstract class nw1 extends FrameLayout {
-    public hd a;
-    public lw1 b;
-    public boolean c;
+public final class nw1 extends gw1 {
+    public final /* synthetic */ ow1 Vd;
 
-    public final void a(lw1 lw1Var, FrameLayout.LayoutParams layoutParams) {
-        if (this.b == null) {
-            this.b = lw1Var;
-            lw1Var.setVisibility(8);
-            addView(lw1Var, layoutParams);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nw1(ow1 ow1Var, Bundle bundle) {
+        super(bundle);
+        this.Vd = ow1Var;
     }
 
-    public final void b(hd hdVar, FrameLayout.LayoutParams layoutParams) {
-        if (this.a == null) {
-            this.a = hdVar;
-            addView(hdVar, layoutParams);
-        }
+    @Override // gw1
+    public final void ka(boolean z) {
+        this.Vd.b(z);
     }
 
-    public lw1 getEditView() {
-        return this.b;
-    }
-
-    public View getReplyView() {
-        return this.a;
-    }
-
-    public void setEditMode(boolean z) {
-        this.c = z;
-        this.a.setVisibility(z ? 8 : 0);
-        this.b.setVisibility(z ? 0 : 8);
-    }
-
-    public void setEditSuggestionMode(boolean z) {
-        setEditMode(z);
-        if (z) {
-            this.a.setVisibility(0);
-        }
-        this.b.a[0].setOnlyIconMode(z);
-        this.b.a[1].setOnlyIconMode(z);
+    @Override // org.telegram.ui.ActionBar.e
+    public final void setNavigationBarColor(int i) {
     }
 }

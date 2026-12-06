@@ -1,42 +1,19 @@
 // default package
 
-import android.graphics.Canvas;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.LaunchActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class gc5 extends a {
-    public final /* synthetic */ wi2 I1;
-    public final /* synthetic */ nd5 J1;
+public final class gc5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ td5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gc5(nd5 nd5Var, LaunchActivity launchActivity, wi2 wi2Var) {
-        super(launchActivity, null);
-        this.J1 = nd5Var;
-        this.I1 = wi2Var;
+    public gc5(td5 td5Var) {
+        this.a = td5Var;
     }
 
-    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (getAdditionalSubtitleTextView().getVisibility() == 0) {
-            canvas.save();
-            canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - pl.M(1.0f));
-            int alpha = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
-            wi2 wi2Var = this.I1;
-            wi2Var.f = alpha;
-            wi2Var.draw(canvas);
-            canvas.restore();
-            invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        if (getAlpha() != f) {
-            super.setAlpha(f);
-            this.J1.b.invalidate();
-        }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        this.a.M2 = null;
     }
 }

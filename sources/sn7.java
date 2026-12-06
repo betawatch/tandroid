@@ -1,76 +1,30 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.NavigableMap;
-import java.util.RandomAccess;
-import java.util.Set;
-import java.util.SortedMap;
+import java.io.FileInputStream;
+import java.nio.channels.FileLock;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class sn7 extends r3 implements Serializable {
-    public final transient Map e;
-    public transient int f;
-    public transient rn7 h;
+public final class sn7 extends cz2 {
+    public qo7 a;
+    public FileInputStream b;
+    public FileLock c;
+    public boolean d;
+    public /* synthetic */ Object e;
+    public final /* synthetic */ tn7 f;
+    public int h;
 
-    public sn7(Map map) {
-        q4f.f(map.isEmpty());
-        this.e = map;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sn7(tn7 tn7Var, bz2 bz2Var) {
+        super(bz2Var);
+        this.f = tn7Var;
     }
 
-    @Override // r3
-    public final void b() {
-        Map map = this.e;
-        Iterator it = map.values().iterator();
-        while (it.hasNext()) {
-            ((Collection) it.next()).clear();
-        }
-        map.clear();
-        this.f = 0;
-    }
-
-    @Override // r3
-    public final Map d() {
-        Map map = this.e;
-        return map instanceof NavigableMap ? new g3(this, (NavigableMap) map) : map instanceof SortedMap ? new j3(this, (SortedMap) map) : new e3(this, map, (byte) 0);
-    }
-
-    @Override // r3
-    public final Set f() {
-        Map map = this.e;
-        return map instanceof NavigableMap ? new h3(this, (NavigableMap) map) : map instanceof SortedMap ? new k3(this, (SortedMap) map) : new f3(this, map);
-    }
-
-    @Override // r3
-    public final Collection g() {
-        return super.g();
-    }
-
-    @Override // r3
-    public final Iterator h() {
-        return new b3(this, (byte) 1);
-    }
-
-    @Override // r3
-    public final Collection i(Object obj) {
-        Collection collection = (Collection) this.e.get(obj);
-        if (collection == null) {
-            collection = m();
-        }
-        List list = (List) collection;
-        return list instanceof RandomAccess ? new i3(this, obj, list, null) : new m3(this, obj, list, (m3) null);
-    }
-
-    @Override // r3
-    public final int l() {
-        return this.f;
-    }
-
-    public final Collection m() {
-        return (List) this.h.get();
+    @Override // tg0
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.h |= TLObject.FLAG_31;
+        return this.f.e(null, this);
     }
 }

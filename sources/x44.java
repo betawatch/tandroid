@@ -1,33 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class x44 extends pn6 {
+    public final /* synthetic */ byte g;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class x44 extends FrameLayout {
-    public int a;
-
-    public x44(Context context) {
-        this(context, 8);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
-    }
-
-    public void setHeight(int i) {
-        if (this.a != i) {
-            this.a = i;
-            requestLayout();
+    @Override // pn6
+    public final void a(vyd vydVar) {
+        switch (this.g) {
+            case 0:
+                vydVar.e(this);
+                break;
+            case 1:
+                vydVar.r(this);
+                break;
+            case 2:
+                vydVar.t(this);
+                break;
+            default:
+                vydVar.u(this);
+                break;
         }
-    }
-
-    public x44(Context context, int i) {
-        super(context);
-        this.a = i;
     }
 }

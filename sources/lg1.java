@@ -1,71 +1,35 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class lg1 extends ij8 {
-    public final /* synthetic */ xg1 a;
+public final /* synthetic */ class lg1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dh1 b;
 
-    public lg1(xg1 xg1Var) {
-        this.a = xg1Var;
+    public /* synthetic */ lg1(dh1 dh1Var, byte b) {
+        this.a = b;
+        this.b = dh1Var;
     }
 
-    @Override // ij8, oj8
-    public final pj8 M(e97 e97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        em1 em1Var;
-        e97 messageObject;
-        ld2 ld2Var;
-        e97 messageObject2;
-        xg1 xg1Var = this.a;
-        int childCount = xg1Var.w.getChildCount();
-        int i2 = 0;
-        while (true) {
-            ImageReceiver imageReceiver = null;
-            if (i2 >= childCount) {
-                return null;
-            }
-            View childAt = xg1Var.w.getChildAt(i2);
-            if (childAt instanceof ld2) {
-                if (e97Var != null && (messageObject2 = (ld2Var = (ld2) childAt).getMessageObject()) != null && messageObject2.f1() == e97Var.f1()) {
-                    imageReceiver = ld2Var.getPhotoImage();
-                }
-            } else if ((childAt instanceof em1) && (messageObject = (em1Var = (em1) childAt).getMessageObject()) != null) {
-                if (e97Var != null) {
-                    if (messageObject.f1() == e97Var.f1()) {
-                        imageReceiver = em1Var.getPhotoImage();
-                    }
-                } else if (fileLocation != null && messageObject.p0 != null) {
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= messageObject.p0.size()) {
-                            break;
-                        }
-                        TLRPC.FileLocation fileLocation2 = ((TLRPC.PhotoSize) messageObject.p0.get(i3)).location;
-                        if (fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.local_id == fileLocation.local_id) {
-                            imageReceiver = em1Var.getPhotoImage();
-                            break;
-                        }
-                        i3++;
-                    }
-                }
-            }
-            if (imageReceiver != null) {
-                int[] iArr = new int[2];
-                childAt.getLocationInWindow(iArr);
-                pj8 pj8Var = new pj8();
-                pj8Var.b = iArr[0];
-                pj8Var.c = iArr[1];
-                pj8Var.d = xg1Var.w;
-                pj8Var.a = imageReceiver;
-                pj8Var.e = imageReceiver.p();
-                pj8Var.h = imageReceiver.z();
-                pj8Var.l = true;
-                return pj8Var;
-            }
-            i2++;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        dh1 dh1Var = this.b;
+        switch (b) {
+            case 0:
+                dh1Var.I0 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                dh1Var.i1();
+                dh1Var.J0 = null;
+                break;
+            case 1:
+                dh1Var.a1(false);
+                dh1Var.F.f();
+                break;
+            default:
+                dh1Var.Z0();
+                break;
         }
     }
 }

@@ -1,63 +1,28 @@
 // default package
 
-import android.os.ParcelFileDescriptor;
-import androidx.datastore.core.NativeSharedCounter;
-import java.io.File;
-import java.io.IOException;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class kn7 extends h36 implements tu4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ nn7 c;
+public final class kn7 {
+    public final HashMap a = new HashMap();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kn7(nn7 nn7Var, byte b) {
-        super(0);
-        this.b = b;
-        this.c = nn7Var;
-    }
-
-    @Override // tu4
-    public final Object invoke() {
-        ParcelFileDescriptor parcelFileDescriptor;
-        byte b = this.b;
-        nn7 nn7Var = this.c;
-        switch (b) {
-            case 0:
-                System.loadLibrary("datastore_shared_counter");
-                File file = new File(nn7Var.b.getAbsolutePath() + nn7Var.e);
-                nn7.f(file);
-                try {
-                    parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
-                    try {
-                        int fd = parcelFileDescriptor.getFd();
-                        NativeSharedCounter nativeSharedCounter = ula.b;
-                        if (nativeSharedCounter.nativeTruncateFile(fd) != 0) {
-                            throw new IOException("Failed to truncate counter file");
-                        }
-                        long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
-                        if (nativeCreateSharedCounter < 0) {
-                            throw new IOException("Failed to mmap counter file");
-                        }
-                        ula ulaVar = new ula(nativeCreateSharedCounter);
-                        parcelFileDescriptor.close();
-                        return ulaVar;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (parcelFileDescriptor != null) {
-                            parcelFileDescriptor.close();
-                        }
-                        throw th;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    parcelFileDescriptor = null;
+    public kn7(Set set) {
+        HashMap hashMap = new HashMap();
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            jn7 jn7Var = (jn7) it.next();
+            jn7Var.getClass();
+            if (this.a.containsKey(uq5.class)) {
+                Integer num = (Integer) hashMap.get(uq5.class);
+                r4f.h(num);
+                if (num.intValue() <= 0) {
                 }
-            default:
-                File file2 = new File(nn7Var.b.getAbsolutePath() + nn7Var.d);
-                nn7.f(file2);
-                return file2;
+            }
+            this.a.put(uq5.class, jn7Var.a);
+            hashMap.put(uq5.class, 0);
         }
     }
 }

@@ -1,160 +1,195 @@
 // default package
 
-import android.os.Handler;
-import android.os.Message;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.os.Build;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class q35 extends Handler {
-    public final ArrayList a = new ArrayList();
-    public final ArrayList b = new ArrayList();
-    public final /* synthetic */ t35 c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class q35 implements l35, mm0, u25 {
+    public final l35 a;
+    public gh9 c;
+    public at3 d;
+    public int e;
+    public l35 f;
+    public g25 h;
+    public boolean n;
+    public boolean r;
+    public RecordingCanvas s;
+    public final qf9 w = new qf9(0, false);
+    public final RenderNode b = cm1.k();
 
-    public q35(t35 t35Var) {
-        this.c = t35Var;
+    public q35(l35 l35Var) {
+        this.a = l35Var;
     }
 
-    public static void a(n07 n07Var, int i, Object obj, int i2) {
-        t07 t07Var = n07Var.a;
-        m07 m07Var = n07Var.b;
-        int i3 = 65280 & i;
-        if (i3 != 256) {
-            if (i3 != 512) {
-                if (i3 == 768 && i == 769) {
-                    m07Var.l((v07) obj);
-                }
+    @Override // l35
+    public final void B(float f, float f2, float f3, float f4, Canvas canvas) {
+        if (!canvas.isHardwareAccelerated()) {
+            l35 l35Var = this.a;
+            if (l35Var != null) {
+                l35Var.B(f, f2, f3, f4, canvas);
                 return;
             }
-            switch (i) {
-                case 513:
-                    m07Var.a();
-                    break;
-                case 514:
-                    m07Var.c();
-                    break;
-                case 515:
-                    m07Var.b();
-                    break;
-            }
+            return;
         }
-        r07 r07Var = (i == 264 || i == 262) ? (r07) ((z38) obj).b : (r07) obj;
-        r07 r07Var2 = (i == 264 || i == 262) ? (r07) ((z38) obj).a : null;
-        if (r07Var != null) {
-            boolean z = true;
-            if ((n07Var.d & 2) == 0 && !r07Var.h(n07Var.c)) {
-                v07 v07Var = t07.c().u;
-                z = ((v07Var == null ? false : v07Var.d) && r07Var.d() && i == 262 && i2 == 3 && r07Var2 != null) ? true ^ r07Var2.d() : false;
-            }
-            if (z) {
-                switch (i) {
-                    case rt7.f4 /* 257 */:
-                        m07Var.d(r07Var);
-                        break;
-                    case rt7.g4 /* 258 */:
-                        m07Var.f(r07Var);
-                        break;
-                    case rt7.h4 /* 259 */:
-                        m07Var.e(r07Var);
-                        break;
-                    case rt7.i4 /* 260 */:
-                        m07Var.k(r07Var);
-                        break;
-                    case rt7.j4 /* 261 */:
-                        m07Var.getClass();
-                        break;
-                    case rt7.k4 /* 262 */:
-                        m07Var.h(t07Var, r07Var, i2);
-                        break;
-                    case rt7.l4 /* 263 */:
-                        m07Var.j(t07Var, r07Var, i2);
-                        break;
-                    case rt7.m4 /* 264 */:
-                        m07Var.h(t07Var, r07Var, i2);
-                        break;
+        if (this.r) {
+            fpb.b();
+            return;
+        }
+        l35 l35Var2 = this.f;
+        if (l35Var2 != null) {
+            l35Var2.B(f, f2, f3, f4, canvas);
+        }
+        canvas.save();
+        if (!this.n) {
+            canvas.clipRect(f, f2, f3, f4);
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            g25 g25Var = this.h;
+            if (g25Var != null) {
+                g25Var.B(f, f2, f3, f4, canvas);
+            } else {
+                at3 at3Var = this.d;
+                if (at3Var != null) {
+                    at3Var.c(canvas, this.e);
                 }
             }
+            canvas.restore();
+        }
+        canvas.drawRenderNode(this.b);
+        canvas.restore();
+    }
+
+    @Override // u25
+    public final int a() {
+        g25 g25Var = this.h;
+        if (g25Var == null) {
+            g25Var = null;
+        }
+        if (g25Var != null) {
+            return g25Var.a();
+        }
+        return 0;
+    }
+
+    @Override // mm0
+    public final lm0 b() {
+        lm0 lm0Var = new lm0(this, this, this);
+        c(lm0Var);
+        return lm0Var;
+    }
+
+    @Override // mm0
+    public final void c(lm0 lm0Var) {
+        this.w.add(lm0Var);
+    }
+
+    @Override // u25
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        at3 at3Var;
+        g25 g25Var = this.h;
+        if (g25Var == null) {
+            g25Var = null;
+        }
+        if (this.f != null || g25Var == null) {
+            canvas.save();
+            float f3 = 1.0f / i;
+            canvas.scale(f3, f3);
+            canvas.translate(-f, -f2);
+            l35 l35Var = this.f;
+            if (l35Var != null) {
+                float f4 = i << 1;
+                l35Var.B(rectF.left - f4, rectF.top - f4, rectF.right + f4, rectF.bottom + f4, canvas);
+            }
+            if (g25Var == null && Build.VERSION.SDK_INT >= 31 && (at3Var = this.d) != null) {
+                at3Var.c(canvas, this.e);
+            }
+            canvas.restore();
+        }
+        if (g25Var != null) {
+            g25Var.d(f, f2, i, canvas, rectF);
         }
     }
 
-    public final void b(int i, Object obj) {
-        obtainMessage(i, obj).sendToTarget();
+    @Override // u25
+    public final int e() {
+        at3 at3Var;
+        ys3 ys3Var;
+        g25 g25Var = this.h;
+        if (g25Var == null) {
+            g25Var = null;
+        }
+        if (g25Var != null) {
+            return g25Var.e();
+        }
+        if (Build.VERSION.SDK_INT < 31 || (at3Var = this.d) == null) {
+            return 1;
+        }
+        int i = this.e;
+        if (!at3Var.a || at3Var.k == 0) {
+            return 1;
+        }
+        zs3 zs3Var = (zs3) at3Var.j.get(0);
+        return ((i == -2 || i == -4) && (ys3Var = zs3Var.c) != null) ? ys3Var.e : zs3Var.b.e;
     }
 
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        int q;
-        ArrayList arrayList = this.a;
-        t35 t35Var = this.c;
-        ArrayList arrayList2 = t35Var.i;
-        xl8 xl8Var = t35Var.s;
-        int i = message.what;
-        Object obj = message.obj;
-        int i2 = message.arg1;
-        if (i == 259 && t35Var.e().c.equals(((r07) obj).c)) {
-            t35Var.o(true);
+    @Override // u25
+    public final int f() {
+        g25 g25Var = this.h;
+        if (g25Var == null) {
+            g25Var = null;
         }
-        int i3 = 0;
-        ArrayList arrayList3 = this.b;
-        if (i == 262) {
-            r07 r07Var = (r07) ((z38) obj).b;
-            xl8Var.x(r07Var);
-            if (t35Var.v != null && r07Var.d()) {
-                int size = arrayList3.size();
-                int i4 = 0;
-                while (i4 < size) {
-                    Object obj2 = arrayList3.get(i4);
-                    i4++;
-                    xl8Var.w((r07) obj2);
-                }
-                arrayList3.clear();
-            }
-        } else if (i != 264) {
-            switch (i) {
-                case rt7.f4 /* 257 */:
-                    xl8Var.v((r07) obj);
-                    break;
-                case rt7.g4 /* 258 */:
-                    xl8Var.w((r07) obj);
-                    break;
-                case rt7.h4 /* 259 */:
-                    r07 r07Var2 = (r07) obj;
-                    xl8Var.getClass();
-                    if (r07Var2.c() != xl8Var && (q = xl8Var.q(r07Var2)) >= 0) {
-                        xl8Var.C((wl8) xl8Var.I.get(q));
-                        break;
-                    }
-                    break;
-            }
-        } else {
-            r07 r07Var3 = (r07) ((z38) obj).b;
-            arrayList3.add(r07Var3);
-            xl8Var.v(r07Var3);
-            xl8Var.x(r07Var3);
+        if (g25Var != null) {
+            return g25Var.f();
         }
-        try {
-            int size2 = arrayList2.size();
-            while (true) {
-                size2--;
-                if (size2 < 0) {
-                    int size3 = arrayList.size();
-                    while (i3 < size3) {
-                        Object obj3 = arrayList.get(i3);
-                        i3++;
-                        a((n07) obj3, i, obj, i2);
-                    }
-                    return;
-                }
-                t07 t07Var = (t07) ((WeakReference) arrayList2.get(size2)).get();
-                if (t07Var == null) {
-                    arrayList2.remove(size2);
-                } else {
-                    arrayList.addAll(t07Var.b);
-                }
-            }
-        } finally {
-            arrayList.clear();
+        return 0;
+    }
+
+    @Override // u25
+    public final boolean g() {
+        return e() > 1;
+    }
+
+    public final RecordingCanvas h(int i, int i2) {
+        if (this.r) {
+            fpb.b();
+            return null;
         }
+        this.r = true;
+        this.b.setPosition(0, 0, i, i2);
+        RecordingCanvas beginRecording = this.b.beginRecording(i, i2);
+        this.s = beginRecording;
+        return beginRecording;
+    }
+
+    public final void i() {
+        if (!this.r) {
+            fpb.b();
+            return;
+        }
+        this.b.endRecording();
+        this.r = false;
+        this.s = null;
+    }
+
+    public final boolean j(int i, int i2) {
+        return (this.b.hasDisplayList() && this.b.getWidth() == i && this.b.getHeight() == i2) ? false : true;
+    }
+
+    public final void k(float f) {
+        this.b.setRenderEffect(f > 0.0f ? RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP) : null);
+    }
+
+    public final void l(float f, RenderEffect renderEffect) {
+        this.b.setRenderEffect(RenderEffect.createChainEffect(RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP), renderEffect));
+    }
+
+    public final void m(int i, int i2) {
+        this.b.setPosition(0, 0, i, i2);
     }
 }

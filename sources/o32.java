@@ -1,246 +1,106 @@
 // default package
 
-import android.graphics.Typeface;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class o32 extends GestureDetector.SimpleOnGestureListener {
+public final /* synthetic */ class o32 implements RequestDelegate {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
-    public final /* synthetic */ ViewGroup c;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ o32(ViewGroup viewGroup, int i, byte b) {
-        this.a = b;
-        this.c = viewGroup;
+    public /* synthetic */ o32(int i, uq2 uq2Var) {
+        this.a = (byte) 7;
         this.b = i;
+        this.c = uq2Var;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 1:
-                j73 j73Var = (j73) this.c;
-                g73 g73Var = j73Var.r;
-                if (j73Var.n) {
-                    j73Var.removeCallbacks(g73Var);
-                }
-                j73Var.n = true;
-                j73Var.postDelayed(g73Var, 200L);
-                j73Var.h.run();
-                return true;
-            case 2:
-                return true;
-            default:
-                return super.onDown(motionEvent);
-        }
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        lw0 lw0Var;
-        byte b = this.a;
-        ViewGroup viewGroup = this.c;
-        switch (b) {
-            case 0:
-                q32 q32Var = (q32) viewGroup;
-                if (q32Var.d || !q32Var.N) {
-                    return false;
-                }
-                if (q32Var.K && !q32Var.M) {
-                    return false;
-                }
-                if (q32Var.O && !q32Var.b(false)) {
-                    return false;
-                }
-                float x = motionEvent.getX();
-                float y = motionEvent.getY();
-                float x2 = motionEvent2.getX();
-                float y2 = motionEvent2.getY();
-                Typeface typeface = pl.a;
-                float f3 = x2 - x;
-                float f4 = y2 - y;
-                float sqrt = (float) Math.sqrt((f4 * f4) + (f3 * f3));
-                float eventTime = motionEvent2.getEventTime() - motionEvent.getEventTime();
-                if (f2 >= pl.M(650.0f) && ((sqrt > pl.M(200.0f) || eventTime > 250.0f) && ((lw0Var = q32Var.y) == null || lw0Var.getScrollY() == 0))) {
-                    q32Var.x = true;
-                    float f5 = q32Var.r;
-                    if (f5 < q32Var.I && !q32Var.K) {
-                        q32Var.d(0.0f);
-                    } else if (q32Var.K && q32Var.M && (q32Var.R == (-q32Var.f) + q32Var.e || (f5 <= (-r7) && f2 < pl.M(1200.0f)))) {
-                        q32Var.d((-q32Var.f) + q32Var.e);
-                    } else {
-                        p32 p32Var = q32Var.G;
-                        if (p32Var != null) {
-                            p32Var.c(false);
-                        }
-                    }
-                } else {
-                    if (f2 > -700.0f) {
-                        return false;
-                    }
-                    float f6 = q32Var.r;
-                    float f7 = (-q32Var.f) + q32Var.e;
-                    if (f6 <= f7) {
-                        return false;
-                    }
-                    q32Var.x = true;
-                    q32Var.d(f7);
-                }
-                return true;
-            case 1:
-            default:
-                return super.onFling(motionEvent, motionEvent2, f, f2);
-            case 2:
-                up8 up8Var = (up8) viewGroup;
-                if (!up8Var.f && !up8Var.h && f >= 600.0f) {
-                    up8Var.e = false;
-                    up8Var.h = false;
-                    up8Var.a(0.0f, f / 6000.0f);
-                }
-                return false;
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:91:0x0195, code lost:
-    
-        if (r6.canScrollHorizontally(r19 >= 0.0f ? 1 : -1) == false) goto L97;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:92:0x01ac, code lost:
-    
-        r0.d = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:97:0x01aa, code lost:
-    
-        if ((java.lang.Math.abs(r19) * 1.5f) >= java.lang.Math.abs(r1)) goto L101;
-     */
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    /* JADX WARN: Removed duplicated region for block: B:39:0x00af  */
+    @Override // org.telegram.tgnet.RequestDelegate
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        float f3;
-        lw0 lw0Var;
-        MotionEvent motionEvent3;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        k97 k97Var;
         byte b = this.a;
         int i = this.b;
-        ViewGroup viewGroup = this.c;
-        int i2 = 0;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                q32 q32Var = (q32) viewGroup;
-                if (q32Var.T) {
-                    f3 = f2;
-                } else {
-                    float f4 = q32Var.S + f2;
-                    q32Var.S = f4;
-                    float abs = Math.abs(f4);
-                    float f5 = q32Var.U;
-                    if (abs > f5) {
-                        q32Var.T = true;
-                        float f6 = q32Var.S;
-                        f3 = f6 > 0.0f ? f6 - f5 : f6 + f5;
-                    } else {
-                        f3 = 0.0f;
-                    }
-                }
-                if (!q32Var.c && !q32Var.d && q32Var.N && (!q32Var.O || q32Var.r != (-q32Var.f) + q32Var.e || q32Var.b(false))) {
-                    if (((Boolean) q32Var.J.m(null)).booleanValue() && q32Var.r == (-q32Var.f) + q32Var.e) {
-                        q32Var.d = true;
-                    } else {
-                        float f7 = i;
-                        if (Math.abs(f3) >= f7 && Math.abs(f3) * 1.5f >= Math.abs(f) && (q32Var.r != (-q32Var.f) + q32Var.e || (lw0Var = q32Var.y) == null || (f3 < 0.0f && lw0Var.getScrollY() == 0))) {
-                            q32Var.c = true;
-                            MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                            while (i2 < q32Var.getChildCount()) {
-                                q32Var.getChildAt(i2).dispatchTouchEvent(obtain);
-                                i2++;
-                            }
-                            obtain.recycle();
-                            return true;
-                        }
-                        lw0 lw0Var2 = q32Var.y;
-                        if (lw0Var2 != null) {
-                            break;
-                        }
-                        if (Math.abs(f) >= f7) {
-                            break;
-                        }
-                    }
-                }
-                if (q32Var.c) {
-                    if (f3 < 0.0f) {
-                        float f8 = q32Var.r;
-                        if (f8 > (-q32Var.f) + q32Var.e) {
-                            q32Var.r = f8 - f3;
-                        } else {
-                            if (q32Var.y != null) {
-                                float scrollY = r5.getScrollY() + f3;
-                                q32Var.y.setScrollY((int) p1f.a(scrollY, 0.0f, Math.max(r1.getContentHeight(), q32Var.y.getHeight()) - q32Var.e));
-                                if (scrollY < 0.0f) {
-                                    q32Var.r -= scrollY;
-                                }
-                            } else {
-                                q32Var.r = f8 - f3;
-                            }
-                        }
-                    } else if (f3 > 0.0f) {
-                        float f9 = q32Var.r - f3;
-                        q32Var.r = f9;
-                        if (q32Var.y != null && f9 < (-q32Var.f) + q32Var.e) {
-                            float scrollY2 = r1.getScrollY() - ((q32Var.r + q32Var.f) - q32Var.e);
-                            q32Var.y.setScrollY((int) p1f.a(scrollY2, 0.0f, Math.max(r3.getContentHeight(), q32Var.y.getHeight()) - q32Var.e));
-                        }
-                    }
-                    float a = p1f.a(q32Var.r, (-q32Var.f) + q32Var.e, (q32Var.getHeight() - q32Var.f) + q32Var.e);
-                    q32Var.r = a;
-                    if (q32Var.K && !q32Var.M) {
-                        q32Var.r = Math.min(a, (-q32Var.f) + q32Var.e);
-                    }
-                    q32Var.c();
-                }
-                return true;
+                ul.e3(new wj7(obj, (Object) tLObject, i, (byte) 14));
+                break;
             case 1:
-                j73 j73Var = (j73) viewGroup;
-                if (j73Var.n || j73Var.f) {
-                    float f10 = i;
-                    if (Math.abs(f) >= f10 || Math.abs(f2) >= f10) {
-                        j73Var.n = false;
-                        j73Var.f = false;
-                        j73Var.removeCallbacks(j73Var.r);
-                        j73Var.removeCallbacks(j73Var.h);
-                    }
-                }
-                return false;
-            default:
-                up8 up8Var = (up8) viewGroup;
-                if (up8Var.e || up8Var.h) {
-                    motionEvent3 = motionEvent2;
-                } else {
-                    if (up8Var.E || up8Var.b != 1.0f || f > (-i) || Math.abs(f) < Math.abs(1.5f * f2)) {
-                        motionEvent3 = motionEvent2;
-                    } else {
-                        motionEvent3 = motionEvent2;
-                        if (!up8Var.d(up8Var.getChildAt(up8Var.b > 0.5f ? 1 : 0), motionEvent3)) {
-                            up8Var.e = true;
-                            MotionEvent obtain2 = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                            while (i2 < up8Var.getChildCount()) {
-                                up8Var.getChildAt(i2).dispatchTouchEvent(obtain2);
-                                i2++;
+                ul.e3(new vt6(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 17));
+                break;
+            case 2:
+                ul.e3(new vt6(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 0));
+                break;
+            case 3:
+                ul.e3(new ta5(obj, (Object) tLObject, i, (byte) 9));
+                break;
+            case 4:
+                ul.e3(new j69(obj, (Object) tLObject, i, (byte) 11));
+                break;
+            case 5:
+                m2b m2bVar = (m2b) obj;
+                if (tLObject instanceof TLRPC.messages_Messages) {
+                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                    for (int i2 = 0; i2 < messages_messages.messages.size(); i2++) {
+                        TLRPC.Message message = messages_messages.messages.get(i2);
+                        if (message != null && message.id == i) {
+                            TLRPC.MessageAction messageAction = message.action;
+                            if ((messageAction instanceof TLRPC.TL_messageActionStarGift) || (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique)) {
+                                k97Var = new k97(m2bVar.a, message, false, false);
+                                k97Var.M5();
+                                if (k97Var == null) {
+                                    ul.e3(new et9(m2bVar, tLObject, k97Var, (byte) 29));
+                                    break;
+                                }
                             }
-                            obtain2.recycle();
                         }
                     }
-                    up8Var.h = true;
                 }
-                if (up8Var.e) {
-                    up8Var.c = -1.0f;
-                    up8Var.b = 1.0f - Math.max(0.0f, Math.min(1.0f, (motionEvent3.getX() - motionEvent.getX()) / up8Var.getWidth()));
-                    up8Var.c(true);
+                k97Var = null;
+                if (k97Var == null) {
                 }
-                return up8Var.e;
+                break;
+            case 6:
+                ul.e3(new j69(obj, i, (Object) tLObject, (byte) 15));
+                break;
+            case 7:
+                ul.e3(new j69((Object) tLObject, i, obj, (byte) 20));
+                break;
+            case 8:
+                odb odbVar = (odb) obj;
+                if (tLObject instanceof TL_stories.TL_stories_stories) {
+                    ArrayList arrayList = new ArrayList();
+                    TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
+                    for (int i3 = 0; i3 < tL_stories_stories.stories.size(); i3++) {
+                        arrayList.add(odbVar.y(tL_stories_stories.stories.get(i3)));
+                    }
+                    ul.e3(new xla((Object) odbVar, (Object) arrayList, (Object) tL_stories_stories, this.b, (byte) 7));
+                    break;
+                } else {
+                    ul.e3(new ldb(odbVar, (byte) 0));
+                    break;
+                }
+            case 9:
+                ((VoIPService) obj).lambda$startScreenCapture$63(i, tLObject, tL_error);
+                break;
+            default:
+                ul.e3(new fjc((o4d) obj, i, tLObject, (byte) 7));
+                break;
         }
+    }
+
+    public /* synthetic */ o32(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 }

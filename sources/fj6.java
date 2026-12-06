@@ -1,49 +1,46 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class fj6 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dm6 b;
+public final /* synthetic */ class fj6 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ im6 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
 
-    public /* synthetic */ fj6(dm6 dm6Var, byte b) {
-        this.a = b;
-        this.b = dm6Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ fj6(im6 im6Var, int i, boolean z, boolean z2) {
+        this.b = im6Var;
+        this.c = i;
+        this.d = z;
+        this.e = z2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        dm6 dm6Var = this.b;
+        boolean z = this.e;
+        boolean z2 = this.d;
+        boolean z3 = this.c;
+        im6 im6Var = this.b;
         switch (b) {
             case 0:
-                if (dm6Var.d == animator) {
-                    dm6Var.d = null;
-                    break;
-                }
+                im6Var.L1(z3, z2, z);
                 break;
             default:
-                dm6Var.c.setVisibility(8);
-                if (dm6Var.d == animator) {
-                    dm6Var.d = null;
-                    break;
-                }
+                boolean z4 = im6Var.K;
+                im6Var.K = z3;
+                im6Var.L1(z2, z, true);
+                im6Var.K = z4;
                 break;
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.b.c.setVisibility(0);
-                break;
-            default:
-                super.onAnimationStart(animator);
-                break;
-        }
+    public /* synthetic */ fj6(im6 im6Var, boolean z, boolean z2, boolean z3) {
+        this.b = im6Var;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
     }
 }

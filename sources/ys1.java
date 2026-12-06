@@ -1,20 +1,20 @@
 // default package
 
-import android.widget.FrameLayout;
+import android.content.Context;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ys1 extends yx3 {
-    public final /* synthetic */ bw1 O;
+public final class ys1 extends uhc {
+    public final /* synthetic */ gw1 d0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ys1(bw1 bw1Var, bw1 bw1Var2, FrameLayout frameLayout, wr1 wr1Var, int i, long j, long j2) {
-        super(bw1Var2, frameLayout, wr1Var, i, j, j2);
-        this.O = bw1Var;
+    public ys1(gw1 gw1Var, Context context) {
+        super(context);
+        this.d0 = gw1Var;
     }
 
-    @Override // yx3
-    public final void h() {
-        this.O.dd();
+    @Override // uhc
+    public final nvb getResourceProvider() {
+        return this.d0.Da;
     }
 }

@@ -1,9 +1,49 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public interface hd9 {
-    void c(int i, View view);
+public final class hd9 extends Drawable {
+    public int a = yt7.d4;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ kkc c;
+    public final /* synthetic */ RectF d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ float f;
+
+    public hd9(View view, kkc kkcVar, RectF rectF, float f, float f2) {
+        this.b = view;
+        this.c = kkcVar;
+        this.d = rectF;
+        this.e = f;
+        this.f = f2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        View view = this.b;
+        canvas.translate(-view.getX(), -view.getY());
+        this.c.k(canvas, this.d, Float.valueOf(this.e), Float.valueOf(this.f), Float.valueOf(this.a / 255.0f));
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
 }

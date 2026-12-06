@@ -1,46 +1,47 @@
 // default package
 
-import android.app.Activity;
-import android.widget.FrameLayout;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class dk1 extends FrameLayout {
-    public final fhc a;
-    public final hvb b;
-    public final int c;
-    public final int d;
-    public final he e;
-    public final /* synthetic */ fk1 f;
+public final class dk1 implements TextWatcher {
+    public final /* synthetic */ pk1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dk1(fk1 fk1Var, Activity activity, int i, int i2, int i3, he heVar, hvb hvbVar) {
-        super(activity);
-        this.f = fk1Var;
-        this.d = i;
-        this.c = i2;
-        this.b = hvbVar;
-        this.e = heVar;
-        fhc fhcVar = new fhc(activity, i2, i3, true, new c(this, (byte) 25), new se1((Object) this, (byte) 3), null, hvbVar);
-        this.a = fhcVar;
-        setClipChildren(false);
-        setClipToPadding(false);
-        fhcVar.setClipToPadding(false);
-        fhcVar.y1(pl.M(12.0f), pl.M(16.0f), false);
-        fhcVar.g3.r = false;
-        fhcVar.setCaptureSectionsDecoratorAllowed(true);
-        fhcVar.setOverScrollMode(0);
-        addView(fhcVar, j0f.c(-1.0f, -1));
-        fhcVar.setOnScrollListener(new ck1(this, heVar, (byte) 0));
-        n25 n25Var = fk1Var.x.d1;
-        if (n25Var != null) {
-            n25Var.b(fhcVar);
-        }
+    public dk1(pk1 pk1Var) {
+        this.a = pk1Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.g3.O(false);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        pk1 pk1Var = this.a;
+        vj1 vj1Var = pk1Var.f1;
+        bu0 bu0Var = pk1Var.O0;
+        if (pk1Var.L0) {
+            return;
+        }
+        long parseLong = TextUtils.isEmpty(editable) ? 0L : Long.parseLong(editable.toString());
+        pk1Var.N0 = parseLong;
+        long j = pk1Var.D0.amount;
+        if (parseLong > j) {
+            pk1Var.N0 = j;
+            pk1Var.L0 = true;
+            bu0Var.setText(Long.toString(j));
+            bu0Var.setSelection(bu0Var.getText().length());
+            pk1Var.L0 = false;
+        }
+        pk1Var.M0 = pk1Var.N0 == pk1Var.D0.amount;
+        ul.r(vj1Var);
+        vj1Var.run();
+        pk1Var.M0 = false;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

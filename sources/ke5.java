@@ -1,28 +1,33 @@
 // default package
 
-import java.util.ArrayList;
-import org.webrtc.RendererCommon;
+import android.graphics.RenderNode;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ke5 implements RendererCommon.RendererEvents {
-    public final /* synthetic */ ne5 a;
+public final class ke5 extends ge5 {
+    public final /* synthetic */ ne5 h;
 
     public ke5(ne5 ne5Var) {
-        this.a = ne5Var;
+        this.h = ne5Var;
+        this.e = -1;
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        ArrayList arrayList = this.a.m0;
-        for (int i = 0; i < arrayList.size(); i++) {
-            pl.r((Runnable) arrayList.get(i));
-            ((Runnable) arrayList.get(i)).run();
-        }
-        arrayList.clear();
-    }
-
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+    @Override // ie9
+    public final ef9 x(ViewGroup viewGroup, int i) {
+        fe5 fe5Var = new fe5(viewGroup.getContext());
+        fe5Var.setPadding(ul.M(22.0f), 0, ul.M(22.0f), 0);
+        ee5 ee5Var = new ee5(fe5Var);
+        ne5 ne5Var = this.h;
+        View view = ne5Var.X0;
+        RenderNode renderNode = ne5Var.V0;
+        float f = ne5Var.W0;
+        fe5 fe5Var2 = ee5Var.v;
+        fe5Var2.H = view;
+        fe5Var2.F = renderNode;
+        fe5Var2.G = f;
+        fe5Var2.setDelegate(ne5Var.Z0);
+        return ee5Var;
     }
 }

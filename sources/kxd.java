@@ -1,16 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class kxd {
-    public static final ab4 a;
-    public static final ab4[] b;
+public final class kxd extends rhc {
+    public static final Object c = new Object();
+    public Object b;
 
-    static {
-        ab4 ab4Var = new ab4("wallet", 1L);
-        ab4 ab4Var2 = new ab4("wallet_biometric_auth_keys", 1L);
-        ab4 ab4Var3 = new ab4("wallet_payment_dynamic_update", 2L);
-        a = ab4Var3;
-        b = new ab4[]{ab4Var, ab4Var2, ab4Var3, new ab4("wallet_1p_initialize_buyflow", 1L), new ab4("wallet_warm_up_ui_process", 1L), new ab4("wallet_get_setup_wizard_intent", 4L), new ab4("wallet_get_payment_card_recognition_intent", 1L)};
+    public kxd(Object obj) {
+        super((byte) 10);
+        this.b = obj;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b != c;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        Object obj = this.b;
+        Object obj2 = c;
+        if (obj != obj2) {
+            this.b = obj2;
+            return obj;
+        }
+        ka5.n();
+        return null;
     }
 }

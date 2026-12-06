@@ -1,33 +1,79 @@
 // default package
 
-import android.graphics.Typeface;
 import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
+import android.text.style.CharacterStyle;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class am2 extends MetricAffectingSpan {
-    public static final Typeface[] c;
+public final class am2 extends CharacterStyle {
     public final int a;
-    public final int b;
-
-    static {
-        Typeface typeface = Typeface.MONOSPACE;
-        c = new Typeface[]{typeface, Typeface.create(typeface, 1), Typeface.create(typeface, 2), Typeface.create(typeface, 3)};
-    }
 
     public am2(int i) {
-        this.b = i;
-        this.a = ((i & 256) != 0 ? 1 : 0) | ((i & 512) != 0 ? 2 : 0);
+        this.a = i;
     }
 
     @Override // android.text.style.CharacterStyle
     public final void updateDrawState(TextPaint textPaint) {
-        updateMeasureState(textPaint);
-    }
-
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTypeface(c[this.a]);
+        int i;
+        HashMap hashMap = ut8.b;
+        int i2 = this.a & yt7.d4;
+        switch (i2) {
+            case 8:
+            case 18:
+                i2 = 1;
+                break;
+            case 9:
+            case 10:
+            case 14:
+            case 15:
+                i2 = 3;
+                break;
+            case 11:
+            case 13:
+                i2 = 7;
+                break;
+            case 12:
+            case 16:
+            case 17:
+            case 19:
+                i2 = 4;
+                break;
+            case 20:
+                i2 = 6;
+                break;
+            case 21:
+                i2 = 2;
+                break;
+        }
+        switch (i2) {
+            case 1:
+                i = svb.xl;
+                break;
+            case 2:
+                i = svb.yl;
+                break;
+            case 3:
+                i = svb.zl;
+                break;
+            case 4:
+                i = svb.Al;
+                break;
+            case 5:
+                i = svb.Bl;
+                break;
+            case 6:
+                i = svb.Cl;
+                break;
+            case 7:
+                i = svb.Dl;
+                break;
+            default:
+                i = -1;
+                break;
+        }
+        if (i >= 0) {
+            textPaint.setColor(svb.x0(null, i, false));
+        }
     }
 }

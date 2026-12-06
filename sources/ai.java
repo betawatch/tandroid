@@ -1,40 +1,59 @@
 // default package
 
-import android.app.Activity;
-import android.widget.FrameLayout;
+import android.view.KeyEvent;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ai extends FrameLayout {
+public final /* synthetic */ class ai implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ii2[] b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ai(Activity activity, ii2[] ii2VarArr, byte b) {
-        super(activity);
+    public /* synthetic */ ai(byte b) {
         this.a = b;
-        this.b = ii2VarArr;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        ii2[] ii2VarArr = this.b;
-        switch (b) {
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        switch (this.a) {
             case 0:
-                super.onMeasure(i, i2);
-                if (ii2VarArr[0] != null) {
-                    setMeasuredDimension(getMeasuredWidth(), pl.M(7.0f) + ii2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+                ul.v1(textView);
+                break;
+            case 1:
+                if (i != 6) {
+                    break;
+                } else {
+                    ul.v1(textView);
+                    break;
+                }
+            case 2:
+                if (i == 6) {
+                    textView.clearFocus();
+                    ul.v1(textView);
                     break;
                 }
                 break;
+            case 3:
+                if (i == 6) {
+                    textView.clearFocus();
+                    ul.v1(textView);
+                    break;
+                }
+                break;
+            case 4:
+                if (i != 6) {
+                    break;
+                } else {
+                    ul.v1(textView);
+                    break;
+                }
             default:
-                super.onMeasure(i, i2);
-                if (ii2VarArr[0] != null) {
-                    setMeasuredDimension(getMeasuredWidth(), pl.M(7.0f) + ii2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+                if (i != 6) {
+                    break;
+                } else {
+                    ul.v1(textView);
                     break;
                 }
-                break;
         }
+        return false;
     }
 }

@@ -1,199 +1,130 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class sn9 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
+public final class sn9 extends kua {
+    public boolean T;
+    public final Paint U;
+    private final Path V;
+    public final RectF W;
+    public final /* synthetic */ yn9 a0;
 
-    public static void a(TL_iv.RichText richText, int i, sn9 sn9Var) {
-        if (richText != null) {
-            sn9Var.a = bt9.l(richText).length() + sn9Var.a;
-            int c = c(richText) + i;
-            if (c > sn9Var.c) {
-                sn9Var.c = c;
-            }
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sn9(yn9 yn9Var, Context context) {
+        super(context, null);
+        this.a0 = yn9Var;
+        this.U = new Paint(1);
+        this.V = new Path();
+        this.W = new RectF();
     }
 
-    public static void b(TL_iv.PageBlock pageBlock, int i, sn9 sn9Var) {
-        int i2;
-        if (pageBlock != null) {
-            if (i > sn9Var.c) {
-                sn9Var.c = i;
-            }
-            a(pageBlock.text, i, sn9Var);
-            if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
-                a(((TL_iv.pageBlockBlockquote) pageBlock).caption, i, sn9Var);
-                return;
-            }
-            if (pageBlock instanceof TL_iv.pageBlockPullquote) {
-                a(((TL_iv.pageBlockPullquote) pageBlock).caption, i, sn9Var);
-                return;
-            }
-            int i3 = 0;
-            if (pageBlock instanceof TL_iv.pageBlockBlockquoteBlocks) {
-                TL_iv.pageBlockBlockquoteBlocks pageblockblockquoteblocks = (TL_iv.pageBlockBlockquoteBlocks) pageBlock;
-                a(pageblockblockquoteblocks.caption, i, sn9Var);
-                sn9Var.b = pageblockblockquoteblocks.blocks.size() + sn9Var.b;
-                while (i3 < pageblockblockquoteblocks.blocks.size()) {
-                    b(pageblockblockquoteblocks.blocks.get(i3), i + 1, sn9Var);
-                    i3++;
-                }
-                return;
-            }
-            if (pageBlock instanceof TL_iv.pageBlockDetails) {
-                TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) pageBlock;
-                a(pageblockdetails.title, i, sn9Var);
-                sn9Var.b = pageblockdetails.blocks.size() + sn9Var.b;
-                while (i3 < pageblockdetails.blocks.size()) {
-                    b(pageblockdetails.blocks.get(i3), i + 1, sn9Var);
-                    i3++;
-                }
-                return;
-            }
-            if (pageBlock instanceof TL_iv.pageBlockList) {
-                TL_iv.pageBlockList pageblocklist = (TL_iv.pageBlockList) pageBlock;
-                sn9Var.b = pageblocklist.items.size() + sn9Var.b;
-                for (int i4 = 0; i4 < pageblocklist.items.size(); i4++) {
-                    TL_iv.PageListItem pageListItem = pageblocklist.items.get(i4);
-                    int i5 = i + 1;
-                    if (pageListItem instanceof TL_iv.TL_pageListItemText) {
-                        a(((TL_iv.TL_pageListItemText) pageListItem).text, i5, sn9Var);
-                    } else if (pageListItem instanceof TL_iv.TL_pageListItemBlocks) {
-                        ArrayList<TL_iv.PageBlock> arrayList = ((TL_iv.TL_pageListItemBlocks) pageListItem).blocks;
-                        for (int i6 = 0; i6 < arrayList.size(); i6++) {
-                            b(arrayList.get(i6), i5, sn9Var);
-                        }
-                    }
-                }
-                return;
-            }
-            if (pageBlock instanceof TL_iv.pageBlockOrderedList) {
-                TL_iv.pageBlockOrderedList pageblockorderedlist = (TL_iv.pageBlockOrderedList) pageBlock;
-                sn9Var.b = pageblockorderedlist.items.size() + sn9Var.b;
-                for (int i7 = 0; i7 < pageblockorderedlist.items.size(); i7++) {
-                    TL_iv.PageListOrderedItem pageListOrderedItem = pageblockorderedlist.items.get(i7);
-                    int i8 = i + 1;
-                    if (pageListOrderedItem instanceof TL_iv.TL_pageListOrderedItemText) {
-                        a(((TL_iv.TL_pageListOrderedItemText) pageListOrderedItem).text, i8, sn9Var);
-                    } else if (pageListOrderedItem instanceof TL_iv.TL_pageListOrderedItemBlocks) {
-                        ArrayList<TL_iv.PageBlock> arrayList2 = ((TL_iv.TL_pageListOrderedItemBlocks) pageListOrderedItem).blocks;
-                        for (int i9 = 0; i9 < arrayList2.size(); i9++) {
-                            b(arrayList2.get(i9), i8, sn9Var);
-                        }
-                    }
-                }
-                return;
-            }
-            if (pageBlock instanceof TL_iv.pageBlockTable) {
-                TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock;
-                a(pageblocktable.title, i, sn9Var);
-                ArrayList<TL_iv.pageTableRow> arrayList3 = pageblocktable.rows;
-                if (arrayList3 != null) {
-                    sn9Var.b = arrayList3.size() + sn9Var.b;
-                    for (int i10 = 0; i10 < pageblocktable.rows.size(); i10++) {
-                        TL_iv.pageTableRow pagetablerow = pageblocktable.rows.get(i10);
-                        if (pagetablerow.cells != null) {
-                            i2 = 0;
-                            for (int i11 = 0; i11 < pagetablerow.cells.size(); i11++) {
-                                TL_iv.pageTableCell pagetablecell = pagetablerow.cells.get(i11);
-                                i2 += kqb.n(pagetablecell);
-                                a(pagetablecell.text, i + 1, sn9Var);
-                            }
-                        } else {
-                            i2 = 0;
-                        }
-                        if (i2 > sn9Var.e) {
-                            sn9Var.e = i2;
-                        }
-                    }
-                    return;
-                }
-                return;
-            }
-            if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
-                ArrayList<TL_keyboard.PageButton> arrayList4 = ((TL_iv.pageBlockButtonRow) pageBlock).buttons;
-                if (arrayList4 != null) {
-                    int size = arrayList4.size();
-                    while (i3 < size) {
-                        TL_keyboard.PageButton pageButton = arrayList4.get(i3);
-                        i3++;
-                        TL_keyboard.PageButton pageButton2 = pageButton;
-                        if (pageButton2 != null) {
-                            a(pageButton2.text, i + 1, sn9Var);
-                        }
-                    }
-                    return;
-                }
-                return;
-            }
-            if (pageBlock instanceof TL_iv.pageBlockCollage) {
-                TL_iv.PageCaption pageCaption = pageBlock.caption;
-                if (pageCaption != null) {
-                    a(pageCaption.text, i, sn9Var);
-                    a(pageCaption.credit, i, sn9Var);
-                }
-                ArrayList<TL_iv.PageBlock> arrayList5 = ((TL_iv.pageBlockCollage) pageBlock).items;
-                while (i3 < arrayList5.size()) {
-                    b(arrayList5.get(i3), i + 1, sn9Var);
-                    i3++;
-                }
-                return;
-            }
-            if (pageBlock instanceof TL_iv.pageBlockSlideshow) {
-                TL_iv.PageCaption pageCaption2 = pageBlock.caption;
-                if (pageCaption2 != null) {
-                    a(pageCaption2.text, i, sn9Var);
-                    a(pageCaption2.credit, i, sn9Var);
-                }
-                ArrayList<TL_iv.PageBlock> arrayList6 = ((TL_iv.pageBlockSlideshow) pageBlock).items;
-                while (i3 < arrayList6.size()) {
-                    b(arrayList6.get(i3), i + 1, sn9Var);
-                    i3++;
-                }
-                return;
-            }
-            if (pageBlock instanceof TL_iv.pageBlockMath) {
-                String str = ((TL_iv.pageBlockMath) pageBlock).source;
-                if (str != null) {
-                    sn9Var.a = str.length() + sn9Var.a;
-                    return;
-                }
-                return;
-            }
-            TL_iv.PageCaption pageCaption3 = pageBlock.caption;
-            if (pageCaption3 == null) {
-                return;
-            }
-            a(pageCaption3.text, i, sn9Var);
-            a(pageCaption3.credit, i, sn9Var);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        yn9 yn9Var = this.a0;
+        Rect rect = yn9Var.x;
+        int r1 = svb.r1(yn9Var.J, yn9Var.getThemedColor(svb.d6));
+        Paint paint = this.U;
+        paint.setColor(r1);
+        if (!yn9Var.F || yn9Var.y == null) {
+            canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+            super.dispatchDraw(canvas);
+            return;
         }
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.W;
+        rectF.set(0.0f, 0.0f, width, height);
+        rectF.inset(-ul.M(7.0f), -ul.M(7.0f));
+        float T1 = ul.T1(ul.O(22.0f), 0.0f, yn9Var.J);
+        ul.X1(yn9Var.J, yn9Var.E, rectF, rectF);
+        rect.set(yn9Var.y.getBounds());
+        yn9Var.y.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+        yn9Var.y.s(T1);
+        yn9Var.y.setAlpha((int) ((1.0f - yn9Var.J) * 255.0f));
+        yn9Var.y.draw(canvas);
+        yn9Var.y.setBounds(rect);
+        rectF.inset(ul.M(7.0f), ul.M(7.0f));
+        canvas.drawRoundRect(rectF, T1, T1, paint);
+        if (yn9Var.w != null) {
+            canvas.save();
+            canvas.translate(ul.W1(yn9Var.J, yn9Var.H[0], yn9Var.I[0]), ul.W1(yn9Var.J, yn9Var.H[1], yn9Var.I[1]));
+            canvas.saveLayerAlpha(0.0f, 0.0f, yn9Var.w.getWidth(), yn9Var.w.getHeight(), (int) ((1.0f - yn9Var.J) * 255.0f), 31);
+            yn9Var.w.draw(canvas);
+            canvas.restore();
+            canvas.restore();
+            canvas.save();
+            canvas.translate(ul.T1(rectF.right, (yn9Var.z0.getX() + (yn9Var.b0.getX() + (yn9Var.a0.getX() + yn9Var.Z.getX()))) + yn9Var.z0.getWidth(), yn9Var.J) - yn9Var.w.p2.getWidth(), ul.T1(rectF.bottom, (yn9Var.z0.getY() + (yn9Var.b0.getY() + (yn9Var.a0.getY() + yn9Var.Z.getY()))) + yn9Var.z0.getHeight(), yn9Var.J) - yn9Var.w.p2.getHeight());
+            canvas.saveLayerAlpha(-ul.M(6.0f), -ul.M(6.0f), yn9Var.w.p2.getWidth(), yn9Var.w.p2.getHeight(), (int) ((1.0f - yn9Var.J) * 255.0f), 31);
+            yn9Var.w.p2.draw(canvas);
+            canvas.restore();
+            canvas.restore();
+        }
+        canvas.save();
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    public static int c(TL_iv.RichText richText) {
-        int i = 0;
-        if (richText == null || (richText instanceof TL_iv.textEmpty) || (richText instanceof TL_iv.textPlain) || (richText instanceof TL_iv.textCustomEmoji)) {
-            return 0;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        int action = keyEvent.getAction();
+        yn9 yn9Var = this.a0;
+        if (action == 0 && keyEvent.getKeyCode() == 47 && keyEvent.isCtrlPressed()) {
+            if (yn9Var.s0()) {
+                gu2.u(null, 2131745675, new h41(yn9Var.Y, yn9Var.getResourceProvider()), R.raw.contact_check, 36);
+                return true;
+            }
+        } else if (!yn9Var.Q.k3(keyEvent)) {
+            return super.dispatchKeyEvent(keyEvent);
         }
-        if (!(richText instanceof TL_iv.textConcat)) {
-            return c(richText.text) + 1;
+        return true;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0074, code lost:
+    
+        if (r8.getY() < r1) goto L25;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x008a  */
+    @Override // android.view.ViewGroup, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        w44 w44Var;
+        yn9 yn9Var = this.a0;
+        if (!yn9Var.Q.w3.w() || !yn9Var.Q.x3.onTouchEvent(motionEvent)) {
+            int height = (!yn9Var.D0 || (w44Var = yn9Var.B0) == null) ? (getHeight() - ul.M(60.0f)) - Math.max(Math.max(yn9Var.E0, yn9Var.U0), yn9Var.V0) : (int) w44Var.getY();
+            if (motionEvent.getAction() == 0 && yn9Var.C0 && motionEvent.getY() < height) {
+                yn9Var.h0(true);
+            }
+            if (motionEvent.getAction() == 0) {
+                if (motionEvent.getY() > ul.M(60.0f) + getPaddingTop()) {
+                }
+                if (motionEvent.getAction() == 0) {
+                    this.T = yn9Var.b0.getVisibility() == 0 && motionEvent.getY() >= ((float) ((getHeight() - ul.M(60.0f)) - Math.max(Math.max(yn9Var.E0, yn9Var.U0), yn9Var.V0)));
+                }
+                if (!this.T || !yn9Var.Q.l3(motionEvent)) {
+                    return super.dispatchTouchEvent(motionEvent);
+                }
+            }
+            if (yn9Var.Q.x3.b(motionEvent)) {
+                motionEvent.setAction(3);
+            }
+            if (motionEvent.getAction() == 0) {
+            }
+            if (!this.T) {
+            }
+            return super.dispatchTouchEvent(motionEvent);
         }
-        ArrayList<TL_iv.RichText> arrayList = ((TL_iv.textConcat) richText).texts;
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            TL_iv.RichText richText2 = arrayList.get(i2);
-            i2++;
-            i = Math.max(i, c(richText2));
-        }
-        return i;
+        return true;
     }
 }

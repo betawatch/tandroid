@@ -1,57 +1,147 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.net.Uri;
+import java.io.InterruptedIOException;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class z29 extends ta1 implements m16 {
-    public final boolean a;
+public final class z29 implements ef6 {
+    public final /* synthetic */ c39 E;
+    public final Uri b;
+    public final q9b c;
+    public final f27 d;
+    public final c39 e;
+    public final ot2 f;
+    public volatile boolean n;
+    public long s;
+    public p9c x;
+    public boolean y;
+    public final z21 h = new z21();
+    public boolean r = true;
+    public final long a = ze6.h.getAndIncrement();
+    public r93 w = b(0, null);
 
-    public z29(Object obj, Class cls, String str, String str2, int i) {
-        super(obj, cls, str, str2, (i & 1) == 1);
-        this.a = false;
+    public z29(c39 c39Var, Uri uri, l93 l93Var, f27 f27Var, c39 c39Var2, ot2 ot2Var) {
+        this.E = c39Var;
+        this.b = uri;
+        this.c = new q9b(l93Var);
+        this.d = f27Var;
+        this.e = c39Var2;
+        this.f = ot2Var;
     }
 
-    @Override // ta1
-    /* renamed from: b, reason: merged with bridge method [inline-methods] */
-    public final m16 getReflected() {
-        if (this.a) {
-            ucc.f("Kotlin reflection is not yet supported for synthetic Java properties. Please follow/upvote https://youtrack.jetbrains.com/issue/KT-55980");
-            return null;
+    @Override // ef6
+    public final void a() {
+        d93 d93Var;
+        ia4 ia4Var;
+        int i;
+        int i2 = 0;
+        String str = null;
+        while (i2 == 0 && !this.n) {
+            try {
+                long j = this.h.a;
+                r93 b = b(j, str);
+                this.w = b;
+                long open = this.c.open(b);
+                if (this.n) {
+                    return;
+                }
+                List list = (List) this.c.a.getResponseHeaders().get("ETag");
+                str = (list == null || list.isEmpty()) ? null : (String) list.get(0);
+                if (open != -1) {
+                    open += j;
+                    c39 c39Var = this.E;
+                    c39Var.I.post(new w29(c39Var, (byte) 0));
+                }
+                long j2 = open;
+                this.E.K = bq5.d(this.c.a.getResponseHeaders());
+                q9b q9bVar = this.c;
+                bq5 bq5Var = this.E.K;
+                if (bq5Var == null || (i = bq5Var.f) == -1) {
+                    d93Var = q9bVar;
+                } else {
+                    d93Var = new zp5(q9bVar, i, this);
+                    p9c y = this.E.y(new b39(0, true));
+                    this.x = y;
+                    y.g(c39.m0);
+                }
+                this.d.X(d93Var, this.b, this.c.a.getResponseHeaders(), j, j2, this.e);
+                if (this.E.K != null && (ia4Var = (ia4) this.d.c) != null) {
+                    ia4 a = ia4Var.a();
+                    if (a instanceof km7) {
+                        ((km7) a).t = true;
+                    }
+                }
+                if (this.r) {
+                    f27 f27Var = this.d;
+                    long j3 = this.s;
+                    ia4 ia4Var2 = (ia4) f27Var.c;
+                    ia4Var2.getClass();
+                    ia4Var2.d(j, j3);
+                    this.r = false;
+                }
+                while (i2 == 0 && !this.n) {
+                    try {
+                        ot2 ot2Var = this.f;
+                        synchronized (ot2Var) {
+                            while (!ot2Var.b) {
+                                ot2Var.a.getClass();
+                                ot2Var.wait();
+                            }
+                        }
+                        f27 f27Var2 = this.d;
+                        z21 z21Var = this.h;
+                        ia4 ia4Var3 = (ia4) f27Var2.c;
+                        ia4Var3.getClass();
+                        hd3 hd3Var = (hd3) f27Var2.d;
+                        hd3Var.getClass();
+                        i2 = ia4Var3.b(hd3Var, z21Var);
+                        long O = this.d.O();
+                        if (O > this.E.s + j) {
+                            this.f.d();
+                            c39 c39Var2 = this.E;
+                            c39Var2.I.post(c39Var2.H);
+                            j = O;
+                        }
+                    } catch (InterruptedException unused) {
+                        throw new InterruptedIOException();
+                    }
+                }
+                if (i2 == 1) {
+                    i2 = 0;
+                } else if (this.d.O() != -1) {
+                    this.h.a = this.d.O();
+                }
+                wpe.a(this.c);
+            } finally {
+                if (i2 != 1 && this.d.O() != -1) {
+                    this.h.a = this.d.O();
+                }
+                wpe.a(this.c);
+            }
         }
-        j16 compute = compute();
-        if (compute != this) {
-            return (m16) compute;
-        }
-        throw new vz2("Kotlin reflection implementation is not found at runtime. Make sure you have kotlin-reflect.jar in the classpath");
     }
 
-    @Override // ta1
-    public final j16 compute() {
-        return this.a ? this : super.compute();
+    public final r93 b(long j, String str) {
+        Map map = c39.l0;
+        if (str != null && !str.startsWith("W/")) {
+            cq cqVar = new cq(4);
+            cqVar.y(map.entrySet());
+            cqVar.x("If-Range", str);
+            map = cqVar.f();
+        }
+        Map map2 = Collections.EMPTY_MAP;
+        String str2 = this.E.r;
+        Uri uri = this.b;
+        u4f.l(uri, "The uri must be set.");
+        return new r93(uri, 1, null, map, j, -1L, str2, 6);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof z29) {
-            z29 z29Var = (z29) obj;
-            return getOwner().equals(z29Var.getOwner()) && getName().equals(z29Var.getName()) && getSignature().equals(z29Var.getSignature()) && yv5.a(getBoundReceiver(), z29Var.getBoundReceiver());
-        }
-        if (obj instanceof m16) {
-            return obj.equals(compute());
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return getSignature().hashCode() + ((getName().hashCode() + (getOwner().hashCode() * 31)) * 31);
-    }
-
-    public final String toString() {
-        j16 compute = compute();
-        if (compute != this) {
-            return compute.toString();
-        }
-        return "property " + getName() + " (Kotlin reflection is not available)";
+    @Override // ef6
+    public final void c() {
+        this.n = true;
     }
 }

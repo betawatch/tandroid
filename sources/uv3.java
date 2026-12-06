@@ -1,63 +1,62 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RectShape;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class uv3 extends ShapeDrawable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ EditTextBoldCursor b;
+public final class uv3 implements TextWatcher {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ fw3 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ wv3 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uv3(EditTextBoldCursor editTextBoldCursor, RectShape rectShape) {
-        super(rectShape);
-        this.b = editTextBoldCursor;
+    public uv3(wv3 wv3Var, int i, fw3 fw3Var, boolean z) {
+        this.d = wv3Var;
+        this.a = i;
+        this.b = fw3Var;
+        this.c = z;
     }
 
-    @Override // android.graphics.drawable.ShapeDrawable, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        switch (b) {
-            case 0:
-                super.draw(canvas);
-                editTextBoldCursor.H0 = true;
-                break;
-            default:
-                if (!editTextBoldCursor.e1) {
-                    super.draw(canvas);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        wv3 wv3Var = this.d;
+        boolean z = wv3Var.a;
+        int i = this.a;
+        if (!z) {
+            if (i > 0 && editable != null && editable.length() > i) {
+                wv3Var.a = true;
+                CharSequence subSequence = editable.subSequence(0, i);
+                fw3 fw3Var = this.b;
+                fw3Var.setText(subSequence);
+                fw3Var.setSelection(fw3Var.length());
+                wv3Var.a = false;
+            }
+            wv3Var.b(editable);
+        }
+        if (this.c) {
+            while (true) {
+                int indexOf = editable.toString().indexOf("\n");
+                if (indexOf < 0) {
                     break;
                 } else {
-                    editTextBoldCursor.H0 = true;
-                    break;
+                    editable.delete(indexOf, indexOf + 1);
                 }
+            }
         }
+        zn znVar = wv3Var.y;
+        if (znVar == null || i <= 0) {
+            return;
+        }
+        znVar.a();
+        wv3Var.c();
     }
 
-    @Override // android.graphics.drawable.ShapeDrawable, android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 1:
-                return pl.M(this.b.j0 + 20);
-            default:
-                return super.getIntrinsicHeight();
-        }
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
-    @Override // android.graphics.drawable.ShapeDrawable, android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 1:
-                return pl.M(this.b.F0);
-            default:
-                return super.getIntrinsicWidth();
-        }
-    }
-
-    public uv3(EditTextBoldCursor editTextBoldCursor) {
-        this.b = editTextBoldCursor;
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

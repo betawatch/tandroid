@@ -1,290 +1,226 @@
 // default package
 
-import android.content.Context;
 import java.util.ArrayList;
-import java.util.TreeMap;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class h01 implements Runnable {
-    public final /* synthetic */ byte a = 2;
-    public final /* synthetic */ int b;
+public final /* synthetic */ class h01 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b11 b;
     public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
 
-    public /* synthetic */ h01(w01 w01Var, int i, u01 u01Var, int i2, m01 m01Var, n01 n01Var) {
-        this.d = w01Var;
-        this.b = i;
-        this.e = u01Var;
-        this.c = i2;
-        this.f = m01Var;
-        this.h = n01Var;
+    public /* synthetic */ h01(b11 b11Var, int i, byte b) {
+        this.a = b;
+        this.b = b11Var;
+        this.c = i;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r10v18 */
-    /* JADX WARN: Type inference failed for: r10v20 */
-    /* JADX WARN: Type inference failed for: r10v25 */
-    /* JADX WARN: Type inference failed for: r10v26 */
-    /* JADX WARN: Type inference failed for: r10v29 */
-    /* JADX WARN: Type inference failed for: r13v14, types: [ag6] */
-    /* JADX WARN: Type inference failed for: r6v10, types: [ag6] */
-    /* JADX WARN: Type inference failed for: r7v0 */
-    /* JADX WARN: Type inference failed for: r7v17 */
-    /* JADX WARN: Type inference failed for: r7v6, types: [boolean, int] */
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        String str;
-        String str2;
-        String str3;
-        ?? r10;
-        String p;
-        byte b = this.a;
-        int i2 = this.c;
-        byte b2 = 3;
-        ?? r7 = 0;
-        int i3 = this.b;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        switch (b) {
+    public final void a(final long j) {
+        switch (this.a) {
             case 0:
-                w01 w01Var = (w01) obj4;
-                u01 u01Var = (u01) obj3;
-                m01 m01Var = (m01) obj2;
-                n01 n01Var = (n01) obj;
-                if (i3 == w01Var.b) {
-                    int i4 = u01Var.f;
-                    String str4 = u01Var.a;
-                    if (i4 == i2) {
-                        TreeMap treeMap = w01Var.d;
-                        long j = m01Var.a;
-                        if (treeMap.get(Long.valueOf(j)) == m01Var && m01Var.k.get(str4) == u01Var && u01Var.d != null) {
-                            l01 l01Var = w01Var.a;
-                            long h = l01Var.h();
-                            u01Var.d = null;
-                            w01Var.v--;
-                            byte b3 = n01Var.a;
-                            if (b3 == 0) {
-                                u01Var.i = n01Var.b;
-                                int i5 = n01Var.c;
-                                u01Var.j = i5;
-                                m01Var.l += i5;
-                                w01Var.x(u01Var.c, i5);
-                                w01Var.J.put(str4, Integer.valueOf(u01Var.c));
-                                w01Var.i(m01Var, h);
-                                break;
-                            } else if (b3 == 1) {
-                                w01Var.A(u01Var.g, h, u01Var.h);
-                                u01Var.e = l01Var.j(new sv0(w01Var, m01Var, u01Var, (byte) 5), 100L);
-                                break;
-                            } else if (b3 == 2) {
-                                StringBuilder o = xq8.o(j, "resync at video ", " ch ");
-                                o.append(u01Var.b);
-                                l01Var.a(o.toString());
-                                w01Var.z(n01Var.d);
-                                break;
-                            } else if (b3 == 3) {
-                                l01Var.a("rejoin needed at video " + j);
-                                w01Var.e(false);
-                                w01Var.c = (byte) 3;
-                                w01Var.o = h;
-                                l01Var.f();
-                                break;
-                            }
-                        }
-                    }
-                }
-                break;
-            case 1:
-                f42 f42Var = (f42) obj4;
-                ArrayList arrayList = (ArrayList) obj2;
-                ArrayList arrayList2 = (ArrayList) obj;
-                f42Var.getClass();
-                String lowerCase = ((String) obj3).trim().toLowerCase();
-                if (lowerCase.length() != 0) {
-                    String S0 = ag6.D0().S0(lowerCase, true, false);
-                    if (lowerCase.equals(S0) || S0.length() == 0) {
-                        S0 = null;
-                    }
-                    int i6 = (S0 != null ? 1 : 0) + 1;
-                    String[] strArr = new String[i6];
-                    strArr[0] = lowerCase;
-                    if (S0 != null) {
-                        strArr[1] = S0;
-                    }
-                    ArrayList arrayList3 = new ArrayList();
-                    ArrayList arrayList4 = new ArrayList();
-                    LongSparseIntArray longSparseIntArray = new LongSparseIntArray();
-                    int i7 = 0;
-                    while (i7 < arrayList.size()) {
-                        fx2 fx2Var = (fx2) arrayList.get(i7);
-                        f42 f42Var2 = f42Var;
-                        String lowerCase2 = ix2.m(r7, fx2Var.i, fx2Var.j).toLowerCase();
-                        ArrayList arrayList5 = arrayList;
-                        String S02 = ag6.D0().S0(lowerCase2, true, r7);
-                        TLRPC.User user = fx2Var.m;
-                        String[] strArr2 = strArr;
-                        if (user != null) {
-                            String lowerCase3 = ix2.m(r7, user.first_name, user.last_name).toLowerCase();
-                            str2 = ag6.D0().S0(lowerCase2, true, r7);
-                            str = lowerCase3;
-                        } else {
-                            str = null;
-                            str2 = null;
-                        }
-                        if (lowerCase2.equals(S02)) {
-                            S02 = null;
-                        }
-                        boolean z = r7;
-                        int i8 = r7;
-                        while (i8 < i6) {
-                            int i9 = i8;
-                            String str5 = strArr2[i9];
-                            if ((str == null || !(str.startsWith(str5) || io9.s(" ", str5, str))) && (str2 == null || !(str2.startsWith(str5) || io9.s(" ", str5, str2)))) {
-                                str3 = str;
-                                TLRPC.User user2 = fx2Var.m;
-                                r10 = (user2 == null || (p = bjc.p(user2)) == null || !p.startsWith(str5)) ? (lowerCase2.startsWith(str5) || io9.s(" ", str5, lowerCase2) || (S02 != null && (S02.startsWith(str5) || io9.s(" ", str5, S02)))) ? 3 : z : 2;
-                            } else {
-                                str3 = str;
-                                r10 = 1;
-                            }
-                            String str6 = lowerCase2;
-                            if (r10 == 0 || (fx2Var.e.isEmpty() && fx2Var.g.isEmpty())) {
-                                lowerCase2 = str6;
-                                z = r10;
-                                str = str3;
-                                i8 = i9 + 1;
-                            } else {
-                                if (r10 == 3) {
-                                    arrayList4.add(pl.s0(fx2Var.i, fx2Var.j, str5));
-                                } else {
-                                    TLRPC.User user3 = fx2Var.m;
-                                    if (r10 == 1) {
-                                        arrayList4.add(pl.s0(user3.first_name, user3.last_name, str5));
+                final b11 b11Var = this.b;
+                q01 q01Var = b11Var.a;
+                final byte b = 1;
+                final int i = this.c;
+                q01Var.j(new Runnable() { // from class: j01
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b2 = b;
+                        long j2 = j;
+                        int i2 = i;
+                        b11 b11Var2 = b11Var;
+                        byte b3 = 0;
+                        switch (b2) {
+                            case 0:
+                                ArrayList arrayList = b11Var2.P;
+                                q01 q01Var2 = b11Var2.a;
+                                if (i2 == b11Var2.b && b11Var2.c == 1) {
+                                    if (j2 > 0) {
+                                        b11Var2.j = j2;
+                                        b11Var2.k = q01Var2.h();
+                                        long min = Math.min(Math.max(j2 - 30000, j2 - (Math.min(b11Var2.i * 1000, 1000L) + 3000)), j2 - 1000);
+                                        if (min > 0) {
+                                            b11Var2.c = (byte) 2;
+                                            long j3 = b11Var2.f;
+                                            if (j3 < 0) {
+                                                StringBuilder o = er8.o(j2, "edge ", ", starting at ");
+                                                o.append(min);
+                                                q01Var2.a(o.toString());
+                                                b11Var2.g = min;
+                                                b11Var2.e = b11.m(min);
+                                            } else if (!b11Var2.F && j2 < j3 - 30000) {
+                                                StringBuilder o2 = er8.o(j2, "edge ", " behind the buffer at ");
+                                                o2.append(b11Var2.f);
+                                                o2.append(": a new timeline, starting at ");
+                                                o2.append(min);
+                                                q01Var2.a(o2.toString());
+                                                b11Var2.e(true);
+                                                int size = arrayList.size();
+                                                int i3 = 0;
+                                                while (i3 < size) {
+                                                    Object obj = arrayList.get(i3);
+                                                    i3++;
+                                                    b11Var2.f((w01) obj);
+                                                }
+                                                arrayList.clear();
+                                                b11Var2.h = false;
+                                                b11Var2.g = min;
+                                                b11Var2.e = b11.m(min);
+                                            } else if (min <= j3) {
+                                                b11Var2.e = Math.max(b11Var2.e, b11Var2.b());
+                                                StringBuilder o3 = er8.o(j2, "edge ", ", anchor ");
+                                                o3.append(min);
+                                                o3.append(" inside the buffer, continuing at ");
+                                                o3.append(b11Var2.e);
+                                                q01Var2.a(o3.toString());
+                                            } else {
+                                                StringBuilder o4 = er8.o(j2, "edge ", ", jumping to ");
+                                                o4.append(min);
+                                                q01Var2.a(o4.toString());
+                                                b11Var2.e(true);
+                                                int size2 = arrayList.size();
+                                                int i4 = 0;
+                                                while (i4 < size2) {
+                                                    Object obj2 = arrayList.get(i4);
+                                                    i4++;
+                                                    b11Var2.f((w01) obj2);
+                                                }
+                                                arrayList.clear();
+                                                b11Var2.h = false;
+                                                b11Var2.g = min;
+                                                b11Var2.e = b11.m(min);
+                                            }
+                                            b11Var2.w();
+                                            break;
+                                        } else {
+                                            b11.d(b11Var2.m);
+                                            b11Var2.m = q01Var2.j(new k01(b11Var2, b3), 1000L);
+                                            break;
+                                        }
                                     } else {
-                                        arrayList4.add(pl.s0("@" + bjc.p(user3), null, "@" + str5));
+                                        b11.d(b11Var2.m);
+                                        b11Var2.m = q01Var2.j(new k01(b11Var2, b3), 1000L);
+                                        break;
                                     }
                                 }
-                                TLRPC.User user4 = fx2Var.m;
-                                if (user4 != null) {
-                                    longSparseIntArray.put(user4.id, 1);
+                                break;
+                            default:
+                                if (i2 == b11Var2.b) {
+                                    b11Var2.s = false;
+                                    if (b11Var2.c == 2 && j2 > 0) {
+                                        b11Var2.j = j2;
+                                        b11Var2.k = b11Var2.a.h();
+                                        b11Var2.E();
+                                        break;
+                                    }
                                 }
-                                arrayList3.add(fx2Var);
-                                i7++;
-                                f42Var = f42Var2;
-                                arrayList = arrayList5;
-                                strArr = strArr2;
-                                r7 = 0;
-                            }
+                                break;
                         }
-                        i7++;
-                        f42Var = f42Var2;
-                        arrayList = arrayList5;
-                        strArr = strArr2;
-                        r7 = 0;
                     }
-                    f42 f42Var3 = f42Var;
-                    String[] strArr3 = strArr;
-                    int i10 = 0;
-                    while (i10 < arrayList2.size()) {
-                        TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) arrayList2.get(i10);
-                        if (longSparseIntArray.indexOfKey(tL_contact.user_id) < 0) {
-                            TLRPC.User X1 = kh7.s1(i3).X1(Long.valueOf(tL_contact.user_id));
-                            String lowerCase4 = ix2.m(0, X1.first_name, X1.last_name).toLowerCase();
-                            String S03 = ag6.D0().S0(lowerCase4, true, false);
-                            if (lowerCase4.equals(S03)) {
-                                S03 = null;
-                            }
-                            int i11 = 0;
-                            char c = 0;
-                            while (i11 < i6) {
-                                String str7 = strArr3[i11];
-                                if (lowerCase4.startsWith(str7) || io9.s(" ", str7, lowerCase4) || (S03 != null && (S03.startsWith(str7) || io9.s(" ", str7, S03)))) {
-                                    i = i10;
-                                    c = 1;
-                                } else {
-                                    i = i10;
-                                    String p2 = bjc.p(X1);
-                                    if (p2 != null && p2.startsWith(str7)) {
-                                        c = 2;
-                                    }
-                                }
-                                if (c == 0 || X1.phone == null) {
-                                    i11++;
-                                    i10 = i;
-                                } else {
-                                    if (c == 1) {
-                                        arrayList4.add(pl.s0(X1.first_name, X1.last_name, str7));
-                                    } else {
-                                        arrayList4.add(pl.s0("@" + bjc.p(X1), null, "@" + str7));
-                                    }
-                                    arrayList3.add(X1);
-                                    i10 = i + 1;
-                                }
-                            }
-                        }
-                        i = i10;
-                        i10 = i + 1;
-                    }
-                    pl.e3(new pt6((Object) f42Var3, this.c, (Object) arrayList3, (Object) arrayList4, (byte) 14));
-                    break;
-                } else {
-                    f42Var.h = -1;
-                    pl.e3(new pt6((Object) f42Var, f42Var.h, (Object) new ArrayList(), (Object) new ArrayList(), (byte) 14));
-                    break;
-                }
-                break;
-            case 2:
-                ty7 ty7Var = (ty7) obj;
-                cz7.e(this.b, this.c, ty7Var.j(), new py7(ty7Var, b2), (hvb) obj2, (Context) obj4, (TLRPC.TL_messageActionStarGiftOnchainOffer) obj3);
+                }, 0L);
                 break;
             default:
-                tm9 tm9Var = (tm9) obj3;
-                mtb mtbVar = (mtb) obj2;
-                yl9 yl9Var = (yl9) obj;
-                zl9 zl9Var = (zl9) ((cq4) obj4).c;
-                if (tm9Var.length() >= i3 && tm9Var.getSelectionStart() != tm9Var.getSelectionEnd() && mtbVar.i0(yl9Var.V0(), 0, i2, i3)) {
-                    zl9Var.d = true;
-                    tm9Var.setSelection(i3);
-                    zl9Var.d = false;
-                    break;
-                }
+                final b11 b11Var2 = this.b;
+                q01 q01Var2 = b11Var2.a;
+                final byte b2 = 0;
+                final int i2 = this.c;
+                q01Var2.j(new Runnable() { // from class: j01
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b22 = b2;
+                        long j2 = j;
+                        int i22 = i2;
+                        b11 b11Var22 = b11Var2;
+                        byte b3 = 0;
+                        switch (b22) {
+                            case 0:
+                                ArrayList arrayList = b11Var22.P;
+                                q01 q01Var22 = b11Var22.a;
+                                if (i22 == b11Var22.b && b11Var22.c == 1) {
+                                    if (j2 > 0) {
+                                        b11Var22.j = j2;
+                                        b11Var22.k = q01Var22.h();
+                                        long min = Math.min(Math.max(j2 - 30000, j2 - (Math.min(b11Var22.i * 1000, 1000L) + 3000)), j2 - 1000);
+                                        if (min > 0) {
+                                            b11Var22.c = (byte) 2;
+                                            long j3 = b11Var22.f;
+                                            if (j3 < 0) {
+                                                StringBuilder o = er8.o(j2, "edge ", ", starting at ");
+                                                o.append(min);
+                                                q01Var22.a(o.toString());
+                                                b11Var22.g = min;
+                                                b11Var22.e = b11.m(min);
+                                            } else if (!b11Var22.F && j2 < j3 - 30000) {
+                                                StringBuilder o2 = er8.o(j2, "edge ", " behind the buffer at ");
+                                                o2.append(b11Var22.f);
+                                                o2.append(": a new timeline, starting at ");
+                                                o2.append(min);
+                                                q01Var22.a(o2.toString());
+                                                b11Var22.e(true);
+                                                int size = arrayList.size();
+                                                int i3 = 0;
+                                                while (i3 < size) {
+                                                    Object obj = arrayList.get(i3);
+                                                    i3++;
+                                                    b11Var22.f((w01) obj);
+                                                }
+                                                arrayList.clear();
+                                                b11Var22.h = false;
+                                                b11Var22.g = min;
+                                                b11Var22.e = b11.m(min);
+                                            } else if (min <= j3) {
+                                                b11Var22.e = Math.max(b11Var22.e, b11Var22.b());
+                                                StringBuilder o3 = er8.o(j2, "edge ", ", anchor ");
+                                                o3.append(min);
+                                                o3.append(" inside the buffer, continuing at ");
+                                                o3.append(b11Var22.e);
+                                                q01Var22.a(o3.toString());
+                                            } else {
+                                                StringBuilder o4 = er8.o(j2, "edge ", ", jumping to ");
+                                                o4.append(min);
+                                                q01Var22.a(o4.toString());
+                                                b11Var22.e(true);
+                                                int size2 = arrayList.size();
+                                                int i4 = 0;
+                                                while (i4 < size2) {
+                                                    Object obj2 = arrayList.get(i4);
+                                                    i4++;
+                                                    b11Var22.f((w01) obj2);
+                                                }
+                                                arrayList.clear();
+                                                b11Var22.h = false;
+                                                b11Var22.g = min;
+                                                b11Var22.e = b11.m(min);
+                                            }
+                                            b11Var22.w();
+                                            break;
+                                        } else {
+                                            b11.d(b11Var22.m);
+                                            b11Var22.m = q01Var22.j(new k01(b11Var22, b3), 1000L);
+                                            break;
+                                        }
+                                    } else {
+                                        b11.d(b11Var22.m);
+                                        b11Var22.m = q01Var22.j(new k01(b11Var22, b3), 1000L);
+                                        break;
+                                    }
+                                }
+                                break;
+                            default:
+                                if (i22 == b11Var22.b) {
+                                    b11Var22.s = false;
+                                    if (b11Var22.c == 2 && j2 > 0) {
+                                        b11Var22.j = j2;
+                                        b11Var22.k = b11Var22.a.h();
+                                        b11Var22.E();
+                                        break;
+                                    }
+                                }
+                                break;
+                        }
+                    }
+                }, 0L);
                 break;
         }
-    }
-
-    public /* synthetic */ h01(f42 f42Var, String str, ArrayList arrayList, ArrayList arrayList2, int i, int i2) {
-        this.d = f42Var;
-        this.e = str;
-        this.f = arrayList;
-        this.h = arrayList2;
-        this.b = i;
-        this.c = i2;
-    }
-
-    public /* synthetic */ h01(cq4 cq4Var, tm9 tm9Var, int i, mtb mtbVar, yl9 yl9Var, int i2) {
-        this.d = cq4Var;
-        this.e = tm9Var;
-        this.b = i;
-        this.f = mtbVar;
-        this.h = yl9Var;
-        this.c = i2;
-    }
-
-    public /* synthetic */ h01(Context context, int i, int i2, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer, hvb hvbVar, ty7 ty7Var) {
-        this.d = context;
-        this.b = i;
-        this.c = i2;
-        this.e = tL_messageActionStarGiftOnchainOffer;
-        this.f = hvbVar;
-        this.h = ty7Var;
     }
 }

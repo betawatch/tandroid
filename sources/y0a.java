@@ -1,118 +1,105 @@
 // default package
 
-import android.content.Context;
-import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteOpenHelper;
-import java.util.Arrays;
-import java.util.List;
+import android.app.Application;
+import android.os.Bundle;
+import java.lang.reflect.Constructor;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class y0a extends SQLiteOpenHelper {
-    public static final String c = "INSERT INTO global_log_event_state VALUES (" + System.currentTimeMillis() + ")";
-    public static final byte d = 7;
-    public static final List e = Arrays.asList(new x0a((byte) 0), new x0a((byte) 1), new x0a((byte) 2), new x0a((byte) 3), new x0a((byte) 4), new x0a((byte) 5), new x0a((byte) 6));
-    public final int a;
-    public boolean b;
+public final class y0a implements opc {
+    public final Application a;
+    public final npc b;
+    public final Bundle c;
+    public final m76 d;
+    public final gp e;
 
-    public y0a(int i, Context context, String str) {
-        super(context, str, (SQLiteDatabase.CursorFactory) null, i);
-        this.b = false;
-        this.a = i;
-    }
-
-    public static void a(SQLiteDatabase sQLiteDatabase, int i, int i2) {
-        List list = e;
-        if (i2 > list.size()) {
-            StringBuilder o = zt2.o("Migration from ", i, " to ", i2, " was requested, but cannot be performed. Only ");
-            o.append(list.size());
-            o.append(" migrations are provided");
-            throw new IllegalArgumentException(o.toString());
-        }
-        while (i < i2) {
-            switch (((x0a) list.get(i)).a) {
-                case 0:
-                    sQLiteDatabase.execSQL("CREATE TABLE events (_id INTEGER PRIMARY KEY, context_id INTEGER NOT NULL, transport_name TEXT NOT NULL, timestamp_ms INTEGER NOT NULL, uptime_ms INTEGER NOT NULL, payload BLOB NOT NULL, code INTEGER, num_attempts INTEGER NOT NULL,FOREIGN KEY (context_id) REFERENCES transport_contexts(_id) ON DELETE CASCADE)");
-                    sQLiteDatabase.execSQL("CREATE TABLE event_metadata (_id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL, name TEXT NOT NULL, value TEXT NOT NULL,FOREIGN KEY (event_id) REFERENCES events(_id) ON DELETE CASCADE)");
-                    sQLiteDatabase.execSQL("CREATE TABLE transport_contexts (_id INTEGER PRIMARY KEY, backend_name TEXT NOT NULL, priority INTEGER NOT NULL, next_request_ms INTEGER NOT NULL)");
-                    sQLiteDatabase.execSQL("CREATE INDEX events_backend_id on events(context_id)");
-                    sQLiteDatabase.execSQL("CREATE UNIQUE INDEX contexts_backend_priority on transport_contexts(backend_name, priority)");
-                    break;
-                case 1:
-                    sQLiteDatabase.execSQL("ALTER TABLE transport_contexts ADD COLUMN extras BLOB");
-                    sQLiteDatabase.execSQL("CREATE UNIQUE INDEX contexts_backend_priority_extras on transport_contexts(backend_name, priority, extras)");
-                    sQLiteDatabase.execSQL("DROP INDEX contexts_backend_priority");
-                    break;
-                case 2:
-                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN payload_encoding TEXT");
-                    break;
-                case 3:
-                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN inline BOOLEAN NOT NULL DEFAULT 1");
-                    sQLiteDatabase.execSQL("DROP TABLE IF EXISTS event_payloads");
-                    sQLiteDatabase.execSQL("CREATE TABLE event_payloads (sequence_num INTEGER NOT NULL, event_id INTEGER NOT NULL, bytes BLOB NOT NULL,FOREIGN KEY (event_id) REFERENCES events(_id) ON DELETE CASCADE,PRIMARY KEY (sequence_num, event_id))");
-                    break;
-                case 4:
-                    sQLiteDatabase.execSQL("DROP TABLE IF EXISTS log_event_dropped");
-                    sQLiteDatabase.execSQL("DROP TABLE IF EXISTS global_log_event_state");
-                    sQLiteDatabase.execSQL("CREATE TABLE log_event_dropped (log_source VARCHAR(45) NOT NULL,reason INTEGER NOT NULL,events_dropped_count BIGINT NOT NULL,PRIMARY KEY(log_source, reason))");
-                    sQLiteDatabase.execSQL("CREATE TABLE global_log_event_state (last_metrics_upload_ms BIGINT PRIMARY KEY)");
-                    sQLiteDatabase.execSQL(c);
-                    break;
-                case 5:
-                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN product_id INTEGER");
-                    break;
-                default:
-                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN pseudonymous_id TEXT");
-                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN experiment_ids_clear_blob BLOB");
-                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN experiment_ids_encrypted_blob BLOB");
-                    break;
+    public y0a(Application application, x0a x0aVar, Bundle bundle) {
+        npc npcVar;
+        this.e = x0aVar.g();
+        this.d = x0aVar.m();
+        this.c = bundle;
+        this.a = application;
+        if (application != null) {
+            npcVar = npc.H;
+            if (npcVar == null) {
+                npcVar = new npc(application);
+                npc.H = npcVar;
             }
-            i++;
+        } else {
+            npcVar = new npc(null);
         }
+        this.b = npcVar;
     }
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
-    public final void onConfigure(SQLiteDatabase sQLiteDatabase) {
-        this.b = true;
-        sQLiteDatabase.rawQuery("PRAGMA busy_timeout=0;", new String[0]).close();
-        sQLiteDatabase.setForeignKeyConstraintsEnabled(true);
+    @Override // opc
+    public final lpc e(Class cls, g43 g43Var) {
+        AutoCloseable autoCloseable;
+        Application application;
+        g43Var.getClass();
+        String str = (String) g43Var.b(lcf.e);
+        if (str == null) {
+            fpb.c("VIEW_MODEL_KEY must always be provided by ViewModelProvider");
+            return null;
+        }
+        byte b = 1;
+        if (g43Var.b(ypd.a) != null && g43Var.b(ypd.b) != null) {
+            Application application2 = (Application) g43Var.b(npc.I);
+            boolean isAssignableFrom = vl.class.isAssignableFrom(cls);
+            Constructor a = (!isAssignableFrom || application2 == null) ? z0a.a(cls, z0a.b) : z0a.a(cls, z0a.a);
+            return a == null ? this.b.e(cls, g43Var) : (!isAssignableFrom || application2 == null) ? z0a.b(cls, a, ypd.a(g43Var)) : z0a.b(cls, a, application2, ypd.a(g43Var));
+        }
+        if (this.d == null) {
+            fpb.c("SAVED_STATE_REGISTRY_OWNER_KEY andVIEW_MODEL_STORE_OWNER_KEY must be provided in the creation extras tosuccessfully create a ViewModel.");
+            return null;
+        }
+        m76 m76Var = this.d;
+        if (m76Var == null) {
+            lec.f("SavedStateViewModelFactory constructed with empty constructor supports only calls to create(modelClass: Class<T>, extras: CreationExtras).");
+            return null;
+        }
+        boolean isAssignableFrom2 = vl.class.isAssignableFrom(cls);
+        Constructor a2 = (!isAssignableFrom2 || this.a == null) ? z0a.a(cls, z0a.b) : z0a.a(cls, z0a.a);
+        if (a2 == null) {
+            if (this.a != null) {
+                return this.b.h(cls);
+            }
+            zj5 zj5Var = zj5.F;
+            if (zj5Var == null) {
+                zj5Var = new zj5((byte) 29);
+                zj5.F = zj5Var;
+            }
+            return zj5Var.h(cls);
+        }
+        gp gpVar = this.e;
+        gpVar.getClass();
+        Bundle bundle = this.c;
+        Bundle c = gpVar.c(str);
+        Class[] clsArr = q0a.f;
+        q0a a3 = z6f.a(c, bundle);
+        r0a r0aVar = new r0a(str, a3);
+        r0aVar.a(gpVar, m76Var);
+        l76 l76Var = ((w76) m76Var).b;
+        if (l76Var == l76.b || l76Var.compareTo(l76.d) >= 0) {
+            gpVar.g();
+        } else {
+            m76Var.a(new ge3(m76Var, gpVar, b));
+        }
+        lpc b2 = (!isAssignableFrom2 || (application = this.a) == null) ? z0a.b(cls, a2, a3) : z0a.b(cls, a2, application, a3);
+        b2.getClass();
+        mpc mpcVar = b2.a;
+        if (mpcVar.d) {
+            mpc.a(r0aVar);
+            return b2;
+        }
+        synchronized (mpcVar.a) {
+            autoCloseable = (AutoCloseable) mpcVar.b.put("androidx.lifecycle.savedstate.vm.tag", r0aVar);
+        }
+        mpc.a(autoCloseable);
+        return b2;
     }
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
-    public final void onCreate(SQLiteDatabase sQLiteDatabase) {
-        if (!this.b) {
-            onConfigure(sQLiteDatabase);
-        }
-        a(sQLiteDatabase, 0, this.a);
-    }
-
-    @Override // android.database.sqlite.SQLiteOpenHelper
-    public final void onDowngrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
-        sQLiteDatabase.execSQL("DROP TABLE events");
-        sQLiteDatabase.execSQL("DROP TABLE event_metadata");
-        sQLiteDatabase.execSQL("DROP TABLE transport_contexts");
-        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS event_payloads");
-        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS log_event_dropped");
-        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS global_log_event_state");
-        if (!this.b) {
-            onConfigure(sQLiteDatabase);
-        }
-        a(sQLiteDatabase, 0, i2);
-    }
-
-    @Override // android.database.sqlite.SQLiteOpenHelper
-    public final void onOpen(SQLiteDatabase sQLiteDatabase) {
-        if (this.b) {
-            return;
-        }
-        onConfigure(sQLiteDatabase);
-    }
-
-    @Override // android.database.sqlite.SQLiteOpenHelper
-    public final void onUpgrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
-        if (!this.b) {
-            onConfigure(sQLiteDatabase);
-        }
-        a(sQLiteDatabase, i, i2);
+    @Override // opc
+    public final /* synthetic */ lpc i(ek2 ek2Var, g43 g43Var) {
+        return pvb.a(this, ek2Var, g43Var);
     }
 }

@@ -1,38 +1,37 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ln0 implements fkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicBoolean b;
-    public final /* synthetic */ k11 c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class ln0 {
+    public final String a;
+    public volatile boolean b;
+    public volatile boolean c;
+    public volatile boolean d;
 
-    public /* synthetic */ ln0(AtomicBoolean atomicBoolean, k11 k11Var, byte b) {
-        this.a = b;
-        this.b = atomicBoolean;
-        this.c = k11Var;
+    public ln0(String str) {
+        this.a = str;
     }
 
-    @Override // fkc
-    public final void a(Object obj) {
-        byte b = this.a;
-        k11 k11Var = this.c;
-        AtomicBoolean atomicBoolean = this.b;
-        switch (b) {
-            case 0:
-                if (!atomicBoolean.get()) {
-                    k11Var.b();
-                    break;
-                }
-                break;
-            default:
-                if (!atomicBoolean.get() && k11Var != null) {
-                    k11Var.b();
-                    break;
-                }
-                break;
+    public final void a() {
+        if (this.b) {
+            return;
         }
+        synchronized (this) {
+            if (!this.b) {
+                SharedPreferences sharedPreferences = eja.a;
+                this.c = sharedPreferences.contains(this.a);
+                this.d = sharedPreferences.getBoolean(this.a, true);
+                this.b = true;
+            }
+        }
+    }
+
+    public final synchronized void b(boolean z) {
+        this.d = z;
+        this.c = true;
+        this.b = true;
+        eja.a.edit().putBoolean(this.a, z).apply();
     }
 }

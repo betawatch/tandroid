@@ -1,40 +1,38 @@
 // default package
 
-import java.io.FileOutputStream;
-import java.io.OutputStream;
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class egc extends OutputStream {
-    public final FileOutputStream a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class egc extends URLSpan {
+    public final jub a;
+    public boolean b;
 
-    public egc(FileOutputStream fileOutputStream) {
-        this.a = fileOutputStream;
+    public egc(String str, jub jubVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = jubVar;
     }
 
-    @Override // java.io.OutputStream, java.io.Flushable
-    public final void flush() {
-        this.a.flush();
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        if (this.b && (view.getContext() instanceof LaunchActivity)) {
+            ((LaunchActivity) view.getContext()).X0 = true;
+        }
+        q11.r(view.getContext(), Uri.parse(getURL()), true, true);
     }
 
-    @Override // java.io.OutputStream
-    public final void write(byte[] bArr) {
-        bArr.getClass();
-        this.a.write(bArr);
-    }
-
-    @Override // java.io.OutputStream
-    public final void write(int i) {
-        this.a.write(i);
-    }
-
-    @Override // java.io.OutputStream
-    public final void write(byte[] bArr, int i, int i2) {
-        bArr.getClass();
-        this.a.write(bArr, i, i2);
-    }
-
-    @Override // java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        jub jubVar = this.a;
+        if (jubVar != null) {
+            jubVar.a(textPaint);
+            textPaint.setUnderlineText(textPaint.linkColor == color);
+        }
     }
 }

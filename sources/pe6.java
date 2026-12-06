@@ -1,154 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.SurfaceTexture;
-import android.os.SystemClock;
-import android.view.Surface;
-import android.view.TextureView;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
+import android.provider.Settings;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class pe6 extends TextureView implements iy9, TextureView.SurfaceTextureListener {
-    public final yi4 a;
-    public volatile Surface b;
-    public volatile boolean c;
-    public int d;
-    public int e;
+public final /* synthetic */ class pe6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ re6 b;
 
-    public pe6(Context context, yi4 yi4Var) {
-        super(context);
-        this.a = yi4Var;
-        setOpaque(false);
-        setSurfaceTextureListener(this);
+    public /* synthetic */ pe6(re6 re6Var, byte b) {
+        this.a = b;
+        this.b = re6Var;
     }
 
-    @Override // iy9
-    public final void a(int i, int i2) {
-        pl.e3(new ot((Object) this, i, i2, (byte) 9));
-    }
-
-    @Override // iy9
-    public final boolean b() {
-        return this.c;
-    }
-
-    public final void c() {
-        this.c = isAttachedToWindow() && getWindowVisibility() == 0 && isShown();
-    }
-
-    @Override // iy9
-    public Surface getSurface() {
-        return this.b;
-    }
-
-    public int getVideoHeight() {
-        return this.e;
-    }
-
-    public int getVideoWidth() {
-        return this.d;
-    }
-
-    @Override // android.view.TextureView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        c();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        c();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int defaultSize = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i);
-        int defaultSize2 = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i2);
-        int i4 = this.d;
-        if (i4 <= 0 || (i3 = this.e) <= 0 || defaultSize <= 0 || defaultSize2 <= 0) {
-            setMeasuredDimension(defaultSize, defaultSize2);
-        } else {
-            float f = i4 / i3;
-            setMeasuredDimension(Math.min(defaultSize, Math.round(defaultSize2 * f)), Math.min(defaultSize2, Math.round(defaultSize / f)));
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        this.b = new Surface(surfaceTexture);
-        cx9.I(this, null);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        Surface surface = this.b;
-        this.b = null;
-        cx9.I(this, new ne6(surface, surfaceTexture, (byte) 2));
-        return false;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        int i;
-        je6 je6Var = (je6) this.a.b;
-        if (!je6Var.y) {
-            je6Var.onFirstFrameRendered();
-        }
-        pe6 pe6Var = je6Var.e;
-        if (pe6Var != null && pe6Var.isAvailable() && rc6.e(512)) {
-            int videoWidth = je6Var.e.getVideoWidth();
-            int videoHeight = je6Var.e.getVideoHeight();
-            if (videoWidth <= 0 || videoHeight <= 0) {
-                return;
-            }
-            if (je6Var.e.getMeasuredWidth() < je6Var.getMeasuredWidth() || je6Var.e.getMeasuredHeight() < je6Var.getMeasuredHeight()) {
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                if (elapsedRealtime - je6Var.n >= 100) {
-                    je6Var.n = elapsedRealtime;
-                    int i2 = 48;
-                    if (videoWidth >= videoHeight) {
-                        i = Math.max(1, Math.round((videoHeight * 48) / videoWidth));
-                    } else {
-                        i2 = Math.max(1, Math.round((videoWidth * 48) / videoHeight));
-                        i = 48;
-                    }
-                    Bitmap bitmap = je6Var.h;
-                    if (bitmap == null || bitmap.getWidth() != i2 || je6Var.h.getHeight() != i) {
-                        je6Var.h = Bitmap.createBitmap(i2, i, Bitmap.Config.ARGB_8888);
-                    }
-                    try {
-                        je6Var.e.getBitmap(je6Var.h);
-                        Utilities.stackBlurBitmap(je6Var.h, 3);
-                        z81 z81Var = je6Var.f;
-                        z81Var.c = je6Var.h;
-                        z81Var.invalidate();
-                    } catch (Exception e) {
-                        ef4.g(e, true);
-                    }
+    @Override // java.lang.Runnable
+    public final void run() {
+        gl8 gl8Var;
+        LaunchActivity launchActivity;
+        byte b = this.a;
+        re6 re6Var = this.b;
+        switch (b) {
+            case 0:
+                gl8 gl8Var2 = re6Var.a;
+                if (gl8Var2 != null) {
+                    gl8Var2.e();
+                    break;
                 }
-            }
+                break;
+            default:
+                dkb dkbVar = re6Var.c;
+                if (dkbVar != null && re6Var.U() && (gl8Var = re6Var.a) != null && gl8Var.c == 0 && (launchActivity = LaunchActivity.H1) != null && Settings.canDrawOverlays(launchActivity)) {
+                    dkbVar.S();
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // android.view.TextureView, android.view.View
-    public final void onVisibilityChanged(View view, int i) {
-        super.onVisibilityChanged(view, i);
-        c();
-    }
-
-    @Override // android.view.View
-    public final void onWindowVisibilityChanged(int i) {
-        super.onWindowVisibilityChanged(i);
-        this.c = isAttachedToWindow() && i == 0 && isShown();
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

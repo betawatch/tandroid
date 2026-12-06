@@ -1,27 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.ResolveInfo;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class c8f {
-    public static boolean a(Context context) {
-        ApplicationInfo applicationInfo;
-        Intent putExtra = new Intent().addFlags(TLObject.FLAG_28).setAction("com.android.settings.panel.action.MEDIA_OUTPUT").putExtra("com.android.settings.panel.extra.PACKAGE_NAME", context.getPackageName());
-        Iterator<ResolveInfo> it = context.getPackageManager().queryIntentActivities(putExtra, 0).iterator();
+    public static HashMap a(fe1 fe1Var) {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap2.put("number", d8f.e((String) fe1Var.a));
+        hashMap2.put("cvc", d8f.e((String) fe1Var.b));
+        hashMap2.put("exp_month", (Integer) fe1Var.m);
+        hashMap2.put("exp_year", (Integer) fe1Var.n);
+        hashMap2.put("name", d8f.e((String) fe1Var.c));
+        hashMap2.put("currency", d8f.e((String) fe1Var.l));
+        hashMap2.put("address_line1", d8f.e((String) fe1Var.d));
+        hashMap2.put("address_line2", d8f.e((String) fe1Var.e));
+        hashMap2.put("address_city", d8f.e((String) fe1Var.f));
+        hashMap2.put("address_zip", d8f.e((String) fe1Var.h));
+        hashMap2.put("address_state", d8f.e((String) fe1Var.g));
+        hashMap2.put("address_country", d8f.e((String) fe1Var.i));
+        Iterator it = new HashSet(hashMap2.keySet()).iterator();
         while (it.hasNext()) {
-            ActivityInfo activityInfo = it.next().activityInfo;
-            if (activityInfo != null && (applicationInfo = activityInfo.applicationInfo) != null && (applicationInfo.flags & rt7.M1) != 0) {
-                context.startActivity(putExtra);
-                return true;
+            String str = (String) it.next();
+            if (hashMap2.get(str) == null) {
+                hashMap2.remove(str);
             }
         }
-        return false;
+        hashMap.put("card", hashMap2);
+        return hashMap;
     }
 }

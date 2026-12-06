@@ -1,27 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class lnd {
-    public static final ct8 a;
-    public static final ct8 b;
-    public static final ct8 c;
-    public static final ct8 d;
-    public static final ct8 e;
-    public static final u44 f = new u44(false);
-    public static final u44 g = new u44(true);
+    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
 
-    static {
-        byte b2 = 19;
-        a = new ct8("COMPLETING_ALREADY", b2);
-        b = new ct8("COMPLETING_WAITING_CHILDREN", b2);
-        c = new ct8("COMPLETING_RETRY", b2);
-        d = new ct8("TOO_LATE_TO_CANCEL", b2);
-        e = new ct8("SEALED", b2);
-    }
-
-    public static final Object a(Object obj) {
-        kt5 kt5Var = obj instanceof kt5 ? (kt5) obj : null;
-        return kt5Var != null ? kt5Var.a : obj;
+    public static String a(int i, byte[] bArr) {
+        int length = bArr.length;
+        char[] cArr = new char[(length << 1) + (i > 0 ? length / i : 0)];
+        int i2 = 0;
+        for (int i3 = 0; i3 < length; i3++) {
+            if (i > 0 && i3 % i == 0 && i2 > 0) {
+                cArr[i2] = '-';
+                i2++;
+            }
+            int i4 = i2 + 1;
+            byte b = bArr[i3];
+            char[] cArr2 = a;
+            cArr[i2] = cArr2[(b & 240) >>> 4];
+            i2 += 2;
+            cArr[i4] = cArr2[b & 15];
+        }
+        return new String(cArr);
     }
 }

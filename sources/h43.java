@@ -1,54 +1,72 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Typeface;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class h43 extends c4 {
-    public static final Parcelable.Creator<h43> CREATOR = new f41((byte) 13);
-    public final String a;
-    public final Bundle b;
-    public final Bundle c;
-    public final String d;
-    public final String e;
-    public final String f;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class h43 extends FrameLayout {
+    public final tta a;
+    public final ImageView b;
+    public boolean c;
+    public byte d;
 
-    public h43(String str, Bundle bundle, Bundle bundle2, String str2, String str3, String str4) {
-        str.getClass();
-        bundle.getClass();
-        bundle2.getClass();
-        str2.getClass();
-        str3.getClass();
-        str4.getClass();
-        this.a = str;
-        this.b = bundle;
-        this.c = bundle2;
-        this.d = str2;
-        this.e = str3;
-        this.f = str4;
-        boolean z = (nkb.h(str3) || nkb.h(str4)) ? false : true;
-        boolean z2 = !nkb.h(str) && str3.length() == 0 && str4.length() == 0;
-        if (z || z2) {
-            return;
-        }
-        StringBuilder sb = new StringBuilder(String.valueOf(str4).length() + String.valueOf(str).length() + 31 + String.valueOf(str3).length() + 19 + 69);
-        wx6.v(sb, "Either type: ", str, ", or requestType: ", str3);
-        zf6.i(wx6.p(" and protocolType: ", str4, " must be specified, but at least one contains an invalid blank value.", sb));
-        throw null;
+    /* JADX WARN: Multi-variable type inference failed */
+    public h43(int i, nvb nvbVar, Context context) {
+        super(context);
+        this.d = i;
+        tta ttaVar = new tta(context);
+        this.a = ttaVar;
+        ttaVar.setTextSize(16);
+        ttaVar.setGravity(fg6.a0 ? 5 : 3);
+        int i2 = svb.o6;
+        qwb.W(ttaVar, i2, nvbVar);
+        ttaVar.setTag(Integer.valueOf(i2));
+        addView(ttaVar);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView);
+        setWillNotDraw(false);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = q6f.r(parcel, 20293);
-        q6f.l(parcel, 1, this.a);
-        q6f.b(parcel, 2, this.b);
-        q6f.b(parcel, 3, this.c);
-        q6f.l(parcel, 4, this.d);
-        q6f.l(parcel, 5, this.e);
-        q6f.l(parcel, 6, this.f);
-        q6f.s(parcel, r);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c) {
+            canvas.drawLine(ul.M(this.d), getMeasuredHeight() - 1, ul.M(23.0f) + getMeasuredWidth(), getMeasuredHeight(), svb.j0);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        int i5 = i3 - i;
+        tta ttaVar = this.a;
+        int textHeight = ((i4 - i2) - ttaVar.getTextHeight()) / 2;
+        boolean z2 = fg6.a0;
+        ImageView imageView = this.b;
+        if (z2) {
+            M = (getMeasuredWidth() - ttaVar.getMeasuredWidth()) - ul.M(imageView.getVisibility() == 0 ? this.d : 25.0f);
+        } else {
+            M = ul.M(imageView.getVisibility() == 0 ? this.d : 25.0f);
+        }
+        ttaVar.layout(M, textHeight, ttaVar.getMeasuredWidth() + M, ttaVar.getMeasuredHeight() + textHeight);
+        int M2 = !fg6.a0 ? (ul.M(this.d) - imageView.getMeasuredWidth()) / 2 : (i5 - imageView.getMeasuredWidth()) - ul.M(25.0f);
+        imageView.layout(M2, 0, imageView.getMeasuredWidth() + M2, imageView.getMeasuredHeight());
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        Typeface typeface = ul.a;
+        this.a.measure(er8.f(94.0f, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(ul.M(20.0f), TLObject.FLAG_30));
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(ul.M(50.0f), TLObject.FLAG_30));
+        setMeasuredDimension(size, ul.M(50.0f));
     }
 }

@@ -1,20 +1,39 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class gb5 extends ke9 {
-    public final /* synthetic */ nd5 a;
+public final class gb5 implements Runnable {
+    public final /* synthetic */ td5 a;
 
-    public gb5(nd5 nd5Var) {
-        this.a = nd5Var;
+    public gb5(td5 td5Var) {
+        this.a = td5Var;
     }
 
-    @Override // ke9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        nd5 nd5Var = this.a;
-        nd5Var.b.invalidate();
-        nd5Var.P3.invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        td5 td5Var = this.a;
+        tta ttaVar = td5Var.J1;
+        ad5 ad5Var = td5Var.K1;
+        if (ad5Var == null || td5Var.I) {
+            return;
+        }
+        qe2 qe2Var = td5Var.P2;
+        int i = qe2Var != null ? qe2Var.b.schedule_date : td5Var.Y3;
+        if (i != 0) {
+            int currentTime = i - ConnectionsManager.getInstance(td5Var.j1.a).getCurrentTime();
+            if (currentTime >= 86400) {
+                ad5Var.l(fg6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]), false);
+            } else {
+                ad5Var.l(ul.k0(Math.abs(currentTime)), false);
+                if (currentTime < 0 && ttaVar.getTag() == null) {
+                    ttaVar.setTag(1);
+                    ttaVar.l(fg6.M0(2131743035, null), false);
+                }
+            }
+            td5Var.L1.l(fg6.W(3, i, true), false);
+            ul.f3(td5Var.k4, 1000L);
+        }
     }
 }

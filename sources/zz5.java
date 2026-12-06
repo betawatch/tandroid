@@ -1,25 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class zz5 extends vv4 implements lv4 {
-    public static final zz5 a = new zz5(3, a06.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
+public final class zz5 extends vz5 {
+    public final /* synthetic */ f06 e;
 
-    @Override // lv4
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        a06 a06Var = (a06) obj;
-        if (obj2 != null) {
-            throw new ClassCastException();
-        }
-        int i = a06.c;
-        do {
-            v = a06Var.v();
-            if (!(v instanceof jt5)) {
-                throw null;
-            }
-        } while (a06Var.K(v) < 0);
-        tye.c(a06Var, true, new vz5());
+    public zz5(f06 f06Var) {
+        this.e = f06Var;
+    }
+
+    @Override // vz5
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // vz5
+    public final void l(Throwable th) {
+        this.e.v();
         throw null;
     }
 }

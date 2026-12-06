@@ -1,63 +1,43 @@
 // default package
 
-import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class zb8 implements ya9 {
-    public final /* synthetic */ wc8 a;
+public final class zb8 implements n67 {
+    public final /* synthetic */ dd8 a;
 
-    public zb8(wc8 wc8Var) {
-        this.a = wc8Var;
+    public zb8(dd8 dd8Var) {
+        this.a = dd8Var;
     }
 
-    @Override // ya9
-    public final void j(View view, nb9 nb9Var, boolean z, boolean z2) {
-        wc8 wc8Var = this.a;
-        if (z) {
-            rj.X(wc8Var.w2, wc8Var.v1, 1, new yw1(this, z, nb9Var, view));
-        } else {
-            wc8Var.f0(new ag7(this, view, nb9Var, z, z2));
-        }
+    @Override // n67
+    public final void G(TLRPC.BotInlineResult botInlineResult, boolean z, int i) {
+        dd8 dd8Var = this.a;
+        xj.X(dd8Var.c2, dd8Var.b1, 1, new t42(this, botInlineResult, z, i, (byte) 1));
     }
 
-    @Override // ya9
-    public final boolean k() {
-        return true;
+    @Override // n67
+    public final void G0(int i, int i2, CharSequence charSequence, boolean z) {
+        this.a.B1.x1(i, i2, charSequence, z);
     }
 
-    @Override // ya9
-    public final boolean m() {
-        return this.a.I0();
+    @Override // n67
+    public final void M0(String str) {
+        wb8 wb8Var = this.a.B1;
+        wb8Var.a0();
+        wb8Var.V0.d(str);
     }
 
-    @Override // ya9
-    public final void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
-        wc8 wc8Var = this.a;
-        Paint paint = wc8Var.h2;
-        rp rpVar = wc8Var.J1;
-        float f4 = -f2;
-        float f5 = -f3;
-        rpVar.j(f4, f5, wc8Var.getMeasuredWidth() + f4, wc8Var.getMeasuredHeight() + f5);
-        if (f > 0.0f) {
-            canvas.drawRoundRect(rectF, f, f, (Paint) rpVar.a);
-            canvas.drawRoundRect(rectF, f, f, paint);
-        } else {
-            canvas.drawRect(rectF, (Paint) rpVar.a);
-            canvas.drawRect(rectF, paint);
-        }
+    @Override // n67
+    public final Paint.FontMetricsInt g0() {
+        return this.a.B1.getEditField().getPaint().getFontMetricsInt();
     }
 
-    @Override // ya9
-    public final void s() {
-        ((ljb) this.a.K1).b(false);
-    }
-
-    @Override // ya9
-    public final boolean u() {
-        return false;
+    @Override // n67
+    public final void u0(TLRPC.TL_document tL_document, String str, Object obj) {
+        dd8 dd8Var = this.a;
+        xj.X(dd8Var.c2, dd8Var.b1, 1, new ov0(this, tL_document, str, obj, (byte) 14));
     }
 }

@@ -1,69 +1,30 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u05 implements sa4, k25, aj0 {
-    public final /* synthetic */ q15 a;
+public final class u05 extends xfc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ u05(q15 q15Var) {
-        this.a = q15Var;
+    static {
+        xfc.h(new u05());
     }
 
-    @Override // sa4
-    public final void A(int i, float f, float f2, ta4 ta4Var) {
-        nsa nsaVar = this.a.q2;
-        if (nsaVar != null) {
-            nsaVar.setTitlesAlpha(f);
-        }
+    @Override // xfc
+    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
+        haa haaVar = (haa) view;
+        haaVar.setUser((TLRPC.User) yfcVar.H);
+        haaVar.c(yfcVar.e, false);
+        haaVar.setDivider(z);
     }
 
-    @Override // aj0
-    public final void b(fj0 fj0Var, List list) {
-        int i;
-        q15 q15Var = this.a;
-        ArrayList arrayList = q15Var.c2;
-        Iterator it = list.iterator();
-        long j = 0;
-        while (true) {
-            i = 0;
-            if (!it.hasNext()) {
-                break;
-            }
-            nv8 nv8Var = (nv8) it.next();
-            int size = arrayList.size();
-            while (true) {
-                if (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    h05 h05Var = (h05) obj;
-                    if (h05Var.h() != null && h05Var.h().equals(nv8Var.c)) {
-                        h05Var.h = nv8Var;
-                        if (h05Var.f() > j) {
-                            j = h05Var.f();
-                        }
-                    }
-                }
-            }
-        }
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            ((h05) obj2).g = j;
-        }
-        pl.e3(new qk4(q15Var, (byte) 19));
-    }
-
-    @Override // k25
-    public final int g() {
-        return lvb.v0(lvb.b6, this.a.H0);
-    }
-
-    @Override // sa4
-    public final void J(float f, int i) {
+    @Override // xfc
+    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        haa haaVar = new haa(context, false, true, nvbVar, false);
+        haaVar.setCellBackgroundVisible(false);
+        return haaVar;
     }
 }

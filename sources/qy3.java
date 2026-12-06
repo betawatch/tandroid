@@ -1,67 +1,76 @@
 // default package
 
-import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class qy3 extends b14 {
-    public final /* synthetic */ ty3 g0;
+public final class qy3 extends v94 {
+    public final fua X;
+    public final /* synthetic */ ry3 Y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qy3(ty3 ty3Var, Context context, hvb hvbVar) {
-        super(context, hvbVar, false, false, false, true, 0, null, lvb.v0(lvb.v6, hvbVar), false);
-        this.g0 = ty3Var;
+    public qy3(ry3 ry3Var) {
+        super(100, true);
+        this.Y = ry3Var;
+        this.X = new fua();
+        this.O = new gs1(this, (byte) 3);
     }
 
-    @Override // b14
-    public final boolean h(int i) {
+    @Override // v94
+    public final fua B1(int i) {
+        TLRPC.Document document;
+        ArrayList<TLRPC.DocumentAttribute> arrayList;
+        TLRPC.PhotoSize x;
         int i2;
-        int paddingTop;
-        wy3 wy3Var;
-        ty3 ty3Var = this.g0;
-        jy3 jy3Var = ty3Var.b;
-        sy3 sy3Var = ty3Var.c;
-        xy3 xy3Var = ty3Var.f;
-        int i3 = 0;
-        if (this.d) {
-            return false;
-        }
-        if (xy3Var != null && (wy3Var = xy3Var.h) != null) {
-            if (wy3Var.getSelectedCategory() != null) {
-                int i4 = jy3.q3;
-                jy3Var.F1(0, 0);
-                xy3Var.h.O1(null);
-            }
-            xy3Var.h.M1();
-            xy3Var.b();
-        }
-        if (sy3Var != null) {
-            sy3Var.D(null);
-        }
-        while (true) {
-            if (i3 >= sy3Var.E.size()) {
-                i2 = -1;
-                break;
-            }
-            i2 = sy3Var.E.keyAt(i3);
-            if (sy3Var.E.valueAt(i3) == i) {
-                break;
-            }
-            i3++;
-        }
-        if (i2 >= 0) {
-            float f = ty3Var.n;
-            if (f >= 0.0f) {
-                paddingTop = jy3Var.getPaddingTop();
+        int i3;
+        fua fuaVar = this.X;
+        fuaVar.c = false;
+        Object E = this.Y.c.E(i);
+        if (E instanceof TLRPC.BotInlineResult) {
+            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) E;
+            document = botInlineResult.document;
+            if (document != null) {
+                arrayList = document.attributes;
             } else {
-                f = ty3Var.b();
-                ty3Var.n = f;
-                paddingTop = jy3Var.getPaddingTop();
+                TLRPC.WebDocument webDocument = botInlineResult.content;
+                if (webDocument != null) {
+                    arrayList = webDocument.attributes;
+                } else {
+                    TLRPC.WebDocument webDocument2 = botInlineResult.thumb;
+                    arrayList = webDocument2 != null ? webDocument2.attributes : null;
+                }
             }
-            int M = ((int) (f + paddingTop)) - pl.M(102.0f);
-            int i5 = jy3.q3;
-            jy3Var.F1(i2, M);
+        } else {
+            if (!(E instanceof TLRPC.Document)) {
+                fuaVar.c = true;
+                return fuaVar;
+            }
+            document = (TLRPC.Document) E;
+            arrayList = document.attributes;
         }
-        return true;
+        fuaVar.b = 100.0f;
+        fuaVar.a = 100.0f;
+        fuaVar.c = false;
+        if (document != null && (x = df4.x(document.thumbs, 90, false, null, false)) != null && (i2 = x.w) != 0 && (i3 = x.h) != 0) {
+            fuaVar.a = i2;
+            fuaVar.b = i3;
+        }
+        if (arrayList != null) {
+            for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                    fuaVar.a = documentAttribute.w;
+                    fuaVar.b = documentAttribute.h;
+                    break;
+                }
+            }
+        }
+        return fuaVar;
+    }
+
+    @Override // pe9
+    public final int z() {
+        return A();
     }
 }

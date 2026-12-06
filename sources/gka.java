@@ -1,85 +1,60 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class gka extends td9 {
-    public final /* synthetic */ byte f3;
-    public final /* synthetic */ fla g3;
+public final class gka extends hka {
+    public final zja f;
+    public final float g;
+    public final float h;
+    public final /* synthetic */ ika i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ gka(fla flaVar, Context context, hvb hvbVar, byte b) {
-        super(context, hvbVar);
-        this.f3 = b;
-        this.g3 = flaVar;
+    public gka(ika ikaVar, zja zjaVar, boolean z, boolean z2) {
+        this.i = ikaVar;
+        this.b = false;
+        this.f = zjaVar;
+        this.g = z ? -1.0f : 1.0f;
+        this.h = z2 ? -1.0f : 1.0f;
+        a();
     }
 
-    @Override // td9
-    public final boolean I0(float f) {
-        byte b = this.f3;
-        float f2 = 58.0f;
-        fla flaVar = this.g3;
-        switch (b) {
-            case 0:
-                if (flaVar.Y1 && flaVar.f2[1] != null) {
-                    f2 = 111.0f;
-                }
-                if (f >= pl.M(f2) + flaVar.x2.b) {
-                    break;
-                }
-                break;
-            default:
-                if (flaVar.Y1 && flaVar.f2[1] != null) {
-                    f2 = 111.0f;
-                }
-                if (f >= pl.M(f2) + flaVar.x2.b) {
-                    break;
-                }
-                break;
+    @Override // hka
+    public final void a() {
+        zja zjaVar = this.f;
+        if (zjaVar != null) {
+            float f = (this.g * zjaVar.d) + zjaVar.b;
+            float f2 = (this.h * zjaVar.e) + zjaVar.c;
+            ika ikaVar = this.i;
+            ikaVar.c(f, f2, true);
+            float[] fArr = ikaVar.p;
+            float f3 = fArr[0];
+            float f4 = fArr[1];
+            this.d = f3;
+            this.e = f4;
         }
-        return true;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void draw(Canvas canvas) {
-        byte b = this.f3;
-        float f = 58.0f;
-        fla flaVar = this.g3;
-        switch (b) {
-            case 0:
-                td9 td9Var = flaVar.v1;
-                if (td9Var.getVisibility() != 8) {
-                    canvas.save();
-                    int i = flaVar.g2;
-                    if (flaVar.Y1 && flaVar.f2[1] != null) {
-                        f = 111.0f;
-                    }
-                    canvas.clipRect(0, pl.M(f) + i, getWidth(), getHeight());
-                }
-                super.draw(canvas);
-                if (td9Var.getVisibility() != 8) {
-                    canvas.restore();
-                    break;
-                }
-                break;
-            default:
-                td9 td9Var2 = flaVar.v1;
-                if (td9Var2.getVisibility() != 8) {
-                    canvas.save();
-                    int i2 = flaVar.g2;
-                    if (flaVar.Y1 && flaVar.f2[1] != null) {
-                        f = 111.0f;
-                    }
-                    canvas.clipRect(0, pl.M(f) + i2, getWidth(), getHeight());
-                }
-                super.draw(canvas);
-                if (td9Var2.getVisibility() != 8) {
-                    canvas.restore();
-                    break;
-                }
-                break;
+    @Override // hka
+    public final void b(float f, float f2) {
+        this.d = f;
+        this.e = f2;
+        zja zjaVar = this.f;
+        float f3 = ((-this.g) * zjaVar.d) + zjaVar.b;
+        float f4 = ((-this.h) * zjaVar.e) + zjaVar.c;
+        ika ikaVar = this.i;
+        ikaVar.c(f, f2, false);
+        ikaVar.c(f3, f4, true);
+        float[] fArr = ikaVar.p;
+        float f5 = fArr[0];
+        float f6 = fArr[1];
+        double atan2 = (3.141592653589793d - Math.atan2(f2 - f6, f - f5)) - zjaVar.h;
+        double cos = Math.cos(atan2) * s1f.a(f, f2, f5, f6);
+        double sin = Math.sin(atan2) * s1f.a(f, f2, f5, f6);
+        zjaVar.d = ((float) Math.abs(cos)) / 2.0f;
+        zjaVar.e = ((float) Math.abs(sin)) / 2.0f;
+        zjaVar.b = (f + f5) / 2.0f;
+        zjaVar.c = (f2 + f6) / 2.0f;
+        for (int i = 0; i < ikaVar.m.size(); i++) {
+            ((hka) ikaVar.m.get(i)).a();
         }
     }
 }

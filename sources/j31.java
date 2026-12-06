@@ -1,128 +1,66 @@
 // default package
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import org.telegram.messenger.Utilities;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class j31 extends GestureDetector.SimpleOnGestureListener {
-    public final /* synthetic */ y21 a;
-    public final /* synthetic */ k21 b;
+public final class j31 implements hb9 {
+    public final /* synthetic */ k31 a;
 
-    public j31(k21 k21Var, y21 y21Var) {
-        this.b = k21Var;
-        this.a = y21Var;
+    public j31(k31 k31Var) {
+        this.a = k31Var;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        k21 k21Var = this.b;
-        if (k21Var.s) {
-            return false;
+    @Override // hb9
+    public final boolean E() {
+        return false;
+    }
+
+    @Override // hb9
+    public final void p(View view, wb9 wb9Var, boolean z, boolean z2) {
+        k31 k31Var = this.a;
+        e eVar = k31Var.f;
+        if (k31Var.e == null) {
+            return;
         }
-        xn4 xn4Var = y21.IN_OUT_OFFSET_Y;
-        y21 y21Var = this.a;
-        k21Var.w = y21Var.c(true);
-        k21Var.x = y21Var.c(false);
+        boolean z3 = (eVar instanceof gw1) && ((gw1) eVar).a() == uic.h(eVar.getCurrentAccount()).e();
+        int i = 0;
+        for (int i2 = 0; i2 < k31Var.e.size(); i2++) {
+            int keyAt = k31Var.e.keyAt(i2);
+            TLRPC.Message message = new TLRPC.Message();
+            message.dialog_id = eVar.getUserConfig().e();
+            message.id = keyAt;
+            k97 k97Var = new k97(eVar.getCurrentAccount(), message, false, false);
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(wb9Var);
+            eVar.getSendMessagesHelper().r0(k97Var, arrayList, wb9Var, false, false, k31Var.f, null);
+            i = message.id;
+        }
+        k31Var.j();
+        z31.e();
+        ul.f3(new i31(this, wb9Var, !z3, eVar.getCurrentAccount(), i), 300L);
+    }
+
+    @Override // hb9
+    public final boolean r() {
         return true;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        final byte b = 0;
-        if (Math.abs(f) <= 2000.0f) {
-            return false;
-        }
-        final byte b2 = 1;
-        k21 k21Var = this.b;
-        boolean z = (f < 0.0f && k21Var.w) || (f > 0.0f && k21Var.x);
-        float signum = Math.signum(f);
-        y21 y21Var = this.a;
-        axa axaVar = new axa(y21Var, axa.o, signum * y21Var.getWidth() * 2.0f);
-        if (!z) {
-            axaVar.a(new tu3(this) { // from class: h31
-                public final /* synthetic */ j31 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // tu3
-                public final void a(axa axaVar2, boolean z2, float f3, float f4) {
-                    byte b3 = b;
-                    j31 j31Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            j31Var.b.E.b();
-                            break;
-                        default:
-                            j31Var.b.E.b();
-                            break;
-                    }
-                }
-            });
-            axaVar.b(new g20(y21Var, (byte) 2));
-        }
-        axaVar.m.a(1.0f);
-        axaVar.m.b(100.0f);
-        axaVar.a = f;
-        axaVar.h();
-        if (z) {
-            axa axaVar2 = new axa((Object) y21Var, (xn4) axa.v, 0.0f);
-            axaVar2.a(new tu3(this) { // from class: h31
-                public final /* synthetic */ j31 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // tu3
-                public final void a(axa axaVar22, boolean z2, float f3, float f4) {
-                    byte b3 = b2;
-                    j31 j31Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            j31Var.b.E.b();
-                            break;
-                        default:
-                            j31Var.b.E.b();
-                            break;
-                    }
-                }
-            });
-            axaVar2.b(new i31());
-            axaVar.m.a(1.0f);
-            axaVar.m.b(10.0f);
-            axaVar.a = f;
-            axaVar2.h();
-        }
-        k21Var.s = true;
-        return true;
+    @Override // hb9
+    public final boolean s() {
+        return false;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        k21 k21Var = this.b;
-        float f3 = k21Var.h + f;
-        k21Var.h = f3;
-        float f4 = k21Var.n + f2;
-        k21Var.n = f4;
-        if (Utilities.t(0.0f, 0.0f, f3, f4) > pl.e) {
-            k21Var.r = true;
-        }
-        if (!k21Var.d) {
-            return false;
-        }
-        float f5 = k21Var.f - f;
-        k21Var.f = f5;
-        y21 y21Var = this.a;
-        y21Var.setTranslationX(f5);
-        float f6 = k21Var.f;
-        if (f6 != 0.0f && ((f6 >= 0.0f || !k21Var.w) && (f6 <= 0.0f || !k21Var.x))) {
-            return true;
-        }
-        y21Var.setAlpha(1.0f - (Math.abs(f6) / y21Var.getWidth()));
-        return true;
+    @Override // hb9
+    public final void z() {
+    }
+
+    @Override // hb9
+    public final void v(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

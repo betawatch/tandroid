@@ -1,32 +1,29 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class d29 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
-    public final /* synthetic */ TL_wallet.card c;
+    public final /* synthetic */ g29 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ d29(e eVar, TL_wallet.card cardVar, byte b) {
+    public /* synthetic */ d29(g29 g29Var, int i, byte b) {
         this.a = b;
-        this.b = eVar;
-        this.c = cardVar;
+        this.b = g29Var;
+        this.c = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TL_wallet.card cardVar = this.c;
-        e eVar = this.b;
+        int i = this.c;
+        g29 g29Var = this.b;
         switch (b) {
             case 0:
-                eVar.presentFragment(new x1d(eVar.getCurrentAccount(), cardVar.address));
+                g29Var.b.e(i, g29Var.d.i(i));
                 break;
             default:
-                eVar.presentFragment(new x1d(eVar.getCurrentAccount(), cardVar.address));
+                g29Var.b.e(i, g29Var.d.i(i));
                 break;
         }
     }

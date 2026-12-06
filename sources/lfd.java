@@ -1,66 +1,55 @@
 // default package
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import java.util.Map;
+import android.content.Context;
+import android.os.Bundle;
+import java.util.Set;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class lfd extends ufd {
-    public final ih0 b;
+public final class lfd extends ced implements j45, k45 {
+    public static final aw5 l = qfd.a;
+    public final Context c;
+    public final ag9 d;
+    public final aw5 e;
+    public final Set f;
+    public final ng4 i;
+    public hsa j;
+    public zed k;
 
-    public lfd(int i, ih0 ih0Var) {
-        super(i);
-        this.b = ih0Var;
+    public lfd(Context context, ag9 ag9Var, ng4 ng4Var) {
+        super((byte) 1);
+        this.c = context;
+        this.d = ag9Var;
+        this.i = ng4Var;
+        this.f = (Set) ng4Var.b;
+        this.e = l;
     }
 
-    @Override // ufd
-    public final void a(Status status) {
-        try {
-            this.b.o(status);
-        } catch (IllegalStateException e) {
-            Log.w("ApiCallRunner", "Exception reporting failure", e);
-        }
+    @Override // ced
+    public final void U(fgd fgdVar) {
+        this.d.post(new xyd((Object) this, (Object) fgdVar, false, (byte) 13));
     }
 
-    @Override // ufd
-    public final void b(RuntimeException runtimeException) {
-        String simpleName = runtimeException.getClass().getSimpleName();
-        String localizedMessage = runtimeException.getLocalizedMessage();
-        try {
-            this.b.o(new Status(10, wx6.p(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
-        } catch (IllegalStateException e) {
-            Log.w("ApiCallRunner", "Exception reporting failure", e);
-        }
+    @Override // j45
+    public final void onConnected(Bundle bundle) {
+        this.j.B(this);
     }
 
-    @Override // ufd
-    public final void c(dkb dkbVar, boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        Map map = (Map) dkbVar.b;
-        ih0 ih0Var = this.b;
-        map.put(ih0Var, valueOf);
-        ih0Var.b(new kgd(dkbVar, ih0Var));
+    @Override // k45
+    public final void onConnectionFailed(wu2 wu2Var) {
+        this.k.b(wu2Var);
     }
 
-    @Override // ufd
-    public final void d(red redVar) {
-        try {
-            ih0 ih0Var = this.b;
-            try {
-                try {
-                    ih0Var.n(redVar.b);
-                } catch (DeadObjectException e) {
-                    ih0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
-                    throw e;
-                }
-            } catch (RemoteException e2) {
-                ih0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+    @Override // j45
+    public final void onConnectionSuspended(int i) {
+        zed zedVar = this.k;
+        xed xedVar = (xed) zedVar.f.s.get(zedVar.b);
+        if (xedVar != null) {
+            if (xedVar.k) {
+                xedVar.k(new wu2(17, null, null));
+            } else {
+                xedVar.onConnectionSuspended(i);
             }
-        } catch (RuntimeException e3) {
-            b(e3);
         }
     }
 }

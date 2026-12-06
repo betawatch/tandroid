@@ -1,48 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yi1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hj1 b;
-
-    public /* synthetic */ yi1(hj1 hj1Var, byte b) {
-        this.a = b;
-        this.b = hj1Var;
+public final class yi1 extends uyb {
+    @Override // uyb
+    public final String c() {
+        return fg6.M0(2131752305, null);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        hj1 hj1Var = this.b;
-        switch (b) {
-            case 0:
-                hj1Var.m0(true);
-                break;
-            case 1:
-                hj1Var.l0 = true;
-                hj1Var.n0();
-                break;
-            case 2:
-                hj1Var.E = null;
-                hj1Var.F = null;
-                hj1Var.n0 = null;
-                hj1Var.o0 = null;
-                hj1Var.q0 = null;
-                hj1Var.p0 = null;
-                hj1Var.r0 = 0.0d;
-                hj1Var.j0(false, true);
-                hj1Var.f.n(null, null, hj1Var.w, null);
-                hj1Var.n.setAnimation(hj1Var.L);
-                hj1Var.L.I(0);
-                break;
-            default:
-                hj1Var.l0 = true;
-                if (hj1Var.y.length() > 0) {
-                    hj1Var.e0(hj1Var.y.getText().toString());
-                }
-                hj1Var.n0();
-                break;
-        }
+    @Override // uyb
+    public final int d() {
+        return 13;
     }
 }

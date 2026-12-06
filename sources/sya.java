@@ -1,76 +1,84 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.TextView;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sya implements fkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d2b b;
-
-    public /* synthetic */ sya(d2b d2bVar, byte b) {
-        this.a = b;
-        this.b = d2bVar;
+public final class sya extends xfc {
+    static {
+        xfc.h(new sya());
     }
 
-    @Override // fkc
-    public final void a(Object obj) {
-        TLRPC.Message message;
-        byte b = this.a;
-        d2b d2bVar = this.b;
-        switch (b) {
-            case 0:
-                ((Boolean) obj).booleanValue();
-                d2bVar.dismiss();
-                break;
-            case 1:
-                if (((Boolean) obj).booleanValue()) {
-                    d2bVar.M0 = true;
-                }
-                d2bVar.dismiss();
-                break;
-            case 2:
-                TL_stars.starGiftUpgradePreview stargiftupgradepreview = (TL_stars.starGiftUpgradePreview) obj;
-                if (stargiftupgradepreview != null) {
-                    d2bVar.i3 = stargiftupgradepreview.sample_attributes;
-                    d2bVar.j3 = stargiftupgradepreview.prices;
-                    d2bVar.k3 = stargiftupgradepreview.next_prices;
-                    d2bVar.Z1();
-                    break;
-                } else {
-                    d2bVar.getClass();
-                    break;
-                }
-            default:
-                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
-                d2bVar.E2 = false;
-                d2bVar.F2 = true;
-                if (savedStarGift != null) {
-                    d2bVar.g3 = Boolean.valueOf(savedStarGift.unsaved);
-                    e97 e97Var = d2bVar.y2;
-                    if (e97Var != null && (message = e97Var.k) != null) {
-                        TLRPC.MessageAction messageAction = message.action;
-                        if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                            TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
-                            boolean z = tL_messageActionStarGiftUnique.saved;
-                            boolean z2 = !savedStarGift.unsaved;
-                            if (z != z2) {
-                                tL_messageActionStarGiftUnique.saved = z2;
-                            }
-                        } else if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
-                            TLRPC.TL_messageActionStarGift tL_messageActionStarGift = (TLRPC.TL_messageActionStarGift) messageAction;
-                            boolean z3 = tL_messageActionStarGift.saved;
-                            boolean z4 = !savedStarGift.unsaved;
-                            if (z3 != z4) {
-                                tL_messageActionStarGift.saved = z4;
-                            }
-                        }
-                        d2bVar.g2(e97Var, null);
-                        break;
-                    }
-                }
-                break;
+    public static yfc i(int i, rya ryaVar) {
+        yfc L = yfc.L(sya.class);
+        L.v = 1;
+        L.A = i;
+        L.H = ryaVar;
+        return L;
+    }
+
+    @Override // xfc
+    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
+        String str;
+        tya tyaVar = (tya) view;
+        rya ryaVar = (rya) yfcVar.H;
+        int i = yfcVar.A;
+        Integer[] numArr = new Integer[1];
+        tyaVar.s = i == 0;
+        gf0 gf0Var = tyaVar.d;
+        TextView textView = tyaVar.e;
+        n15 n15Var = tyaVar.c;
+        tyaVar.w = ryaVar;
+        if (i == 0) {
+            n15Var.e(null);
+            n15Var.f(null);
+            TL_stars.starGiftAttributeModel stargiftattributemodel = ryaVar.c;
+            textView.setText(stargiftattributemodel.name);
+            tyaVar.b(80, yfcVar.H, stargiftattributemodel.document, true);
+            gf0Var.setColorFilter(null);
+            n15Var.B = svb.Di;
+            str = m2b.u1(stargiftattributemodel.rarity, numArr);
+        } else if (i == 1) {
+            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = ryaVar.a;
+            TL_stars.starGiftAttributePattern stargiftattributepattern = ryaVar.b;
+            n15Var.e(stargiftattributebackdrop);
+            n15Var.f(stargiftattributepattern);
+            n15Var.B = svb.d6;
+            textView.setText(stargiftattributebackdrop.name);
+            tyaVar.b(48, yfcVar.H, stargiftattributepattern.document, false);
+            gf0Var.setColorFilter(new PorterDuffColorFilter(qo2.o(stargiftattributebackdrop.pattern_color, 64), PorterDuff.Mode.SRC_IN));
+            str = m2b.u1(stargiftattributebackdrop.rarity, numArr);
+        } else if (i == 2) {
+            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop2 = ryaVar.a;
+            TL_stars.starGiftAttributePattern stargiftattributepattern2 = ryaVar.b;
+            n15Var.e(stargiftattributebackdrop2);
+            n15Var.f(stargiftattributepattern2);
+            n15Var.B = svb.d6;
+            textView.setText(stargiftattributepattern2.name);
+            tyaVar.b(64, yfcVar.H, stargiftattributepattern2.document, false);
+            gf0Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            str = m2b.u1(stargiftattributepattern2.rarity, numArr);
+        } else {
+            str = "";
         }
+        if (i == 0) {
+            qwb.X(textView, svb.j5, tyaVar.a);
+        } else {
+            qwb.q(textView);
+            textView.setTextColor(-1);
+        }
+        tyaVar.f.setText(str);
+        tyaVar.h = numArr[0];
+        tyaVar.a();
+    }
+
+    @Override // xfc
+    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        return new tya(context, nvbVar);
     }
 }

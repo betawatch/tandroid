@@ -1,39 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public enum c3c extends f4c {
+public enum c3c extends m4c {
     public c3c() {
-        super("CommentStart", 44);
+        super("AttributeValue_singleQuoted", 38);
     }
 
-    @Override // f4c
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        f1c f1cVar = p1cVar.n;
-        char d = jl1Var.d();
-        e3c e3cVar = f4c.k0;
-        if (d == 0) {
-            p1cVar.m(this);
-            f1cVar.e.append((char) 65533);
-            p1cVar.c = e3cVar;
-            return;
-        }
-        if (d == '-') {
-            p1cVar.c = f4c.j0;
-            return;
-        }
-        a2c a2cVar = f4c.a;
-        if (d == '>') {
-            p1cVar.m(this);
-            p1cVar.i();
-            p1cVar.c = a2cVar;
-        } else if (d != 65535) {
-            f1cVar.e.append(d);
-            p1cVar.c = e3cVar;
+    @Override // m4c
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        String g = pl1Var.g(m4c.F0);
+        int length = g.length();
+        r1c r1cVar = w1cVar.i;
+        if (length > 0) {
+            r1cVar.w(g);
         } else {
-            p1cVar.l(this);
-            p1cVar.i();
-            p1cVar.c = a2cVar;
+            r1cVar.j = true;
+        }
+        char d = pl1Var.d();
+        if (d == 0) {
+            w1cVar.m(this);
+            w1cVar.i.v((char) 65533);
+            return;
+        }
+        if (d == 65535) {
+            w1cVar.l(this);
+            w1cVar.c = m4c.a;
+            return;
+        }
+        if (d != '&') {
+            if (d != '\'') {
+                w1cVar.i.v(d);
+                return;
+            } else {
+                w1cVar.c = m4c.e0;
+                return;
+            }
+        }
+        int[] c = w1cVar.c('\'', true);
+        r1c r1cVar2 = w1cVar.i;
+        if (c != null) {
+            r1cVar2.x(c);
+        } else {
+            r1cVar2.v('&');
         }
     }
 }

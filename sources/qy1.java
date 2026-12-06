@@ -1,35 +1,21 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class qy1 extends eb7 {
-    public final /* synthetic */ byte E0;
-    public final /* synthetic */ Object F0;
+public final class qy1 implements ViewTreeObserver.OnDrawListener {
+    public final /* synthetic */ lta a;
+    public final /* synthetic */ efa b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qy1(Object obj, Context context, hvb hvbVar, byte b) {
-        super(context, hvbVar);
-        this.E0 = b;
-        this.F0 = obj;
+    public qy1(lta ltaVar, efa efaVar) {
+        this.a = ltaVar;
+        this.b = efaVar;
     }
 
-    @Override // eb7
-    public final void m(long j) {
-        byte b = this.E0;
-        Object obj = this.F0;
-        switch (b) {
-            case 0:
-                ((ChatActivityEnterView) obj).setEffectId(j);
-                break;
-            default:
-                w22 w22Var = (w22) obj;
-                y12 y12Var = w22Var.R1;
-                w22Var.W1 = j;
-                y12Var.setEffect(j);
-                break;
-        }
+    @Override // android.view.ViewTreeObserver.OnDrawListener
+    public final void onDraw() {
+        lta ltaVar = this.a;
+        ltaVar.post(new to1(this, ltaVar, this.b, (byte) 10));
     }
 }

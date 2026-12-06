@@ -1,27 +1,16 @@
 // default package
 
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.SortedSet;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class kef {
-    public static boolean a(Comparator comparator, Collection collection) {
-        Object obj;
-        comparator.getClass();
-        collection.getClass();
-        if (collection instanceof SortedSet) {
-            obj = ((SortedSet) collection).comparator();
-            if (obj == null) {
-                obj = byd.b;
-            }
-        } else {
-            if (!(collection instanceof uwd)) {
+    public static /* synthetic */ boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, exd exdVar, Object obj, Object obj2) {
+        while (!atomicReferenceFieldUpdater.compareAndSet(exdVar, obj, obj2)) {
+            if (atomicReferenceFieldUpdater.get(exdVar) != obj && atomicReferenceFieldUpdater.get(exdVar) != obj) {
                 return false;
             }
-            obj = ((uwd) collection).s;
         }
-        return comparator.equals(obj);
+        return true;
     }
 }

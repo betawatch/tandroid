@@ -1,561 +1,59 @@
 // default package
 
-import android.os.Looper;
-import android.os.SystemClock;
-import android.text.TextUtils;
-import android.util.Log;
-import com.google.android.gms.cast.MediaError;
-import com.google.android.gms.cast.MediaInfo;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import java.util.Map;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class kg9 {
-    public static final ui6 k = new ui6("RemoteMediaClient", null);
-    public final zld c;
-    public final du9 d;
-    public final ky6 e;
-    public asd f;
-    public TaskCompletionSource g;
-    public final CopyOnWriteArrayList h = new CopyOnWriteArrayList();
-    public final CopyOnWriteArrayList i = new CopyOnWriteArrayList();
-    public final ConcurrentHashMap j = new ConcurrentHashMap();
-    public final Object a = new Object();
-    public final qf9 b = new qf9(Looper.getMainLooper(), (byte) 3);
+public final class kg9 extends kt5 {
+    public final transient ct5 d;
+    public final transient Object[] e;
+    public final transient boolean f;
+    public final transient int h;
 
-    static {
-        String str = zld.v;
+    /* JADX WARN: Multi-variable type inference failed */
+    public kg9(ct5 ct5Var, Object[] objArr, int i, int i2) {
+        this.d = ct5Var;
+        this.e = objArr;
+        this.f = i;
+        this.h = i2;
     }
 
-    public kg9(zld zldVar) {
-        du9 du9Var = new du9(this);
-        this.d = du9Var;
-        this.c = zldVar;
-        zldVar.h = new e59((Object) this, (byte) 29);
-        zldVar.c = du9Var;
-        this.e = new ky6(this);
-    }
-
-    public static k9b t() {
-        k9b k9bVar = new k9b(null, (byte) 1);
-        k9bVar.a(new xpd(new Status(17, null, null, null), (byte) 0));
-        return k9bVar;
-    }
-
-    public static final void x(oqd oqdVar) {
-        try {
-            oqdVar.p();
-        } catch (IllegalArgumentException e) {
-            throw e;
-        } catch (Throwable unused) {
-            oqdVar.a(new xpd(new Status(2100, null, null, null), (byte) 1));
+    @Override // ss5, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.d.get(key))) {
+                return true;
+            }
         }
+        return false;
     }
 
-    public final long a() {
-        long o;
-        synchronized (this.a) {
-            n4f.e("Must be called from the main thread.");
-            o = this.c.o();
-        }
-        return o;
+    @Override // ss5
+    public final int i(int i, Object[] objArr) {
+        return h().i(i, objArr);
     }
 
-    public final int b() {
-        int i;
-        synchronized (this.a) {
-            n4f.e("Must be called from the main thread.");
-            r47 e = e();
-            i = e != null ? e.f : 0;
-        }
-        return i;
-    }
-
-    public final ny6 c() {
-        n4f.e("Must be called from the main thread.");
-        r47 e = e();
-        if (e == null) {
-            return null;
-        }
-        Integer num = (Integer) e.O.get(e.x);
-        if (num == null) {
-            return null;
-        }
-        return (ny6) e.H.get(num.intValue());
-    }
-
-    public final MediaInfo d() {
-        MediaInfo mediaInfo;
-        synchronized (this.a) {
-            n4f.e("Must be called from the main thread.");
-            r47 r47Var = this.c.f;
-            mediaInfo = r47Var == null ? null : r47Var.a;
-        }
-        return mediaInfo;
-    }
-
-    public final r47 e() {
-        r47 r47Var;
-        synchronized (this.a) {
-            n4f.e("Must be called from the main thread.");
-            r47Var = this.c.f;
-        }
-        return r47Var;
-    }
-
-    public final int f() {
-        int i;
-        synchronized (this.a) {
-            n4f.e("Must be called from the main thread.");
-            r47 e = e();
-            i = e != null ? e.e : 1;
-        }
-        return i;
-    }
-
-    public final long g() {
-        long j;
-        synchronized (this.a) {
-            n4f.e("Must be called from the main thread.");
-            r47 r47Var = this.c.f;
-            MediaInfo mediaInfo = r47Var == null ? null : r47Var.a;
-            j = mediaInfo != null ? mediaInfo.e : 0L;
-        }
-        return j;
-    }
-
-    public final boolean h() {
-        n4f.e("Must be called from the main thread.");
-        if (i()) {
-            return true;
-        }
-        n4f.e("Must be called from the main thread.");
-        r47 e = e();
-        return (e != null && e.e == 5) || m() || l() || k();
-    }
-
-    public final boolean i() {
-        n4f.e("Must be called from the main thread.");
-        r47 e = e();
-        return e != null && e.e == 4;
-    }
-
-    public final boolean j() {
-        n4f.e("Must be called from the main thread.");
-        MediaInfo d = d();
-        return d != null && d.b == 2;
-    }
-
-    public final boolean k() {
-        n4f.e("Must be called from the main thread.");
-        r47 e = e();
-        return (e == null || e.x == 0) ? false : true;
-    }
-
-    public final boolean l() {
-        n4f.e("Must be called from the main thread.");
-        r47 e = e();
-        if (e == null) {
-            return false;
-        }
-        if (e.e != 3) {
-            return j() && b() == 2;
-        }
+    @Override // ss5
+    public final boolean m() {
         return true;
     }
 
-    public final boolean m() {
-        n4f.e("Must be called from the main thread.");
-        r47 e = e();
-        return e != null && e.e == 2;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final rhc iterator() {
+        return h().listIterator(0);
     }
 
-    public final boolean n() {
-        n4f.e("Must be called from the main thread.");
-        r47 e = e();
-        return e != null && e.I;
+    @Override // kt5
+    public final ys5 r() {
+        return new jg9(this);
     }
 
-    public final void o(String str) {
-        char c;
-        int i;
-        r47 r47Var;
-        int[] j;
-        zld zldVar = this.c;
-        vmd vmdVar = zldVar.o;
-        vmd vmdVar2 = zldVar.n;
-        vmd vmdVar3 = zldVar.j;
-        List list = zldVar.d;
-        ui6 ui6Var = zldVar.a;
-        ui6Var.b("message received: %s", str);
-        String str2 = ui6Var.a;
-        try {
-            JSONObject jSONObject = new JSONObject(str);
-            String string = jSONObject.getString(TeXSymbolParser.TYPE_ATTR);
-            long optLong = jSONObject.optLong("requestId", -1L);
-            c = 1;
-            try {
-                switch (string.hashCode()) {
-                    case -1830647528:
-                        if (string.equals("LOAD_CANCELLED")) {
-                            vmdVar3.b(optLong, 2101, zld.c(jSONObject));
-                            return;
-                        }
-                        return;
-                    case -1790231854:
-                        if (string.equals("QUEUE_ITEMS")) {
-                            zldVar.s.b(optLong, 0, null);
-                            zldVar.e("QUEUE_ITEMS", jSONObject);
-                            if (zldVar.h != null) {
-                                JSONArray jSONArray = jSONObject.getJSONArray("items");
-                                ny6[] ny6VarArr = new ny6[jSONArray.length()];
-                                for (int i2 = 0; i2 < jSONArray.length(); i2++) {
-                                    ny6VarArr[i2] = new yi4(jSONArray.getJSONObject(i2)).f();
-                                }
-                                Iterator it = ((kg9) zldVar.h.b).i.iterator();
-                                while (it.hasNext()) {
-                                    ((jg9) it.next()).k(ny6VarArr);
-                                }
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    case -1125000185:
-                        if (string.equals("INVALID_REQUEST")) {
-                            Log.w(str2, ui6Var.d("received unexpected error: Invalid Request.", new Object[0]));
-                            Iterator it2 = list.iterator();
-                            while (it2.hasNext()) {
-                                ((vmd) it2.next()).b(optLong, 2001, zld.c(jSONObject));
-                            }
-                            return;
-                        }
-                        return;
-                    case -262628938:
-                        if (string.equals("LOAD_FAILED")) {
-                            vmdVar3.b(optLong, 2100, zld.c(jSONObject));
-                            return;
-                        }
-                        return;
-                    case 66247144:
-                        if (string.equals("ERROR")) {
-                            Iterator it3 = list.iterator();
-                            while (it3.hasNext()) {
-                                ((vmd) it3.next()).b(optLong, 2100, zld.c(jSONObject));
-                            }
-                            if (zldVar.h != null) {
-                                MediaError b = MediaError.b(jSONObject);
-                                Iterator it4 = ((kg9) zldVar.h.b).i.iterator();
-                                while (it4.hasNext()) {
-                                    ((jg9) it4.next()).b(b);
-                                }
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    case 154411710:
-                        if (string.equals("QUEUE_CHANGE")) {
-                            zldVar.t.b(optLong, 0, null);
-                            zldVar.e("QUEUE_CHANGE", jSONObject);
-                            if (zldVar.h != null) {
-                                String string2 = jSONObject.getString("changeType");
-                                int[] j2 = zld.j(jSONObject.getJSONArray("itemIds"));
-                                int optInt = jSONObject.optInt("insertBefore", 0);
-                                if (j2 != null) {
-                                    switch (string2.hashCode()) {
-                                        case -2130463047:
-                                            if (string2.equals("INSERT")) {
-                                                Iterator it5 = ((kg9) zldVar.h.b).i.iterator();
-                                                while (it5.hasNext()) {
-                                                    ((jg9) it5.next()).j(j2, optInt);
-                                                }
-                                                return;
-                                            }
-                                            return;
-                                        case -1881281404:
-                                            if (string2.equals("REMOVE")) {
-                                                Iterator it6 = ((kg9) zldVar.h.b).i.iterator();
-                                                while (it6.hasNext()) {
-                                                    ((jg9) it6.next()).l(j2);
-                                                }
-                                                return;
-                                            }
-                                            return;
-                                        case -1785516855:
-                                            if (string2.equals("UPDATE")) {
-                                                int[] j3 = zld.j(jSONObject.getJSONArray("itemIds"));
-                                                n4f.i(j3, "A list of item IDs is expected in a QUEUE UPDATE message.");
-                                                JSONArray optJSONArray = jSONObject.optJSONArray("reorderItemIds");
-                                                if (optJSONArray == null) {
-                                                    Iterator it7 = ((kg9) zldVar.h.b).i.iterator();
-                                                    while (it7.hasNext()) {
-                                                        ((jg9) it7.next()).i(j3);
-                                                    }
-                                                    return;
-                                                }
-                                                ArrayList c2 = re1.c(j3);
-                                                int optInt2 = jSONObject.optInt("insertBefore", 0);
-                                                int[] j4 = zld.j(optJSONArray);
-                                                n4f.h(j4);
-                                                ArrayList c3 = re1.c(j4);
-                                                Iterator it8 = ((kg9) zldVar.h.b).i.iterator();
-                                                while (it8.hasNext()) {
-                                                    ((jg9) it8.next()).m(c2, c3, optInt2);
-                                                }
-                                                return;
-                                            }
-                                            return;
-                                        case 1122976047:
-                                            if (string2.equals("ITEMS_CHANGE")) {
-                                                Iterator it9 = ((kg9) zldVar.h.b).i.iterator();
-                                                while (it9.hasNext()) {
-                                                    ((jg9) it9.next()).n(j2);
-                                                }
-                                                return;
-                                            }
-                                            return;
-                                        default:
-                                            return;
-                                    }
-                                }
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    case 431600379:
-                        if (string.equals("INVALID_PLAYER_STATE")) {
-                            Log.w(str2, ui6Var.d("received unexpected error: Invalid Player State.", new Object[0]));
-                            Iterator it10 = list.iterator();
-                            while (it10.hasNext()) {
-                                ((vmd) it10.next()).b(optLong, 2100, zld.c(jSONObject));
-                            }
-                            return;
-                        }
-                        return;
-                    case 823510221:
-                        if (string.equals("MEDIA_STATUS")) {
-                            JSONArray jSONArray2 = jSONObject.getJSONArray("status");
-                            if (jSONArray2.length() > 0) {
-                                JSONObject jSONObject2 = jSONArray2.getJSONObject(0);
-                                boolean c4 = vmdVar3.c(optLong);
-                                int i3 = ((!vmdVar2.d() || vmdVar2.c(optLong)) && (!vmdVar.d() || vmdVar.c(optLong))) ? 0 : 1;
-                                if (c4 || (r47Var = zldVar.f) == null) {
-                                    r47 r47Var2 = new r47(null, 0L, 0, 0.0d, 0, 0, 0L, 0L, 0.0d, false, null, 0, 0, null, 0, null, false, null, null, null, null);
-                                    r47Var2.b(jSONObject2, 0);
-                                    zldVar.f = r47Var2;
-                                    zldVar.e = SystemClock.elapsedRealtime();
-                                    i = rt7.K1;
-                                } else {
-                                    i = r47Var.b(jSONObject2, i3);
-                                }
-                                if ((i & 1) != 0) {
-                                    zldVar.e = SystemClock.elapsedRealtime();
-                                    zldVar.i = -1;
-                                    zldVar.i();
-                                }
-                                if ((i & 2) != 0) {
-                                    zldVar.e = SystemClock.elapsedRealtime();
-                                    zldVar.i();
-                                }
-                                if ((i & 128) != 0) {
-                                    zldVar.e = SystemClock.elapsedRealtime();
-                                }
-                                if ((i & 4) != 0) {
-                                    zldVar.f();
-                                }
-                                if ((i & 8) != 0) {
-                                    zldVar.h();
-                                }
-                                if ((i & 16) != 0) {
-                                    zldVar.g();
-                                }
-                                if ((i & 32) != 0) {
-                                    zldVar.e = SystemClock.elapsedRealtime();
-                                    e59 e59Var = zldVar.h;
-                                    if (e59Var != null) {
-                                        kg9 kg9Var = (kg9) e59Var.b;
-                                        Iterator it11 = kg9Var.h.iterator();
-                                        if (it11.hasNext()) {
-                                            throw wx6.l(it11);
-                                        }
-                                        Iterator it12 = kg9Var.i.iterator();
-                                        while (it12.hasNext()) {
-                                            ((jg9) it12.next()).a();
-                                        }
-                                    }
-                                }
-                                if ((i & 64) != 0) {
-                                    zldVar.e = SystemClock.elapsedRealtime();
-                                    zldVar.i();
-                                }
-                            } else {
-                                zldVar.f = null;
-                                zldVar.i();
-                                zldVar.f();
-                                zldVar.h();
-                                zldVar.g();
-                            }
-                            Iterator it13 = list.iterator();
-                            while (it13.hasNext()) {
-                                ((vmd) it13.next()).b(optLong, 0, null);
-                            }
-                            return;
-                        }
-                        return;
-                    case 2107149050:
-                        if (string.equals("QUEUE_ITEM_IDS")) {
-                            zldVar.r.b(optLong, 0, null);
-                            zldVar.e("QUEUE_ITEM_IDS", jSONObject);
-                            if (zldVar.h == null || (j = zld.j(jSONObject.getJSONArray("itemIds"))) == null) {
-                                return;
-                            }
-                            Iterator it14 = ((kg9) zldVar.h.b).i.iterator();
-                            while (it14.hasNext()) {
-                                ((jg9) it14.next()).i(j);
-                            }
-                            return;
-                        }
-                        return;
-                    default:
-                        return;
-                }
-            } catch (JSONException e) {
-                e = e;
-                Object[] objArr = new Object[2];
-                objArr[0] = e.getMessage();
-                objArr[c] = str;
-                Log.w(str2, ui6Var.d("Message is malformed (%s); ignoring: %s", objArr));
-            }
-        } catch (JSONException e2) {
-            e = e2;
-            c = 1;
-        }
-    }
-
-    public final void p(jg9 jg9Var) {
-        n4f.e("Must be called from the main thread.");
-        if (jg9Var != null) {
-            this.i.add(jg9Var);
-        }
-    }
-
-    public final BasePendingResult q(a17 a17Var) {
-        n4f.e("Must be called from the main thread.");
-        if (!w()) {
-            return t();
-        }
-        pmd pmdVar = new pmd(this, a17Var, (byte) 2);
-        x(pmdVar);
-        return pmdVar;
-    }
-
-    public final void r() {
-        n4f.e("Must be called from the main thread.");
-        int f = f();
-        if (f == 4 || f == 2) {
-            n4f.e("Must be called from the main thread.");
-            if (w()) {
-                x(new wid(this, (byte) 5));
-                return;
-            } else {
-                t();
-                return;
-            }
-        }
-        n4f.e("Must be called from the main thread.");
-        if (w()) {
-            x(new wid(this, (byte) 6));
-        } else {
-            t();
-        }
-    }
-
-    public final int s() {
-        ny6 c;
-        if (d() != null && h()) {
-            if (i()) {
-                return 6;
-            }
-            if (m()) {
-                return 3;
-            }
-            if (l()) {
-                return 2;
-            }
-            if (k() && (c = c()) != null && c.a != null) {
-                return 6;
-            }
-        }
-        return 0;
-    }
-
-    public final void u() {
-        asd asdVar = this.f;
-        if (asdVar == null) {
-            return;
-        }
-        n4f.e("Must be called from the main thread.");
-        String str = this.c.b;
-        re1.b(str);
-        synchronized (asdVar.D) {
-            asdVar.D.put(str, this);
-        }
-        grb b = hrb.b();
-        b.a = new zod(asdVar, str, this);
-        b.d = (char) 8413;
-        asdVar.e(1, b.a());
-        n4f.e("Must be called from the main thread.");
-        if (w()) {
-            x(new wid(this, (byte) 0));
-        } else {
-            t();
-        }
-    }
-
-    public final void v(asd asdVar) {
-        kg9 kg9Var;
-        asd asdVar2 = this.f;
-        if (asdVar2 != asdVar) {
-            if (asdVar2 != null) {
-                this.c.m();
-                this.e.b();
-                n4f.e("Must be called from the main thread.");
-                String str = this.c.b;
-                if (TextUtils.isEmpty(str)) {
-                    zf6.i("Channel namespace cannot be null or empty");
-                    return;
-                }
-                synchronized (asdVar2.D) {
-                    kg9Var = (kg9) asdVar2.D.remove(str);
-                }
-                grb b = hrb.b();
-                b.a = new zod(asdVar2, kg9Var, str);
-                b.d = (char) 8414;
-                asdVar2.e(1, b.a());
-                this.d.b = null;
-                this.b.removeCallbacksAndMessages(null);
-            }
-            this.f = asdVar;
-            if (asdVar != null) {
-                this.d.b = asdVar;
-            }
-        }
-    }
-
-    public final boolean w() {
-        return this.f != null;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.h;
     }
 }

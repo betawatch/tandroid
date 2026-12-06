@@ -1,38 +1,101 @@
 // default package
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bi1 implements fkc {
+public final /* synthetic */ class bi1 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xi1 b;
+    public final /* synthetic */ mkc b;
 
-    public /* synthetic */ bi1(xi1 xi1Var, byte b) {
+    public /* synthetic */ bi1(mkc mkcVar, byte b) {
         this.a = b;
-        this.b = xi1Var;
+        this.b = mkcVar;
     }
 
-    @Override // fkc
-    public final void a(Object obj) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        xi1 xi1Var = this.b;
+        final mkc mkcVar = this.b;
         switch (b) {
             case 0:
-                TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj;
-                xi1Var.F = wallPaper;
-                xi1Var.G = wallPaper;
-                xi1Var.H = wallPaper;
-                xi1Var.e1(false);
-                xi1Var.h1(false);
-                pl.f3(new ci1(xi1Var, (byte) 0), 350L);
+                ul.e3(new ci1(tLObject, mkcVar, tL_error));
                 break;
             case 1:
-                xi1Var.X0((xh1) obj);
+                mkcVar.a(tLObject instanceof TLRPC.TL_channels_channelParticipant ? ((TLRPC.TL_channels_channelParticipant) tLObject).participant : null);
+                break;
+            case 2:
+                final byte b2 = 0;
+                ul.e3(new Runnable() { // from class: g4b
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        boolean z;
+                        byte b3 = b2;
+                        mkc mkcVar2 = mkcVar;
+                        TLObject tLObject2 = tLObject;
+                        switch (b3) {
+                            case 0:
+                                if (!(tLObject2 instanceof TL_account.paidMessagesRevenue)) {
+                                    mkcVar2.a(0L);
+                                    break;
+                                } else {
+                                    mkcVar2.a(Long.valueOf(((TL_account.paidMessagesRevenue) tLObject2).stars_amount));
+                                    break;
+                                }
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    z = true;
+                                    yw6.d0(uic.t0).M1(tL_messages_stickerSet, true);
+                                    if (!yw6.d0(uic.t0).D0(tL_messages_stickerSet.set.id, true)) {
+                                        yw6.d0(uic.t0).i2(null, tL_messages_stickerSet, 2, null, false, false);
+                                    }
+                                } else {
+                                    z = false;
+                                }
+                                mkcVar2.a(Boolean.valueOf(z));
+                                break;
+                        }
+                    }
+                });
                 break;
             default:
-                xi1Var.d1((TL_stories.TL_premium_boostsStatus) obj);
+                final byte b3 = 1;
+                ul.e3(new Runnable() { // from class: g4b
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        boolean z;
+                        byte b32 = b3;
+                        mkc mkcVar2 = mkcVar;
+                        TLObject tLObject2 = tLObject;
+                        switch (b32) {
+                            case 0:
+                                if (!(tLObject2 instanceof TL_account.paidMessagesRevenue)) {
+                                    mkcVar2.a(0L);
+                                    break;
+                                } else {
+                                    mkcVar2.a(Long.valueOf(((TL_account.paidMessagesRevenue) tLObject2).stars_amount));
+                                    break;
+                                }
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    z = true;
+                                    yw6.d0(uic.t0).M1(tL_messages_stickerSet, true);
+                                    if (!yw6.d0(uic.t0).D0(tL_messages_stickerSet.set.id, true)) {
+                                        yw6.d0(uic.t0).i2(null, tL_messages_stickerSet, 2, null, false, false);
+                                    }
+                                } else {
+                                    z = false;
+                                }
+                                mkcVar2.a(Boolean.valueOf(z));
+                                break;
+                        }
+                    }
+                });
                 break;
         }
     }

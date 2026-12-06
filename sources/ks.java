@@ -1,34 +1,47 @@
 // default package
 
-import android.os.Looper;
+import android.os.Build;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ks extends h8f {
-    public static volatile ks b;
-    public final we3 a = new we3();
+public final class ks {
+    public final String a;
+    public final mk b;
 
-    public static ks a() {
-        if (b != null) {
-            return b;
-        }
-        synchronized (ks.class) {
-            if (b == null) {
-                b = new ks();
-            }
-        }
-        return b;
+    public ks(String str, mk mkVar) {
+        String str2 = Build.MODEL;
+        String str3 = Build.VERSION.RELEASE;
+        str.getClass();
+        str2.getClass();
+        str3.getClass();
+        this.a = str;
+        this.b = mkVar;
     }
 
-    public final void b(Runnable runnable) {
-        we3 we3Var = this.a;
-        if (we3Var.c == null) {
-            synchronized (we3Var.a) {
-                if (we3Var.c == null) {
-                    we3Var.c = we3.a(Looper.getMainLooper());
-                }
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        we3Var.c.post(runnable);
+        if (!(obj instanceof ks)) {
+            return false;
+        }
+        ks ksVar = (ks) obj;
+        if (!dw5.a(this.a, ksVar.a)) {
+            return false;
+        }
+        String str = Build.MODEL;
+        if (!dw5.a(str, str)) {
+            return false;
+        }
+        String str2 = Build.VERSION.RELEASE;
+        return dw5.a(str2, str2) && this.b.equals(ksVar.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + ((ri6.b.hashCode() + gu2.i((((Build.MODEL.hashCode() + (this.a.hashCode() * 31)) * 31) + 48517567) * 31, 31, Build.VERSION.RELEASE)) * 31);
+    }
+
+    public final String toString() {
+        return "ApplicationInfo(appId=" + this.a + ", deviceModel=" + Build.MODEL + ", sessionSdkVersion=3.0.8, osVersion=" + Build.VERSION.RELEASE + ", logEnvironment=" + ri6.b + ", androidAppInfo=" + this.b + ')';
     }
 }

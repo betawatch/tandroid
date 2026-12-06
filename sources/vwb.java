@@ -1,92 +1,62 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vwb implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cyb b;
+public final class vwb {
+    public final String a;
+    public final String b;
 
-    public /* synthetic */ vwb(cyb cybVar, byte b) {
-        this.a = b;
-        this.b = cybVar;
+    public vwb(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final cyb cybVar = this.b;
-        switch (b) {
-            case 0:
-                cybVar.getClass();
-                final byte b2 = 1;
-                pl.e3(new Runnable() { // from class: uwb
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        cyb cybVar2 = cybVar;
-                        switch (b3) {
-                            case 0:
-                                cybVar2.a1(tLObject2);
-                                break;
-                            default:
-                                cybVar2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_wallPaper) {
-                                    TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) tLObject2;
-                                    if (tL_wallPaper.pattern) {
-                                        cybVar2.Y0 = tL_wallPaper;
-                                        cybVar2.g1(false);
-                                        cybVar2.o1();
-                                        cybVar2.W0.add(0, cybVar2.Y0);
-                                        ayb aybVar = cybVar2.S0;
-                                        if (aybVar != null) {
-                                            aybVar.f();
-                                            break;
-                                        }
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 0;
-                pl.e3(new Runnable() { // from class: uwb
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        cyb cybVar2 = cybVar;
-                        switch (b32) {
-                            case 0:
-                                cybVar2.a1(tLObject2);
-                                break;
-                            default:
-                                cybVar2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_wallPaper) {
-                                    TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) tLObject2;
-                                    if (tL_wallPaper.pattern) {
-                                        cybVar2.Y0 = tL_wallPaper;
-                                        cybVar2.g1(false);
-                                        cybVar2.o1();
-                                        cybVar2.W0.add(0, cybVar2.Y0);
-                                        ayb aybVar = cybVar2.S0;
-                                        if (aybVar != null) {
-                                            aybVar.f();
-                                            break;
-                                        }
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
+    public static boolean a(vwb vwbVar, vwb vwbVar2) {
+        if (vwbVar == vwbVar2) {
+            return true;
         }
+        if (vwbVar == null || vwbVar2 == null) {
+            return false;
+        }
+        return vwbVar.equals(vwbVar2);
+    }
+
+    public static vwb c(TLRPC.ChatTheme chatTheme) {
+        if (chatTheme instanceof TLRPC.TL_chatTheme) {
+            return new vwb(((TLRPC.TL_chatTheme) chatTheme).emoticon, null);
+        }
+        if (chatTheme instanceof TLRPC.TL_chatThemeUniqueGift) {
+            return new vwb(null, ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift.slug);
+        }
+        return null;
+    }
+
+    public static vwb d(String str) {
+        return new vwb(str, null);
+    }
+
+    public final boolean b() {
+        return TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b);
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof vwb)) {
+            return false;
+        }
+        vwb vwbVar = (vwb) obj;
+        String str = this.a;
+        String replace = str == null ? null : str.replace("️", "");
+        String str2 = vwbVar.a;
+        return TextUtils.equals(replace, str2 != null ? str2.replace("️", "") : null) && TextUtils.equals(this.b, vwbVar.b);
+    }
+
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = str != null ? str.replace("️", "").hashCode() : 0;
+        String str2 = this.b;
+        return hashCode ^ (str2 != null ? str2.hashCode() : 0);
     }
 }

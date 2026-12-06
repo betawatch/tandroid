@@ -1,29 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public enum mxe implements vjd {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF23(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF31(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF39(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF47(5);
+public final class mxe implements nx7 {
+    public static final mxe a = new mxe();
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    mxe(int i) {
-        this.a = i;
+    static {
+        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(1)), 2)));
     }
 
-    @Override // vjd
-    public final int zza() {
-        return this.a;
+    @Override // t54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

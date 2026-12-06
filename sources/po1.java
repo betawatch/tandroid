@@ -1,32 +1,46 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class po1 implements Runnable {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class po1 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bw1 b;
-    public final /* synthetic */ TLRPC.User c;
+    public final /* synthetic */ sy5 b;
 
-    public /* synthetic */ po1(bw1 bw1Var, TLRPC.User user, byte b) {
-        this.a = b;
-        this.b = bw1Var;
-        this.c = user;
+    public /* synthetic */ po1(sy5 sy5Var, uc ucVar) {
+        this.a = (byte) 1;
+        this.b = sy5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        TLRPC.User user = this.c;
-        bw1 bw1Var = this.b;
+        sy5 sy5Var = this.b;
         switch (b) {
             case 0:
-                bw1Var.presentFragment(bw1.ga(user.id));
+                sy5Var.s();
+                break;
+            case 1:
+                if (sy5Var.Q) {
+                    sy5Var.v();
+                    break;
+                }
+                break;
+            case 2:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                sy5Var.s();
                 break;
             default:
-                bw1Var.Ca(user);
+                sy5Var.s();
                 break;
         }
+    }
+
+    public /* synthetic */ po1(sy5 sy5Var, byte b) {
+        this.a = b;
+        this.b = sy5Var;
     }
 }

@@ -1,36 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class id4 {
-    public long a;
-    public int b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final float i;
-    public final hd4 j;
+    public final String a;
 
-    public id4(long j, int i, long j2, float f, float f2, float f3, float f4, hd4 hd4Var) {
-        this.c = j;
-        this.e = i;
-        this.d = j2;
-        this.f = f;
-        this.g = f2;
-        this.h = f3;
-        this.i = f4;
-        this.j = hd4Var;
-    }
-
-    public final String a() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.c);
-        sb.append(":");
-        long j = this.d;
-        sb.append(j != 0 ? wx6.n(j, "g") : Integer.valueOf(this.e));
-        return sb.toString();
+    public id4(String str) {
+        this.a = str;
     }
 }

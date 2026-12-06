@@ -1,149 +1,92 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.view.MotionEvent;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.os.Bundle;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public class gj6 extends TextView implements evb {
-    public final fg0 a;
-    public final gf6 b;
-    public int c;
-    public final /* synthetic */ dm6 d;
+public final /* synthetic */ class gj6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ im6 b;
+    public final /* synthetic */ TLRPC.auth_SentCode c;
+    public final /* synthetic */ Bundle d;
+    public final /* synthetic */ boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gj6(dm6 dm6Var, Context context) {
-        super(context);
-        this.d = dm6Var;
-        int i = lvb.I6;
-        fg0 f0 = lvb.f0(lvb.p1(0.1f, lvb.w0(null, i, false)), 7, -1);
-        this.a = f0;
-        gf6 gf6Var = new gf6();
-        this.b = gf6Var;
-        iwb iwbVar = jwb.a;
-        this.c = lvb.p1(0.1f, lvb.w0(null, i, false));
-        f0.setCallback(this);
-        gf6Var.D = true;
-        gf6Var.u = 0.8f;
+    public /* synthetic */ gj6(byte b, im6 im6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, boolean z) {
+        this.a = b;
+        this.b = im6Var;
+        this.c = auth_sentcode;
+        this.d = bundle;
+        this.e = z;
     }
 
-    public boolean a() {
-        return false;
-    }
-
-    @Override // evb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(lvb.I6));
-        hashSet.add(Integer.valueOf(lvb.Ce));
-    }
-
-    public boolean b() {
-        return true;
-    }
-
-    public final void c() {
-        CharSequence text;
-        Layout layout = getLayout();
-        if (layout == null || (text = layout.getText()) == null) {
-            return;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                boolean z = tLObject instanceof TLRPC.TL_boolTrue;
+                final im6 im6Var = this.b;
+                final TLRPC.auth_SentCode auth_sentcode = this.c;
+                final Bundle bundle = this.d;
+                if (!z) {
+                    im6Var.getClass();
+                    if4.b("{SAFETYNET_REQUESTFIREBASESMS_FALSE} Resend firebase sms because auth.requestFirebaseSms = false");
+                    im6Var.H1(bundle, auth_sentcode, "SAFETYNET_REQUESTFIREBASESMS_FALSE");
+                    break;
+                } else {
+                    im6Var.y1(false, true);
+                    im6Var.r0 = false;
+                    auth_sentcode.type.verifiedFirebase = true;
+                    final byte b = 0;
+                    final boolean z2 = this.e;
+                    ul.e3(new Runnable() { // from class: hj6
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            switch (b) {
+                                case 0:
+                                    im6Var.q1(bundle, auth_sentcode, z2);
+                                    break;
+                                default:
+                                    im6Var.q1(bundle, auth_sentcode, z2);
+                                    break;
+                            }
+                        }
+                    });
+                    break;
+                }
+            default:
+                boolean z3 = tLObject instanceof TLRPC.TL_boolTrue;
+                final im6 im6Var2 = this.b;
+                final TLRPC.auth_SentCode auth_sentcode2 = this.c;
+                final Bundle bundle2 = this.d;
+                if (!z3) {
+                    im6Var2.getClass();
+                    if4.b("{PLAYINTEGRITY_REQUESTFIREBASESMS_FALSE} Resend firebase sms because auth.requestFirebaseSms = false");
+                    im6Var2.H1(bundle2, auth_sentcode2, "PLAYINTEGRITY_REQUESTFIREBASESMS_FALSE");
+                    break;
+                } else {
+                    im6Var2.y1(false, true);
+                    im6Var2.r0 = false;
+                    auth_sentcode2.type.verifiedFirebase = true;
+                    final byte b2 = 1;
+                    final boolean z4 = this.e;
+                    ul.e3(new Runnable() { // from class: hj6
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            switch (b2) {
+                                case 0:
+                                    im6Var2.q1(bundle2, auth_sentcode2, z4);
+                                    break;
+                                default:
+                                    im6Var2.q1(bundle2, auth_sentcode2, z4);
+                                    break;
+                            }
+                        }
+                    });
+                    break;
+                }
         }
-        oa6 oa6Var = new oa6(true);
-        float M = pl.M(3.0f);
-        float M2 = pl.M(6.0f);
-        oa6Var.q = M;
-        oa6Var.r = M2;
-        int length = text.length();
-        oa6Var.d(layout, 0, 0.0f);
-        layout.getSelectionPath(0, length, oa6Var);
-        RectF rectF = pl.P;
-        rectF.set(oa6Var.s, oa6Var.u, oa6Var.t, oa6Var.v);
-        this.a.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        gf6 gf6Var = this.b;
-        gf6Var.l(oa6Var);
-        gf6Var.j(4.0f);
-        int themedColor = this.d.getThemedColor(lvb.Ce);
-        gf6Var.g(lvb.p1(0.85f, themedColor), lvb.p1(2.0f, themedColor), lvb.p1(3.5f, themedColor), lvb.p1(6.0f, themedColor));
-        gf6Var.k();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        float paddingTop;
-        canvas.save();
-        if ((getGravity() & 16) == 0 || getLayout() == null) {
-            paddingTop = getPaddingTop();
-        } else {
-            paddingTop = ((((getHeight() - getPaddingTop()) - getPaddingBottom()) - getLayout().getHeight()) / 2.0f) + getPaddingTop();
-        }
-        canvas.translate(getPaddingLeft(), paddingTop);
-        this.a.draw(canvas);
-        canvas.restore();
-        super.onDraw(canvas);
-        boolean a = a();
-        gf6 gf6Var = this.b;
-        if (a || gf6Var.d()) {
-            canvas.save();
-            canvas.translate(getPaddingLeft(), paddingTop);
-            gf6Var.draw(canvas);
-            canvas.restore();
-            invalidate();
-        }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        c();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean b = b();
-        fg0 fg0Var = this.a;
-        if (b && motionEvent.getAction() == 0) {
-            fg0Var.setHotspot(motionEvent.getX(), motionEvent.getY());
-            fg0Var.setState(new int[]{R.attr.state_enabled, R.attr.state_pressed});
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 1) {
-            fg0Var.setState(new int[0]);
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        c();
-    }
-
-    @Override // evb
-    public final void updateColors() {
-        try {
-            int p1 = lvb.p1(0.1f, lvb.w0(null, lvb.I6, false));
-            fg0 fg0Var = this.a;
-            if (fg0Var != null && p1 != this.c) {
-                lvb.F1(fg0Var, p1, true);
-            }
-            this.c = p1;
-            gf6 gf6Var = this.b;
-            if (gf6Var != null) {
-                int themedColor = this.d.getThemedColor(lvb.Ce);
-                gf6Var.g(lvb.p1(0.85f, themedColor), lvb.p1(2.0f, themedColor), lvb.p1(3.5f, themedColor), lvb.p1(6.0f, themedColor));
-            }
-            invalidate();
-        } catch (Exception e) {
-            ef4.g(e, true);
-        }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

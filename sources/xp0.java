@@ -1,316 +1,353 @@
 // default package
 
-import android.R;
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.content.SharedPreferences;
+import android.os.Build;
+import android.security.keystore.KeyGenParameterSpec;
+import android.text.TextUtils;
+import android.util.Pair;
+import java.nio.charset.StandardCharsets;
+import java.security.KeyStore;
+import java.security.SecureRandom;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.WeakHashMap;
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
+import javax.crypto.spec.IvParameterSpec;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public abstract class xp0 extends FrameLayout {
-    public final Paint a;
-    public final Paint b;
-    public final um c;
-    public final tl d;
-    public xp e;
-    public final vp0[] f;
-    public vp0 h;
-    public fkc n;
-    public Runnable r;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class xp0 {
+    public static final WeakHashMap k = new WeakHashMap();
+    public static KeyStore l;
+    public final Context a;
+    public final int b;
+    public final long c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public String g;
+    public String h;
+    public mhd i;
+    public lg2 j;
 
-    public xp0(Context context, hvb hvbVar) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        j63 j63Var = j63.h;
-        this.c = new um(this, 0L, 320L, j63Var);
-        this.d = new tl(this, 320L, j63Var, 0);
-        xp xpVar = new xp((byte) 2, false);
-        xpVar.c = new wp0();
-        xpVar.d = new wp0();
-        this.e = xpVar;
-        this.f = new vp0[]{new vp0(this), new vp0(this)};
-        setWillNotDraw(false);
-        paint2.setColor(lvb.p1(0.1f, -16777216));
-        xp xpVar2 = this.e;
-        int v0 = lvb.v0(lvb.d6, hvbVar);
-        xpVar2.b = v0;
-        paint.setColor(v0);
+    public xp0(Context context, int i, long j) {
+        this.a = context;
+        this.b = i;
+        this.c = j;
+        f();
     }
 
-    public static void b(un unVar, wp0 wp0Var, boolean z) {
-        unVar.a();
-        if (wp0Var.f == 0) {
-            unVar.t(wp0Var.e, z, true);
+    public static void a() {
+        Context context = a.b;
+        if (context == null) {
             return;
         }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "* ");
-        spannableStringBuilder.append((CharSequence) wp0Var.e);
-        spannableStringBuilder.setSpan(new pm(wp0Var.f, 1.4f, unVar.a.getFontMetricsInt()), 0, 1, 33);
-        unVar.t(spannableStringBuilder, z, true);
+        for (int i = 0; i < 4; i++) {
+            context.getSharedPreferences("2botbiometry_" + i, 0).edit().clear().apply();
+        }
+        k.clear();
     }
 
-    public final vp0 a(float f, float f2) {
-        int i = 0;
-        while (true) {
-            vp0[] vp0VarArr = this.f;
-            if (i >= vp0VarArr.length) {
-                return null;
+    public static xp0 b(Context context, int i, long j) {
+        Pair pair = new Pair(Integer.valueOf(i), Long.valueOf(j));
+        WeakHashMap weakHashMap = k;
+        xp0 xp0Var = (xp0) weakHashMap.get(pair);
+        if (xp0Var != null) {
+            return xp0Var;
+        }
+        xp0 xp0Var2 = new xp0(context, i, j);
+        weakHashMap.put(pair, xp0Var2);
+        return xp0Var2;
+    }
+
+    public static void c(Activity activity, int i, mkc mkcVar) {
+        int i2 = 0;
+        SharedPreferences sharedPreferences = activity.getSharedPreferences("2botbiometry_" + i, 0);
+        ArrayList arrayList = new ArrayList();
+        Iterator<Map.Entry<String, ?>> it = sharedPreferences.getAll().entrySet().iterator();
+        while (it.hasNext()) {
+            String key = it.next().getKey();
+            if (key.endsWith("_requested")) {
+                try {
+                    arrayList.add(Long.valueOf(Long.parseLong(key.substring(0, key.length() - 10))));
+                } catch (Exception e) {
+                    if4.g(e, true);
+                }
             }
-            xp xpVar = this.e;
-            wp0 wp0Var = (wp0) (i == 0 ? xpVar.c : xpVar.d);
-            if (vp0VarArr[i].a.contains(f, f2) && wp0Var.a && wp0Var.b) {
-                return vp0VarArr[i];
+        }
+        HashMap hashMap = new HashMap();
+        int size = arrayList.size();
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            Long l2 = (Long) obj;
+            xp0 b = b(activity, i, l2.longValue());
+            if (b.e && b.f) {
+                hashMap.put(l2, Boolean.valueOf(!b.d));
             }
-            i++;
+        }
+        if (arrayList.isEmpty()) {
+            mkcVar.a(new ArrayList());
+        } else {
+            gk7.a0(i).a.b(new vt6(i, arrayList, hashMap, mkcVar));
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        gf1 gf1Var;
-        float f;
-        float e;
-        sj2 sj2Var;
-        float f2;
-        float e2;
-        float e3;
-        float f3;
-        xp0 xp0Var;
-        fg0 fg0Var;
+    public final SecretKey d() {
+        if (l == null) {
+            KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
+            l = keyStore;
+            keyStore.load(null);
+        }
+        KeyStore keyStore2 = l;
+        StringBuilder sb = new StringBuilder("9bot_");
+        long j = this.c;
+        sb.append(j);
+        if (keyStore2.containsAlias(sb.toString())) {
+            return (SecretKey) l.getKey("9bot_" + j, null);
+        }
+        KeyGenParameterSpec.Builder builder = new KeyGenParameterSpec.Builder(ez6.n(j, "9bot_"), 3);
+        builder.setBlockModes("CBC");
+        builder.setEncryptionPaddings("PKCS7Padding");
+        builder.setUserAuthenticationRequired(true);
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 30) {
+            builder.setUserAuthenticationParameters(60, 2);
+        }
+        if (i >= 24) {
+            builder.setInvalidatedByBiometricEnrollment(true);
+        }
+        KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
+        keyGenerator.init(builder.build());
+        return keyGenerator.generateKey();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0083  */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x0033  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x002a  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final JSONObject e() {
+        String str;
+        String string;
+        JSONObject jSONObject = new JSONObject();
+        Context context = this.a;
+        try {
+        } catch (Exception e) {
+            if4.g(e, true);
+        }
+        if (new jk0(new ik0(context, (byte) 0)).a(15) == 0) {
+            str = "unknown";
+            if (str == null) {
+                jSONObject.put("available", true);
+                jSONObject.put(TeXSymbolParser.TYPE_ATTR, str);
+            } else {
+                jSONObject.put("available", false);
+            }
+            jSONObject.put("access_requested", this.f);
+            jSONObject.put("access_granted", (this.e || this.d) ? false : true);
+            jSONObject.put("token_saved", !TextUtils.isEmpty(this.g));
+            SharedPreferences sharedPreferences = context.getSharedPreferences("2botbiometry_" + this.b, 0);
+            StringBuilder sb = new StringBuilder("device_id");
+            long j = this.c;
+            sb.append(j);
+            string = sharedPreferences.getString(sb.toString(), null);
+            if (string == null) {
+                byte[] bArr = new byte[32];
+                new SecureRandom().nextBytes(bArr);
+                SharedPreferences.Editor edit = sharedPreferences.edit();
+                String n = ez6.n(j, "device_id");
+                string = Utilities.f(bArr);
+                edit.putString(n, string).apply();
+            }
+            jSONObject.put("device_id", string);
+            return jSONObject;
+        }
+        str = null;
+        if (str == null) {
+        }
+        jSONObject.put("access_requested", this.f);
+        jSONObject.put("access_granted", (this.e || this.d) ? false : true);
+        jSONObject.put("token_saved", !TextUtils.isEmpty(this.g));
+        SharedPreferences sharedPreferences2 = context.getSharedPreferences("2botbiometry_" + this.b, 0);
+        StringBuilder sb2 = new StringBuilder("device_id");
+        long j2 = this.c;
+        sb2.append(j2);
+        string = sharedPreferences2.getString(sb2.toString(), null);
+        if (string == null) {
+        }
+        jSONObject.put("device_id", string);
+        return jSONObject;
+    }
+
+    public final void f() {
+        SharedPreferences m = iq1.m(new StringBuilder("2botbiometry_"), this.b, this.a, 0);
+        long j = this.c;
+        this.g = m.getString(String.valueOf(j), null);
+        this.h = m.getString(String.valueOf(j) + "_iv", null);
+        boolean z = true;
+        boolean z2 = this.g != null;
+        this.e = z2;
+        if (!z2) {
+            if (!m.getBoolean(j + "_requested", false)) {
+                z = false;
+            }
+        }
+        this.f = z;
+        this.d = m.getBoolean(j + "_disabled", false);
+    }
+
+    public final lk0 g(boolean z) {
+        try {
+            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
+            SecretKey d = d();
+            if (z) {
+                cipher.init(2, d, new IvParameterSpec(Utilities.v(this.h)));
+            } else {
+                cipher.init(1, d);
+            }
+            return new lk0(cipher);
+        } catch (Exception e) {
+            if4.g(e, true);
+            return null;
+        }
+    }
+
+    public final void h(String str, boolean z, String str2, hkc hkcVar) {
         int i;
-        xp0 xp0Var2 = this;
-        float height = xp0Var2.getHeight() - xp0Var2.c.e(false, xp0Var2.getTotalHeight());
-        canvas.drawRect(0.0f, height - 1.0f, xp0Var2.getWidth(), height, xp0Var2.b);
-        int a = xp0Var2.d.a(xp0Var2.e.b, false);
-        Paint paint = xp0Var2.a;
-        paint.setColor(a);
-        canvas.drawRect(0.0f, height, xp0Var2.getWidth(), xp0Var2.getHeight(), paint);
-        float f4 = height;
-        String str = ((wp0) xp0Var2.e.d).i;
-        vp0[] vp0VarArr = xp0Var2.f;
-        int i2 = 1;
-        int i3 = vp0VarArr[1].b.c < vp0VarArr[0].b.c ? 1 : 0;
-        int i4 = i3;
-        while (true) {
-            if (i3 != 0) {
-                if (i4 < 0) {
-                    return;
+        this.j = null;
+        try {
+            if (this.i == null) {
+                this.i = new mhd(LaunchActivity.H1, js.g(this.a), new vp0(this, (byte) 0));
+            }
+            lk0 g = g(z);
+            TLRPC.User X1 = qh7.s1(this.b).X1(Long.valueOf(this.c));
+            mk0 mk0Var = new mk0();
+            mk0Var.a = ijc.r(X1);
+            mk0Var.c = fg6.M0(2131753741, null);
+            mk0Var.d = (byte) 15;
+            if (!TextUtils.isEmpty(str)) {
+                mk0Var.b = str;
+            }
+            mk0 a = mk0Var.a();
+            if (g != null) {
+                Cipher cipher = g.b;
+                if (!z && Build.VERSION.SDK_INT >= 30) {
+                    try {
+                        if (TextUtils.isEmpty(str2)) {
+                            this.g = null;
+                        } else {
+                            this.g = Utilities.f(cipher.doFinal(str2.getBytes(StandardCharsets.UTF_8)));
+                            this.h = Utilities.f(cipher.getIV());
+                        }
+                        i();
+                        hkcVar.a(Boolean.TRUE, null, null);
+                        return;
+                    } catch (Exception e) {
+                        if4.g(e, true);
+                        g = g(z);
+                    }
                 }
-            } else if (i4 > i2) {
+            }
+            this.j = new lg2((Object) hkcVar, (Object) ((g == null || Build.VERSION.SDK_INT >= 30) ? null : g), (byte) 3);
+            if (g == null || (i = Build.VERSION.SDK_INT) >= 30) {
+                this.i.q(a, null);
                 return;
             }
-            vp0 vp0Var = vp0VarArr[i4];
-            xp xpVar = xp0Var2.e;
-            wp0 wp0Var = (wp0) (i4 == 0 ? xpVar.c : xpVar.d);
-            um umVar = vp0Var.b;
-            gf1 gf1Var2 = vp0Var.p;
-            Paint paint2 = vp0Var.k;
-            fg0 fg0Var2 = vp0Var.n;
-            sj2 sj2Var2 = vp0Var.o;
-            tl tlVar = vp0Var.g;
-            un unVar = vp0Var.l;
-            vp0[] vp0VarArr2 = vp0VarArr;
-            RectF rectF = vp0Var.a;
-            float f5 = f4;
-            float d = umVar.d(wp0Var.a);
-            boolean z = wp0Var.a;
-            int i5 = i3;
-            um umVar2 = vp0Var.c;
-            int i6 = i4;
-            if (z) {
-                xp xpVar2 = xp0Var2.e;
-                gf1Var = gf1Var2;
-                if (((wp0) xpVar2.d).a && ((wp0) xpVar2.c).a) {
-                    f = (!"left".equalsIgnoreCase(str) ? !(!"right".equalsIgnoreCase(str) || i6 == 0) : i6 == 0) ? 0 : 1;
-                } else {
-                    f = 0.0f;
-                }
-                e = umVar2.e(false, f);
+            mhd mhdVar = this.i;
+            mhdVar.getClass();
+            int a2 = x0e.a(a, g);
+            if ((a2 & yt7.d4) == 255) {
+                eg6.i("Crypto-based authentication is not supported for Class 2 (Weak) biometrics.");
+            } else if (i >= 30 || !x0e.b(a2)) {
+                mhdVar.q(a, g);
             } else {
-                e = umVar2.c;
-                gf1Var = gf1Var2;
+                eg6.i("Crypto-based authentication is not supported for device credential prior to API 30.");
             }
-            boolean z2 = wp0Var.a;
-            um umVar3 = vp0Var.d;
-            if (z2) {
-                xp xpVar3 = xp0Var2.e;
-                sj2Var = sj2Var2;
-                if (((wp0) xpVar3.d).a && ((wp0) xpVar3.c).a) {
-                    f2 = (!"top".equalsIgnoreCase(str) ? !(!"bottom".equalsIgnoreCase(str) || i6 == 0) : i6 == 0) ? 0 : 1;
-                } else {
-                    f2 = 0.0f;
-                }
-                e2 = umVar3.e(false, f2);
-            } else {
-                e2 = umVar3.c;
-                sj2Var = sj2Var2;
-            }
-            boolean z3 = wp0Var.a;
-            um umVar4 = vp0Var.e;
-            if (z3) {
-                xp xpVar4 = xp0Var2.e;
-                e3 = umVar4.e(false, (((wp0) xpVar4.d).a && ((wp0) xpVar4.c).a && ("left".equalsIgnoreCase(str) || "right".equalsIgnoreCase(str))) ? 0.0f : 1.0f);
-            } else {
-                e3 = umVar4.c;
-            }
-            float T1 = pl.T1((getWidth() - pl.M(26.0f)) / 2.0f, getWidth() - pl.M(16.0f), e3);
-            float M = pl.M(44.0f);
-            float f6 = T1 / 2.0f;
-            float T12 = pl.T1(pl.M(8.0f), ((getWidth() - pl.M(26.0f)) / 2.0f) + pl.M(18.0f), e) + f6;
-            float f7 = M / 2.0f;
-            float W1 = f5 + pl.W1(e2, pl.M(7.0f), pl.M(58.0f)) + f7;
-            rectF.set(T12 - f6, W1 - f7, f6 + T12, f7 + W1);
-            float d2 = vp0Var.h.d(wp0Var.c);
-            float d3 = vp0Var.i.d(wp0Var.d);
-            canvas.save();
-            float T13 = pl.T1(0.7f, 1.0f, d) * vp0Var.j.a(0.02f);
-            canvas.scale(T13, T13, T12, W1);
-            paint2.setColor(lvb.p1(d, vp0Var.f.a(wp0Var.g, false)));
-            canvas.drawRoundRect(rectF, pl.M(9.0f), pl.M(9.0f), paint2);
-            if (d2 < 1.0f) {
-                canvas.save();
-                float f8 = 1.0f - d2;
-                float T14 = pl.T1(0.75f, 1.0f, f8);
-                canvas.scale(T14, T14, T12, W1);
-                canvas.translate(0.0f, pl.M(-10.0f) * d2);
-                float f9 = f8 * d;
-                int p1 = lvb.p1(f9, tlVar.a(wp0Var.h, false));
-                if (unVar.a0 != p1) {
-                    unVar.a0 = p1;
-                    unVar.b0 = new PorterDuffColorFilter(p1, PorterDuff.Mode.SRC_IN);
-                }
-                unVar.u(lvb.p1(f9, tlVar.a(wp0Var.h, false)));
-                unVar.p(rectF);
-                unVar.draw(canvas);
-                canvas.restore();
-            }
-            if (d2 > 0.0f) {
-                canvas.save();
-                float T15 = pl.T1(0.75f, 1.0f, d2);
-                canvas.scale(T15, T15, T12, W1);
-                canvas.translate(0.0f, (1.0f - d2) * pl.M(10.0f));
-                sj2 sj2Var3 = sj2Var;
-                sj2Var3.b(lvb.p1(d2 * d, tlVar.a(wp0Var.h, false)));
-                sj2Var3.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-                sj2Var3.draw(canvas);
-                canvas.restore();
-                f3 = 0.0f;
-            } else {
-                f3 = 0.0f;
-            }
-            if (d3 > f3) {
-                int p12 = lvb.p1(d * d3, tlVar.a(wp0Var.h, false));
-                gf1 gf1Var3 = gf1Var;
-                gf1Var3.b(p12, 64);
-                xp0Var = this;
-                gf1Var3.a(pl.M(8.0f), canvas, rectF, xp0Var);
-            } else {
-                xp0Var = this;
-            }
-            if (vp0Var.m != lvb.p1(0.15f, wp0Var.h)) {
-                int p13 = lvb.p1(0.15f, wp0Var.h);
-                vp0Var.m = p13;
-                fg0Var = fg0Var2;
-                i = 1;
-                lvb.F1(fg0Var, p13, true);
-            } else {
-                fg0Var = fg0Var2;
-                i = 1;
-            }
-            fg0Var.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-            fg0Var.draw(canvas);
-            canvas.restore();
-            i4 = i6 + (i5 != 0 ? -1 : i);
-            xp0Var2 = xp0Var;
-            i2 = i;
-            vp0VarArr = vp0VarArr2;
-            f4 = f5;
-            i3 = i5;
+        } catch (Exception e2) {
+            if4.g(e2, true);
+            hkcVar.a(Boolean.FALSE, null, null);
         }
     }
 
-    public float getAnimatedTotalHeight() {
-        return this.c.c;
-    }
-
-    public int getTotalHeight() {
-        xp xpVar = this.e;
-        boolean z = ((wp0) xpVar.c).a;
-        int i = (z || ((wp0) xpVar.d).a) ? 1 : 0;
+    public final void i() {
+        SharedPreferences.Editor edit = this.a.getSharedPreferences("2botbiometry_" + this.b, 0).edit();
+        boolean z = this.f;
+        long j = this.c;
         if (z) {
-            wp0 wp0Var = (wp0) xpVar.d;
-            if (wp0Var.a && ("top".equalsIgnoreCase(wp0Var.i) || "bottom".equalsIgnoreCase(((wp0) this.e.d).i))) {
-                i++;
+            edit.putBoolean(j + "_requested", true);
+        } else {
+            edit.remove(j + "_requested");
+        }
+        if (this.e) {
+            String valueOf = String.valueOf(j);
+            String str = this.g;
+            if (str == null) {
+                str = "";
             }
+            edit.putString(valueOf, str);
+            String str2 = String.valueOf(j) + "_iv";
+            String str3 = this.h;
+            edit.putString(str2, str3 != null ? str3 : "");
+        } else {
+            edit.remove(String.valueOf(j));
+            edit.remove(String.valueOf(j) + "_iv");
         }
-        if (i == 0) {
-            return 0;
+        if (this.d) {
+            edit.putBoolean(j + "_disabled", true);
+        } else {
+            edit.remove(j + "_disabled");
         }
-        return i == 1 ? pl.M(58.0f) : pl.M(109.0f);
+        edit.apply();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), xq8.E(109.0f, 1, TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        fkc fkcVar;
-        if (motionEvent.getAction() == 0) {
-            vp0 a = a(motionEvent.getX(), motionEvent.getY());
-            this.h = a;
-            if (a != null) {
-                a.j.c(true);
-                this.h.n.setHotspot(motionEvent.getX(), motionEvent.getY());
-                this.h.n.setState(new int[]{R.attr.state_pressed, R.attr.state_enabled});
-            }
-        } else if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && this.h != null) {
-            if (motionEvent.getAction() == 1) {
-                vp0 a2 = a(motionEvent.getX(), motionEvent.getY());
-                vp0 vp0Var = this.h;
-                if (a2 == vp0Var && (fkcVar = this.n) != null) {
-                    fkcVar.a(Boolean.valueOf(vp0Var == this.f[0]));
+    public final void j(String str, final String str2, final yt ytVar) {
+        h(str, false, str2, new hkc() { // from class: up0
+            @Override // hkc
+            public final void a(Object obj, Object obj2, Object obj3) {
+                String str3 = str2;
+                Boolean bool = (Boolean) obj;
+                kk0 kk0Var = (kk0) obj2;
+                lk0 lk0Var = (lk0) obj3;
+                xp0 xp0Var = xp0.this;
+                xp0Var.getClass();
+                if (kk0Var != null) {
+                    try {
+                        if (TextUtils.isEmpty(str3)) {
+                            xp0Var.g = null;
+                            xp0Var.h = null;
+                        } else {
+                            if (Build.VERSION.SDK_INT >= 30) {
+                                lk0Var = xp0Var.g(false);
+                            }
+                            if (lk0Var == null) {
+                                throw new RuntimeException("No cryptoObject found");
+                            }
+                            Cipher cipher = lk0Var.b;
+                            xp0Var.g = Utilities.f(cipher.doFinal(str3.getBytes(StandardCharsets.UTF_8)));
+                            xp0Var.h = Utilities.f(cipher.getIV());
+                        }
+                        xp0Var.i();
+                    } catch (Exception e) {
+                        if4.g(e, true);
+                        bool = Boolean.FALSE;
+                    }
                 }
+                ytVar.a(bool);
             }
-            this.h.j.c(false);
-            this.h.n.setState(new int[0]);
-            this.h = null;
-        }
-        return this.h != null;
-    }
-
-    public void setOnButtonClickListener(fkc fkcVar) {
-        this.n = fkcVar;
-    }
-
-    public void setOnResizeListener(Runnable runnable) {
-        this.r = runnable;
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        vp0[] vp0VarArr = this.f;
-        vp0 vp0Var = vp0VarArr[0];
-        if (vp0Var.n != drawable && vp0Var.o != drawable) {
-            vp0 vp0Var2 = vp0VarArr[1];
-            if (vp0Var2.n != drawable && vp0Var2.o != drawable && !super.verifyDrawable(drawable)) {
-                return false;
-            }
-        }
-        return true;
+        });
     }
 }

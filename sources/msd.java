@@ -1,33 +1,51 @@
 // default package
 
-import java.util.AbstractMap;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class msd extends opd {
-    public final /* synthetic */ qsd h;
+public final class msd extends tpd {
+    public static final msd r = new msd(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public msd(qsd qsdVar) {
+    public msd(int i, Object[] objArr) {
         super((byte) 1);
-        this.h = qsdVar;
+        this.h = objArr;
+        this.n = i;
     }
 
     @Override // java.util.List
-    public final /* synthetic */ Object get(int i) {
-        qsd qsdVar = this.h;
-        iif.b(i, qsdVar.r ? 1 : 0);
-        int i2 = i << 1;
-        Object[] objArr = qsdVar.n;
-        Object obj = objArr[i2];
+    public final Object get(int i) {
+        oif.b(i, this.n);
+        Object obj = this.h[i];
         obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+        return obj;
+    }
+
+    @Override // tpd, dmd
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // dmd
+    public final int i() {
+        return this.n;
+    }
+
+    @Override // dmd
+    public final int j() {
+        return 0;
+    }
+
+    @Override // dmd
+    public final Object[] k() {
+        return this.h;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
-        return this.h.r ? 1 : 0;
+        return this.n;
     }
 }

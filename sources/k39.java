@@ -1,6 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public interface k39 extends l39 {
+public abstract class k39 {
+    public static final r39 a;
+
+    static {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap.put(k39.class, n80.a);
+        hashMap2.remove(k39.class);
+        hashMap.put(cl2.class, g80.a);
+        hashMap2.remove(cl2.class);
+        hashMap.put(pzb.class, p80.a);
+        hashMap2.remove(pzb.class);
+        hashMap.put(wi6.class, j80.a);
+        hashMap2.remove(wi6.class);
+        hashMap.put(ui6.class, i80.a);
+        hashMap2.remove(ui6.class);
+        hashMap.put(a45.class, h80.a);
+        hashMap2.remove(a45.class);
+        hashMap.put(vcb.class, o80.a);
+        hashMap2.remove(vcb.class);
+        a = new r39(new HashMap(hashMap), new HashMap(hashMap2));
+    }
 }

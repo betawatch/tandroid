@@ -1,61 +1,61 @@
 // default package
 
-import android.view.View;
+import android.net.Uri;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class isa implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nsa b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class isa extends c4 {
+    public static final Parcelable.Creator<isa> CREATOR = new eed((byte) 24);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final Uri e;
+    public final String f;
+    public final String h;
+    public final String n;
+    public final v49 r;
 
-    public /* synthetic */ isa(nsa nsaVar, byte b) {
-        this.a = b;
-        this.b = nsaVar;
+    public isa(String str, String str2, String str3, String str4, Uri uri, String str5, String str6, String str7, v49 v49Var) {
+        r4f.h(str);
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = uri;
+        this.f = str5;
+        this.h = str6;
+        this.n = str7;
+        this.r = v49Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        nsa nsaVar = this.b;
-        switch (b) {
-            case 0:
-                if (!nsaVar.O && nsaVar.N) {
-                    nsaVar.w(true);
-                    break;
-                } else {
-                    d6 d6Var = nsaVar.k0;
-                    if (d6Var != null) {
-                        d6Var.b(-1);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                if (nsaVar.s.length() != 0) {
-                    nsaVar.s.setText("");
-                } else if (nsaVar.K()) {
-                    while (nsaVar.K()) {
-                        nsaVar.V();
-                    }
-                } else if (nsaVar.P()) {
-                    nsaVar.t();
-                }
-                nsaVar.s.requestFocus();
-                pl.G3(nsaVar.s);
-                break;
-            default:
-                if (nsaVar.s.length() == 0) {
-                    if (!nsaVar.P()) {
-                        nsaVar.w(true);
-                        break;
-                    } else {
-                        nsaVar.t();
-                        break;
-                    }
-                } else {
-                    nsaVar.s.setText("");
-                    break;
-                }
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof isa)) {
+            return false;
         }
+        isa isaVar = (isa) obj;
+        return o3f.a(this.a, isaVar.a) && o3f.a(this.b, isaVar.b) && o3f.a(this.c, isaVar.c) && o3f.a(this.d, isaVar.d) && o3f.a(this.e, isaVar.e) && o3f.a(this.f, isaVar.f) && o3f.a(this.h, isaVar.h) && o3f.a(this.n, isaVar.n) && o3f.a(this.r, isaVar.r);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f, this.h, this.n, this.r});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 1, this.a);
+        u6f.l(parcel, 2, this.b);
+        u6f.l(parcel, 3, this.c);
+        u6f.l(parcel, 4, this.d);
+        u6f.k(parcel, 5, this.e, i);
+        u6f.l(parcel, 6, this.f);
+        u6f.l(parcel, 7, this.h);
+        u6f.l(parcel, 8, this.n);
+        u6f.k(parcel, 9, this.r, i);
+        u6f.s(parcel, r);
     }
 }

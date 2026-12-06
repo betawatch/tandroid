@@ -1,57 +1,79 @@
 // default package
 
-import j$.util.Objects;
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.IBinder;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class yf9 extends rs5 {
-    public static final yf9 e = new yf9(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class yf9 implements IBinder.DeathRecipient {
+    public final Messenger a;
+    public final bd b;
+    public final Messenger c;
+    public int f;
+    public int h;
+    public final /* synthetic */ eg9 r;
+    public int d = 1;
+    public int e = 1;
+    public final SparseArray n = new SparseArray();
 
-    public yf9(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    public yf9(eg9 eg9Var, Messenger messenger) {
+        this.r = eg9Var;
+        this.a = messenger;
+        bd bdVar = new bd(this);
+        this.b = bdVar;
+        this.c = new Messenger(bdVar);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        q4f.j(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // rs5, ls5
-    public final int i(int i, Object[] objArr) {
-        Object[] objArr2 = this.c;
+    public final void a(int i) {
         int i2 = this.d;
-        System.arraycopy(objArr2, 0, objArr, i, i2);
-        return i + i2;
+        this.d = i2 + 1;
+        b(5, i2, i, null, null);
     }
 
-    @Override // ls5
-    public final Object[] j() {
-        return this.c;
+    public final boolean b(int i, int i2, int i3, Object obj, Bundle bundle) {
+        Message obtain = Message.obtain();
+        obtain.what = i;
+        obtain.arg1 = i2;
+        obtain.arg2 = i3;
+        obtain.obj = obj;
+        obtain.setData(bundle);
+        obtain.replyTo = this.c;
+        try {
+            this.a.send(obtain);
+            return true;
+        } catch (DeadObjectException unused) {
+            return false;
+        } catch (RemoteException e) {
+            if (i == 2) {
+                return false;
+            }
+            Log.e("MediaRouteProviderProxy", "Could not send message to service.", e);
+            return false;
+        }
     }
 
-    @Override // ls5
-    public final int k() {
-        return this.d;
+    @Override // android.os.IBinder.DeathRecipient
+    public final void binderDied() {
+        this.r.s.post(new xf9(this, (byte) 1));
     }
 
-    @Override // ls5
-    public final int l() {
-        return 0;
+    public final void c(int i, int i2) {
+        Bundle j = ez6.j(i2, "volume");
+        int i3 = this.d;
+        this.d = i3 + 1;
+        b(7, i3, i, null, j);
     }
 
-    @Override // ls5
-    public final boolean m() {
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    public final void d(int i, int i2) {
+        Bundle j = ez6.j(i2, "volume");
+        int i3 = this.d;
+        this.d = i3 + 1;
+        b(8, i3, i, null, j);
     }
 }

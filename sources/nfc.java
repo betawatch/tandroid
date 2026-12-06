@@ -1,53 +1,81 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Typeface;
-import android.text.style.ReplacementSpan;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class nfc extends ReplacementSpan {
-    public final uz3 b;
-    public final Paint.FontMetricsInt a = new Paint.FontMetricsInt();
-    public float c = 1.0f;
+public abstract class nfc {
+    public static final xu5 a = new xu5("UNDEFINED");
+    public static final xu5 b = new xu5("REUSABLE_CLAIMED");
 
-    public nfc(uz3 uz3Var) {
-        s4f.a(uz3Var, "metadata cannot be null");
-        this.b = uz3Var;
+    public static void a(int i, Object obj) {
+        if (obj == null || b(i, obj)) {
+            return;
+        }
+        ClassCastException classCastException = new ClassCastException(xg4.y(obj.getClass().getName(), " cannot be cast to ", to9.k(i, "kotlin.jvm.functions.Function")));
+        dw5.d(classCastException, nfc.class.getName());
+        throw classCastException;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        lz3.a().getClass();
-        uz3 uz3Var = this.b;
-        ofa ofaVar = uz3Var.b;
-        Typeface typeface = (Typeface) ofaVar.d;
-        Typeface typeface2 = paint.getTypeface();
-        paint.setTypeface(typeface);
-        canvas.drawText((char[]) ofaVar.b, uz3Var.a << 1, 2, f, i4, paint);
-        paint.setTypeface(typeface2);
+    public static boolean b(int i, Object obj) {
+        if (obj instanceof pv4) {
+            if ((obj instanceof yv4 ? ((yv4) obj).getArity() : obj instanceof yu4 ? 0 : obj instanceof av4 ? 1 : obj instanceof ov4 ? 2 : obj instanceof qv4 ? 3 : -1) == i) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        Paint.FontMetricsInt fontMetricsInt2 = this.a;
-        paint.getFontMetricsInt(fontMetricsInt2);
-        float abs = Math.abs(fontMetricsInt2.descent - fontMetricsInt2.ascent) * 1.0f;
-        uz3 uz3Var = this.b;
-        this.c = abs / (uz3Var.b().a(14) != 0 ? r8.b.getShort(r1 + r8.a) : (short) 0);
-        ok7 b = uz3Var.b();
-        int a = b.a(14);
-        if (a != 0) {
-            b.b.getShort(a + b.a);
+    public static final void c(bz2 bz2Var, Object obj) {
+        if (!(bz2Var instanceof fr3)) {
+            bz2Var.resumeWith(obj);
+            return;
         }
-        short s = (short) ((uz3Var.b().a(12) != 0 ? r5.b.getShort(r7 + r5.a) : (short) 0) * this.c);
-        if (fontMetricsInt != null) {
-            fontMetricsInt.ascent = fontMetricsInt2.ascent;
-            fontMetricsInt.descent = fontMetricsInt2.descent;
-            fontMetricsInt.top = fontMetricsInt2.top;
-            fontMetricsInt.bottom = fontMetricsInt2.bottom;
+        fr3 fr3Var = (fr3) bz2Var;
+        rz2 rz2Var = fr3Var.d;
+        cz2 cz2Var = fr3Var.e;
+        Throwable a2 = jl9.a(obj);
+        Object tr2Var = a2 == null ? obj : new tr2(a2, false);
+        if (rz2Var.d(cz2Var.getContext())) {
+            fr3Var.f = tr2Var;
+            fr3Var.c = 1;
+            rz2Var.c(cz2Var.getContext(), fr3Var);
+            return;
         }
-        return s;
+        e74 a3 = xyb.a();
+        if (a3.c >= 4294967296L) {
+            fr3Var.f = tr2Var;
+            fr3Var.c = 1;
+            ct ctVar = a3.e;
+            if (ctVar == null) {
+                ctVar = new ct();
+                a3.e = ctVar;
+            }
+            ctVar.addLast(fr3Var);
+            return;
+        }
+        a3.g(true);
+        try {
+            rz5 rz5Var = (rz5) cz2Var.getContext().get(zj5.c);
+            if (rz5Var == null || rz5Var.isActive()) {
+                Object obj2 = fr3Var.h;
+                oz2 context = cz2Var.getContext();
+                Object c = qqd.c(context, obj2);
+                ugc c2 = c != qqd.a ? jme.c(cz2Var, context, c) : null;
+                try {
+                    cz2Var.resumeWith(obj);
+                } finally {
+                    if (c2 == null || c2.S()) {
+                        qqd.a(context, c);
+                    }
+                }
+            } else {
+                fr3Var.resumeWith(i6f.a(rz5Var.getCancellationException()));
+            }
+            while (a3.i()) {
+            }
+        } finally {
+            try {
+            } finally {
+            }
+        }
     }
 }

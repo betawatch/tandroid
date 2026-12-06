@@ -9,7 +9,7 @@ import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 import ru.noties.jlatexmath.JLatexMathAndroid;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public class GlueSettingsParser {
     private static final String RESOURCE_NAME = "GlueSettings.xml";
@@ -37,7 +37,7 @@ public class GlueSettingsParser {
         if (obj != null) {
             return;
         }
-        cc3.b(RESOURCE_NAME, str, str2, wx6.o("has an unknown value '", str3, "'!"));
+        hc3.b(RESOURCE_NAME, str, str2, xg4.y("has an unknown value '", str3, "'!"));
     }
 
     private Glue createGlue(Element element, String str) {
@@ -53,7 +53,7 @@ public class GlueSettingsParser {
             try {
                 fArr[i] = (float) (!str2.equals("") ? Double.parseDouble(str2) : 0.0d);
             } catch (NumberFormatException unused2) {
-                cc3.b(RESOURCE_NAME, "GlueType", strArr[i], wx6.o("has an invalid real value '", str2, "'!"));
+                hc3.b(RESOURCE_NAME, "GlueType", strArr[i], xg4.y("has an invalid real value '", str2, "'!"));
                 return null;
             }
         }
@@ -65,7 +65,7 @@ public class GlueSettingsParser {
         if (!attribute.equals("")) {
             return attribute;
         }
-        cc3.b(RESOURCE_NAME, element.getTagName(), str, null);
+        hc3.b(RESOURCE_NAME, element.getTagName(), str, null);
         return null;
     }
 

@@ -1,18 +1,129 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class t77 {
-    public final jv4 a;
-    public final mr2 b;
-    public final o7b c;
-    public final jz2 d;
+import java.util.ArrayList;
 
-    public t77(jv4 jv4Var, mr2 mr2Var, o7b o7bVar, jz2 jz2Var) {
-        jz2Var.getClass();
-        this.a = jv4Var;
-        this.b = mr2Var;
-        this.c = o7bVar;
-        this.d = jz2Var;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class t77 implements r63 {
+    public static final kt2 b = new kt2(new h61(new t41((byte) 14), jp7.b), new h61(new t41((byte) 15), jp7.c));
+    public final ArrayList a = new ArrayList();
+
+    @Override // r63
+    public final long a(long j) {
+        int i = 0;
+        long j2 = -9223372036854775807L;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            long j3 = ((s63) arrayList.get(i)).b;
+            long j4 = ((s63) arrayList.get(i)).d;
+            if (j < j3) {
+                j2 = j2 == -9223372036854775807L ? j3 : Math.min(j2, j3);
+            } else {
+                if (j < j4) {
+                    j2 = j2 == -9223372036854775807L ? j4 : Math.min(j2, j4);
+                }
+                i++;
+            }
+        }
+        if (j2 != -9223372036854775807L) {
+            return j2;
+        }
+        return Long.MIN_VALUE;
+    }
+
+    @Override // r63
+    public final boolean b(s63 s63Var, long j) {
+        long j2 = s63Var.b;
+        u4f.f(j2 != -9223372036854775807L);
+        u4f.f(s63Var.c != -9223372036854775807L);
+        boolean z = j2 <= j && j < s63Var.d;
+        ArrayList arrayList = this.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (j2 >= ((s63) arrayList.get(size)).b) {
+                arrayList.add(size + 1, s63Var);
+                return z;
+            }
+        }
+        arrayList.add(0, s63Var);
+        return z;
+    }
+
+    @Override // r63
+    public final ys5 c(long j) {
+        ArrayList arrayList = this.a;
+        if (!arrayList.isEmpty()) {
+            if (j >= ((s63) arrayList.get(0)).b) {
+                ArrayList arrayList2 = new ArrayList();
+                for (int i = 0; i < arrayList.size(); i++) {
+                    s63 s63Var = (s63) arrayList.get(i);
+                    if (j >= s63Var.b && j < s63Var.d) {
+                        arrayList2.add(s63Var);
+                    }
+                    if (j < s63Var.b) {
+                        break;
+                    }
+                }
+                ig9 w = ys5.w(b, arrayList2);
+                vs5 p = ys5.p();
+                for (int i2 = 0; i2 < w.d; i2++) {
+                    p.d(((s63) w.get(i2)).a);
+                }
+                return p.f();
+            }
+        }
+        ws5 ws5Var = ys5.b;
+        return ig9.e;
+    }
+
+    @Override // r63
+    public final void clear() {
+        this.a.clear();
+    }
+
+    @Override // r63
+    public final long d(long j) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty()) {
+            return -9223372036854775807L;
+        }
+        if (j < ((s63) arrayList.get(0)).b) {
+            return -9223372036854775807L;
+        }
+        long j2 = ((s63) arrayList.get(0)).b;
+        for (int i = 0; i < arrayList.size(); i++) {
+            long j3 = ((s63) arrayList.get(i)).b;
+            long j4 = ((s63) arrayList.get(i)).d;
+            if (j4 > j) {
+                if (j3 > j) {
+                    break;
+                }
+                j2 = Math.max(j2, j3);
+            } else {
+                j2 = Math.max(j2, j4);
+            }
+        }
+        return j2;
+    }
+
+    @Override // r63
+    public final void e(long j) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            long j2 = ((s63) arrayList.get(i)).b;
+            if (j > j2 && j > ((s63) arrayList.get(i)).d) {
+                arrayList.remove(i);
+                i--;
+            } else if (j < j2) {
+                return;
+            }
+            i++;
+        }
     }
 }

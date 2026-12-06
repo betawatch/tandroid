@@ -1,22 +1,24 @@
 // default package
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class gdb {
-    public int a;
-    public String b;
-    public TLRPC.Photo c;
-    public TLRPC.Document d;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class gdb implements RequestDelegate {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ mkc b;
+    public final /* synthetic */ vdb c;
 
-    public static gdb a(TL_stories.TL_storyAlbum tL_storyAlbum) {
-        gdb gdbVar = new gdb();
-        gdbVar.a = tL_storyAlbum.album_id;
-        gdbVar.b = tL_storyAlbum.title;
-        gdbVar.c = tL_storyAlbum.icon_photo;
-        gdbVar.d = tL_storyAlbum.icon_video;
-        return gdbVar;
+    public gdb(vdb vdbVar, long j, mkc mkcVar) {
+        this.c = vdbVar;
+        this.a = j;
+        this.b = mkcVar;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        ul.e3(new b89((Object) this, (Object) tLObject, this.a, (Object) this.b, (byte) 12));
     }
 }

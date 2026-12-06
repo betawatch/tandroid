@@ -1,281 +1,69 @@
 // default package
 
-import android.app.Dialog;
-import android.content.Context;
-import android.net.Uri;
-import android.text.TextUtils;
-import android.view.SurfaceView;
-import android.view.WindowManager;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.animation.ValueAnimator;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class ljb implements sc8 {
-    public final /* synthetic */ fdb a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ ujb d;
+public final /* synthetic */ class ljb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dkb b;
 
-    public ljb(ujb ujbVar, fdb fdbVar, ArrayList arrayList, Context context) {
-        this.d = ujbVar;
-        this.a = fdbVar;
-        this.b = arrayList;
-        this.c = context;
+    public /* synthetic */ ljb(dkb dkbVar, byte b) {
+        this.a = b;
+        this.b = dkbVar;
     }
 
-    public final void a(int i, long j) {
-        ujb ujbVar = this.d;
-        if (ujbVar.K == i && ujbVar.J == j) {
-            return;
-        }
-        ujbVar.J = j;
-        ujbVar.K = i;
-    }
-
-    public final void b(boolean z) {
-        ujb ujbVar = this.d;
-        e eVar = ujbVar.f;
-        if (ujbVar.b) {
-            if (ujbVar.c) {
-                return;
-            }
-            if (z) {
-                pl.W2(eVar.getParentActivity(), eVar.getClassGuid());
-                return;
-            } else {
-                pl.X2(eVar.getParentActivity(), eVar.getClassGuid());
-                return;
-            }
-        }
-        WindowManager.LayoutParams layoutParams = ujbVar.r;
-        layoutParams.softInputMode = z ? 48 : 16;
-        try {
-            ujbVar.n.updateViewLayout(ujbVar.s, layoutParams);
-        } catch (Exception e) {
-            ef4.g(e, true);
-        }
-    }
-
-    public final void c(TLRPC.Document document, Uri uri, long j, a40 a40Var) {
-        long j2;
-        tjb tjbVar;
-        ujb ujbVar = this.d;
-        ArrayList arrayList = ujbVar.M0;
-        if (ujbVar.H0 || ujbVar.V < 0.9f) {
-            je6 je6Var = ujbVar.E0;
-            if (je6Var != null) {
-                je6Var.e(0L, null);
-            }
-            ie6 ie6Var = ujbVar.B0;
-            if (ie6Var != null) {
-                if (ie6Var.n) {
-                    ie6Var.d();
-                } else {
-                    ie6Var.h();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        dkb dkbVar = this.b;
+        switch (b) {
+            case 0:
+                dkbVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dkbVar.l();
+                rjb rjbVar = dkbVar.s;
+                if (rjbVar != null) {
+                    rjbVar.invalidate();
                 }
-                ujbVar.B0 = null;
-            }
-            ef4.b("StoryViewer requestPlayer ignored, because closed: " + ujbVar.H0 + ", " + ujbVar.V);
-            a40Var.a = false;
-            a40Var.c = null;
-            a40Var.b = null;
-            return;
-        }
-        Uri uri2 = ujbVar.F0;
-        boolean equals = TextUtils.equals(uri2 == null ? null : uri2.toString(), uri == null ? null : uri.toString());
-        if (!equals || (tjbVar = ujbVar.A0) == null) {
-            ujbVar.F0 = uri;
-            je6 je6Var2 = ujbVar.E0;
-            if (je6Var2 != null) {
-                je6Var2.e(0L, null);
-            }
-            ie6 ie6Var2 = ujbVar.B0;
-            if (ie6Var2 != null) {
-                if (ie6Var2.n) {
-                    ie6Var2.d();
-                } else {
-                    ie6Var2.h();
+                ne6 ne6Var = dkbVar.B0;
+                if (ne6Var != null) {
+                    ne6Var.F((1.0f - dkbVar.W) * dkbVar.V);
+                    break;
                 }
-                ujbVar.B0 = null;
-            }
-            tjb tjbVar2 = ujbVar.A0;
-            if (tjbVar2 != null) {
-                tjbVar2.release(null);
-                ujbVar.A0 = null;
-            }
-            a40 a40Var2 = ujbVar.G0;
-            if (a40Var2 != null) {
-                a40Var2.c = null;
-                a40Var2.b = null;
-                a40Var2.a = false;
-                a40Var2.e = null;
-                a40Var2.f = null;
-                a40Var2.d = null;
-                a40Var2.m();
-                ujbVar.G0 = null;
-            }
-            if (uri != null) {
-                ujbVar.G0 = a40Var;
-                int i = 0;
-                while (true) {
-                    if (i >= arrayList.size()) {
-                        break;
-                    }
-                    if (((tjb) arrayList.get(i)).uri.equals(uri)) {
-                        ujbVar.A0 = (tjb) arrayList.remove(i);
-                        break;
-                    }
-                    i++;
+                break;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dkbVar.V = floatValue;
+                sjb sjbVar = dkbVar.w;
+                if (sjbVar != null && floatValue > 0.6f && bn5.c && sjbVar.a) {
+                    sjbVar.a(false);
                 }
-                tjb tjbVar3 = ujbVar.A0;
-                if (tjbVar3 == null) {
-                    tjbVar3 = new tjb(ujbVar, ujbVar.D0, ujbVar.C0);
-                    ujbVar.A0 = tjbVar3;
-                    tjbVar3.document = document;
+                ne6 ne6Var2 = dkbVar.B0;
+                if (ne6Var2 != null) {
+                    ne6Var2.F((1.0f - dkbVar.W) * dkbVar.V);
                 }
-                tjbVar3.uri = uri;
-                tjbVar3.setSpeed(ujb.B1);
-                a40 a40Var3 = ujbVar.G0;
-                tjb tjbVar4 = ujbVar.A0;
-                a40Var3.c = tjbVar4;
-                a40Var3.a = false;
-                a40Var3.e = ujbVar.z0;
-                a40Var3.f = ujbVar.C0;
-                a40Var3.d = ujbVar.D0;
-                a40Var3.b = null;
-                TLRPC.Document document2 = tjbVar4.document;
-                if (document2 != null) {
-                    kg4.J.put(Long.valueOf(document2.id), 3);
-                } else {
-                    ConcurrentHashMap concurrentHashMap = kg4.I;
+                dkbVar.l();
+                rjb rjbVar2 = dkbVar.s;
+                if (rjbVar2 != null) {
+                    rjbVar2.invalidate();
+                    break;
                 }
-                ze4.H(ujbVar.h).i(3, ujbVar.A0.document, null, null, null, null);
-                if (j == 0) {
-                    long j3 = ujbVar.t1;
-                    if (j3 != 0) {
-                        ujbVar.G0.a = true;
-                        j2 = j3;
-                        ef4.b("StoryViewer requestPlayer: currentPlayerScope.player start " + uri);
-                        ((tjb) ujbVar.G0.c).start(false, ujbVar.A(), uri, j2, ujb.D1, ujb.B1);
-                        ujbVar.G0.m();
-                    }
+                break;
+            case 2:
+                dkbVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dkbVar.e0 = Utilities.i(dkbVar.a0 / ul.M(200.0f), 1.0f, 0.0f);
+                tjb tjbVar = dkbVar.o0;
+                dd8 currentPeerView = tjbVar == null ? null : tjbVar.getCurrentPeerView();
+                if (currentPeerView != null) {
+                    currentPeerView.invalidate();
+                    break;
                 }
-                j2 = j;
-                ef4.b("StoryViewer requestPlayer: currentPlayerScope.player start " + uri);
-                ((tjb) ujbVar.G0.c).start(false, ujbVar.A(), uri, j2, ujb.D1, ujb.B1);
-                ujbVar.G0.m();
-            } else {
-                ef4.b("StoryViewer requestPlayer: url is null (1)");
-            }
-        } else if (equals) {
-            ujbVar.G0 = a40Var;
-            a40Var.c = tjbVar;
-            a40Var.b = null;
-            tjbVar.setSpeed(ujb.B1);
-            a40 a40Var4 = ujbVar.G0;
-            a40Var4.a = ujbVar.A0.firstFrameRendered;
-            a40Var4.e = ujbVar.z0;
-            a40Var4.f = ujbVar.C0;
-            a40Var4.d = ujbVar.D0;
-            ef4.b("StoryViewer requestPlayer: same url");
-        }
-        i(false, uri != null);
-        ujbVar.t1 = 0L;
-        ujbVar.U();
-    }
-
-    public final void d(float f) {
-        ujb ujbVar = this.d;
-        if (ujbVar.s0 != f) {
-            ujbVar.s0 = f;
-            ujbVar.w.invalidate();
-        }
-    }
-
-    public final void e() {
-        this.d.m1 = false;
-    }
-
-    public final void f(boolean z) {
-        tjb tjbVar;
-        ujb ujbVar = this.d;
-        if (!ujbVar.f1 && z && ujbVar.l0) {
-            ujbVar.l0 = false;
-            a40 a40Var = ujbVar.G0;
-            if (a40Var != null && (tjbVar = (tjb) a40Var.c) != null) {
-                tjbVar.setSeeking(false);
-            }
-            wc8 x = ujbVar.x();
-            if (x != null) {
-                x.invalidate();
-            }
-        }
-        ujbVar.f1 = z;
-        ujbVar.U();
-    }
-
-    public final void g(boolean z) {
-        ujb ujbVar = this.d;
-        ujbVar.X0 = z;
-        ujbVar.U();
-    }
-
-    public final void h(Dialog dialog) {
-        this.d.t(dialog);
-    }
-
-    public final void i(boolean z, boolean z2) {
-        ujb ujbVar = this.d;
-        je6 je6Var = ujbVar.E0;
-        if (je6Var != null) {
-            je6Var.setVisibility(z ? 0 : 8);
-        }
-        SurfaceView surfaceView = ujbVar.D0;
-        if (surfaceView != null) {
-            surfaceView.setVisibility(z ? 8 : z2 ? 0 : 4);
-        }
-        mjb mjbVar = ujbVar.C0;
-        if (mjbVar != null) {
-            mjbVar.setVisibility(z ? 8 : 0);
-        }
-    }
-
-    public final void j() {
-        ujb ujbVar = this.d;
-        fdb fdbVar = this.a;
-        if (fdbVar == null) {
-            ArrayList arrayList = new ArrayList(this.b);
-            int indexOf = arrayList.indexOf(Long.valueOf(ujbVar.o0.getCurrentPeerView().getCurrentPeer()));
-            if (indexOf < 0) {
-                ujbVar.o(false);
-                return;
-            }
-            arrayList.remove(indexOf);
-            if (ujbVar.o0.E(true)) {
-                ujbVar.o0.H0 = new a69((Object) this, (Object) arrayList, indexOf, (byte) 22);
-                return;
-            } else {
-                ujbVar.o(false);
-                return;
-            }
-        }
-        if (ujbVar.o0.y0 == null) {
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList(ujbVar.o0.y0);
-        int indexOf2 = ujbVar.o0.getCurrentPeerView() == null ? -1 : arrayList2.indexOf(ujbVar.o0.getCurrentPeerView().getCurrentDay());
-        if (indexOf2 < 0) {
-            ujbVar.o(false);
-            return;
-        }
-        arrayList2.remove(indexOf2);
-        if (ujbVar.o0.E(true)) {
-            ujbVar.o0.H0 = new mza((Object) this, (Object) fdbVar, (Object) arrayList2, (byte) 25);
-        } else {
-            ujbVar.o(false);
+                break;
+            default:
+                dkbVar.f0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dkbVar.w.invalidate();
+                break;
         }
     }
 }

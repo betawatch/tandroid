@@ -1,27 +1,75 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ba3 extends xy2 {
-    public Object a;
-    public na3 b;
-    public mr2 c;
-    public /* synthetic */ Object d;
-    public final /* synthetic */ na3 e;
-    public int f;
+public final class ba3 extends pnb implements qv4 {
+    public final /* synthetic */ byte a = 1;
+    public boolean b;
+    public /* synthetic */ Object c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ba3(na3 na3Var, xy2 xy2Var) {
-        super(xy2Var);
-        this.e = na3Var;
+    public ba3(sa3 sa3Var, bz2 bz2Var) {
+        super(3, bz2Var);
+        this.c = sa3Var;
     }
 
-    @Override // og0
+    @Override // qv4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        byte b = this.a;
+        chc chcVar = chc.a;
+        switch (b) {
+            case 0:
+                return new ba3((sa3) this.c, (bz2) obj3).invokeSuspend(chcVar);
+            default:
+                ((Boolean) obj2).getClass();
+                ba3 ba3Var = new ba3(3, (bz2) obj3);
+                ba3Var.c = (sf4) obj;
+                return ba3Var.invokeSuspend(chcVar);
+        }
+    }
+
+    @Override // tg0
     public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= TLObject.FLAG_31;
-        return this.e.d(null, this);
+        byte b = this.a;
+        xz2 xz2Var = xz2.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (!z) {
+                    i6f.b(obj);
+                    sa3 sa3Var = (sa3) this.c;
+                    this.b = true;
+                    if (sa3Var.b(this) == xz2Var) {
+                        return xz2Var;
+                    }
+                } else {
+                    if (!z) {
+                        fpb.c("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    i6f.b(obj);
+                }
+                return chc.a;
+            default:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        i6f.b(obj);
+                        return obj;
+                    }
+                    fpb.c("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                i6f.b(obj);
+                sf4 sf4Var = (sf4) this.c;
+                this.b = true;
+                sf4Var.getClass();
+                Object a = sf4.a(sf4Var, this);
+                return a == xz2Var ? xz2Var : a;
+        }
+    }
+
+    public /* synthetic */ ba3(int i, bz2 bz2Var) {
+        super(i, bz2Var);
     }
 }

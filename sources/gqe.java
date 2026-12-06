@@ -1,18 +1,27 @@
 // default package
 
-import java.util.Calendar;
-import java.util.Locale;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public abstract class gqe {
-    public static int a(int i) {
-        if (i >= 100 || i < 0) {
-            return i;
-        }
-        if (fcf.G == null) {
-            fcf.G = new fcf((byte) 15);
-        }
-        return Integer.parseInt(String.format(Locale.US, "%s%02d", zt2.m(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class gqe extends c4 {
+    public static final Parcelable.Creator<gqe> CREATOR = new tbe((byte) 27);
+    public final int a;
+    public final int b;
+
+    public gqe(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u6f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        u6f.s(parcel, r);
     }
 }

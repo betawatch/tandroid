@@ -1,41 +1,49 @@
 // default package
 
-import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class h90 extends a13 {
-    public final String a;
-    public final byte[] b;
+public final class h90 {
+    public int a;
+    public String b;
+    public int c;
+    public int d;
+    public long e;
+    public long f;
+    public long g;
+    public String h;
+    public List i;
+    public byte j;
 
-    public h90(String str, byte[] bArr) {
-        this.a = str;
-        this.b = bArr;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final i90 a() {
+        String str;
+        if (this.j == 63 && (str = this.b) != null) {
+            return new i90(this.a, str, this.c, this.d, this.e, this.f, this.g, this.h, this.i);
         }
-        if (!(obj instanceof a13)) {
-            return false;
+        StringBuilder sb = new StringBuilder();
+        if ((this.j & 1) == 0) {
+            sb.append(" pid");
         }
-        a13 a13Var = (a13) obj;
-        h90 h90Var = (h90) a13Var;
-        if (!this.a.equals(h90Var.a)) {
-            return false;
+        if (this.b == null) {
+            sb.append(" processName");
         }
-        if (a13Var instanceof h90) {
-            h90Var = (h90) a13Var;
+        if ((this.j & 2) == 0) {
+            sb.append(" reasonCode");
         }
-        return Arrays.equals(this.b, h90Var.b);
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
-    }
-
-    public final String toString() {
-        return "File{filename=" + this.a + ", contents=" + Arrays.toString(this.b) + "}";
+        if ((this.j & 4) == 0) {
+            sb.append(" importance");
+        }
+        if ((this.j & 8) == 0) {
+            sb.append(" pss");
+        }
+        if ((this.j & 16) == 0) {
+            sb.append(" rss");
+        }
+        if ((this.j & 32) == 0) {
+            sb.append(" timestamp");
+        }
+        fpb.c(gu2.n("Missing required properties:", sb));
+        return null;
     }
 }

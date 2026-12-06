@@ -1,36 +1,51 @@
 // default package
 
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class va9 extends ImageReceiver {
-    public final /* synthetic */ byte K1;
+public final /* synthetic */ class va9 implements mkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ib9 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ va9(View view, byte b) {
-        super(view);
-        this.K1 = b;
+    public /* synthetic */ va9(ib9 ib9Var, byte b) {
+        this.a = b;
+        this.b = ib9Var;
     }
 
-    @Override // org.telegram.messenger.ImageReceiver
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        switch (this.K1) {
+    @Override // mkc
+    public final void a(Object obj) {
+        byte b = this.a;
+        ib9 ib9Var = this.b;
+        View view = (View) obj;
+        switch (b) {
             case 0:
-                if (drawable instanceof u89) {
-                    ((u89) drawable).J(0, false, true);
+                ArrayList arrayList = ib9Var.d;
+                ib9Var.b.getClass();
+                int S = RecyclerView.S(view);
+                if (S >= 0 && S < arrayList.size() && (view instanceof gb9)) {
+                    ((gb9) view).f(((za9) arrayList.get(S)).c, true);
+                    break;
                 }
-                return super.h0(drawable, str, i, z, i2);
+                break;
             default:
-                boolean h0 = super.h0(drawable, str, i, z, i2);
-                if (h0 && (drawable instanceof u89)) {
-                    u89 u89Var = (u89) drawable;
-                    u89Var.J(0, false, true);
-                    u89Var.stop();
+                if (view instanceof gb9) {
+                    gb9 gb9Var = (gb9) view;
+                    fb9 fb9Var = gb9Var.b;
+                    gb9Var.O = false;
+                    fb9Var.setAlpha(1.0f);
+                    if (!ib9Var.O0) {
+                        gb9Var.c();
+                        break;
+                    } else {
+                        fb9Var.setScaleX(gb9Var.J * (gb9Var.x ? 0.76f : 1.0f));
+                        fb9Var.setScaleY(gb9Var.J * (gb9Var.x ? 0.76f : 1.0f));
+                        break;
+                    }
                 }
-                return h0;
+                break;
         }
     }
 }

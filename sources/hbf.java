@@ -1,54 +1,40 @@
 // default package
 
-import java.nio.charset.StandardCharsets;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
 public abstract class hbf {
-    public static int a(int i) {
-        int i2 = 0;
-        while (i > 0) {
-            i2++;
-            i >>>= 1;
+    public static rpc a(View view, tpc tpcVar) {
+        rpc rpcVar = tpcVar.b;
+        if (rpcVar != null) {
+            return rpcVar;
         }
-        return i2;
-    }
-
-    public static e59 b(l48 l48Var, boolean z, boolean z2) {
-        if (z) {
-            c(3, l48Var, false);
+        View rootView = view.getRootView();
+        if (view == rootView) {
+            eg6.i("Cannot add OnPostDrawListener to root view");
+            return null;
         }
-        l48Var.y((int) l48Var.r(), StandardCharsets.UTF_8);
-        long r = l48Var.r();
-        String[] strArr = new String[(int) r];
-        for (int i = 0; i < r; i++) {
-            strArr[i] = l48Var.y((int) l48Var.r(), StandardCharsets.UTF_8);
+        if (!(rootView instanceof ViewGroup)) {
+            return null;
         }
-        if (z2 && (l48Var.A() & 1) == 0) {
-            throw o48.a("framing bit expected to be set", null);
-        }
-        return new e59(strArr, (byte) 22);
-    }
-
-    public static boolean c(int i, l48 l48Var, boolean z) {
-        if (l48Var.a() < 7) {
-            if (z) {
-                return false;
+        ViewGroup viewGroup = (ViewGroup) rootView;
+        rpc rpcVar2 = (rpc) viewGroup.getTag(R.id.tag_view_on_post_draw_root_state);
+        if (rpcVar2 == null) {
+            yo4 yo4Var = new yo4(viewGroup.getContext());
+            rpc rpcVar3 = new rpc(yo4Var);
+            viewGroup.setTag(R.id.tag_view_on_post_draw_root_state, rpcVar3);
+            if (viewGroup instanceof FrameLayout) {
+                viewGroup.addView(yo4Var, new FrameLayout.LayoutParams(1, 1, 17));
+            } else {
+                viewGroup.addView(yo4Var, new ViewGroup.LayoutParams(1, 1));
             }
-            throw o48.a("too short header: " + l48Var.a(), null);
+            rpcVar2 = rpcVar3;
         }
-        if (l48Var.A() != i) {
-            if (z) {
-                return false;
-            }
-            throw o48.a("expected header type " + Integer.toHexString(i), null);
-        }
-        if (l48Var.A() == 118 && l48Var.A() == 111 && l48Var.A() == 114 && l48Var.A() == 98 && l48Var.A() == 105 && l48Var.A() == 115) {
-            return true;
-        }
-        if (z) {
-            return false;
-        }
-        throw o48.a("expected characters 'vorbis'", null);
+        tpcVar.b = rpcVar2;
+        return rpcVar2;
     }
 }

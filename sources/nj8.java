@@ -1,230 +1,219 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.graphics.Point;
-import android.text.TextUtils;
-import android.util.Property;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class nj8 extends FrameLayout implements nt7 {
-    public final FrameLayout a;
-    public final b6 b;
-    public final gta[] c;
-    public final vn d;
-    public AnimatorSet e;
-    public AnimatorSet f;
-    public boolean h;
-    public ValueAnimator n;
-    public float r;
-    public int s;
+public final class nj8 extends hxa {
+    public final cub V;
+    public ArrayList W;
+    public boolean a0;
+    public Layout b0;
+    public qm c0;
+    public boolean d0;
+    public lf6 e0;
+    public Layout f0;
+    private Path g0;
 
-    public nj8(Activity activity) {
-        super(activity);
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.a = frameLayout;
-        frameLayout.setPadding(pl.M(56.0f), 0, 0, 0);
-        addView(frameLayout, j0f.e(-1, -1, rt7.D1));
-        b6 b6Var = new b6(activity, (byte) 25);
-        this.b = b6Var;
-        b6Var.setPivotX(pl.M(16.0f));
-        b6Var.setPadding(pl.M(16.0f), 0, 0, 0);
-        b6Var.setClipToPadding(false);
-        frameLayout.addView(b6Var, j0f.e(-1, -1, rt7.D1));
-        this.c = new gta[2];
-        for (int i = 0; i < 2; i++) {
-            this.c[i] = new gta(activity);
-            this.c[i].setGravity(19);
-            this.c[i].setTextColor(-1);
-            this.c[i].setTextSize(20);
-            this.c[i].setTypeface(pl.o());
-            this.c[i].setDrawablePadding(pl.M(4.0f));
-            this.c[i].setScrollNonFitText(true);
-            this.b.addView(this.c[i], j0f.e(-1, -2, 19));
-        }
-        vn vnVar = new vn(activity, true, false, false);
-        this.d = vnVar;
-        vnVar.b(0.4f, 320L, j63.h);
-        vnVar.setTextSize(pl.M(14.0f));
-        vnVar.setGravity(19);
-        vnVar.setTextColor(-1);
-        vnVar.setEllipsizeByGradient(true);
-        vnVar.setImportantForAccessibility(1);
-        vnVar.setAccessibilityLiveRegion(1);
-        this.a.addView(vnVar, j0f.d(-1, 20.0f, 51, 16.0f, 0.0f, 0.0f, 0.0f));
+    public nj8(Context context, lj8 lj8Var, cub cubVar, final fkc fkcVar, final hkc hkcVar) {
+        super(context);
+        final byte b = 0;
+        setClearLinkOnLongPress(false);
+        setDisablePaddingsOffsetY(false);
+        this.G = new cb6(this) { // from class: mj8
+            public final /* synthetic */ nj8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // cb6
+            public final void a(ClickableSpan clickableSpan) {
+                byte b2 = b;
+                Object obj = fkcVar;
+                nj8 nj8Var = this.b;
+                switch (b2) {
+                    case 0:
+                        ((fkc) obj).a(clickableSpan, nj8Var);
+                        break;
+                    default:
+                        ((hkc) obj).a(clickableSpan, nj8Var, new k58(nj8Var, (byte) 27));
+                        break;
+                }
+            }
+        };
+        final byte b2 = 1;
+        this.H = new cb6(this) { // from class: mj8
+            public final /* synthetic */ nj8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // cb6
+            public final void a(ClickableSpan clickableSpan) {
+                byte b22 = b2;
+                Object obj = hkcVar;
+                nj8 nj8Var = this.b;
+                switch (b22) {
+                    case 0:
+                        ((fkc) obj).a(clickableSpan, nj8Var);
+                        break;
+                    default:
+                        ((hkc) obj).a(clickableSpan, nj8Var, new k58(nj8Var, (byte) 27));
+                        break;
+                }
+            }
+        };
+        this.V = cubVar;
+        gbf.a(this, 16.0f, 8.0f, 16.0f, 8.0f);
+        setLinkTextColor(-8796932);
+        setTextColor(-1);
+        setHighlightColor(872415231);
+        setGravity(n0f.y() | 16);
+        setTextSize(1, 16.0f);
+        setOnClickListener(new os7(lj8Var, (byte) 16));
     }
 
-    public final void a(CharSequence charSequence, boolean z) {
-        boolean isEmpty = TextUtils.isEmpty(charSequence);
-        boolean z2 = !isEmpty;
-        boolean z3 = this.h;
-        vn vnVar = this.d;
-        if (z2 != z3) {
-            this.h = z2;
-            AnimatorSet animatorSet = this.f;
-            if (animatorSet != null) {
-                animatorSet.cancel();
-            }
-            Point point = pl.q;
-            int M = pl.M((!isEmpty ? 30 : 33) - (point.x > point.y ? 6 : 0));
-            b6 b6Var = this.b;
-            if (z) {
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(ObjectAnimator.ofFloat(vnVar, (Property<vn, Float>) View.ALPHA, !isEmpty ? 1.0f : 0.0f));
-                float[] fArr = {M};
-                Property property = View.TRANSLATION_Y;
-                arrayList.add(ObjectAnimator.ofFloat(vnVar, (Property<vn, Float>) property, fArr));
-                arrayList.add(ObjectAnimator.ofFloat(b6Var, (Property<b6, Float>) property, isEmpty ? 0.0f : pl.M(-12.0f)));
-                arrayList.add(ObjectAnimator.ofFloat(b6Var, (Property<b6, Float>) View.SCALE_X, !isEmpty ? 0.87f : 1.0f));
-                arrayList.add(ObjectAnimator.ofFloat(b6Var, (Property<b6, Float>) View.SCALE_Y, isEmpty ? 1.0f : 0.87f));
-                AnimatorSet animatorSet2 = new AnimatorSet();
-                this.f = animatorSet2;
-                animatorSet2.playTogether(arrayList);
-                this.f.setInterpolator(j63.h);
-                this.f.start();
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0091  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.d0) {
+            Layout layout = getLayout();
+            Path path = this.g0;
+            if (path != null) {
+                if (this.f0 != layout) {
+                    path.rewind();
+                }
+                if (this.e0 == null) {
+                    lf6 lf6Var = new lf6();
+                    this.e0 = lf6Var;
+                    lf6Var.l(this.g0);
+                    this.e0.j(4.0f);
+                    this.e0.g(svb.r1(0.3f, -1), svb.r1(0.1f, -1), svb.r1(0.2f, -1), svb.r1(0.7f, -1));
+                    this.e0.setCallback(this);
+                }
+                this.e0.setBounds(0, 0, getWidth(), getHeight());
+                this.e0.draw(canvas);
             } else {
-                vnVar.setAlpha(!isEmpty ? 1.0f : 0.0f);
-                vnVar.setTranslationY(M);
-                b6Var.setTranslationY(isEmpty ? 0.0f : pl.M(-12.0f));
-                b6Var.setScaleX(!isEmpty ? 0.87f : 1.0f);
-                b6Var.setScaleY(isEmpty ? 1.0f : 0.87f);
+                this.g0 = new Path();
             }
+            if (layout != null) {
+                float M = ul.M(16.0f);
+                float M2 = ul.M(8.0f);
+                float f = 0.0f;
+                int i = 0;
+                while (i < layout.getLineCount()) {
+                    float f2 = M / 3.0f;
+                    float lineLeft = layout.getLineLeft(i) - f2;
+                    float lineRight = layout.getLineRight(i) + f2;
+                    if (i == 0) {
+                        f = layout.getLineTop(i) - (M2 / 3.0f);
+                    }
+                    float lineBottom = layout.getLineBottom(i);
+                    float f3 = i >= layout.getLineCount() + (-1) ? (M2 / 3.0f) + lineBottom : lineBottom;
+                    this.g0.addRect(getPaddingLeft() + lineLeft, getPaddingTop() + f, getPaddingLeft() + lineRight, getPaddingTop() + f3, Path.Direction.CW);
+                    i++;
+                    f = f3;
+                }
+            }
+            this.f0 = layout;
+            if (this.e0 == null) {
+            }
+            this.e0.setBounds(0, 0, getWidth(), getHeight());
+            this.e0.draw(canvas);
         }
-        vnVar.c(charSequence, z, true);
-        if (TextUtils.isEmpty(charSequence)) {
-            charSequence = null;
+        if (this.d0) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), yt7.H2, 31);
         }
-        vnVar.setContentDescription(charSequence);
+        if (this.W != null && this.a0) {
+            canvas.save();
+            canvas.translate(getPaddingLeft(), getPaddingTop());
+            for (int i2 = 0; i2 < this.W.size(); i2++) {
+                p89 p89Var = (p89) this.W.get(i2);
+                int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
+                int M3 = this.a0 ? ul.M(32.0f) : 0;
+                getPaint();
+                p89Var.a(canvas, width + M3, -1);
+            }
+            canvas.restore();
+        }
+        super.dispatchDraw(canvas);
+        if (this.d0) {
+            canvas.restore();
+        }
+        canvas.save();
+        canvas.translate(getPaddingLeft(), getPaddingTop());
+        canvas.clipRect(0.0f, getScrollY(), getWidth() - getPaddingRight(), (getScrollY() + getHeight()) - (getPaddingBottom() * 0.75f));
+        um.drawAnimatedEmojis(canvas, getLayout(), this.c0, 0.0f, this.b, 0.0f, 0.0f, 0.0f, 1.0f);
+        canvas.restore();
     }
 
-    public final void b(boolean z) {
-        gta[] gtaVarArr = this.c;
-        gtaVarArr[0].getPaint().setShadowLayer(pl.O(0.66f), 0.0f, 1.0f, z ? 1912602624 : 0);
-        gtaVarArr[1].getPaint().setShadowLayer(pl.O(0.66f), 0.0f, 1.0f, z ? 1912602624 : 0);
-        this.d.getDrawable().s(pl.O(0.66f), 1.0f, z ? 1912602624 : 0);
-    }
-
-    public final void c(CharSequence charSequence) {
-        gta[] gtaVarArr = this.c;
-        gtaVarArr[1].setAlpha(0.0f);
-        gtaVarArr[1].setVisibility(8);
-        CharSequence text = gtaVarArr[0].getText();
-        if (!(text == null ? false : TextUtils.equals(text.toString(), charSequence.toString()))) {
-            gta gtaVar = gtaVarArr[0];
-            gtaVar.S = 0.0f;
-            gtaVar.b();
-        }
-        gtaVarArr[0].k(charSequence);
-        gtaVarArr[0].setAlpha(1.0f);
-        gtaVarArr[0].setTranslationX(0.0f);
-        gtaVarArr[0].setTranslationY(0.0f);
-    }
-
-    public final void d(CharSequence charSequence, boolean z, boolean z2) {
-        gta[] gtaVarArr = this.c;
-        CharSequence text = gtaVarArr[0].getText();
-        if (text == null ? false : TextUtils.equals(text.toString(), charSequence.toString())) {
-            return;
-        }
-        AnimatorSet animatorSet = this.e;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.e = null;
-        }
-        gta gtaVar = gtaVarArr[1];
-        gta gtaVar2 = gtaVarArr[0];
-        gtaVar.getClass();
-        gtaVar.S = gtaVar2.S;
-        gtaVar.b();
-        gtaVarArr[1].k(gtaVarArr[0].getText());
-        gtaVarArr[1].setRightPadding((int) this.r);
-        gta gtaVar3 = gtaVarArr[0];
-        gtaVar3.S = 0.0f;
-        gtaVar3.b();
-        gtaVarArr[0].k(charSequence);
-        float M = pl.M(8.0f) * (z2 ? 1 : -1);
-        gtaVarArr[1].setTranslationX(0.0f);
-        gtaVarArr[1].setTranslationY(0.0f);
-        if (z) {
-            gtaVarArr[0].setTranslationX(0.0f);
-            gtaVarArr[0].setTranslationY(-M);
-        } else {
-            gtaVarArr[0].setTranslationX(-M);
-            gtaVarArr[0].setTranslationY(0.0f);
-        }
-        gtaVarArr[0].setAlpha(0.0f);
-        gtaVarArr[1].setAlpha(1.0f);
-        gtaVarArr[0].setVisibility(0);
-        gtaVarArr[1].setVisibility(0);
-        ArrayList arrayList = new ArrayList();
-        Property property = View.ALPHA;
-        arrayList.add(ObjectAnimator.ofFloat(gtaVarArr[1], (Property<gta, Float>) property, 0.0f));
-        arrayList.add(ObjectAnimator.ofFloat(gtaVarArr[0], (Property<gta, Float>) property, 1.0f));
-        gta gtaVar4 = gtaVarArr[1];
-        Property property2 = View.TRANSLATION_X;
-        Property property3 = View.TRANSLATION_Y;
-        arrayList.add(ObjectAnimator.ofFloat(gtaVar4, (Property<gta, Float>) (z ? property3 : property2), M));
-        gta gtaVar5 = gtaVarArr[0];
-        if (z) {
-            property2 = property3;
-        }
-        arrayList.add(ObjectAnimator.ofFloat(gtaVar5, (Property<gta, Float>) property2, 0.0f));
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.e = animatorSet2;
-        animatorSet2.playTogether(arrayList);
-        this.e.addListener(new e58(this, (byte) 17));
-        this.e.setDuration(320L);
-        this.e.setInterpolator(j63.h);
-        this.e.start();
-    }
-
-    @Override // nt7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == rt7.n4) {
-            gta[] gtaVarArr = this.c;
-            gtaVarArr[0].invalidate();
-            gtaVarArr[1].invalidate();
-            this.d.invalidate();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        rt7.e().b(this, rt7.n4);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
+    @Override // android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        rt7.e().n(this, rt7.n4);
+        um.release(this, this.c0);
+        this.W = t89.g(null, this.W);
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        this.a.layout(0, pl.m, i3 - i, i4 - i2);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        int i3 = pl.m;
-        int i4 = this.s;
-        int i5 = pl.q.y;
-        if (i4 != i5) {
-            this.s = i5;
-            this.h = !this.h;
-            a(this.d.getText(), false);
+    @Override // hxa, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        cub cubVar = this.V;
+        if (cubVar != null && cubVar.w()) {
+            canvas.save();
+            canvas.translate(getPaddingLeft(), getPaddingTop());
+            if (getStaticTextLayout() != null && cubVar.p0 == this) {
+                cubVar.V(canvas);
+            }
+            canvas.restore();
         }
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2 - i3, TLObject.FLAG_30));
-        setMeasuredDimension(size, size2);
+        super.onDraw(canvas);
+        if (this.b0 != getLayout()) {
+            this.c0 = um.update(0, this, this.c0, getLayout());
+            this.W = t89.g(getLayout(), this.W);
+            boolean z = getLayout() != null && (getLayout().getText() instanceof Spanned) && ((s89[]) ((Spanned) getLayout().getText()).getSpans(0, getLayout().getText().length(), s89.class)).length > 0;
+            this.a0 = z;
+            gbf.a(this, 16.0f, 8.0f, (z ? 32 : 0) + 16, 8.0f);
+            this.b0 = getLayout();
+        }
+    }
+
+    @Override // hxa, android.widget.TextView
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        this.c0 = um.update(0, this, this.c0, getLayout());
+        this.W = t89.g(getLayout(), this.W);
+    }
+
+    public void setLoading(boolean z) {
+        if (this.d0 == z) {
+            return;
+        }
+        this.d0 = z;
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        boolean z2 = z != isPressed();
+        super.setPressed(z);
+        if (z2) {
+            invalidate();
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.e0 || super.verifyDrawable(drawable);
     }
 }

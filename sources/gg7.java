@@ -1,148 +1,93 @@
 // default package
 
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.NativeByteBuffer;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gg7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ f c;
+public final /* synthetic */ class gg7 implements RequestDelegate {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ gg7(int i, f fVar, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = fVar;
+    public /* synthetic */ gg7(qh7 qh7Var, TLRPC.User user, long j, mkc mkcVar, int i) {
+        this.d = qh7Var;
+        this.e = user;
+        this.b = j;
+        this.f = mkcVar;
+        this.c = i;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:35:0x006d  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x00d0  */
-    /* JADX WARN: Type inference failed for: r7v1, types: [int] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        SQLiteCursor sQLiteCursor;
-        TLRPC.help_AppConfig help_appconfig;
-        NativeByteBuffer byteBufferValue;
-        SQLiteCursor sQLiteCursor2;
-        TLRPC.messages_AvailableEffects messages_availableeffects;
-        NativeByteBuffer byteBufferValue2;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        SQLiteCursor sQLiteCursor3 = null;
-        f fVar = this.c;
-        ?? r7 = this.b;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
         switch (b) {
             case 0:
-                try {
-                    try {
-                        SQLiteDatabase sQLiteDatabase = ak7.a0(r7).b;
-                        if (sQLiteDatabase != null) {
-                            sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT data FROM app_config", new Object[0]);
-                            try {
-                                if (!sQLiteCursor.next() || (byteBufferValue = sQLiteCursor.byteBufferValue(0)) == null) {
-                                    help_appconfig = null;
-                                } else {
-                                    help_appconfig = TLRPC.help_AppConfig.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), true);
-                                    byteBufferValue.reuse();
+                qh7 qh7Var = (qh7) obj3;
+                TLRPC.User user = (TLRPC.User) obj2;
+                mkc mkcVar = (mkc) obj;
+                ConcurrentHashMap concurrentHashMap = qh7Var.l1;
+                if (tL_error != null) {
+                    ul.e3(new bc7(qh7Var, user, (byte) 1));
+                    break;
+                } else {
+                    TLRPC.TL_users_userFull tL_users_userFull = (TLRPC.TL_users_userFull) tLObject;
+                    TLRPC.UserFull userFull = tL_users_userFull.full_user;
+                    int size = tL_users_userFull.users.size();
+                    int i = 0;
+                    while (true) {
+                        if (i < size) {
+                            TLRPC.User user2 = tL_users_userFull.users.get(i);
+                            if (user2 != null) {
+                                long j = user2.id;
+                                if (j == user.id && user2.bot && !user2.min) {
+                                    Integer num = (Integer) concurrentHashMap.get(Long.valueOf(j));
+                                    if (num == null || user2.bot_info_version > num.intValue()) {
+                                        concurrentHashMap.put(Long.valueOf(user2.id), Integer.valueOf(user2.bot_info_version));
+                                    }
                                 }
-                                if (help_appconfig instanceof TLRPC.TL_help_appConfig) {
-                                    fVar.a(Long.valueOf(r2.hash), (TLRPC.TL_help_appConfig) help_appconfig);
-                                } else {
-                                    fVar.a(0L, null);
-                                }
-                                sQLiteCursor3 = sQLiteCursor;
-                            } catch (Exception e) {
-                                e = e;
-                                ef4.g(e, true);
-                                fVar.a(0L, null);
-                                if (sQLiteCursor != null) {
-                                    sQLiteCursor.dispose();
-                                    return;
-                                }
-                                return;
                             }
+                            i++;
                         }
-                        if (sQLiteCursor3 != null) {
-                            sQLiteCursor3.dispose();
-                            return;
-                        }
-                        return;
-                    } catch (Throwable th) {
-                        th = th;
-                        sQLiteCursor3 = r7;
-                        if (sQLiteCursor3 != null) {
-                            sQLiteCursor3.dispose();
-                        }
-                        throw th;
                     }
-                } catch (Exception e2) {
-                    e = e2;
-                    sQLiteCursor = null;
-                } catch (Throwable th2) {
-                    th = th2;
-                    if (sQLiteCursor3 != null) {
+                    qh7Var.k4(tL_users_userFull.users, false);
+                    qh7Var.d4(tL_users_userFull.chats, false);
+                    TLRPC.UserFull userFull2 = tL_users_userFull.full_user;
+                    userFull2.user = qh7Var.X1(Long.valueOf(userFull2.id));
+                    qh7Var.getMessagesStorage().m2(userFull, false);
+                    qh7Var.O1().p0(this.b, userFull.stories);
+                    vg2 e = vg2.e(qh7Var.currentAccount);
+                    TLRPC.UserFull userFull3 = tL_users_userFull.full_user;
+                    e.p(userFull3.id, userFull3.wallpaper);
+                    if (mkcVar != null) {
+                        mkcVar.a(userFull);
                     }
-                    throw th;
+                    ul.e3(new vt6(qh7Var, userFull, user, this.c, (byte) 1));
+                    break;
                 }
                 break;
             default:
-                try {
-                    try {
-                        SQLiteDatabase sQLiteDatabase2 = ak7.a0(r7).b;
-                        if (sQLiteDatabase2 != null) {
-                            sQLiteCursor2 = sQLiteDatabase2.queryFinalized("SELECT data FROM effects", new Object[0]);
-                            try {
-                                if (!sQLiteCursor2.next() || (byteBufferValue2 = sQLiteCursor2.byteBufferValue(0)) == null) {
-                                    messages_availableeffects = null;
-                                } else {
-                                    messages_availableeffects = TLRPC.messages_AvailableEffects.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), true);
-                                    byteBufferValue2.reuse();
-                                }
-                                if (messages_availableeffects instanceof TLRPC.TL_messages_availableEffects) {
-                                    fVar.a(Long.valueOf(r2.hash), (TLRPC.TL_messages_availableEffects) messages_availableeffects);
-                                } else {
-                                    fVar.a(0L, null);
-                                }
-                                sQLiteCursor3 = sQLiteCursor2;
-                            } catch (Exception e3) {
-                                e = e3;
-                                ef4.g(e, true);
-                                fVar.a(0L, null);
-                                if (sQLiteCursor2 != null) {
-                                    sQLiteCursor2.dispose();
-                                    return;
-                                }
-                                return;
-                            }
-                        }
-                        if (sQLiteCursor3 != null) {
-                            sQLiteCursor3.dispose();
-                            return;
-                        }
-                        return;
-                    } catch (Throwable th3) {
-                        th = th3;
-                        sQLiteCursor3 = r7;
-                        if (sQLiteCursor3 != null) {
-                            sQLiteCursor3.dispose();
-                        }
-                        throw th;
-                    }
-                } catch (Exception e4) {
-                    e = e4;
-                    sQLiteCursor2 = null;
-                } catch (Throwable th4) {
-                    th = th4;
-                    if (sQLiteCursor3 != null) {
-                    }
-                    throw th;
-                }
+                vz8 vz8Var = (vz8) obj3;
+                vz8Var.getClass();
+                ul.e3(new ve(vz8Var, tLObject, (gk7) obj2, this.b, this.c, (ArrayList) obj));
                 break;
         }
+    }
+
+    public /* synthetic */ gg7(vz8 vz8Var, gk7 gk7Var, long j, int i, ArrayList arrayList) {
+        this.d = vz8Var;
+        this.e = gk7Var;
+        this.b = j;
+        this.c = i;
+        this.f = arrayList;
     }
 }

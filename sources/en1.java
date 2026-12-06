@@ -1,44 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class en1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ d1a b;
+    public final /* synthetic */ gw1 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
 
-    public /* synthetic */ en1(d1a d1aVar, byte b) {
+    public /* synthetic */ en1(gw1 gw1Var, long j, long j2, byte b) {
         this.a = b;
-        this.b = d1aVar;
+        this.b = gw1Var;
+        this.c = j;
+        this.d = j2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        d1a d1aVar = this.b;
+        long j = this.d;
+        long j2 = this.c;
+        gw1 gw1Var = this.b;
         switch (b) {
             case 0:
-                if (!d1aVar.N) {
-                    d1aVar.N = true;
-                    d1aVar.a(new en1(d1aVar, (byte) 2), false);
-                    d1aVar.s.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                d1aVar.dismiss();
-                break;
-            case 2:
-                d1aVar.getClass();
-                pl.e3(new en1(d1aVar, (byte) 4));
-                break;
-            case 3:
-                pl.e3(new en1(d1aVar, (byte) 5));
-                break;
-            case 4:
-                d1aVar.c();
+                gw1Var.U9(j2, j);
                 break;
             default:
-                d1aVar.b();
+                gw1Var.s9(j2, j);
                 break;
         }
     }

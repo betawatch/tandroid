@@ -1,95 +1,44 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class hab extends bf0 implements nt7 {
-    public final int H;
-    public int I;
-    public String J;
-
-    public hab(Context context, int i) {
-        super(context);
-        this.J = "tg_placeholders_android";
-        this.H = i;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class hab extends f81 {
+    @Override // f81
+    public final void e(int i, Object obj, fkc fkcVar) {
+        gk7.a0(i).a.b(new j69(i, obj, fkcVar, (byte) 17));
     }
 
-    @Override // nt7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == rt7.A0) {
-            if (this.J.equals((String) objArr[0])) {
-                v();
-            }
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // f81
+    public final void f(int i, Object obj, long j, e81 e81Var) {
+        TLRPC.TL_messages_getEmojiGroups tL_messages_getEmojiGroups;
+        Integer num = (Integer) obj;
+        byte b = 2;
+        if (num.intValue() == 1) {
+            TLRPC.TL_messages_getEmojiStatusGroups tL_messages_getEmojiStatusGroups = new TLRPC.TL_messages_getEmojiStatusGroups();
+            tL_messages_getEmojiStatusGroups.hash = (int) j;
+            tL_messages_getEmojiGroups = tL_messages_getEmojiStatusGroups;
+        } else if (num.intValue() == 2) {
+            TLRPC.TL_messages_getEmojiProfilePhotoGroups tL_messages_getEmojiProfilePhotoGroups = new TLRPC.TL_messages_getEmojiProfilePhotoGroups();
+            tL_messages_getEmojiProfilePhotoGroups.hash = (int) j;
+            tL_messages_getEmojiGroups = tL_messages_getEmojiProfilePhotoGroups;
+        } else if (num.intValue() == 3) {
+            TLRPC.TL_messages_getEmojiStickerGroups tL_messages_getEmojiStickerGroups = new TLRPC.TL_messages_getEmojiStickerGroups();
+            tL_messages_getEmojiStickerGroups.hash = (int) j;
+            tL_messages_getEmojiGroups = tL_messages_getEmojiStickerGroups;
+        } else {
+            TLRPC.TL_messages_getEmojiGroups tL_messages_getEmojiGroups2 = new TLRPC.TL_messages_getEmojiGroups();
+            tL_messages_getEmojiGroups2.hash = (int) j;
+            tL_messages_getEmojiGroups = tL_messages_getEmojiGroups2;
         }
+        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getEmojiGroups, new ng7(e81Var, b));
     }
 
-    @Override // bf0, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        v();
-        rt7.f(this.H).b(this, rt7.A0);
-    }
-
-    @Override // bf0, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        rt7.f(this.H).n(this, rt7.A0);
-    }
-
-    public void setStickerNum(int i) {
-        if (this.I != i) {
-            this.I = i;
-            v();
-        }
-    }
-
-    public void setStickerPackName(String str) {
-        this.J = str;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0033  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0041  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0049  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0056  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void v() {
-        TLRPC.Document document;
-        pnb d;
-        int i = this.H;
-        TLRPC.TL_messages_stickerSet q0 = sw6.d0(i).q0(this.J);
-        if (q0 == null) {
-            q0 = sw6.d0(i).o0(this.J);
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
-        if (tL_messages_stickerSet != null) {
-            int size = tL_messages_stickerSet.documents.size();
-            int i2 = this.I;
-            if (size > i2) {
-                document = tL_messages_stickerSet.documents.get(i2);
-                d = document != null ? nr3.d(document.thumbs, lvb.c7, 0.2f, false) : null;
-                if (d != null) {
-                    d.e = 512;
-                    d.f = 512;
-                }
-                if (document == null) {
-                    o(lr5.b(document), "130_130", "tgs", d, tL_messages_stickerSet);
-                    return;
-                } else {
-                    this.a.f();
-                    sw6.d0(i).e1(this.J, false, tL_messages_stickerSet == null);
-                    return;
-                }
-            }
-        }
-        document = null;
-        d = document != null ? nr3.d(document.thumbs, lvb.c7, 0.2f, false) : null;
-        if (d != null) {
-        }
-        if (document == null) {
-        }
+    @Override // f81
+    public final void g(int i, Object obj, Object obj2) {
+        gk7.a0(i).a.b(new j69(i, obj2, obj, (byte) 18));
     }
 }

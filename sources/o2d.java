@@ -1,32 +1,30 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class o2d implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class o2d extends FrameLayout {
+    public final /* synthetic */ q2d a;
 
-    public /* synthetic */ o2d(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o2d(q2d q2dVar, Context context) {
+        super(context);
+        this.a = q2dVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((wwc) obj).run();
-                break;
-            default:
-                l5d l5dVar = (l5d) obj;
-                l5dVar.a.c(!r3.b(), true);
-                l5dVar.c.setEnabled(l5dVar.a.b());
-                l5dVar.c.animate().alpha(l5dVar.a.b() ? 1.0f : 0.5f).start();
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(-getLeft(), -getTop());
+        g2d g2dVar = this.a.j;
+        g2dVar.c(canvas);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        if (g2dVar.d()) {
+            postInvalidateOnAnimation();
         }
     }
 }

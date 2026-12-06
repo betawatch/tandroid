@@ -1,55 +1,19 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tq5 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class tq5 extends ll7 implements sq5 {
+    public final eb4 f;
 
-    public /* synthetic */ tq5(int i, String str, boolean z) {
-        this.c = i;
-        this.b = str;
-        this.d = z;
+    public tq5(hn6 hn6Var, Executor executor, eb4 eb4Var) {
+        super(hn6Var, executor);
+        this.f = eb4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        int i = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                rt7.f(i).k(rt7.X1, str, Boolean.valueOf(z));
-                break;
-            default:
-                q8d q8dVar = (q8d) t8d.a.get(str);
-                if (q8dVar != null && q8dVar.v != null) {
-                    if (!t8d.g.contains(q8dVar)) {
-                        q8dVar.M = i;
-                        q8dVar.N = z;
-                        ArrayList arrayList = t8d.f;
-                        arrayList.remove(q8dVar);
-                        arrayList.add(q8dVar);
-                        t8d.o();
-                        break;
-                    } else {
-                        q8dVar.M = i;
-                        q8dVar.v.m(i);
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    public /* synthetic */ tq5(String str, int i, boolean z) {
-        this.b = str;
-        this.c = i;
-        this.d = z;
+    @Override // l08
+    public final eb4[] a() {
+        return new eb4[]{this.f};
     }
 }

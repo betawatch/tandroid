@@ -1,103 +1,28 @@
 // default package
 
-import android.net.Uri;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class ita extends nzb {
-    public static final Object r = new Object();
-    public final long e;
-    public final long f;
-    public final long g = -9223372036854775807L;
-    public final long h;
-    public final long i;
-    public final long j;
-    public final long k;
-    public final boolean l;
-    public final boolean m;
-    public final boolean n;
-    public final fff o;
-    public final nx6 p;
-    public final hx6 q;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class ita {
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout a;
+    public final Drawable b;
+    public final Drawable c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
 
-    static {
-        ax6 ax6Var = new ax6();
-        ax6Var.a = "SinglePeriodTimeline";
-        ax6Var.b = Uri.EMPTY;
-        ax6Var.a();
-    }
-
-    public ita(long j, long j2, long j3, long j4, long j5, long j6, boolean z, boolean z2, boolean z3, fff fffVar, nx6 nx6Var, hx6 hx6Var) {
-        this.e = j;
-        this.f = j2;
-        this.h = j3;
-        this.i = j4;
-        this.j = j5;
-        this.k = j6;
-        this.l = z;
-        this.m = z2;
-        this.n = z3;
-        this.o = fffVar;
-        nx6Var.getClass();
-        this.p = nx6Var;
-        this.q = hx6Var;
-    }
-
-    @Override // nzb
-    public final int b(Object obj) {
-        return r != obj ? -1 : 0;
-    }
-
-    @Override // nzb
-    public final kzb f(int i, kzb kzbVar, boolean z) {
-        q4f.j(i, 1);
-        Object obj = z ? r : null;
-        long j = -this.j;
-        ea eaVar = ea.c;
-        kzbVar.h(null, obj, 0, this.h, j, false);
-        return kzbVar;
-    }
-
-    @Override // nzb
-    public final int h() {
-        return 1;
-    }
-
-    @Override // nzb
-    public final Object l(int i) {
-        q4f.j(i, 1);
-        return r;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0027, code lost:
-    
-        if (r1 > r3) goto L12;
-     */
-    @Override // nzb
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final mzb m(int i, mzb mzbVar, long j) {
-        long j2;
-        q4f.j(i, 1);
-        long j3 = this.k;
-        boolean z = this.m;
-        if (z && !this.n && j != 0) {
-            long j4 = this.i;
-            if (j4 != -9223372036854775807L) {
-                j3 += j;
-            }
-            j2 = -9223372036854775807L;
-            mzbVar.b(mzb.p, this.p, this.o, this.e, this.f, this.g, this.l, z, this.q, j2, this.i, 0, 0, this.j);
-            return mzbVar;
-        }
-        j2 = j3;
-        mzbVar.b(mzb.p, this.p, this.o, this.e, this.f, this.g, this.l, z, this.q, j2, this.i, 0, 0, this.j);
-        return mzbVar;
-    }
-
-    @Override // nzb
-    public final int o() {
-        return 1;
+    public ita(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        this.a = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackground();
+        this.c = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundDrawable();
+        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundColor();
+        this.e = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingLeft();
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingTop();
+        this.g = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingRight();
+        this.h = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingBottom();
     }
 }

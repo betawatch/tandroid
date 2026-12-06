@@ -1,77 +1,34 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class vd3 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wd3 b;
-    public final /* synthetic */ ViewPropertyAnimator c;
-    public final /* synthetic */ View d;
-    public final /* synthetic */ yd3 e;
+public final class vd3 extends t74 implements Executor {
+    public static final vd3 c = new vd3();
+    public static final rz2 d;
 
-    public /* synthetic */ vd3(yd3 yd3Var, wd3 wd3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
-        this.a = b;
-        this.e = yd3Var;
-        this.b = wd3Var;
-        this.c = viewPropertyAnimator;
-        this.d = view;
+    static {
+        qhc qhcVar = qhc.c;
+        int i = tob.a;
+        if (64 >= i) {
+            i = 64;
+        }
+        d = qhcVar.e(j8f.b(i, 12, "kotlinx.coroutines.io.parallelism"));
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        yd3 yd3Var = this.e;
-        View view = this.d;
-        ViewPropertyAnimator viewPropertyAnimator = this.c;
-        wd3 wd3Var = this.b;
-        switch (b) {
-            case 0:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (yd3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                ue9 ue9Var = wd3Var.a;
-                yd3Var.O();
-                yd3Var.d(wd3Var.a);
-                yd3Var.B.remove(wd3Var.a);
-                yd3Var.G();
-                break;
-            default:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (yd3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                ue9 ue9Var2 = wd3Var.b;
-                yd3Var.O();
-                yd3Var.d(wd3Var.b);
-                yd3Var.B.remove(wd3Var.b);
-                yd3Var.G();
-                break;
-        }
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        throw new IllegalStateException("Cannot be invoked on Dispatchers.IO");
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                ue9 ue9Var = this.b.a;
-                break;
-            default:
-                ue9 ue9Var2 = this.b.b;
-                break;
-        }
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        c(c54.a, runnable);
+    }
+
+    @Override // rz2
+    public final String toString() {
+        return "Dispatchers.IO";
     }
 }

@@ -1,110 +1,43 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class kob extends ViewGroup {
-    public final LaunchActivity a;
-    public final Rect b;
-    public View c;
-    public int d;
-    public int e;
-    public boolean f;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class kob implements t66, Serializable {
+    public yu4 a;
+    public volatile Object b;
+    public final Object c;
 
-    public kob(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.b = new Rect();
-        this.a = launchActivity;
-        setWillNotDraw(false);
+    public kob(yu4 yu4Var) {
+        yu4Var.getClass();
+        this.a = yu4Var;
+        this.b = zj5.d;
+        this.c = this;
     }
 
-    public final void a(View view, Rect rect) {
-        View view2 = this.c;
-        if (view2 != null && view2 != view) {
-            removeView(view2);
+    @Override // t66
+    public final Object getValue() {
+        Object obj;
+        Object obj2 = this.b;
+        zj5 zj5Var = zj5.d;
+        if (obj2 != zj5Var) {
+            return obj2;
         }
-        this.c = view;
-        Rect rect2 = this.b;
-        if (rect != null) {
-            rect2.set(rect);
-        } else {
-            rect2.setEmpty();
-        }
-        if (view != null && view.getParent() != this) {
-            pl.D2(view);
-            addView(view);
-        }
-        requestLayout();
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.c == null || !this.f) {
-            return;
-        }
-        canvas.drawColor(-16777216);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        if (this.c == null) {
-            return;
-        }
-        if (!this.f) {
-            Rect rect = this.b;
-            if (!rect.isEmpty()) {
-                this.c.layout(rect.left, rect.top, rect.right, rect.bottom);
-                return;
+        synchronized (this.c) {
+            obj = this.b;
+            if (obj == zj5Var) {
+                yu4 yu4Var = this.a;
+                yu4Var.getClass();
+                obj = yu4Var.invoke();
+                this.b = obj;
+                this.a = null;
             }
         }
-        this.c.layout(0, 0, i3 - i, i4 - i2);
+        return obj;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x002b  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onMeasure(int i, int i2) {
-        boolean z;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        if (!pl.H1(this.a)) {
-            this.d = size;
-            this.e = size2;
-        } else if (size < this.d || size2 < this.e) {
-            z = true;
-            this.f = z;
-            setMeasuredDimension(size, size2);
-            if (this.c == null) {
-                boolean z2 = this.f;
-                Rect rect = this.b;
-                boolean z3 = z2 || rect.isEmpty();
-                View view = this.c;
-                if (!z3) {
-                    size = rect.width();
-                }
-                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
-                if (!z3) {
-                    size2 = rect.height();
-                }
-                view.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-                return;
-            }
-            return;
-        }
-        z = false;
-        this.f = z;
-        setMeasuredDimension(size, size2);
-        if (this.c == null) {
-        }
+    public final String toString() {
+        return this.b != zj5.d ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
     }
 }

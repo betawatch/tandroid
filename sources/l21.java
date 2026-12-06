@@ -1,85 +1,40 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import j$.util.Objects;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.style.LeadingMarginSpan;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class l21 implements View.OnLayoutChangeListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ u31 b;
+public final class l21 implements LeadingMarginSpan {
+    public final int a;
+    public final int b;
 
-    public l21(u31 u31Var, boolean z) {
-        this.b = u31Var;
-        this.a = z;
+    public l21(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        q21 q21Var;
-        u31 u31Var = this.b;
-        y21 y21Var = u31Var.e;
-        y21Var.removeOnLayoutChangeListener(this);
-        if (u31Var.m) {
-            y21Var.onShow();
-            e eVar = u31Var.g;
-            boolean z = this.a;
-            if (z && (eVar instanceof ypc)) {
-                eVar = ((ypc) eVar).c0();
+    @Override // android.text.style.LeadingMarginSpan
+    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
+        if (((Spanned) charSequence).getSpanStart(this) == i6) {
+            Paint.Style style = paint.getStyle();
+            int color = paint.getColor();
+            paint.setColor(-11491093);
+            paint.setStyle(Paint.Style.FILL);
+            if (layout != null) {
+                i5 -= layout.getLineForOffset(i6) != layout.getLineCount() + (-1) ? (int) layout.getSpacingAdd() : 0;
             }
-            FrameLayout frameLayout = u31Var.h;
-            if (eVar == null || (q21Var = eVar.getBulletinDelegate()) == null) {
-                if (frameLayout != null) {
-                    Object tag = frameLayout.getTag(R.id.bulletin_delegate_tag);
-                    if (tag instanceof q21) {
-                        q21Var = (q21) tag;
-                    }
-                }
-                q21Var = null;
-            }
-            u31Var.q = q21Var;
-            byte b = 1;
-            if (q21Var == null && eVar != null) {
-                q21Var = new xg0(eVar, b);
-                u31Var.q = q21Var;
-            }
-            axa axaVar = u31Var.d;
-            if (axaVar == null || !axaVar.f) {
-                u31Var.p = q21Var != null ? q21Var.e(u31Var.a) : 0;
-            }
-            q21 q21Var2 = u31Var.q;
-            if (q21Var2 != null) {
-                q21Var2.g(u31Var);
-            }
-            if (eVar != null) {
-                eVar.setupBulletinGlass(u31Var);
-            }
-            if (kh7.e1().getBoolean("view_animations", true) && !u31Var.t) {
-                if (y21Var != null && u31Var.r == null) {
-                    u31Var.r = y21Var.createTransition();
-                }
-                y21Var.transitionRunningEnter = true;
-                y21Var.delegate = u31Var.q;
-                y21Var.invalidate();
-                x21 x21Var = u31Var.r;
-                Objects.requireNonNull(y21Var);
-                x21Var.c(y21Var, new i21(y21Var, (byte) 1), new ts0(this, (byte) 11), new j62((byte) 2, this, z));
-                return;
-            }
-            q21 q21Var3 = u31Var.q;
-            y21Var.delegate = q21Var3;
-            if (q21Var3 != null && !z) {
-                q21Var3.b(y21Var.getHeight());
-            }
-            u31Var.l();
-            y21Var.onEnterTransitionStart();
-            y21Var.onEnterTransitionEnd();
-            if (u31Var.v) {
-                u31Var.i(true);
-            }
+            canvas.drawCircle((i2 * r0) + i, (i3 + i5) / 2.0f, this.b, paint);
+            paint.setColor(color);
+            paint.setStyle(style);
         }
+    }
+
+    @Override // android.text.style.LeadingMarginSpan
+    public final int getLeadingMargin(boolean z) {
+        return (this.b << 1) + this.a;
     }
 }

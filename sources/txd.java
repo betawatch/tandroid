@@ -1,7 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class txd {
-    public static final ab4[] a = {new ab4("name_ulr_private", 1), new ab4("name_sleep_segment_request", 1), new ab4("get_last_activity_feature_id", 1), new ab4("support_context_feature_id", 1), new ab4("get_current_location", 2), new ab4("get_last_location_with_request", 1), new ab4("set_mock_mode_with_callback", 1), new ab4("set_mock_location_with_callback", 1), new ab4("inject_location_with_callback", 1), new ab4("location_updates_with_callback", 1), new ab4("use_safe_parcelable_in_intents", 1)};
+public final class txd implements nx7 {
+    public static final txd a = new txd();
+
+    static {
+        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // t54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

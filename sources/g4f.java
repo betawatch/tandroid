@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.List;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class g4f implements gx7 {
-    public static final g4f a = new g4f();
+public interface g4f extends List {
+    Object d(int i);
 
-    static {
-        wub.z(wub.q(fvd.class, new atd(1)));
-    }
+    void e(uve uveVar);
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    List zzd();
+
+    g4f zze();
 }

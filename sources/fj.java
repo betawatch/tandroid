@@ -1,98 +1,68 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.graphics.Point;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class fj extends rh9 {
-    public final /* synthetic */ vg j1;
+public final class fj extends LinearLayout {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ ww7 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fj(Context context, int i, w73 w73Var, vg vgVar) {
-        super(1, w73Var, context, true);
-        this.j1 = vgVar;
-        this.u0 = false;
-        this.t0 = false;
-        ScrollView scrollView = new ScrollView(context);
-        scrollView.setFillViewport(true);
-        this.N = scrollView;
-        FrameLayout frameLayout = new FrameLayout(context);
-        scrollView.addView(frameLayout, j0f.x(-1, -2, 51));
-        x89 x89Var = new x89(context);
-        x89Var.f(R.raw.report_police, rt7.E1, rt7.E1, null);
-        x89Var.d();
-        frameLayout.addView(x89Var, j0f.d(rt7.p2, 160.0f, 49, 17.0f, 14.0f, 17.0f, 0.0f));
-        TextView textView = new TextView(context);
-        xq8.v(textView, 1, 24.0f);
-        jwb.X(textView, lvb.j5, w73Var);
-        if (i == 0) {
-            textView.setText(ag6.M0(2131745863, null));
-        } else if (i == 6) {
-            textView.setText(ag6.M0(2131745865, null));
-        } else if (i == 1) {
-            textView.setText(ag6.M0(2131745862, null));
-        } else if (i == 2) {
-            textView.setText(ag6.M0(2131745866, null));
-        } else if (i == 5) {
-            textView.setText(ag6.M0(2131745864, null));
-        } else if (i == 100) {
-            textView.setText(ag6.M0(2131745902, null));
+    public /* synthetic */ fj(Context context, ww7 ww7Var, byte b) {
+        super(context);
+        this.a = b;
+        this.c = ww7Var;
+        this.b = false;
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        byte b = this.a;
+        ww7 ww7Var = this.c;
+        switch (b) {
+            case 0:
+                ej ejVar = (ej) ww7Var;
+                this.b = true;
+                Point point = ul.q;
+                i3 = point.x > point.y ? 3 : 5;
+                ejVar.setItemCount(i3);
+                ejVar.getLayoutParams().height = ul.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                break;
+            default:
+                kj kjVar = (kj) ww7Var;
+                this.b = true;
+                Point point2 = ul.q;
+                i3 = point2.x > point2.y ? 3 : 5;
+                kjVar.setItemCount(i3);
+                kjVar.getLayoutParams().height = ul.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                break;
         }
-        TextView l = xq8.l(frameLayout, textView, j0f.d(-2, -2.0f, 49, 17.0f, 197.0f, 17.0f, 0.0f), context);
-        l.setTextSize(1, 14.0f);
-        jwb.X(l, lvb.r5, w73Var);
-        io9.p(l, 1, null, 2131745889);
-        frameLayout.addView(l, j0f.d(-2, -2.0f, 49, 30.0f, 235.0f, 30.0f, 44.0f));
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        this.i1 = editTextBoldCursor;
-        editTextBoldCursor.setTextSize(1, 18.0f);
-        jwb.D(editTextBoldCursor, lvb.H6, w73Var);
-        int i2 = lvb.G6;
-        jwb.X(editTextBoldCursor, i2, w73Var);
-        editTextBoldCursor.setBackgroundDrawable(null);
-        jwb.F(editTextBoldCursor, lvb.k6, lvb.l6, lvb.p7, w73Var);
-        editTextBoldCursor.setMaxLines(1);
-        editTextBoldCursor.setLines(1);
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setSingleLine(true);
-        editTextBoldCursor.setGravity(ag6.a0 ? 5 : 3);
-        editTextBoldCursor.setInputType(180224);
-        editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setHint(ag6.M0(2131745890, null));
-        jwb.l(editTextBoldCursor, 30, i2, w73Var);
-        editTextBoldCursor.setCursorSize(pl.M(20.0f));
-        editTextBoldCursor.setCursorWidth(1.5f);
-        editTextBoldCursor.setOnEditorActionListener(new s6(this, (byte) 19));
-        frameLayout.addView(editTextBoldCursor, j0f.d(-1, 36.0f, 51, 17.0f, 305.0f, 17.0f, 0.0f));
-        qh9 qh9Var = new qh9(context);
-        View view = new View(context);
-        qh9Var.a = view;
-        view.setBackground(dvb.f(lvb.Fi, 8.0f));
-        qh9Var.addView(view, j0f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
-        TextView textView2 = new TextView(context);
-        qh9Var.b = textView2;
-        textView2.setLines(1);
-        textView2.setSingleLine(true);
-        textView2.setGravity(1);
-        textView2.setEllipsize(TextUtils.TruncateAt.END);
-        textView2.setGravity(17);
-        jwb.X(textView2, lvb.Ji, w73Var);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(pl.o());
-        qh9Var.addView(textView2, j0f.e(-2, -2, 17));
-        this.h1 = qh9Var;
-        qh9Var.setBackground(null);
-        qh9Var.setText(ag6.M0(2131745880, null));
-        x6f.a(qh9Var);
-        view.setOnClickListener(new w0(this, i, (byte) 23));
-        frameLayout.addView(qh9Var, j0f.d(-1, 50.0f, 51, 0.0f, 357.0f, 0.0f, 0.0f));
-        this.O0 = true;
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        switch (this.a) {
+            case 0:
+                if (!this.b) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
+            default:
+                if (!this.b) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
+        }
     }
 }

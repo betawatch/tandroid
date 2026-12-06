@@ -1,34 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class x80 extends wk2 {
-    public final u80 a;
+public final class x80 implements nx7 {
+    public static final x80 a = new x80();
+    public static final yd4 b = yd4.c("eventType");
+    public static final yd4 c = yd4.c("sessionData");
+    public static final yd4 d = yd4.c("applicationInfo");
 
-    public x80(u80 u80Var) {
-        this.a = u80Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof wk2)) {
-            return false;
-        }
-        wk2 wk2Var = (wk2) obj;
-        Object obj2 = vk2.a;
-        if (obj2.equals(obj2)) {
-            return this.a.equals(((x80) wk2Var).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((vk2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "ClientInfo{clientType=" + vk2.a + ", androidClientInfo=" + this.a + "}";
+    @Override // t54
+    public final void a(Object obj, Object obj2) {
+        zga zgaVar = (zga) obj;
+        ox7 ox7Var = (ox7) obj2;
+        zgaVar.getClass();
+        ox7Var.a(b, o74.b);
+        ox7Var.a(c, zgaVar.a);
+        ox7Var.a(d, zgaVar.b);
     }
 }

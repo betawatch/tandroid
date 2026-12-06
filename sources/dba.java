@@ -1,264 +1,203 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import java.util.concurrent.atomic.AtomicLongFieldUpdater;
-import java.util.concurrent.atomic.AtomicReferenceArray;
-import sun.misc.Unsafe;
+import android.animation.ValueAnimator;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public class dba {
-    public static final /* synthetic */ AtomicLongFieldUpdater b;
-    public static final /* synthetic */ AtomicLongFieldUpdater c;
-    public static final /* synthetic */ AtomicIntegerFieldUpdater d;
-    public static final /* synthetic */ long e;
-    public static final /* synthetic */ long f;
-    public static final /* synthetic */ long g;
-    private volatile /* synthetic */ int _availablePermits$volatile;
-    public final vb1 a;
-    private volatile /* synthetic */ long deqIdx$volatile;
-    private volatile /* synthetic */ long enqIdx$volatile;
-    private volatile /* synthetic */ Object head$volatile;
-    private volatile /* synthetic */ Object tail$volatile;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class dba implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    static {
-        Unsafe unsafe = rx.a;
-        f = unsafe.objectFieldOffset(dba.class.getDeclaredField("head$volatile"));
-        b = AtomicLongFieldUpdater.newUpdater(dba.class, "deqIdx$volatile");
-        g = unsafe.objectFieldOffset(dba.class.getDeclaredField("tail$volatile"));
-        c = AtomicLongFieldUpdater.newUpdater(dba.class, "enqIdx$volatile");
-        d = AtomicIntegerFieldUpdater.newUpdater(dba.class, "_availablePermits$volatile");
-        e = unsafe.objectFieldOffset(dba.class.getDeclaredField("_availablePermits$volatile"));
+    public /* synthetic */ dba(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public dba() {
-        fba fbaVar = new fba(0L, null, 2);
-        this.head$volatile = fbaVar;
-        this.tail$volatile = fbaVar;
-        this._availablePermits$volatile = 1;
-        this.a = new vb1((Object) this, (byte) 2);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0093, code lost:
-    
-        if (r5.f() == false) goto L59;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0095, code lost:
-    
-        r5.e();
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(jo7 jo7Var) {
-        Object b2;
-        vgc vgcVar;
-        long j;
-        bba bbaVar;
-        long j2;
-        long j3;
-        wb1 wb1Var = jo7Var.a;
-        ko7 ko7Var = jo7Var.b;
-        while (true) {
-            int andDecrement = d.getAndDecrement(this);
-            if (andDecrement <= 1) {
-                byte b3 = 0;
-                vgc vgcVar2 = vgc.a;
-                if (andDecrement > 0) {
-                    ko7.h.set(ko7Var, null);
-                    wb1Var.B(vgcVar2, wb1Var.c, new vb1(new a2(ko7Var, jo7Var), b3));
-                    return;
-                }
-                Unsafe unsafe = rx.a;
-                long j4 = g;
-                fba fbaVar = (fba) unsafe.getObjectVolatile(this, j4);
-                long andIncrement = c.getAndIncrement(this);
-                bba bbaVar2 = bba.a;
-                long j5 = andIncrement / eba.f;
-                while (true) {
-                    b2 = tf3.b(fbaVar, j5, bbaVar2);
-                    if (z6f.b(b2)) {
-                        vgcVar = vgcVar2;
-                        break;
-                    }
-                    a6a a = z6f.a(b2);
-                    while (true) {
-                        a6a a6aVar = (a6a) rx.a.getObjectVolatile(this, j4);
-                        vgcVar = vgcVar2;
-                        j = j4;
-                        if (a6aVar.d >= a.d) {
-                            break;
-                        }
-                        if (!a.j()) {
-                            break;
-                        }
-                        bbaVar = bbaVar2;
-                        while (true) {
-                            Unsafe unsafe2 = rx.a;
-                            j2 = j5;
-                            if (!unsafe2.compareAndSwapObject(this, g, a6aVar, a)) {
-                                j3 = j;
-                                if (unsafe2.getObjectVolatile(this, j3) != a6aVar) {
-                                    break;
-                                }
-                                j = j3;
-                                j5 = j2;
-                            } else if (a6aVar.f()) {
-                                a6aVar.e();
-                            }
-                        }
-                        j4 = j3;
-                        bbaVar2 = bbaVar;
-                        j5 = j2;
-                        vgcVar2 = vgcVar;
-                    }
-                    vgcVar2 = vgcVar;
-                    j4 = j;
-                }
-                fba fbaVar2 = (fba) z6f.a(b2);
-                AtomicReferenceArray atomicReferenceArray = fbaVar2.g;
-                int i = (int) (andIncrement % eba.f);
-                while (!atomicReferenceArray.compareAndSet(i, null, jo7Var)) {
-                    if (atomicReferenceArray.get(i) != null) {
-                        ct8 ct8Var = eba.b;
-                        ct8 ct8Var2 = eba.c;
-                        while (!atomicReferenceArray.compareAndSet(i, ct8Var, ct8Var2)) {
-                            vgc vgcVar3 = vgcVar;
-                            if (atomicReferenceArray.get(i) == ct8Var) {
-                                vgcVar = vgcVar3;
-                            }
-                        }
-                        ko7.h.set(ko7Var, null);
-                        wb1Var.B(vgcVar, wb1Var.c, new vb1((Object) new a2(ko7Var, jo7Var), (byte) 0));
-                        return;
-                    }
-                }
-                jo7Var.a(fbaVar2, i);
-                return;
-            }
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x0073, code lost:
-    
-        if (r5.f() == false) goto L77;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0075, code lost:
-    
-        r5.e();
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b() {
-        Object b2;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        e1b e1bVar;
         boolean z;
-        boolean z2;
-        long j;
-        long j2;
-        dba dbaVar = this;
-        do {
-            int andIncrement = d.getAndIncrement(dbaVar);
-            boolean z3 = true;
-            if (andIncrement >= 1) {
-                while (true) {
-                    Unsafe unsafe = rx.a;
-                    long j3 = e;
-                    int intVolatile = unsafe.getIntVolatile(dbaVar, j3);
-                    if (intVolatile <= 1 || unsafe.compareAndSwapInt(dbaVar, j3, intVolatile, 1)) {
-                        break;
-                    } else {
-                        dbaVar = this;
-                    }
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                kba kbaVar = (kba) obj;
+                kbaVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                kbaVar.e.setTranslationY(((-kbaVar.d) + kbaVar.getMeasuredHeight()) - kbaVar.w);
+                break;
+            case 1:
+                hfa hfaVar = (hfa) obj;
+                hfaVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hfaVar.invalidate();
+                break;
+            case 2:
+                ((yia) obj).l0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 3:
+                uka ukaVar = (uka) obj;
+                qla qlaVar = ukaVar.b;
+                qlaVar.l2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qlaVar.i1.invalidate();
+                ukaVar.invalidate();
+                break;
+            case 4:
+                ((fw3) obj).setOffsetY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 5:
+                oqa oqaVar = (oqa) obj;
+                oqaVar.X0(oqaVar.getTabProgress());
+                break;
+            case 6:
+                ((jpa) obj).h.invalidate();
+                break;
+            case 7:
+                sqa sqaVar = (sqa) obj;
+                sqaVar.j0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sqaVar.invalidate();
+                break;
+            case 8:
+                lta ltaVar = (lta) obj;
+                ltaVar.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ltaVar.invalidate();
+                break;
+            case 9:
+                pua puaVar = (pua) obj;
+                ColorMatrix colorMatrix = new ColorMatrix();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                puaVar.w = floatValue;
+                colorMatrix.setSaturation(floatValue);
+                if (svb.I.o()) {
+                    ul.h(colorMatrix, (1.0f - puaVar.w) * (-0.3f));
                 }
-                throw new IllegalStateException("The number of released permits cannot be greater than 1".toString());
-            }
-            if (andIncrement >= 0) {
-                return;
-            }
-            Unsafe unsafe2 = rx.a;
-            long j4 = f;
-            fba fbaVar = (fba) unsafe2.getObjectVolatile(dbaVar, j4);
-            long andIncrement2 = b.getAndIncrement(dbaVar);
-            long j5 = andIncrement2 / eba.f;
-            cba cbaVar = cba.a;
-            while (true) {
-                b2 = tf3.b(fbaVar, j5, cbaVar);
-                if (z6f.b(b2)) {
-                    z = z3;
+                puaVar.d.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                break;
+            case 10:
+                m2b m2bVar = (m2b) obj;
+                m2bVar.S2.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                m2bVar.J1();
+                break;
+            case 11:
+                ((l1b) obj).h.invalidate();
+                break;
+            case 12:
+                f1b f1bVar = (f1b) obj;
+                f1bVar.getClass();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                f1bVar.F = floatValue2;
+                if (floatValue2 >= 0.8f && (e1bVar = f1bVar.I) != null && (z = e1bVar.l) && z) {
+                    e1bVar.l = false;
+                    e1bVar.b();
+                }
+                f1bVar.invalidate();
+                break;
+            case 13:
+                ((t2b) obj).a.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            case 14:
+                a3b a3bVar = (a3b) obj;
+                a3bVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                a3bVar.invalidate();
+                break;
+            case 15:
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                li2 li2Var = ((p6b) obj).c;
+                li2Var.setScaleX(floatValue3);
+                li2Var.setScaleY(floatValue3);
+                break;
+            case 16:
+                q7b q7bVar = (q7b) obj;
+                q7bVar.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                q7bVar.invalidate();
+                break;
+            case 17:
+                v8b v8bVar = (v8b) obj;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                v8bVar.e.setAlpha(1.0f - floatValue4);
+                sg0 sg0Var = v8bVar.b;
+                sg0Var.A0.f = floatValue4;
+                v8bVar.c.invalidate();
+                sg0Var.invalidate();
+                break;
+            case 18:
+                ((jab) obj).K1(valueAnimator);
+                break;
+            case 19:
+                pab pabVar = (pab) obj;
+                pabVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pabVar.a();
+                break;
+            case 20:
+                bbb bbbVar = (bbb) obj;
+                bbbVar.getClass();
+                bbbVar.S = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            case 21:
+                ucb ucbVar = (ucb) obj;
+                ucbVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ucbVar.invalidate();
+                break;
+            case 22:
+                tl9 tl9Var = (tl9) obj;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ArrayList arrayList = (ArrayList) tl9Var.d;
+                ydb ydbVar = (ydb) arrayList.get(tl9Var.c);
+                ydbVar.n = floatValue5;
+                ydbVar.invalidate();
+                int i = tl9Var.b;
+                if (i != -1) {
+                    ydb ydbVar2 = (ydb) arrayList.get(i);
+                    ydbVar2.n = 1.0f - floatValue5;
+                    ydbVar2.invalidate();
                     break;
                 }
-                a6a a = z6f.a(b2);
-                while (true) {
-                    a6a a6aVar = (a6a) rx.a.getObjectVolatile(dbaVar, j4);
-                    z = z3;
-                    j = j4;
-                    if (a6aVar.d >= a.d) {
-                        break;
-                    }
-                    if (!a.j()) {
-                        break;
-                    }
-                    while (true) {
-                        Unsafe unsafe3 = rx.a;
-                        if (!unsafe3.compareAndSwapObject(dbaVar, f, a6aVar, a)) {
-                            j2 = j;
-                            if (unsafe3.getObjectVolatile(dbaVar, j2) != a6aVar) {
-                                break;
-                            } else {
-                                j = j2;
-                            }
-                        } else if (a6aVar.f()) {
-                            a6aVar.e();
-                        }
-                    }
-                    j4 = j2;
-                    z3 = z;
-                }
-                z3 = z;
-                j4 = j;
-            }
-            fba fbaVar2 = (fba) z6f.a(b2);
-            AtomicReferenceArray atomicReferenceArray = fbaVar2.g;
-            fbaVar2.b();
-            boolean z4 = false;
-            if (fbaVar2.d <= j5) {
-                int i = (int) (andIncrement2 % eba.f);
-                Object andSet = atomicReferenceArray.getAndSet(i, eba.b);
-                if (andSet == null) {
-                    int i2 = eba.a;
-                    for (int i3 = 0; i3 < i2; i3++) {
-                        if (atomicReferenceArray.get(i) != eba.c) {
-                        }
-                    }
-                    ct8 ct8Var = eba.b;
-                    ct8 ct8Var2 = eba.d;
-                    while (true) {
-                        if (!atomicReferenceArray.compareAndSet(i, ct8Var, ct8Var2)) {
-                            if (atomicReferenceArray.get(i) != ct8Var) {
-                                break;
-                            }
-                        } else {
-                            z4 = z;
-                            break;
-                        }
-                    }
-                    z2 = !z4;
-                } else if (andSet != eba.e) {
-                    if (!(andSet instanceof ub1)) {
-                        ea5.i(andSet, "unexpected: ");
-                        return;
-                    }
-                    ub1 ub1Var = (ub1) andSet;
-                    ct8 b3 = ub1Var.b(vgc.a, dbaVar.a);
-                    if (b3 != null) {
-                        ub1Var.e(b3);
-                    }
-                }
-                z2 = z;
                 break;
-            }
-            z2 = false;
-        } while (!z2);
+            case 23:
+                yeb yebVar = (yeb) obj;
+                yebVar.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yebVar.invalidate();
+                yebVar.requestLayout();
+                yebVar.L.requestLayout();
+                break;
+            case 24:
+                dgb dgbVar = (dgb) obj;
+                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dgbVar.E = floatValue6;
+                u1 u1Var = dgbVar.c;
+                u1Var.setAlpha(floatValue6);
+                u1Var.setScaleX(ul.T1(0.9f, 1.0f, dgbVar.E));
+                u1Var.setScaleY(ul.T1(0.9f, 1.0f, dgbVar.E));
+                dgbVar.b.invalidate();
+                break;
+            case 25:
+                pgb pgbVar = (pgb) obj;
+                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pgbVar.r = floatValue7;
+                mkc mkcVar = pgbVar.y;
+                if (mkcVar != null) {
+                    mkcVar.a(Float.valueOf(Utilities.i(floatValue7, 1.0f, -1.0f)));
+                }
+                pgbVar.a.invalidate();
+                break;
+            case 26:
+                ((jhb) obj).y.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 27:
+                ((lhb) obj).setContainerHeight(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 28:
+                ylb ylbVar = (ylb) obj;
+                ylbVar.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ylbVar.a.invalidate();
+                break;
+            default:
+                fub fubVar = (fub) obj;
+                fubVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fubVar.C.invalidate();
+                break;
+        }
     }
 }

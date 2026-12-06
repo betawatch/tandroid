@@ -1,89 +1,54 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kv0 implements bn7, ll3 {
-    public final /* synthetic */ pw0 a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ TL_keyboard.TL_buttonTypeRequestPeer d;
-    public final /* synthetic */ nw0 e;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class kv0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String[] b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ qw0 d;
+    public final /* synthetic */ sw0 e;
 
-    public /* synthetic */ kv0(pw0 pw0Var, boolean[] zArr, String str, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer, nw0 nw0Var) {
-        this.a = pw0Var;
-        this.b = zArr;
-        this.c = str;
-        this.d = tL_buttonTypeRequestPeer;
-        this.e = nw0Var;
+    public /* synthetic */ kv0(String[] strArr, int i, qw0 qw0Var, sw0 sw0Var, byte b) {
+        this.a = b;
+        this.b = strArr;
+        this.c = i;
+        this.d = qw0Var;
+        this.e = sw0Var;
     }
 
-    @Override // ll3
-    public final boolean F() {
-        return false;
-    }
-
-    @Override // bn7
-    public final void a(ArrayList arrayList) {
-        if (arrayList.isEmpty()) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        sw0 sw0Var = this.e;
+        qw0 qw0Var = this.d;
+        int i = this.c;
+        String[] strArr = this.b;
+        switch (b) {
+            case 0:
+                if (strArr[0] != null) {
+                    try {
+                        JSONObject jSONObject = new JSONObject();
+                        jSONObject.put("status", strArr[0]);
+                        uw0.t(i, qw0Var, sw0Var, "phone_requested", jSONObject);
+                        break;
+                    } catch (Exception e) {
+                        if4.g(e, true);
+                    }
+                }
+                break;
+            default:
+                try {
+                    JSONObject jSONObject2 = new JSONObject();
+                    jSONObject2.put("status", strArr[0]);
+                    uw0.t(i, qw0Var, sw0Var, "write_access_requested", jSONObject2);
+                    break;
+                } catch (Exception e2) {
+                    if4.g(e2, true);
+                    return;
+                }
         }
-        this.b[0] = true;
-        TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer = new TLRPC.TL_messages_sendBotRequestedPeer();
-        pw0 pw0Var = this.a;
-        kh7.s1(pw0Var.N);
-        tL_messages_sendBotRequestedPeer.peer = kh7.n1(pw0Var.V);
-        String str = this.c;
-        tL_messages_sendBotRequestedPeer.webapp_req_id = str;
-        tL_messages_sendBotRequestedPeer.button_id = this.d.button_id;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            tL_messages_sendBotRequestedPeer.requested_peers.add(kh7.s1(pw0Var.N).j1(((Long) obj).longValue()));
-        }
-        ConnectionsManager.getInstance(pw0Var.N).sendRequestTyped(tL_messages_sendBotRequestedPeer, new qc((byte) 0), new cv0(pw0Var, this.e, str, (byte) 2));
-    }
-
-    @Override // ll3
-    public final boolean r(rl3 rl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, f7c f7cVar) {
-        byte b = 1;
-        if (!arrayList.isEmpty()) {
-            this.b[0] = true;
-            TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer = new TLRPC.TL_messages_sendBotRequestedPeer();
-            pw0 pw0Var = this.a;
-            kh7.s1(pw0Var.N);
-            tL_messages_sendBotRequestedPeer.peer = kh7.n1(pw0Var.V);
-            String str = this.c;
-            tL_messages_sendBotRequestedPeer.webapp_req_id = str;
-            tL_messages_sendBotRequestedPeer.button_id = this.d.button_id;
-            HashSet hashSet = new HashSet();
-            int size = arrayList.size();
-            int i3 = 0;
-            while (i3 < size) {
-                Object obj = arrayList.get(i3);
-                i3++;
-                hashSet.add(Long.valueOf(((zj7) obj).a));
-            }
-            Iterator it = hashSet.iterator();
-            while (it.hasNext()) {
-                tL_messages_sendBotRequestedPeer.requested_peers.add(kh7.s1(pw0Var.N).j1(((Long) it.next()).longValue()));
-            }
-            ConnectionsManager.getInstance(pw0Var.N).sendRequestTyped(tL_messages_sendBotRequestedPeer, new qc((byte) 0), new cv0(pw0Var, this.e, str, b));
-        }
-        rl3Var.finishFragment();
-        return true;
-    }
-
-    @Override // ll3
-    public final boolean t(rl3 rl3Var) {
-        return false;
     }
 }

@@ -1,29 +1,6 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.identity.intents.model.UserAddress;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ce1 extends c4 {
-    public static final Parcelable.Creator<ce1> CREATOR = new p2e(18);
-    public String a;
-    public String b;
-    public String c;
-    public int d;
-    public UserAddress e;
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.l(parcel, 1, this.a);
-        q6f.l(parcel, 2, this.b);
-        q6f.l(parcel, 3, this.c);
-        int i2 = this.d;
-        q6f.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        q6f.k(parcel, 5, this.e, i);
-        q6f.s(parcel, r);
-    }
+public interface ce1 {
 }

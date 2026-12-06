@@ -1,53 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ggf extends rrf {
-    private static final ggf zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
+public final class ggf {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
 
-    static {
-        ggf ggfVar = new ggf();
-        zzb = ggfVar;
-        rrf.e(ggf.class, ggfVar);
-    }
-
-    public static dgf l() {
-        return (dgf) zzb.j();
-    }
-
-    public static /* synthetic */ void m(ggf ggfVar, String str) {
-        str.getClass();
-        ggfVar.zzd |= 1;
-        ggfVar.zze = str;
-    }
-
-    public static /* synthetic */ void n(ggf ggfVar, String str) {
-        str.getClass();
-        ggfVar.zzd |= 2;
-        ggfVar.zzf = str;
-    }
-
-    @Override // rrf
-    public final Object h(int i, rrf rrfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new otf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
-        }
-        if (i2 == 3) {
-            return new ggf();
-        }
-        if (i2 == 4) {
-            return new dgf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    public /* synthetic */ ggf(j2f j2fVar) {
+        this.a = j2fVar.a;
+        this.b = j2fVar.b;
+        this.c = j2fVar.c;
+        this.d = j2fVar.d;
+        this.e = j2fVar.e;
+        this.f = j2fVar.f;
     }
 }

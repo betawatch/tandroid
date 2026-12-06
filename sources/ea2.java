@@ -1,34 +1,50 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ea2 extends l73 {
-    public final /* synthetic */ ha2 j2;
+public final /* synthetic */ class ea2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ma2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ea2(ha2 ha2Var, Context context, hvb hvbVar, int i) {
-        super(i, hvbVar, context);
-        this.j2 = ha2Var;
+    public /* synthetic */ ea2(ma2 ma2Var, byte b) {
+        this.a = b;
+        this.b = ma2Var;
     }
 
-    @Override // bw3
-    public final void H(int i, int i2) {
-        if (i2 > i) {
-            this.j2.F.A0(0, pl.M(30.0f), null);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ma2 ma2Var = this.b;
+        switch (b) {
+            case 0:
+                ma2Var.h.requestFocus();
+                break;
+            case 1:
+                ma2Var.h.setFocusableInTouchMode(true);
+                break;
+            case 2:
+                ma2Var.finishFragment();
+                break;
+            case 3:
+                if (ma2Var.Q && !ma2Var.P) {
+                    ma2Var.P = true;
+                    yt7.e().k(101, 512);
+                    ma2Var.c.setVisibility(0);
+                    ma2Var.c.setLayerType(2, null);
+                    ma2Var.j0(ma2Var.R.e);
+                    ma2Var.R.a(true, true);
+                    break;
+                }
+                break;
+            case 4:
+                q11.u(ma2Var.getParentActivity(), "https://t.me/stickers");
+                break;
+            case 5:
+                q11.u(ma2Var.getParentActivity(), fg6.M0(2131752374, null));
+                break;
+            default:
+                ma2Var.e0(false);
+                break;
         }
-    }
-
-    @Override // bw3, android.widget.EditText, android.widget.TextView
-    public final boolean onTextContextMenuItem(int i) {
-        if (i == R.id.menu_delete || i == 16908320) {
-            return this.j2.g0();
-        }
-        if (i == 16908322 || i == 16908321) {
-            return false;
-        }
-        return super.onTextContextMenuItem(i);
     }
 }

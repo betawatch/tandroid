@@ -1,66 +1,46 @@
 // default package
 
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.io.UnsupportedEncodingException;
-import java.util.Arrays;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class uze extends acd implements IInterface {
-    public final int b;
+public final class uze extends gcd {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ TaskCompletionSource c;
 
-    public uze(byte[] bArr) {
-        super("com.google.android.gms.common.internal.ICertData", (byte) 6);
-        n4f.b(bArr.length == 25);
-        this.b = Arrays.hashCode(bArr);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ uze(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 13);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
-    public static byte[] U(String str) {
-        try {
-            return str.getBytes("ISO-8859-1");
-        } catch (UnsupportedEncodingException e) {
-            m37.b(e);
-            return null;
+    @Override // gcd
+    public final void P(Status status, zt5 zt5Var) {
+        switch (this.b) {
+            case 0:
+                break;
+            default:
+                status.getClass();
+                n8f.a(status, zt5Var, this.c);
+                break;
         }
     }
 
-    public abstract byte[] T();
-
-    @Override // acd
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i == 1) {
-            ix7 ix7Var = new ix7(T());
-            parcel2.writeNoException();
-            ltd.b(parcel2, ix7Var);
-            return true;
+    @Override // gcd
+    public final void f(Status status, s74 s74Var) {
+        switch (this.b) {
+            case 0:
+                status.getClass();
+                n8f.a(status, s74Var, this.c);
+                break;
         }
-        if (i != 2) {
-            return false;
-        }
-        parcel2.writeNoException();
-        parcel2.writeInt(this.b);
-        return true;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof uze) {
-            try {
-                uze uzeVar = (uze) obj;
-                if (uzeVar.b == this.b) {
-                    return Arrays.equals(T(), (byte[]) ix7.U(new ix7(uzeVar.T())));
-                }
-            } catch (RemoteException e) {
-                Log.e("GoogleCertificates", "Failed to get Google certificates from remote", e);
-                return false;
-            }
-        }
-        return false;
+    private final void T(Status status, s74 s74Var) {
     }
 
-    public final int hashCode() {
-        return this.b;
+    private final void U(Status status, zt5 zt5Var) {
     }
 }

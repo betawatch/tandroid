@@ -1,56 +1,23 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class un8 extends mn8 {
-    public final e97 b;
-    public final RadialProgress2 c;
+public final class un8 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ vn8 a;
 
-    public un8(e97 e97Var) {
-        this.b = e97Var;
-        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
-        this.c = radialProgress2;
-        TLRPC.Document F0 = e97Var.F0();
-        if (e97.X2(F0)) {
-            TLRPC.PhotoSize x = ze4.x(F0.thumbs, pl.M(22.0f), true, null, false);
-            radialProgress2.j(ze4.x(F0.thumbs, pl.M(44.0f), true, x, true), x, F0, e97Var);
-        } else {
-            String t0 = e97.t0(F0, true);
-            if (TextUtils.isEmpty(t0)) {
-                radialProgress2.i(null, null, null);
-            } else {
-                radialProgress2.h(t0);
-            }
-        }
-        radialProgress2.g(lvb.Ze, lvb.af, lvb.ld, lvb.md);
+    public un8(vn8 vn8Var) {
+        this.a = vn8Var;
     }
 
-    @Override // mn8
-    public final void a(View view) {
-        super.a(view);
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.m(view);
-        radialProgress2.e();
-        radialProgress2.setIcon(0, false, false);
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.a.c.e();
     }
 
-    @Override // mn8
-    public final void b() {
-        super.b();
-        this.c.f();
-    }
-
-    @Override // mn8
-    public final void c(Canvas canvas, int i, int i2) {
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.setCircleRadius(i / 2);
-        radialProgress2.p(0, 0, i, i2);
-        radialProgress2.draw(canvas);
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        this.a.c.f();
     }
 }

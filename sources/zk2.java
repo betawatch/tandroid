@@ -1,89 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class zk2 implements rz9 {
-    public final rz9 a;
-    public final boolean b;
-    public boolean c;
-    public final /* synthetic */ al2 d;
+public final class zk2 extends c4 {
+    public static final Parcelable.Creator<zk2> CREATOR = new a27((byte) 28);
+    public final int a;
+    public final String b;
 
-    public zk2(al2 al2Var, rz9 rz9Var, boolean z) {
-        this.d = al2Var;
-        this.a = rz9Var;
-        this.b = z;
+    public zk2(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
-    @Override // rz9
-    public final int a() {
-        int a = this.a.a();
-        if (this.d.r != Long.MIN_VALUE) {
-            a |= 1;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return this.b ? (a & (-3)) | 4 : a;
+        if (!(obj instanceof zk2)) {
+            return false;
+        }
+        zk2 zk2Var = (zk2) obj;
+        return zk2Var.a == this.a && o3f.a(zk2Var.b, this.b);
     }
 
-    @Override // rz9
-    public final void g() {
-        this.a.g();
+    public final int hashCode() {
+        return this.a;
     }
 
-    @Override // rz9
-    public final boolean i() {
-        return !this.d.b() && this.a.i();
+    public final String toString() {
+        int i = this.a;
+        int length = String.valueOf(i).length();
+        String str = this.b;
+        StringBuilder sb = new StringBuilder(length + 1 + String.valueOf(str).length());
+        sb.append(i);
+        sb.append(":");
+        sb.append(str);
+        return sb.toString();
     }
 
-    @Override // rz9
-    public final int m(long j) {
-        if (this.d.b()) {
-            return -3;
-        }
-        return this.a.m(j);
-    }
-
-    @Override // rz9
-    public final int p(nm4 nm4Var, rb3 rb3Var, int i) {
-        al2 al2Var = this.d;
-        if (al2Var.b()) {
-            return -3;
-        }
-        if (this.c) {
-            rb3Var.setFlags(4);
-            return -4;
-        }
-        long s = al2Var.s();
-        int p = this.a.p(nm4Var, rb3Var, i);
-        if (al2Var.h != -9223372036854775807L && p != -3) {
-            al2Var.h = -9223372036854775807L;
-        }
-        if (p != -5) {
-            long j = al2Var.r;
-            if (j == Long.MIN_VALUE || ((p != -4 || rb3Var.e < j) && !(p == -3 && s == Long.MIN_VALUE && !rb3Var.d))) {
-                return p;
-            }
-            rb3Var.clear();
-            rb3Var.setFlags(4);
-            this.c = true;
-            return -4;
-        }
-        long j2 = al2Var.n;
-        long j3 = al2Var.r;
-        mr4 mr4Var = (mr4) nm4Var.c;
-        mr4Var.getClass();
-        int i2 = mr4Var.S;
-        int i3 = mr4Var.R;
-        if (i3 != 0 || i2 != 0) {
-            if (j2 != 0) {
-                i3 = 0;
-            }
-            if (j3 != Long.MIN_VALUE) {
-                i2 = 0;
-            }
-            lr4 a = mr4Var.a();
-            a.Q = i3;
-            a.R = i2;
-            nm4Var.c = new mr4(a);
-        }
-        return -5;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        u6f.l(parcel, 2, this.b);
+        u6f.s(parcel, r);
     }
 }

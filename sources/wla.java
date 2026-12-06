@@ -1,32 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wla implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yla b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class wla {
+    public final vla[] a;
+    public final String b;
+    public final String[] c;
 
-    public /* synthetic */ wla(yla ylaVar, byte b) {
-        this.a = b;
-        this.b = ylaVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        yla ylaVar = this.b;
-        switch (b) {
-            case 0:
-                ylaVar.post(new wla(ylaVar, b2));
-                break;
-            default:
-                ylaVar.c0.N0 = true;
-                ylaVar.I.clear();
-                ylaVar.J.clear();
-                ylaVar.K.clear();
-                ylaVar.invalidate();
-                break;
-        }
+    public wla(vla[] vlaVarArr, String str, String[] strArr) {
+        this.a = vlaVarArr;
+        this.b = str;
+        this.c = strArr;
     }
 }

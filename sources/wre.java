@@ -1,122 +1,47 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class wre extends rhc {
-    public final /* synthetic */ byte b;
+public final class wre extends use {
+    public final long a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wre(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public wre(long j) {
+        this.a = j;
     }
 
-    @Override // rhc
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+        use useVar = (use) obj;
+        if (zza() != useVar.zza()) {
+            return zza() - useVar.zza();
         }
-        return Double.longBitsToDouble(unsafe.getLong(obj, j));
+        long abs = Math.abs(this.a);
+        long abs2 = Math.abs(((wre) useVar).a);
+        if (abs < abs2) {
+            return -1;
+        }
+        return abs > abs2 ? 1 : 0;
     }
 
-    @Override // rhc
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return Float.intBitsToFloat(unsafe.getInt(obj, j));
+        return obj != null && wre.class == obj.getClass() && this.a == ((wre) obj).a;
     }
 
-    @Override // rhc
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!kse.g) {
-                    kse.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    kse.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!kse.g) {
-                    kse.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    kse.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
     }
 
-    @Override // rhc
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!kse.g) {
-                    kse.d(obj, j, b);
-                    break;
-                } else {
-                    kse.c(obj, j, b);
-                    break;
-                }
-            default:
-                if (!kse.g) {
-                    kse.d(obj, j, b);
-                    break;
-                } else {
-                    kse.c(obj, j, b);
-                    break;
-                }
-        }
+    public final String toString() {
+        return Long.toString(this.a);
     }
 
-    @Override // rhc
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-        }
-    }
-
-    @Override // rhc
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-        }
-    }
-
-    @Override // rhc
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (!kse.g) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (!kse.g) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return kse.k(obj, j);
+    @Override // use
+    public final int zza() {
+        return use.c(this.a >= 0 ? (byte) 0 : (byte) 32);
     }
 }

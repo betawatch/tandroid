@@ -1,11 +1,89 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class u2f {
-    public static long a(long j) {
-        long j2 = (j ^ (j >>> 33)) * (-49064778989728563L);
-        long j3 = (j2 ^ (j2 >>> 33)) * (-4265267296055464877L);
-        return j3 ^ (j3 >>> 33);
+    public static int a(ef1 ef1Var, int i, int i2, int i3) {
+        u4f.f(Math.max(Math.max(i, i2), i3) <= 31);
+        int i4 = (1 << i) - 1;
+        int i5 = (1 << i2) - 1;
+        kye.a(kye.a(i4, i5), 1 << i3);
+        if (ef1Var.b() < i) {
+            return -1;
+        }
+        int f = ef1Var.f(i);
+        if (f == i4) {
+            if (ef1Var.b() < i2) {
+                return -1;
+            }
+            int f2 = ef1Var.f(i2);
+            f += f2;
+            if (f2 == i5) {
+                if (ef1Var.b() < i3) {
+                    return -1;
+                }
+                return ef1Var.f(i3) + f;
+            }
+        }
+        return f;
+    }
+
+    public static void b(ef1 ef1Var) {
+        ef1Var.n(3);
+        ef1Var.n(8);
+        boolean e = ef1Var.e();
+        boolean e2 = ef1Var.e();
+        if (e) {
+            ef1Var.n(5);
+        }
+        if (e2) {
+            ef1Var.n(6);
+        }
+    }
+
+    public static void c(ef1 ef1Var) {
+        int i;
+        int f;
+        int f2 = ef1Var.f(2);
+        int i2 = 6;
+        if (f2 == 0) {
+            ef1Var.n(6);
+            return;
+        }
+        int i3 = 5;
+        int a = a(ef1Var, 5, 8, 16) + 1;
+        if (f2 == 1) {
+            ef1Var.n(a * 7);
+            return;
+        }
+        if (f2 == 2) {
+            if (ef1Var.e()) {
+                i2 = 8;
+                i = 1;
+                i3 = 7;
+            } else {
+                i = 5;
+            }
+            int i4 = 0;
+            while (i4 < a) {
+                if (ef1Var.e()) {
+                    ef1Var.n(7);
+                    f = 0;
+                } else {
+                    if (ef1Var.f(2) == 3 && ef1Var.f(i3) * i != 0) {
+                        ef1Var.m();
+                    }
+                    f = ef1Var.f(i2) * i;
+                    if (f != 0 && f != 180) {
+                        ef1Var.m();
+                    }
+                    ef1Var.m();
+                }
+                if (f != 0 && f != 180 && ef1Var.e()) {
+                    i4++;
+                }
+                i4++;
+            }
+        }
     }
 }

@@ -1,276 +1,123 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Arrays;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class dg9 extends vs5 {
-    public static final dg9 h = new dg9(null, new Object[0], 0);
-    public final transient Object d;
-    public final transient Object[] e;
-    public final transient int f;
+public final class dg9 extends o07 implements zf9 {
+    public final String a;
+    public final String b;
+    public boolean c;
+    public int d = -1;
+    public int e;
+    public yf9 f;
+    public int g;
+    public final /* synthetic */ eg9 h;
 
-    public dg9(Object obj, Object[] objArr, int i) {
-        this.d = obj;
-        this.e = objArr;
-        this.f = i;
+    public dg9(eg9 eg9Var, String str, String str2) {
+        this.h = eg9Var;
+        this.a = str;
+        this.b = str2;
     }
 
-    public static dg9 g(int i, Object[] objArr, xp xpVar) {
-        if (i == 0) {
-            return h;
-        }
-        if (i == 1) {
-            Objects.requireNonNull(objArr[0]);
-            Objects.requireNonNull(objArr[1]);
-            return new dg9(null, objArr, 1);
-        }
-        q4f.m(i, objArr.length >> 1);
-        Object h2 = h(objArr, i, dt5.o(i), 0);
-        if (h2 instanceof Object[]) {
-            Object[] objArr2 = (Object[]) h2;
-            us5 us5Var = (us5) objArr2[2];
-            if (xpVar == null) {
-                throw us5Var.a();
-            }
-            xpVar.d = us5Var;
-            Object obj = objArr2[0];
-            int intValue = ((Integer) objArr2[1]).intValue();
-            objArr = Arrays.copyOf(objArr, intValue << 1);
-            h2 = obj;
-            i = intValue;
-        }
-        return new dg9(h2, objArr, i);
+    @Override // zf9
+    public final int a() {
+        return this.g;
     }
 
-    public static Object h(Object[] objArr, int i, int i2, int i3) {
-        int i4;
-        us5 us5Var = null;
-        int i5 = 1;
-        if (i == 1) {
-            Objects.requireNonNull(objArr[i3]);
-            Objects.requireNonNull(objArr[i3 ^ 1]);
-            return null;
-        }
-        int i6 = i2 - 1;
-        if (i2 <= 128) {
-            byte[] bArr = new byte[i2];
-            Arrays.fill(bArr, (byte) -1);
-            int i7 = 0;
-            for (int i8 = 0; i8 < i; i8++) {
-                int i9 = (i8 << 1) + i3;
-                int i10 = (i7 << 1) + i3;
-                Object obj = objArr[i9];
-                Objects.requireNonNull(obj);
-                Object obj2 = objArr[i9 ^ 1];
-                Objects.requireNonNull(obj2);
-                int a = pwe.a(obj.hashCode());
-                while (true) {
-                    int i11 = a & i6;
-                    int i12 = bArr[i11] & 255;
-                    if (i12 == 255) {
-                        bArr[i11] = (byte) i10;
-                        if (i7 < i8) {
-                            objArr[i10] = obj;
-                            objArr[i10 ^ 1] = obj2;
-                        }
-                        i7++;
-                    } else {
-                        if (obj.equals(objArr[i12])) {
-                            int i13 = i12 ^ 1;
-                            Object obj3 = objArr[i13];
-                            Objects.requireNonNull(obj3);
-                            us5Var = new us5(obj, obj2, obj3);
-                            objArr[i13] = obj2;
-                            break;
-                        }
-                        a = i11 + 1;
-                    }
-                }
+    @Override // zf9
+    public final void b(yf9 yf9Var) {
+        this.f = yf9Var;
+        int i = yf9Var.e;
+        yf9Var.e = i + 1;
+        Bundle bundle = new Bundle();
+        bundle.putString("routeId", this.a);
+        bundle.putString("routeGroupId", this.b);
+        int i2 = yf9Var.d;
+        yf9Var.d = i2 + 1;
+        yf9Var.b(3, i2, i, null, bundle);
+        this.g = i;
+        if (this.c) {
+            yf9Var.a(i);
+            int i3 = this.d;
+            if (i3 >= 0) {
+                yf9Var.c(this.g, i3);
+                this.d = -1;
             }
-            return i7 == i ? bArr : new Object[]{bArr, Integer.valueOf(i7), us5Var};
-        }
-        if (i2 <= 32768) {
-            short[] sArr = new short[i2];
-            Arrays.fill(sArr, (short) -1);
-            int i14 = 0;
-            for (int i15 = 0; i15 < i; i15++) {
-                int i16 = (i15 << 1) + i3;
-                int i17 = (i14 << 1) + i3;
-                Object obj4 = objArr[i16];
-                Objects.requireNonNull(obj4);
-                Object obj5 = objArr[i16 ^ 1];
-                Objects.requireNonNull(obj5);
-                int a2 = pwe.a(obj4.hashCode());
-                while (true) {
-                    int i18 = a2 & i6;
-                    int i19 = sArr[i18] & 65535;
-                    if (i19 == 65535) {
-                        sArr[i18] = (short) i17;
-                        if (i14 < i15) {
-                            objArr[i17] = obj4;
-                            objArr[i17 ^ 1] = obj5;
-                        }
-                        i14++;
-                    } else {
-                        if (obj4.equals(objArr[i19])) {
-                            int i20 = i19 ^ 1;
-                            Object obj6 = objArr[i20];
-                            Objects.requireNonNull(obj6);
-                            us5Var = new us5(obj4, obj5, obj6);
-                            objArr[i20] = obj5;
-                            break;
-                        }
-                        a2 = i18 + 1;
-                    }
-                }
+            int i4 = this.e;
+            if (i4 != 0) {
+                yf9Var.d(this.g, i4);
+                this.e = 0;
             }
-            return i14 == i ? sArr : new Object[]{sArr, Integer.valueOf(i14), us5Var};
         }
-        int[] iArr = new int[i2];
-        Arrays.fill(iArr, -1);
-        int i21 = 0;
-        int i22 = 0;
-        while (i21 < i) {
-            int i23 = (i21 << 1) + i3;
-            int i24 = (i22 << 1) + i3;
-            Object obj7 = objArr[i23];
-            Objects.requireNonNull(obj7);
-            Object obj8 = objArr[i23 ^ i5];
-            Objects.requireNonNull(obj8);
-            int a3 = pwe.a(obj7.hashCode());
-            while (true) {
-                int i25 = a3 & i6;
-                int i26 = iArr[i25];
-                if (i26 == -1) {
-                    iArr[i25] = i24;
-                    if (i22 < i21) {
-                        objArr[i24] = obj7;
-                        objArr[i24 ^ 1] = obj8;
-                    }
-                    i22++;
-                    i4 = i5;
-                } else {
-                    i4 = i5;
-                    if (obj7.equals(objArr[i26])) {
-                        int i27 = i26 ^ 1;
-                        Object obj9 = objArr[i27];
-                        Objects.requireNonNull(obj9);
-                        us5Var = new us5(obj7, obj8, obj9);
-                        objArr[i27] = obj8;
-                        break;
-                    }
-                    a3 = i25 + 1;
-                    i5 = i4;
-                }
-            }
-            i21++;
-            i5 = i4;
-        }
-        int i28 = i5;
-        if (i22 == i) {
-            return iArr;
-        }
-        Integer valueOf = Integer.valueOf(i22);
-        Object[] objArr2 = new Object[3];
-        objArr2[0] = iArr;
-        objArr2[i28] = valueOf;
-        objArr2[2] = us5Var;
-        return objArr2;
     }
 
-    public static Object i(Object obj, Object[] objArr, int i, int i2, Object obj2) {
-        if (obj2 == null) {
-            return null;
+    @Override // zf9
+    public final void c() {
+        yf9 yf9Var = this.f;
+        if (yf9Var != null) {
+            int i = this.g;
+            int i2 = yf9Var.d;
+            yf9Var.d = i2 + 1;
+            yf9Var.b(4, i2, i, null, null);
+            this.f = null;
+            this.g = 0;
         }
-        if (i == 1) {
-            Object obj3 = objArr[i2];
-            Objects.requireNonNull(obj3);
-            if (!obj3.equals(obj2)) {
-                return null;
-            }
-            Object obj4 = objArr[i2 ^ 1];
-            Objects.requireNonNull(obj4);
-            return obj4;
+    }
+
+    @Override // o07
+    public final void d() {
+        eg9 eg9Var = this.h;
+        eg9Var.w.remove(this);
+        c();
+        eg9Var.r();
+    }
+
+    @Override // o07
+    public final void e() {
+        this.c = true;
+        yf9 yf9Var = this.f;
+        if (yf9Var != null) {
+            yf9Var.a(this.g);
         }
-        if (obj == null) {
-            return null;
-        }
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            int length = bArr.length - 1;
-            int a = pwe.a(obj2.hashCode());
-            while (true) {
-                int i3 = a & length;
-                int i4 = bArr[i3] & 255;
-                if (i4 == 255) {
-                    return null;
-                }
-                if (obj2.equals(objArr[i4])) {
-                    return objArr[i4 ^ 1];
-                }
-                a = i3 + 1;
-            }
-        } else if (obj instanceof short[]) {
-            short[] sArr = (short[]) obj;
-            int length2 = sArr.length - 1;
-            int a2 = pwe.a(obj2.hashCode());
-            while (true) {
-                int i5 = a2 & length2;
-                int i6 = sArr[i5] & 65535;
-                if (i6 == 65535) {
-                    return null;
-                }
-                if (obj2.equals(objArr[i6])) {
-                    return objArr[i6 ^ 1];
-                }
-                a2 = i5 + 1;
-            }
+    }
+
+    @Override // o07
+    public final void f(int i) {
+        yf9 yf9Var = this.f;
+        if (yf9Var != null) {
+            yf9Var.c(this.g, i);
         } else {
-            int[] iArr = (int[]) obj;
-            int length3 = iArr.length - 1;
-            int a3 = pwe.a(obj2.hashCode());
-            while (true) {
-                int i7 = a3 & length3;
-                int i8 = iArr[i7];
-                if (i8 == -1) {
-                    return null;
-                }
-                if (obj2.equals(objArr[i8])) {
-                    return objArr[i8 ^ 1];
-                }
-                a3 = i7 + 1;
-            }
+            this.d = i;
+            this.e = 0;
         }
     }
 
-    @Override // vs5
-    public final ag9 c() {
-        return new ag9(this, this.e, 0, this.f);
+    @Override // o07
+    public final void g() {
+        h(0);
     }
 
-    @Override // vs5
-    public final bg9 d() {
-        return new bg9(this, new cg9(0, this.f, this.e));
-    }
-
-    @Override // vs5
-    public final ls5 e() {
-        return new cg9(1, this.f, this.e);
-    }
-
-    @Override // vs5, java.util.Map
-    public final Object get(Object obj) {
-        Object i = i(this.d, this.e, this.f, 0, obj);
-        if (i == null) {
-            return null;
+    @Override // o07
+    public final void h(int i) {
+        this.c = false;
+        yf9 yf9Var = this.f;
+        if (yf9Var != null) {
+            int i2 = this.g;
+            Bundle j = ez6.j(i, "unselectReason");
+            int i3 = yf9Var.d;
+            yf9Var.d = i3 + 1;
+            yf9Var.b(6, i3, i2, null, j);
         }
-        return i;
     }
 
-    @Override // java.util.Map
-    public final int size() {
-        return this.f;
+    @Override // o07
+    public final void i(int i) {
+        yf9 yf9Var = this.f;
+        if (yf9Var != null) {
+            yf9Var.d(this.g, i);
+        } else {
+            this.e += i;
+        }
     }
 }

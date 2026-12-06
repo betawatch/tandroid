@@ -1,39 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class d9b extends bf0 {
-    public final /* synthetic */ hvb H;
-    public final /* synthetic */ f9b I;
+public final class d9b implements if2 {
+    public final /* synthetic */ TLRPC.TL_chatChannelParticipant a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean[] c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d9b(f9b f9bVar, Context context, hvb hvbVar) {
-        super(context);
-        this.I = f9bVar;
-        this.H = hvbVar;
+    public d9b(TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant, boolean z, boolean[] zArr) {
+        this.a = tL_chatChannelParticipant;
+        this.b = z;
+        this.c = zArr;
     }
 
-    @Override // bf0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        f9b f9bVar = this.I;
-        aeb aebVar = f9bVar.r;
-        z8b z8bVar = f9bVar.w;
-        if (z8bVar == null || !(z8bVar.a instanceof TL_stats.TL_postInteractionCountersStory)) {
-            super.onDraw(canvas);
-            return;
+    @Override // if2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = this.a;
+        if (i == 0) {
+            TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
+            channelParticipant.admin_rights = null;
+            channelParticipant.rank = "";
+        } else {
+            TLRPC.ChannelParticipant channelParticipant2 = tL_chatChannelParticipant.channelParticipant;
+            channelParticipant2.admin_rights = tL_chatAdminRights;
+            channelParticipant2.rank = str;
+            if (this.b) {
+                this.c[0] = true;
+            }
         }
-        float M = pl.M(1.0f);
-        aebVar.F.set(M, M, getMeasuredWidth() - r0, getMeasuredHeight() - r0);
-        aebVar.a = false;
-        aebVar.b = false;
-        aebVar.v = true;
-        aebVar.o = false;
-        aebVar.z = 1;
-        aebVar.J = this.H;
-        deb.h(0L, canvas, this.a, aebVar);
+    }
+
+    @Override // if2
+    public final void a(TLRPC.User user) {
     }
 }

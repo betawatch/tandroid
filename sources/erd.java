@@ -1,15 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class erd {
-    public static final ab4 a;
-    public static final ab4[] b;
+public final class erd extends vqd {
+    public final z49 a;
 
-    static {
-        ab4 ab4Var = new ab4("auth_api_credentials_begin_sign_in", 9L);
-        ab4 ab4Var2 = new ab4("auth_api_credentials_sign_out", 2L);
-        a = ab4Var2;
-        b = new ab4[]{ab4Var, ab4Var2, new ab4("auth_api_credentials_authorize", 1L), new ab4("auth_api_credentials_revoke_access", 1L), new ab4("auth_api_credentials_save_password", 4L), new ab4("auth_api_credentials_get_sign_in_intent", 6L), new ab4("auth_api_credentials_save_account_linking_token", 3L), new ab4("auth_api_credentials_get_phone_number_hint_intent", 3L)};
+    public erd(z49 z49Var) {
+        this.a = z49Var;
+    }
+
+    @Override // vqd
+    public final Object a() {
+        return this.a;
+    }
+
+    @Override // vqd
+    public final boolean b() {
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof erd) {
+            return this.a.equals(((erd) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() + 1502476572;
+    }
+
+    public final String toString() {
+        return xg4.y("Optional.of(", this.a.toString(), ")");
     }
 }

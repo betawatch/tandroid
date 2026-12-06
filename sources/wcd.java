@@ -1,37 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class wcd {
-    public final byte a;
-    public final long b;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public wcd(int i, long j) {
-        this.a = i;
-        this.b = j;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public abstract class wcd extends Binder implements IInterface {
+    public wcd(String str) {
+        attachInterface(this, str);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
+    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
+
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i <= 16777215) {
+            parcel.enforceInterface(getInterfaceDescriptor());
+        } else if (super.onTransact(i, parcel, parcel2, i2)) {
             return true;
         }
-        if (!(obj instanceof wcd)) {
-            return false;
-        }
-        wcd wcdVar = (wcd) obj;
-        return this.a == wcdVar.a && this.b == wcdVar.b;
+        return a(i, parcel, parcel2, i2);
     }
 
-    public final int hashCode() {
-        long j = this.b;
-        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
-        sb.append((int) this.a);
-        sb.append(", eventTimestamp=");
-        return wx6.q(sb, this.b, "}");
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this;
     }
 }

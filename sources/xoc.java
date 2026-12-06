@@ -1,23 +1,40 @@
 // default package
 
-import android.view.ContentInfo;
+import android.os.Build;
 import android.view.View;
-import j$.util.Objects;
+import android.view.WindowInsets;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class xoc {
-    public static String[] a(View view) {
-        return view.getReceiveContentMimeTypes();
+public final class xoc implements View.OnApplyWindowInsetsListener {
+    public zad a = null;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ by7 c;
+
+    public xoc(View view, by7 by7Var) {
+        this.b = view;
+        this.c = by7Var;
     }
 
-    public static yx2 b(View view, yx2 yx2Var) {
-        ContentInfo e = yx2Var.a.e();
-        Objects.requireNonNull(e);
-        ContentInfo performReceiveContent = view.performReceiveContent(e);
-        if (performReceiveContent == null) {
-            return null;
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        zad h = zad.h(view, windowInsets);
+        int i = Build.VERSION.SDK_INT;
+        by7 by7Var = this.c;
+        if (i < 30) {
+            yoc.a(windowInsets, this.b);
+            if (h.equals(this.a)) {
+                return by7Var.w0(view, h).g();
+            }
         }
-        return performReceiveContent == e ? yx2Var : new yx2(new wx2(performReceiveContent));
+        this.a = h;
+        zad w0 = by7Var.w0(view, h);
+        if (i >= 30) {
+            return w0.g();
+        }
+        WeakHashMap weakHashMap = gpc.a;
+        woc.c(view);
+        return w0.g();
     }
 }

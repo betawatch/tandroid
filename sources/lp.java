@@ -1,120 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.content.IntentFilter;
-import android.util.SparseIntArray;
-import android.view.MenuItem;
+import android.content.res.Configuration;
+import android.os.LocaleList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class lp {
-    public Object a;
-    public Object b;
-
-    public lp() {
-        this.a = new SparseIntArray();
-        this.b = new SparseIntArray();
-    }
-
-    public final void c() {
-        ik ikVar = (ik) this.a;
-        if (ikVar != null) {
-            try {
-                ((op) this.b).e.unregisterReceiver(ikVar);
-            } catch (IllegalArgumentException unused) {
-            }
-            this.a = null;
-        }
-    }
-
-    public abstract IntentFilter d();
-
-    public abstract int e();
-
-    public final MenuItem f(MenuItem menuItem) {
-        if (!(menuItem instanceof dnb)) {
-            return menuItem;
-        }
-        dnb dnbVar = (dnb) menuItem;
-        xsa xsaVar = (xsa) this.b;
-        if (xsaVar == null) {
-            xsaVar = new xsa(0);
-            this.b = xsaVar;
-        }
-        MenuItem menuItem2 = (MenuItem) xsaVar.get(dnbVar);
-        if (menuItem2 != null) {
-            return menuItem2;
-        }
-        w67 w67Var = new w67((Context) this.a, dnbVar);
-        ((xsa) this.b).put(dnbVar, w67Var);
-        return w67Var;
-    }
-
-    public final int g(int i, int i2) {
-        int i3 = i(i);
-        int i4 = 0;
-        int i5 = 0;
-        for (int i6 = 0; i6 < i; i6++) {
-            int i7 = i(i6);
-            i4 += i7;
-            if (i4 == i2) {
-                i5++;
-                i4 = 0;
-            } else if (i4 > i2) {
-                i5++;
-                i4 = i7;
-            }
-        }
-        return i4 + i3 > i2 ? i5 + 1 : i5;
-    }
-
-    public int h(int i, int i2) {
-        int i3 = i(i);
-        if (i3 != i2) {
-            int i4 = 0;
-            for (int i5 = 0; i5 < i; i5++) {
-                int i6 = i(i5);
-                i4 += i6;
-                if (i4 == i2) {
-                    i4 = 0;
-                } else if (i4 > i2) {
-                    i4 = i6;
-                }
-            }
-            if (i3 + i4 <= i2) {
-                return i4;
-            }
-        }
-        return 0;
-    }
-
-    public abstract int i(int i);
-
-    public final void j() {
-        ((SparseIntArray) this.a).clear();
-    }
-
-    public abstract void k();
-
-    public final void l() {
-        c();
-        IntentFilter d = d();
-        if (d.countActions() == 0) {
+    public static void a(Configuration configuration, Configuration configuration2, Configuration configuration3) {
+        LocaleList locales = configuration.getLocales();
+        LocaleList locales2 = configuration2.getLocales();
+        if (locales.equals(locales2)) {
             return;
         }
-        ik ikVar = (ik) this.a;
-        if (ikVar == null) {
-            ikVar = new ik(this, (byte) 1);
-            this.a = ikVar;
-        }
-        ((op) this.b).e.registerReceiver(ikVar, d);
+        configuration3.setLocales(locales2);
+        configuration3.locale = configuration2.locale;
     }
 
-    public lp(Context context) {
-        this.a = context;
+    public static hg6 b(Configuration configuration) {
+        return hg6.b(configuration.getLocales().toLanguageTags());
     }
 
-    public lp(op opVar) {
-        this.b = opVar;
+    public static void c(hg6 hg6Var) {
+        LocaleList.setDefault(LocaleList.forLanguageTags(hg6Var.a.a()));
+    }
+
+    public static void d(Configuration configuration, hg6 hg6Var) {
+        configuration.setLocales(LocaleList.forLanguageTags(hg6Var.a.a()));
     }
 }

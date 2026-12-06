@@ -1,105 +1,236 @@
 // default package
 
-import android.graphics.Point;
+import android.graphics.Canvas;
 import android.graphics.Rect;
-import java.io.File;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.view.MotionEvent;
+import android.view.View;
 import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class er9 extends dr9 {
-    public final TL_iv.pageBlockPhoto t0;
-    public final TLRPC.Photo u0;
-    public final TLRPC.PhotoSize v0;
-    public final TLRPC.TL_photoStrippedSize w0;
+public final class er9 extends cr9 {
+    public final dr9[] Z;
+    public final int a0;
+    public int b0;
+    public dr9 c0;
+    public dr9 d0;
+    public final xk2 e0;
 
-    public er9(vr9 vr9Var, Rect rect, int i, TL_iv.pageBlockPhoto pageblockphoto, boolean z) {
-        super(vr9Var, rect, i, z);
-        int i2;
-        int i3;
-        this.t0 = pageblockphoto;
-        TLRPC.Photo u = vr9Var.u(pageblockphoto.photo_id);
-        this.u0 = u;
-        TLRPC.PhotoSize photoSize = null;
-        if (u != null) {
-            photoSize = ze4.x(u.sizes, pl.Z0(false), false, null, false);
-            this.v0 = photoSize;
-            this.w0 = ze4.S(u.sizes);
+    public er9(gs9 gs9Var, Rect rect, int i, TL_iv.pageBlockButtonRow pageblockbuttonrow) {
+        super(gs9Var, rect, i);
+        this.b0 = -1;
+        this.e0 = new xk2(new he9(this, (byte) 4));
+        this.Z = new dr9[pageblockbuttonrow.buttons.size()];
+        int size = pageblockbuttonrow.buttons.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            dr9[] dr9VarArr = this.Z;
+            TL_keyboard.PageButton pageButton = pageblockbuttonrow.buttons.get(i2);
+            dr9VarArr[i2] = new dr9(gs9Var, i, gs9Var.l(pageButton.text, gs9.Q(16, 13)), pageButton, pageButton.type, pageButton.style, vob.c(pageButton, TL_keyboard.TL_inlineButtonTypeDisabled.class), false, false, false, false, null, new u79(this, (byte) 19));
+        }
+        if (pageblockbuttonrow.align_left) {
+            this.a0 = 1;
+        } else if (pageblockbuttonrow.align_center) {
+            this.a0 = 3;
+        } else if (pageblockbuttonrow.align_right) {
+            this.a0 = 2;
         } else {
-            this.v0 = null;
-            this.w0 = null;
+            this.a0 = 4;
         }
-        if (photoSize != null) {
-            i2 = photoSize.w;
-            i3 = photoSize.h;
-        } else {
-            i2 = 100;
-            i3 = 100;
+        l0(k0());
+    }
+
+    @Override // cr9
+    public final int J() {
+        dr9[] dr9VarArr = this.Z;
+        int M = dr9VarArr.length == 0 ? ul.M(this.a.M + 18) : dr9VarArr[0].c();
+        Rect rect = this.b;
+        return ul.M(4.333f) + rect.top + M + rect.bottom;
+    }
+
+    @Override // cr9
+    public final int L() {
+        Rect rect = this.b;
+        return k0() + rect.left + rect.right;
+    }
+
+    @Override // cr9
+    public final boolean R() {
+        return this.d0 != null;
+    }
+
+    @Override // cr9
+    public final void U() {
+        for (dr9 dr9Var : this.Z) {
+            dr9Var.a.k(this.Y);
         }
-        int i4 = this.c;
-        int max = (int) ((i4 / Math.max(1, i2)) * i3);
-        Point point = pl.q;
-        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
-        if (max > max2) {
-            i4 = (int) ((max2 / Math.max(1, i3)) * i2);
-            max = max2;
+    }
+
+    @Override // cr9
+    public final void W() {
+        for (dr9 dr9Var : this.Z) {
+            dr9Var.a.h(this.Y);
         }
-        this.e0 = i4;
-        this.f0 = max;
+    }
+
+    @Override // cr9
+    public final boolean Z(MotionEvent motionEvent) {
+        View view = this.Y;
+        if (view == null) {
+            return false;
+        }
+        return this.e0.a(view, motionEvent);
+    }
+
+    public final dr9 j0(float f, float f2) {
         n0();
-    }
-
-    @Override // dr9
-    public final void k0(boolean z) {
-        TLRPC.PhotoSize photoSize;
-        TLRPC.Photo photo = this.u0;
-        if (photo == null || (photoSize = this.v0) == null) {
-            return;
+        dr9[] dr9VarArr = this.Z;
+        int M = dr9VarArr.length == 0 ? ul.M(this.a.M + 18) : dr9VarArr[0].c();
+        float J = (J() - M) / 2.0f;
+        if (f2 < J || f2 > J + M) {
+            return null;
         }
-        TLRPC.TL_photoStrippedSize tL_photoStrippedSize = this.w0;
-        lr5 i = tL_photoStrippedSize != null ? lr5.i(tL_photoStrippedSize, photo) : null;
-        lr5 i2 = lr5.i(photoSize, photo);
-        ImageReceiver imageReceiver = this.a0;
-        imageReceiver.O = i2;
-        vr9 vr9Var = this.a;
-        if (z) {
-            imageReceiver.Y(null, null, lr5.i(photoSize, photo), null, i, "b1", null, photoSize.size, null, vr9Var.b, 1);
-        } else {
-            imageReceiver.Y(null, null, null, null, i, "b1", null, photoSize.size, null, vr9Var.b, 1);
-        }
-    }
-
-    @Override // dr9
-    public final boolean m0() {
-        TLRPC.PhotoSize photoSize = this.v0;
-        if (photoSize != null) {
-            vr9 vr9Var = this.a;
-            ze4.H(vr9Var.a);
-            File L = ze4.L(photoSize, null, true, true);
-            ze4.H(vr9Var.a);
-            File L2 = ze4.L(photoSize, null, false, true);
-            if (!L.exists() && (L2 == null || !L2.exists())) {
-                return false;
+        for (dr9 dr9Var : dr9VarArr) {
+            if (f >= dr9Var.d && f <= r1 + dr9Var.e) {
+                return dr9Var;
             }
         }
-        return true;
+        return null;
     }
 
-    @Override // dr9
-    public final TL_iv.PageBlock o0() {
-        return this.t0;
+    public final int k0() {
+        dr9[] dr9VarArr = this.Z;
+        int length = dr9VarArr.length;
+        if (length == 0) {
+            return 0;
+        }
+        int M = (length - 1) * ul.M(7.0f);
+        for (dr9 dr9Var : dr9VarArr) {
+            M += dr9Var.h();
+        }
+        return Math.min(this.c, M);
     }
 
-    @Override // dr9
-    public final String p0() {
-        return ze4.s(null, this.v0);
+    public final void l0(int i) {
+        boolean z;
+        int i2;
+        int i3;
+        int i4;
+        this.b0 = i;
+        dr9[] dr9VarArr = this.Z;
+        int length = dr9VarArr.length;
+        if (length != 0) {
+            int M = ul.M(7.0f);
+            int i5 = (length - 1) * M;
+            int max = Math.max(0, i - i5);
+            int i6 = 0;
+            for (dr9 dr9Var : dr9VarArr) {
+                int h = dr9Var.h();
+                dr9Var.e = h;
+                i6 += h;
+            }
+            int i7 = this.a0;
+            if (i6 > max) {
+                int i8 = 0;
+                for (dr9 dr9Var2 : dr9VarArr) {
+                    i8 += dr9Var2.e - dr9Var2.e();
+                }
+                if (i8 <= 0) {
+                    for (dr9 dr9Var3 : dr9VarArr) {
+                        dr9Var3.e = dr9Var3.e();
+                    }
+                } else {
+                    int min = Math.min(i6 - max, i8);
+                    int i9 = 0;
+                    int i10 = 0;
+                    while (i9 < dr9VarArr.length) {
+                        dr9 dr9Var4 = dr9VarArr[i9];
+                        int e = dr9Var4.e - dr9Var4.e();
+                        if (i9 == dr9VarArr.length - 1) {
+                            i4 = min - i10;
+                            i3 = i9;
+                        } else {
+                            i3 = i9;
+                            i4 = (int) ((min * e) / i8);
+                        }
+                        int min2 = Math.min(i4, e);
+                        dr9Var4.e -= min2;
+                        i10 += min2;
+                        i9 = i3 + 1;
+                    }
+                }
+            } else if (i7 == 4) {
+                boolean[] zArr = new boolean[dr9VarArr.length];
+                int length2 = dr9VarArr.length;
+                for (boolean z2 = true; z2 && length2 > 0; z2 = z) {
+                    int i11 = max / length2;
+                    z = false;
+                    for (int i12 = 0; i12 < dr9VarArr.length; i12++) {
+                        if (!zArr[i12] && (i2 = dr9VarArr[i12].e) > i11) {
+                            zArr[i12] = true;
+                            max -= i2;
+                            length2--;
+                            z = true;
+                        }
+                    }
+                }
+                if (length2 > 0) {
+                    int i13 = max / length2;
+                    int i14 = max - (length2 * i13);
+                    for (int i15 = 0; i15 < dr9VarArr.length; i15++) {
+                        if (!zArr[i15]) {
+                            int i16 = i14 - 1;
+                            dr9VarArr[i15].e = (i14 > 0 ? 1 : 0) + i13;
+                            i14 = i16;
+                        }
+                    }
+                }
+            }
+            for (dr9 dr9Var5 : dr9VarArr) {
+                i5 += dr9Var5.e;
+            }
+            int F = er8.F(i7);
+            int i17 = F != 1 ? F != 2 ? 0 : (i - i5) / 2 : i - i5;
+            for (dr9 dr9Var6 : dr9VarArr) {
+                dr9Var6.d = i17;
+                i17 += dr9Var6.e + M;
+            }
+        }
     }
 
-    @Override // dr9
-    public final boolean s0() {
-        TL_iv.pageBlockPhoto pageblockphoto = this.t0;
-        return pageblockphoto != null && pageblockphoto.spoiler;
+    public final void m0(dr9 dr9Var) {
+        dr9 dr9Var2 = this.c0;
+        if (dr9Var2 != dr9Var) {
+            if (dr9Var2 != null) {
+                dr9Var2.m(false);
+            }
+            this.c0 = dr9Var;
+            if (dr9Var != null) {
+                dr9Var.m(true);
+            }
+        }
+    }
+
+    public final void n0() {
+        gs9 gs9Var = this.a;
+        int i = gs9Var.C;
+        int i2 = gs9Var.S;
+        int i3 = ((i + i2) + gs9Var.T) - (i2 << 1);
+        Rect rect = this.b;
+        int max = Math.max(0, (i3 - rect.left) - rect.right);
+        if (this.b0 != max) {
+            l0(max);
+        }
+    }
+
+    @Override // cr9
+    public final void r(Canvas canvas) {
+        n0();
+        for (dr9 dr9Var : this.Z) {
+            canvas.save();
+            canvas.translate(dr9Var.d, Math.round((J() - dr9Var.c()) / 2.0f));
+            dr9Var.a(canvas);
+            canvas.restore();
+        }
     }
 }

@@ -1,47 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class jw7 implements n16 {
-    public final n16 a;
-    public final jfa b;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.NotificationsSettingsActivity;
 
-    public jw7(n16 n16Var) {
-        n16Var.getClass();
-        this.a = n16Var;
-        this.b = new jfa(n16Var.d());
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jw7 implements Runnable {
+    public final /* synthetic */ NotificationsSettingsActivity a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ jv7 d;
+    public final /* synthetic */ int e;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ jw7(NotificationsSettingsActivity notificationsSettingsActivity, int i, boolean z, jv7 jv7Var, int i2) {
+        this.a = notificationsSettingsActivity;
+        this.b = i;
+        this.c = z;
+        this.d = jv7Var;
+        this.e = i2;
     }
 
-    @Override // n16
-    public final void b(a40 a40Var, Object obj) {
-        if (obj != null) {
-            a40Var.j(this.a, obj);
+    @Override // java.lang.Runnable
+    public final void run() {
+        NotificationsSettingsActivity notificationsSettingsActivity = this.a;
+        notificationsSettingsActivity.getClass();
+        byte b = this.b;
+        boolean z = this.c;
+        if (b == 3) {
+            SharedPreferences.Editor edit = notificationsSettingsActivity.getNotificationsSettings().edit();
+            if (z) {
+                edit.remove("EnableAllStories");
+            } else {
+                edit.putBoolean("EnableAllStories", true);
+            }
+            edit.apply();
+            notificationsSettingsActivity.getNotificationsController().b0(b);
+        } else if (b == 4 || b == 5) {
+            SharedPreferences.Editor edit2 = notificationsSettingsActivity.getNotificationsSettings().edit();
+            if (z) {
+                edit2.putBoolean("EnableReactionsMessages", false);
+                edit2.putBoolean("EnableReactionsStories", false);
+            } else {
+                edit2.putBoolean("EnableReactionsMessages", true);
+                edit2.putBoolean("EnableReactionsStories", true);
+            }
+            edit2.apply();
+            notificationsSettingsActivity.getNotificationsController().b0(b);
+            notificationsSettingsActivity.getNotificationsController().g(b);
         } else {
-            a40Var.g();
+            notificationsSettingsActivity.getNotificationsController().U(b, !z ? 0 : ConnectionsManager.DEFAULT_DATACENTER_ID);
         }
-    }
-
-    @Override // n16
-    public final Object c(etf etfVar) {
-        if (etfVar.i()) {
-            return etfVar.l(this.a);
-        }
-        return null;
-    }
-
-    @Override // n16
-    public final ifa d() {
-        return this.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && jw7.class == obj.getClass() && yv5.a(this.a, ((jw7) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+        this.d.e.b(0, !z, true);
+        notificationsSettingsActivity.c.g(this.e);
     }
 }

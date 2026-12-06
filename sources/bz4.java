@@ -1,43 +1,28 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bz4 implements yjc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fkc b;
+public final class bz4 implements b8b {
+    public final TaskCompletionSource a;
 
-    public /* synthetic */ bz4(fkc fkcVar, byte b) {
-        this.a = b;
-        this.b = fkcVar;
+    public bz4(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
     }
 
-    @Override // yjc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        fkc fkcVar = this.b;
-        switch (b) {
-            case 0:
-                TL_stars.starGiftUpgradeAttributes stargiftupgradeattributes = (TL_stars.starGiftUpgradeAttributes) obj;
-                if (stargiftupgradeattributes == null) {
-                    fkcVar.a(null);
-                    break;
-                } else {
-                    fkcVar.a(stargiftupgradeattributes.attributes);
-                    break;
-                }
-            default:
-                TLRPC.messages_FoundStickerSets messages_foundstickersets = (TLRPC.messages_FoundStickerSets) obj;
-                if (!(messages_foundstickersets instanceof TLRPC.TL_messages_foundStickerSets)) {
-                    fkcVar.a(new ArrayList());
-                    break;
-                } else {
-                    fkcVar.a(((TLRPC.TL_messages_foundStickerSets) messages_foundstickersets).sets);
-                    break;
-                }
+    @Override // b8b
+    public final boolean a(Exception exc) {
+        return false;
+    }
+
+    @Override // b8b
+    public final boolean b(lb0 lb0Var) {
+        int i = lb0Var.b;
+        if (i != 3 && i != 4 && i != 5) {
+            return false;
         }
+        this.a.trySetResult(lb0Var.a);
+        return true;
     }
 }

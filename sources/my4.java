@@ -1,34 +1,42 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import j$.util.Objects;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class my4 implements s7b {
-    public final jkc a;
-    public final TaskCompletionSource b;
+public final class my4 extends gq5 {
+    public final String b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
 
-    public my4(jkc jkcVar, TaskCompletionSource taskCompletionSource) {
-        this.a = jkcVar;
-        this.b = taskCompletionSource;
+    public my4(String str, byte[] bArr, String str2, String str3) {
+        super("GEOB");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = bArr;
     }
 
-    @Override // s7b
-    public final boolean a(Exception exc) {
-        this.b.trySetException(exc);
-        return true;
-    }
-
-    @Override // s7b
-    public final boolean b(gb0 gb0Var) {
-        if (gb0Var.b == 4 && !this.a.a(gb0Var)) {
-            String str = gb0Var.c;
-            if (str != null) {
-                this.b.setResult(new xa0(gb0Var.e, gb0Var.f, str));
-                return true;
-            }
-            b8d.i("Null token");
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return false;
+        if (obj == null || my4.class != obj.getClass()) {
+            return false;
+        }
+        my4 my4Var = (my4) obj;
+        return Objects.equals(this.b, my4Var.b) && this.c.equals(my4Var.c) && this.d.equals(my4Var.d) && Arrays.equals(this.e, my4Var.e);
+    }
+
+    public final int hashCode() {
+        String str = this.b;
+        return Arrays.hashCode(this.e) + gu2.i(gu2.i((527 + (str != null ? str.hashCode() : 0)) * 31, 31, this.c), 31, this.d);
+    }
+
+    @Override // gq5
+    public final String toString() {
+        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
     }
 }

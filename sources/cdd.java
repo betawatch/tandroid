@@ -1,25 +1,37 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class cdd extends c4 {
-    public static final Parcelable.Creator<cdd> CREATOR = new u17((byte) 24);
-    public final ArrayList a;
+public final class cdd {
+    public final byte a;
+    public final long b;
 
-    public cdd(ArrayList arrayList) {
-        arrayList.getClass();
-        this.a = arrayList;
+    /* JADX WARN: Multi-variable type inference failed */
+    public cdd(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = q6f.r(parcel, 20293);
-        q6f.p(parcel, 1, this.a);
-        q6f.s(parcel, r);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof cdd)) {
+            return false;
+        }
+        cdd cddVar = (cdd) obj;
+        return this.a == cddVar.a && this.b == cddVar.b;
+    }
+
+    public final int hashCode() {
+        long j = this.b;
+        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
+        sb.append((int) this.a);
+        sb.append(", eventTimestamp=");
+        return ez6.p(sb, this.b, "}");
     }
 }

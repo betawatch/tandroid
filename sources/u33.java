@@ -1,41 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class u33 extends qfc {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class u33 extends x23 {
     public static final /* synthetic */ int b = 0;
+    public static final /* synthetic */ int c = 0;
 
-    static {
-        qfc.h(new u33());
-    }
-
-    @Override // qfc
-    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
-        nsb nsbVar = (nsb) view;
-        nsbVar.c(rfcVar.m, rfcVar.o, !rfcVar.j);
-        ywa ywaVar = nsbVar.a;
-        if (rfcVar.m instanceof SpannableStringBuilder) {
-            ywaVar.setTextSize(1, 13.0f);
-            ywaVar.setTranslationY(pl.M(2.0f));
-            ywaVar.setTypeface(pl.p1("fonts/rmono.ttf"));
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public u33(i1 i1Var, String str) {
+        super(str, r2);
+        String concat = "androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/".concat(i1Var.a);
+        if (concat.length() > 0) {
+            return;
         }
-    }
-
-    @Override // qfc
-    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
-        nsb nsbVar = new nsb(hvbVar, context, true);
-        jwb.h(lvb.d6, hvbVar, nsbVar);
-        Drawable mutate = context.getDrawable(R.drawable.msg_copy).mutate();
-        jwb.x(nsbVar, mutate, lvb.L6, hvbVar, PorterDuff.Mode.MULTIPLY);
-        nsbVar.setImage(mutate);
-        nsbVar.setImageClickListener(new sc1(this, context, nsbVar));
-        return nsbVar;
+        eg6.i("type must not be empty");
+        throw null;
     }
 }

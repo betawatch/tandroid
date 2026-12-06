@@ -1,39 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class gof extends rrf {
-    private static final gof zzb;
-    private int zzd;
-    private String zze = "";
-    private long zzf;
-    private long zzg;
-    private hof zzh;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    static {
-        gof gofVar = new gof();
-        zzb = gofVar;
-        rrf.e(gof.class, gofVar);
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class gof {
+    public final int a;
+    public final TaskCompletionSource b = new TaskCompletionSource();
+    public final byte c;
+    public final Bundle d;
+    public final /* synthetic */ byte e;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public gof(int i, int i2, Bundle bundle, byte b) {
+        this.e = b;
+        this.a = i;
+        this.c = i2;
+        this.d = bundle;
     }
 
-    @Override // rrf
-    public final Object h(int i, rrf rrfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public final boolean a() {
+        switch (this.e) {
+            case 0:
+                return true;
+            default:
+                return false;
         }
-        if (i2 == 2) {
-            return new otf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004ဉ\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
+    }
+
+    public final void b(Bundle bundle) {
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            String gofVar = toString();
+            String valueOf = String.valueOf(bundle);
+            StringBuilder sb = new StringBuilder(gofVar.length() + 16 + valueOf.length());
+            sb.append("Finishing ");
+            sb.append(gofVar);
+            sb.append(" with ");
+            sb.append(valueOf);
+            Log.d("MessengerIpcClient", sb.toString());
         }
-        if (i2 == 3) {
-            return new gof();
+        this.b.setResult(bundle);
+    }
+
+    public final void c(y40 y40Var) {
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            String gofVar = toString();
+            String obj = y40Var.toString();
+            StringBuilder sb = new StringBuilder(gofVar.length() + 14 + obj.length());
+            sb.append("Failing ");
+            sb.append(gofVar);
+            sb.append(" with ");
+            sb.append(obj);
+            Log.d("MessengerIpcClient", sb.toString());
         }
-        if (i2 == 4) {
-            return new slf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        this.b.setException(y40Var);
+    }
+
+    public final String toString() {
+        byte b = this.c;
+        int length = String.valueOf((int) b).length();
+        int i = this.a;
+        int length2 = String.valueOf(i).length();
+        boolean a = a();
+        StringBuilder sb = new StringBuilder(length + 19 + length2 + 8 + String.valueOf(a).length() + 1);
+        sb.append("Request { what=");
+        sb.append((int) b);
+        sb.append(" id=");
+        sb.append(i);
+        sb.append(" oneWay=");
+        sb.append(a);
+        sb.append("}");
+        return sb.toString();
     }
 }

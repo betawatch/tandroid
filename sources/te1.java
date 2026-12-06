@@ -1,73 +1,34 @@
 // default package
 
-import android.animation.ValueAnimator;
-import java.net.URL;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class te1 {
-    public int a;
-    public long b;
-    public Object c;
+public final /* synthetic */ class te1 implements gd8 {
+    public final /* synthetic */ byte a;
 
-    public te1(int i, URL url, long j) {
-        this.a = i;
-        this.c = url;
-        this.b = j;
+    public /* synthetic */ te1(byte b) {
+        this.a = b;
     }
 
-    public final void a(kl0 kl0Var, pl9 pl9Var) {
-        int i;
-        int b = h6f.b(kl0Var);
-        long j = kl0Var != null ? kl0Var.a : Long.MIN_VALUE;
-        boolean z = j == this.b && this.a >= 0;
-        this.b = j;
-        ValueAnimator valueAnimator = (ValueAnimator) this.c;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.c = null;
+    @Override // gd8
+    public final void a(Status status) {
+        switch (this.a) {
+            case 0:
+                yo.b.decrementAndGet();
+                break;
+            case 1:
+                yo.b.decrementAndGet();
+                break;
+            case 2:
+                yo.b.decrementAndGet();
+                break;
+            case 3:
+                yo.b.decrementAndGet();
+                break;
+            default:
+                yo.b.decrementAndGet();
+                break;
         }
-        if (!z || (i = this.a) == b) {
-            this.a = b;
-            pl9Var.l(b);
-            return;
-        }
-        ValueAnimator ofInt = ValueAnimator.ofInt(i, b);
-        ofInt.addUpdateListener(new tk(this, pl9Var, (byte) 28));
-        ofInt.setInterpolator(j63.f);
-        ofInt.setDuration(200L);
-        this.c = ofInt;
-        ofInt.start();
-    }
-
-    public final synchronized long b(int i) {
-        if (i != 429 && (i < 500 || i >= 600)) {
-            return 86400000L;
-        }
-        return (long) Math.min(Math.pow(2.0d, this.a) + ((long) (Math.random() * 1000.0d)), 1800000.0d);
-    }
-
-    public final synchronized boolean c() {
-        boolean z;
-        if (this.a != 0) {
-            ((jkc) this.c).a.getClass();
-            z = System.currentTimeMillis() > this.b;
-        }
-        return z;
-    }
-
-    public final synchronized void d() {
-        this.a = 0;
-    }
-
-    public final synchronized void e(int i) {
-        if ((i >= 200 && i < 300) || i == 401 || i == 404) {
-            d();
-            return;
-        }
-        this.a++;
-        long b = b(i);
-        ((jkc) this.c).a.getClass();
-        this.b = System.currentTimeMillis() + b;
     }
 }

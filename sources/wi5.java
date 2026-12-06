@@ -1,52 +1,39 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class wi5 extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class wi5 implements Executor {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ xi5 c;
+    public final Object b;
 
-    public /* synthetic */ wi5(xi5 xi5Var, boolean z, byte b) {
-        this.a = b;
-        this.c = xi5Var;
-        this.b = z;
+    public wi5(Looper looper) {
+        this.a = (byte) 0;
+        this.b = new ag9(looper, (byte) 4);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        float f;
-        iw1 iw1Var;
-        su suVar;
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
         byte b = this.a;
-        boolean z = this.b;
-        xi5 xi5Var = this.c;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                f = z ? 1.0f : 0.0f;
-                xi5Var.x = f;
-                xi5Var.e.setTranslationY(f * pl.M(48.0f));
-                xi5Var.e.setPadding(0, 0, 0, (int) (xi5Var.x * pl.M(48.0f)));
+                ((ag9) obj).post(runnable);
+                break;
+            case 1:
+                ((ExecutorService) obj).execute(new rz9(runnable, (byte) 0));
                 break;
             default:
-                f = z ? 1.0f : 0.0f;
-                xi5Var.F = f;
-                xi5Var.n.setScaleX(pl.T1(0.95f, 1.0f, f));
-                xi5Var.n.setScaleY(pl.T1(0.95f, 1.0f, xi5Var.F));
-                js1 js1Var = xi5Var.f;
-                if (js1Var != null && (iw1Var = js1Var.a) != null && (suVar = iw1Var.a4) != null) {
-                    suVar.setScaleX(pl.T1(1.0f, 0.95f, xi5Var.F));
-                    xi5Var.f.a.a4.setScaleY(pl.T1(1.0f, 0.95f, xi5Var.F));
-                }
-                xi5Var.h.setAlpha(xi5Var.F);
-                if (!z) {
-                    xi5Var.h.setVisibility(8);
-                    break;
-                }
+                ((ag9) obj).post(runnable);
                 break;
         }
+    }
+
+    public /* synthetic */ wi5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

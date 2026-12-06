@@ -1,26 +1,18 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class b9a extends g31 {
-    public int c;
+public final class b9a implements View.OnLayoutChangeListener {
+    public final /* synthetic */ f9a a;
 
-    @Override // y21, evb
-    public final void updateColors() {
-        super.updateColors();
-        try {
-            int themedColor = getThemedColor(lvb.yj);
-            bf0 bf0Var = this.a;
-            if (bf0Var != null && themedColor != this.c) {
-                this.c = themedColor;
-                bf0Var.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
-            }
-            invalidate();
-        } catch (Exception e) {
-            ef4.g(e, true);
-        }
+    public b9a(f9a f9aVar) {
+        this.a = f9aVar;
+    }
+
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        this.a.V0();
     }
 }

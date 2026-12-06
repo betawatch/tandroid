@@ -1,35 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tc1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uc1 b;
-    public final /* synthetic */ boolean c;
+public final class tc1 extends zn {
+    public final /* synthetic */ byte e0;
+    public final /* synthetic */ uc1 f0;
 
-    public /* synthetic */ tc1(uc1 uc1Var, boolean z, byte b) {
-        this.a = b;
-        this.b = uc1Var;
-        this.c = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ tc1(uc1 uc1Var, byte b) {
+        super(true, false, false);
+        this.e0 = b;
+        this.f0 = uc1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        uc1 uc1Var = this.b;
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        uc1 uc1Var = this.f0;
         switch (b) {
             case 0:
-                if (!z) {
-                    uc1Var.V0.setVisibility(8);
-                    break;
-                }
+                uc1Var.invalidateSelf();
                 break;
             default:
-                if (!z) {
-                    uc1Var.Z0.setVisibility(8);
-                    break;
-                }
+                uc1Var.invalidateSelf();
                 break;
         }
     }

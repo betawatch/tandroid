@@ -2,88 +2,153 @@
 
 import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.drawable.BitmapDrawable;
-import android.net.Uri;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class oe8 extends e {
-    public Bitmap a;
-    public BitmapDrawable b;
-    public bs5 c;
-    public ne8 d;
-    public boolean e;
-    public boolean f;
+public final class oe8 extends gf0 {
+    public final Paint H;
+    public long I;
+    public Drawable J;
+    public Drawable K;
+    public final /* synthetic */ se8 L;
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.actionBar.setBackgroundColor(-13421773);
-        this.actionBar.K(-12763843, false);
-        this.actionBar.setTitleColor(-1);
-        this.actionBar.L(-1, false);
-        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setTitle(ag6.M0(2131751655, null));
-        this.actionBar.setActionBarMenuOnItemClick(new hw5(this, (byte) 19));
-        this.actionBar.w().h(1, R.drawable.ic_ab_done, pl.M(56.0f), ag6.M0(2131751311, null));
-        ne8 ne8Var = new ne8(this, context);
-        this.d = ne8Var;
-        this.fragmentView = ne8Var;
-        ne8Var.H = getArguments().getBoolean("freeform", false);
-        this.fragmentView.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        return this.fragmentView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oe8(se8 se8Var, Context context) {
+        super(context);
+        this.L = se8Var;
+        this.H = new Paint(1);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        int max;
-        if (this.a == null) {
-            String string = getArguments().getString("photoPath");
-            Uri uri = (Uri) getArguments().getParcelable("photoUri");
-            if (string == null) {
-                if (uri == null) {
-                    return false;
-                }
-            } else if (!cq1.u(string)) {
-                return false;
-            }
-            if (pl.Q1()) {
-                max = pl.M(520.0f);
+    /* JADX WARN: Removed duplicated region for block: B:28:0x00cb  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x0105  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0161  */
+    /* JADX WARN: Removed duplicated region for block: B:72:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x0151  */
+    @Override // gf0, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float f;
+        ct6 ct6Var;
+        Drawable drawable;
+        int k;
+        se8 se8Var = this.L;
+        Paint paint = se8Var.K;
+        jm jmVar = this.e;
+        ImageReceiver imageReceiver = jmVar != null ? jmVar.k : this.a;
+        if (imageReceiver == null) {
+            return;
+        }
+        if (this.c == -1 || this.d == -1) {
+            imageReceiver.i0(0.0f, 0.0f, getWidth(), getHeight());
+            this.b.i0(0.0f, 0.0f, getWidth(), getHeight());
+        } else {
+            float width = (getWidth() - this.c) / 2;
+            int height = getHeight();
+            imageReceiver.i0(width, (height - r3) / 2, this.c, this.d);
+            ImageReceiver imageReceiver2 = this.b;
+            float width2 = (getWidth() - this.c) / 2;
+            int height2 = getHeight();
+            imageReceiver2.i0(width2, (height2 - r4) / 2, this.c, this.d);
+        }
+        if (!se8Var.e0) {
+            ImageReceiver imageReceiver3 = se8Var.a.getImageReceiver();
+            if (imageReceiver3.E() && imageReceiver3.i1 == 1.0f && imageReceiver3.R0) {
+                Bitmap n = imageReceiver3.n();
+                k = (n == null || n.hasAlpha()) ? se8Var.d0 : 0;
             } else {
-                Point point = pl.q;
-                max = Math.max(point.x, point.y);
+                k = qo2.k(svb.w0(svb.X9, se8Var.M), se8Var.d0);
             }
-            float f = max;
-            Bitmap H = kr5.H(string, uri, f, f, true);
-            this.a = H;
-            if (H == null) {
-                return false;
+            if (k != 0) {
+                paint.setColor(k);
+                canvas2 = canvas;
+                canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+                imageReceiver.h(canvas2, null);
+                if (se8Var.P) {
+                    this.b.h(canvas2, null);
+                    if (se8Var.O == null) {
+                        if (se8Var.N == null) {
+                            axa axaVar = new axa();
+                            se8Var.N = axaVar;
+                            axaVar.h(qo2.o(-1, 82));
+                        }
+                        se8Var.N.setBounds(0, 0, getWidth(), getHeight());
+                        se8Var.N.draw(canvas2);
+                    }
+                    invalidate();
+                }
+                f = se8Var.W;
+                Bitmap bitmap = se8Var.U;
+                if (f == 1.0f) {
+                    if (bitmap != null) {
+                        int interpolation = (int) (n63.f.getInterpolation(1.0f - f) * 255.0f);
+                        Paint paint2 = this.H;
+                        paint2.setAlpha(interpolation);
+                        canvas2.drawBitmap(se8Var.U, 0.0f, 0.0f, paint2);
+                        long min = Math.min(16L, System.currentTimeMillis() - this.I);
+                        Float f2 = se8Var.V;
+                        se8Var.W = ez6.z(min, f2 == null ? 250.0f : f2.floatValue(), se8Var.W, 1.0f);
+                        this.I = System.currentTimeMillis();
+                        invalidate();
+                        if (se8Var.O != null) {
+                            se8Var.b.invalidate();
+                        }
+                    }
+                } else if (bitmap != null) {
+                    bitmap.recycle();
+                    se8Var.U = null;
+                    se8Var.V = null;
+                    invalidate();
+                }
+                if (se8Var.s) {
+                    return;
+                }
+                qe8 qe8Var = se8Var.a0;
+                if ((qe8Var == null || !((m72) ((gf1) qe8Var).b).s) && (ct6Var = se8Var.I) != null && ct6Var.h() && se8Var.I.d()) {
+                    if (se8Var.I.i()) {
+                        drawable = this.K;
+                        if (drawable == null) {
+                            drawable = getContext().getResources().getDrawable(R.drawable.media_live_off).mutate();
+                            this.K = drawable;
+                        }
+                    } else {
+                        drawable = this.J;
+                        if (drawable == null) {
+                            drawable = getContext().getResources().getDrawable(R.drawable.media_live_on).mutate();
+                            this.J = drawable;
+                        }
+                    }
+                    drawable.setBounds((int) (imageReceiver.L0 + ul.M(8.0f)), (int) (imageReceiver.M0 + ul.M(8.0f)), (int) (imageReceiver.L0 + ul.M(30.0f)), (int) (imageReceiver.M0 + ul.M(26.0f)));
+                    drawable.draw(canvas2);
+                    return;
+                }
+                return;
             }
         }
-        this.b = new BitmapDrawable(this.a);
-        super.onFragmentCreate();
-        return true;
+        canvas2 = canvas;
+        imageReceiver.h(canvas2, null);
+        if (se8Var.P) {
+        }
+        f = se8Var.W;
+        Bitmap bitmap2 = se8Var.U;
+        if (f == 1.0f) {
+        }
+        if (se8Var.s) {
+        }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        Bitmap bitmap = this.a;
-        if (bitmap != null && !this.e) {
-            bitmap.recycle();
-            this.a = null;
-        }
-        this.b = null;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        se8 se8Var = this.L;
+        ct6 ct6Var = se8Var.I;
+        se8Var.i(ct6Var != null && ct6Var.M);
     }
 }

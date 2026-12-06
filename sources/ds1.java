@@ -1,40 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ds1 extends o5c {
-    public final /* synthetic */ bw1 e;
+public final /* synthetic */ class ds1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ es1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ds1(bw1 bw1Var, Context context, int i, hvb hvbVar) {
-        super(i, hvbVar, context);
-        this.e = bw1Var;
+    public /* synthetic */ ds1(es1 es1Var, byte b) {
+        this.a = b;
+        this.b = es1Var;
     }
 
-    @Override // o5c, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (getAlpha() == 0.0f) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        es1 es1Var = this.b;
+        switch (b) {
+            case 0:
+                es1Var.W = null;
+                gw1 gw1Var = es1Var.X;
+                if (gw1Var.ga != -1) {
+                    gw1Var.getNotificationCenter().j(gw1Var.ga);
+                    gw1Var.ga = -1;
+                }
+                if (j21.a) {
+                    if4.b("chatItemAnimator enable notifications");
+                    break;
+                }
+                break;
+            default:
+                es1Var.W = null;
+                gw1 gw1Var2 = es1Var.X;
+                if (gw1Var2.ga != -1) {
+                    gw1Var2.getNotificationCenter().j(gw1Var2.ga);
+                    gw1Var2.ga = -1;
+                }
+                if (j21.a) {
+                    if4.b("chatItemAnimator enable notifications");
+                    break;
+                }
+                break;
         }
-        bw1 bw1Var = this.e;
-        aVar = ((e) bw1Var).actionBar;
-        if (aVar.C() || bw1Var.b8()) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            invalidate();
-        }
-        super.setTranslationY(f);
     }
 }

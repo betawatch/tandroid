@@ -1,55 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class bp2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final RectF d;
-    public final /* synthetic */ hvb e;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class bp2 {
+    public static final bp2 a;
+    public static final HashMap b;
+    public static final /* synthetic */ bp2[] c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bp2(Context context, hvb hvbVar) {
-        super(context);
-        this.e = hvbVar;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        Paint paint3 = new Paint(1);
-        this.c = paint3;
-        this.d = new RectF();
-        paint2.setColor(-1);
-        paint.setColor(lvb.v0(lvb.d6, hvbVar));
-        paint3.setColor(lvb.v0(lvb.nk, hvbVar));
+    /* JADX INFO: Fake field, exist only in values array */
+    bp2 EF0;
+
+    static {
+        bp2 bp2Var = new bp2("X86_32", 0);
+        bp2 bp2Var2 = new bp2("X86_64", 1);
+        bp2 bp2Var3 = new bp2("ARM_UNKNOWN", 2);
+        bp2 bp2Var4 = new bp2("PPC", 3);
+        bp2 bp2Var5 = new bp2("PPC64", 4);
+        bp2 bp2Var6 = new bp2("ARMV6", 5);
+        bp2 bp2Var7 = new bp2("ARMV7", 6);
+        bp2 bp2Var8 = new bp2("UNKNOWN", 7);
+        a = bp2Var8;
+        bp2 bp2Var9 = new bp2("ARMV7S", 8);
+        bp2 bp2Var10 = new bp2("ARM64", 9);
+        c = new bp2[]{bp2Var, bp2Var2, bp2Var3, bp2Var4, bp2Var5, bp2Var6, bp2Var7, bp2Var8, bp2Var9, bp2Var10};
+        HashMap hashMap = new HashMap(4);
+        b = hashMap;
+        hashMap.put("armeabi-v7a", bp2Var7);
+        hashMap.put("armeabi", bp2Var6);
+        hashMap.put("arm64-v8a", bp2Var10);
+        hashMap.put("x86", bp2Var);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int i = lvb.d6;
-        hvb hvbVar = this.e;
-        int v0 = lvb.v0(i, hvbVar);
-        Paint paint = this.a;
-        paint.setColor(v0);
-        int v02 = lvb.v0(lvb.nk, hvbVar);
-        Paint paint2 = this.c;
-        paint2.setColor(v02);
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.d;
-        rectF.set(0.0f, 0.0f, width, height);
-        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint);
-        rectF.inset(pl.M(1.33f), pl.M(1.33f));
-        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint2);
-        rectF.inset(pl.O(4.67f), pl.O(9.066f));
-        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.b);
+    public static bp2 valueOf(String str) {
+        return (bp2) Enum.valueOf(bp2.class, str);
+    }
+
+    public static bp2[] values() {
+        return (bp2[]) c.clone();
     }
 }

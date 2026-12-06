@@ -1,142 +1,174 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.SpannableStringBuilder;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
 import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class em9 implements sm9 {
-    public final /* synthetic */ hm9 a;
+public final class em9 extends View {
+    public final dr9 a;
+    public final int b;
+    public boolean c;
+    public boolean d;
+    public final ej7 e;
+    public final /* synthetic */ hm9 f;
 
-    public em9(hm9 hm9Var) {
-        this.a = hm9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public em9(hm9 hm9Var, Context context, TL_keyboard.PageButton pageButton, int i) {
+        super(context);
+        this.f = hm9Var;
+        this.b = i;
+        int i2 = hm9Var.n;
+        int d = f10.d(32.0f, ul.q.x, ul.M(240.0f));
+        nvb nvbVar = hm9Var.r;
+        u79 u79Var = new u79(this, (byte) 14);
+        gs9 gs9Var = new gs9(i2, d, nvbVar);
+        SpannableStringBuilder l = gs9Var.l(pageButton.text, gs9.Q(16, 13));
+        TL_keyboard.InlineButtonType inlineButtonType = pageButton.type;
+        dr9 dr9Var = new dr9(gs9Var, d, l, pageButton, inlineButtonType, pageButton.style, inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeDisabled, false, false, false, false, Boolean.FALSE, u79Var);
+        this.a = dr9Var;
+        this.e = new ej7(this, i, (byte) 17);
+        dr9Var.e = dr9Var.h();
+        setContentDescription(mt9.l(pageButton.text));
+        setClickable(true);
+        setLongClickable(true);
     }
 
-    @Override // sm9
-    public final boolean F(tm9 tm9Var) {
-        hm9 hm9Var = this.a;
-        if (hm9Var.h == null || hm9Var.f == null || tm9Var.length() != 0) {
-            return false;
-        }
-        hm9Var.h.a(hm9Var.f);
-        return true;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a.k(this);
     }
 
-    @Override // sm9
-    public final void G() {
-        kl0 kl0Var;
-        hm9 hm9Var = this.a;
-        mo9 mo9Var = hm9Var.h;
-        if (mo9Var == null || (kl0Var = hm9Var.f) == null) {
-            return;
-        }
-        mo9Var.a(kl0Var);
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        ul.r(this.e);
+        this.a.a.h(this);
+        super.onDetachedFromWindow();
     }
 
-    @Override // sm9
-    public final void J(CharSequence charSequence) {
-        mo9 mo9Var = this.a.h;
-        if (mo9Var == null || charSequence == null || charSequence.length() <= 0) {
-            return;
-        }
-        mo9Var.a.A4(charSequence.toString());
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        int height = getHeight();
+        dr9 dr9Var = this.a;
+        canvas.translate(0.0f, (height - dr9Var.c()) / 2.0f);
+        dr9Var.a(canvas);
+        canvas.restore();
     }
 
-    @Override // sm9
-    public final void M(Editable editable) {
-        hm9 hm9Var = this.a;
-        kl0 kl0Var = hm9Var.f;
-        if (kl0Var != null) {
-            kl0Var.s = true;
-            kl0Var.r = hm9Var.d.r2;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        dr9 dr9Var = this.a;
+        setMeasuredDimension(dr9Var.e, ul.M(8.0f) + dr9Var.c());
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:51:0x00b7  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x00c0  */
+    /* JADX WARN: Removed duplicated region for block: B:57:0x00c7  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x00ce  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x00d0  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x00c9  */
+    /* JADX WARN: Removed duplicated region for block: B:64:0x00c2  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        hm9 hm9Var;
+        fm9 fm9Var;
+        ql0 ql0Var;
+        char c;
+        int actionMasked = motionEvent.getActionMasked();
+        ej7 ej7Var = this.e;
+        dr9 dr9Var = this.a;
+        if (actionMasked == 0) {
+            this.c = true;
+            this.d = false;
+            dr9Var.m(true);
+            ul.f3(ej7Var, ViewConfiguration.getLongPressTimeout());
+            return true;
         }
-        if (kl0Var != null) {
-            TL_iv.PageBlock pageBlock = kl0Var.b;
-            if (pageBlock instanceof TL_iv.pageBlockDetails) {
-                ((TL_iv.pageBlockDetails) pageBlock).title = bt9.f(editable);
+        if (actionMasked == 1) {
+            boolean z = this.c && !this.d;
+            this.c = false;
+            dr9Var.m(false);
+            ul.r(ej7Var);
+            if (z && (fm9Var = (hm9Var = this.f).F) != null && (ql0Var = hm9Var.a) != null) {
+                op9 op9Var = ((gp9) fm9Var).a;
+                TL_iv.PageBlock pageBlock = ql0Var.b;
+                if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
+                    TL_iv.pageBlockButtonRow pageblockbuttonrow = (TL_iv.pageBlockButtonRow) pageBlock;
+                    int i = this.b;
+                    if (i >= 0 && i < pageblockbuttonrow.buttons.size()) {
+                        co9 co9Var = op9Var.S3;
+                        if (co9Var != null) {
+                            co9Var.d();
+                        }
+                        TL_keyboard.PageButton pageButton = pageblockbuttonrow.buttons.get(i);
+                        if (pageButton != null) {
+                            TL_keyboard.RichButtonStyle richButtonStyle = pageButton.style;
+                            if (richButtonStyle != null) {
+                                if (richButtonStyle.bg_primary) {
+                                    c = 2;
+                                } else if (richButtonStyle.bg_danger) {
+                                    c = 3;
+                                } else if (richButtonStyle.bg_success) {
+                                    c = 0;
+                                }
+                                if (richButtonStyle == null) {
+                                    richButtonStyle = new TL_keyboard.RichButtonStyle();
+                                }
+                                richButtonStyle.flags = 0;
+                                richButtonStyle.bg_primary = c != 1;
+                                richButtonStyle.bg_danger = c != 2;
+                                richButtonStyle.bg_success = c != 3;
+                                richButtonStyle.link = false;
+                                pageButton.style = richButtonStyle;
+                            }
+                            c = 1;
+                            if (richButtonStyle == null) {
+                            }
+                            richButtonStyle.flags = 0;
+                            richButtonStyle.bg_primary = c != 1;
+                            richButtonStyle.bg_danger = c != 2;
+                            richButtonStyle.bg_success = c != 3;
+                            richButtonStyle.link = false;
+                            pageButton.style = richButtonStyle;
+                        }
+                        op9Var.h3.O(false);
+                        co9 co9Var2 = op9Var.S3;
+                        if (co9Var2 != null) {
+                            co9Var2.h();
+                        }
+                        op9Var.q3.onContentChanged();
+                    }
+                }
+            }
+        } else {
+            if (actionMasked != 2) {
+                if (actionMasked != 3) {
+                    return super.onTouchEvent(motionEvent);
+                }
+                this.c = false;
+                dr9Var.m(false);
+                ul.r(ej7Var);
+                return true;
+            }
+            if (motionEvent.getX() < 0.0f || motionEvent.getY() < 0.0f || motionEvent.getX() > getWidth() || motionEvent.getY() > getHeight()) {
+                this.c = false;
+                dr9Var.m(false);
+                ul.r(ej7Var);
+                return true;
             }
         }
-        mo9 mo9Var = hm9Var.h;
-        if (mo9Var == null || hm9Var.f == null) {
-            return;
-        }
-        dp9 dp9Var = mo9Var.a;
-        rn9 rn9Var = dp9Var.R3;
-        if (rn9Var != null) {
-            rn9Var.g();
-        }
-        dp9Var.p3.onContentChanged();
-    }
-
-    @Override // sm9
-    public final void P(tm9 tm9Var) {
-        kl0 kl0Var;
-        dp9 dp9Var;
-        ArrayList arrayList;
-        int indexOf;
-        hm9 hm9Var = this.a;
-        mo9 mo9Var = hm9Var.h;
-        if (mo9Var == null || (kl0Var = hm9Var.f) == null || (indexOf = (arrayList = (dp9Var = mo9Var.a).t3).indexOf(kl0Var)) < 0) {
-            return;
-        }
-        TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) kl0Var.b;
-        if (!pageblockdetails.open) {
-            pageblockdetails.open = true;
-            dp9Var.g3.O(true);
-        }
-        int i = indexOf + 1;
-        if (i >= arrayList.size() || ((kl0) arrayList.get(i)).i || dp9.z3((kl0) arrayList.get(i))) {
-            return;
-        }
-        dp9Var.post(new yn9(dp9Var, (kl0) arrayList.get(i), (byte) 25));
-    }
-
-    @Override // sm9
-    public final boolean R(boolean z) {
-        return false;
-    }
-
-    @Override // sm9
-    public final void e(tm9 tm9Var) {
-        mo9 mo9Var = this.a.h;
-        if (mo9Var != null) {
-            dp9 dp9Var = mo9Var.a;
-            dp9Var.o4(tm9Var);
-            dp9Var.p3.g(tm9Var, true);
-        }
-    }
-
-    @Override // sm9
-    public final boolean j() {
-        hm9 hm9Var = this.a;
-        mo9 mo9Var = hm9Var.h;
-        if (mo9Var == null || hm9Var.f == null) {
-            return false;
-        }
-        return mo9Var.a.b5();
-    }
-
-    @Override // sm9
-    public final void s(tm9 tm9Var, int i, int i2) {
-        mo9 mo9Var;
-        mtb textSelectionHelper;
-        hm9 hm9Var = this.a;
-        if (hm9Var.n || i == i2 || (mo9Var = hm9Var.h) == null || (textSelectionHelper = mo9Var.a.getTextSelectionHelper()) == null) {
-            return;
-        }
-        if (textSelectionHelper.w() && textSelectionHelper.W == hm9Var) {
-            return;
-        }
-        hm9Var.post(new g01((Object) this, (Object) tm9Var, i2, (Object) textSelectionHelper, i, (byte) 3));
-    }
-
-    @Override // sm9
-    public final boolean w(tm9 tm9Var) {
-        return false;
-    }
-
-    @Override // sm9
-    public final void p(int i, int i2) {
+        return true;
     }
 }

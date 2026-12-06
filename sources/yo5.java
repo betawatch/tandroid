@@ -1,26 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class yo5 {
-    public final kvb a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public boolean e;
-    public tg h;
-    public tv1 i;
-    public tv1 j;
-    public wv1 k;
-    public zv1 m;
-    public boolean f = true;
-    public boolean g = true;
-    public short l = 200;
+import org.telegram.tgnet.TLRPC;
 
-    public yo5(kvb kvbVar, int i, boolean z, boolean z2) {
-        this.a = kvbVar;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
-    }
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public interface yo5 {
+    boolean a();
+
+    void b(boolean z, boolean z2);
+
+    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+
+    float getAlpha();
+
+    float getCheckBoxTranslation();
+
+    float getDeltaBottom();
+
+    int getHeight();
+
+    int getMeasuredHeight();
+
+    k97 getMessageObject();
+
+    float getPivotX();
+
+    float getScaleX();
+
+    float getScaleY();
+
+    float getSlidingOffsetX();
+
+    float getX();
+
+    float getY();
+
+    boolean i();
+
+    boolean k();
+
+    boolean l();
 }

@@ -1,141 +1,140 @@
 // default package
 
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteDatabaseLockedException;
+import android.os.SystemClock;
+import android.util.Base64;
+import j$.util.Objects;
+import java.io.Closeable;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Iterator;
-import java.util.Map;
-import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public class fz9 implements Iterable {
-    public cz9 a;
-    public cz9 b;
-    public final WeakHashMap c = new WeakHashMap();
-    public int d = 0;
+public final class fz9 implements Closeable {
+    public static final v54 f = new v54("proto");
+    public final j1a a;
+    public final jl2 b;
+    public final jl2 c;
+    public final va0 d;
+    public final u39 e;
 
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0047, code lost:
-    
-        if (r1.hasNext() != false) goto L28;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x004f, code lost:
-    
-        if (((bz9) r6).hasNext() != false) goto L28;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x0051, code lost:
-    
-        return true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0052, code lost:
-    
-        return false;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public fz9(jl2 jl2Var, jl2 jl2Var2, va0 va0Var, j1a j1aVar, u39 u39Var) {
+        this.a = j1aVar;
+        this.b = jl2Var;
+        this.c = jl2Var2;
+        this.d = va0Var;
+        this.e = u39Var;
+    }
+
+    public static Long b(SQLiteDatabase sQLiteDatabase, wb0 wb0Var) {
+        StringBuilder sb = new StringBuilder("backend_name = ? and priority = ?");
+        ArrayList arrayList = new ArrayList(Arrays.asList(wb0Var.a, String.valueOf(nt8.a(wb0Var.c))));
+        byte[] bArr = wb0Var.b;
+        if (bArr != null) {
+            sb.append(" and extras = ?");
+            arrayList.add(Base64.encodeToString(bArr, 0));
+        } else {
+            sb.append(" and extras is null");
         }
-        if (!(obj instanceof fz9)) {
-            return false;
+        Cursor query = sQLiteDatabase.query("transport_contexts", new String[]{"_id"}, sb.toString(), (String[]) arrayList.toArray(new String[0]), null, null, null);
+        try {
+            return !query.moveToNext() ? null : Long.valueOf(query.getLong(0));
+        } finally {
+            query.close();
         }
-        fz9 fz9Var = (fz9) obj;
-        if (this.d != fz9Var.d) {
-            return false;
+    }
+
+    public static String g(Iterable iterable) {
+        StringBuilder sb = new StringBuilder("(");
+        Iterator it = iterable.iterator();
+        while (it.hasNext()) {
+            sb.append(((jb0) it.next()).a);
+            if (it.hasNext()) {
+                sb.append(',');
+            }
         }
-        Iterator it = iterator();
-        Iterator it2 = fz9Var.iterator();
+        sb.append(')');
+        return sb.toString();
+    }
+
+    public static Object h(Cursor cursor, dz9 dz9Var) {
+        try {
+            return dz9Var.apply(cursor);
+        } finally {
+            cursor.close();
+        }
+    }
+
+    public final SQLiteDatabase a() {
+        j1a j1aVar = this.a;
+        Objects.requireNonNull(j1aVar);
+        jl2 jl2Var = this.c;
+        long d = jl2Var.d();
         while (true) {
-            bz9 bz9Var = (bz9) it;
-            if (!bz9Var.hasNext()) {
-                break;
-            }
-            bz9 bz9Var2 = (bz9) it2;
-            if (!bz9Var2.hasNext()) {
-                break;
-            }
-            Map.Entry entry = (Map.Entry) bz9Var.next();
-            Object next = bz9Var2.next();
-            if (entry == null) {
-                if (next != null) {
-                    break;
+            try {
+                return j1aVar.getWritableDatabase();
+            } catch (SQLiteDatabaseLockedException e) {
+                if (jl2Var.d() >= this.d.c + d) {
+                    throw new iob("Timed out while trying to open db.", e);
                 }
-            } else if (!entry.equals(next)) {
-                break;
+                SystemClock.sleep(50L);
             }
         }
-        return false;
     }
 
-    public cz9 h(Object obj) {
-        cz9 cz9Var = this.a;
-        while (cz9Var != null && !cz9Var.a.equals(obj)) {
-            cz9Var = cz9Var.c;
+    public final Object c(dz9 dz9Var) {
+        SQLiteDatabase a = a();
+        a.beginTransaction();
+        try {
+            Object apply = dz9Var.apply(a);
+            a.setTransactionSuccessful();
+            return apply;
+        } finally {
+            a.endTransaction();
         }
-        return cz9Var;
     }
 
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        this.a.close();
+    }
+
+    public final ArrayList d(SQLiteDatabase sQLiteDatabase, wb0 wb0Var, int i) {
+        ArrayList arrayList = new ArrayList();
+        Long b = b(sQLiteDatabase, wb0Var);
+        if (b == null) {
+            return arrayList;
+        }
+        h(sQLiteDatabase.query("events", new String[]{"_id", "transport_name", "timestamp_ms", "uptime_ms", "payload_encoding", "payload", "code", "inline", "product_id", "pseudonymous_id", "experiment_ids_clear_blob", "experiment_ids_encrypted_blob"}, "context_id = ?", new String[]{b.toString()}, null, null, null, String.valueOf(i)), new db8((Object) this, (Object) arrayList, (Object) wb0Var, (byte) 9));
+        return arrayList;
+    }
+
+    public final void e(long j, ti6 ti6Var, String str) {
+        c(new tt0((Object) str, (Object) ti6Var, j, (byte) 8));
+    }
+
+    public final Object f(job jobVar) {
+        SQLiteDatabase a = a();
+        jl2 jl2Var = this.c;
+        long d = jl2Var.d();
         while (true) {
-            bz9 bz9Var = (bz9) it;
-            if (!bz9Var.hasNext()) {
-                return i;
-            }
-            i += ((Map.Entry) bz9Var.next()).hashCode();
-        }
-    }
-
-    public Object i(Object obj) {
-        cz9 h = h(obj);
-        if (h == null) {
-            return null;
-        }
-        this.d--;
-        WeakHashMap weakHashMap = this.c;
-        if (!weakHashMap.isEmpty()) {
-            Iterator it = weakHashMap.keySet().iterator();
-            while (it.hasNext()) {
-                ((ez9) it.next()).a(h);
-            }
-        }
-        cz9 cz9Var = h.d;
-        cz9 cz9Var2 = h.c;
-        if (cz9Var != null) {
-            cz9Var.c = cz9Var2;
-        } else {
-            this.a = cz9Var2;
-        }
-        cz9 cz9Var3 = h.c;
-        if (cz9Var3 != null) {
-            cz9Var3.d = cz9Var;
-        } else {
-            this.b = cz9Var;
-        }
-        h.c = null;
-        h.d = null;
-        return h.b;
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        bz9 bz9Var = new bz9(this.a, this.b, (byte) 0);
-        this.c.put(bz9Var, Boolean.FALSE);
-        return bz9Var;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        Iterator it = iterator();
-        while (true) {
-            bz9 bz9Var = (bz9) it;
-            if (!bz9Var.hasNext()) {
-                sb.append("]");
-                return sb.toString();
-            }
-            sb.append(((Map.Entry) bz9Var.next()).toString());
-            if (bz9Var.hasNext()) {
-                sb.append(", ");
+            try {
+                a.beginTransaction();
+                try {
+                    Object f2 = jobVar.f();
+                    a.setTransactionSuccessful();
+                    return f2;
+                } finally {
+                    a.endTransaction();
+                }
+            } catch (SQLiteDatabaseLockedException e) {
+                if (jl2Var.d() >= this.d.c + d) {
+                    throw new iob("Timed out while trying to acquire the lock.", e);
+                }
+                SystemClock.sleep(50L);
             }
         }
     }

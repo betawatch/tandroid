@@ -1,38 +1,71 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.SessionsActivity;
+import android.content.Context;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gha implements fkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SessionsActivity b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class gha {
+    public static final zi6 c = new zi6("SessionManager", null);
+    public final tnd a;
+    public final Context b;
 
-    public /* synthetic */ gha(SessionsActivity sessionsActivity, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
+    public gha(tnd tndVar, Context context) {
+        this.a = tndVar;
+        this.b = context;
     }
 
-    @Override // fkc
-    public final void a(Object obj) {
-        byte b = this.a;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                TL_account.connectedBots connectedbots = (TL_account.connectedBots) obj;
-                if (connectedbots != null) {
-                    sessionsActivity.f = connectedbots.connected_bots;
-                    if (sessionsActivity.a != null) {
-                        sessionsActivity.r0();
-                        sessionsActivity.a.f();
-                        break;
-                    }
-                }
-                break;
-            default:
-                sessionsActivity.n0((Boolean) obj);
-                break;
+    public final void a(hha hhaVar) {
+        r4f.e("Must be called from the main thread.");
+        try {
+            tnd tndVar = this.a;
+            nqd nqdVar = new nqd(hhaVar);
+            Parcel R = tndVar.R();
+            ntd.d(R, nqdVar);
+            tndVar.V(R, 2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "addSessionManagerListener", tnd.class.getSimpleName());
+        }
+    }
+
+    public final void b(boolean z) {
+        zi6 zi6Var = c;
+        r4f.e("Must be called from the main thread.");
+        try {
+            Log.i(zi6Var.a, zi6Var.d("End session for %s", this.b.getPackageName()));
+            tnd tndVar = this.a;
+            Parcel R = tndVar.R();
+            int i = ntd.a;
+            R.writeInt(1);
+            R.writeInt(z ? 1 : 0);
+            tndVar.V(R, 6);
+        } catch (RemoteException e) {
+            zi6Var.a(e, "Unable to call %s on %s.", "endCurrentSession", tnd.class.getSimpleName());
+        }
+    }
+
+    public final se1 c() {
+        r4f.e("Must be called from the main thread.");
+        aga d = d();
+        if (d == null || !(d instanceof se1)) {
+            return null;
+        }
+        return (se1) d;
+    }
+
+    public final aga d() {
+        r4f.e("Must be called from the main thread.");
+        try {
+            tnd tndVar = this.a;
+            Parcel T = tndVar.T(tndVar.R(), 1);
+            jp5 T2 = px7.T(T.readStrongBinder());
+            T.recycle();
+            return (aga) px7.U(T2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "getWrappedCurrentSession", tnd.class.getSimpleName());
+            return null;
         }
     }
 }

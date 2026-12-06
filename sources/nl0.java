@@ -1,26 +1,10 @@
 // default package
 
-import java.util.concurrent.locks.LockSupport;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class nl0 extends c2 {
-    public final Thread e;
-    public final a74 f;
-
-    public nl0(jz2 jz2Var, Thread thread, a74 a74Var) {
-        super(jz2Var, true);
-        this.e = thread;
-        this.f = a74Var;
-    }
-
-    @Override // a06
-    public final void f(Object obj) {
-        Thread currentThread = Thread.currentThread();
-        Thread thread = this.e;
-        if (yv5.a(currentThread, thread)) {
-            return;
-        }
-        LockSupport.unpark(thread);
+public final class nl0 extends ll0 {
+    @Override // pn6
+    public final void a(vyd vydVar) {
+        vydVar.a(this);
     }
 }

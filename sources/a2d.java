@@ -1,70 +1,63 @@
 // default package
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.text.TextUtils;
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class a2d implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f2d b;
+public final class a2d extends ReplacementSpan {
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public float d;
+    public int e;
+    public int f;
+    public c2d h;
+    public c2d n;
+    public final /* synthetic */ d2d r;
 
-    public /* synthetic */ a2d(f2d f2dVar, byte b) {
-        this.a = b;
-        this.b = f2dVar;
+    public a2d(d2d d2dVar, String str, boolean z, boolean z2) {
+        this.r = d2dVar;
+        this.a = str;
+        this.b = z ? d2dVar.Q : "";
+        this.c = z2;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        f2d f2dVar = this.b;
-        switch (b) {
-            case 0:
-                if (f2dVar.y != null) {
-                    pl.v1(f2dVar.O);
-                    f2dVar.m0(f2dVar.y, null);
-                    break;
-                }
-                break;
-            case 1:
-                if (f2dVar.y != null) {
-                    pl.v1(f2dVar.O);
-                    f2dVar.m0(f2dVar.y, null);
-                    break;
-                }
-                break;
-            case 2:
-                ClipboardManager clipboardManager = (ClipboardManager) f2dVar.getParentActivity().getSystemService("clipboard");
-                if (clipboardManager != null && clipboardManager.hasPrimaryClip()) {
-                    ClipData primaryClip = clipboardManager.getPrimaryClip();
-                    if (primaryClip != null && primaryClip.getItemCount() != 0) {
-                        CharSequence coerceToText = primaryClip.getItemAt(0).coerceToText(f2dVar.getParentActivity());
-                        if (!TextUtils.isEmpty(coerceToText)) {
-                            f2dVar.O.setText(coerceToText.toString().trim());
-                            m7 m7Var = f2dVar.O;
-                            m7Var.setSelection(m7Var.length());
-                            break;
-                        } else {
-                            f2dVar.T = false;
-                            f2dVar.p0(true);
-                            break;
-                        }
-                    } else {
-                        f2dVar.T = false;
-                        f2dVar.p0(true);
-                        break;
-                    }
-                } else {
-                    f2dVar.T = false;
-                    f2dVar.p0(true);
-                    break;
-                }
-                break;
-            default:
-                f2dVar.i0();
-                break;
+    public final int a() {
+        return Math.round((d2d.T.getInterpolation(this.r.J) * (this.f - r0)) + this.e);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        Canvas canvas2;
+        Paint paint2;
+        int i6;
+        float textSize = paint.getTextSize();
+        if (this.c) {
+            paint.setTextSize((28.0f * textSize) / 44.0f);
         }
+        float f2 = f - this.d;
+        c2d c2dVar = this.n;
+        if (c2dVar != null) {
+            paint2 = paint;
+            i6 = i4;
+            canvas2 = canvas;
+            c2dVar.b(canvas2, paint2, this.b, f2, i6);
+        } else {
+            canvas2 = canvas;
+            paint2 = paint;
+            i6 = i4;
+        }
+        this.h.b(canvas2, paint2, this.a, f2, i6);
+        paint2.setTextSize(textSize);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
+        }
+        return a();
     }
 }

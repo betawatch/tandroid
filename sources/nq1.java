@@ -1,23 +1,66 @@
 // default package
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class nq1 extends p04 {
-    public final /* synthetic */ bw1 M1;
+public final class nq1 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a = 0;
+    public boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nq1(bw1 bw1Var, e eVar, Activity activity, hvb hvbVar, ArrayList arrayList) {
-        super(eVar, activity, hvbVar, arrayList);
-        this.M1 = bw1Var;
+    public nq1(td5 td5Var, re2 re2Var, boolean z) {
+        this.d = td5Var;
+        this.c = re2Var;
+        this.b = z;
     }
 
-    @Override // p04, ly0, android.app.Dialog, android.content.DialogInterface, yg0
-    public final void dismiss() {
-        super.dismiss();
-        this.M1.y6(false, true, 0.0f);
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                gw1 gw1Var = (gw1) obj2;
+                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) obj;
+                if (viewTreeObserver.isAlive()) {
+                    viewTreeObserver.removeOnPreDrawListener(this);
+                }
+                xr1 xr1Var = gw1Var.p1;
+                if (xr1Var != null) {
+                    xr1Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                }
+                if (this.b) {
+                    return true;
+                }
+                this.b = true;
+                return gw1Var.O6();
+            default:
+                td5 td5Var = (td5) obj2;
+                bd5 bd5Var = td5Var.F1;
+                bd5Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                td5Var.e4 = null;
+                re2 re2Var = (re2) obj;
+                td5Var.P3.h(re2Var);
+                if (td5Var.h2) {
+                    td5Var.h2 = false;
+                    td5Var.y0(true);
+                    if (this.b && re2Var != null) {
+                        bd5Var.z0(0);
+                    }
+                    td5Var.h2 = true;
+                } else {
+                    td5Var.y0(true);
+                }
+                td5Var.b.requestLayout();
+                return false;
+        }
+    }
+
+    public nq1(gw1 gw1Var, ViewTreeObserver viewTreeObserver) {
+        this.d = gw1Var;
+        this.c = viewTreeObserver;
     }
 }

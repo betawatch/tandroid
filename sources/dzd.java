@@ -1,53 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.location.LocationResult;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class dzd extends acd implements xnf {
-    public static final /* synthetic */ int c = 0;
-    public final ey b;
+public final class dzd implements nx7 {
+    public static final dzd a = new dzd();
 
-    public dzd(ey eyVar) {
-        super("com.google.android.gms.location.ILocationCallback", (byte) 8);
-        this.b = eyVar;
+    static {
+        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public final void T() {
-        this.b.j().a(new hkd((Object) this, (byte) 3));
-    }
-
-    public final void U(jc6 jc6Var) {
-        ey eyVar = this.b;
-        synchronized (eyVar) {
-            jc6 jc6Var2 = (jc6) eyVar.c;
-            if (jc6Var2 != jc6Var) {
-                jc6Var2.b = null;
-                eyVar.c = jc6Var;
-            }
+    @Override // t54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    @Override // acd
-    public final boolean e(Parcel parcel, int i) {
-        ey eyVar = this.b;
-        byte b = 1;
-        if (i == 1) {
-            LocationResult locationResult = (LocationResult) qtd.a(parcel, LocationResult.CREATOR);
-            qtd.b(parcel);
-            eyVar.j().a(new mc9((Object) locationResult, (byte) 27));
-            return true;
-        }
-        if (i != 2) {
-            if (i != 3) {
-                return false;
-            }
-            T();
-            return true;
-        }
-        qtd.b(parcel);
-        eyVar.j().a(new ejd(b));
-        return true;
+        throw null;
     }
 }

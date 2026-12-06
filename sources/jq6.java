@@ -1,40 +1,90 @@
 // default package
 
-import android.app.Activity;
-import android.content.SharedPreferences;
+import android.util.SparseArray;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jq6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pq6 b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class jq6 implements c6a {
+    public final mj2 a;
+    public final SparseArray b;
+    public final long c;
+    public final int d;
 
-    public /* synthetic */ jq6(pq6 pq6Var, byte b) {
-        this.a = b;
-        this.b = pq6Var;
+    public jq6(SparseArray sparseArray, long j, int i, long j2, long j3) {
+        mj2 mj2Var;
+        int i2;
+        this.b = sparseArray;
+        this.c = j;
+        this.d = i;
+        List list = (List) sparseArray.get(i);
+        if (list == null || list.isEmpty()) {
+            mj2Var = null;
+        } else {
+            int size = list.size();
+            int[] iArr = new int[size];
+            long[] jArr = new long[size];
+            long[] jArr2 = new long[size];
+            long[] jArr3 = new long[size];
+            int i3 = 0;
+            for (int i4 = 0; i4 < size; i4++) {
+                iq6 iq6Var = (iq6) list.get(i4);
+                jArr3[i4] = iq6Var.a;
+                jArr[i4] = iq6Var.b;
+            }
+            while (true) {
+                i2 = size - 1;
+                if (i3 >= i2) {
+                    break;
+                }
+                int i5 = i3 + 1;
+                iArr[i3] = (int) (jArr[i5] - jArr[i3]);
+                jArr2[i3] = jArr3[i5] - jArr3[i3];
+                i3 = i5;
+            }
+            int i6 = i2;
+            while (i6 > 0 && jArr3[i6] >= j) {
+                i6--;
+            }
+            iArr[i6] = (int) ((j2 + j3) - jArr[i6]);
+            jArr2[i6] = j - jArr3[i6];
+            if (i6 < i2) {
+                vnd.f("MatroskaExtractor", "Discarding trailing cue points with timestamps greater than total duration.");
+                int i7 = i6 + 1;
+                iArr = Arrays.copyOf(iArr, i7);
+                jArr = Arrays.copyOf(jArr, i7);
+                jArr2 = Arrays.copyOf(jArr2, i7);
+                jArr3 = Arrays.copyOf(jArr3, i7);
+            }
+            mj2Var = new mj2(iArr, jArr, jArr2, jArr3);
+        }
+        this.a = mj2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        pq6 pq6Var = this.b;
-        switch (b) {
-            case 0:
-                pq6Var.b0();
-                break;
-            default:
-                Activity parentActivity = pq6Var.getParentActivity();
-                Activity parentActivity2 = pq6Var.getParentActivity();
-                wq3 wq3Var = sja.m;
-                boolean z = parentActivity2.getSharedPreferences("shapedetector_conf", 0).getBoolean("learning", false);
-                SharedPreferences.Editor edit = parentActivity.getSharedPreferences("shapedetector_conf", 0).edit();
-                if (z) {
-                    edit.clear();
-                } else {
-                    edit.putBoolean("learning", true);
-                }
-                edit.apply();
-                break;
+    @Override // c6a
+    public final boolean c() {
+        List list = (List) this.b.get(this.d);
+        return (list == null || list.isEmpty()) ? false : true;
+    }
+
+    @Override // c6a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // c6a
+    public final b6a f(long j) {
+        mj2 mj2Var = this.a;
+        if (mj2Var != null) {
+            return mj2Var.f(j);
         }
+        e6a e6aVar = e6a.c;
+        return new b6a(e6aVar, e6aVar);
+    }
+
+    @Override // c6a
+    public final long h() {
+        return this.c;
     }
 }

@@ -1,74 +1,74 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class yl3 extends tsb {
-    public long E;
-    public int F;
-    public int G;
-    public final /* synthetic */ cm3 H;
-    public boolean x;
-    public float y;
+public final class yl3 extends View implements kvb {
+    public final in0 a;
+    public final Paint b;
+    public final RectF c;
+    public final RectF d;
+    public final RectF e;
+    public final hf3 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yl3(cm3 cm3Var, Context context) {
+    public yl3(Context context) {
         super(context);
-        this.H = cm3Var;
+        this.a = new in0(380L, this, n63.h);
+        this.b = new Paint(1);
+        this.c = new RectF();
+        this.d = new RectF();
+        this.e = new RectF();
+        this.f = new hf3(this, (byte) 11);
+        updateColors();
     }
 
-    @Override // tsb
-    public final void a() {
-        cm3 cm3Var = this.H;
-        Drawable drawable = cm3Var.P;
-        if (drawable != null) {
-            Rect bounds = drawable.getBounds();
-            Drawable drawable2 = cm3Var.P;
-            int i = this.F;
-            drawable2.setBounds(i, this.G, bounds.width() + i, bounds.height() + this.G);
-        }
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ul.f3(this.f, 3000L);
     }
 
-    @Override // tsb
-    public final void b() {
-        cm3 cm3Var = this.H;
-        Drawable drawable = cm3Var.P;
-        if (drawable != null) {
-            Rect bounds = drawable.getBounds();
-            int M = (int) (this.y * pl.M(3.0f));
-            int i = bounds.left;
-            this.F = i;
-            int i2 = bounds.top;
-            this.G = i2;
-            cm3Var.P.setBounds(i + M, pl.M(1.0f) + i2, bounds.width() + this.F + M, bounds.height() + pl.M(1.0f) + this.G);
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = elapsedRealtime - this.E;
-            if (j > 17) {
-                j = 17;
-            }
-            this.E = elapsedRealtime;
-            boolean z = this.x;
-            float f = this.y;
-            if (z) {
-                float f2 = f - (j / 664.0f);
-                this.y = f2;
-                if (f2 <= 0.0f) {
-                    this.x = false;
-                    this.y = 0.0f;
-                }
-            } else {
-                float f3 = (j / 664.0f) + f;
-                this.y = f3;
-                if (f3 >= 1.0f) {
-                    this.x = true;
-                    this.y = 1.0f;
-                }
-            }
-            getTextView().invalidate();
-        }
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ul.r(this.f);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f = this.a.e;
+        RectF rectF = this.d;
+        RectF rectF2 = this.c;
+        RectF rectF3 = this.e;
+        ul.X1(f, rectF, rectF2, rectF3);
+        float W1 = ul.W1(f, ul.M(15.0f), 0);
+        canvas.drawRoundRect(rectF3, W1, W1, this.b);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int currentActionBarHeight = a.getCurrentActionBarHeight();
+        int paddingTop = getPaddingTop();
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(paddingTop + currentActionBarHeight, TLObject.FLAG_30));
+        this.c.set(0.0f, 0.0f, getMeasuredWidth(), paddingTop);
+        this.d.set(ul.M(12.0f), ((currentActionBarHeight / 2) + paddingTop) - ul.M(15.0f), ul.M(30.0f) + ul.M(12.0f), ul.M(30.0f) + r6);
+    }
+
+    @Override // kvb
+    public final void updateColors() {
+        this.b.setColor(svb.x0(null, svb.Wl, false));
+        invalidate();
+    }
+
+    @Override // kvb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

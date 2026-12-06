@@ -13,26 +13,26 @@ import android.view.View;
 import android.widget.Button;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public class ActionMenuItemView extends fr implements k77, View.OnClickListener, d9 {
+public class ActionMenuItemView extends kr implements q77, View.OnClickListener, e9 {
     public boolean E;
     public boolean F;
     public final int G;
     public int H;
     public final int I;
-    public s67 n;
+    public y67 n;
     public CharSequence r;
     public Drawable s;
-    public n67 w;
-    public x8 x;
-    public y8 y;
+    public t67 w;
+    public y8 x;
+    public z8 y;
 
     public ActionMenuItemView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 0);
         Resources resources = context.getResources();
         this.E = f();
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, p89.c, 0, 0);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, y89.c, 0, 0);
         this.G = obtainStyledAttributes.getDimensionPixelSize(0, 0);
         obtainStyledAttributes.recycle();
         this.I = (int) ((resources.getDisplayMetrics().density * 32.0f) + 0.5f);
@@ -41,25 +41,25 @@ public class ActionMenuItemView extends fr implements k77, View.OnClickListener,
         setSaveEnabled(false);
     }
 
-    @Override // k77
-    public final void a(s67 s67Var) {
-        this.n = s67Var;
-        setIcon(s67Var.getIcon());
-        setTitle(s67Var.getTitleCondensed());
-        setId(s67Var.a);
-        setVisibility(s67Var.isVisible() ? 0 : 8);
-        setEnabled(s67Var.isEnabled());
-        if (s67Var.hasSubMenu() && this.x == null) {
-            this.x = new x8(this);
+    @Override // q77
+    public final void a(y67 y67Var) {
+        this.n = y67Var;
+        setIcon(y67Var.getIcon());
+        setTitle(y67Var.getTitleCondensed());
+        setId(y67Var.a);
+        setVisibility(y67Var.isVisible() ? 0 : 8);
+        setEnabled(y67Var.isEnabled());
+        if (y67Var.hasSubMenu() && this.x == null) {
+            this.x = new y8(this);
         }
     }
 
-    @Override // d9
+    @Override // e9
     public final boolean b() {
         return !TextUtils.isEmpty(getText());
     }
 
-    @Override // d9
+    @Override // e9
     public final boolean c() {
         return !TextUtils.isEmpty(getText()) && this.n.getIcon() == null;
     }
@@ -90,9 +90,9 @@ public class ActionMenuItemView extends fr implements k77, View.OnClickListener,
         }
         CharSequence charSequence2 = this.n.r;
         if (TextUtils.isEmpty(charSequence2)) {
-            s9f.a(this, z3 ? null : this.n.e);
+            x9f.a(this, z3 ? null : this.n.e);
         } else {
-            s9f.a(this, charSequence2);
+            x9f.a(this, charSequence2);
         }
     }
 
@@ -101,16 +101,16 @@ public class ActionMenuItemView extends fr implements k77, View.OnClickListener,
         return Button.class.getName();
     }
 
-    @Override // k77
-    public s67 getItemData() {
+    @Override // q77
+    public y67 getItemData() {
         return this.n;
     }
 
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
-        n67 n67Var = this.w;
-        if (n67Var != null) {
-            n67Var.a(this.n);
+        t67 t67Var = this.w;
+        if (t67Var != null) {
+            t67Var.a(this.n);
         }
     }
 
@@ -121,7 +121,7 @@ public class ActionMenuItemView extends fr implements k77, View.OnClickListener,
         g();
     }
 
-    @Override // fr, android.widget.TextView, android.view.View
+    @Override // kr, android.widget.TextView, android.view.View
     public final void onMeasure(int i, int i2) {
         int i3;
         boolean isEmpty = TextUtils.isEmpty(getText());
@@ -150,8 +150,8 @@ public class ActionMenuItemView extends fr implements k77, View.OnClickListener,
 
     @Override // android.widget.TextView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        x8 x8Var;
-        if (this.n.hasSubMenu() && (x8Var = this.x) != null && x8Var.onTouch(this, motionEvent)) {
+        y8 y8Var;
+        if (this.n.hasSubMenu() && (y8Var = this.x) != null && y8Var.onTouch(this, motionEvent)) {
             return true;
         }
         return super.onTouchEvent(motionEvent);
@@ -160,11 +160,11 @@ public class ActionMenuItemView extends fr implements k77, View.OnClickListener,
     public void setExpandedFormat(boolean z) {
         if (this.F != z) {
             this.F = z;
-            s67 s67Var = this.n;
-            if (s67Var != null) {
-                o67 o67Var = s67Var.n;
-                o67Var.k = true;
-                o67Var.p(true);
+            y67 y67Var = this.n;
+            if (y67Var != null) {
+                u67 u67Var = y67Var.n;
+                u67Var.k = true;
+                u67Var.p(true);
             }
         }
     }
@@ -190,8 +190,8 @@ public class ActionMenuItemView extends fr implements k77, View.OnClickListener,
         g();
     }
 
-    public void setItemInvoker(n67 n67Var) {
-        this.w = n67Var;
+    public void setItemInvoker(t67 t67Var) {
+        this.w = t67Var;
     }
 
     @Override // android.widget.TextView, android.view.View
@@ -200,8 +200,8 @@ public class ActionMenuItemView extends fr implements k77, View.OnClickListener,
         super.setPadding(i, i2, i3, i4);
     }
 
-    public void setPopupCallback(y8 y8Var) {
-        this.y = y8Var;
+    public void setPopupCallback(z8 z8Var) {
+        this.y = z8Var;
     }
 
     public void setTitle(CharSequence charSequence) {

@@ -1,21 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class r2f {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
+import java.io.Serializable;
 
-    public /* synthetic */ r2f(f2f f2fVar) {
-        this.a = f2fVar.a;
-        this.b = f2fVar.b;
-        this.c = f2fVar.c;
-        this.d = f2fVar.d;
-        this.e = f2fVar.e;
-        this.f = f2fVar.f;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public enum r2f {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(uve.class, uve.c),
+    s(Integer.class, null),
+    w(Object.class, null);
+
+    public final Class a;
+
+    r2f(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

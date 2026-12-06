@@ -1,66 +1,39 @@
 // default package
 
-import android.view.ViewConfiguration;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ow7 implements Runnable {
-    public byte a;
-    public byte b;
-    public final /* synthetic */ pw7 c;
+public final class ow7 extends FrameLayout {
+    public TextView a;
+    public RadioButton b;
+    public ii2 c;
+    public boolean d;
+    public nw7 e;
 
-    public ow7(pw7 pw7Var) {
-        this.c = pw7Var;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.d) {
+            canvas.drawLine(ul.M(fg6.a0 ? 0.0f : 60.0f), getHeight() - 1, getMeasuredWidth() - ul.M(fg6.a0 ? 60.0f : 0.0f), getHeight() - 1, svb.j0);
+        }
     }
 
-    public final void a() {
-        this.b = (byte) 0;
-        this.a = (byte) 0;
-        pw7 pw7Var = this.c;
-        pw7Var.removeCallbacks(this);
-        if (pw7Var.p0) {
-            pw7Var.p0 = false;
-            pw7Var.invalidate(0, pw7Var.o0, pw7Var.getRight(), pw7Var.getBottom());
-        }
-        pw7Var.q0 = false;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.b.f);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.b;
-        pw7 pw7Var = this.c;
-        if (b == 1) {
-            byte b2 = this.a;
-            if (b2 == 1) {
-                pw7Var.p0 = true;
-                pw7Var.invalidate(0, pw7Var.o0, pw7Var.getRight(), pw7Var.getBottom());
-                return;
-            } else {
-                if (b2 != 2) {
-                    return;
-                }
-                pw7Var.q0 = true;
-                pw7Var.invalidate(0, 0, pw7Var.getRight(), pw7Var.n0);
-                return;
-            }
-        }
-        if (b == 2) {
-            byte b3 = this.a;
-            if (b3 == 1) {
-                if (!pw7Var.p0) {
-                    pw7Var.postDelayed(this, ViewConfiguration.getPressedStateDuration());
-                }
-                pw7Var.p0 = !pw7Var.p0;
-                pw7Var.invalidate(0, pw7Var.o0, pw7Var.getRight(), pw7Var.getBottom());
-                return;
-            }
-            if (b3 == 2) {
-                if (!pw7Var.q0) {
-                    pw7Var.postDelayed(this, ViewConfiguration.getPressedStateDuration());
-                }
-                pw7Var.q0 = !pw7Var.q0;
-                pw7Var.invalidate(0, 0, pw7Var.getRight(), pw7Var.n0);
-            }
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ul.M(50.0f), TLObject.FLAG_30));
     }
 }

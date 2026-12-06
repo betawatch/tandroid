@@ -1,23 +1,222 @@
 // default package
 
-import java.util.UUID;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public interface mt3 {
-    UUID a();
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public abstract class mt3 implements ut7 {
+    public static rd M;
+    public final br3 E;
+    public boolean F;
+    public final lt3 G;
+    public boolean H;
+    public boolean J;
+    public int K;
+    public final int L;
+    public boolean a;
+    public Bitmap b;
+    public Canvas c;
+    public Bitmap d;
+    public Canvas e;
+    public boolean f;
+    public int n;
+    public boolean r;
+    public int w;
+    public int x;
+    public int y;
+    public byte h = 1;
+    public final Paint s = new Paint(1);
+    public final lt3 I = new lt3(this, 1);
 
-    boolean b();
+    /* JADX WARN: Multi-variable type inference failed */
+    public mt3() {
+        byte b = 0;
+        this.G = new lt3(this, b);
+        rd rdVar = M;
+        if (rdVar == null) {
+            rdVar = new rd((byte) 7);
+            M = rdVar;
+        }
+        int i = rdVar.b + 1;
+        rdVar.b = i;
+        if (i > 1) {
+            rdVar.b = 0;
+        } else {
+            b = i;
+        }
+        br3[] br3VarArr = (br3[]) rdVar.c;
+        br3 br3Var = br3VarArr[b];
+        if (br3Var == null) {
+            br3Var = new br3("draw_background_queue_" + rdVar.b, true);
+            br3VarArr[b] = br3Var;
+        }
+        this.E = br3Var;
+        this.L = M.b;
+    }
 
-    void c(pt3 pt3Var);
+    public void a(Canvas canvas, long j, int i, int i2, float f) {
+        if (this.F) {
+            boolean z = j21.a;
+            return;
+        }
+        this.x = i2;
+        this.y = i;
+        if (this.H) {
+            this.H = false;
+            Bitmap bitmap = this.d;
+            Canvas canvas2 = this.e;
+            this.d = this.b;
+            this.e = this.c;
+            this.b = bitmap;
+            this.c = canvas2;
+        }
+        Bitmap bitmap2 = this.d;
+        if (bitmap2 == null || this.J) {
+            this.J = false;
+            if (bitmap2 != null) {
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(this.d);
+                ul.z2(arrayList);
+                this.d = null;
+            }
+            int i3 = this.x + 0;
+            Bitmap bitmap3 = this.d;
+            if (bitmap3 != null && bitmap3.getHeight() == i3 && this.d.getWidth() == this.y) {
+                this.d.eraseColor(0);
+            } else {
+                this.d = Bitmap.createBitmap(this.y, i3, Bitmap.Config.ARGB_8888);
+                this.e = new Canvas(this.d);
+            }
+            this.e.save();
+            this.e.translate(0.0f, 0);
+            d(this.e, f);
+            this.e.restore();
+        }
+        if (!this.f && !this.r) {
+            this.f = true;
+            i(j);
+            this.K = this.w;
+            this.E.postRunnable(this.G);
+        }
+        Bitmap bitmap4 = this.d;
+        if (bitmap4 != null) {
+            Paint paint = this.s;
+            paint.setAlpha((int) (f * 255.0f));
+            canvas.save();
+            canvas.translate(0.0f, -0);
+            b(canvas, bitmap4, paint);
+            canvas.restore();
+        }
+    }
 
-    void d(pt3 pt3Var);
+    public void b(Canvas canvas, Bitmap bitmap, Paint paint) {
+        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+    }
 
-    int e();
+    public abstract void c(Canvas canvas);
 
-    boolean f(String str);
+    public abstract void d(Canvas canvas, float f);
 
-    lt3 g();
+    @Override // ut7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3;
+        if (i == yt7.l1) {
+            Integer num = (Integer) objArr[0];
+            if (this.h < num.intValue()) {
+                if (num.intValue() != 512 || fma.o() < 2) {
+                    int intValue = this.n | num.intValue();
+                    this.n = intValue;
+                    if (intValue == 0 || this.r) {
+                        return;
+                    }
+                    this.r = true;
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        if (i == yt7.m1) {
+            Integer num2 = (Integer) objArr[0];
+            if (this.h >= num2.intValue() || (i3 = this.n) == 0) {
+                return;
+            }
+            int i4 = i3 & (~num2.intValue());
+            this.n = i4;
+            if (i4 == 0 && this.r) {
+                this.r = false;
+            }
+        }
+    }
 
-    pu4 h();
+    public final void e() {
+        if (this.a) {
+            return;
+        }
+        this.a = true;
+        this.F = false;
+        int i = yt7.e().p & (~this.h);
+        this.n = i;
+        if (i == 0 && this.r) {
+            this.r = false;
+        }
+        yt7.e().b(this, yt7.l1);
+        yt7.e().b(this, yt7.m1);
+    }
+
+    public final void f() {
+        if (this.a) {
+            if (!this.f) {
+                j();
+            }
+            this.a = false;
+            yt7.e().n(this, yt7.l1);
+            yt7.e().n(this, yt7.m1);
+        }
+    }
+
+    public abstract void g();
+
+    public abstract void i(long j);
+
+    public final void j() {
+        ArrayList arrayList = new ArrayList();
+        Bitmap bitmap = this.d;
+        if (bitmap != null) {
+            arrayList.add(bitmap);
+        }
+        Bitmap bitmap2 = this.b;
+        if (bitmap2 != null) {
+            arrayList.add(bitmap2);
+        }
+        this.d = null;
+        this.b = null;
+        this.c = null;
+        this.e = null;
+        ul.z2(arrayList);
+    }
+
+    public final void k() {
+        this.J = true;
+        this.w++;
+        if (this.d != null) {
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(this.d);
+            this.d = null;
+            ul.z2(arrayList);
+        }
+    }
+
+    public final void l(int i) {
+        this.h = (byte) 7;
+        if (this.a) {
+            this.n = yt7.e().p & (~this.h);
+        }
+    }
+
+    public final void h() {
+    }
 }

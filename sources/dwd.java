@@ -1,45 +1,26 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+import java.util.AbstractMap;
 
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class dwd {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+public final class dwd extends bvd {
+    public final /* synthetic */ jwd r;
 
-    static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length < 0) {
-                throw new uxd("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-            }
-            if ((0 - 0) + length > Integer.MAX_VALUE) {
-                throw uxd.a();
-            }
-        } catch (uxd e) {
-            throw new IllegalArgumentException(e);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dwd(jwd jwdVar) {
+        super((byte) 4);
+        this.r = jwdVar;
     }
 
-    public static uvd a(Object obj, Object obj2) {
-        uvd uvdVar = (uvd) ((hmd) obj);
-        svd svdVar = (svd) uvdVar.a(5);
-        svdVar.a(uvdVar);
-        hmd hmdVar = (hmd) obj2;
-        if (svdVar.a.getClass().isInstance(hmdVar)) {
-            svdVar.a((uvd) hmdVar);
-            return svdVar.c();
-        }
-        zf6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        rwd rwdVar = this.r.s;
+        return new AbstractMap.SimpleImmutableEntry(rwdVar.c.x.get(i), rwdVar.d.get(i));
     }
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r.s.d.size();
     }
 }

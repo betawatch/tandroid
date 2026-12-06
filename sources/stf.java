@@ -1,127 +1,80 @@
 // default package
 
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class stf extends zha {
-    public final /* synthetic */ e3 b;
+public final class stf {
+    public static final stf c = new stf();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final mhd a = new mhd((byte) 2);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public stf(e3 e3Var) {
-        super((byte) 2);
-        this.b = e3Var;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        this.b.clear();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        try {
-            return ((cr2) this.b.d).entrySet().contains(obj);
-        } catch (ClassCastException | NullPointerException unused) {
-            return false;
+    public final vtf a(Class cls) {
+        vtf j;
+        Class cls2;
+        Charset charset = gsf.a;
+        if (cls == null) {
+            i8d.i("messageType");
+            return null;
         }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean isEmpty() {
-        return this.b.isEmpty();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        return new d3(this.b, (char) 0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        Object obj2;
-        if (!contains(obj)) {
-            return false;
+        ConcurrentHashMap concurrentHashMap = this.b;
+        vtf vtfVar = (vtf) concurrentHashMap.get(cls);
+        if (vtfVar != null) {
+            return vtfVar;
         }
-        Map.Entry entry = (Map.Entry) obj;
-        entry.getClass();
-        jkd jkdVar = (jkd) this.b.e;
-        Object key = entry.getKey();
-        cr2 cr2Var = jkdVar.c;
-        cr2Var.getClass();
-        try {
-            obj2 = cr2Var.remove(key);
-        } catch (ClassCastException | NullPointerException unused) {
-            obj2 = null;
+        Class cls3 = wtf.a;
+        if (!xrf.class.isAssignableFrom(cls) && (cls2 = wtf.a) != null && !cls2.isAssignableFrom(cls)) {
+            eg6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+            return null;
         }
-        Collection collection = (Collection) obj2;
-        if (collection == null) {
-            return true;
-        }
-        int size = collection.size();
-        collection.clear();
-        jkdVar.d -= size;
-        return true;
-    }
-
-    @Override // zha, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean removeAll(Collection collection) {
-        try {
-            if (collection != null) {
-                return zdf.a(this, collection);
-            }
-            throw null;
-        } catch (UnsupportedOperationException unused) {
-            Iterator it = collection.iterator();
-            boolean z = false;
-            while (it.hasNext()) {
-                z |= remove(it.next());
-            }
-            return z;
-        }
-    }
-
-    @Override // zha, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean retainAll(Collection collection) {
-        int ceil;
-        try {
-            if (collection != null) {
-                return super.retainAll(collection);
-            }
-            throw null;
-        } catch (UnsupportedOperationException unused) {
-            int size = collection.size();
-            if (size >= 3) {
-                ceil = size < 1073741824 ? (int) Math.ceil(size / 0.75d) : ConnectionsManager.DEFAULT_DATACENTER_ID;
+        utf zzb = ((ctf) this.a.a).zzb(cls);
+        if ((zzb.d & 2) == 2) {
+            if (xrf.class.isAssignableFrom(cls)) {
+                j = new otf(wtf.c, rrf.a, zzb.a);
             } else {
-                if (size < 0) {
-                    zf6.i(io9.j(size, "expectedSize cannot be negative but was: "));
-                    return false;
+                fuf fufVar = wtf.b;
+                qrf qrfVar = rrf.b;
+                if (qrfVar == null) {
+                    fpb.c("Protobuf runtime is not correctly loaded.");
+                    return null;
                 }
-                ceil = size + 1;
+                j = new otf(fufVar, qrfVar, zzb.a);
             }
-            HashSet hashSet = new HashSet(ceil);
-            for (Object obj : collection) {
-                if (contains(obj) && (obj instanceof Map.Entry)) {
-                    hashSet.add(((Map.Entry) obj).getKey());
-                }
+        } else if (xrf.class.isAssignableFrom(cls)) {
+            if (zzb.a() - 1 != 1) {
+                int i = qtf.a;
+                ysf ysfVar = atf.b;
+                fuf fufVar2 = wtf.c;
+                qrf qrfVar2 = rrf.a;
+                int i2 = etf.a;
+                j = ntf.j(zzb, ysfVar, fufVar2, qrfVar2);
+            } else {
+                int i3 = qtf.a;
+                ysf ysfVar2 = atf.b;
+                fuf fufVar3 = wtf.c;
+                int i4 = etf.a;
+                j = ntf.j(zzb, ysfVar2, fufVar3, null);
             }
-            jkd jkdVar = (jkd) this.b.e;
-            cid cidVar = jkdVar.a;
-            if (cidVar == null) {
-                cidVar = new cid(jkdVar, jkdVar.c);
-                jkdVar.a = cidVar;
+        } else if (zzb.a() - 1 != 1) {
+            int i5 = qtf.a;
+            wsf wsfVar = atf.a;
+            fuf fufVar4 = wtf.b;
+            qrf qrfVar3 = rrf.b;
+            if (qrfVar3 == null) {
+                fpb.c("Protobuf runtime is not correctly loaded.");
+                return null;
             }
-            return cidVar.retainAll(hashSet);
+            int i6 = etf.a;
+            j = ntf.j(zzb, wsfVar, fufVar4, qrfVar3);
+        } else {
+            int i7 = qtf.a;
+            wsf wsfVar2 = atf.a;
+            fuf fufVar5 = wtf.b;
+            int i8 = etf.a;
+            j = ntf.j(zzb, wsfVar2, fufVar5, null);
         }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return ((cr2) this.b.d).size();
+        vtf vtfVar2 = (vtf) concurrentHashMap.putIfAbsent(cls, j);
+        return vtfVar2 == null ? j : vtfVar2;
     }
 }

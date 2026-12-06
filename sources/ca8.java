@@ -1,35 +1,93 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ca8 extends ke9 {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ ia8 b;
+public final class ca8 extends FrameLayout {
+    public long a;
+    public TL_stars.starGiftAttributeBackdrop b;
+    public TL_stars.starGiftAttributePattern c;
+    public final FrameLayout d;
+    public final n15 e;
+    public final gf0 f;
+    public final r15 h;
+    public TLRPC.Document n;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ca8(ia8 ia8Var, int i) {
-        this.b = ia8Var;
-        this.a = i;
+    public ca8(nvb nvbVar, Context context, boolean z) {
+        super(context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.d = frameLayout;
+        n15 n15Var = new n15(frameLayout, nvbVar, false);
+        this.e = n15Var;
+        frameLayout.setBackground(n15Var);
+        addView(frameLayout, n0f.e(-1, -1, yt7.D1));
+        b7f.b(frameLayout, 0.025f, 1.25f);
+        gf0 gf0Var = new gf0(context);
+        this.f = gf0Var;
+        frameLayout.addView(gf0Var, n0f.d(80, 80.0f, 17, 0.0f, 12.0f, 0.0f, 12.0f));
+        if (!z) {
+            this.h = null;
+            return;
+        }
+        r15 r15Var = new r15(context);
+        this.h = r15Var;
+        addView(r15Var, n0f.d(-2, -2.0f, 53, 0.0f, 2.0f, 1.0f, 0.0f));
     }
 
-    @Override // ke9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        ia8 ia8Var = this.b;
-        ia8Var.h();
-        if (ia8Var.L != null) {
-            if (ia8Var.K == null || !ia8Var.b()) {
+    public final void a(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        int i2;
+        int i3;
+        this.a = tL_starGiftUnique.id;
+        if (i % 3 == 1) {
+            i3 = ul.M(4.0f);
+            i2 = ul.M(4.0f);
+        } else {
+            i2 = 0;
+            i3 = 0;
+        }
+        setPadding(i3, 0, i2, 0);
+        c(tL_starGiftUnique.getDocument(), tL_starGiftUnique);
+        this.b = (TL_stars.starGiftAttributeBackdrop) x4b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
+        this.c = (TL_stars.starGiftAttributePattern) x4b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
+        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = this.b;
+        n15 n15Var = this.e;
+        n15Var.e(stargiftattributebackdrop);
+        n15Var.f(this.c);
+    }
+
+    public final void b(boolean z, boolean z2) {
+        this.e.g(z, z2);
+        float f = z ? 0.9f : 1.0f;
+        gf0 gf0Var = this.f;
+        if (z2) {
+            gf0Var.animate().scaleX(f).scaleY(f).start();
+            return;
+        }
+        gf0Var.animate().cancel();
+        gf0Var.setScaleX(f);
+        gf0Var.setScaleY(f);
+    }
+
+    public final void c(TLRPC.Document document, TL_stars.StarGift starGift) {
+        gf0 gf0Var = this.f;
+        if (document == null) {
+            gf0Var.c();
+            this.n = null;
+        } else {
+            if (this.n == document) {
                 return;
             }
-            ia8Var.K.o(false);
-            return;
+            this.n = document;
+            TLRPC.PhotoSize x = df4.x(document.thumbs, ul.M(100.0f), false, null, false);
+            gf0Var.k(sr5.b(document), "100_100", sr5.c(x, document), "100_100", sr3.f(document, svb.a7, 0.3f, null), starGift);
         }
-        pa8 pa8Var = ia8Var.q0;
-        f4b f4bVar = this.a ? pa8Var.c : pa8Var.b;
-        if (f4bVar == null || !ia8Var.b()) {
-            return;
-        }
-        f4bVar.a();
+    }
+
+    public long getGiftId() {
+        return this.a;
     }
 }

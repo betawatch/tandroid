@@ -1,121 +1,103 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.animation.AnimatorSet;
+import android.os.SystemClock;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ky1 extends uea {
-    public final /* synthetic */ ChatActivityEnterView I;
+public final class ky1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ky1(ChatActivityEnterView chatActivityEnterView, final Context context, final bw1 bw1Var, kh7 kh7Var, final boolean z, TLRPC.Peer peer, TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers, final qe qeVar, hvb hvbVar) {
-        super(context);
-        this.I = chatActivityEnterView;
-        this.b = true;
-        this.c = (short) 150;
-        this.f = -1L;
-        this.j = new co((int[]) null);
-        e();
-        this.A = new ArrayList();
-        this.H = new ArrayList();
-        this.s = peer;
-        this.t = tL_channels_sendAsPeers;
-        k66 k66Var = new k66((byte) 22, context, this);
-        this.u = k66Var;
-        k66Var.setLayoutParams(j0f.c(-2.0f, -2));
-        setContentView(k66Var);
-        setWidth(-2);
-        setHeight(-2);
-        setBackgroundDrawable(null);
-        Drawable mutate = context.getDrawable(R.drawable.popup_fixed_alert4).mutate();
-        jwb.x(k66Var, mutate, lvb.G8, hvbVar, PorterDuff.Mode.MULTIPLY);
-        k66Var.setBackground(mutate);
-        Rect rect = new Rect();
-        mutate.getPadding(rect);
-        k66Var.setPadding(rect.left, rect.top, rect.right, rect.bottom);
-        int width = (int) ((bw1Var == null ? pl.q.x : bw1Var.m1.getWidth()) * 0.75f);
-        oea oeaVar = new oea(context, width, pl.M(450.0f));
-        this.p = oeaVar;
-        oeaVar.setOrientation(1);
-        TextView textView = new TextView(context);
-        this.q = textView;
-        jwb.X(textView, lvb.m5, hvbVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setText(ag6.M0(2131745272, null));
-        textView.setTypeface(pl.o(), 1);
-        int M = pl.M(18.0f);
-        textView.setPadding(M, pl.M(12.0f), M, pl.M(12.0f));
-        oeaVar.addView(textView);
-        FrameLayout frameLayout = new FrameLayout(context);
-        final ArrayList<TLRPC.TL_sendAsPeer> arrayList = tL_channels_sendAsPeers.peers;
-        td9 td9Var = new td9(context, null);
-        this.w = td9Var;
-        g96 g96Var = new g96();
-        this.x = g96Var;
-        td9Var.setLayoutManager(g96Var);
-        td9Var.setAdapter(new pea(hvbVar, arrayList, kh7Var, width, peer));
-        td9Var.j(new qea(this));
-        td9Var.setOnItemClickListener(new hd9(arrayList, context, bw1Var, z, qeVar) { // from class: nea
-            public final /* synthetic */ List b;
-            public final /* synthetic */ Context c;
-            public final /* synthetic */ bw1 d;
-            public final /* synthetic */ qe e;
-
-            {
-                this.e = qeVar;
-            }
-
-            @Override // hd9
-            public final void c(int i, View view) {
-                ky1.this.k(this.b, this.c, this.d, this.e, view, i);
-            }
-        });
-        td9Var.setOverScrollMode(2);
-        frameLayout.addView(td9Var);
-        View view = new View(context);
-        this.v = view;
-        Drawable drawable = context.getDrawable(R.drawable.header_shadow);
-        drawable.setAlpha(rt7.i2);
-        view.setBackground(drawable);
-        view.setAlpha(0.0f);
-        frameLayout.addView(view, j0f.c(4.0f, -1));
-        oeaVar.addView(frameLayout, j0f.c(-2.0f, -1));
-        k66Var.addView(oeaVar);
+    public /* synthetic */ ky1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
-    @Override // uea, n8, android.widget.PopupWindow
-    public final void dismiss() {
-        ArrayList arrayList = this.A;
-        ChatActivityEnterView chatActivityEnterView = this.I;
-        if (chatActivityEnterView.r0 != this) {
-            super.dismiss();
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        long j;
+        long j2;
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                ky1 ky1Var = chatActivityEnterView.g4;
+                if ((chatActivityEnterView.J0() && chatActivityEnterView.A()) || e.hasSheets(chatActivityEnterView.E3) || chatActivityEnterView.N2 || chatActivityEnterView.F0 == null || !chatActivityEnterView.Z3 || chatActivityEnterView.o3 || ul.D || ul.E) {
+                    return;
+                }
+                e02 e02Var = chatActivityEnterView.O3;
+                if (e02Var != null) {
+                    e02Var.Z0();
+                }
+                chatActivityEnterView.F0.requestFocus();
+                ul.G3(chatActivityEnterView.F0);
+                ul.r(ky1Var);
+                ul.f3(ky1Var, 100L);
+                return;
+            case 1:
+                yp3 yp3Var = chatActivityEnterView.y6;
+                if (yp3Var == null || !yp3Var.d) {
+                    j = 0;
+                } else {
+                    long j3 = yp3Var.e;
+                    if (j3 == 0) {
+                        j2 = 0;
+                    } else {
+                        j2 = j3 + yp3Var.a + (yp3Var.C ? 180L : 0L);
+                    }
+                    j = j2 - SystemClock.uptimeMillis();
+                }
+                if (j > 0) {
+                    ul.f3(this, j + 16);
+                    return;
+                }
+                chatActivityEnterView.C6 = null;
+                chatActivityEnterView.A6 = false;
+                chatActivityEnterView.B6 = true;
+                chatActivityEnterView.D6 = SystemClock.uptimeMillis();
+                yp3 yp3Var2 = chatActivityEnterView.y6;
+                if (yp3Var2 != null) {
+                    yp3Var2.c();
+                }
+                try {
+                    chatActivityEnterView.D1();
+                    return;
+                } finally {
+                    chatActivityEnterView.B6 = false;
+                    ul.f3(new mx1(chatActivityEnterView, (byte) 26), 450L);
+                }
+            case 2:
+                iy1 iy1Var = chatActivityEnterView.K0;
+                if (chatActivityEnterView.N2 || chatActivityEnterView.u3 || chatActivityEnterView.F0 == null || iy1Var == null) {
+                    return;
+                }
+                ip3 ip3Var = chatActivityEnterView.j1;
+                if (ip3Var == null || !ip3Var.s()) {
+                    if (chatActivityEnterView.F0.length() == 0) {
+                        return;
+                    }
+                    if (iy1Var.getVisibility() == 0 && iy1Var.getAlpha() >= 0.99f && chatActivityEnterView.p2.getVisibility() == 0 && chatActivityEnterView.g3 == null) {
+                        chatActivityEnterView.j1(iy1Var);
+                        return;
+                    }
+                }
+                int i = chatActivityEnterView.X6 + 1;
+                chatActivityEnterView.X6 = i;
+                if (i < 40) {
+                    ul.f3(this, 50L);
+                    return;
+                }
+                return;
+            default:
+                AnimatorSet animatorSet = chatActivityEnterView.W0;
+                if (animatorSet == null || animatorSet.isRunning()) {
+                    return;
+                }
+                chatActivityEnterView.W0.start();
+                return;
         }
-        chatActivityEnterView.r0 = null;
-        int i = 0;
-        if (!this.r) {
-            l(new axa[0]);
-            chatActivityEnterView.q0.a(true, true, 0.0f);
-            return;
-        }
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((axa) obj).d();
-        }
-        arrayList.clear();
-        super.dismiss();
     }
 }

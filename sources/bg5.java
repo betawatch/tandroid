@@ -1,152 +1,154 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class bg5 {
-    public float a;
-    public float b;
-    public float c;
-    public boolean e;
-    public final el0 f;
-    public final el0 g;
-    public boolean h;
-    public byte i;
-    public float d = 0.0f;
-    public float j = 0.0f;
+public final class bg5 extends be9 {
+    public qe2 c;
+    public final int d;
+    public ArrayList f;
+    public ob5 h;
+    public final td5 n;
+    public final ArrayList e = new ArrayList();
+    public boolean r = false;
 
-    public bg5(int i, int i2) {
-        el0 el0Var = new el0(6);
-        this.f = el0Var;
-        el0 el0Var2 = new el0(8);
-        this.g = el0Var2;
-        float f = i;
-        el0Var.a = f;
-        float f2 = i2;
-        el0Var.b = f2;
-        el0Var2.a = f;
-        el0Var2.b = f2;
-        el0Var.b();
-        el0Var2.b();
-        int i3 = lvb.hh;
-        el0Var.d.setColor(mo2.o(lvb.w0(null, i3, false), 38));
-        el0Var2.d.setColor(mo2.o(lvb.w0(null, i3, false), 38));
+    public bg5(qe2 qe2Var, int i, td5 td5Var) {
+        this.c = qe2Var;
+        this.d = i;
+        this.n = td5Var;
     }
 
-    public final void a(Canvas canvas, float f, float f2, View view) {
-        el0 el0Var = this.f;
-        Paint paint = el0Var.d;
-        if (rc6.e(512)) {
-            float f3 = (this.a * 0.4f) + 0.8f;
-            if (this.e || this.d != 0.0f) {
-                canvas.save();
-                float interpolation = j63.f.getInterpolation(this.d) * f3;
-                canvas.scale(interpolation, interpolation, f, f2);
-                if (!this.h) {
-                    byte b = this.i;
-                    float f4 = this.j;
-                    if (b != 1) {
-                        if (f4 != 1.0f) {
-                            float f5 = f4 + 0.10666667f;
-                            this.j = f5;
-                            if (f5 > 1.0f) {
-                                this.j = 1.0f;
-                            }
-                        }
-                    } else if (f4 != 0.0f) {
-                        float f6 = f4 - 0.10666667f;
-                        this.j = f6;
-                        if (f6 < 0.0f) {
-                            this.j = 0.0f;
-                        }
-                    }
-                    paint.setColor(mo2.o(mo2.f(this.j, lvb.w0(null, lvb.hh, false), lvb.w0(null, this.i == 2 ? lvb.jh : lvb.gh, false)), 38));
-                }
-                el0Var.e(this.a, 1.0f);
-                el0Var.a(f, f2, canvas, paint);
-                float f7 = this.a;
-                el0 el0Var2 = this.g;
-                el0Var2.e(f7, 1.0f);
-                el0Var2.a(f, f2, canvas, paint);
-                canvas.restore();
-            }
-            if (this.d != 0.0f) {
-                view.invalidate();
-            }
-        }
+    @Override // be9
+    public final boolean D(ef9 ef9Var) {
+        return false;
     }
 
-    public final float b() {
-        float f = (this.a * 0.2f) + 0.9f;
-        float interpolation = j63.g.getInterpolation(this.d);
-        return tg4.A(1.0f, interpolation, 1.0f, f * interpolation);
-    }
-
-    public final void c(double d) {
-        float f = ((float) d) / 80.0f;
-        float f2 = 0.0f;
-        if (!this.e) {
-            f = 0.0f;
-        }
-        if (f > 1.0f) {
-            f2 = 1.0f;
-        } else if (f >= 0.0f) {
-            f2 = f;
-        }
-        this.b = f2;
-        this.c = (f2 - this.a) / 200.0f;
-    }
-
-    public final void d(int i) {
-        this.h = true;
-        this.f.d.setColor(i);
-    }
-
-    public final void e(View view, boolean z) {
-        if (this.e != z) {
-            view.invalidate();
-        }
-        this.e = z;
-    }
-
-    public final void f() {
-        float f = this.b;
-        float f2 = this.a;
-        if (f != f2) {
-            float f3 = this.c;
-            float f4 = (16.0f * f3) + f2;
-            this.a = f4;
-            if (f3 > 0.0f) {
-                if (f4 > f) {
-                    this.a = f;
-                }
-            } else if (f4 < f) {
-                this.a = f;
-            }
-        }
-        boolean z = this.e;
-        float f5 = this.d;
+    public final void E(ae5 ae5Var, boolean z) {
         if (z) {
-            if (f5 != 1.0f) {
-                float f6 = f5 + 0.045714285f;
-                this.d = f6;
-                if (f6 > 1.0f) {
-                    this.d = 1.0f;
+            if (ae5Var.getRenderer() == null) {
+                ae5Var.setRenderer(te5.c(this.f, this.h, null, null, ae5Var, ae5Var.getParticipant(), this.c, this.n));
+            }
+        } else if (ae5Var.getRenderer() != null) {
+            ae5Var.getRenderer().setTabletGridView(null);
+            ae5Var.setRenderer(null);
+        }
+    }
+
+    public final int F() {
+        ce9 ce9Var = this.n.b4;
+        int size = this.e.size();
+        return size <= 1 ? ce9Var.getMeasuredHeight() : size <= 4 ? ce9Var.getMeasuredHeight() / 2 : (int) (ce9Var.getMeasuredHeight() / 2.5f);
+    }
+
+    public final void G(ArrayList arrayList, ob5 ob5Var) {
+        this.f = arrayList;
+        this.h = ob5Var;
+    }
+
+    public final void H(ce9 ce9Var, boolean z, boolean z2) {
+        this.r = z;
+        if (z2) {
+            for (int i = 0; i < ce9Var.getChildCount(); i++) {
+                View childAt = ce9Var.getChildAt(i);
+                if (childAt instanceof ae5) {
+                    ae5 ae5Var = (ae5) childAt;
+                    if (ae5Var.getParticipant() != null) {
+                        E(ae5Var, z);
+                    }
+                }
+            }
+        }
+    }
+
+    public final void I(ce9 ce9Var, boolean z) {
+        if (this.c == null) {
+            return;
+        }
+        ArrayList arrayList = this.e;
+        if (!z) {
+            arrayList.clear();
+            arrayList.addAll(this.c.f);
+            f();
+        } else {
+            ArrayList arrayList2 = new ArrayList();
+            arrayList2.addAll(arrayList);
+            arrayList.clear();
+            arrayList.addAll(this.c.f);
+            p48.a(new z62(this, arrayList2, (byte) 3), true).c(this);
+            ul.X3(ce9Var);
+        }
+    }
+
+    @Override // ie9
+    public final int b() {
+        return this.e.size();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0027, code lost:
+    
+        if (r7 != 1) goto L10;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0038  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0066  */
+    /* JADX WARN: Removed duplicated region for block: B:27:? A[RETURN, SYNTHETIC] */
+    @Override // ie9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(ef9 ef9Var, int i) {
+        int i2;
+        ae5 ae5Var = (ae5) ef9Var.a;
+        re2 participant = ae5Var.getParticipant();
+        ArrayList arrayList = this.e;
+        re2 re2Var = (re2) arrayList.get(i);
+        TLRPC.GroupCallParticipant groupCallParticipant = ((re2) arrayList.get(i)).a;
+        int size = arrayList.size();
+        if (size > 1 && size != 2) {
+            i2 = 3;
+            if (size == 3) {
+                if (i != 0) {
+                }
+            }
+            ae5Var.a = i2;
+            ae5Var.b = this;
+            if (ae5Var.getMeasuredHeight() != F()) {
+                ae5Var.requestLayout();
+            }
+            k5.a(this.d);
+            TLRPC.Peer peer = this.c.J;
+            ae5Var.d = re2Var;
+            if (participant == null && !participant.equals(re2Var) && ae5Var.e && ae5Var.getRenderer() != null) {
+                E(ae5Var, false);
+                E(ae5Var, true);
+                return;
+            } else {
+                if (ae5Var.getRenderer() == null) {
+                    ae5Var.getRenderer().j(true);
                     return;
                 }
                 return;
             }
-            return;
         }
-        if (f5 != 0.0f) {
-            float f7 = f5 - 0.045714285f;
-            this.d = f7;
-            if (f7 < 0.0f) {
-                this.d = 0.0f;
-            }
+        i2 = 6;
+        ae5Var.a = i2;
+        ae5Var.b = this;
+        if (ae5Var.getMeasuredHeight() != F()) {
         }
+        k5.a(this.d);
+        TLRPC.Peer peer2 = this.c.J;
+        ae5Var.d = re2Var;
+        if (participant == null) {
+        }
+        if (ae5Var.getRenderer() == null) {
+        }
+    }
+
+    @Override // ie9
+    public final ef9 x(ViewGroup viewGroup, int i) {
+        return new md9(new nd5(this, viewGroup.getContext()));
     }
 }

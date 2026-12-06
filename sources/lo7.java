@@ -1,61 +1,39 @@
 // default package
 
-import java.util.Arrays;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class lo7 {
-    public final short a;
-    public boolean b;
-    public boolean c;
-    public byte[] d;
-    public int e;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class lo7 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mo7 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public lo7(int i) {
-        this.a = i;
-        byte[] bArr = new byte[rt7.O1];
-        this.d = bArr;
-        bArr[2] = 1;
+    public /* synthetic */ lo7(mo7 mo7Var, byte b) {
+        this.a = b;
+        this.b = mo7Var;
     }
 
-    public final void a(int i, int i2, byte[] bArr) {
-        if (this.b) {
-            int i3 = i2 - i;
-            byte[] bArr2 = this.d;
-            int length = bArr2.length;
-            int i4 = this.e + i3;
-            if (length < i4) {
-                bArr2 = Arrays.copyOf(bArr2, i4 << 1);
-                this.d = bArr2;
-            }
-            System.arraycopy(bArr, i, bArr2, this.e, i3);
-            this.e += i3;
-        }
-    }
-
-    public final boolean b(int i) {
-        if (!this.b) {
-            return false;
-        }
-        this.e -= i;
-        this.b = false;
-        this.c = true;
-        return true;
-    }
-
-    public final void c() {
-        this.b = false;
-        this.c = false;
-    }
-
-    public final void d(int i) {
-        q4f.p(!this.b);
-        boolean z = i == this.a;
-        this.b = z;
-        if (z) {
-            this.e = 3;
-            this.c = false;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        mo7 mo7Var = this.b;
+        switch (b) {
+            case 0:
+                mo7Var.d.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mo7Var.n = floatValue;
+                View view = mo7Var.b;
+                view.setAlpha(1.0f - floatValue);
+                view.setScaleX(1.0f - mo7Var.n);
+                view.setScaleY(1.0f - mo7Var.n);
+                mo7Var.c.setColorFilter(new PorterDuffColorFilter(qo2.f(mo7Var.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
+                mo7Var.a.invalidate();
+                break;
         }
     }
 }

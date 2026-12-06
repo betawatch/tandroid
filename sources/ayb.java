@@ -1,96 +1,142 @@
 // default package
 
+import android.R;
 import android.content.Context;
-import android.graphics.BlendMode;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Paint;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
-import android.os.Build;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.util.StateSet;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ayb extends sd9 {
-    public final Context c;
-    public final /* synthetic */ cyb d;
+public final class ayb extends View {
+    public hsb a;
+    public hsb b;
+    public boolean c;
+    public final zm d;
+    public final kg0 e;
+    public final ColorMatrixColorFilter f;
+    public final Paint h;
+    public final Paint n;
+    public final /* synthetic */ jyb r;
 
-    public ayb(cyb cybVar, Context context) {
-        this.d = cybVar;
-        this.c = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ayb(jyb jybVar, Context context) {
+        super(context);
+        this.r = jybVar;
+        this.d = new zm(this, 0L, 350L, n63.h);
+        kg0 Y = svb.Y(285212671, 8, 8);
+        this.e = Y;
+        this.h = new Paint(1);
+        this.n = new Paint(1);
+        Y.setCallback(this);
+        ColorMatrix colorMatrix = new ColorMatrix();
+        ul.i(colorMatrix, 0.35f);
+        ul.n2(colorMatrix, 0.9f);
+        this.f = new ColorMatrixColorFilter(colorMatrix);
     }
 
-    @Override // sd9
-    public final boolean D(ue9 ue9Var) {
-        return false;
-    }
-
-    @Override // yd9
-    public final int b() {
-        ArrayList arrayList = this.d.W0;
-        if (arrayList != null) {
-            return arrayList.size();
+    public final CharSequence a() {
+        hsb hsbVar = this.a;
+        if (hsbVar != null) {
+            return hsbVar.i();
         }
-        return 0;
+        return null;
     }
 
-    @Override // yd9
-    public final int d(int i) {
-        return 0;
-    }
-
-    @Override // yd9
-    public final void t(ue9 ue9Var, int i) {
-        BlendMode blendMode;
-        a88 a88Var = (a88) ue9Var.a;
-        cyb cybVar = this.d;
-        a88Var.setPattern((TLRPC.TL_wallPaper) cybVar.W0.get(i));
-        a88Var.getImageReceiver().p1 = new PorterDuffColorFilter(cybVar.l1, cybVar.u1);
-        if (Build.VERSION.SDK_INT >= 29) {
-            int i2 = 0;
-            if (cybVar.b == 1) {
-                int C0 = lvb.C0(lvb.Ge);
-                long j = cybVar.w.l;
-                int i3 = (int) j;
-                if (i3 != 0) {
-                    i2 = i3;
-                } else if (j == 0) {
-                    i2 = C0;
-                }
-            } else if (cybVar.D1 instanceof d4d) {
-                i2 = cybVar.e1;
-            }
-            if (i2 == 0 || cybVar.n1 < 0.0f) {
-                a88Var.getImageReceiver().P(null);
-                return;
-            }
-            ImageReceiver imageReceiver = cybVar.z0.getImageReceiver();
-            blendMode = BlendMode.SOFT_LIGHT;
-            imageReceiver.P(blendMode);
+    public final void b(SpannableStringBuilder spannableStringBuilder, boolean z) {
+        boolean z2;
+        if (spannableStringBuilder != null) {
+            this.b = new hsb(spannableStringBuilder, 12.0f, null);
+            z2 = true;
+        } else {
+            z2 = false;
         }
+        this.c = z2;
+        if (!z) {
+            this.d.f(z2, true);
+        }
+        invalidate();
     }
 
-    @Override // yd9
-    public final ue9 x(ViewGroup viewGroup, int i) {
-        int i2 = this.d.J1;
-        zxb zxbVar = new zxb(this);
-        a88 a88Var = new a88(this.c);
-        a88Var.H = new RectF();
-        int i3 = nic.t0;
-        a88Var.K = i3;
-        a88Var.setRoundRadius(pl.M(6.0f));
-        a88Var.V = i2;
-        a88Var.U = zxbVar;
-        RadialProgress2 radialProgress2 = new RadialProgress2(a88Var, null);
-        a88Var.I = radialProgress2;
-        radialProgress2.p(pl.M(30.0f), pl.M(30.0f), pl.M(70.0f), pl.M(70.0f));
-        a88Var.R = new Paint(3);
-        a88Var.T = os3.q(i3).k();
-        a88Var.setOutlineProvider(new gj((byte) 7));
-        a88Var.setClipToOutline(true);
-        return new dd9(a88Var);
+    public final void c(CharSequence charSequence) {
+        this.a = new hsb(charSequence, 14.0f, ul.o());
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float height = getHeight() / 2.0f;
+        RectF rectF = ul.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        jyb jybVar = this.r;
+        zxb zxbVar = jybVar.z0;
+        kxb kxbVar = jybVar.a;
+        svb.s(this, zxbVar, kxbVar);
+        Paint e = kxbVar.e("paintChatActionBackground");
+        ColorFilter colorFilter = e.getColorFilter();
+        e.setColorFilter(this.f);
+        canvas.drawRoundRect(rectF, height, height, e);
+        e.setColorFilter(colorFilter);
+        if (jybVar.O1) {
+            float f = jybVar.p1;
+            if (f > 0.0f) {
+                int o = qo2.o(-16777216, (int) (f * 255.0f * jybVar.q1));
+                Paint paint = this.n;
+                paint.setColor(o);
+                canvas.drawRoundRect(rectF, height, height, paint);
+            }
+        }
+        Paint paint2 = this.h;
+        paint2.setColor(520093695);
+        canvas.drawRoundRect(rectF, height, height, paint2);
+        float d = this.d.d(this.c);
+        hsb hsbVar = this.a;
+        if (hsbVar != null) {
+            hsbVar.p = getWidth() - ul.M(14.0f);
+            hsbVar.c((getWidth() - this.a.j()) / 2.0f, ((ul.M(24.0f) * 0.0f) + (getHeight() / 2.0f)) - (ul.M(7.0f) * d), 1.0f, -1, canvas);
+        }
+        if (this.b != null) {
+            canvas.save();
+            canvas.scale(d, d, getWidth() / 2.0f, (getHeight() / 2.0f) + ul.M(11.0f));
+            hsb hsbVar2 = this.b;
+            hsbVar2.p = getWidth() - ul.M(14.0f);
+            hsbVar2.c((getWidth() - this.b.j()) / 2.0f, ul.M(11.0f) + (0.0f * ul.M(24.0f)) + (getHeight() / 2.0f), 1.0f, svb.r1(0.75f, -1), canvas);
+            canvas.restore();
+        }
+        int width = getWidth();
+        int height2 = getHeight();
+        kg0 kg0Var = this.e;
+        kg0Var.setBounds(0, 0, width, height2);
+        kg0Var.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int action = motionEvent.getAction();
+        kg0 kg0Var = this.e;
+        if (action == 0) {
+            kg0Var.setHotspot(motionEvent.getX(), motionEvent.getY());
+            kg0Var.setState(new int[]{R.attr.state_enabled, R.attr.state_pressed});
+            z = true;
+        } else {
+            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                kg0Var.setState(StateSet.NOTHING);
+            }
+            z = false;
+        }
+        return super.onTouchEvent(motionEvent) || z;
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.e || super.verifyDrawable(drawable);
     }
 }

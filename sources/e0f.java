@@ -1,8 +1,45 @@
 // default package
 
-import java.util.RandomAccess;
+import android.content.Context;
+import com.google.android.gms.tasks.TaskExecutors;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class e0f extends lre implements v8f, RandomAccess {
+public abstract class e0f {
+    public static void a(String str, q36 q36Var, p36 p36Var) {
+        b(str, q36Var, p36Var, false);
+    }
+
+    public static void b(String str, q36 q36Var, p36 p36Var, boolean z) {
+        if (z) {
+            try {
+                Context context = a.b;
+                synchronized (gl7.b) {
+                    try {
+                        gl7.d(context, TaskExecutors.MAIN_THREAD);
+                    } finally {
+                    }
+                }
+            } catch (IllegalStateException e) {
+                if (!z) {
+                    b(str, q36Var, p36Var, true);
+                    return;
+                } else {
+                    p36Var.n(e);
+                    if4.g(e, false);
+                    return;
+                }
+            } catch (Exception e2) {
+                p36Var.n(e2);
+                if4.g(e2, true);
+                return;
+            } catch (Throwable th) {
+                p36Var.n(null);
+                if4.g(th, false);
+                return;
+            }
+        }
+        f0f.a().c(str).addOnSuccessListener(new d45((Object) q36Var, (byte) 20)).addOnFailureListener(new d45((Object) p36Var, (byte) 21));
+    }
 }

@@ -1,238 +1,82 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.text.TextPaint;
+import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.widget.EditText;
+import android.widget.TextView;
+import java.io.File;
+import org.telegram.messenger.ApplicationLoaderImpl;
+import org.telegram.messenger.a;
+import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class h3d extends View {
-    public ObjectAnimator E;
-    public final View F;
-    public int[] G;
-    public final t20 H;
-    public final Paint I;
-    public float J;
-    public final hvb a;
-    public final Paint b;
-    public final Paint c;
-    public final TextPaint d;
-    public final Paint e;
-    public String f;
-    public int h;
-    public int n;
-    public final RectF r;
-    public boolean s;
-    public final Canvas w;
-    public final Bitmap x;
-    public float y;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class h3d implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    public h3d(Context context, boolean z, View view, hvb hvbVar) {
-        super(context);
-        this.G = new int[4];
-        this.H = new t20(this);
-        this.I = new Paint(1);
-        this.a = hvbVar;
-        this.r = new RectF();
-        if (z) {
-            Bitmap createBitmap = Bitmap.createBitmap(pl.M(18.0f), pl.M(18.0f), Bitmap.Config.ARGB_4444);
-            this.x = createBitmap;
-            this.w = new Canvas(createBitmap);
-        }
-        this.F = view;
-        TextPaint textPaint = new TextPaint(1);
-        this.d = textPaint;
-        textPaint.setTextSize(pl.M(14.0f));
-        textPaint.setTypeface(pl.o());
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(pl.M(2.0f));
-        paint.setColor(0);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
-        paint.setXfermode(new PorterDuffXfermode(mode));
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        paint2.setColor(0);
-        paint2.setXfermode(new PorterDuffXfermode(mode));
-        this.e = new Paint(1);
+    public /* synthetic */ h3d(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
-    private void setProgress(float f) {
-        if (this.y == f) {
-            return;
-        }
-        this.y = f;
-        invalidate();
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (z == this.s) {
-            return;
-        }
-        this.s = z;
-        if (z2) {
-            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, this.H, z ? 1.0f : 0.0f);
-            this.E = ofFloat;
-            ofFloat.setDuration(300L);
-            this.E.start();
-            return;
-        }
-        ObjectAnimator objectAnimator = this.E;
-        if (objectAnimator != null) {
-            objectAnimator.cancel();
-        }
-        this.y = z ? 1.0f : 0.0f;
-        invalidate();
-    }
-
-    public final void b(int i, int i2) {
-        int[] iArr = this.G;
-        if (iArr == null) {
-            iArr = new int[4];
-            this.G = iArr;
-        }
-        iArr[i] = i2;
-        invalidate();
-    }
-
-    public TextPaint getTextPaint() {
-        return this.d;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        Canvas canvas2 = canvas;
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.r;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        View view = this.F;
-        hvb hvbVar = this.a;
-        lvb.s(this, view, hvbVar);
-        float measuredHeight2 = getMeasuredHeight() / 2;
-        float measuredHeight3 = getMeasuredHeight() / 2;
-        Paint e = hvbVar != null ? hvbVar.e("paintChatActionBackground") : null;
-        if (e == null) {
-            e = lvb.T0("paintChatActionBackground");
-        }
-        canvas2.drawRoundRect(rectF, measuredHeight2, measuredHeight3, e);
-        if (hvbVar == null ? lvb.b1() : hvbVar.h()) {
-            float measuredHeight4 = getMeasuredHeight() / 2;
-            float measuredHeight5 = getMeasuredHeight() / 2;
-            Paint e2 = hvbVar != null ? hvbVar.e("paintChatActionBackgroundDarken") : null;
-            if (e2 == null) {
-                e2 = lvb.T0("paintChatActionBackgroundDarken");
-            }
-            canvas2.drawRoundRect(rectF, measuredHeight4, measuredHeight5, e2);
-        }
-        if (this.J > 0.0f) {
-            canvas2.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, this.I);
-        }
-        int i = lvb.Zc;
-        int v0 = lvb.v0(i, hvbVar);
-        TextPaint textPaint = this.d;
-        textPaint.setColor(v0);
-        int D = xq8.D(28.0f, getMeasuredWidth() - this.h, 2);
-        canvas2.drawText(this.f, pl.M(28.0f) + D, pl.M(21.0f), textPaint);
-        canvas2.save();
-        canvas2.translate(D, pl.M(7.0f));
-        Bitmap bitmap = this.x;
-        int i2 = 0;
-        Paint paint = this.e;
-        if (bitmap != null) {
-            float f2 = this.y;
-            float f3 = f2 / 0.5f;
-            if (f2 <= 0.5f) {
-                f = f3;
-            } else {
-                f3 = 2.0f - f3;
-                f = 1.0f;
-            }
-            float M = pl.M(1.0f) * f3;
-            rectF.set(M, M, pl.M(18.0f) - M, pl.M(18.0f) - M);
-            bitmap.eraseColor(0);
-            paint.setColor(lvb.v0(i, hvbVar));
-            float width = rectF.width() / 2.0f;
-            float height = rectF.height() / 2.0f;
-            Canvas canvas3 = this.w;
-            canvas3.drawRoundRect(rectF, width, height, paint);
-            if (f != 1.0f) {
-                float min = Math.min(pl.M(7.0f), (pl.M(7.0f) * f) + M);
-                rectF.set(pl.M(2.0f) + min, pl.M(2.0f) + min, pl.M(16.0f) - min, pl.M(16.0f) - min);
-                canvas3.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, this.b);
-            }
-            if (this.y > 0.5f) {
-                float f4 = 1.0f - f3;
-                Paint paint2 = this.c;
-                canvas3.drawLine(pl.M(7.3f), pl.M(13.0f), (int) (pl.M(7.3f) - (pl.M(2.5f) * f4)), (int) (pl.M(13.0f) - (pl.M(2.5f) * f4)), paint2);
-                canvas3.drawLine(pl.M(7.3f), pl.M(13.0f), (int) ((pl.M(6.0f) * f4) + pl.M(7.3f)), (int) (pl.M(13.0f) - (pl.M(6.0f) * f4)), paint2);
-            }
-            canvas2.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
-        } else {
-            rectF.set(0.0f, 0.0f, pl.M(18.0f), pl.M(18.0f));
-            int[] iArr = this.G;
-            if (iArr[3] != 0) {
-                while (i2 < 4) {
-                    paint.setColor(this.G[i2]);
-                    RectF rectF2 = rectF;
-                    canvas2.drawArc(rectF2, (i2 * 90) - 90, 90.0f, true, paint);
-                    i2++;
-                    rectF = rectF2;
-                    canvas2 = canvas;
-                }
-            } else {
-                RectF rectF3 = rectF;
-                if (iArr[2] != 0) {
-                    while (i2 < 3) {
-                        paint.setColor(this.G[i2]);
-                        RectF rectF4 = rectF3;
-                        canvas.drawArc(rectF4, (i2 * rt7.E1) - 90, 120.0f, true, paint);
-                        rectF3 = rectF4;
-                        i2++;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        int i = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                i3d i3dVar = (i3d) obj;
+                EditText editText = i3dVar.a;
+                TextView[] textViewArr = i3dVar.O;
+                TextView textView = textViewArr[i];
+                if (textView != null && !TextUtils.isEmpty(textView.getText())) {
+                    String charSequence = textViewArr[i].getText().toString();
+                    editText.setText(charSequence);
+                    editText.setSelection(charSequence.length());
+                    i3dVar.a();
+                    i3dVar.a();
+                    Runnable runnable = i3dVar.r;
+                    if (runnable != null) {
+                        editText.post(runnable);
+                        break;
                     }
-                } else if (iArr[1] != 0) {
-                    while (i2 < 2) {
-                        paint.setColor(this.G[i2]);
-                        RectF rectF5 = rectF3;
-                        canvas.drawArc(rectF5, (i2 * rt7.J2) - 90, 180.0f, true, paint);
-                        i2++;
-                        rectF3 = rectF5;
+                }
+                break;
+            default:
+                gic gicVar = (gic) obj;
+                int i2 = gicVar.b.i.q;
+                if (i2 != 2) {
+                    if (i2 != 3) {
+                        File g = a.a.g();
+                        if (g != null) {
+                            ul.u2(g, "Telegram.apk", "application/vnd.android.package-archive", gicVar.d, null, false);
+                            break;
+                        }
+                    } else {
+                        ((ApplicationLoaderImpl) a.a).getClass();
+                        si0 e = si0.e();
+                        if (e.j) {
+                            HttpGetFileTask httpGetFileTask = e.l;
+                            if (httpGetFileTask != null) {
+                                httpGetFileTask.cancel(false);
+                            }
+                            e.j = false;
+                            yt7.e().k(yt7.V4, new Object[0]);
+                        }
+                        gicVar.updateAppUpdateViews(i, true);
+                        break;
                     }
                 } else {
-                    canvas2 = canvas;
-                    paint.setColor(iArr[0]);
-                    canvas2.drawRoundRect(rectF3, rectF3.width() / 2.0f, rectF3.height() / 2.0f, paint);
+                    ((ApplicationLoaderImpl) a.a).getClass();
+                    si0.e().b(false);
+                    gicVar.updateAppUpdateViews(i, true);
+                    break;
                 }
-            }
-            canvas2 = canvas;
+                break;
         }
-        canvas2.restore();
-    }
-
-    @Override // android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(xq8.E(56.0f, this.n, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(32.0f), TLObject.FLAG_30));
-    }
-
-    public void setDimAmount(float f) {
-        this.J = f;
-        this.I.setColor(mo2.o(-16777216, (int) (f * 255.0f)));
-        invalidate();
     }
 }

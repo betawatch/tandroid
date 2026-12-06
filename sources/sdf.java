@@ -1,32 +1,7 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class sdf {
-    public static boolean a(zha zhaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof nqd) {
-            collection = ((nqd) collection).zza();
-        }
-        boolean z = false;
-        if (!(collection instanceof Set) || collection.size() <= zhaVar.size()) {
-            Iterator it = collection.iterator();
-            while (it.hasNext()) {
-                z |= zhaVar.remove(it.next());
-            }
-            return z;
-        }
-        Iterator<E> it2 = zhaVar.iterator();
-        while (it2.hasNext()) {
-            if (collection.contains(it2.next())) {
-                it2.remove();
-                z = true;
-            }
-        }
-        return z;
-    }
+public interface sdf {
+    void a(bec becVar);
 }

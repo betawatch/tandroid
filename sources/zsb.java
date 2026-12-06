@@ -1,32 +1,60 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class zsb extends MetricAffectingSpan {
-    public TextPaint a;
+public final class zsb extends atb {
+    public Drawable E;
+    public int F;
+    public boolean G;
+    public final nvb x;
+    public ColorDrawable y;
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        textPaint.setColor(textPaint2.getColor());
-        textPaint.setTypeface(textPaint2.getTypeface());
-        textPaint.setFlags(textPaint2.getFlags());
-        textPaint.setTextSize(textPaint2.getTextSize());
-        textPaint.baselineShift = textPaint2.baselineShift;
-        textPaint.bgColor = textPaint2.bgColor;
+    public zsb(Context context, nvb nvbVar) {
+        super(context, nvbVar);
+        this.x = nvbVar;
     }
 
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        textPaint.setColor(textPaint2.getColor());
-        textPaint.setTypeface(textPaint2.getTypeface());
-        textPaint.setFlags(textPaint2.getFlags());
-        textPaint.setTextSize(textPaint2.getTextSize());
-        textPaint.baselineShift = textPaint2.baselineShift;
-        textPaint.bgColor = textPaint2.bgColor;
+    public void setBackground(boolean z) {
+        Context context = getContext();
+        int i = z ? R.drawable.greydivider_bottom : R.drawable.greydivider;
+        int i2 = svb.b7;
+        nvb nvbVar = this.x;
+        Drawable W0 = svb.W0(context, i, svb.w0(i2, nvbVar));
+        ColorDrawable colorDrawable = new ColorDrawable(svb.w0(svb.a7, nvbVar));
+        this.y = colorDrawable;
+        this.E = W0;
+        uo2 uo2Var = new uo2(colorDrawable, W0, 0, 0);
+        uo2Var.x = true;
+        setBackground(uo2Var);
+    }
+
+    @Override // atb, kvb
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            ColorDrawable colorDrawable = this.y;
+            nvb nvbVar = this.x;
+            if (colorDrawable != null) {
+                colorDrawable.setColor(svb.w0(svb.a7, nvbVar));
+            }
+            if (this.E != null) {
+                int w0 = svb.w0(svb.b7, nvbVar);
+                if (w0 == this.F && this.G) {
+                    return;
+                }
+                this.F = w0;
+                this.G = true;
+                this.E.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.MULTIPLY));
+            }
+        } catch (Exception e) {
+            if4.g(e, true);
+        }
     }
 }

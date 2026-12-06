@@ -1,40 +1,54 @@
 // default package
 
 import android.os.Bundle;
-import android.os.ResultReceiver;
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class k43 {
-    public static s23 a(String str, String str2) {
-        return yv5.a(str, "CREATE_CANCELED") ? new q23(str2) : yv5.a(str, "CREATE_INTERRUPTED") ? new u23(str2) : new r23(str2, (byte) 2);
-    }
+public final class k43 extends c4 {
+    public static final Parcelable.Creator<k43> CREATOR = new k41((byte) 13);
+    public final String a;
+    public final Bundle b;
+    public final Bundle c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    public static qy4 b(String str, String str2) {
-        if (str != null) {
-            int hashCode = str.hashCode();
-            if (hashCode != -1567968963) {
-                if (hashCode != -154594663) {
-                    if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
-                        return new ws7(str2);
-                    }
-                } else if (str.equals("GET_INTERRUPTED")) {
-                    return new ry4(str2);
-                }
-            } else if (str.equals("GET_CANCELED_TAG")) {
-                return new ny4(str2);
-            }
+    public k43(String str, Bundle bundle, Bundle bundle2, String str2, String str3, String str4) {
+        str.getClass();
+        bundle.getClass();
+        bundle2.getClass();
+        str2.getClass();
+        str3.getClass();
+        str4.getClass();
+        this.a = str;
+        this.b = bundle;
+        this.c = bundle2;
+        this.d = str2;
+        this.e = str3;
+        this.f = str4;
+        boolean z = (vkb.h(str3) || vkb.h(str4)) ? false : true;
+        boolean z2 = !vkb.h(str) && str3.length() == 0 && str4.length() == 0;
+        if (z || z2) {
+            return;
         }
-        return new py4(str2, (byte) 2);
+        StringBuilder sb = new StringBuilder(String.valueOf(str4).length() + String.valueOf(str).length() + 31 + String.valueOf(str3).length() + 19 + 69);
+        ez6.u(sb, "Either type: ", str, ", or requestType: ", str3);
+        eg6.i(ez6.o(" and protocolType: ", str4, " must be specified, but at least one contains an invalid blank value.", sb));
+        throw null;
     }
 
-    public static void c(ResultReceiver resultReceiver, String str, String str2) {
-        resultReceiver.getClass();
-        Bundle bundle = new Bundle();
-        bundle.putBoolean("FAILURE_RESPONSE", true);
-        bundle.putString("EXCEPTION_TYPE", str);
-        bundle.putString("EXCEPTION_MESSAGE", str2);
-        resultReceiver.send(ConnectionsManager.DEFAULT_DATACENTER_ID, bundle);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 1, this.a);
+        u6f.b(parcel, 2, this.b);
+        u6f.b(parcel, 3, this.c);
+        u6f.l(parcel, 4, this.d);
+        u6f.l(parcel, 5, this.e);
+        u6f.l(parcel, 6, this.f);
+        u6f.s(parcel, r);
     }
 }

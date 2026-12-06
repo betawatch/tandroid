@@ -1,31 +1,45 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final /* synthetic */ class dd4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kf b;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ nd4 c;
 
-    public /* synthetic */ dd4(kf kfVar, byte b) {
+    public /* synthetic */ dd4(String str, nd4 nd4Var, byte b) {
         this.a = b;
-        this.b = kfVar;
+        this.b = str;
+        this.c = nd4Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        kf kfVar = this.b;
+        nd4 nd4Var = this.c;
+        String str = this.b;
         switch (b) {
             case 0:
-                ((ld4) kfVar.c).a(kfVar.b, -4, (ArrayList) kfVar.d);
-                break;
-            case 1:
-                ((ld4) kfVar.c).a(kfVar.b, -3, (ArrayList) kfVar.d);
+                pd4 h = kd4.h(str);
+                h.b();
+                nd4 nd4Var2 = h.l;
+                if (nd4Var2 != null && nd4Var2.c == nd4Var.c) {
+                    h.l = null;
+                }
+                h.b.add(nd4Var);
+                h.c();
+                if (h.h) {
+                    kd4.e.cancelRunnable(h.d);
+                    h.g = false;
+                    h.h = false;
+                }
+                h.d(1000L);
                 break;
             default:
-                ((ld4) kfVar.c).a(kfVar.b, -4, (ArrayList) kfVar.d);
+                pd4 h2 = kd4.h(str);
+                h2.b();
+                h2.l = nd4Var;
+                h2.c();
                 break;
         }
     }

@@ -1,364 +1,121 @@
 // default package
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedList;
+import android.content.Context;
+import android.os.Build;
+import android.os.Process;
+import android.os.WorkSource;
+import android.util.Log;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class tbd extends d7d {
-    public final LinkedList b;
-    public final bd8 c;
-    public boolean d;
-    public b7d e;
-    public boolean f;
+public abstract class tbd {
+    public static final Method a;
+    public static final Method b;
+    public static final Method c;
+    public static final Method d;
+    public static Boolean e;
 
-    public tbd(x6d x6dVar) {
-        super("WritingThread", x6dVar, 2);
-        this.b = new LinkedList();
-        this.c = x6dVar.u;
-    }
-
-    @Override // d7d
-    public final void a() {
+    static {
+        Method method;
+        Method method2;
+        Method method3;
+        Method method4;
+        Class<?> cls = Integer.TYPE;
+        Process.myUid();
         try {
-            c();
-        } catch (Throwable th) {
-            y6d y6dVar = new y6d(39, "An uncaught throwable was detected in the writing thread: " + th.getMessage(), th);
-            bl4 bl4Var = this.a.d;
-            bl4Var.e(y6dVar);
-            ArrayList arrayList = (ArrayList) bl4Var.u();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                u75 u75Var = (u75) obj;
-                try {
-                    try {
-                        u75Var.getClass();
-                    } catch (Throwable unused) {
-                    }
-                } catch (Throwable unused2) {
-                    u75Var.getClass();
-                }
-            }
+            method = WorkSource.class.getMethod("add", cls);
+        } catch (Exception unused) {
+            method = null;
         }
-        synchronized (this) {
-            this.f = true;
-            notifyAll();
-        }
-        d();
-    }
-
-    public final void b() {
+        a = method;
         try {
-            this.a.i.flush();
-            synchronized (this) {
-            }
-        } catch (IOException e) {
-            y6d y6dVar = new y6d(27, "Flushing frames to the server failed: " + e.getMessage(), e);
-            bl4 bl4Var = this.a.d;
-            bl4Var.e(y6dVar);
-            ArrayList arrayList = (ArrayList) bl4Var.u();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                u75 u75Var = (u75) obj;
-                try {
-                    try {
-                        u75Var.getClass();
-                    } catch (Throwable unused) {
-                        u75Var.getClass();
-                    }
-                } catch (Throwable unused2) {
-                }
-            }
-            throw y6dVar;
+            method2 = WorkSource.class.getMethod("add", cls, String.class);
+        } catch (Exception unused2) {
+            method2 = null;
         }
+        b = method2;
+        try {
+            method3 = WorkSource.class.getMethod("size", null);
+        } catch (Exception unused3) {
+            method3 = null;
+        }
+        c = method3;
+        try {
+            WorkSource.class.getMethod("get", cls);
+        } catch (Exception unused4) {
+        }
+        try {
+            WorkSource.class.getMethod("getName", cls);
+        } catch (Exception unused5) {
+        }
+        if (Build.VERSION.SDK_INT >= 28) {
+            try {
+                WorkSource.class.getMethod("createWorkChain", null);
+            } catch (Exception e2) {
+                Log.w("WorkSourceUtil", "Missing WorkChain API createWorkChain", e2);
+            }
+        }
+        if (Build.VERSION.SDK_INT >= 28) {
+            try {
+                Class.forName("android.os.WorkSource$WorkChain").getMethod("addNode", cls, String.class);
+            } catch (Exception e3) {
+                Log.w("WorkSourceUtil", "Missing WorkChain class", e3);
+            }
+        }
+        if (Build.VERSION.SDK_INT >= 28) {
+            try {
+                method4 = WorkSource.class.getMethod("isEmpty", null);
+                try {
+                    method4.setAccessible(true);
+                } catch (Exception unused6) {
+                }
+            } catch (Exception unused7) {
+            }
+            d = method4;
+            e = null;
+        }
+        method4 = null;
+        d = method4;
+        e = null;
     }
 
-    public final void c() {
-        boolean z;
-        x6d x6dVar = this.a;
-        synchronized (x6dVar.g) {
-            x6dVar.p = true;
-            z = x6dVar.o;
-        }
-        x6dVar.a();
-        if (z) {
-            x6dVar.f();
-        }
-        while (true) {
-            int i = i();
-            if (i != 1) {
-                if (i == 3) {
-                    try {
-                        this.a.i.flush();
-                    } catch (IOException unused) {
-                    }
-                } else if (i != 2) {
-                    try {
-                        h(false);
-                    } catch (y6d unused2) {
-                    }
-                } else {
-                    continue;
-                }
+    public static void a(WorkSource workSource, int i, String str) {
+        Method method = b;
+        if (method != null) {
+            if (str == null) {
+                str = "";
             }
             try {
-                h(true);
+                method.invoke(workSource, Integer.valueOf(i), str);
                 return;
-            } catch (y6d unused3) {
+            } catch (Exception e2) {
+                Log.wtf("WorkSourceUtil", "Unable to assign blame through WorkSource", e2);
                 return;
             }
         }
-    }
-
-    public final void d() {
-        x6d x6dVar = this.a;
-        b7d b7dVar = this.e;
-        synchronized (x6dVar.g) {
-            x6dVar.r = true;
-            x6dVar.t = b7dVar;
-            if (x6dVar.q) {
-                x6dVar.d();
-            }
-        }
-    }
-
-    public final void e(b7d b7dVar) {
-        synchronized (this) {
-            if (this.f) {
-                return;
-            }
-            if (!this.d && this.e == null) {
-                int i = b7dVar.e;
-                if (!(8 <= i && i <= 15)) {
-                    this.a.getClass();
-                }
-            }
-            int i2 = b7dVar.e;
-            if (i2 == 9 || i2 == 10) {
-                LinkedList linkedList = this.b;
-                Iterator it = linkedList.iterator();
-                int i3 = 0;
-                while (it.hasNext()) {
-                    int i4 = ((b7d) it.next()).e;
-                    if (!(i4 == 9 || i4 == 10)) {
-                        break;
-                    } else {
-                        i3++;
-                    }
-                }
-                linkedList.add(i3, b7dVar);
-            } else {
-                this.b.addLast(b7dVar);
-            }
-            notifyAll();
-        }
-    }
-
-    public final void f() {
-        synchronized (this) {
-            this.d = true;
-            notifyAll();
-        }
-    }
-
-    public final void g(b7d b7dVar) {
-        int i;
-        byte[] bArr;
-        byte[] bArr2;
-        bd8 bd8Var = this.c;
-        boolean z = true;
-        if (bd8Var != null && (((i = b7dVar.e) == 1 || i == 2) && b7dVar.a && !b7dVar.b && (bArr = b7dVar.g) != null && bArr.length != 0)) {
+        Method method2 = a;
+        if (method2 != null) {
             try {
-                bArr2 = bd8Var.b(bArr);
-            } catch (y6d unused) {
-                bArr2 = bArr;
+                method2.invoke(workSource, Integer.valueOf(i));
+            } catch (Exception e3) {
+                Log.wtf("WorkSourceUtil", "Unable to assign blame through WorkSource", e3);
             }
-            if (bArr.length > bArr2.length) {
-                b7dVar.c(bArr2);
-                b7dVar.b = true;
-            }
-        }
-        ArrayList arrayList = (ArrayList) this.a.d.u();
-        int size = arrayList.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            u75 u75Var = (u75) obj;
-            try {
-                try {
-                    u75Var.getClass();
-                } catch (Throwable unused2) {
-                    u75Var.getClass();
-                }
-            } catch (Throwable unused3) {
-            }
-        }
-        if (this.e != null) {
-            ArrayList arrayList2 = (ArrayList) this.a.d.u();
-            int size2 = arrayList2.size();
-            while (i2 < size2) {
-                Object obj2 = arrayList2.get(i2);
-                i2++;
-                u75 u75Var2 = (u75) obj2;
-                try {
-                    try {
-                        u75Var2.getClass();
-                    } catch (Throwable unused4) {
-                        u75Var2.getClass();
-                    }
-                } catch (Throwable unused5) {
-                }
-            }
-            return;
-        }
-        int i4 = b7dVar.e;
-        if (i4 == 8) {
-            this.e = b7dVar;
-        }
-        if (i4 == 8) {
-            e79 e79Var = this.a.b;
-            synchronized (e79Var) {
-                int i5 = e79Var.b;
-                if (i5 == 4 || i5 == 5) {
-                    z = false;
-                } else {
-                    e79Var.b = 4;
-                    if (e79Var.c == 1) {
-                        e79Var.c = 3;
-                    }
-                }
-            }
-            if (z) {
-                this.a.d.f();
-            }
-        }
-        try {
-            this.a.i.a(b7dVar);
-            ArrayList arrayList3 = (ArrayList) this.a.d.u();
-            int size3 = arrayList3.size();
-            while (i2 < size3) {
-                Object obj3 = arrayList3.get(i2);
-                i2++;
-                u75 u75Var3 = (u75) obj3;
-                try {
-                    try {
-                        u75Var3.getClass();
-                    } catch (Throwable unused6) {
-                        u75Var3.getClass();
-                    }
-                } catch (Throwable unused7) {
-                }
-            }
-        } catch (IOException e) {
-            y6d y6dVar = new y6d(26, "An I/O error occurred when a frame was tried to be sent: " + e.getMessage(), e);
-            bl4 bl4Var = this.a.d;
-            bl4Var.e(y6dVar);
-            ArrayList arrayList4 = (ArrayList) bl4Var.u();
-            int size4 = arrayList4.size();
-            while (i2 < size4) {
-                Object obj4 = arrayList4.get(i2);
-                i2++;
-                u75 u75Var4 = (u75) obj4;
-                try {
-                    try {
-                        u75Var4.getClass();
-                    } catch (Throwable unused8) {
-                        u75Var4.getClass();
-                    }
-                } catch (Throwable unused9) {
-                }
-            }
-            throw y6dVar;
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x002a, code lost:
-    
-        if (r2 != 10) goto L32;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x002c, code lost:
-    
-        b();
-        r0 = java.lang.System.currentTimeMillis();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0034, code lost:
-    
-        if (r9 != false) goto L19;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0036, code lost:
-    
-        r8.a.getClass();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x003b, code lost:
-    
-        r2 = java.lang.System.currentTimeMillis();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x0045, code lost:
-    
-        if (1000 >= (r2 - r0)) goto L35;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0047, code lost:
-    
-        b();
-        r0 = r2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:7:0x001f, code lost:
-    
-        g(r2);
-        r2 = r2.e;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0026, code lost:
-    
-        if (r2 == 9) goto L29;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void h(boolean z) {
-        long currentTimeMillis = System.currentTimeMillis();
-        while (true) {
-            synchronized (this) {
-                b7d b7dVar = (b7d) this.b.poll();
-                notifyAll();
-                if (b7dVar == null) {
-                    break;
-                }
+    public static synchronized boolean b(Context context) {
+        synchronized (tbd.class) {
+            Boolean bool = e;
+            if (bool != null) {
+                return bool.booleanValue();
             }
-        }
-        if (!z) {
-            this.a.getClass();
-        }
-        b();
-    }
-
-    public final int i() {
-        synchronized (this) {
-            if (this.d) {
-                return 1;
+            if (context == null) {
+                return false;
             }
-            if (this.e != null) {
-                return 1;
-            }
-            if (this.b.size() == 0) {
-                try {
-                    wait();
-                } catch (InterruptedException unused) {
-                }
-            }
-            if (this.d) {
-                return 1;
-            }
-            return this.b.size() == 0 ? 2 : 0;
+            boolean z = js.b(context, "android.permission.UPDATE_DEVICE_STATS") == 0;
+            e = Boolean.valueOf(z);
+            return z;
         }
     }
 }

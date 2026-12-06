@@ -1,62 +1,32 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class c00 extends z1b {
-    Path H0;
-    public final float[] I0;
-    public final /* synthetic */ e00 J0;
+public final /* synthetic */ class c00 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ nvb c;
+    public final /* synthetic */ TL_stars.StarGift d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c00(e00 e00Var, Context context, hvb hvbVar, uz uzVar, w10 w10Var, w10 w10Var2, w10 w10Var3, w10 w10Var4, w10 w10Var5, w10 w10Var6) {
-        super(context, hvbVar, uzVar, w10Var, null, w10Var2, w10Var3, w10Var4, w10Var5, w10Var6);
-        this.J0 = e00Var;
-        this.H0 = new Path();
-        this.I0 = new float[8];
+    public /* synthetic */ c00(Context context, nvb nvbVar, TL_stars.StarGift starGift, byte b) {
+        this.a = b;
+        this.b = context;
+        this.c = nvbVar;
+        this.d = starGift;
     }
 
-    @Override // z1b, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.H0);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // z1b
-    public final int getFinalHeight() {
-        return pl.M(288.0f);
-    }
-
-    @Override // z1b
-    public final float getRealHeight() {
-        return pl.M(288.0f);
-    }
-
-    @Override // z1b
-    public final void k(int i) {
-        TextView textView = this.J0.S1;
-        if (textView == null || !lvb.F1(textView.getBackground(), i, false)) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                j00.W0(this.c, this.b, this.d);
+                break;
+            default:
+                j00.W0(this.c, this.b, this.d);
+                break;
         }
-        textView.invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        float M = pl.M(12.0f);
-        float[] fArr = this.I0;
-        fArr[3] = M;
-        fArr[2] = M;
-        fArr[1] = M;
-        fArr[0] = M;
-        this.H0.rewind();
-        this.H0.addRoundRect(0.0f, 0.0f, i, i2, this.I0, Path.Direction.CW);
     }
 }

@@ -1,35 +1,34 @@
 // default package
 
 import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class yt1 extends t15 {
-    public final /* synthetic */ bw1 i1;
+public final class yt1 extends hub {
+    public final /* synthetic */ gw1 L;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yt1(bw1 bw1Var, Activity activity, e eVar) {
-        super(activity, eVar);
-        this.i1 = bw1Var;
+    public yt1(gw1 gw1Var, nvb nvbVar, Activity activity) {
+        super(activity, nvbVar);
+        this.L = gw1Var;
     }
 
-    @Override // t15
-    public final void y0() {
-        bw1 bw1Var = this.i1;
-        bw1Var.i6();
-        UndoView undoView = bw1Var.N3;
-        if (undoView == null) {
-            return;
-        }
-        undoView.j(75, 0L, null);
-        bw1Var.getMessagesController().w4(bw1Var.l6, "CONVERT_GIGAGROUP");
+    public final void d() {
+        int i = -(ul.M(16.0f) + getMeasuredHeight());
+        gw1 gw1Var = this.L;
+        setTranslationY((gw1Var.a0.getTop() - gw1Var.m1.getMeasuredHeight()) - ((1.0f - getPrepareProgress()) * (r2 + i)));
     }
 
-    @Override // t15
-    public final void z0() {
-        bw1 bw1Var = this.i1;
-        bw1Var.getMessagesController().Q(bw1Var.getParentActivity(), bw1Var.e, bw1Var, new se1(this, (byte) 10));
+    @Override // hub, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        d();
+    }
+
+    @Override // hub, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        d();
     }
 }

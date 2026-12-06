@@ -1,53 +1,80 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class mb9 extends lb9 {
-    public final /* synthetic */ ob9 g0;
+public final class mb9 extends FrameLayout {
+    public final hm a;
+    public final /* synthetic */ nb9 b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mb9(ob9 ob9Var, lb9 lb9Var, TLRPC.ReactionCount reactionCount, boolean z) {
-        super(lb9Var, ob9Var.l, ob9Var.w, reactionCount, z, ob9Var.y);
-        this.g0 = ob9Var;
+    public mb9(nb9 nb9Var, Context context) {
+        super(context);
+        this.b = nb9Var;
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 16.0f);
+        qwb.X(textView, svb.G6, nb9Var.getResourceProvider());
+        textView.setText(fg6.M0(2131751308, null));
+        addView(textView, n0f.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
+        this.a = new hm(ul.M(24.0f), this);
     }
 
-    @Override // lb9
-    public final float j() {
-        return this.g0.a;
-    }
-
-    @Override // lb9
-    public final ImageReceiver k() {
-        return (ImageReceiver) this.g0.E.get(this.r);
-    }
-
-    @Override // lb9
-    public final boolean l() {
-        return this.g0.x.P3();
-    }
-
-    @Override // lb9
-    public final boolean m() {
-        ob9 ob9Var = this.g0;
-        int f1 = ob9Var.x.f1();
-        long d1 = ob9Var.x.d1();
-        jb9 jb9Var = jb9.B;
-        if (jb9Var == null) {
-            return false;
+    public final void a(boolean z) {
+        int i;
+        int i2;
+        nb9 nb9Var = this.b;
+        i = ((e) nb9Var).currentAccount;
+        String S = yw6.d0(i).S();
+        hm hmVar = this.a;
+        if (S != null && S.startsWith("animated_")) {
+            try {
+                hmVar.j(Long.parseLong(S.substring(9)), z);
+                return;
+            } catch (Exception unused) {
+            }
         }
-        int i = jb9Var.a;
-        if (i != 2 && i != 0) {
-            return false;
+        i2 = ((e) nb9Var).currentAccount;
+        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) yw6.d0(i2).r.get(S);
+        if (tL_availableReaction != null) {
+            hmVar.i(tL_availableReaction.static_icon, z);
         }
-        long j = jb9Var.o;
-        return ((j != 0 && d1 == j) || f1 == jb9Var.n) && jb9Var.p.equals(this.r);
     }
 
-    @Override // lb9
-    public final void n() {
-        this.g0.E.remove(this.r);
+    public final void b() {
+        int width = getWidth();
+        hm hmVar = this.a;
+        hmVar.setBounds((width - hmVar.s) - ul.M(21.0f), (getHeight() - hmVar.s) / 2, getWidth() - ul.M(21.0f), (getHeight() + hmVar.s) / 2);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        b();
+        this.a.draw(canvas);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.b();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ul.M(50.0f), TLObject.FLAG_30));
     }
 }

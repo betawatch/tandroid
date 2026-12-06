@@ -1,53 +1,6 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class wr2 {
-    public final String a;
-    public final Set b;
-    public final Set c;
-    public final byte d;
-    public final boolean e;
-    public final ks2 f;
-    public final Set g;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public wr2(String str, Set set, Set set2, int i, int i2, ks2 ks2Var, Set set3) {
-        this.a = str;
-        this.b = DesugarCollections.unmodifiableSet(set);
-        this.c = DesugarCollections.unmodifiableSet(set2);
-        this.d = i;
-        this.e = i2;
-        this.f = ks2Var;
-        this.g = DesugarCollections.unmodifiableSet(set3);
-    }
-
-    public static vr2 a(c79 c79Var) {
-        return new vr2(c79Var, new c79[0]);
-    }
-
-    public static vr2 b(Class cls) {
-        return new vr2(cls, new Class[0]);
-    }
-
-    public static wr2 c(Object obj, Class cls, Class... clsArr) {
-        HashSet hashSet = new HashSet();
-        HashSet hashSet2 = new HashSet();
-        HashSet hashSet3 = new HashSet();
-        hashSet.add(c79.a(cls));
-        for (Class cls2 : clsArr) {
-            r4f.a(cls2, "Null interface");
-            hashSet.add(c79.a(cls2));
-        }
-        return new wr2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new ur2(obj, (byte) 0), hashSet3);
-    }
-
-    public final String toString() {
-        return "Component<" + Arrays.toString(this.b.toArray()) + ">{" + ((int) this.d) + ", type=" + (this.e ? 1 : 0) + ", deps=" + Arrays.toString(this.c.toArray()) + "}";
-    }
+public abstract class wr2 {
 }

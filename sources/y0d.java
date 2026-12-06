@@ -1,76 +1,43 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.Wallet.c;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class y0d implements yjc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c1d b;
-    public final /* synthetic */ k11 c;
-    public final /* synthetic */ c d;
+public final class y0d {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
 
-    public /* synthetic */ y0d(c1d c1dVar, k11 k11Var, c cVar, byte b) {
-        this.a = b;
-        this.b = c1dVar;
-        this.c = k11Var;
-        this.d = cVar;
+    public y0d(float f, float f2, float f3) {
+        this.b = f;
+        this.a = f;
+        this.d = f2;
+        this.e = f3;
     }
 
-    @Override // yjc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        c cVar = this.d;
-        k11 k11Var = this.c;
-        c1d c1dVar = this.b;
-        switch (b) {
-            case 0:
-                v65 v65Var = (v65) obj;
-                String str = (String) obj2;
-                k11Var.c(false);
-                if (v65Var != null) {
-                    j1d j1dVar = new j1d();
-                    j1dVar.h = true;
-                    ArrayList arrayList = j1dVar.a;
-                    arrayList.clear();
-                    if (!v65Var.d()) {
-                        arrayList.addAll(v65Var.f());
-                    }
-                    j1dVar.a0();
-                    j1dVar.f = new ixc(c1dVar, cVar, (byte) 10);
-                    c1dVar.presentFragment(j1dVar);
-                    break;
-                } else {
-                    c41.b0(c1dVar).f0(str != null ? str : "NULL_ERROR", false);
-                    break;
-                }
-            default:
-                s65 s65Var = (s65) obj;
-                String str2 = (String) obj2;
-                k11Var.c(false);
-                if (s65Var != null) {
-                    if (!c1dVar.f) {
-                        c1dVar.e.add(s65Var);
-                        j1d j1dVar2 = new j1d();
-                        v65 v65Var2 = s65Var.b;
-                        ArrayList arrayList2 = j1dVar2.a;
-                        arrayList2.clear();
-                        if (!v65Var2.d()) {
-                            arrayList2.addAll(v65Var2.f());
-                        }
-                        j1dVar2.a0();
-                        j1dVar2.f = new tyc(c1dVar, cVar, s65Var, (byte) 6);
-                        c1dVar.presentFragment(j1dVar2);
-                        break;
-                    } else {
-                        s65Var.close();
-                        break;
-                    }
-                } else {
-                    c41.b0(c1dVar).f0(str2 != null ? str2 : "NULL_ERROR", false);
-                    break;
-                }
+    public final void a(float f) {
+        this.b = f;
+        this.a = f;
+        this.c = 0.0f;
+    }
+
+    public final boolean b(float f) {
+        float sqrt = this.e * 2.0f * ((float) Math.sqrt(this.d));
+        while (f > 0.0f) {
+            float min = Math.min(f, 0.0020833334f);
+            float f2 = this.c;
+            float f3 = -this.d;
+            float f4 = this.a;
+            float f5 = ((((f4 - this.b) * f3) - (sqrt * f2)) * min) + f2;
+            this.c = f5;
+            this.a = (f5 * min) + f4;
+            f -= min;
         }
+        boolean z = Math.abs(this.a - this.b) > 0.002f || Math.abs(this.c) > 0.02f;
+        if (!z) {
+            a(this.b);
+        }
+        return z;
     }
 }

@@ -1,32 +1,53 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.PointF;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class dca implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kea b;
-    public final /* synthetic */ TLRPC.Updates c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class dca extends oe9 {
+    public final PointF a = new PointF();
+    public final /* synthetic */ eca b;
 
-    public /* synthetic */ dca(kea keaVar, TLRPC.Updates updates, byte b) {
-        this.a = b;
-        this.b = keaVar;
-        this.c = updates;
+    public dca(eca ecaVar) {
+        this.b = ecaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Updates updates = this.c;
-        kea keaVar = this.b;
-        switch (b) {
-            case 0:
-                keaVar.getMessagesController().Z3(updates, false);
-                break;
-            default:
-                keaVar.getMessagesController().Z3(updates, false);
-                break;
+    @Override // oe9
+    public final void e(Canvas canvas, RecyclerView recyclerView) {
+        float f;
+        hua huaVar;
+        float height = recyclerView.getHeight();
+        float width = recyclerView.getWidth();
+        eca ecaVar = this.b;
+        zba zbaVar = ecaVar.k2;
+        yba ybaVar = ecaVar.Y1;
+        ce9 ce9Var = ecaVar.j1;
+        PointF pointF = this.a;
+        float f2 = 0.0f;
+        if (wqc.b(ybaVar, ce9Var, pointF)) {
+            float f3 = pointF.x;
+            height = Math.min(height, pointF.y);
+            f2 = Math.max(0.0f, pointF.y + ybaVar.getMeasuredHeight());
+            f = f3;
+            width = ybaVar.getMeasuredWidth() + f3;
+        } else {
+            f = 0.0f;
         }
+        if (wqc.b(zbaVar, ce9Var, pointF)) {
+            height = Math.min(height, pointF.y);
+            f2 = Math.max(f2, pointF.y + zbaVar.getMeasuredHeight() + ul.M(12.0f));
+        }
+        if (height >= f2 || (huaVar = ybaVar.M) == null) {
+            return;
+        }
+        float height2 = (f2 - height) / huaVar.getHeight();
+        canvas.save();
+        canvas.clipRect(f, height, width, f2);
+        canvas.translate(f, height);
+        canvas.scale(height2, height2);
+        ybaVar.M.draw(canvas);
+        canvas.restore();
     }
 }

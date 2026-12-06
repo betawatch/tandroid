@@ -1,49 +1,47 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class s7c extends Drawable {
-    public final Paint a = new Paint(1);
-    public final RectF b = new RectF();
-    public final /* synthetic */ int c;
-    public final /* synthetic */ z7c d;
+public final /* synthetic */ class s7c implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f8c b;
 
-    public s7c(z7c z7cVar, int i) {
-        this.d = z7cVar;
-        this.c = i;
+    public /* synthetic */ s7c(f8c f8cVar, byte b) {
+        this.a = b;
+        this.b = f8cVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        float f = this.c;
-        rectF.inset(f, f);
-        float height = rectF.height() / 2.0f;
-        int v0 = lvb.v0(lvb.O5, this.d.e);
-        Paint paint = this.a;
-        paint.setColor(v0);
-        canvas.drawRoundRect(rectF, height, height, paint);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        f8c f8cVar = this.b;
+        switch (b) {
+            case 0:
+                f8cVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                f8cVar.a0 = floatValue;
+                iwb iwbVar = f8cVar.S;
+                iwbVar.setVisibility(floatValue > 0.0f ? 0 : 8);
+                iwbVar.setAlpha(floatValue);
+                iwbVar.setTranslationY((1.0f - floatValue) * (-ul.M(8.0f)));
+                f8cVar.b(floatValue);
+                int M = ul.M(100.0f) + ul.m + ((int) (ul.M(36.0f) * floatValue));
+                ((FrameLayout.LayoutParams) f8cVar.r.getLayoutParams()).topMargin = M;
+                View view = f8cVar.F;
+                if (view != null) {
+                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
+                }
+                f8cVar.h.requestLayout();
+                break;
+            default:
+                f8cVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+        }
     }
 }

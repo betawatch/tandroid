@@ -1,47 +1,53 @@
 // default package
 
-import java.util.Comparator;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class kb9 implements Comparator {
-    public long a;
+public final class kb9 extends r8a {
+    public final /* synthetic */ mb9 f2;
+    public final /* synthetic */ h8a[] g2;
+    public final /* synthetic */ nb9 h2;
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kb9(nb9 nb9Var, nb9 nb9Var2, Activity activity, Integer num, mb9 mb9Var, h8a[] h8aVarArr) {
+        super(nb9Var2, activity, false, num, 2, null);
+        this.h2 = nb9Var;
+        this.f2 = mb9Var;
+        this.g2 = h8aVarArr;
+    }
+
+    @Override // r8a
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
         int i;
-        int i2;
-        int i3;
-        int i4;
-        lb9 lb9Var = (lb9) obj;
-        lb9 lb9Var2 = (lb9) obj2;
-        if (this.a >= 0) {
-            boolean z = lb9Var.l;
-            if (z != lb9Var2.l) {
-                return z ? -1 : 1;
+        if (l != null) {
+            nb9 nb9Var = this.h2;
+            i = ((e) nb9Var).currentAccount;
+            yw6.d0(i).d2("animated_" + l);
+            this.f2.a(true);
+            h8a h8aVar = this.g2[0];
+            if (h8aVar != null) {
+                nb9Var.n = null;
+                h8aVar.dismiss();
             }
-            boolean z2 = lb9Var.P;
-            if (z2 != lb9Var2.P) {
-                return z2 ? -1 : 1;
-            }
-            if (z2 && (i3 = lb9Var.j) != (i4 = lb9Var2.j)) {
-                return i3 - i4;
-            }
-            i = lb9Var.a.lastDrawnPosition;
-            i2 = lb9Var2.a.lastDrawnPosition;
-        } else {
-            boolean z3 = lb9Var.l;
-            if (z3 != lb9Var2.l) {
-                return z3 ? -1 : 1;
-            }
-            int i5 = lb9Var.i;
-            int i6 = lb9Var2.i;
-            if (i5 != i6) {
-                return i6 - i5;
-            }
-            i = lb9Var.a.lastDrawnPosition;
-            i2 = lb9Var2.a.lastDrawnPosition;
         }
-        return i - i2;
+    }
+
+    @Override // r8a
+    public final void q(a8a a8aVar, wb9 wb9Var) {
+        int i;
+        nb9 nb9Var = this.h2;
+        i = ((e) nb9Var).currentAccount;
+        yw6.d0(i).d2(wb9Var.f);
+        this.f2.a(true);
+        h8a h8aVar = this.g2[0];
+        if (h8aVar != null) {
+            nb9Var.n = null;
+            h8aVar.dismiss();
+        }
     }
 }

@@ -1,71 +1,22 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Dictation.DictationAsr;
+import android.media.Spatializer;
+import android.media.Spatializer$OnSpatializerStateChangedListener;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zva implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bwa b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class zva implements Spatializer$OnSpatializerStateChangedListener {
+    public final /* synthetic */ Runnable a;
 
-    public /* synthetic */ zva(bwa bwaVar, byte b) {
-        this.a = b;
-        this.b = bwaVar;
+    public zva(Runnable runnable) {
+        this.a = runnable;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        bwa bwaVar = this.b;
-        switch (b) {
-            case 0:
-                DictationAsr.n0(!DictationAsr.A());
-                bwaVar.i0();
-                break;
-            default:
-                Activity parentActivity = bwaVar.getParentActivity();
-                hvb resourceProvider = bwaVar.getResourceProvider();
-                int i = lvb.N6;
-                u1 u1Var = new u1((byte) 10, parentActivity, false);
-                u1Var.setOrientation(1);
-                u1Var.addView(new wva(i, resourceProvider, parentActivity), j0f.t(-1, rt7.E1, 1, 0, 16, 0, 10));
-                TextView textView = new TextView(parentActivity);
-                textView.setTextSize(1, 20.0f);
-                int i2 = lvb.j5;
-                textView.setTextColor(lvb.v0(i2, resourceProvider));
-                textView.setTypeface(pl.o());
-                textView.setGravity(1);
-                textView.setText(ag6.M0(2131744884, null));
-                u1Var.addView(textView, j0f.t(-1, -2, 1, 32, 0, 32, 9));
-                TextView textView2 = new TextView(parentActivity);
-                textView2.setTextSize(1, 14.0f);
-                textView2.setTextColor(lvb.v0(lvb.z6, resourceProvider));
-                textView2.setGravity(1);
-                textView2.setText(ag6.M0(2131744885, null));
-                u1Var.addView(textView2, j0f.t(-1, -2, 1, 32, 0, 32, 25));
-                int v0 = lvb.v0(i2, resourceProvider);
-                u1Var.addView(q7f.a(parentActivity, resourceProvider, R.drawable.speech_privacy_lock, v0, ag6.M0(2131744895, null), ag6.M0(2131744894, null)), j0f.t(-1, -2, 7, 32, 0, 32, 16));
-                u1Var.addView(q7f.a(parentActivity, resourceProvider, R.drawable.speech_privacy_cube, v0, ag6.M0(2131744891, null), ag6.M0(2131744890, null)), j0f.t(-1, -2, 7, 32, 0, 32, 16));
-                u1Var.addView(q7f.a(parentActivity, resourceProvider, R.drawable.speech_privacy_download, v0, ag6.M0(2131744893, null), ag6.M0(2131744892, null)), j0f.t(-1, -2, 7, 32, 0, 32, 16));
-                b61 b61Var = new b61(resourceProvider, parentActivity, true);
-                b61Var.setRoundRadius(24);
-                b61Var.i(d2b.f2(ag6.M0(2131743484, null)), false, true);
-                b61Var.setOnClickListener(new g5(r1, (byte) 3));
-                u1Var.addView(b61Var, j0f.k(14.0f, 18.0f, 14.0f, 0.0f, -1, 48));
-                FrameLayout frameLayout = new FrameLayout(parentActivity);
-                frameLayout.addView(u1Var, j0f.e(-1, -2, 1));
-                ly0 i3 = xq8.i(parentActivity, false, 1, resourceProvider);
-                i3.N = frameLayout;
-                i3.S0 = (byte) 49;
-                i3.show();
-                ly0[] ly0VarArr = {i3};
-                i3.H(lvb.h5);
-                break;
-        }
+    public final void onSpatializerAvailableChanged(Spatializer spatializer, boolean z) {
+        this.a.run();
+    }
+
+    public final void onSpatializerEnabledChanged(Spatializer spatializer, boolean z) {
+        this.a.run();
     }
 }

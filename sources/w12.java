@@ -1,79 +1,186 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.util.SparseIntArray;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class w12 extends pw3 {
-    public final /* synthetic */ w22 d0;
+public final class w12 extends ce9 {
+    public final in0 g3;
+    public final in0 h3;
+    public final Paint i3;
+    public final Paint j3;
+    public boolean k3;
+    public boolean l3;
+    public final /* synthetic */ b32 m3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w12(w22 w22Var, Context context, f22 f22Var, hvb hvbVar) {
-        super(context, f22Var, null, 1, true, hvbVar);
-        this.d0 = w22Var;
+    public w12(b32 b32Var, Context context) {
+        super(context, null);
+        this.m3 = b32Var;
+        n63 n63Var = n63.h;
+        this.g3 = new in0(320L, this, n63Var);
+        this.h3 = new in0(320L, this, n63Var);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, ul.M(8.0f), 0.0f, new int[]{0, -16777216}, (float[]) null, tileMode);
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, ul.M(8.0f), 0.0f, new int[]{-16777216, 0}, (float[]) null, tileMode);
+        Paint paint = new Paint(1);
+        this.i3 = paint;
+        Paint paint2 = new Paint(1);
+        this.j3 = paint2;
+        paint.setShader(linearGradient);
+        PorterDuff.Mode mode = PorterDuff.Mode.DST_IN;
+        paint.setXfermode(new PorterDuffXfermode(mode));
+        paint2.setShader(linearGradient2);
+        paint2.setXfermode(new PorterDuffXfermode(mode));
     }
 
-    @Override // pw3
-    public final void g() {
-        super.g();
-        s44 emojiView = getEmojiView();
-        if (emojiView != null) {
-            emojiView.x0 = false;
-            emojiView.x2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(this.d0.T.e);
+    @Override // ce9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        this.l3 = false;
+        this.k3 = false;
+        super.dispatchDraw(canvas);
+        this.g3.a(this.k3, true);
+        this.h3.a(this.l3, true);
+    }
+
+    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float x = view.getX();
+        float width = view.getWidth() + x;
+        boolean z = true;
+        boolean z2 = x < ((float) ul.M(10.0f));
+        boolean z3 = width > ((float) (getMeasuredWidth() - ul.M(10.0f)));
+        if (!z2 && !z3) {
+            z = false;
         }
-    }
-
-    @Override // pw3
-    public final void j(ActionMode actionMode, Menu menu) {
-        e eVar = this.d0.k1;
-        if (eVar instanceof bw1) {
-            bw1.E6(menu, ((bw1) eVar).h, true, true, true, true);
+        this.k3 |= z2;
+        this.l3 |= z3;
+        canvas.save();
+        if (z) {
+            canvas.clipRect(ul.M(19.0f), 0, getMeasuredWidth() - ul.M(19.0f), getMeasuredHeight());
         }
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        if (z2) {
+            float M = ul.M(11.0f);
+            canvas.saveLayer(M, getPaddingTop(), ul.M(19.0f), getMeasuredHeight() - getPaddingBottom(), null);
+            super.drawChild(canvas, view, j);
+            canvas.save();
+            canvas.translate(ez6.B(1.0f, this.g3.e, ul.M(8.0f), M), 0.0f);
+            canvas.drawPaint(this.i3);
+            canvas.restore();
+            canvas.restore();
+        }
+        if (z3) {
+            float measuredWidth = getMeasuredWidth() - ul.M(19.0f);
+            canvas.saveLayer(measuredWidth, getPaddingTop(), getMeasuredWidth() - ul.M(11.0f), getMeasuredHeight() - getPaddingBottom(), null);
+            super.drawChild(canvas, view, j);
+            canvas.save();
+            canvas.translate(xg4.A(1.0f, this.h3.e, ul.M(8.0f), measuredWidth), 0.0f);
+            canvas.drawPaint(this.j3);
+            canvas.restore();
+            canvas.restore();
+        }
+        return drawChild;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        w22 w22Var = this.d0;
-        w12 w12Var = w22Var.Y1;
-        if (!w22Var.A2) {
-            if (motionEvent.getX() <= w12Var.getEditText().getLeft() || motionEvent.getX() >= w12Var.getEditText().getRight() || motionEvent.getY() <= w12Var.getEditText().getTop() || motionEvent.getY() >= w12Var.getEditText().getBottom()) {
-                w22Var.A0(w12Var.getEditText(), false);
+    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+        u22 u22Var = this.m3.E2;
+        if (u22Var != null) {
+            int b = u22Var.b();
+            int i3 = 0;
+            for (int i4 = 0; i4 < b; i4++) {
+                b32 b32Var = u22Var.Q;
+                int i5 = b32Var.N2;
+                SparseIntArray sparseIntArray = u22Var.L;
+                int i6 = sparseIntArray.get(i4, -1);
+                if (i6 < 0) {
+                    r22 r22Var = u22Var.M;
+                    if (r22Var == null) {
+                        r22Var = new r22(b32Var, u22Var.c);
+                        u22Var.M = r22Var;
+                    }
+                    t35 t35Var = r22Var.a;
+                    String str = "";
+                    TLRPC.User user = null;
+                    if (u22Var.d(i4) == 1) {
+                        int i7 = u22Var.e;
+                        if (i4 < i7 || i4 >= u22Var.f) {
+                            int i8 = i4 - u22Var.K;
+                            ArrayList arrayList = yw6.d0(i5).k1;
+                            if (i8 >= 0 && i8 < arrayList.size()) {
+                                user = qh7.s1(i5).X1(Long.valueOf(((TLRPC.TL_topPeer) arrayList.get(i8)).peer.user_id));
+                            }
+                            if (user != null) {
+                                str = nx2.m(0, user.first_name, user.last_name);
+                            }
+                        } else {
+                            str = ((TLRPC.TL_attachMenuBot) u22Var.h.get(i4 - i7)).short_name;
+                        }
+                    } else if (i4 == u22Var.d) {
+                        str = fg6.M0(2131752196, null);
+                    } else if (i4 == u22Var.r) {
+                        str = fg6.M0(2131742787, null);
+                    } else if (i4 == u22Var.n) {
+                        str = fg6.M0(2131752198, null);
+                    } else if (i4 == u22Var.F) {
+                        str = fg6.M0(2131752178, null);
+                    } else if (i4 == u22Var.s) {
+                        str = fg6.M0(2131753937, null);
+                    } else if (i4 == u22Var.w) {
+                        str = fg6.M0(2131746860, null);
+                    } else if (i4 == u22Var.y) {
+                        str = fg6.M0(2131753964, null);
+                    } else if (i4 == u22Var.E) {
+                        str = fg6.M0(2131753927, null);
+                    } else if (i4 == u22Var.x) {
+                        str = fg6.M0(2131743704, null);
+                    } else if (i4 == u22Var.G) {
+                        str = fg6.M0(2131752167, null);
+                    } else if (i4 == u22Var.I) {
+                        str = fg6.M0(2131752184, null);
+                    } else if (i4 == u22Var.H) {
+                        str = fg6.M0(2131752197, null);
+                    } else if (i4 == u22Var.J) {
+                        str = fg6.M0(2131753968, null);
+                    }
+                    t35Var.setText(str);
+                    i6 = (int) u22Var.M.a.d();
+                    sparseIntArray.put(i4, i6);
+                }
+                i3 += i6;
+            }
+            u22Var.P = b;
+            if (b <= 0 || i3 >= size) {
+                u22Var.N = 0;
+                u22Var.O = 0;
             } else {
-                w22Var.A0(w12Var.getEditText(), true);
+                int i9 = size - i3;
+                int i10 = i9 / b;
+                u22Var.N = i10;
+                u22Var.O = i9 - (i10 * b);
+            }
+            int childCount = getChildCount();
+            for (int i11 = 0; i11 < childCount; i11++) {
+                View childAt = getChildAt(i11);
+                if (childAt instanceof s22) {
+                    ((s22) childAt).a.setAdditionalWidth(u22Var.E(RecyclerView.S(childAt)));
+                }
             }
         }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.d0.w1();
-    }
-
-    @Override // pw3
-    public final void r() {
-        this.d0.i1();
-    }
-
-    @Override // pw3
-    public final void t(int i, int i2) {
-        w22 w22Var = this.d0;
-        w22Var.w1();
-        if (w22Var.h1) {
-            w22Var.Z0(i2 > 2 && !TextUtils.isEmpty(getEditText().getText().toString().trim()));
-        }
-    }
-
-    @Override // pw3
-    public final void x() {
-        this.d0.q3 = true;
+        super.onMeasure(i, i2);
     }
 }

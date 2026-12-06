@@ -1,65 +1,29 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.drawable.Drawable;
-import android.window.OnBackInvokedCallback;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hp implements OnBackInvokedCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public abstract class hp {
+    public static final int a = -100;
+    public static final kt b = new kt(0);
+    public static final Object c = new Object();
 
-    public /* synthetic */ hp(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    public final void onBackInvoked() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((op) obj).r();
-                break;
-            case 1:
-                ((tu4) obj).invoke();
-                break;
-            case 2:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.e9;
-                Activity activity = photoViewer.E;
-                if (!(activity instanceof LaunchActivity)) {
-                    if (photoViewer.V0()) {
-                        photoViewer.B(true, false);
-                        break;
-                    }
-                } else {
-                    ((LaunchActivity) activity).onBackPressed();
-                    break;
+    public static void b(tp tpVar) {
+        synchronized (c) {
+            kt ktVar = b;
+            ktVar.getClass();
+            et etVar = new et(ktVar);
+            while (etVar.hasNext()) {
+                hp hpVar = (hp) ((WeakReference) etVar.next()).get();
+                if (hpVar == tpVar || hpVar == null) {
+                    etVar.remove();
                 }
-                break;
-            case 3:
-                ((bjb) obj).L();
-                break;
-            case 4:
-                ujb ujbVar = (ujb) obj;
-                LaunchActivity launchActivity = LaunchActivity.H1;
-                if (launchActivity == null) {
-                    ujbVar.p();
-                    break;
-                } else {
-                    launchActivity.onBackPressed();
-                    break;
-                }
-            case 5:
-                ((Runnable) obj).run();
-                break;
-            default:
-                ((prc) obj).run();
-                break;
+            }
         }
     }
+
+    public abstract void a();
+
+    public abstract boolean c(int i);
 }

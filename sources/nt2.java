@@ -1,93 +1,81 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class nt2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public abstract class nt2 {
+    public static final /* synthetic */ long a;
+    public static final /* synthetic */ long b;
+    public static final /* synthetic */ int c = 0;
+    private volatile /* synthetic */ Object _next$volatile;
+    private volatile /* synthetic */ Object _prev$volatile;
 
-    public /* synthetic */ nt2(bw1 bw1Var, TLRPC.FileLocation[] fileLocationArr, String str, TLRPC.FileLocation[] fileLocationArr2, long j) {
-        this.a = (byte) 2;
-        this.c = bw1Var;
-        this.d = fileLocationArr;
-        this.e = str;
-        this.f = fileLocationArr2;
-        this.b = j;
+    static {
+        Unsafe unsafe = wx.a;
+        a = unsafe.objectFieldOffset(nt2.class.getDeclaredField("_next$volatile"));
+        b = unsafe.objectFieldOffset(nt2.class.getDeclaredField("_prev$volatile"));
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
-        switch (b) {
-            case 0:
-                ((ConferenceCall) obj4).lambda$poll$8((TL_phone.getGroupCallChainBlocks) obj3, this.b, (AtomicBoolean) obj2, (AtomicInteger) obj, tLObject, tL_error);
-                break;
-            case 1:
-                kh7 kh7Var = (kh7) obj4;
-                TLRPC.TL_messages_setChatAvailableReactions tL_messages_setChatAvailableReactions = (TLRPC.TL_messages_setChatAvailableReactions) obj3;
-                z92 z92Var = (z92) obj2;
-                aa2 aa2Var = (aa2) obj;
-                kh7Var.getClass();
-                if (tLObject == null) {
-                    pl.e3(new fd7(aa2Var, tL_error, (byte) 9));
+    public nt2(k6a k6aVar) {
+        this._prev$volatile = k6aVar;
+    }
+
+    public final void b() {
+        wx.a.putObjectVolatile(this, b, (Object) null);
+    }
+
+    public final nt2 c() {
+        Object objectVolatile = wx.a.getObjectVolatile(this, a);
+        if (objectVolatile == zf3.a) {
+            return null;
+        }
+        return (nt2) objectVolatile;
+    }
+
+    public abstract boolean d();
+
+    public final void e() {
+        nt2 nt2Var;
+        Unsafe unsafe;
+        if (c() == null) {
+            return;
+        }
+        while (true) {
+            Unsafe unsafe2 = wx.a;
+            long j = b;
+            nt2 nt2Var2 = (nt2) unsafe2.getObjectVolatile(this, j);
+            while (nt2Var2 != null && nt2Var2.d()) {
+                nt2Var2 = (nt2) wx.a.getObjectVolatile(nt2Var2, j);
+            }
+            nt2 c2 = c();
+            c2.getClass();
+            do {
+                nt2Var = c2;
+                if (!nt2Var.d()) {
                     break;
                 } else {
-                    kh7Var.Z3((TLRPC.Updates) tLObject, false);
-                    long j = this.b;
-                    TLRPC.ChatFull N0 = kh7Var.N0(j);
-                    if (N0 != null) {
-                        if (N0 instanceof TLRPC.TL_chatFull) {
-                            N0.flags |= 262144;
-                        }
-                        if (N0 instanceof TLRPC.TL_channelFull) {
-                            N0.flags |= TLObject.FLAG_30;
-                        }
-                        N0.available_reactions = tL_messages_setChatAvailableReactions.available_reactions;
-                        kh7Var.getMessagesStorage().Q1(N0, false);
-                    }
-                    pl.e3(new ku6((Object) kh7Var, (Object) z92Var, j, (byte) 5));
-                    break;
+                    c2 = nt2Var.c();
                 }
-            case 2:
-                pl.e3(new bu6(tL_error, (bw1) obj4, tLObject, (TLRPC.FileLocation[]) obj3, (String) obj2, (TLRPC.FileLocation[]) obj, this.b));
-                break;
-            default:
-                pl.e3(new on1(obj4, (Object) tLObject, this.b, obj3, obj2, obj, (byte) 6));
-                break;
+            } while (c2 != null);
+            while (true) {
+                Object objectVolatile = wx.a.getObjectVolatile(nt2Var, j);
+                nt2 nt2Var3 = ((nt2) objectVolatile) == null ? null : nt2Var2;
+                do {
+                    unsafe = wx.a;
+                    if (unsafe.compareAndSwapObject(nt2Var, b, objectVolatile, nt2Var3)) {
+                        break;
+                    }
+                } while (unsafe.getObjectVolatile(nt2Var, j) == objectVolatile);
+            }
+            if (nt2Var2 != null) {
+                unsafe.putObjectVolatile(nt2Var2, a, nt2Var);
+            }
+            if (!nt2Var.d() || nt2Var.c() == null) {
+                if (nt2Var2 == null || !nt2Var2.d()) {
+                    return;
+                }
+            }
         }
-    }
-
-    public /* synthetic */ nt2(Object obj, long j, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
-    }
-
-    public /* synthetic */ nt2(ConferenceCall conferenceCall, TL_phone.getGroupCallChainBlocks getgroupcallchainblocks, long j, AtomicBoolean atomicBoolean, AtomicInteger atomicInteger) {
-        this.a = (byte) 0;
-        this.c = conferenceCall;
-        this.d = getgroupcallchainblocks;
-        this.b = j;
-        this.e = atomicBoolean;
-        this.f = atomicInteger;
     }
 }

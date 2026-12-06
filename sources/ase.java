@@ -1,112 +1,19 @@
 // default package
 
-import java.io.IOException;
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-import java.util.Map;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ase extends pse {
-    public final int a;
-    public final mwd b;
+public final class ase implements nx7 {
+    public static final ase a = new ase();
 
-    public ase(mwd mwdVar) {
-        mwdVar.getClass();
-        this.b = mwdVar;
-        khc u = mwdVar.entrySet().u();
-        int i = 0;
-        while (u.hasNext()) {
-            Map.Entry entry = (Map.Entry) u.next();
-            int a = ((pse) entry.getKey()).a();
-            i = i < a ? a : i;
-            int a2 = ((pse) entry.getValue()).a();
-            if (i < a2) {
-                i = a2;
-            }
-        }
-        int i2 = i + 1;
-        this.a = i2;
-        if (i2 > 8) {
-            throw new nm2("Exceeded cutoff limit for max depth of cbor value");
-        }
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    @Override // pse
-    public final int a() {
-        return this.a;
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        int compareTo;
-        pse pseVar = (pse) obj;
-        int zza = pseVar.zza();
-        int c = pse.c((byte) -96);
-        if (c != zza) {
-            return c - pseVar.zza();
+    @Override // t54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        mwd mwdVar = ((ase) pseVar).b;
-        mwd mwdVar2 = this.b;
-        if (mwdVar2.d.size() != mwdVar.d.size()) {
-            return mwdVar2.d.size() - mwdVar.d.size();
-        }
-        khc u = mwdVar2.entrySet().u();
-        khc u2 = mwdVar.entrySet().u();
-        do {
-            if (!u.hasNext() && !u2.hasNext()) {
-                return 0;
-            }
-            Map.Entry entry = (Map.Entry) u.next();
-            Map.Entry entry2 = (Map.Entry) u2.next();
-            int compareTo2 = ((pse) entry.getKey()).compareTo((pse) entry2.getKey());
-            if (compareTo2 != 0) {
-                return compareTo2;
-            }
-            compareTo = ((pse) entry.getValue()).compareTo((pse) entry2.getValue());
-        } while (compareTo == 0);
-        return compareTo;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ase.class == obj.getClass()) {
-            return this.b.equals(((ase) obj).b);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(pse.c((byte) -96)), this.b});
-    }
-
-    public final String toString() {
-        mwd mwdVar = this.b;
-        if (mwdVar.isEmpty()) {
-            return "{}";
-        }
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        khc u = mwdVar.entrySet().u();
-        while (u.hasNext()) {
-            Map.Entry entry = (Map.Entry) u.next();
-            linkedHashMap.put(((pse) entry.getKey()).toString().replace("\n", "\n  "), ((pse) entry.getValue()).toString().replace("\n", "\n  "));
-        }
-        ipd ipdVar = new ipd();
-        StringBuilder sb = new StringBuilder("{\n  ");
-        try {
-            idf.a(sb, linkedHashMap.entrySet().iterator(), ipdVar);
-            sb.append("\n}");
-            return sb.toString();
-        } catch (IOException e) {
-            m37.b(e);
-            return null;
-        }
-    }
-
-    @Override // pse
-    public final int zza() {
-        return pse.c((byte) -96);
+        throw null;
     }
 }

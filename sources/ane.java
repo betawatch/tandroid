@@ -1,11 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class ane {
-    public static final /* synthetic */ int a = 0;
-
-    static {
-        fne fneVar = fne.c;
+    public static jke a(int i) {
+        if (i == 0) {
+            return jke.b;
+        }
+        if (i == 1) {
+            return jke.c;
+        }
+        if (i == 2) {
+            return jke.d;
+        }
+        if (i == 3) {
+            return jke.e;
+        }
+        if (i != 4) {
+            return null;
+        }
+        return jke.f;
     }
 }

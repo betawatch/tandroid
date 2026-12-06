@@ -1,45 +1,61 @@
 // default package
 
-import android.os.SystemClock;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class qm9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tm9 b;
+public final class qm9 implements dub {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ sm9 d;
 
-    public /* synthetic */ qm9(tm9 tm9Var, byte b) {
-        this.a = b;
-        this.b = tm9Var;
+    public qm9(sm9 sm9Var, Layout layout, int i, int i2) {
+        this.d = sm9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        tm9 tm9Var = this.b;
-        switch (b) {
-            case 0:
-                if (tm9Var.A2 >= 0) {
-                    long uptimeMillis = (tm9Var.z2 + 500) - SystemClock.uptimeMillis();
-                    if (uptimeMillis > 0 && tm9Var.isFocused()) {
-                        tm9Var.postDelayed(this, uptimeMillis);
-                        break;
-                    } else {
-                        int i = tm9Var.A2;
-                        tm9Var.A2 = -1;
-                        tm9Var.setInputType(i);
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (!lvb.f1()) {
-                    tm9Var.K();
-                    break;
-                } else {
-                    tm9Var.postDelayed(this, 100L);
-                    break;
-                }
+    @Override // dub
+    public final Layout a() {
+        return this.a;
+    }
+
+    @Override // dub
+    public final Rect c() {
+        return null;
+    }
+
+    @Override // dub
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override // dub
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override // dub
+    public final CharSequence getText() {
+        ql0 ql0Var = this.d.f;
+        if (ql0Var == null) {
+            return "";
         }
+        TL_iv.PageBlock pageBlock = ql0Var.b;
+        return pageBlock instanceof TL_iv.pageBlockDetails ? mt9.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true) : "";
+    }
+
+    @Override // dub
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override // dub
+    public final int getY() {
+        return this.c;
     }
 }

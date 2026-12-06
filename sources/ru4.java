@@ -1,368 +1,302 @@
 // default package
 
-import android.media.MediaCrypto;
-import android.media.MediaCryptoException;
-import android.media.MediaDrm;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.os.Build;
-import android.text.TextUtils;
-import j$.util.Objects;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.Looper;
+import android.view.Choreographer;
+import android.view.FrameMetrics;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.view.Window;
+import android.view.WindowManager;
+import java.util.Locale;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ru4 implements e84 {
-    public static final ol4 d = new ol4((byte) 17);
-    public final UUID a;
-    public final MediaDrm b;
+public final class ru4 extends View {
+    public View E;
+    public pu4 F;
+    public final AtomicBoolean G;
+    public final AtomicBoolean H;
+    public final Handler I;
+    public final lw3 J;
+    public int a;
+    public long b;
     public int c;
+    public ou4 d;
+    public final AtomicInteger e;
+    public int f;
+    public final Paint h;
+    public final Paint n;
+    public WindowManager r;
+    public WindowManager.LayoutParams s;
+    public Window w;
+    public HandlerThread x;
+    public nu4 y;
 
-    public ru4(UUID uuid) {
-        uuid.getClass();
-        UUID uuid2 = n61.c;
-        q4f.e("Use C.CLEARKEY_UUID instead", !uuid2.equals(uuid));
-        this.a = uuid;
-        MediaDrm mediaDrm = new MediaDrm((Build.VERSION.SDK_INT >= 27 || !uuid.equals(n61.d)) ? uuid : uuid2);
-        this.b = mediaDrm;
-        this.c = 1;
-        if (n61.e.equals(uuid)) {
-            HashSet hashSet = ox6.a;
-            if ("ASUS_Z00AD".equals(Build.MODEL)) {
-                mediaDrm.setPropertyString("securityLevel", "L3");
+    public ru4(LaunchActivity launchActivity) {
+        super(launchActivity.getApplicationContext());
+        this.a = 0;
+        this.b = 0L;
+        this.c = 0;
+        this.e = new AtomicInteger(0);
+        this.f = 0;
+        Paint paint = new Paint(1);
+        this.h = paint;
+        Paint paint2 = new Paint(1);
+        this.n = paint2;
+        this.G = new AtomicBoolean(false);
+        this.H = new AtomicBoolean(false);
+        this.I = new Handler(Looper.getMainLooper());
+        this.J = new lw3(this, (byte) 11);
+        paint.setColor(-1342177280);
+        paint2.setColor(-1);
+        paint2.setTextSize(ul.M(9.0f));
+        paint2.setFakeBoldText(true);
+        paint2.setTypeface(ul.p1("fonts/rmono.ttf"));
+        setWillNotDraw(false);
+    }
+
+    public static ru4 a(LaunchActivity launchActivity, p66 p66Var) {
+        ru4 ru4Var = new ru4(launchActivity);
+        ru4Var.setObservedView(p66Var);
+        ru4Var.r = (WindowManager) launchActivity.getSystemService("window");
+        ru4Var.w = launchActivity.getWindow();
+        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams(-2, -2, 2, 792, -3);
+        ru4Var.s = layoutParams;
+        layoutParams.gravity = 8388627;
+        int M = ul.M(12.0f);
+        WindowManager.LayoutParams layoutParams2 = ru4Var.s;
+        layoutParams2.x = M;
+        layoutParams2.y = M;
+        layoutParams2.width = ul.M(260.0f);
+        ru4Var.r.addView(ru4Var, ru4Var.s);
+        ru4Var.H.set(true);
+        if (ru4Var.G.getAndSet(true)) {
+            return ru4Var;
+        }
+        HandlerThread handlerThread = new HandlerThread("FrameMetrics");
+        ru4Var.x = handlerThread;
+        handlerThread.start();
+        Handler handler = new Handler(ru4Var.x.getLooper());
+        nu4 nu4Var = new nu4();
+        ru4Var.y = nu4Var;
+        ru4Var.w.addOnFrameMetricsAvailableListener(nu4Var, handler);
+        byte b = 0;
+        ru4Var.d = new ou4(ru4Var, b);
+        Choreographer.getInstance().postFrameCallback(ru4Var.d);
+        View view = ru4Var.E;
+        if (view != null) {
+            ru4Var.F = new pu4(ru4Var, b);
+            ViewTreeObserver viewTreeObserver = view.getViewTreeObserver();
+            if (viewTreeObserver.isAlive()) {
+                viewTreeObserver.addOnDrawListener(ru4Var.F);
             }
         }
+        ru4Var.I.post(ru4Var.J);
+        return ru4Var;
     }
 
-    @Override // e84
-    public final Map c(byte[] bArr) {
-        return this.b.queryKeyStatus(bArr);
-    }
-
-    @Override // e84
-    public final d84 d() {
-        MediaDrm.ProvisionRequest provisionRequest = this.b.getProvisionRequest();
-        return new d84(provisionRequest.getDefaultUrl(), provisionRequest.getData());
-    }
-
-    @Override // e84
-    public final pu4 g(byte[] bArr) {
-        int i = Build.VERSION.SDK_INT;
-        UUID uuid = this.a;
-        if (i < 27 && Objects.equals(uuid, n61.d)) {
-            uuid = n61.c;
-        }
-        return new pu4(uuid, bArr);
-    }
-
-    @Override // e84
-    public final byte[] h() {
-        return this.b.openSession();
-    }
-
-    @Override // e84
-    public final void j(byte[] bArr, byte[] bArr2) {
-        this.b.restoreKeys(bArr, bArr2);
-    }
-
-    @Override // e84
-    public final void k(byte[] bArr) {
-        this.b.closeSession(bArr);
-    }
-
-    @Override // e84
-    public final void l(final ghd ghdVar) {
-        this.b.setOnEventListener(new MediaDrm.OnEventListener(this) { // from class: qu4
-            @Override // android.media.MediaDrm.OnEventListener
-            public final void onEvent(MediaDrm mediaDrm, byte[] bArr, int i, int i2, byte[] bArr2) {
-                d1 d1Var = ((vc3) ghdVar.a).N;
-                d1Var.getClass();
-                d1Var.obtainMessage(i, bArr).sendToTarget();
-            }
-        });
-    }
-
-    @Override // e84
-    public final byte[] n(byte[] bArr, byte[] bArr2) {
-        if (n61.d.equals(this.a) && Build.VERSION.SDK_INT < 27) {
-            try {
-                JSONObject jSONObject = new JSONObject(wjc.r(bArr2));
-                StringBuilder sb = new StringBuilder("{\"keys\":[");
-                JSONArray jSONArray = jSONObject.getJSONArray("keys");
-                for (int i = 0; i < jSONArray.length(); i++) {
-                    if (i != 0) {
-                        sb.append(",");
+    public static void c(FrameMetrics frameMetrics) {
+        for (qu4 qu4Var : qu4.values()) {
+            if (Build.VERSION.SDK_INT >= qu4Var.c) {
+                long metric = frameMetrics.getMetric(qu4Var.a);
+                qu4Var.d = metric;
+                if (metric >= 0) {
+                    double d = metric / 1000000.0d;
+                    double d2 = qu4Var.e;
+                    if (d2 != 0.0d) {
+                        d = ((d - d2) * 0.05d) + d2;
                     }
-                    JSONObject jSONObject2 = jSONArray.getJSONObject(i);
-                    sb.append("{\"k\":\"");
-                    sb.append(jSONObject2.getString("k").replace('-', '+').replace('_', '/'));
-                    sb.append("\",\"kid\":\"");
-                    sb.append(jSONObject2.getString("kid").replace('-', '+').replace('_', '/'));
-                    sb.append("\",\"kty\":\"");
-                    sb.append(jSONObject2.getString("kty"));
-                    sb.append("\"}");
-                }
-                sb.append("]}");
-                bArr2 = sb.toString().getBytes(StandardCharsets.UTF_8);
-            } catch (JSONException e) {
-                qnd.d("ClearKeyUtil", "Failed to adjust response data: ".concat(wjc.r(bArr2)), e);
-            }
-        }
-        return this.b.provideKeyResponse(bArr, bArr2);
-    }
-
-    @Override // e84
-    public final void p(byte[] bArr) {
-        this.b.provideProvisionResponse(bArr);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x019e, code lost:
-    
-        if ("AFTT".equals(r5) == false) goto L74;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x01a4, code lost:
-    
-        if (r5 == null) goto L74;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:67:0x0235, code lost:
-    
-        if (j$.util.Objects.equals(r3, "aidl-1") == false) goto L103;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x0248  */
-    @Override // e84
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final c84 r(byte[] bArr, List list, int i, HashMap hashMap) {
-        byte[] bArr2;
-        String str;
-        String str2;
-        jt3 jt3Var;
-        byte[] bArr3;
-        l49 b;
-        UUID uuid = this.a;
-        jt3 jt3Var2 = null;
-        if (list != null) {
-            if (n61.e.equals(uuid)) {
-                if (Build.VERSION.SDK_INT >= 28 && list.size() > 1) {
-                    jt3 jt3Var3 = (jt3) list.get(0);
-                    int i2 = 0;
-                    for (int i3 = 0; i3 < list.size(); i3++) {
-                        jt3 jt3Var4 = (jt3) list.get(i3);
-                        byte[] bArr4 = jt3Var4.e;
-                        bArr4.getClass();
-                        if (Objects.equals(jt3Var4.d, jt3Var3.d) && Objects.equals(jt3Var4.c, jt3Var3.c) && j5f.b(bArr4) != null) {
-                            i2 += bArr4.length;
-                        }
-                    }
-                    byte[] bArr5 = new byte[i2];
-                    int i4 = 0;
-                    for (int i5 = 0; i5 < list.size(); i5++) {
-                        byte[] bArr6 = ((jt3) list.get(i5)).e;
-                        bArr6.getClass();
-                        int length = bArr6.length;
-                        System.arraycopy(bArr6, 0, bArr5, i4, length);
-                        i4 += length;
-                    }
-                    jt3Var = new jt3(jt3Var3.b, jt3Var3.c, jt3Var3.d, bArr5);
-                }
-                int i6 = 0;
-                while (true) {
-                    if (i6 >= list.size()) {
-                        jt3Var = (jt3) list.get(0);
-                        break;
-                    }
-                    jt3 jt3Var5 = (jt3) list.get(i6);
-                    byte[] bArr7 = jt3Var5.e;
-                    bArr7.getClass();
-                    l49 b2 = j5f.b(bArr7);
-                    if ((b2 == null ? (short) -1 : b2.a) == 1) {
-                        jt3Var = jt3Var5;
-                        break;
-                    }
-                    i6++;
+                    qu4Var.e = d;
                 }
             } else {
-                jt3Var = (jt3) list.get(0);
+                qu4Var.d = Long.MIN_VALUE;
             }
-            byte[] bArr8 = jt3Var.e;
-            bArr8.getClass();
-            UUID uuid2 = n61.f;
-            if (uuid2.equals(uuid)) {
-                byte[] c = j5f.c(uuid, bArr8);
-                if (c != null) {
-                    bArr8 = c;
-                }
-                l48 l48Var = new l48(bArr8);
-                int o = l48Var.o();
-                short q = l48Var.q();
-                short q2 = l48Var.q();
-                if (q == 1 && q2 == 1) {
-                    short q3 = l48Var.q();
-                    Charset charset = StandardCharsets.UTF_16LE;
-                    String y = l48Var.y(q3, charset);
-                    if (!y.contains("<LA_URL>")) {
-                        int indexOf = y.indexOf("</DATA>");
-                        if (indexOf == -1) {
-                            qnd.f("FrameworkMediaDrm", "Could not find the </DATA> tag. Skipping LA_URL workaround.");
-                        }
-                        String str3 = y.substring(0, indexOf) + "<LA_URL>https://x</LA_URL>" + y.substring(indexOf);
-                        int i7 = o + 52;
-                        ByteBuffer allocate = ByteBuffer.allocate(i7);
-                        allocate.order(ByteOrder.LITTLE_ENDIAN);
-                        allocate.putInt(i7);
-                        allocate.putShort(q);
-                        allocate.putShort(q2);
-                        allocate.putShort((short) (str3.length() << 1));
-                        allocate.put(str3.getBytes(charset));
-                        bArr8 = allocate.array();
-                    }
-                } else {
-                    qnd.e("FrameworkMediaDrm", "Unexpected record count or type. Skipping LA_URL workaround.");
-                }
-                bArr8 = j5f.a(uuid2, null, bArr8);
-            }
-            int i8 = Build.VERSION.SDK_INT;
-            if (i8 < 27 && Objects.equals(uuid, n61.d) && (b = j5f.b(bArr8)) != null) {
-                bArr8 = j5f.a(n61.c, (UUID[]) b.d, b.b);
-            }
-            HashSet hashSet = ox6.a;
-            if (uuid2.equals(uuid) && "Amazon".equals(Build.MANUFACTURER)) {
-                String str4 = Build.MODEL;
-                if (!"AFTB".equals(str4)) {
-                    if (!"AFTS".equals(str4)) {
-                        if (!"AFTM".equals(str4)) {
-                        }
-                    }
-                }
-                bArr3 = j5f.c(uuid, bArr8);
-            }
-            bArr3 = bArr8;
-            String str5 = jt3Var.d;
-            str = (i8 < 26 && n61.d.equals(uuid) && ("video/mp4".equals(str5) || "audio/mp4".equals(str5))) ? "cenc" : str5;
-            bArr2 = bArr3;
-            jt3Var2 = jt3Var;
-        } else {
-            bArr2 = null;
-            str = null;
-        }
-        MediaDrm mediaDrm = this.b;
-        MediaDrm.KeyRequest keyRequest = mediaDrm.getKeyRequest(bArr, bArr2, str, i, hashMap);
-        byte[] data = keyRequest.getData();
-        if (n61.d.equals(uuid) && Build.VERSION.SDK_INT < 27) {
-            data = wjc.r(data).replace('+', '-').replace('/', '_').getBytes(StandardCharsets.UTF_8);
-        }
-        String defaultUrl = keyRequest.getDefaultUrl();
-        if (!"<LA_URL>https://x</LA_URL>".equals(defaultUrl)) {
-            if (Build.VERSION.SDK_INT >= 33 && "https://default.url".equals(defaultUrl)) {
-                String propertyString = mediaDrm.getPropertyString("version");
-                if (!Objects.equals(propertyString, "1.2")) {
-                }
-            }
-            if (TextUtils.isEmpty(defaultUrl) && jt3Var2 != null) {
-                str2 = jt3Var2.c;
-                if (!TextUtils.isEmpty(str2)) {
-                    defaultUrl = str2;
-                }
-            }
-            keyRequest.getRequestType();
-            return new c84(defaultUrl, data);
-        }
-        defaultUrl = "";
-        if (TextUtils.isEmpty(defaultUrl)) {
-            str2 = jt3Var2.c;
-            if (!TextUtils.isEmpty(str2)) {
-            }
-        }
-        keyRequest.getRequestType();
-        return new c84(defaultUrl, data);
-    }
-
-    @Override // e84
-    public final synchronized void release() {
-        int i = this.c - 1;
-        this.c = i;
-        if (i == 0) {
-            this.b.release();
         }
     }
 
-    @Override // e84
-    public final int t() {
-        return 2;
-    }
-
-    @Override // e84
-    public final void u(byte[] bArr, vm8 vm8Var) {
-        if (Build.VERSION.SDK_INT >= 31) {
+    public final void b() {
+        nu4 nu4Var;
+        this.G.set(false);
+        this.I.removeCallbacks(this.J);
+        Window window = this.w;
+        if (window != null && (nu4Var = this.y) != null) {
+            window.removeOnFrameMetricsAvailableListener(nu4Var);
+        }
+        if (this.d != null) {
+            Choreographer.getInstance().removeFrameCallback(this.d);
+            this.d = null;
+        }
+        View view = this.E;
+        if (view != null && this.F != null) {
+            ViewTreeObserver viewTreeObserver = view.getViewTreeObserver();
+            if (viewTreeObserver.isAlive()) {
+                viewTreeObserver.removeOnDrawListener(this.F);
+            }
+            this.F = null;
+        }
+        HandlerThread handlerThread = this.x;
+        if (handlerThread != null) {
+            handlerThread.quitSafely();
+        }
+        if (this.r != null && this.H.getAndSet(false)) {
             try {
-                vy.z(this.b, bArr, vm8Var);
-            } catch (UnsupportedOperationException unused) {
-                qnd.f("FrameworkMediaDrm", "setLogSessionId failed.");
+                this.r.removeViewImmediate(this);
+            } catch (Throwable unused) {
             }
+        }
+        this.r = null;
+        this.s = null;
+        this.w = null;
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        String format;
+        double d;
+        ru4 ru4Var = this;
+        float M = ul.M(8.0f);
+        float M2 = ul.M(11.0f);
+        canvas.drawRoundRect(0.0f, 0.0f, ru4Var.getWidth() > 0 ? ru4Var.getWidth() : ul.M(260.0f), ((qu4.values().length + 9) * M2) + (2.0f * M), ul.M(10.0f), ul.M(10.0f), ru4Var.h);
+        float f = M + M2;
+        qu4[] values = qu4.values();
+        int length = values.length;
+        double d2 = 0.0d;
+        double d3 = 0.0d;
+        double d4 = 0.0d;
+        double d5 = 0.0d;
+        float f2 = M2;
+        long j = 0;
+        int i = 0;
+        long j2 = 0;
+        long j3 = 0;
+        long j4 = 0;
+        while (true) {
+            float f3 = f2;
+            Paint paint = ru4Var.n;
+            if (i >= length) {
+                long j5 = j4;
+                long max = Math.max(j, Math.max(j2, j3));
+                double d6 = d4;
+                long j6 = j3;
+                double d7 = d5;
+                long j7 = j2;
+                double d8 = d3;
+                double max2 = Math.max(d8, Math.max(d7, d6));
+                float f4 = f + f3;
+                Locale locale = Locale.US;
+                canvas.drawText(String.format(locale, "%-16s : %5.2f / %5.2f ms", "ui", Double.valueOf(j / 1000000.0d), Double.valueOf(d8)), M, f4, paint);
+                float f5 = f4 + f3;
+                canvas.drawText(String.format(locale, "%-16s : %5.2f / %5.2f ms", "rt", Double.valueOf(j7 / 1000000.0d), Double.valueOf(d7)), M, f5, paint);
+                float f6 = f5 + f3;
+                canvas.drawText(String.format(locale, "%-16s : %5.2f / %5.2f ms", "gpu", Double.valueOf(j6 / 1000000.0d), Double.valueOf(d6)), M, f6, paint);
+                float f7 = f6 + f3;
+                canvas.drawText(String.format(locale, "%-16s : %5.2f / %5.2f ms", "other", Double.valueOf(j5 / 1000000.0d), Double.valueOf(d2)), M, f7, paint);
+                float f8 = f7 + f3;
+                canvas.drawText(String.format(locale, "%-16s : %5.2f / %5.2f ms", "frame", Double.valueOf(max / 1000000.0d), Double.valueOf(max2)), M, f8, paint);
+                float f9 = f8 + f3 + f3;
+                canvas.drawText(String.format(locale, "%-16s : %d /s", "vsync", Integer.valueOf(this.c)), M, f9, paint);
+                canvas.drawText(String.format(locale, "%-16s : %d /s", this.E != null ? "onDraw" : "onDraw (none)", Integer.valueOf(this.f)), M, f9 + f3, paint);
+                return;
+            }
+            int i2 = length;
+            qu4 qu4Var = values[i];
+            int i3 = i;
+            boolean z = Build.VERSION.SDK_INT >= qu4Var.c;
+            String str = qu4Var.b;
+            long j8 = j4;
+            if (z) {
+                long j9 = qu4Var.d;
+                if (j9 >= 0) {
+                    format = String.format(Locale.US, "%-16s : %5.2f / %5.2f ms", str, Double.valueOf(j9 / 1000000.0d), Double.valueOf(qu4Var.e));
+                    switch (qu4Var.ordinal()) {
+                        case 0:
+                        case 7:
+                            j4 = j8 + qu4Var.d;
+                            d2 += qu4Var.e;
+                            break;
+                        case 1:
+                        case 2:
+                        case 3:
+                        case 4:
+                            j += qu4Var.d;
+                            d3 += qu4Var.e;
+                            j4 = j8;
+                            break;
+                        case 5:
+                            long j10 = qu4Var.d;
+                            j += j10;
+                            d = qu4Var.e;
+                            d3 += d;
+                            j2 += j10;
+                            d5 += d;
+                            j4 = j8;
+                            break;
+                        case 6:
+                            j2 += qu4Var.d;
+                            d = qu4Var.e;
+                            d5 += d;
+                            j4 = j8;
+                            break;
+                        case 8:
+                            j3 += qu4Var.d;
+                            d4 += qu4Var.e;
+                            j4 = j8;
+                            break;
+                        default:
+                            j4 = j8;
+                            break;
+                    }
+                    canvas.drawText(format, M, f, paint);
+                    f += f3;
+                    i = i3 + 1;
+                    ru4Var = this;
+                    f2 = f3;
+                    length = i2;
+                }
+            }
+            format = String.format(Locale.US, "%-16s : n/a", str);
+            j4 = j8;
+            canvas.drawText(format, M, f, paint);
+            f += f3;
+            i = i3 + 1;
+            ru4Var = this;
+            f2 = f3;
+            length = i2;
         }
     }
 
-    @Override // e84
-    public final boolean v(String str, byte[] bArr) {
-        MediaCrypto mediaCrypto;
-        boolean equals;
-        int i = Build.VERSION.SDK_INT;
-        UUID uuid = this.a;
-        if (i >= 31) {
-            boolean equals2 = uuid.equals(n61.e);
-            MediaDrm mediaDrm = this.b;
-            if (equals2) {
-                if (i < 37) {
-                    String propertyString = mediaDrm.getPropertyString("version");
-                    if (propertyString.startsWith("v5.") || propertyString.startsWith("14.") || propertyString.startsWith("15.") || propertyString.startsWith("16.0")) {
-                        equals = false;
-                    }
-                }
-                equals = true;
-            } else {
-                equals = uuid.equals(n61.d);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(ul.M(210.0f), ((qu4.values().length + 9) * ul.M(11.0f)) + (ul.M(8.0f) << 1));
+    }
+
+    public void setObservedView(View view) {
+        View view2;
+        View view3 = this.E;
+        if (view3 != null && this.F != null) {
+            ViewTreeObserver viewTreeObserver = view3.getViewTreeObserver();
+            if (viewTreeObserver.isAlive()) {
+                viewTreeObserver.removeOnDrawListener(this.F);
             }
-            if (equals) {
-                return vy.s(mediaDrm, str, mediaDrm.getSecurityLevel(bArr));
-            }
+            this.F = null;
         }
-        MediaCrypto mediaCrypto2 = null;
-        try {
-            try {
-                mediaCrypto = new MediaCrypto((i >= 27 || !Objects.equals(uuid, n61.d)) ? uuid : n61.c, bArr);
-            } catch (Throwable th) {
-                th = th;
-            }
-        } catch (MediaCryptoException unused) {
+        this.E = view;
+        if (!this.G.get() || (view2 = this.E) == null) {
+            return;
         }
-        try {
-            boolean requiresSecureDecoderComponent = mediaCrypto.requiresSecureDecoderComponent(str);
-            mediaCrypto.release();
-            return requiresSecureDecoderComponent;
-        } catch (MediaCryptoException unused2) {
-            mediaCrypto2 = mediaCrypto;
-            boolean z = !uuid.equals(n61.d);
-            if (mediaCrypto2 != null) {
-                mediaCrypto2.release();
-            }
-            return z;
-        } catch (Throwable th2) {
-            th = th2;
-            mediaCrypto2 = mediaCrypto;
-            if (mediaCrypto2 != null) {
-                mediaCrypto2.release();
-            }
-            throw th;
+        this.F = new pu4(this, (byte) 0);
+        ViewTreeObserver viewTreeObserver2 = view2.getViewTreeObserver();
+        if (viewTreeObserver2.isAlive()) {
+            viewTreeObserver2.addOnDrawListener(this.F);
         }
     }
 }

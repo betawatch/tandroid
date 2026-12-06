@@ -1,46 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public interface jm9 {
+    ttb D0();
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class jm9 extends View implements evb {
-    public final hvb a;
-    public final Paint b;
-    public kl0 c;
+    void I0(CharSequence charSequence);
 
-    public jm9(Context context, hvb hvbVar) {
-        super(context);
-        this.b = new Paint();
-        this.a = hvbVar;
-        updateColors();
-    }
+    stb L0();
 
-    @Override // evb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(lvb.wl));
-    }
+    ql0 U0();
 
-    public kl0 getRow() {
-        return this.c;
-    }
+    boolean Z0();
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, pl.M(6.0f), getMeasuredWidth(), pl.M(6.0f) + 1, this.b);
-    }
+    void d(en9 en9Var);
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(6.0f) + 1);
-    }
+    void e2();
 
-    @Override // evb
-    public final void updateColors() {
-        this.b.setColor(lvb.v0(lvb.wl, this.a));
-    }
+    void g1(int i, int i2);
+
+    void o();
+
+    void r1();
 }

@@ -1,46 +1,52 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class q92 implements x70 {
-    public final /* synthetic */ n8[] a;
-    public final /* synthetic */ t92 b;
+public final /* synthetic */ class q92 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y92 b;
 
-    public q92(t92 t92Var, n8[] n8VarArr) {
-        this.b = t92Var;
-        this.a = n8VarArr;
+    public /* synthetic */ q92(y92 y92Var, byte b) {
+        this.a = b;
+        this.b = y92Var;
     }
 
-    @Override // x70
-    public final void dismiss() {
-        n8 n8Var = this.a[0];
-        if (n8Var != null) {
-            n8Var.dismiss();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        y92 y92Var = this.b;
+        switch (b) {
+            case 0:
+                AtomicReference atomicReference = y92Var.n;
+                tta ttaVar = (tta) atomicReference.get();
+                if (ttaVar != null) {
+                    y92Var.removeView(ttaVar);
+                    atomicReference.set(null);
+                    break;
+                }
+                break;
+            case 1:
+                AtomicReference atomicReference2 = y92Var.w;
+                tta ttaVar2 = (tta) atomicReference2.get();
+                if (ttaVar2 != null) {
+                    y92Var.removeView(ttaVar2);
+                    atomicReference2.set(null);
+                    if (!y92Var.b) {
+                        y92Var.setClipChildren(true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                y92Var.k0 = false;
+                y92Var.i0.c(false);
+                if (y92Var.a()) {
+                    y92Var.f();
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // x70
-    public final void x(int i, int i2) {
-        bw1 bw1Var = this.b.H;
-        if (bw1Var != null) {
-            bw1Var.getMessagesController().W4(i, bw1Var.a());
-            TLRPC.ChatFull chatFull = bw1Var.s8;
-            TLRPC.UserFull userFull = bw1Var.t8;
-            if (userFull == null && chatFull == null) {
-                return;
-            }
-            bw1Var.i6();
-            UndoView undoView = bw1Var.N3;
-            if (undoView != null) {
-                undoView.k(bw1Var.a(), i2, bw1Var.h(), Integer.valueOf(userFull != null ? userFull.ttl_period : chatFull.ttl_period), null, null);
-            }
-        }
-    }
-
-    @Override // x70
-    public final void L() {
     }
 }

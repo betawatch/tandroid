@@ -1,282 +1,114 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Point;
+import android.view.KeyEvent;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class xm2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bn2 b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class xm2 extends ie9 {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ Context d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ KeyEvent.Callback f;
 
-    public /* synthetic */ xm2(bn2 bn2Var, byte b) {
-        this.a = b;
-        this.b = bn2Var;
+    public /* synthetic */ xm2(KeyEvent.Callback callback, Context context, Object obj, byte b) {
+        this.c = b;
+        this.f = callback;
+        this.d = context;
+        this.e = obj;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:73:0x0174  */
-    /* JADX WARN: Removed duplicated region for block: B:79:0x0185  */
-    /* JADX WARN: Removed duplicated region for block: B:86:0x019c  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x01b0  */
-    /* JADX WARN: Removed duplicated region for block: B:95:0x01c6 A[ADDED_TO_REGION, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:96:0x019f  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        zm2 zm2Var;
-        long j;
-        zm2 zm2Var2;
-        boolean z;
-        boolean z2;
-        long k;
-        float f;
-        zm2 zm2Var3;
-        byte b = this.a;
-        rm2 rm2Var = null;
-        boolean z3 = true;
-        bn2 bn2Var = this.b;
+    @Override // ie9
+    public final int b() {
+        switch (this.c) {
+            case 0:
+                return vm2.a().size();
+            default:
+                return ((kb7) this.f).N.size();
+        }
+    }
+
+    @Override // ie9
+    public final void t(ef9 ef9Var, int i) {
+        byte b = this.c;
+        KeyEvent.Callback callback = this.f;
+        int i2 = 0;
         switch (b) {
             case 0:
-                if (!bn2Var.f0 && !bn2Var.o0) {
-                    an2 an2Var = bn2Var.k0;
-                    if (an2Var != null && (zm2Var = an2Var.d) != null) {
-                        zm2Var.setVolume(0.0f);
-                    }
-                    an2 an2Var2 = bn2Var.h0;
-                    bn2Var.k0 = an2Var2;
-                    if (an2Var2 != null && an2Var2.n != null) {
-                        Runnable runnable = bn2Var.m0;
-                        if (runnable != null) {
-                            runnable.run();
-                        }
-                        an2 an2Var3 = bn2Var.k0;
-                        zm2 zm2Var4 = an2Var3.d;
-                        if (zm2Var4 != null) {
-                            zm2Var4.setVolume(an2Var3.n.P);
-                        }
-                        FrameLayout frameLayout = new FrameLayout(bn2Var.getContext());
-                        ImageView imageView = new ImageView(bn2Var.getContext());
-                        imageView.setImageResource(R.drawable.menu_lightbulb);
-                        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-                        imageView.setScaleType(ImageView.ScaleType.CENTER);
-                        frameLayout.addView(imageView, j0f.d(24, 24.0f, 19, 12.0f, 12.0f, 12.0f, 12.0f));
-                        TextView textView = new TextView(bn2Var.getContext());
-                        tg4.v(13.0f, 2131744300, 1, textView, null);
-                        textView.setTextColor(-1);
-                        frameLayout.addView(textView, j0f.d(-1, -2.0f, 23, 47.0f, 8.0f, 24.0f, 8.0f));
-                        ny5 I = ny5.I(bn2Var.a, bn2Var.b, bn2Var);
-                        if (bn2Var.k0.n.K) {
-                            jua juaVar = new jua(bn2Var.getContext(), 0);
-                            juaVar.b = 0.0f;
-                            juaVar.c = 1.5f;
-                            juaVar.c(bn2Var.k0.n.P);
-                            juaVar.h = new jg2(bn2Var, (byte) 25);
-                            juaVar.S = pl.M(220.0f);
-                            I.q(juaVar);
-                            I.o(true);
-                        }
-                        I.j0 = (short) 220;
-                        I.b(R.drawable.menu_camera_retake, ag6.M0(2131744409, null), new xm2(bn2Var, (byte) 4), false);
-                        I.b(R.drawable.msg_delete, ag6.M0(2131751555, null), new xm2(bn2Var, (byte) 5), true);
-                        I.o(true);
-                        I.r(frameLayout, j0f.o(rt7.w3, -2));
-                        I.p = new sc((byte) 10);
-                        I.i = (byte) 1;
-                        I.l0 = true;
-                        I.u = true;
-                        I.v = false;
-                        int M = pl.M(12.0f);
-                        int M2 = pl.M(10.0f);
-                        I.l = M;
-                        I.k = M2;
-                        I.p = new xm2(bn2Var, (byte) 6);
-                        I.c0();
-                        try {
-                            bn2Var.performHapticFeedback(0, 1);
-                            break;
-                        } catch (Exception unused) {
-                            return;
-                        }
-                    }
-                }
-                break;
-            case 1:
-                bn2Var.invalidate();
-                break;
-            case 2:
-                if (bn2Var.g0) {
-                    bn2Var.g0 = false;
-                    bn2Var.invalidate();
-                    break;
-                }
-                break;
-            case 3:
-                long position = bn2Var.getPosition();
-                an2 mainPart = bn2Var.getMainPart();
-                if (mainPart == null) {
-                    j = 0;
-                } else {
-                    lfb lfbVar = mainPart.n;
-                    j = lfbVar.X + ((long) (lfbVar.V * lfbVar.h0));
-                }
-                int i = 0;
-                while (i < bn2Var.h.size()) {
-                    an2 an2Var4 = (an2) bn2Var.h.get(i);
-                    if (an2Var4.n != null && (zm2Var2 = an2Var4.d) != null) {
-                        long duration = zm2Var2.getDuration();
-                        long k2 = Utilities.k((position + j) - an2Var4.n.X, duration, 0L);
-                        if (!bn2Var.o0 || bn2Var.r0) {
-                            float f2 = k2;
-                            lfb lfbVar2 = an2Var4.n;
-                            float f3 = duration;
-                            if (f2 > lfbVar2.V * f3 && f2 < lfbVar2.W * f3) {
-                                z = z3;
-                                lfb lfbVar3 = an2Var4.n;
-                                float f4 = duration;
-                                z2 = z;
-                                k = Utilities.k(k2, (long) (lfbVar3.W * f4), (long) (lfbVar3.V * f4));
-                                if (an2Var4.d.isPlaying() != z2) {
-                                    zm2 zm2Var5 = an2Var4.d;
-                                    if (z2) {
-                                        zm2Var5.play();
-                                    } else {
-                                        zm2Var5.pause();
-                                    }
-                                }
-                                zm2 zm2Var6 = an2Var4.d;
-                                if (!bn2Var.w0) {
-                                    lfb lfbVar4 = an2Var4.n;
-                                    if (!lfbVar4.Y && bn2Var.o0) {
-                                        f = lfbVar4.P;
-                                        zm2Var6.setVolume(f);
-                                        if (Math.abs((an2Var4.g >= 0 ? an2Var4.g : an2Var4.d.getCurrentPosition()) - k) <= 450 && an2Var4.g < 0) {
-                                            zm2 zm2Var7 = an2Var4.d;
-                                            an2Var4.g = k;
-                                            zm2Var7.seekTo(k, bn2Var.q0, new be2(an2Var4, (byte) 8));
-                                        }
-                                    }
-                                }
-                                f = 0.0f;
-                                zm2Var6.setVolume(f);
-                                if (Math.abs((an2Var4.g >= 0 ? an2Var4.g : an2Var4.d.getCurrentPosition()) - k) <= 450) {
-                                    zm2 zm2Var72 = an2Var4.d;
-                                    an2Var4.g = k;
-                                    zm2Var72.seekTo(k, bn2Var.q0, new be2(an2Var4, (byte) 8));
-                                }
-                            }
-                        }
-                        z = false;
-                        lfb lfbVar32 = an2Var4.n;
-                        float f42 = duration;
-                        z2 = z;
-                        k = Utilities.k(k2, (long) (lfbVar32.W * f42), (long) (lfbVar32.V * f42));
-                        if (an2Var4.d.isPlaying() != z2) {
-                        }
-                        zm2 zm2Var62 = an2Var4.d;
-                        if (!bn2Var.w0) {
-                        }
-                        f = 0.0f;
-                        zm2Var62.setVolume(f);
-                        if (Math.abs((an2Var4.g >= 0 ? an2Var4.g : an2Var4.d.getCurrentPosition()) - k) <= 450) {
-                        }
-                    }
-                    i++;
-                    z3 = true;
-                }
-                xzb xzbVar = bn2Var.s0;
-                if (xzbVar != null) {
-                    xzbVar.setProgress(position);
-                }
-                dt8 dt8Var = bn2Var.t0;
-                if (dt8Var != null) {
-                    dt8Var.w(true);
-                    bn2Var.t0.y(true);
-                }
-                if (bn2Var.o0 && bn2Var.r0) {
-                    pl.f3(bn2Var.x0, (long) (1000.0f / pl.r));
-                    break;
-                }
-                break;
-            case 4:
-                an2 an2Var5 = bn2Var.k0;
-                if (an2Var5 != null) {
-                    an2Var5.a(null);
-                    bn2Var.q();
-                    bn2Var.invalidate();
-                    Runnable runnable2 = bn2Var.n0;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                        break;
-                    }
-                }
-                break;
-            case 5:
-                an2 an2Var6 = bn2Var.k0;
-                if (an2Var6 != null && bn2Var.h.indexOf(an2Var6) >= 0) {
-                    rm2 rm2Var2 = bn2Var.f;
-                    int indexOf = rm2Var2.e.indexOf(an2Var6.h);
-                    ArrayList arrayList = rm2Var2.e;
-                    if (indexOf >= 0 && indexOf < arrayList.size()) {
-                        ArrayList arrayList2 = new ArrayList(arrayList);
-                        arrayList2.remove(indexOf);
-                        StringBuilder sb = new StringBuilder();
-                        int i2 = 0;
-                        for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                            qm2 qm2Var = (qm2) arrayList2.get(i3);
-                            if (qm2Var.c != i2) {
-                                sb.append("/");
-                                i2 = qm2Var.c;
-                            }
-                            sb.append(".");
-                        }
-                        rm2Var = new rm2(sb.toString());
-                    }
-                    if (rm2Var.e.size() <= 1) {
-                        bn2Var.b();
-                        bn2Var.invalidate();
-                    }
-                    bn2Var.o(rm2Var);
-                    bn2Var.g0 = true;
-                    bn2Var.q();
-                    bn2Var.invalidate();
-                    Runnable runnable3 = bn2Var.n0;
-                    if (runnable3 != null) {
-                        runnable3.run();
-                    }
-                    bjb bjbVar = ((pib) bn2Var).y0;
-                    bjbVar.J0.a(false, true);
-                    int size = rm2Var.e.size();
-                    wm2 wm2Var = bjbVar.H0;
-                    if (size > 1) {
-                        bjbVar.A0 = rm2Var;
-                        wm2Var.a(new sm2(rm2Var, false), true);
-                        bjbVar.H0.b(true, true);
-                    } else {
-                        wm2Var.b(false, true);
-                    }
-                    bjbVar.m0(true);
-                    jx4 jx4Var = bjbVar.N0;
-                    if (jx4Var != null) {
-                        jx4Var.setMultipleOnClick(bjbVar.B0.i());
-                        bjbVar.N0.setMaxCount(Math.min(10, rm2.b() - bjbVar.B0.getFilledCount()));
-                        break;
-                    }
-                }
+                ym2 ym2Var = (ym2) ef9Var.a;
+                vm2 vm2Var = (vm2) vm2.a().get(i);
+                boolean z = i == ym2Var.s;
+                ym2Var.setDrawable(new wm2(vm2Var, false));
+                ym2Var.b(vm2Var.equals(((zm2) callback).b), z);
+                ym2Var.s = i;
                 break;
             default:
-                an2 an2Var7 = bn2Var.k0;
-                if (an2Var7 != null && (zm2Var3 = an2Var7.d) != null) {
-                    zm2Var3.setVolume(0.0f);
+                kb7 kb7Var = (kb7) callback;
+                ArrayList arrayList = kb7Var.N;
+                k97 k97Var = (k97) arrayList.get((b() - 1) - i);
+                qd2 qd2Var = (qd2) ef9Var.a;
+                f97 j = kb7Var.j(k97Var);
+                qd2Var.setInvalidatesParent(j != null);
+                qd2Var.w3(k97Var, j, false, false, false, false);
+                if (!kb7Var.P.i() && arrayList.size() >= 10) {
+                    i2 = arrayList.size() % 10;
+                }
+                if (i == i2 && !k97Var.o5()) {
+                    kb7Var.Q = qd2Var;
+                    Point point = ul.q;
+                    qd2Var.y3(point.x, point.y);
+                    kb7Var.R = k97Var.f1();
                     break;
                 }
+                break;
+        }
+    }
+
+    @Override // ie9
+    public final ef9 x(ViewGroup viewGroup, int i) {
+        byte b = this.c;
+        Context context = this.d;
+        switch (b) {
+            case 0:
+                ym2 ym2Var = new ym2((Activity) context);
+                ym2Var.setLayoutParams(new qe9(ul.M(46.0f), ul.M(56.0f)));
+                ym2Var.setBackground(svb.f0(553648127, 1, -1));
+                return new md9(ym2Var);
+            default:
+                kb7 kb7Var = (kb7) this.f;
+                jb7 jb7Var = new jb7(kb7Var, context, kb7Var.c, (nvb) this.e);
+                jb7Var.setDelegate(new zj5((byte) 22));
+                return new md9(jb7Var);
+        }
+    }
+
+    @Override // ie9
+    public final void y(ef9 ef9Var) {
+        switch (this.c) {
+            case 0:
+                ym2 ym2Var = (ym2) ef9Var.a;
+                ((un4) this.e).a(ym2Var);
+                int i = ym2Var.s;
+                if (i >= 0 && i < vm2.a().size()) {
+                    vm2 vm2Var = (vm2) vm2.a().get(ym2Var.s);
+                    ym2Var.setDrawable(new wm2(vm2Var, false));
+                    ym2Var.b(vm2Var.equals(((zm2) this.f).b), false);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // ie9
+    public final void z(ef9 ef9Var) {
+        switch (this.c) {
+            case 0:
+                un4 un4Var = (un4) this.e;
+                un4Var.d.remove((ym2) ef9Var.a);
                 break;
         }
     }

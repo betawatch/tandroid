@@ -1,61 +1,36 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class r11 extends u11 {
-    @Override // u11
-    public final float a() {
-        return 0.7f;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class r11 extends TLObject {
+    public long a;
+    public long b;
+    public String c;
+    public k6d d;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt64(z);
+        this.b = inputSerializedData.readInt64(z);
+        this.c = inputSerializedData.readString(z);
+        k6d k6dVar = new k6d();
+        this.d = k6dVar;
+        k6dVar.readParams(inputSerializedData, z);
     }
 
-    @Override // u11
-    public final int b() {
-        return -13318311;
-    }
-
-    @Override // u11
-    public final float c() {
-        return 0.5f;
-    }
-
-    @Override // u11
-    public final int d() {
-        return R.raw.photo_neon;
-    }
-
-    @Override // u11
-    public final float f() {
-        return 0.2f;
-    }
-
-    @Override // u11
-    public final float g() {
-        return 1.45f;
-    }
-
-    @Override // u11
-    public final String h(int i) {
-        if (i == 0) {
-            return "blitWithMaskLight";
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt64(this.a);
+        outputSerializedData.writeInt64(this.b);
+        String str = this.c;
+        if (str == null) {
+            str = "";
         }
-        if (i == 1) {
-            return "compositeWithMaskLight";
-        }
-        if (i != 2) {
-            return null;
-        }
-        return "brushLight";
-    }
-
-    @Override // u11
-    public final float j() {
-        return 0.07f;
-    }
-
-    @Override // u11
-    public final int k() {
-        return R.drawable.paint_neon_brush;
+        outputSerializedData.writeString(str);
+        this.d.serializeToStream(outputSerializedData);
     }
 }

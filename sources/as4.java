@@ -1,46 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class as4 implements j9c {
-    public final j9c a;
+public abstract class as4 implements c6a {
+    public final c6a a;
 
-    public as4(j9c j9cVar) {
-        this.a = j9cVar;
+    public as4(c6a c6aVar) {
+        this.a = c6aVar;
     }
 
-    @Override // j9c
-    public void a(long j, int i, int i2, int i3, i9c i9cVar) {
-        this.a.a(j, i, i2, i3, i9cVar);
+    @Override // c6a
+    public final boolean c() {
+        return this.a.c();
     }
 
-    @Override // j9c
-    public void b(l48 l48Var, int i, int i2) {
-        this.a.b(l48Var, i, i2);
+    @Override // c6a
+    public final boolean d() {
+        return this.a.d();
     }
 
-    @Override // j9c
-    public int c(y83 y83Var, int i, boolean z) {
-        return this.a.c(y83Var, i, z);
+    @Override // c6a
+    public b6a f(long j) {
+        return this.a.f(j);
     }
 
-    @Override // j9c
-    public final void d(long j) {
-        this.a.d(j);
-    }
-
-    @Override // j9c
-    public void e(int i, l48 l48Var) {
-        this.a.e(i, l48Var);
-    }
-
-    @Override // j9c
-    public int f(y83 y83Var, int i, boolean z) {
-        return this.a.f(y83Var, i, z);
-    }
-
-    @Override // j9c
-    public void g(mr4 mr4Var) {
-        this.a.g(mr4Var);
+    @Override // c6a
+    public long h() {
+        return this.a.h();
     }
 }

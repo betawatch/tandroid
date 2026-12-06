@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class ije implements gx7 {
-    public static final ije a = new ije();
+import android.os.Bundle;
 
-    static {
-        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)));
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class ije extends rhd {
+    public final /* synthetic */ kh0 g;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ije(kh0 kh0Var, int i, Bundle bundle) {
+        super(kh0Var, i, bundle);
+        this.g = kh0Var;
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // rhd
+    public final boolean a() {
+        this.g.o.a(wu2.f);
+        return true;
+    }
+
+    @Override // rhd
+    public final void b(wu2 wu2Var) {
+        kh0 kh0Var = this.g;
+        kh0Var.o.a(wu2Var);
+        kh0Var.s(wu2Var);
     }
 }

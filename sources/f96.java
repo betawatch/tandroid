@@ -1,25 +1,8 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class f96 implements Parcelable {
-    public static final Parcelable.Creator<f96> CREATOR = new f41((byte) 24);
-    public int a;
-    public int b;
-    public boolean c;
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeInt(this.b);
-        parcel.writeInt(this.c ? 1 : 0);
-    }
+public class f96 extends LinearLayout.LayoutParams {
 }

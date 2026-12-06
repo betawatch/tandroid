@@ -1,310 +1,98 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.content.Context;
 import android.graphics.drawable.BitmapDrawable;
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.Components.RadialProgress2;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public abstract class bd0 extends FrameLayout implements nt7 {
-    public static final /* synthetic */ int G = 0;
-    public yc0 E;
-    public boolean F;
-    public final OvershootInterpolator a;
-    public final hd b;
-    public final tc0 c;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout d;
-    public final uc0 e;
-    public final hvb f;
-    public final g35 h;
-    public AnimatorSet n;
-    public boolean r;
-    public cd0[] s;
-    public final View w;
-    public boolean x;
-    public String y;
+public final class bd0 {
+    public final sr5 a;
+    public final sr5 b;
+    public final sr5 c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final BitmapDrawable g;
+    public final Object h;
+    public final hd0[] i;
+    public final dd0 j;
 
-    public bd0(Context context, hvb hvbVar, uc0 uc0Var) {
-        super(context);
-        this.a = new OvershootInterpolator(1.02f);
-        g35 g35Var = new g35();
-        this.h = g35Var;
-        jm0 jm0Var = new jm0(g35Var, g35Var, g35Var);
-        this.e = uc0Var;
-        this.f = hvbVar;
-        jm0Var.h = new pqc(this);
-        jm0Var.i = this;
-        View view = new View(context);
-        this.w = view;
-        view.setOnClickListener(new k1(this, (byte) 15));
-        addView(view, j0f.c(-1.0f, -1));
-        hd hdVar = new hd((byte) 2, context, (Object) this);
-        this.b = hdVar;
-        addView(hdVar, j0f.c(-1.0f, -1));
-        tc0 tc0Var = new tc0(context, hvbVar);
-        this.c = tc0Var;
-        float M = pl.M(12.0f);
-        gj gjVar = ppc.a;
-        tc0Var.setOutlineProvider(new npc(0, M));
-        tc0Var.setElevation(pl.M(4.0f));
-        tc0Var.setClipToOutline(true);
-        hdVar.addView(tc0Var, j0f.e(0, 0, 1));
-        if (Build.VERSION.SDK_INT >= 28) {
-            tc0Var.setOutlineSpotShadowColor(TLObject.FLAG_31);
-            tc0Var.setOutlineAmbientShadowColor(TLObject.FLAG_31);
-        }
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert, 0, hvbVar, context);
-        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        hm0 c = jm0Var.c(actionBarPopupWindow$ActionBarPopupWindowLayout, null, false);
-        c.q(x1e.k(hvbVar));
-        c.r(pl.M(8.0f));
-        c.S.e = true;
-        c.s(pl.M(12.0f));
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(c);
-        hdVar.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, j0f.h(-2.0f, -2.0f, 8388611));
+    public bd0(sr5 sr5Var, sr5 sr5Var2, sr5 sr5Var3, String str, String str2, String str3, BitmapDrawable bitmapDrawable, Object obj, hd0[] hd0VarArr, dd0 dd0Var) {
+        this.a = sr5Var;
+        this.b = sr5Var2;
+        this.c = sr5Var3;
+        this.d = str;
+        this.e = str2;
+        this.f = str3;
+        this.g = bitmapDrawable;
+        this.h = obj;
+        this.i = hd0VarArr;
+        this.j = dd0Var;
     }
 
-    public final void a(wc0 wc0Var) {
-        this.s = wc0Var.i;
-        byte b = 0;
-        boolean z = wc0Var.c != null;
-        tc0 tc0Var = this.c;
-        tc0Var.c = z;
-        tc0Var.invalidate();
-        this.y = wc0Var.f;
-        yc0 yc0Var = this.E;
-        if (yc0Var != null) {
-            if (yc0Var.g) {
-                yc0Var.g = false;
-                yc0Var.b.n(yc0Var.a, yc0Var.e);
-            }
-            this.E = null;
+    public static bd0 a(TLRPC.Chat chat, TLRPC.ChatFull chatFull, hd0... hd0VarArr) {
+        sr5 sr5Var;
+        String str;
+        TLRPC.ChatPhoto chatPhoto;
+        sr5 m = sr5.m(uic.t0, 0, chat);
+        sr5 m2 = sr5.m(uic.t0, 1, chat);
+        String str2 = null;
+        String str3 = (m2 == null || !(m2.k instanceof TLRPC.TL_photoStrippedSize)) ? null : "b";
+        BitmapDrawable bitmapDrawable = (chat == null || (chatPhoto = chat.photo) == null) ? null : chatPhoto.strippedBitmap;
+        TLRPC.Photo photo = chatFull.chat_photo;
+        if (photo == null || photo.video_sizes.isEmpty()) {
+            sr5Var = null;
+            str = null;
+        } else {
+            TLRPC.VideoSize y = df4.y(1000, chatFull.chat_photo.video_sizes);
+            sr5Var = sr5.j(y, chatFull.chat_photo);
+            str = df4.s(null, y);
         }
-        yc0 yc0Var2 = wc0Var.j;
-        if (yc0Var2 != null) {
-            this.E = yc0Var2;
-            ad0 ad0Var = new ad0(this, wc0Var, b);
-            if (!yc0Var2.g) {
-                yc0Var2.g = true;
-                yc0Var2.f = ad0Var;
-                yc0Var2.b.a(yc0Var2.a, yc0Var2.e);
-                yc0Var2.a();
-            }
+        if (sr5Var != null && sr5Var.p == 2) {
+            str2 = "g";
         }
-        int i = nic.t0;
-        lr5 lr5Var = wc0Var.c;
-        String str = wc0Var.e;
-        lr5 lr5Var2 = wc0Var.a;
-        lr5 lr5Var3 = wc0Var.b;
-        String str2 = wc0Var.d;
-        BitmapDrawable bitmapDrawable = wc0Var.g;
-        Object obj = wc0Var.h;
-        bf0 bf0Var = (bf0) tc0Var.d;
-        bf0Var.getImageReceiver().d = i;
-        bf0Var.getImageReceiver().Y(lr5Var, str, lr5Var2, null, lr5Var3, str2, bitmapDrawable, 0L, null, obj, 1);
-        bf0Var.f();
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.d;
-        actionBarPopupWindow$ActionBarPopupWindowLayout.d();
-        int i2 = 0;
-        while (true) {
-            cd0[] cd0VarArr = this.s;
-            if (i2 >= cd0VarArr.length) {
-                b(true);
-                return;
-            }
-            cd0 cd0Var = cd0VarArr[i2];
-            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = actionBarPopupWindow$ActionBarPopupWindowLayout;
-            b8 c = s7.c(i2 == 0, i2 == this.s.length - 1, actionBarPopupWindow$ActionBarPopupWindowLayout2, cd0Var.c, ag6.M0(cd0Var.b, cd0Var.a), false, this.f);
-            c.setTag(Integer.valueOf(i2));
-            c.setOnClickListener(new t(this, cd0Var, (byte) 23));
-            i2++;
-            actionBarPopupWindow$ActionBarPopupWindowLayout = actionBarPopupWindow$ActionBarPopupWindowLayout2;
-        }
+        return new bd0(m, m2, sr5Var, str3, str2, str, bitmapDrawable, chat, hd0VarArr, null);
     }
 
-    public final void b(final boolean z) {
-        if (this.r == z) {
-            return;
+    public static bd0 b(TLRPC.User user, int i, hd0... hd0VarArr) {
+        TLRPC.UserProfilePhoto userProfilePhoto;
+        sr5 m = sr5.m(uic.t0, 0, user);
+        sr5 m2 = sr5.m(uic.t0, 1, user);
+        BitmapDrawable bitmapDrawable = null;
+        String str = (m2 == null || !(m2.k instanceof TLRPC.TL_photoStrippedSize)) ? null : "b";
+        if (user != null && (userProfilePhoto = user.photo) != null) {
+            bitmapDrawable = userProfilePhoto.strippedBitmap;
         }
-        this.r = z;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.setInterpolator(z ? this.a : j63.h);
-        final byte b = 0;
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: zc0
-            public final /* synthetic */ bd0 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                byte b2 = b;
-                boolean z2 = z;
-                bd0 bd0Var = this.b;
-                switch (b2) {
-                    case 0:
-                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = bd0Var.d;
-                        hd hdVar = bd0Var.b;
-                        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                        if (!z2) {
-                            floatValue = 1.0f - floatValue;
-                        }
-                        float a = p1f.a(floatValue, 0.0f, 1.0f);
-                        float f = (0.3f * floatValue) + 0.7f;
-                        hdVar.setScaleX(f);
-                        hdVar.setScaleY(f);
-                        hdVar.setAlpha(a);
-                        float f2 = 1.0f - floatValue;
-                        bd0Var.c.setTranslationY(pl.M(40.0f) * f2);
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((-pl.M(70.0f)) * f2);
-                        float f3 = (floatValue * 0.05f) + 0.95f;
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleX(f3);
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleY(f3);
-                        break;
-                    default:
-                        float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                        if (!z2) {
-                            floatValue2 = 1.0f - floatValue2;
-                        }
-                        bd0Var.w.setAlpha(floatValue2);
-                        bd0Var.invalidate();
-                        break;
-                }
-            }
-        });
-        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-        final byte b2 = 1;
-        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: zc0
-            public final /* synthetic */ bd0 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                byte b22 = b2;
-                boolean z2 = z;
-                bd0 bd0Var = this.b;
-                switch (b22) {
-                    case 0:
-                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = bd0Var.d;
-                        hd hdVar = bd0Var.b;
-                        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                        if (!z2) {
-                            floatValue = 1.0f - floatValue;
-                        }
-                        float a = p1f.a(floatValue, 0.0f, 1.0f);
-                        float f = (0.3f * floatValue) + 0.7f;
-                        hdVar.setScaleX(f);
-                        hdVar.setScaleY(f);
-                        hdVar.setAlpha(a);
-                        float f2 = 1.0f - floatValue;
-                        bd0Var.c.setTranslationY(pl.M(40.0f) * f2);
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((-pl.M(70.0f)) * f2);
-                        float f3 = (floatValue * 0.05f) + 0.95f;
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleX(f3);
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleY(f3);
-                        break;
-                    default:
-                        float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                        if (!z2) {
-                            floatValue2 = 1.0f - floatValue2;
-                        }
-                        bd0Var.w.setAlpha(floatValue2);
-                        bd0Var.invalidate();
-                        break;
-                }
-            }
-        });
-        AnimatorSet animatorSet = this.n;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.n = animatorSet2;
-        animatorSet2.setDuration(z ? 190L : 150L);
-        this.n.playTogether(ofFloat, ofFloat2);
-        this.n.addListener(new z7((byte) 4, (Object) this, z));
-        this.n.start();
+        return new bd0(m, m2, null, str, null, null, bitmapDrawable, user, hd0VarArr, new id0(i, yt7.G0, user));
     }
 
-    @Override // nt7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        tc0 tc0Var = this.c;
-        boolean z = tc0Var.c;
-        RadialProgress2 radialProgress2 = (RadialProgress2) tc0Var.e;
-        if (!z || TextUtils.isEmpty(this.y)) {
-            return;
+    public static bd0 c(TLRPC.User user, TLRPC.UserFull userFull, hd0... hd0VarArr) {
+        sr5 sr5Var;
+        String str;
+        TLRPC.UserProfilePhoto userProfilePhoto;
+        TLRPC.Photo photo;
+        sr5 m = sr5.m(uic.t0, 0, userFull.user);
+        String str2 = null;
+        if (m == null && (photo = userFull.profile_photo) != null) {
+            m = sr5.i(df4.x(photo.sizes, 500, false, null, false), userFull.profile_photo);
         }
-        if (i == rt7.a2) {
-            if (TextUtils.equals((String) objArr[0], this.y)) {
-                radialProgress2.o(true, 1.0f);
-            }
-        } else if (i == rt7.Z1 && TextUtils.equals((String) objArr[0], this.y)) {
-            radialProgress2.o(true, Math.min(1.0f, ((Long) objArr[1]).longValue() / ((Long) objArr[2]).longValue()));
+        sr5 sr5Var2 = m;
+        sr5 m2 = sr5.m(uic.t0, 1, userFull.user);
+        String str3 = (m2 == null || !(m2.k instanceof TLRPC.TL_photoStrippedSize)) ? null : "b";
+        BitmapDrawable bitmapDrawable = (user == null || (userProfilePhoto = user.photo) == null) ? null : userProfilePhoto.strippedBitmap;
+        TLRPC.Photo photo2 = userFull.profile_photo;
+        if (photo2 == null || photo2.video_sizes.isEmpty()) {
+            sr5Var = null;
+            str = null;
+        } else {
+            TLRPC.VideoSize y = df4.y(1000, userFull.profile_photo.video_sizes);
+            sr5 j = sr5.j(y, userFull.profile_photo);
+            str = df4.s(null, y);
+            sr5Var = j;
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        KeyEvent.DispatcherState keyDispatcherState;
-        if (keyEvent.getKeyCode() != 4 && keyEvent.getKeyCode() != 111) {
-            return super.dispatchKeyEvent(keyEvent);
+        if (sr5Var != null && sr5Var.p == 2) {
+            str2 = "g";
         }
-        if (getKeyDispatcherState() == null) {
-            return super.dispatchKeyEvent(keyEvent);
-        }
-        if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
-            KeyEvent.DispatcherState keyDispatcherState2 = getKeyDispatcherState();
-            if (keyDispatcherState2 != null) {
-                keyDispatcherState2.startTracking(keyEvent, this);
-            }
-            return true;
-        }
-        if (keyEvent.getAction() != 1 || (keyDispatcherState = getKeyDispatcherState()) == null || !keyDispatcherState.isTracking(keyEvent) || keyEvent.isCanceled()) {
-            return super.dispatchKeyEvent(keyEvent);
-        }
-        b(false);
-        return true;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        rt7.f(nic.t0).b(this, rt7.a2);
-        rt7.f(nic.t0).b(this, rt7.Z1);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        rt7.f(nic.t0).n(this, rt7.a2);
-        rt7.f(nic.t0).n(this, rt7.Z1);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        if (i != 0 && i2 != 0 && this.r) {
-            this.w.setBackground(null);
-            pl.e3(new f00(this, (byte) 7));
-        }
-        sl0.d(this.h, this);
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.d;
-        if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
-            actionBarPopupWindow$ActionBarPopupWindowLayout.invalidate();
-        }
+        return new bd0(sr5Var2, m2, sr5Var, str3, str2, str, bitmapDrawable, userFull.user, hd0VarArr, null);
     }
 }

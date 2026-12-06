@@ -1,48 +1,19 @@
 // default package
 
-import android.accounts.Account;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class tie extends c4 {
-    public static final Parcelable.Creator<tie> CREATOR = new obe(19);
-    public final d5f[] a;
-    public final String b;
-    public final boolean c;
-    public final Account d;
+public final class tie implements nx7 {
+    public static final tie a = new tie();
 
-    public tie(d5f[] d5fVarArr, String str, boolean z, Account account) {
-        this.a = d5fVarArr;
-        this.b = str;
-        this.c = z;
-        this.d = account;
+    static {
+        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof tie) {
-            tie tieVar = (tie) obj;
-            if (k3f.a(this.b, tieVar.b) && k3f.a(Boolean.valueOf(this.c), Boolean.valueOf(tieVar.c)) && k3f.a(this.d, tieVar.d) && Arrays.equals(this.a, tieVar.a)) {
-                return true;
-            }
+    @Override // t54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.b, Boolean.valueOf(this.c), this.d, Integer.valueOf(Arrays.hashCode(this.a))});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.o(parcel, 1, this.a, i);
-        q6f.l(parcel, 2, this.b);
-        q6f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        q6f.k(parcel, 4, this.d, i);
-        q6f.s(parcel, r);
+        throw null;
     }
 }

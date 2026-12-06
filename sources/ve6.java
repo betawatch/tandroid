@@ -1,9 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public interface ve6 {
-    boolean a();
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class ve6 {
+    public final cn8 a;
+    public final uzb b;
+    public final j47 c;
+    public final long d;
+    public final float e;
 
-    void setLoading(boolean z);
+    public ve6(cn8 cn8Var, uzb uzbVar, j47 j47Var, long j, float f, boolean z, long j2) {
+        this.a = cn8Var;
+        this.b = uzbVar;
+        this.c = j47Var;
+        this.d = j;
+        this.e = f;
+    }
 }

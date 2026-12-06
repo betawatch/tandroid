@@ -1,72 +1,142 @@
 // default package
 
-import java.nio.ByteBuffer;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class qz9 extends h2 {
-    public static final /* synthetic */ qj4 n;
-    public static final /* synthetic */ qj4 r;
-    public static final /* synthetic */ qj4 s;
-    public static final /* synthetic */ qj4 w;
-    public long e;
-    public long[] f;
-    public int h;
+public class qz9 implements Iterable {
+    public nz9 a;
+    public nz9 b;
+    public final WeakHashMap c = new WeakHashMap();
+    public int d = 0;
 
-    static {
-        ua4 ua4Var = new ua4(qz9.class, "SampleSizeBox.java");
-        n = ua4Var.e(ua4Var.d("getSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
-        ua4Var.e(ua4Var.d("setSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "long", "sampleSize", "void"));
-        ua4Var.e(ua4Var.d("getSampleSizeAtIndex", "com.coremedia.iso.boxes.SampleSizeBox", "int", "index", "long"));
-        r = ua4Var.e(ua4Var.d("getSampleCount", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
-        ua4Var.e(ua4Var.d("getSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "[J"));
-        s = ua4Var.e(ua4Var.d("setSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "[J", "sampleSizes", "void"));
-        w = ua4Var.e(ua4Var.d("toString", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "java.lang.String"));
-    }
-
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = lye.g(byteBuffer);
-        int a = u3e.a(lye.g(byteBuffer));
-        this.h = a;
-        if (this.e == 0) {
-            this.f = new long[a];
-            for (int i = 0; i < this.h; i++) {
-                this.f[i] = lye.g(byteBuffer);
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x0047, code lost:
+    
+        if (r1.hasNext() != false) goto L28;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x004f, code lost:
+    
+        if (((mz9) r6).hasNext() != false) goto L28;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x0051, code lost:
+    
+        return true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x0052, code lost:
+    
+        return false;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof qz9)) {
+            return false;
+        }
+        qz9 qz9Var = (qz9) obj;
+        if (this.d != qz9Var.d) {
+            return false;
+        }
+        Iterator it = iterator();
+        Iterator it2 = qz9Var.iterator();
+        while (true) {
+            mz9 mz9Var = (mz9) it;
+            if (!mz9Var.hasNext()) {
+                break;
+            }
+            mz9 mz9Var2 = (mz9) it2;
+            if (!mz9Var2.hasNext()) {
+                break;
+            }
+            Map.Entry entry = (Map.Entry) mz9Var.next();
+            Object next = mz9Var2.next();
+            if (entry == null) {
+                if (next != null) {
+                    break;
+                }
+            } else if (!entry.equals(next)) {
+                break;
             }
         }
+        return false;
     }
 
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt((int) this.e);
-        if (this.e != 0) {
-            byteBuffer.putInt(this.h);
-            return;
+    public nz9 h(Object obj) {
+        nz9 nz9Var = this.a;
+        while (nz9Var != null && !nz9Var.a.equals(obj)) {
+            nz9Var = nz9Var.c;
         }
-        byteBuffer.putInt(this.f.length);
-        long[] jArr = this.f;
-        for (long j : jArr) {
-            byteBuffer.putInt((int) j);
+        return nz9Var;
+    }
+
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (true) {
+            mz9 mz9Var = (mz9) it;
+            if (!mz9Var.hasNext()) {
+                return i;
+            }
+            i += ((Map.Entry) mz9Var.next()).hashCode();
         }
     }
 
-    @Override // z1
-    public final long getContentSize() {
-        return (this.e == 0 ? this.f.length << 2 : 0) + 12;
+    public Object i(Object obj) {
+        nz9 h = h(obj);
+        if (h == null) {
+            return null;
+        }
+        this.d--;
+        WeakHashMap weakHashMap = this.c;
+        if (!weakHashMap.isEmpty()) {
+            Iterator it = weakHashMap.keySet().iterator();
+            while (it.hasNext()) {
+                ((pz9) it.next()).a(h);
+            }
+        }
+        nz9 nz9Var = h.d;
+        nz9 nz9Var2 = h.c;
+        if (nz9Var != null) {
+            nz9Var.c = nz9Var2;
+        } else {
+            this.a = nz9Var2;
+        }
+        nz9 nz9Var3 = h.c;
+        if (nz9Var3 != null) {
+            nz9Var3.d = nz9Var;
+        } else {
+            this.b = nz9Var;
+        }
+        h.c = null;
+        h.d = null;
+        return h.b;
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        mz9 mz9Var = new mz9(this.a, this.b, (byte) 0);
+        this.c.put(mz9Var, Boolean.FALSE);
+        return mz9Var;
     }
 
     public final String toString() {
-        s6d b = ua4.b(w, this, this);
-        qi9.a().getClass();
-        qi9.b(b);
-        StringBuilder sb = new StringBuilder("SampleSizeBox[sampleSize=");
-        cq1.s(ua4.b(n, this, this));
-        sb.append(this.e);
-        sb.append(";sampleCount=");
-        cq1.s(ua4.b(r, this, this));
-        return wx6.q(sb, this.e > 0 ? this.h : this.f.length, "]");
+        StringBuilder sb = new StringBuilder("[");
+        Iterator it = iterator();
+        while (true) {
+            mz9 mz9Var = (mz9) it;
+            if (!mz9Var.hasNext()) {
+                sb.append("]");
+                return sb.toString();
+            }
+            sb.append(((Map.Entry) mz9Var.next()).toString());
+            if (mz9Var.hasNext()) {
+                sb.append(", ");
+            }
+        }
     }
 }

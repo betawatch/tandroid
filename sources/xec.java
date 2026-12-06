@@ -1,36 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xec implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ efc b;
-    public final /* synthetic */ byte[] c;
-
-    public /* synthetic */ xec(efc efcVar, byte[] bArr, byte b) {
-        this.a = b;
-        this.b = efcVar;
-        this.c = bArr;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte[] bArr = this.c;
-        efc efcVar = this.b;
-        switch (b) {
-            case 0:
-                efcVar.s0(bArr);
-                break;
-            default:
-                efcVar.B0();
-                efcVar.W = bArr;
-                efcVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
-                efc efcVar2 = new efc(9, efcVar.V);
-                efcVar2.I = efcVar.I;
-                efcVar2.H = efcVar.H;
-                efcVar.presentFragment(efcVar2, true);
-                break;
-        }
-    }
+public interface xec {
+    void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP);
 }

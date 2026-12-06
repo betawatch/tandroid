@@ -1,183 +1,149 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.Looper;
-import android.os.Messenger;
-import android.util.Log;
-import android.util.SparseArray;
-import java.util.ArrayDeque;
+import java.util.Collection;
 import java.util.Iterator;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class ikf implements ServiceConnection {
-    public byte a = 0;
-    public final Messenger b;
-    public dkb c;
-    public final ArrayDeque d;
-    public final SparseArray e;
-    public final /* synthetic */ etf f;
+public abstract class ikf extends dmd implements List, RandomAccess {
+    public static final wff f = new wff(msf.r, 0);
 
-    public ikf(etf etfVar) {
-        this.f = etfVar;
-        qf9 qf9Var = new qf9(Looper.getMainLooper(), new cif(this, (byte) 0));
-        Looper.getMainLooper();
-        this.b = new Messenger(qf9Var);
-        this.d = new ArrayDeque();
-        this.e = new SparseArray();
+    @Override // java.util.List
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    public final synchronized boolean a(aof aofVar) {
-        Throwable th;
-        ikf ikfVar;
-        p35 N;
-        etf etfVar;
-        Context context;
-        try {
-            try {
-                byte b = this.a;
-                byte b2 = 0;
-                try {
-                    if (b != 0) {
-                        if (b == 1) {
-                            this.d.add(aofVar);
-                            return true;
-                        }
-                        if (b != 2) {
-                            return false;
-                        }
-                        this.d.add(aofVar);
-                        ((ScheduledExecutorService) this.f.c).execute(new rze(this, (byte) 1));
-                        return true;
+    @Override // java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
+    }
+
+    @Override // java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        Object next;
+        Object next2;
+        int i;
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof List) {
+            List list = (List) obj;
+            int size = size();
+            if (size == list.size()) {
+                if (list instanceof RandomAccess) {
+                    for (0; i < size; i + 1) {
+                        Object obj2 = get(i);
+                        Object obj3 = list.get(i);
+                        i = (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) ? i + 1 : 0;
                     }
-                    this.d.add(aofVar);
-                    n4f.k(this.a == 0);
-                    if (Log.isLoggable("MessengerIpcClient", 2)) {
-                        Log.v("MessengerIpcClient", "Starting bind to GmsCore");
-                    }
-                    this.a = (byte) 1;
-                    Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
-                    intent.setPackage("com.google.android.gms");
-                    try {
-                        N = p35.N();
-                        etfVar = this.f;
-                        try {
-                            context = (Context) etfVar.b;
-                            ikfVar = this;
-                        } catch (Throwable th2) {
-                            th = th2;
-                            ikfVar = this;
-                        }
-                    } catch (SecurityException e) {
-                        e = e;
-                        ikfVar = this;
-                    }
-                    try {
-                        try {
-                            if (N.S(context, context.getClass().getName(), intent, ikfVar, 1)) {
-                                ((ScheduledExecutorService) etfVar.c).schedule(new rze(ikfVar, b2), 30L, TimeUnit.SECONDS);
-                            } else {
-                                ikfVar.b("Unable to bind to service");
-                            }
-                        } catch (SecurityException e2) {
-                            e = e2;
-                            ikfVar.c("Unable to bind to service", e);
-                            return true;
-                        }
-                        return true;
-                    } catch (Throwable th3) {
-                        th = th3;
-                        th = th;
-                        throw th;
-                    }
-                } catch (Throwable th4) {
-                    th = th4;
-                    ikfVar = this;
+                    return true;
                 }
-            } catch (Throwable th5) {
-                th = th5;
-                ikfVar = this;
-                th = th;
-                throw th;
-            }
-        } catch (Throwable th6) {
-            th = th6;
-        }
-    }
-
-    public final synchronized void b(String str) {
-        c(str, null);
-    }
-
-    public final synchronized void c(String str, SecurityException securityException) {
-        if (Log.isLoggable("MessengerIpcClient", 3)) {
-            Log.d("MessengerIpcClient", "Disconnected: ".concat(String.valueOf(str)));
-        }
-        byte b = this.a;
-        if (b == 0) {
-            throw new IllegalStateException();
-        }
-        if (b != 1 && b != 2) {
-            if (b != 3) {
-                return;
-            }
-            this.a = (byte) 4;
-            return;
-        }
-        if (Log.isLoggable("MessengerIpcClient", 2)) {
-            Log.v("MessengerIpcClient", "Unbinding service");
-        }
-        this.a = (byte) 4;
-        p35.N().Q((Context) this.f.b, this);
-        t40 t40Var = new t40(str, securityException);
-        ArrayDeque arrayDeque = this.d;
-        Iterator it = arrayDeque.iterator();
-        while (it.hasNext()) {
-            ((aof) it.next()).c(t40Var);
-        }
-        arrayDeque.clear();
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.e;
-            if (i >= sparseArray.size()) {
-                sparseArray.clear();
-                return;
-            } else {
-                ((aof) sparseArray.valueAt(i)).c(t40Var);
-                i++;
+                wff listIterator = listIterator(0);
+                Iterator it = list.iterator();
+                while (true) {
+                    if (listIterator.hasNext()) {
+                        if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
+                            break;
+                        }
+                    } else if (!it.hasNext()) {
+                        return true;
+                    }
+                }
             }
         }
+        return false;
     }
 
-    public final synchronized void d() {
-        if (this.a == 2 && this.d.isEmpty() && this.e.size() == 0) {
-            if (Log.isLoggable("MessengerIpcClient", 2)) {
-                Log.v("MessengerIpcClient", "Finished handling requests, unbinding");
+    @Override // dmd
+    public int h(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
+    }
+
+    @Override // java.util.Collection, java.util.List
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override // java.util.List
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
             }
-            this.a = (byte) 3;
-            p35.N().Q((Context) this.f.b, this);
         }
+        return -1;
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        if (Log.isLoggable("MessengerIpcClient", 2)) {
-            Log.v("MessengerIpcClient", "Service connected");
-        }
-        ((ScheduledExecutorService) this.f.c).execute(new yv4(this, iBinder, (byte) 21));
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final /* synthetic */ Iterator iterator() {
+        return listIterator(0);
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        if (Log.isLoggable("MessengerIpcClient", 2)) {
-            Log.v("MessengerIpcClient", "Service disconnected");
+    @Override // java.util.List
+    /* renamed from: l, reason: merged with bridge method [inline-methods] */
+    public ikf subList(int i, int i2) {
+        aff.b(i, i2, size());
+        int i3 = i2 - i;
+        return i3 == size() ? this : i3 == 0 ? msf.r : new aif(this, i, i3);
+    }
+
+    @Override // java.util.List
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
         }
-        ((ScheduledExecutorService) this.f.c).execute(new rze(this, (byte) 2));
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.List
+    public final /* synthetic */ ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override // java.util.List
+    /* renamed from: m, reason: merged with bridge method [inline-methods] */
+    public final wff listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            return isEmpty() ? f : new wff(this, i);
+        }
+        du3.g(aff.c(i, size, "index"));
+        return null;
+    }
+
+    @Override // java.util.List
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

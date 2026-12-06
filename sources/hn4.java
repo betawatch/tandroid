@@ -1,56 +1,97 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class hn4 extends ekb {
-    public in4 n;
-    public sz0 o;
+public final class hn4 {
+    public final oj0 a;
+    public final sj0 b;
+    public pj0 c;
+    public final int d;
 
-    @Override // ekb
-    public final boolean c(l48 l48Var, long j, dkb dkbVar) {
-        byte[] bArr = l48Var.a;
-        in4 in4Var = this.n;
-        if (in4Var == null) {
-            in4 in4Var2 = new in4(17, bArr);
-            this.n = in4Var2;
-            lr4 a = in4Var2.c(Arrays.copyOfRange(bArr, 9, l48Var.c), null).a();
-            a.r = uk7.n("audio/ogg");
-            dkbVar.b = new mr4(a);
-            return true;
-        }
-        byte b = bArr[0];
-        if ((b & Byte.MAX_VALUE) != 3) {
-            if (b != -1) {
-                return true;
-            }
-            sz0 sz0Var = this.o;
-            if (sz0Var != null) {
-                sz0Var.a = j;
-                dkbVar.c = sz0Var;
-            }
-            ((mr4) dkbVar.b).getClass();
-            return false;
-        }
-        y17 b2 = due.b(l48Var);
-        in4 in4Var3 = new in4(in4Var.a, in4Var.b, in4Var.c, in4Var.d, in4Var.e, in4Var.g, in4Var.h, in4Var.j, b2, in4Var.l);
-        this.n = in4Var3;
-        sz0 sz0Var2 = new sz0();
-        sz0Var2.c = in4Var3;
-        sz0Var2.d = b2;
-        sz0Var2.a = -1L;
-        sz0Var2.b = -1L;
-        this.o = sz0Var2;
-        return true;
+    public hn4(qj0 qj0Var, sj0 sj0Var, long j, long j2, long j3, long j4, long j5, int i) {
+        this.b = sj0Var;
+        this.d = i;
+        this.a = new oj0(qj0Var, j, j2, j3, j4, j5);
     }
 
-    @Override // ekb
-    public final void d(boolean z) {
-        super.d(z);
-        if (z) {
-            this.n = null;
-            this.o = null;
+    public static int b(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
+    }
+
+    public static int c(hd3 hd3Var, long j, z21 z21Var) {
+        if (j == hd3Var.d) {
+            return 0;
+        }
+        z21Var.a = j;
+        return 1;
+    }
+
+    public final int a(hd3 hd3Var, z21 z21Var) {
+        boolean z;
+        while (true) {
+            pj0 pj0Var = this.c;
+            pj0Var.getClass();
+            long j = pj0Var.f;
+            long j2 = pj0Var.g;
+            long j3 = pj0Var.h;
+            long j4 = j2 - j;
+            long j5 = this.d;
+            sj0 sj0Var = this.b;
+            if (j4 <= j5) {
+                this.c = null;
+                sj0Var.c();
+                return c(hd3Var, j, z21Var);
+            }
+            long j6 = j3 - hd3Var.d;
+            if (j6 < 0 || j6 > 262144) {
+                z = false;
+            } else {
+                hd3Var.l((int) j6, false);
+                z = true;
+            }
+            if (!z) {
+                return c(hd3Var, j3, z21Var);
+            }
+            hd3Var.f = 0;
+            rj0 b = sj0Var.b(hd3Var, pj0Var.b);
+            int i = b.a;
+            long j7 = b.b;
+            long j8 = b.c;
+            if (i == -3) {
+                this.c = null;
+                sj0Var.c();
+                return c(hd3Var, j3, z21Var);
+            }
+            if (i == -2) {
+                pj0Var.d = j7;
+                pj0Var.f = j8;
+                pj0Var.h = pj0.a(pj0Var.b, j7, pj0Var.e, j8, pj0Var.g, pj0Var.c);
+            } else {
+                if (i != -1) {
+                    if (i != 0) {
+                        fpb.c("Invalid case");
+                        return 0;
+                    }
+                    long j9 = j8 - hd3Var.d;
+                    if (j9 >= 0 && j9 <= 262144) {
+                        hd3Var.l((int) j9, false);
+                    }
+                    this.c = null;
+                    sj0Var.c();
+                    return c(hd3Var, j8, z21Var);
+                }
+                pj0Var.e = j7;
+                pj0Var.g = j8;
+                pj0Var.h = pj0.a(pj0Var.b, pj0Var.d, j7, pj0Var.f, j8, pj0Var.c);
+            }
+        }
+    }
+
+    public final void d(long j) {
+        pj0 pj0Var = this.c;
+        if (pj0Var == null || pj0Var.a != j) {
+            oj0 oj0Var = this.a;
+            this.c = new pj0(j, oj0Var.a.c(j), oj0Var.c, oj0Var.d, oj0Var.e, oj0Var.f);
         }
     }
 }

@@ -1,116 +1,91 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
+import java.util.concurrent.CancellationException;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class ov8 {
-    public byte a;
-    public final u51 b;
-    public final um e;
-    public Drawable i;
-    public Drawable j;
-    public u89 k;
-    public asb l;
-    public gf6 r;
-    public boolean s;
-    public boolean t;
-    public int u;
-    public long w;
-    public short x;
-    public final /* synthetic */ rv8 y;
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public final RectF f = new RectF();
-    public final RectF g = new RectF();
-    public final Rect h = new Rect();
-    public float m = 1.0f;
-    public boolean n = false;
-    public boolean o = false;
-    public boolean p = false;
-    public final float q = 1.0f;
-    public short v = 0;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class ov8 extends c2 implements eg1, sba {
+    public final d21 e;
 
-    public ov8(rv8 rv8Var, pv8 pv8Var) {
-        this.y = rv8Var;
-        this.b = new u51(rv8Var);
-        this.e = new um(rv8Var, 0L, 250L, j63.f);
-        d(0, pv8Var.b, pv8Var.c);
-        c(ag6.M0(pv8Var.a, null));
+    public ov8(oz2 oz2Var, d21 d21Var) {
+        super(oz2Var, true);
+        this.e = d21Var;
     }
 
-    public final void a() {
-        float e = this.e.e(false, 1.0f);
-        if (e == 1.0f) {
-            this.n = false;
-            if (this.o) {
-                this.p = true;
-                return;
-            }
+    @Override // c2
+    public final void P(Throwable th, boolean z) {
+        if (this.e.c(th, false) || z) {
             return;
         }
-        RectF rectF = this.g;
-        float f = rectF.left;
-        RectF rectF2 = this.f;
-        float T1 = pl.T1(f, rectF2.left, e);
-        RectF rectF3 = this.d;
-        rectF3.left = T1;
-        rectF3.right = pl.T1(rectF.right, rectF2.right, e);
+        ume.a(this.d, th);
     }
 
-    public final float b() {
-        boolean z = this.o;
-        um umVar = this.e;
-        if (z) {
-            return 1.0f - umVar.e(false, 1.0f);
-        }
-        if (this.n) {
-            return umVar.e(false, 1.0f);
-        }
-        return 1.0f;
+    @Override // c2
+    public final void Q(Object obj) {
+        this.e.c(null, false);
     }
 
-    public final void c(String str) {
-        asb asbVar = new asb(str, 11.0f, pl.o());
-        asbVar.l(3);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        asbVar.a();
-        this.l = asbVar;
-    }
-
-    public final void d(int i, int i2, int i3) {
-        rv8 rv8Var = this.y;
-        if (i != 0) {
-            u89 u89Var = new u89(i, pl.M(56.0f), pl.M(56.0f), false, null);
-            u89Var.N(rv8Var);
-            u89Var.start();
-            this.k = u89Var;
-        } else {
-            this.k = null;
-        }
-        this.i = i2 != 0 ? rv8Var.getResources().getDrawable(i2).mutate() : null;
-        this.j = i3 != 0 ? rv8Var.getResources().getDrawable(i3).mutate() : null;
-        u89 u89Var2 = this.k;
-        Rect rect = this.h;
-        if (u89Var2 != null) {
-            u89Var2.setBounds(rect);
-        }
-        Drawable drawable = this.i;
-        if (drawable != null) {
-            drawable.setBounds(rect);
-        }
-        Drawable drawable2 = this.j;
-        if (drawable2 != null) {
-            drawable2.setBounds(rect);
+    public final void S(i43 i43Var) {
+        Unsafe unsafe;
+        Unsafe unsafe2;
+        d21 d21Var = this.e;
+        d21Var.getClass();
+        long j = d21.s;
+        do {
+            unsafe = wx.a;
+            if (unsafe.compareAndSwapObject(d21Var, d21.s, (Object) null, i43Var)) {
+                return;
+            }
+        } while (unsafe.getObjectVolatile(d21Var, j) == null);
+        while (true) {
+            Object objectVolatile = wx.a.getObjectVolatile(d21Var, j);
+            xu5 xu5Var = f21.q;
+            if (objectVolatile != xu5Var) {
+                if (objectVolatile == f21.r) {
+                    fpb.c("Another handler was already registered and successfully invoked");
+                    return;
+                } else {
+                    ka5.i(objectVolatile, "Another handler is already registered: ");
+                    return;
+                }
+            }
+            xu5 xu5Var2 = f21.r;
+            do {
+                unsafe2 = wx.a;
+                if (unsafe2.compareAndSwapObject(d21Var, d21.s, xu5Var, xu5Var2)) {
+                    i43Var.invoke(d21Var.k());
+                    return;
+                }
+            } while (unsafe2.getObjectVolatile(d21Var, j) == xu5Var);
         }
     }
 
-    public ov8(rv8 rv8Var) {
-        this.y = rv8Var;
-        this.b = new u51(rv8Var);
-        this.e = new um(rv8Var, 0L, 250L, j63.f);
+    @Override // sba
+    public final Object a(bz2 bz2Var, Object obj) {
+        return this.e.a(bz2Var, obj);
+    }
+
+    @Override // f06, rz5
+    public final void cancel(CancellationException cancellationException) {
+        if (isCancelled()) {
+            return;
+        }
+        if (cancellationException == null) {
+            cancellationException = new sz5(l(), null, this);
+        }
+        j(cancellationException);
+    }
+
+    @Override // sba
+    public final Object d(Object obj) {
+        return this.e.d(chc.a);
+    }
+
+    @Override // f06
+    public final void j(CancellationException cancellationException) {
+        CancellationException M = f06.M(this, cancellationException);
+        this.e.c(M, true);
+        i(M);
     }
 }

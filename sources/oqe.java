@@ -1,26 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.KeyEvent;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class oqe {
-    public static final Object a(long j, wy2 wy2Var) {
-        if (j > 0) {
-            wb1 wb1Var = new wb1(1, hye.a(wy2Var));
-            wb1Var.s();
-            if (j < Long.MAX_VALUE) {
-                b(wb1Var.e).b(j, wb1Var);
-            }
-            Object q = wb1Var.q();
-            if (q == sz2.a) {
-                return q;
+    public static KeyEvent a(Intent intent) {
+        Bundle extras = intent.getExtras();
+        if (extras != null) {
+            try {
+                if (extras.containsKey("android.intent.extra.KEY_EVENT")) {
+                    return (KeyEvent) extras.getParcelable("android.intent.extra.KEY_EVENT");
+                }
+            } catch (RuntimeException e) {
+                vnd.g("DefaultActionFactory", "Failed to get parcelable key event", e);
             }
         }
-        return vgc.a;
-    }
-
-    public static final vf3 b(jz2 jz2Var) {
-        hz2 hz2Var = jz2Var.get(gl2.b);
-        vf3 vf3Var = hz2Var instanceof vf3 ? (vf3) hz2Var : null;
-        return vf3Var == null ? ad3.a : vf3Var;
+        return null;
     }
 }

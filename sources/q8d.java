@@ -1,116 +1,56 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
+import android.graphics.Canvas;
+import android.graphics.Picture;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class q8d {
-    public long A;
-    public boolean B;
-    public boolean C;
-    public int D;
-    public int E;
-    public int F;
-    public int G;
-    public double H;
-    public double I;
-    public double J;
-    public long K;
-    public boolean L;
-    public int M;
-    public boolean N;
-    public final Runnable O;
-    public final String a;
-    public final int b;
-    public final long c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
-    public final boolean h;
-    public final boolean i;
-    public final boolean j;
-    public final boolean k;
-    public final long l;
-    public final String m;
-    public final long n;
-    public final boolean o;
-    public qs0 p;
-    public String q;
-    public String r;
-    public long s;
-    public TLRPC.TL_messageMediaWidget t;
-    public String u;
-    public z8d v;
-    public ct9 w;
-    public final ArrayList x;
-    public ct9 y;
-    public int z;
+public final class q8d extends r8d {
+    public final Picture e;
+    public boolean f;
 
-    public q8d(String str, int i, long j, int i2, long j2, TLRPC.TL_messageMediaWidget tL_messageMediaWidget, boolean z) {
-        this.x = new ArrayList();
-        this.O = new i5d(this, (byte) 5);
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
-        this.n = j2;
-        this.e = Math.max(0, tL_messageMediaWidget.width);
-        this.f = Math.max(0, tL_messageMediaWidget.height);
-        this.g = tL_messageMediaWidget.payload;
-        this.k = z;
-        boolean z2 = !z && tL_messageMediaWidget.is_copy;
-        this.h = z2;
-        this.i = !z && tL_messageMediaWidget.can_query && i2 > 0;
-        this.j = !z && tL_messageMediaWidget.background_query && i2 > 0;
-        this.l = tL_messageMediaWidget.widget_id;
-        String str2 = null;
-        if (!z && !z2) {
-            if (uh3.D(j)) {
-                str2 = "private";
-            } else {
-                TLRPC.Chat M0 = kh7.s1(i).M0(Long.valueOf(-j));
-                if (M0 != null) {
-                    str2 = !ne2.T(M0) ? "group" : M0.megagroup ? "supergroup" : "channel";
-                }
-            }
+    public q8d(int i, int i2, int i3, int i4) {
+        super(i, i2, i3, i4);
+        this.e = new Picture();
+    }
+
+    @Override // r8d
+    public final Canvas a() {
+        this.f = true;
+        return this.e.beginRecording(Math.max(1, this.c - this.a), Math.max(1, this.d - this.b));
+    }
+
+    @Override // r8d
+    public final void b() {
+        if (this.f) {
+            d();
         }
-        this.m = str2;
-        this.t = tL_messageMediaWidget;
-        this.q = t8d.D(tL_messageMediaWidget.chat_data);
-        this.r = t8d.D(tL_messageMediaWidget.public_data);
-        this.s = tL_messageMediaWidget.public_data_hash;
-        this.o = false;
     }
 
-    public final String a() {
-        long j = this.c;
-        return t8d.C(this.b, this.d, j);
+    @Override // r8d
+    public final void c(Canvas canvas, float f) {
+        Canvas canvas2;
+        int save;
+        if (this.f || f <= 0.0f) {
+            return;
+        }
+        int i = this.b;
+        int i2 = this.a;
+        if (f < 1.0f) {
+            canvas2 = canvas;
+            save = canvas2.saveLayerAlpha(i2, i, this.c, this.d, Math.round(f * 255.0f));
+        } else {
+            canvas2 = canvas;
+            save = canvas2.save();
+        }
+        canvas2.translate(i2, i);
+        canvas2.drawPicture(this.e);
+        canvas2.restoreToCount(save);
     }
 
-    public q8d(String str, int i, long j, TL_bots.TL_botProfileWidget tL_botProfileWidget) {
-        this.x = new ArrayList();
-        this.O = new i5d(this, (byte) 5);
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = 0;
-        this.n = j;
-        this.e = 0;
-        this.f = 0;
-        this.g = tL_botProfileWidget.payload;
-        this.k = false;
-        this.h = false;
-        this.i = tL_botProfileWidget.can_query;
-        this.j = tL_botProfileWidget.background_query;
-        this.l = 0L;
-        this.m = null;
-        this.t = null;
-        this.q = t8d.D(tL_botProfileWidget.chat_data);
-        this.r = t8d.D(tL_botProfileWidget.public_data);
-        this.s = tL_botProfileWidget.public_data_hash;
-        this.o = true;
+    @Override // r8d
+    public final void d() {
+        this.e.endRecording();
+        this.f = false;
     }
 }

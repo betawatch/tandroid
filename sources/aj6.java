@@ -1,46 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class aj6 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ dm6 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean e;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ im6 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ aj6(dm6 dm6Var, int i, boolean z, boolean z2) {
-        this.b = dm6Var;
-        this.c = i;
-        this.d = z;
-        this.e = z2;
+    public /* synthetic */ aj6(im6 im6Var, byte b) {
+        this.a = b;
+        this.b = im6Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        boolean z = this.e;
-        boolean z2 = this.d;
-        boolean z3 = this.c;
-        dm6 dm6Var = this.b;
+        im6 im6Var = this.b;
         switch (b) {
             case 0:
-                dm6Var.L1(z3, z2, z);
+                im6Var.d0 = false;
+                break;
+            case 1:
+                im6Var.y0 = false;
+                im6Var.N1(true, true);
                 break;
             default:
-                boolean z4 = dm6Var.K;
-                dm6Var.K = z3;
-                dm6Var.L1(z2, z, true);
-                dm6Var.K = z4;
+                if (im6Var.getParentActivity() != null && !im6Var.getParentActivity().isFinishing() && im6Var.getParentActivity() != null) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(im6Var.getParentActivity());
+                    String M0 = fg6.M0(2131745743, null);
+                    wd wdVar = alertDialog$Builder.a;
+                    wdVar.S = M0;
+                    wdVar.U = fg6.M0(2131745622, null);
+                    alertDialog$Builder.j(fg6.M0(2131747506, null), new cj6(im6Var, (byte) 1));
+                    alertDialog$Builder.o();
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ aj6(dm6 dm6Var, boolean z, boolean z2, boolean z3) {
-        this.b = dm6Var;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
     }
 }

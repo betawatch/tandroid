@@ -1,40 +1,34 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import org.webrtc.AudioTrack;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+import org.webrtc.VideoTrack;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class gb8 implements View.OnLongClickListener {
+public final /* synthetic */ class gb8 implements NativeLifecycleLock.NativePointerCallable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wc8 b;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ gb8(wc8 wc8Var, byte b) {
+    public /* synthetic */ gb8(long j, String str, byte b) {
         this.a = b;
-        this.b = wc8Var;
+        this.b = j;
+        this.c = str;
     }
 
-    @Override // android.view.View.OnLongClickListener
-    public final boolean onLongClick(View view) {
-        byte b = this.a;
-        wc8 wc8Var = this.b;
-        switch (b) {
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        AudioTrack lambda$createAudioTrack$6;
+        VideoTrack lambda$createVideoTrack$3;
+        switch (this.a) {
             case 0:
-                if (!wc8Var.x0(true)) {
-                    ny5 I = ny5.I(wc8Var.D0.w, wc8Var.v0, view);
-                    I.b(R.drawable.msg_edit, ag6.M0(2131748553, null), new db8(wc8Var, (byte) 6), false);
-                    I.l(R.drawable.menu_delete_paid, ag6.M0(2131748552, null), new db8(wc8Var, (byte) 7), wc8Var.E3 > 0);
-                    I.Y(5);
-                    I.k0 = true;
-                    I.c0();
-                    break;
-                } else {
-                    break;
-                }
+                lambda$createAudioTrack$6 = PeerConnectionFactory.lambda$createAudioTrack$6(this.b, this.c, j);
+                return lambda$createAudioTrack$6;
             default:
-                wc8Var.F0.j(wc8Var.x0(false));
-                break;
+                lambda$createVideoTrack$3 = PeerConnectionFactory.lambda$createVideoTrack$3(this.b, this.c, j);
+                return lambda$createVideoTrack$3;
         }
-        return true;
     }
 }

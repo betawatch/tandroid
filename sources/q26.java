@@ -1,51 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class q26 implements l38 {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public final float c;
+import android.widget.FrameLayout;
 
-    public /* synthetic */ q26(Object obj, float f, byte b) {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class q26 implements xu3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FrameLayout b;
+    public final /* synthetic */ boolean c;
+
+    public /* synthetic */ q26(FrameLayout frameLayout, boolean z, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = f;
+        this.b = frameLayout;
+        this.c = z;
     }
 
-    @Override // l38
-    public final void N(float f) {
+    @Override // xu3
+    public final void a(jxa jxaVar, boolean z, float f, float f2) {
         byte b = this.a;
-        float f2 = this.c;
-        Object obj = this.b;
+        boolean z2 = this.c;
+        FrameLayout frameLayout = this.b;
         switch (b) {
             case 0:
-                dtb dtbVar = (dtb) obj;
-                dtbVar.B0 = true;
-                dtbVar.setBaseFontSize((int) (f2 * f));
+                i36 i36Var = (i36) frameLayout;
+                k28 k28Var = i36Var.V0;
+                if (jxaVar == i36Var.f1) {
+                    i36Var.f1 = null;
+                    if (!z2) {
+                        k28Var.setVisibility(8);
+                    }
+                    k28Var.setMaskProvider(null);
+                    break;
+                }
+                break;
+            case 1:
+                i36 i36Var2 = (i36) frameLayout;
+                d36 d36Var = i36Var2.g1;
+                if (jxaVar == i36Var2.m1) {
+                    i36Var2.m1 = null;
+                    if (!z2) {
+                        d36Var.setVisibility(8);
+                        pd8.e(i36Var2.p1).g();
+                        d36Var.getAdapter().f();
+                        break;
+                    }
+                }
                 break;
             default:
-                dtb dtbVar2 = (dtb) obj;
-                dtbVar2.B0 = true;
-                dtbVar2.setBaseFontSize((int) (f2 * f));
+                q67 q67Var = (q67) frameLayout;
+                if (!z) {
+                    q67Var.M = null;
+                    q67Var.setVisibility(z2 ? 8 : 0);
+                    if (q67Var.P && z2) {
+                        q67Var.P = false;
+                        q67Var.b.setLayoutManager(q67Var.getNeededLayoutManager());
+                        q67Var.K = true;
+                        q67Var.o(true);
+                        break;
+                    }
+                }
                 break;
         }
-    }
-
-    @Override // l38
-    public final float get() {
-        float baseFontSize;
-        float f;
-        switch (this.a) {
-            case 0:
-                baseFontSize = ((dtb) this.b).getBaseFontSize();
-                f = this.c;
-                break;
-            default:
-                baseFontSize = ((dtb) this.b).getBaseFontSize();
-                f = this.c;
-                break;
-        }
-        return baseFontSize / f;
     }
 }

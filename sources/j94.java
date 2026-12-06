@@ -1,38 +1,53 @@
 // default package
 
-import android.content.Context;
+import java.util.List;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class j94 extends ahc {
-    public final /* synthetic */ byte Q;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public interface j94 {
+    boolean a(int i, long j);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ j94(td9 td9Var, Context context, int i, int i2, boolean z, yjc yjcVar, hvb hvbVar, byte b) {
-        super(td9Var, context, i, i2, z, yjcVar, hvbVar);
-        this.Q = b;
-    }
+    void b(long j, long j2, long j3, List list, xq6[] xq6VarArr);
 
-    @Override // ahc, sd9
-    public final boolean D(ue9 ue9Var) {
-        switch (this.Q) {
-            case 0:
-                return false;
-            default:
-                return super.D(ue9Var);
-        }
-    }
+    l9c c();
 
-    @Override // ahc
-    public final int I(int i) {
-        switch (this.Q) {
-            case 1:
-                if (i == lvb.i5) {
-                    return -15921907;
-                }
-                return lvb.v0(i, this.x);
-            default:
-                return super.I(i);
-        }
-    }
+    int d();
+
+    int e(or4 or4Var);
+
+    void enable();
+
+    void f();
+
+    boolean g(long j, lj2 lj2Var, List list);
+
+    void h(boolean z);
+
+    or4 i(int i);
+
+    int j(int i);
+
+    int k(long j, List list);
+
+    void l();
+
+    int length();
+
+    int m();
+
+    or4 n();
+
+    int o();
+
+    boolean p(int i, long j);
+
+    void q(float f);
+
+    Object r();
+
+    void s();
+
+    void t();
+
+    int u(int i);
 }

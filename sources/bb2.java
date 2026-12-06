@@ -1,34 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class bb2 extends g5a {
-    public final /* synthetic */ jb2 O;
+public final /* synthetic */ class bb2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ob2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bb2(jb2 jb2Var, Context context, u1 u1Var, hvb hvbVar) {
-        super(context, u1Var, hvbVar, false);
-        this.O = jb2Var;
+    public /* synthetic */ bb2(ob2 ob2Var, byte b) {
+        this.a = b;
+        this.b = ob2Var;
     }
 
-    @Override // android.widget.ScrollView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return !this.O.M && super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.ScrollView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return motionEvent.getAction() != 0 ? super.onTouchEvent(motionEvent) : !this.O.M && super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        rect.bottom = pl.M(60.0f) + rect.bottom;
-        return super.requestChildRectangleOnScreen(view, rect, z);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ob2 ob2Var = this.b;
+        switch (b) {
+            case 0:
+                ob2Var.d0 = true;
+                ob2Var.h0();
+                break;
+            case 1:
+                ob2Var.Y = ob2Var.getMessagesController().M0(Long.valueOf(ob2Var.a0));
+                ob2Var.e0();
+                break;
+            case 2:
+                ob2Var.g0(false);
+                break;
+            case 3:
+                ob2Var.d0 = true;
+                if (ob2Var.b.length() > 0) {
+                    ob2Var.c0(ob2Var.b.getText().toString());
+                }
+                ob2Var.h0();
+                break;
+            case 4:
+                ob2Var.e0();
+                break;
+            default:
+                ob2Var.g0(true);
+                break;
+        }
     }
 }

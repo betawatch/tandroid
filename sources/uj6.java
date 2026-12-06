@@ -1,32 +1,29 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import android.content.Context;
+import android.view.View;
+import android.widget.ViewSwitcher;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uj6 implements RequestDelegate {
+public final class uj6 extends ViewSwitcher {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vj6 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ String d;
 
-    public /* synthetic */ uj6(vj6 vj6Var, String str, String str2, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ uj6(Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = vj6Var;
-        this.c = str;
-        this.d = str2;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
         switch (this.a) {
             case 0:
-                pl.e3(new rj6(this.b, tL_error, this.c, this.d, tLObject));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(100.0f), TLObject.FLAG_31));
                 break;
             default:
-                pl.e3(new rj6(this.b, tL_error, tLObject, this.c, this.d));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(100.0f), TLObject.FLAG_31));
                 break;
         }
     }

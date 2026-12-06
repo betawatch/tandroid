@@ -1,130 +1,61 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class uld extends AbstractSet {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cr2 b;
+public final class uld extends c4 {
+    public static final Parcelable.Creator<uld> CREATOR = new yhd(26);
+    public final String a;
+    public final ArrayList b;
 
-    public /* synthetic */ uld(cr2 cr2Var, byte b) {
-        this.a = b;
-        this.b = cr2Var;
+    public uld(String str, ArrayList arrayList) {
+        this.a = str;
+        this.b = arrayList;
+        r4f.h(str);
+        r4f.h(arrayList);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        byte b = this.a;
-        cr2 cr2Var = this.b;
-        switch (b) {
-            case 0:
-                cr2Var.clear();
-                break;
-            default:
-                cr2Var.clear();
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        cr2 cr2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = cr2Var.n();
-                if (n != null) {
-                    return n.entrySet().contains(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int x = cr2Var.x(entry.getKey());
-                    if (x != -1) {
-                        Object[] objArr = cr2Var.e;
-                        objArr.getClass();
-                        if (hhf.a(objArr[x], entry.getValue())) {
-                            return true;
-                        }
-                    }
-                }
+        if (obj == null || uld.class != obj.getClass()) {
+            return false;
+        }
+        uld uldVar = (uld) obj;
+        String str = uldVar.a;
+        String str2 = this.a;
+        if (str2 != null) {
+            if (!str2.equals(str)) {
                 return false;
-            default:
-                return cr2Var.containsKey(obj);
+            }
+        } else if (str != null) {
+            return false;
         }
+        ArrayList arrayList = uldVar.b;
+        ArrayList arrayList2 = this.b;
+        return arrayList2 != null ? arrayList2.equals(arrayList) : arrayList == null;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        byte b = this.a;
-        cr2 cr2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = cr2Var.n();
-                return n != null ? n.entrySet().iterator() : new jld(cr2Var, (byte) 1);
-            default:
-                Map n2 = cr2Var.n();
-                return n2 != null ? n2.keySet().iterator() : new jld(cr2Var, (byte) 0);
-        }
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = ((str != null ? str.hashCode() : 0) + 31) * 31;
+        ArrayList arrayList = this.b;
+        return hashCode + (arrayList != null ? arrayList.hashCode() : 0);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        cr2 cr2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = cr2Var.n();
-                if (n == null) {
-                    if (obj instanceof Map.Entry) {
-                        Map.Entry entry = (Map.Entry) obj;
-                        if (!cr2Var.t()) {
-                            int w = cr2Var.w();
-                            Object key = entry.getKey();
-                            Object value = entry.getValue();
-                            Object obj2 = cr2Var.b;
-                            obj2.getClass();
-                            int[] iArr = cr2Var.c;
-                            iArr.getClass();
-                            Object[] objArr = cr2Var.d;
-                            objArr.getClass();
-                            Object[] objArr2 = cr2Var.e;
-                            objArr2.getClass();
-                            int a = scf.a(key, value, w, obj2, iArr, objArr, objArr2);
-                            if (a != -1) {
-                                cr2Var.r(a, w);
-                                cr2Var.h--;
-                                cr2Var.f += 32;
-                                break;
-                            }
-                        }
-                    }
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                Map n2 = cr2Var.n();
-                if (n2 == null) {
-                    if (cr2Var.z(obj) == cr2.y) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
-        }
-        return false;
+    public final String toString() {
+        return f10.j("CapabilityInfo{", this.a, ", ", String.valueOf(this.b), "}");
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.a;
-        cr2 cr2Var = this.b;
-        switch (b) {
-        }
-        return cr2Var.size();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 2, this.a);
+        u6f.p(parcel, 3, this.b);
+        u6f.s(parcel, r);
     }
 }

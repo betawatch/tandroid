@@ -1,185 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.text.Layout;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
+import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class mbc extends FrameLayout implements evb {
-    public final hvb a;
-    public boolean b;
-    public final jbc c;
-    public final TextView d;
-    public final FrameLayout.LayoutParams e;
-    public final kbc f;
-    public boolean h;
-    public final ImageView n;
-    public int r;
-    public final um s;
+public final /* synthetic */ class mbc implements fkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tbc b;
 
-    public mbc(Context context, hvb hvbVar) {
-        super(context);
-        this.r = -1;
-        this.s = new um(this, 0L, 320L, j63.h);
-        this.a = hvbVar;
-        setClipToPadding(false);
-        setPadding(pl.M(20.0f), 0, pl.M(20.0f), pl.M(16.0f));
-        jbc jbcVar = new jbc(this, context);
-        this.c = jbcVar;
-        rt7.i(jbcVar);
-        jbcVar.setTextSize(1, 16.0f);
-        jbcVar.setMaxLines(1);
-        jbcVar.setSingleLine();
-        jbcVar.setEllipsize(TextUtils.TruncateAt.END);
-        addView(jbcVar, j0f.c(-2.0f, -1));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        tg4.v(14.0f, 2131751418, 1, textView, null);
-        textView.setIncludeFontPadding(false);
-        textView.setGravity(17);
-        Rect rect = new Rect();
-        Paint.FontMetrics fontMetrics = textView.getPaint().getFontMetrics();
-        textView.getPaint().getTextBounds("x", 0, 1, rect);
-        float A = zt2.A(fontMetrics.ascent, fontMetrics.descent, 2.0f, rect.top / 2.0f);
-        int round = Math.round(Math.abs(A) * 2.0f);
-        textView.setPadding(pl.M(8.0f), A < 0.0f ? round : 0, pl.M(8.0f), A <= 0.0f ? 0 : round);
-        x6f.a(textView);
-        Paint.FontMetrics fontMetrics2 = jbcVar.getPaint().getFontMetrics();
-        jbcVar.getPaint().getTextBounds("x", 0, 1, rect);
-        addView(textView, j0f.d(-2, 18.0f, 53, 0.0f, Math.max(0.0f, (((rect.top / 2.0f) + (-(jbcVar.getIncludeFontPadding() ? fontMetrics2.top : fontMetrics2.ascent))) - pl.M(9.0f)) / pl.p), 0.0f, 0.0f));
-        kbc kbcVar = new kbc(context);
-        this.f = kbcVar;
-        rt7.i(kbcVar);
-        kbcVar.setTextSize(1, 16.0f);
-        kbcVar.setTextIsSelectable(true);
-        FrameLayout.LayoutParams c = j0f.c(-2.0f, -1);
-        this.e = c;
-        addView(kbcVar, c);
-        ImageView imageView = new ImageView(context);
-        this.n = imageView;
-        imageView.setImageResource(R.drawable.msg_copy);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setContentDescription(ag6.M0(2131751724, null));
-        x6f.a(imageView);
-        addView(imageView, j0f.d(38, 38.0f, 85, 0.0f, 0.0f, -16.0f, -12.0f));
-        imageView.setVisibility(8);
-        updateColors();
+    public /* synthetic */ mbc(tbc tbcVar, byte b) {
+        this.a = b;
+        this.b = tbcVar;
     }
 
-    @Override // evb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(lvb.G6));
-        hashSet.add(Integer.valueOf(lvb.L6));
-        hashSet.add(Integer.valueOf(lvb.lg));
-        hashSet.add(Integer.valueOf(lvb.mg));
-        hashSet.add(Integer.valueOf(lvb.Fi));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(0.0f, 0.0f, getWidth(), this.s.e(false, this.r));
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.b) {
-            View view = this.h ? this.c : this.f;
-            Paint U0 = lvb.U0("paintDivider", this.a);
-            if (U0 == null) {
-                U0 = lvb.j0;
-            }
-            Paint paint = U0;
-            if (ag6.a0) {
-                canvas.drawRect(0.0f, getMeasuredHeight() - 1, view.getRight(), getMeasuredHeight(), paint);
-            } else {
-                canvas.drawRect(view.getLeft(), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), paint);
-            }
+    @Override // fkc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        tbc tbcVar = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                hhc hhcVar = (hhc) obj2;
+                String[] strArr = tbcVar.Z1;
+                arrayList.add(yfc.D(null));
+                hhcVar.G = true;
+                hhcVar.V();
+                String str = tbcVar.V1;
+                arrayList.add(nbc.i(3, "", str != null ? jbc.A0(jbc.F0(str, null, null, false)) : fg6.M0(2131754983, null), null, null));
+                arrayList.add(rbc.i(4, tbcVar.R1, tbcVar.b2, new vpb(tbcVar, hhcVar, (byte) 6), new as8(tbcVar, b2), null));
+                StringBuilder sb = new StringBuilder();
+                sb.append(jbc.F0(tbcVar.W1, null, null, false));
+                sb.append((tbcVar.X1 == 1 || strArr == null) ? "" : f10.k(new StringBuilder(" ("), strArr[tbcVar.X1], ")"));
+                arrayList.add(nbc.i(5, "", jbc.A0(sb.toString()), null, new lbc(tbcVar, (byte) 4)));
+                arrayList.add(rbc.i(6, tbcVar.T1, false, null, new as8(tbcVar, b2), null));
+                hhcVar.U();
+                arrayList.add(yfc.D(null));
+                hhcVar.V();
+                arrayList.add(yfc.c(1, R.drawable.msg_copy, fg6.M0(2131743555, null)));
+                hhcVar.U();
+                break;
+            default:
+                TLRPC.TL_messages_translateResult tL_messages_translateResult = (TLRPC.TL_messages_translateResult) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                tbcVar.c2 = -1;
+                g61 g61Var = tbcVar.Q1;
+                g61Var.setLoading(false);
+                if (tL_error == null) {
+                    if (tL_messages_translateResult != null && !tL_messages_translateResult.result.isEmpty()) {
+                        tbcVar.T1 = k97.h0(tL_messages_translateResult.result.get(0), false);
+                        tbcVar.S1 = false;
+                        tbcVar.a2.O(true);
+                        break;
+                    } else {
+                        g61Var.setText(fg6.M0(2131747506, null));
+                        g61Var.setOnClickListener(new lbc(tbcVar, (byte) 1));
+                        break;
+                    }
+                } else {
+                    er8.u(tbcVar.E, tbcVar.H0, tL_error, false);
+                    g61Var.setText(fg6.M0(2131747506, null));
+                    g61Var.setOnClickListener(new lbc(tbcVar, (byte) 0));
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        this.r = getMeasuredHeight();
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
-        FrameLayout.LayoutParams layoutParams = this.e;
-        layoutParams.bottomMargin = 0;
-        super.onMeasure(makeMeasureSpec, i2);
-        if (this.n.getVisibility() == 0) {
-            Layout layout = this.f.getLayout();
-            if (layout.getLineCount() > 0 && layout.getLineRight(layout.getLineCount() - 1) > layout.getWidth() - pl.M(42.0f)) {
-                layoutParams.bottomMargin = pl.M(26.0f);
-                super.onMeasure(makeMeasureSpec, i2);
-            }
-        }
-        if (getMeasuredHeight() > this.r && !this.h) {
-            this.r = getMeasuredHeight();
-            invalidate();
-        } else {
-            int measuredHeight = getMeasuredHeight();
-            this.r = measuredHeight;
-            this.s.e(true, measuredHeight);
-        }
-    }
-
-    public void setHandlesColor(int i) {
-        kbc kbcVar = this.f;
-        if (Build.VERSION.SDK_INT < 29 || vbf.b()) {
-            return;
-        }
-        try {
-            Drawable textSelectHandleLeft = kbcVar.getTextSelectHandleLeft();
-            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-            textSelectHandleLeft.setColorFilter(i, mode);
-            kbcVar.setTextSelectHandleLeft(textSelectHandleLeft);
-            Drawable textSelectHandle = kbcVar.getTextSelectHandle();
-            textSelectHandle.setColorFilter(i, mode);
-            kbcVar.setTextSelectHandle(textSelectHandle);
-            Drawable textSelectHandleRight = kbcVar.getTextSelectHandleRight();
-            textSelectHandleRight.setColorFilter(i, mode);
-            kbcVar.setTextSelectHandleRight(textSelectHandleRight);
-        } catch (Exception unused) {
-        }
-    }
-
-    @Override // evb
-    public final void updateColors() {
-        int i = lvb.G6;
-        hvb hvbVar = this.a;
-        this.c.setTextColor(lvb.v0(i, hvbVar));
-        int i2 = lvb.L6;
-        int v0 = lvb.v0(i2, hvbVar);
-        TextView textView = this.d;
-        textView.setTextColor(v0);
-        textView.setBackground(lvb.b0(pl.M(9.0f), lvb.p1(0.1f, lvb.v0(i2, hvbVar))));
-        int v02 = lvb.v0(i, hvbVar);
-        kbc kbcVar = this.f;
-        kbcVar.setTextColor(v02);
-        kbcVar.setLinkTextColor(lvb.v0(i2, hvbVar));
-        kbcVar.setHighlightColor(lvb.v0(lvb.lg, hvbVar));
-        setHandlesColor(lvb.v0(lvb.mg, hvbVar));
-        int i3 = lvb.Fi;
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(lvb.v0(i3, hvbVar), PorterDuff.Mode.SRC_IN);
-        ImageView imageView = this.n;
-        imageView.setColorFilter(porterDuffColorFilter);
-        imageView.setBackground(lvb.f0(lvb.p1(0.1f, lvb.v0(i3, hvbVar)), 1, -1));
     }
 }

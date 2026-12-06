@@ -1,20 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class s80 implements gx7 {
-    public static final s80 a = new s80();
-    public static final ud4 b = ud4.c("eventType");
-    public static final ud4 c = ud4.c("sessionData");
-    public static final ud4 d = ud4.c("applicationInfo");
+public final class s80 {
+    public short a;
+    public short b;
+    public float c;
+    public long d;
+    public long e;
+    public long f;
+    public float g;
+    public int h;
 
-    @Override // p54
-    public final void a(Object obj, Object obj2) {
-        oga ogaVar = (oga) obj;
-        hx7 hx7Var = (hx7) obj2;
-        ogaVar.getClass();
-        hx7Var.a(b, k74.b);
-        hx7Var.a(c, ogaVar.a);
-        hx7Var.a(d, ogaVar.b);
+    public final float a(long j) {
+        if (j < this.d) {
+            return 0.0f;
+        }
+        long j2 = this.f;
+        if (j2 < 0 || j < j2) {
+            return kc6.b((j - r0) / this.a, 0.0f, 1.0f) * 0.5f;
+        }
+        float f = this.g;
+        return (kc6.b((j - j2) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
     }
 }

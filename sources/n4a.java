@@ -1,43 +1,16 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class n4a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p4a b;
-    public final /* synthetic */ ArrayList c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class n4a extends NumberTextView {
+    public static final /* synthetic */ int x = 0;
+    public int w;
 
-    public /* synthetic */ n4a(p4a p4aVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = p4aVar;
-        this.c = arrayList;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        p4a p4aVar = this.b;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    e97 e97Var = new e97(p4aVar.currentAccount, (TLRPC.Message) arrayList.get(i), false, true);
-                    e97Var.C0 = true;
-                    p4aVar.getSendMessagesHelper().j0(0L, e97Var, true);
-                }
-                break;
-            default:
-                p4aVar.getClass();
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    e97 e97Var2 = (e97) p4aVar.getMessagesController().V.f(((Long) arrayList.get(i2)).longValue());
-                    if (e97Var2 != null) {
-                        e97Var2.Z = true;
-                    }
-                }
-                break;
-        }
+    @Override // org.telegram.ui.Components.NumberTextView
+    public final void setTextColor(int i) {
+        super.setTextColor(i);
+        this.w = i;
     }
 }

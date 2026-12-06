@@ -1,27 +1,13 @@
 // default package
 
-import org.telegram.messenger.a;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class snb implements lw7, nw7 {
-    public final /* synthetic */ unb a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class snb {
+    public final RectF a;
 
-    @Override // lw7
-    public final String c(int i) {
-        return this.a.n[i];
-    }
-
-    @Override // nw7
-    public final void i(pw7 pw7Var, int i) {
-        unb unbVar = this.a;
-        unbVar.b();
-        tla.m1 = i;
-        a.b.getSharedPreferences("mainconfig", 0).edit().putInt("ChatSwipeAction", tla.m1).apply();
-        unbVar.invalidate();
-        try {
-            pw7Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
-        }
+    public snb(RectF rectF) {
+        this.a = rectF;
     }
 }

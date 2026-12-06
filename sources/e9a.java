@@ -1,116 +1,81 @@
 // default package
 
 import android.text.TextUtils;
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class e9a extends ka {
-    public TLRPC.User c;
-    public TLRPC.InputPeer d;
-    public TLRPC.TL_help_country e;
-    public String f;
-    public String g;
-    public byte h;
-    public int i;
-    public boolean j;
-    public int k;
-    public npb l;
-    public npb m;
-    public ejc n;
-    public ejc o;
-    public View p;
+public final class e9a implements ut7 {
+    public final int a;
+    public final TLRPC.Chat b;
+    public TLRPC.ChannelParticipantsFilter c;
+    public boolean f;
+    public boolean h;
+    public boolean r;
+    public boolean s;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public int n = -1;
 
-    public e9a(int i, boolean z) {
-        super(i, z);
-        this.k = -1;
+    public e9a(int i, long j, TLRPC.ChannelParticipantsFilter channelParticipantsFilter) {
+        this.a = i;
+        this.b = qh7.s1(i).M0(Long.valueOf(j));
+        TLRPC.ChatFull N0 = qh7.s1(i).N0(j);
+        this.c = channelParticipantsFilter;
+        if (N0 == null) {
+            if (!this.s) {
+                this.s = true;
+                yt7.f(i).b(this, yt7.V);
+            }
+            qh7.s1(i).e3(0, j, false);
+        }
     }
 
-    public static e9a b(String str) {
-        e9a e9aVar = new e9a(8, false);
-        e9aVar.f = str;
-        return e9aVar;
+    public final void a() {
+        if (this.s) {
+            this.s = false;
+            int i = this.a;
+            yt7.f(i).n(this, yt7.V);
+            if (this.n >= 0) {
+                ConnectionsManager.getInstance(i).cancelRequest(this.n, true);
+                this.n = -1;
+            }
+            this.f = false;
+        }
     }
 
-    public static e9a c(TLRPC.User user, boolean z) {
-        e9a e9aVar = new e9a(3, true);
-        e9aVar.c = user;
-        e9aVar.d = null;
-        e9aVar.j = z;
-        return e9aVar;
+    public final void b() {
+        if (this.f || this.h) {
+            return;
+        }
+        TLRPC.ChannelParticipantsFilter channelParticipantsFilter = this.c;
+        if ((channelParticipantsFilter instanceof TLRPC.TL_channelParticipantsSearch) && TextUtils.isEmpty(channelParticipantsFilter.q)) {
+            return;
+        }
+        this.f = true;
+        TLRPC.Chat chat = this.b;
+        if (se2.T(chat)) {
+            TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
+            tL_channels_getParticipants.channel = qh7.i1(chat);
+            tL_channels_getParticipants.filter = this.c;
+            tL_channels_getParticipants.limit = 30;
+            byte b = 0;
+            tL_channels_getParticipants.offset = this.r ? 0 : this.d.size();
+            ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_channels_getParticipants, new sc(b), new hp8(this, (byte) 19));
+        }
     }
 
-    @Override // ka
-    public final boolean a(ka kaVar) {
-        if (this != kaVar) {
-            if (e9a.class == kaVar.getClass()) {
-                e9a e9aVar = (e9a) kaVar;
-                if (this.j == e9aVar.j) {
-                    if (this.a == 8) {
-                        if (TextUtils.equals(this.g, e9aVar.g)) {
-                            if ((this.l == null) != (e9aVar.l == null)) {
-                            }
-                        }
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        long m;
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || e9a.class != obj.getClass()) {
-            return false;
-        }
-        e9a e9aVar = (e9a) obj;
-        int i = this.a;
-        if (i != e9aVar.a) {
-            return false;
-        }
-        if (i == -1 && this.k != e9aVar.k) {
-            return false;
-        }
-        if (i == 3) {
-            TLRPC.User user = this.c;
-            long j = 0;
-            if (user != null) {
-                m = user.id;
-            } else {
-                TLRPC.InputPeer inputPeer = this.d;
-                m = inputPeer != null ? uh3.m(inputPeer) : 0L;
-            }
-            TLRPC.User user2 = e9aVar.c;
-            if (user2 != null) {
-                j = user2.id;
-            } else {
-                TLRPC.InputPeer inputPeer2 = e9aVar.d;
-                if (inputPeer2 != null) {
-                    j = uh3.m(inputPeer2);
-                }
-            }
-            if (m != j) {
-                return false;
+    @Override // ut7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == yt7.V) {
+            long j = ((TLRPC.ChatFull) objArr[0]).id;
+            TLRPC.Chat chat = this.b;
+            if (j == chat.id && !se2.T(chat) && this.f) {
+                this.f = false;
+                b();
             }
         }
-        int i2 = this.a;
-        if (i2 == 6 && this.e != e9aVar.e) {
-            return false;
-        }
-        if (i2 == 7 && !TextUtils.equals(this.f, e9aVar.f)) {
-            return false;
-        }
-        if (this.a == 8 && !TextUtils.equals(this.f, e9aVar.f)) {
-            return false;
-        }
-        if (this.a != 9 || (TextUtils.equals(this.f, e9aVar.f) && this.h == e9aVar.h && this.i == e9aVar.i)) {
-            return this.a != 10 || this.p == e9aVar.p;
-        }
-        return false;
     }
 }

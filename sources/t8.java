@@ -1,440 +1,599 @@
 // default package
 
-import android.content.Context;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
-import android.view.View;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.os.Bundle;
+import android.os.Vibrator;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.ActionBarLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class t8 extends ViewGroup {
+public final class t8 extends d6 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ t8(e eVar, Context context, byte b) {
-        super(context);
+    public /* synthetic */ t8(Object obj, byte b) {
         this.a = b;
-        this.b = eVar;
+        this.b = obj;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        zo5 zo5Var;
-        switch (this.a) {
+    @Override // d6
+    public final void b(int i) {
+        k97 k97Var;
+        a aVar;
+        a aVar2;
+        ata ataVar;
+        ata ataVar2;
+        int i2;
+        int i3;
+        byte b = this.a;
+        final byte b2 = 0;
+        final byte b3 = 1;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                if (i == -1) {
+                    ((w8) obj).finishFragment();
+                    break;
+                }
+                break;
+            case 1:
+                if (i == -1) {
+                    ((us) obj).finishFragment();
+                    break;
+                }
+                break;
             case 2:
-                boolean drawChild = super.drawChild(canvas, view, j);
-                UsersSelectActivity usersSelectActivity = (UsersSelectActivity) this.b;
-                if (view == usersSelectActivity.d || view == usersSelectActivity.f) {
-                    zo5Var = ((e) usersSelectActivity).parentLayout;
-                    ((ActionBarLayout) zo5Var).o(canvas, usersSelectActivity.a.getMeasuredHeight());
-                }
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        a aVar;
-        float f;
-        float f2;
-        a aVar2;
-        a aVar3;
-        a aVar4;
-        a aVar5;
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                v8 v8Var = (v8) eVar;
-                aVar = ((e) v8Var).actionBar;
-                if (aVar != null) {
-                    aVar2 = ((e) v8Var).actionBar;
-                    aVar3 = ((e) v8Var).actionBar;
-                    aVar2.layout(0, 0, i3, aVar3.getMeasuredHeight());
-                }
-                int i5 = i3 - i;
-                int i6 = i4 - i2;
-                byte b2 = v8Var.w;
-                if (b2 == 0) {
-                    x89 x89Var = v8Var.a;
-                    if (i3 <= i4) {
-                        float f3 = i6;
-                        int i7 = (int) (0.188f * f3);
-                        x89Var.layout(0, i7, x89Var.getMeasuredWidth(), v8Var.a.getMeasuredHeight() + i7);
-                        int i8 = (int) (0.651f * f3);
-                        TextView textView = v8Var.e;
-                        textView.layout(0, i8, textView.getMeasuredWidth(), v8Var.e.getMeasuredHeight() + i8);
-                        int i9 = (int) (0.731f * f3);
-                        TextView textView2 = v8Var.f;
-                        textView2.layout(0, i9, textView2.getMeasuredWidth(), v8Var.f.getMeasuredHeight() + i9);
-                        int measuredWidth = (i5 - v8Var.c.getMeasuredWidth()) / 2;
-                        int i10 = (int) (f3 * 0.853f);
-                        u8 u8Var = v8Var.c;
-                        u8Var.layout(measuredWidth, i10, u8Var.getMeasuredWidth() + measuredWidth, v8Var.c.getMeasuredHeight() + i10);
-                        break;
-                    } else {
-                        int measuredHeight = (i6 - x89Var.getMeasuredHeight()) / 2;
-                        x89 x89Var2 = v8Var.a;
-                        x89Var2.layout(0, measuredHeight, x89Var2.getMeasuredWidth(), v8Var.a.getMeasuredHeight() + measuredHeight);
-                        float f4 = i5;
-                        float f5 = 0.4f * f4;
-                        int i11 = (int) f5;
-                        float f6 = i6;
-                        int i12 = (int) (0.22f * f6);
-                        TextView textView3 = v8Var.e;
-                        textView3.layout(i11, i12, textView3.getMeasuredWidth() + i11, v8Var.e.getMeasuredHeight() + i12);
-                        int i13 = (int) (0.39f * f6);
-                        TextView textView4 = v8Var.f;
-                        textView4.layout(i11, i13, textView4.getMeasuredWidth() + i11, v8Var.f.getMeasuredHeight() + i13);
-                        int y = (int) cq1.y(f4 * 0.6f, v8Var.c.getMeasuredWidth(), 2.0f, f5);
-                        int i14 = (int) (f6 * 0.69f);
-                        u8 u8Var2 = v8Var.c;
-                        u8Var2.layout(y, i14, u8Var2.getMeasuredWidth() + y, v8Var.c.getMeasuredHeight() + i14);
-                        break;
-                    }
-                } else if (b2 == 3) {
-                    x89 x89Var3 = v8Var.a;
-                    if (i3 <= i4) {
-                        int i15 = (int) (i6 * 0.3f);
-                        int measuredWidth2 = (i5 - x89Var3.getMeasuredWidth()) / 2;
-                        x89 x89Var4 = v8Var.a;
-                        x89Var4.layout(measuredWidth2, i15, x89Var4.getMeasuredWidth() + measuredWidth2, v8Var.a.getMeasuredHeight() + i15);
-                        int v = io9.v(24.0f, v8Var.a.getMeasuredHeight(), i15);
-                        TextView textView5 = v8Var.e;
-                        textView5.layout(0, v, textView5.getMeasuredWidth(), v8Var.e.getMeasuredHeight() + v);
-                        int textSize = (int) (v8Var.e.getTextSize() + pl.M(16.0f) + v);
-                        TextView textView6 = v8Var.f;
-                        textView6.layout(0, textSize, textView6.getMeasuredWidth(), v8Var.f.getMeasuredHeight() + textSize);
-                        int measuredWidth3 = (i5 - v8Var.c.getMeasuredWidth()) / 2;
-                        int measuredHeight2 = (i6 - v8Var.c.getMeasuredHeight()) - pl.M(48.0f);
-                        u8 u8Var3 = v8Var.c;
-                        u8Var3.layout(measuredWidth3, measuredHeight2, u8Var3.getMeasuredWidth() + measuredWidth3, v8Var.c.getMeasuredHeight() + measuredHeight2);
-                        int measuredWidth4 = (i5 - v8Var.d.getMeasuredWidth()) / 2;
-                        int B = xq8.B(32.0f, v8Var.d.getMeasuredHeight(), measuredHeight2);
-                        TextView textView7 = v8Var.d;
-                        textView7.layout(measuredWidth4, B, textView7.getMeasuredWidth() + measuredWidth4, v8Var.d.getMeasuredHeight() + B);
-                        break;
-                    } else {
-                        float f7 = i6;
-                        int measuredHeight3 = ((int) ((0.95f * f7) - x89Var3.getMeasuredHeight())) / 2;
-                        int width = (int) ((getWidth() * 0.35f) - v8Var.a.getMeasuredWidth());
-                        x89 x89Var5 = v8Var.a;
-                        x89Var5.layout(width, measuredHeight3, x89Var5.getMeasuredWidth() + width, v8Var.a.getMeasuredHeight() + measuredHeight3);
-                        float f8 = i5;
-                        float f9 = 0.4f * f8;
-                        int i16 = (int) f9;
-                        int i17 = (int) (0.12f * f7);
-                        TextView textView8 = v8Var.e;
-                        textView8.layout(i16, i17, textView8.getMeasuredWidth() + i16, v8Var.e.getMeasuredHeight() + i17);
-                        int i18 = (int) (0.24f * f7);
-                        TextView textView9 = v8Var.f;
-                        textView9.layout(i16, i18, textView9.getMeasuredWidth() + i16, v8Var.f.getMeasuredHeight() + i18);
-                        float f10 = f8 * 0.6f;
-                        int y2 = (int) cq1.y(f10, v8Var.c.getMeasuredWidth(), 2.0f, f9);
-                        int i19 = (int) (f7 * 0.8f);
-                        u8 u8Var4 = v8Var.c;
-                        u8Var4.layout(y2, i19, u8Var4.getMeasuredWidth() + y2, v8Var.c.getMeasuredHeight() + i19);
-                        int y3 = (int) cq1.y(f10, v8Var.d.getMeasuredWidth(), 2.0f, f9);
-                        int B2 = xq8.B(16.0f, v8Var.d.getMeasuredHeight(), i19);
-                        TextView textView10 = v8Var.d;
-                        textView10.layout(y3, B2, textView10.getMeasuredWidth() + y3, v8Var.d.getMeasuredHeight() + B2);
-                        break;
-                    }
-                } else if (b2 == 5) {
-                    if (i3 <= i4) {
-                        int i20 = pl.q.y;
-                        x89 x89Var6 = v8Var.a;
-                        if (i20 < 1800) {
-                            f = i6;
-                            int i21 = (int) (0.06f * f);
-                            x89Var6.layout(0, i21, x89Var6.getMeasuredWidth(), v8Var.a.getMeasuredHeight() + i21);
-                            int i22 = (int) (0.463f * f);
-                            TextView textView11 = v8Var.e;
-                            textView11.layout(0, i22, textView11.getMeasuredWidth(), v8Var.e.getMeasuredHeight() + i22);
-                            f2 = 0.543f;
-                        } else {
-                            f = i6;
-                            int i23 = (int) (0.148f * f);
-                            x89Var6.layout(0, i23, x89Var6.getMeasuredWidth(), v8Var.a.getMeasuredHeight() + i23);
-                            int i24 = (int) (0.551f * f);
-                            TextView textView12 = v8Var.e;
-                            textView12.layout(0, i24, textView12.getMeasuredWidth(), v8Var.e.getMeasuredHeight() + i24);
-                            f2 = 0.631f;
-                        }
-                        int i25 = (int) (f * f2);
-                        int measuredWidth5 = (getMeasuredWidth() - v8Var.h.getMeasuredWidth()) / 2;
-                        LinearLayout linearLayout = v8Var.h;
-                        linearLayout.layout(measuredWidth5, i25, linearLayout.getMeasuredWidth() + measuredWidth5, v8Var.h.getMeasuredHeight() + i25);
-                        int measuredWidth6 = (i5 - v8Var.c.getMeasuredWidth()) / 2;
-                        int i26 = (int) (i6 * 0.853f);
-                        u8 u8Var5 = v8Var.c;
-                        u8Var5.layout(measuredWidth6, i26, u8Var5.getMeasuredWidth() + measuredWidth6, v8Var.c.getMeasuredHeight() + i26);
-                        break;
-                    } else {
-                        int measuredHeight4 = (i6 - v8Var.a.getMeasuredHeight()) / 2;
-                        x89 x89Var7 = v8Var.a;
-                        x89Var7.layout(0, measuredHeight4, x89Var7.getMeasuredWidth(), v8Var.a.getMeasuredHeight() + measuredHeight4);
-                        float f11 = i5;
-                        float f12 = 0.4f * f11;
-                        int i27 = (int) f12;
-                        float f13 = i6;
-                        int i28 = (int) (0.08f * f13);
-                        TextView textView13 = v8Var.e;
-                        textView13.layout(i27, i28, textView13.getMeasuredWidth() + i27, v8Var.e.getMeasuredHeight() + i28);
-                        float f14 = f11 * 0.6f;
-                        int y4 = (int) cq1.y(f14, v8Var.h.getMeasuredWidth(), 2.0f, f12);
-                        int i29 = (int) (0.25f * f13);
-                        LinearLayout linearLayout2 = v8Var.h;
-                        linearLayout2.layout(y4, i29, linearLayout2.getMeasuredWidth() + y4, v8Var.h.getMeasuredHeight() + i29);
-                        int y5 = (int) cq1.y(f14, v8Var.c.getMeasuredWidth(), 2.0f, f12);
-                        int i30 = (int) (f13 * 0.78f);
-                        u8 u8Var6 = v8Var.c;
-                        u8Var6.layout(y5, i30, u8Var6.getMeasuredWidth() + y5, v8Var.c.getMeasuredHeight() + i30);
-                        break;
-                    }
-                } else if (b2 == 6) {
-                    x89 x89Var8 = v8Var.a;
-                    if (i3 <= i4) {
-                        int i31 = (int) (i6 * 0.3f);
-                        int measuredWidth7 = (i5 - x89Var8.getMeasuredWidth()) / 2;
-                        x89 x89Var9 = v8Var.a;
-                        x89Var9.layout(measuredWidth7, i31, x89Var9.getMeasuredWidth() + measuredWidth7, v8Var.a.getMeasuredHeight() + i31);
-                        int v2 = io9.v(24.0f, v8Var.a.getMeasuredHeight(), i31);
-                        TextView textView14 = v8Var.e;
-                        textView14.layout(0, v2, textView14.getMeasuredWidth(), v8Var.e.getMeasuredHeight() + v2);
-                        int textSize2 = (int) (v8Var.e.getTextSize() + pl.M(16.0f) + v2);
-                        TextView textView15 = v8Var.f;
-                        textView15.layout(0, textSize2, textView15.getMeasuredWidth(), v8Var.f.getMeasuredHeight() + textSize2);
-                        int measuredWidth8 = (i5 - v8Var.c.getMeasuredWidth()) / 2;
-                        int measuredHeight5 = (i6 - v8Var.c.getMeasuredHeight()) - pl.M(48.0f);
-                        u8 u8Var7 = v8Var.c;
-                        u8Var7.layout(measuredWidth8, measuredHeight5, u8Var7.getMeasuredWidth() + measuredWidth8, v8Var.c.getMeasuredHeight() + measuredHeight5);
-                        break;
-                    } else {
-                        int measuredHeight6 = (i6 - x89Var8.getMeasuredHeight()) / 2;
-                        float f15 = i5;
-                        int measuredWidth9 = ((int) ((0.5f * f15) - v8Var.a.getMeasuredWidth())) / 2;
-                        x89 x89Var10 = v8Var.a;
-                        x89Var10.layout(measuredWidth9, measuredHeight6, x89Var10.getMeasuredWidth() + measuredWidth9, v8Var.a.getMeasuredHeight() + measuredHeight6);
-                        float f16 = 0.4f * f15;
-                        int i32 = (int) f16;
-                        float f17 = i6;
-                        int i33 = (int) (0.14f * f17);
-                        TextView textView16 = v8Var.e;
-                        textView16.layout(i32, i33, textView16.getMeasuredWidth() + i32, v8Var.e.getMeasuredHeight() + i33);
-                        int i34 = (int) (0.31f * f17);
-                        TextView textView17 = v8Var.f;
-                        textView17.layout(i32, i34, textView17.getMeasuredWidth() + i32, v8Var.f.getMeasuredHeight() + i34);
-                        int y6 = (int) cq1.y(f15 * 0.6f, v8Var.c.getMeasuredWidth(), 2.0f, f16);
-                        int i35 = (int) (f17 * 0.78f);
-                        u8 u8Var8 = v8Var.c;
-                        u8Var8.layout(y6, i35, u8Var8.getMeasuredWidth() + y6, v8Var.c.getMeasuredHeight() + i35);
-                        break;
-                    }
+                if (i == -1) {
+                    ((zs) obj).finishFragment();
+                    break;
                 }
                 break;
-            case 1:
-                efc efcVar = (efc) eVar;
-                aVar4 = ((e) efcVar).actionBar;
-                aVar5 = ((e) efcVar).actionBar;
-                aVar4.layout(0, 0, i3, aVar5.getMeasuredHeight());
-                int i36 = i3 - i;
-                int i37 = i4 - i2;
-                x89 x89Var11 = efcVar.a;
-                if (i3 <= i4) {
-                    int i38 = (int) (i37 * 0.3f);
-                    int measuredWidth10 = (i36 - x89Var11.getMeasuredWidth()) / 2;
-                    x89 x89Var12 = efcVar.a;
-                    x89Var12.layout(measuredWidth10, i38, x89Var12.getMeasuredWidth() + measuredWidth10, efcVar.a.getMeasuredHeight() + i38);
-                    int v3 = io9.v(16.0f, efcVar.a.getMeasuredHeight(), i38);
-                    TextView textView18 = efcVar.c;
-                    textView18.layout(0, v3, textView18.getMeasuredWidth(), efcVar.c.getMeasuredHeight() + v3);
-                    int v4 = io9.v(12.0f, efcVar.c.getMeasuredHeight(), v3);
-                    ywa ywaVar = efcVar.d;
-                    ywaVar.layout(0, v4, ywaVar.getMeasuredWidth(), efcVar.d.getMeasuredHeight() + v4);
-                    int measuredWidth11 = (i36 - efcVar.b.getMeasuredWidth()) / 2;
-                    int measuredHeight7 = (i37 - efcVar.b.getMeasuredHeight()) - pl.M(48.0f);
-                    TextView textView19 = efcVar.b;
-                    textView19.layout(measuredWidth11, measuredHeight7, textView19.getMeasuredWidth() + measuredWidth11, efcVar.b.getMeasuredHeight() + measuredHeight7);
+            case 3:
+                l30 l30Var = (l30) obj;
+                if (i != -1) {
+                    l30Var.E0(i);
                     break;
                 } else {
-                    int measuredHeight8 = (i37 - x89Var11.getMeasuredHeight()) / 2;
-                    x89 x89Var13 = efcVar.a;
-                    x89Var13.layout(0, measuredHeight8, x89Var13.getMeasuredWidth(), efcVar.a.getMeasuredHeight() + measuredHeight8);
-                    float f18 = i36;
-                    float f19 = 0.4f * f18;
-                    int i39 = (int) f19;
-                    float f20 = i37;
-                    int i40 = (int) (0.22f * f20);
-                    TextView textView20 = efcVar.c;
-                    textView20.layout(i39, i40, textView20.getMeasuredWidth() + i39, efcVar.c.getMeasuredHeight() + i40);
-                    int i41 = (int) (0.39f * f20);
-                    ywa ywaVar2 = efcVar.d;
-                    ywaVar2.layout(i39, i41, ywaVar2.getMeasuredWidth() + i39, efcVar.d.getMeasuredHeight() + i41);
-                    int y7 = (int) cq1.y(f18 * 0.6f, efcVar.b.getMeasuredWidth(), 2.0f, f19);
-                    int i42 = (int) (f20 * 0.64f);
-                    TextView textView21 = efcVar.b;
-                    textView21.layout(y7, i42, textView21.getMeasuredWidth() + y7, efcVar.b.getMeasuredHeight() + i42);
+                    l30Var.dismiss();
                     break;
                 }
-            default:
-                UsersSelectActivity usersSelectActivity = (UsersSelectActivity) eVar;
-                gd gdVar = usersSelectActivity.a;
-                gdVar.layout(0, 0, gdVar.getMeasuredWidth(), usersSelectActivity.a.getMeasuredHeight());
-                usersSelectActivity.d.layout(0, usersSelectActivity.a.getMeasuredHeight(), usersSelectActivity.d.getMeasuredWidth(), usersSelectActivity.d.getMeasuredHeight() + usersSelectActivity.a.getMeasuredHeight());
-                usersSelectActivity.f.layout(0, usersSelectActivity.a.getMeasuredHeight(), usersSelectActivity.f.getMeasuredWidth(), usersSelectActivity.f.getMeasuredHeight() + usersSelectActivity.a.getMeasuredHeight());
-                usersSelectActivity.e.layout(0, usersSelectActivity.a.getMeasuredHeight(), usersSelectActivity.f.getMeasuredWidth(), usersSelectActivity.e.getMeasuredHeight() + usersSelectActivity.a.getMeasuredHeight());
-                at4 at4Var = usersSelectActivity.r;
-                if (at4Var != null) {
-                    boolean z2 = ag6.a0;
-                    FrameLayout.LayoutParams layoutParams = usersSelectActivity.s;
-                    int measuredWidth12 = z2 ? layoutParams.leftMargin : ((i3 - i) - layoutParams.rightMargin) - at4Var.getMeasuredWidth();
-                    int measuredHeight9 = ((i4 - i2) - usersSelectActivity.s.bottomMargin) - usersSelectActivity.r.getMeasuredHeight();
-                    at4 at4Var2 = usersSelectActivity.r;
-                    at4Var2.layout(measuredWidth12, measuredHeight9, at4Var2.getMeasuredWidth() + measuredWidth12, usersSelectActivity.r.getMeasuredHeight() + measuredHeight9);
+            case 4:
+                if (i == -1) {
+                    ((mw9) obj).finishFragment();
                     break;
                 }
                 break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                v8 v8Var = (v8) eVar;
-                byte b2 = v8Var.w;
-                aVar = ((e) v8Var).actionBar;
-                if (aVar != null) {
-                    aVar2 = ((e) v8Var).actionBar;
-                    aVar2.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+            case 5:
+                if (i == -1) {
+                    ((z70) obj).finishFragment();
+                    break;
                 }
-                if (b2 == 0) {
-                    x89 x89Var = v8Var.a;
-                    if (size > size2) {
-                        float f = size;
-                        x89Var.measure(View.MeasureSpec.makeMeasureSpec((int) (0.45f * f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (size2 * 0.68f), TLObject.FLAG_30));
-                        int i3 = (int) (f * 0.6f);
-                        v8Var.e.measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                        v8Var.f.measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                        v8Var.c.measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(48.0f), TLObject.FLAG_30));
-                    } else {
-                        x89Var.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (size2 * 0.399f), TLObject.FLAG_30));
-                        v8Var.e.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                        v8Var.f.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                        v8Var.c.measure(xq8.f(72.0f, size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(48.0f), TLObject.FLAG_30));
+                break;
+            case 6:
+                ge0 ge0Var = (ge0) obj;
+                if (i != -1) {
+                    if (i == 1) {
+                        ge0Var.c0();
+                        break;
                     }
-                } else if (b2 == 3) {
-                    v8Var.a.measure(View.MeasureSpec.makeMeasureSpec(pl.M(150.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(150.0f), TLObject.FLAG_30));
-                    if (size > size2) {
-                        float f2 = size;
-                        v8Var.d.measure(View.MeasureSpec.makeMeasureSpec((int) (0.45f * f2), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                        int i4 = (int) (f2 * 0.6f);
-                        v8Var.e.measure(View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                        v8Var.f.measure(View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                        v8Var.c.measure(View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pl.M(48.0f), TLObject.FLAG_30));
+                } else if (ge0Var.onBackPressed(true)) {
+                    ge0Var.finishFragment();
+                    break;
+                }
+                break;
+            case 7:
+                gn0 gn0Var = (gn0) obj;
+                HashSet hashSet = gn0Var.y;
+                if (i != -1) {
+                    if (i != R.id.menu_delete) {
+                        if (i == R.id.menu_link) {
+                            gn0Var.h0();
+                            break;
+                        }
                     } else {
-                        v8Var.e.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                        v8Var.f.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                        v8Var.d.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                        v8Var.c.measure(xq8.f(48.0f, size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(48.0f), TLObject.FLAG_30));
+                        HashSet hashSet2 = new HashSet();
+                        ArrayList arrayList = new ArrayList();
+                        HashSet hashSet3 = new HashSet();
+                        Iterator it = hashSet.iterator();
+                        while (it.hasNext()) {
+                            int intValue = ((Integer) it.next()).intValue();
+                            ArrayList arrayList2 = gn0Var.e.a;
+                            int size = arrayList2.size();
+                            int i4 = 0;
+                            while (true) {
+                                if (i4 < size) {
+                                    Object obj2 = arrayList2.get(i4);
+                                    i4++;
+                                    k97Var = (k97) obj2;
+                                    if (k97Var == null || k97Var.f1() != intValue) {
+                                    }
+                                } else {
+                                    k97Var = null;
+                                }
+                            }
+                            fb fbVar = gn0Var.f;
+                            if (fbVar != null && k97Var == null) {
+                                ArrayList arrayList3 = fbVar.a;
+                                int size2 = arrayList3.size();
+                                int i5 = 0;
+                                while (true) {
+                                    if (i5 < size2) {
+                                        Object obj3 = arrayList3.get(i5);
+                                        i5++;
+                                        k97 k97Var2 = (k97) obj3;
+                                        if (k97Var2 != null && k97Var2.f1() == intValue) {
+                                            k97Var = k97Var2;
+                                        }
+                                    }
+                                }
+                            }
+                            if (k97Var != null) {
+                                arrayList.add(k97Var);
+                                hashSet3.add(Integer.valueOf(k97Var.f1()));
+                                hashSet2.add(hb.a(k97Var));
+                            }
+                        }
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, gn0Var.getResourceProvider(), gn0Var.getParentActivity());
+                        String G = fg6.G(hashSet3.size(), "DeleteOptionsTitle", new Object[0]);
+                        wd wdVar = alertDialog$Builder.a;
+                        wdVar.S = G;
+                        wdVar.U = fg6.N0(hashSet3.size() == 1 ? "AreYouSureUnsaveSingleMessage" : "AreYouSureUnsaveFewMessages");
+                        alertDialog$Builder.j(fg6.M0(2131751556, null), new o(gn0Var, hashSet3, (byte) 18));
+                        alertDialog$Builder.g(fg6.M0(2131752563, null), null);
+                        alertDialog$Builder.c(-1);
+                        alertDialog$Builder.o();
+                        break;
                     }
-                } else if (b2 == 5) {
-                    x89 x89Var2 = v8Var.a;
-                    if (size > size2) {
-                        float f3 = size;
-                        x89Var2.measure(View.MeasureSpec.makeMeasureSpec((int) (0.45f * f3), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (size2 * 0.68f), TLObject.FLAG_30));
-                        int i5 = (int) (f3 * 0.6f);
-                        v8Var.e.measure(View.MeasureSpec.makeMeasureSpec(i5, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                        v8Var.h.measure(View.MeasureSpec.makeMeasureSpec(i5, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                        v8Var.c.measure(View.MeasureSpec.makeMeasureSpec(i5, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pl.M(48.0f), TLObject.FLAG_30));
+                } else {
+                    aVar = ((e) gn0Var).actionBar;
+                    if (!aVar.C()) {
+                        gn0Var.finishFragment();
+                        break;
                     } else {
-                        x89Var2.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (size2 * 0.399f), TLObject.FLAG_30));
-                        v8Var.e.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                        v8Var.h.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                        v8Var.c.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pl.M(48.0f), TLObject.FLAG_30));
+                        aVar2 = ((e) gn0Var).actionBar;
+                        aVar2.B();
+                        hashSet.clear();
+                        ul.e0(gn0Var.a, new en0(b2));
+                        break;
                     }
-                } else if (b2 == 6) {
-                    x89 x89Var3 = v8Var.a;
-                    if (b2 == 6) {
-                        x89Var3.measure(View.MeasureSpec.makeMeasureSpec(pl.M(140.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(140.0f), TLObject.FLAG_30));
-                    } else {
-                        x89Var3.measure(View.MeasureSpec.makeMeasureSpec(pl.M(100.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(100.0f), TLObject.FLAG_30));
+                }
+                break;
+            case 8:
+                if (i == -1) {
+                    ((yp0) obj).finishFragment();
+                    break;
+                }
+                break;
+            case 9:
+                ((us0) obj).g0(i);
+                break;
+            case 10:
+                if (i == -1) {
+                    ((eu0) obj).finishFragment();
+                    break;
+                }
+                break;
+            case 11:
+                if (i == -1) {
+                    ((rz0) obj).dismiss();
+                    break;
+                }
+                break;
+            case 12:
+                k51 k51Var = (k51) obj;
+                if (i != -1) {
+                    if (i == 1) {
+                        k51Var.k0();
+                        break;
                     }
-                    TextView textView = v8Var.e;
-                    if (size > size2) {
-                        int i6 = (int) (size * 0.6f);
-                        textView.measure(View.MeasureSpec.makeMeasureSpec(i6, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                        v8Var.f.measure(View.MeasureSpec.makeMeasureSpec(i6, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                        v8Var.c.measure(View.MeasureSpec.makeMeasureSpec(i6, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(48.0f), TLObject.FLAG_30));
-                    } else {
-                        textView.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                        v8Var.f.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                        u8 u8Var = v8Var.c;
-                        if (b2 == 6) {
-                            u8Var.measure(xq8.f(48.0f, size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(48.0f), TLObject.FLAG_30));
+                } else if (k51Var.onBackPressed(true)) {
+                    k51Var.finishFragment();
+                    break;
+                }
+                break;
+            case 13:
+                if (i == -1) {
+                    ((h71) obj).finishFragment();
+                    break;
+                }
+                break;
+            case 14:
+                d81 d81Var = (d81) obj;
+                if (i != -1) {
+                    if (i != 1) {
+                        if (i != 3) {
+                            if (i == 4) {
+                                d81Var.h0(true);
+                                break;
+                            }
                         } else {
-                            u8Var.measure(xq8.f(72.0f, size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(48.0f), TLObject.FLAG_30));
+                            d81Var.h0(false);
+                            break;
+                        }
+                    } else {
+                        d81Var.i0();
+                        break;
+                    }
+                } else {
+                    ataVar = ((e) d81Var).simpleActionBar;
+                    if (!ataVar.M()) {
+                        d81Var.finishFragment();
+                        break;
+                    } else {
+                        h81 h81Var = d81Var.e0;
+                        if (h81Var != null) {
+                            h81Var.d();
+                        }
+                        p71 p71Var = d81Var.N;
+                        if (p71Var != null) {
+                            p71Var.f(false);
+                            d81Var.N.e();
+                            break;
                         }
                     }
                 }
-                setMeasuredDimension(size, size2);
                 break;
-            case 1:
-                int size3 = View.MeasureSpec.getSize(i);
-                int size4 = View.MeasureSpec.getSize(i2);
-                efc efcVar = (efc) eVar;
-                aVar3 = ((e) efcVar).actionBar;
-                aVar3.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), i2);
-                if (size3 > size4) {
-                    float f4 = size3;
-                    efcVar.a.measure(View.MeasureSpec.makeMeasureSpec((int) (0.45f * f4), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (size4 * 0.68f), TLObject.FLAG_30));
-                    int i7 = (int) (f4 * 0.6f);
-                    efcVar.c.measure(View.MeasureSpec.makeMeasureSpec(i7, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size4, 0));
-                    efcVar.d.measure(View.MeasureSpec.makeMeasureSpec(i7, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size4, 0));
-                    efcVar.e.measure(View.MeasureSpec.makeMeasureSpec(i7, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size4, 0));
-                    efcVar.b.measure(View.MeasureSpec.makeMeasureSpec(i7, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pl.M(42.0f), TLObject.FLAG_30));
-                } else {
-                    float f5 = efcVar.P == 7 ? rt7.p2 : rt7.V1;
-                    efcVar.a.measure(View.MeasureSpec.makeMeasureSpec(pl.M(f5), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(f5), TLObject.FLAG_30));
-                    efcVar.c.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size4, 0));
-                    efcVar.d.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size4, 0));
-                    efcVar.e.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size4, 0));
-                    efcVar.b.measure(xq8.f(48.0f, size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(50.0f), TLObject.FLAG_30));
+            case 15:
+                p91 p91Var = (p91) obj;
+                if (i == -1) {
+                    if (p91Var.Q != 0 || p91Var.R != 0 || p91Var.H) {
+                        p91Var.H = false;
+                        p91Var.Q = 0;
+                        p91Var.R = 0;
+                        p91Var.C0();
+                        p91Var.t0();
+                        break;
+                    } else {
+                        p91Var.finishFragment();
+                        break;
+                    }
                 }
-                setMeasuredDimension(size3, size4);
+                break;
+            case 16:
+                oa1 oa1Var = (oa1) obj;
+                if (i != -1) {
+                    if (i != 2) {
+                        if (i != 3) {
+                            if (i == 4) {
+                                oa1Var.l0(false);
+                                z31 J = (oa1Var.s ? h41.Y() : h41.b0(oa1Var)).J(R.raw.contact_check, ul.U2(fg6.M0(2131749206, null)), fg6.M0(2131743482, null), 5000, true, new ys0(this, (byte) 16));
+                                J.j = 5000;
+                                J.j();
+                                break;
+                            }
+                        } else {
+                            oa1Var.n0(true);
+                            break;
+                        }
+                    } else {
+                        oa1Var.n0(false);
+                        break;
+                    }
+                } else {
+                    ataVar2 = ((e) oa1Var).simpleActionBar;
+                    if (!ataVar2.M()) {
+                        oa1Var.finishFragment();
+                        break;
+                    } else {
+                        oa1Var.e0(true);
+                        break;
+                    }
+                }
+                break;
+            case 17:
+                if (i == -1) {
+                    ((rb1) obj).finishFragment();
+                    break;
+                }
+                break;
+            case 18:
+                pf1 pf1Var = (pf1) obj;
+                if (i != -1) {
+                    if (i == 1 && pf1Var.a.getText().length() != 0) {
+                        pf1Var.Z();
+                        pf1Var.finishFragment();
+                        break;
+                    }
+                } else {
+                    pf1Var.finishFragment();
+                    break;
+                }
+                break;
+            case 19:
+                cg1 cg1Var = (cg1) obj;
+                if (i != -1) {
+                    if (i == 1) {
+                        cg1Var.l0();
+                        cg1Var.k0();
+                        break;
+                    }
+                } else {
+                    cg1Var.finishFragment();
+                    break;
+                }
+                break;
+            case 20:
+                if (i == -1) {
+                    ((dh1) obj).finishFragment();
+                    break;
+                }
+                break;
+            case 21:
+                dj1 dj1Var = (dj1) obj;
+                if (i != -1) {
+                    if (i == 1) {
+                        FrameLayout frameLayout = (FrameLayout) dj1Var.getParentActivity().getWindow().getDecorView();
+                        Bitmap createBitmap = Bitmap.createBitmap(frameLayout.getWidth(), frameLayout.getHeight(), Bitmap.Config.ARGB_8888);
+                        Canvas canvas = new Canvas(createBitmap);
+                        dj1Var.M.setAlpha(0.0f);
+                        frameLayout.draw(canvas);
+                        dj1Var.M.setAlpha(1.0f);
+                        Paint paint = new Paint(1);
+                        paint.setColor(-16777216);
+                        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+                        Paint paint2 = new Paint(1);
+                        paint2.setFilterBitmap(true);
+                        int[] iArr = new int[2];
+                        dj1Var.M.getLocationInWindow(iArr);
+                        float f = iArr[0];
+                        float f2 = iArr[1];
+                        float max = Math.max(createBitmap.getHeight(), createBitmap.getWidth()) + ul.n;
+                        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                        paint2.setShader(new BitmapShader(createBitmap, tileMode, tileMode));
+                        ni1 ni1Var = new ni1(dj1Var, dj1Var.getParentActivity(), canvas, (dj1Var.M.getMeasuredWidth() / 2.0f) + f, (dj1Var.M.getMeasuredHeight() / 2.0f) + f2, max, paint, createBitmap, paint2, f, f2, (byte) 0);
+                        dj1Var.n0 = ni1Var;
+                        ni1Var.setOnTouchListener(new r8((byte) 25));
+                        dj1Var.o0 = 0.0f;
+                        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                        dj1Var.p0 = ofFloat;
+                        ofFloat.addUpdateListener(new oi1(dj1Var, b2));
+                        dj1Var.p0.addListener(new f91((Object) dj1Var, (byte) 6));
+                        dj1Var.p0.setDuration(400L);
+                        dj1Var.p0.setInterpolator(lv3.e);
+                        dj1Var.p0.start();
+                        frameLayout.addView(dj1Var.n0, new ViewGroup.LayoutParams(-1, -1));
+                        ul.e3(new ii1(dj1Var, (byte) 1));
+                        break;
+                    }
+                } else if (dj1Var.b >= dj1Var.Z0() && dj1Var.U0()) {
+                    dj1Var.c1();
+                    break;
+                } else {
+                    dj1Var.finishFragment();
+                    break;
+                }
+                break;
+            case 22:
+                nj1 nj1Var = (nj1) obj;
+                long j = nj1Var.k0;
+                ej1 ej1Var = nj1Var.x0;
+                if (i != -1) {
+                    if (i == 1) {
+                        int i6 = nj1Var.j0;
+                        if (i6 != 0) {
+                            if (i6 == 1) {
+                                if (nj1Var.c0) {
+                                    fkc fkcVar = nj1Var.v0;
+                                    if (fkcVar != null) {
+                                        fkcVar.a(nj1Var, Long.valueOf(j));
+                                    }
+                                } else if (nj1Var.y.length() == 0) {
+                                    AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(nj1Var.getParentActivity());
+                                    String M0 = fg6.M0(2131752279, null);
+                                    wd wdVar2 = alertDialog$Builder2.a;
+                                    wdVar2.S = M0;
+                                    wdVar2.U = fg6.M0(2131752280, null);
+                                    alertDialog$Builder2.j(fg6.M0(2131751999, null), null);
+                                    nj1Var.showDialog(wdVar2);
+                                    break;
+                                } else if (!nj1Var.b0) {
+                                    Vibrator vibrator = (Vibrator) nj1Var.getParentActivity().getSystemService("vibrator");
+                                    if (vibrator != null) {
+                                        vibrator.vibrate(200L);
+                                    }
+                                    ul.B3(nj1Var.W);
+                                    break;
+                                } else {
+                                    ul.f3(ej1Var, 200L);
+                                    i2 = ((e) nj1Var).currentAccount;
+                                    qh7 s1 = qh7.s1(i2);
+                                    long j2 = nj1Var.k0;
+                                    String str = nj1Var.Z;
+                                    Runnable runnable = new Runnable(this) { // from class: jj1
+                                        public final /* synthetic */ t8 b;
+
+                                        {
+                                            this.b = this;
+                                        }
+
+                                        @Override // java.lang.Runnable
+                                        public final void run() {
+                                            byte b4 = b2;
+                                            t8 t8Var = this.b;
+                                            switch (b4) {
+                                                case 0:
+                                                    nj1 nj1Var2 = (nj1) t8Var.b;
+                                                    nj1Var2.m0(false);
+                                                    fkc fkcVar2 = nj1Var2.v0;
+                                                    if (fkcVar2 != null) {
+                                                        fkcVar2.a(nj1Var2, Long.valueOf(nj1Var2.k0));
+                                                        break;
+                                                    }
+                                                    break;
+                                                default:
+                                                    nj1 nj1Var3 = (nj1) t8Var.b;
+                                                    nj1Var3.m0(false);
+                                                    fkc fkcVar3 = nj1Var3.v0;
+                                                    if (fkcVar3 != null) {
+                                                        fkcVar3.a(nj1Var3, Long.valueOf(nj1Var3.k0));
+                                                        break;
+                                                    }
+                                                    break;
+                                            }
+                                        }
+                                    };
+                                    Runnable runnable2 = new Runnable(this) { // from class: jj1
+                                        public final /* synthetic */ t8 b;
+
+                                        {
+                                            this.b = this;
+                                        }
+
+                                        @Override // java.lang.Runnable
+                                        public final void run() {
+                                            byte b4 = b3;
+                                            t8 t8Var = this.b;
+                                            switch (b4) {
+                                                case 0:
+                                                    nj1 nj1Var2 = (nj1) t8Var.b;
+                                                    nj1Var2.m0(false);
+                                                    fkc fkcVar2 = nj1Var2.v0;
+                                                    if (fkcVar2 != null) {
+                                                        fkcVar2.a(nj1Var2, Long.valueOf(nj1Var2.k0));
+                                                        break;
+                                                    }
+                                                    break;
+                                                default:
+                                                    nj1 nj1Var3 = (nj1) t8Var.b;
+                                                    nj1Var3.m0(false);
+                                                    fkc fkcVar3 = nj1Var3.v0;
+                                                    if (fkcVar3 != null) {
+                                                        fkcVar3.a(nj1Var3, Long.valueOf(nj1Var3.k0));
+                                                        break;
+                                                    }
+                                                    break;
+                                            }
+                                        }
+                                    };
+                                    TLRPC.TL_channels_updateUsername tL_channels_updateUsername = new TLRPC.TL_channels_updateUsername();
+                                    tL_channels_updateUsername.channel = s1.h1(j2);
+                                    tL_channels_updateUsername.username = str;
+                                    s1.getConnectionsManager().sendRequest(tL_channels_updateUsername, new se7(s1, j2, str, runnable, nj1Var, tL_channels_updateUsername, runnable2), 64);
+                                }
+                                if (nj1Var.v0 == null) {
+                                    Bundle bundle = new Bundle();
+                                    bundle.putInt("step", 2);
+                                    bundle.putLong("chatId", j);
+                                    bundle.putInt("chatType", 2);
+                                    nj1Var.presentFragment(new ah5(bundle), true);
+                                    break;
+                                }
+                            }
+                        } else if (nj1Var.getParentActivity() != null) {
+                            if (!nj1Var.t0) {
+                                if (nj1Var.d.a.length() != 0) {
+                                    nj1Var.t0 = true;
+                                    ul.f3(ej1Var, 200L);
+                                    if (!nj1Var.x.g()) {
+                                        i3 = ((e) nj1Var).currentAccount;
+                                        nj1Var.u0 = Integer.valueOf(qh7.s1(i3).S(nj1Var.d.getText().toString(), new ArrayList(), nj1Var.y.getText().toString(), 2, false, null, null, -1, nj1Var));
+                                        break;
+                                    } else {
+                                        nj1Var.s0 = true;
+                                        break;
+                                    }
+                                } else {
+                                    Vibrator vibrator2 = (Vibrator) nj1Var.getParentActivity().getSystemService("vibrator");
+                                    if (vibrator2 != null) {
+                                        vibrator2.vibrate(200L);
+                                    }
+                                    ul.B3(nj1Var.d);
+                                    break;
+                                }
+                            } else {
+                                nj1Var.k0();
+                                break;
+                            }
+                        }
+                    }
+                } else if (!nj1Var.t0) {
+                    nj1Var.finishFragment();
+                    break;
+                } else {
+                    nj1Var.k0();
+                    break;
+                }
+                break;
+            case 23:
+                ma2 ma2Var = (ma2) obj;
+                if (i == -1 && !ma2Var.d0(true)) {
+                    ma2Var.finishFragment();
+                    break;
+                }
+                break;
+            case 24:
+                za2 za2Var = (za2) obj;
+                if (i != -1) {
+                    if (i == 1) {
+                        za2Var.o0();
+                        break;
+                    }
+                } else if (za2Var.c0(true)) {
+                    za2Var.finishFragment();
+                    break;
+                }
+                break;
+            case 25:
+                if (i == -1) {
+                    ((hc2) obj).finishFragment();
+                    break;
+                }
+                break;
+            case 26:
+                if (i == -1) {
+                    ((ze2) obj).finishFragment();
+                    break;
+                }
+                break;
+            case 27:
+                lf2 lf2Var = (lf2) obj;
+                if (i != -1) {
+                    if (i == 1) {
+                        lf2Var.o0(true);
+                        break;
+                    }
+                } else if (lf2Var.c0(true)) {
+                    lf2Var.finishFragment();
+                    break;
+                }
+                break;
+            case 28:
+                wh2 wh2Var = (wh2) obj;
+                if (i != -1) {
+                    if (i == 1) {
+                        wh2Var.y0();
+                        break;
+                    }
+                } else if (wh2Var.h0(true)) {
+                    wh2Var.finishFragment();
+                    break;
+                }
                 break;
             default:
-                UsersSelectActivity usersSelectActivity = (UsersSelectActivity) eVar;
-                int size5 = View.MeasureSpec.getSize(i);
-                int size6 = View.MeasureSpec.getSize(i2);
-                setMeasuredDimension(size5, size6);
-                usersSelectActivity.a.measure(View.MeasureSpec.makeMeasureSpec(size5, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((pl.Q1() || size6 > size5) ? pl.M(144.0f) : pl.M(56.0f), TLObject.FLAG_31));
-                usersSelectActivity.d.measure(View.MeasureSpec.makeMeasureSpec(size5, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size6 - usersSelectActivity.a.getMeasuredHeight(), TLObject.FLAG_30));
-                usersSelectActivity.f.measure(View.MeasureSpec.makeMeasureSpec(size5, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size6 - usersSelectActivity.a.getMeasuredHeight(), TLObject.FLAG_30));
-                usersSelectActivity.e.measure(View.MeasureSpec.makeMeasureSpec(size5, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size6 - usersSelectActivity.a.getMeasuredHeight(), TLObject.FLAG_30));
-                at4 at4Var = usersSelectActivity.r;
-                if (at4Var != null) {
-                    int i8 = usersSelectActivity.s.width;
-                    at4Var.measure(View.MeasureSpec.makeMeasureSpec(i8, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i8, TLObject.FLAG_30));
+                gi2 gi2Var = (gi2) obj;
+                if (i != -1) {
+                    if (i == 1) {
+                        gi2Var.f0();
+                        break;
+                    }
+                } else if (gi2Var.onBackPressed(true)) {
+                    gi2Var.finishFragment();
                     break;
                 }
                 break;

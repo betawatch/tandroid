@@ -1,15 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class inb {
-    public final float a;
-    public final float b;
-    public final float c;
+import android.view.MenuItem;
+import java.lang.reflect.Method;
 
-    public inb(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class inb implements MenuItem.OnMenuItemClickListener {
+    public static final Class[] d = {MenuItem.class};
+    public final /* synthetic */ byte a = 0;
+    public Object b;
+    public Object c;
+
+    public inb(c77 c77Var, MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
+        this.c = c77Var;
+        this.b = onMenuItemClickListener;
+    }
+
+    @Override // android.view.MenuItem.OnMenuItemClickListener
+    public final boolean onMenuItemClick(MenuItem menuItem) {
+        switch (this.a) {
+            case 0:
+                Object obj = this.b;
+                Method method = (Method) this.c;
+                boolean z = false;
+                try {
+                    if (method.getReturnType() == Boolean.TYPE) {
+                        z = ((Boolean) method.invoke(obj, menuItem)).booleanValue();
+                    } else {
+                        method.invoke(obj, menuItem);
+                        z = true;
+                    }
+                } catch (Exception e) {
+                    fpb.d(e);
+                }
+                return z;
+            default:
+                return ((MenuItem.OnMenuItemClickListener) this.b).onMenuItemClick(((c77) this.c).f(menuItem));
+        }
+    }
+
+    public /* synthetic */ inb() {
     }
 }

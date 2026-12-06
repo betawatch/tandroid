@@ -1,71 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class r90 extends u13 {
-    public final long a;
+public final class r90 extends k13 {
+    public final String a;
     public final String b;
-    public final t90 c;
-    public final da0 d;
-    public final ea0 e;
-    public final ia0 f;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    public r90(long j, String str, t90 t90Var, da0 da0Var, ea0 ea0Var, ia0 ia0Var) {
-        this.a = j;
-        this.b = str;
-        this.c = t90Var;
-        this.d = da0Var;
-        this.e = ea0Var;
-        this.f = ia0Var;
-    }
-
-    public final q90 a() {
-        q90 q90Var = new q90();
-        q90Var.a = this.a;
-        q90Var.b = this.b;
-        q90Var.c = this.c;
-        q90Var.d = this.d;
-        q90Var.e = this.e;
-        q90Var.f = this.f;
-        q90Var.g = (byte) 1;
-        return q90Var;
+    public r90(String str, String str2, String str3, String str4, String str5, String str6) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.f = str6;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof u13)) {
-            return false;
-        }
-        r90 r90Var = (r90) ((u13) obj);
-        if (this.a != r90Var.a || !this.b.equals(r90Var.b) || !this.c.equals(r90Var.c) || !this.d.equals(r90Var.d)) {
-            return false;
-        }
-        ea0 ea0Var = r90Var.e;
-        ea0 ea0Var2 = this.e;
-        if (ea0Var2 == null) {
-            if (ea0Var != null) {
-                return false;
+        if (obj instanceof k13) {
+            r90 r90Var = (r90) ((k13) obj);
+            if (this.a.equals(r90Var.a) && this.b.equals(r90Var.b)) {
+                String str = r90Var.c;
+                String str2 = this.c;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    String str3 = r90Var.d;
+                    String str4 = this.d;
+                    if (str4 != null ? str4.equals(str3) : str3 == null) {
+                        String str5 = r90Var.e;
+                        String str6 = this.e;
+                        if (str6 != null ? str6.equals(str5) : str5 == null) {
+                            String str7 = r90Var.f;
+                            String str8 = this.f;
+                            if (str8 != null ? str8.equals(str7) : str7 == null) {
+                                return true;
+                            }
+                        }
+                    }
+                }
             }
-        } else if (!ea0Var2.equals(ea0Var)) {
-            return false;
         }
-        ia0 ia0Var = r90Var.f;
-        ia0 ia0Var2 = this.f;
-        return ia0Var2 == null ? ia0Var == null : ia0Var2.equals(ia0Var);
+        return false;
     }
 
     public final int hashCode() {
-        long j = this.a;
-        int hashCode = (((((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003;
-        ea0 ea0Var = this.e;
-        int hashCode2 = (hashCode ^ (ea0Var == null ? 0 : ea0Var.hashCode())) * 1000003;
-        ia0 ia0Var = this.f;
-        return hashCode2 ^ (ia0Var != null ? ia0Var.hashCode() : 0);
+        int hashCode = (((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
+        String str = this.c;
+        int hashCode2 = (hashCode ^ (str == null ? 0 : str.hashCode())) * (-721379959);
+        String str2 = this.d;
+        int hashCode3 = (hashCode2 ^ (str2 == null ? 0 : str2.hashCode())) * 1000003;
+        String str3 = this.e;
+        int hashCode4 = (hashCode3 ^ (str3 == null ? 0 : str3.hashCode())) * 1000003;
+        String str4 = this.f;
+        return hashCode4 ^ (str4 != null ? str4.hashCode() : 0);
     }
 
     public final String toString() {
-        return "Event{timestamp=" + this.a + ", type=" + this.b + ", app=" + this.c + ", device=" + this.d + ", log=" + this.e + ", rollouts=" + this.f + "}";
+        StringBuilder sb = new StringBuilder("Application{identifier=");
+        sb.append(this.a);
+        sb.append(", version=");
+        sb.append(this.b);
+        sb.append(", displayVersion=");
+        sb.append(this.c);
+        sb.append(", organization=null, installationUuid=");
+        sb.append(this.d);
+        sb.append(", developmentPlatform=");
+        sb.append(this.e);
+        sb.append(", developmentPlatformVersion=");
+        return f10.k(sb, this.f, "}");
     }
 }

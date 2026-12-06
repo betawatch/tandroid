@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class n6f {
-    public final aef a;
-    public final c6f b;
-    public final r5f c;
-    public final y9f d;
-    public final n9f e;
-    public final m2e f;
+public final class n6f implements nx7 {
+    public static final n6f a = new n6f();
 
-    public /* synthetic */ n6f(rp rpVar) {
-        this.a = (aef) rpVar.a;
-        this.b = (c6f) rpVar.b;
-        this.c = (r5f) rpVar.c;
-        this.d = (y9f) rpVar.d;
-        this.e = (n9f) rpVar.e;
-        this.f = (m2e) rpVar.f;
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)));
+    }
+
+    @Override // t54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

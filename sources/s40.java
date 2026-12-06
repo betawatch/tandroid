@@ -1,29 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.nio.ShortBuffer;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public interface s40 {
-    void I(tj5 tj5Var);
+    public static final rif m = new rif(18);
+    public static final lcf o = new lcf(28);
 
-    void W();
-
-    void d0(Exception exc);
-
-    void e(int i);
-
-    void f0();
-
-    void i(boolean z);
-
-    void m(long j);
-
-    void r(tj5 tj5Var);
-
-    void t0();
-
-    void u();
-
-    void y();
-
-    void z0(long j, int i, long j2);
+    void r(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2, int i3);
 }

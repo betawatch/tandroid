@@ -1,49 +1,94 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
 import android.graphics.Point;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public final class qi extends LinearLayout {
-    public boolean a;
-    public final /* synthetic */ pw7 b;
-    public final /* synthetic */ pw7 c;
-    public final /* synthetic */ pw7 d;
+    public final /* synthetic */ byte a = 0;
+    public boolean b;
+    public final View c;
+    public final View d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qi(Context context, pw7 pw7Var, pw7 pw7Var2, pw7 pw7Var3) {
+    public qi(Context context, nvb nvbVar) {
         super(context);
-        this.b = pw7Var;
-        this.c = pw7Var2;
-        this.d = pw7Var3;
-        this.a = false;
+        TextView textView = new TextView(context);
+        this.c = textView;
+        View imageView = new ImageView(context);
+        this.d = imageView;
+        setOrientation(1);
+        setGravity(17);
+        addView(imageView, n0f.o(-2, -2));
+        qwb.X(textView, svb.z6, nvbVar);
+        textView.setGravity(17);
+        textView.setTextSize(1, 17.0f);
+        textView.setPadding(ul.M(40.0f), 0, ul.M(40.0f), ul.M(128.0f));
+        addView(textView, n0f.t(-2, -2, 17, 0, 24, 0, 0));
     }
 
     @Override // android.widget.LinearLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        this.a = true;
-        Point point = pl.q;
-        int i3 = point.x > point.y ? 3 : 5;
-        pw7 pw7Var = this.b;
-        pw7Var.setItemCount(i3);
-        pw7 pw7Var2 = this.c;
-        pw7Var2.setItemCount(i3);
-        pw7 pw7Var3 = this.d;
-        pw7Var3.setItemCount(i3);
-        pw7Var.getLayoutParams().height = pl.M(42.0f) * i3;
-        pw7Var2.getLayoutParams().height = pl.M(42.0f) * i3;
-        pw7Var3.getLayoutParams().height = pl.M(42.0f) * i3;
-        this.a = false;
-        super.onMeasure(i, i2);
+        switch (this.a) {
+            case 0:
+                pi piVar = (pi) this.d;
+                ni niVar = (ni) this.c;
+                this.b = true;
+                Point point = ul.q;
+                int i3 = point.x <= point.y ? 5 : 3;
+                niVar.setItemCount(i3);
+                piVar.setItemCount(i3);
+                niVar.getLayoutParams().height = ul.M(42.0f) * i3;
+                piVar.getLayoutParams().height = ul.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                break;
+            default:
+                int rotation = ((WindowManager) a.b.getSystemService("window")).getDefaultDisplay().getRotation();
+                this.b = true;
+                if (ul.Q1()) {
+                    ((TextView) this.c).setPadding(ul.M(40.0f), 0, ul.M(40.0f), ul.M(128.0f));
+                } else if (rotation == 3 || rotation == 1) {
+                    ((TextView) this.c).setPadding(ul.M(40.0f), 0, ul.M(40.0f), 0);
+                } else {
+                    ((TextView) this.c).setPadding(ul.M(40.0f), 0, ul.M(40.0f), ul.M(128.0f));
+                }
+                this.b = false;
+                super.onMeasure(i, i2);
+                break;
+        }
     }
 
     @Override // android.view.View, android.view.ViewParent
     public final void requestLayout() {
-        if (this.a) {
-            return;
+        switch (this.a) {
+            case 0:
+                if (!this.b) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
+            default:
+                if (!this.b) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
         }
-        super.requestLayout();
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qi(Activity activity, ni niVar, pi piVar) {
+        super(activity);
+        this.c = niVar;
+        this.d = piVar;
+        this.b = false;
     }
 }

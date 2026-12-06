@@ -1,63 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class l24 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public boolean e;
-    public final /* synthetic */ byte g;
-    public final /* synthetic */ nt7 h;
-    public boolean d = false;
-    public long f = -1;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
 
-    public l24(nt7 nt7Var, int i, long j, long j2, byte b) {
-        this.g = b;
-        this.h = nt7Var;
-        this.a = i;
-        this.b = j;
-        this.c = j2;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class l24 extends cqc {
+    public final /* synthetic */ w44 x0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l24(w44 w44Var, Context context) {
+        super(context);
+        this.x0 = w44Var;
     }
 
-    public final void a() {
-        boolean z;
-        byte b = this.g;
-        nt7 nt7Var = this.h;
-        switch (b) {
-            case 0:
-                s44 s44Var = (s44) nt7Var;
-                if (s44Var.u1 == null || s44Var.getVisibility() != 0 || !s44Var.L0) {
-                    z = false;
-                    break;
-                } else {
-                    z = true;
-                    break;
-                }
-                break;
-            default:
-                z = ((a67) nt7Var).N();
-                break;
+    @Override // cqc, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.x0.f) {
+            return false;
         }
-        this.d = z;
-        if (z) {
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+        }
+        try {
+            return super.onInterceptTouchEvent(motionEvent);
+        } catch (IllegalArgumentException unused) {
+            return false;
+        }
+    }
+
+    @Override // cqc
+    public final void x(int i, boolean z) {
+        w44 w44Var = this.x0;
+        b34 b34Var = w44Var.J;
+        w44Var.R(i == 1);
+        if (i != getCurrentItem()) {
+            super.x(i, z);
             return;
         }
-        if (this.e) {
-            kh7.s1(this.a).Q4(2, 0, this.b, this.c, null);
-        }
-        this.f = -1L;
-    }
-
-    public final void b() {
-        if (this.d) {
-            if (this.f == -1) {
-                this.f = System.currentTimeMillis();
-            } else if (System.currentTimeMillis() - this.f > 2000) {
-                this.e = true;
-                this.f = System.currentTimeMillis();
-                kh7.s1(this.a).Q4(10, 0, this.b, this.c, null);
+        if (i != 0) {
+            if (i == 1) {
+                w44Var.i0.C0(0);
+                return;
+            } else {
+                w44Var.E0.C0(1);
+                return;
             }
+        }
+        w44Var.R0[1] = 0;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(b34Var, (Property<b34, Float>) ViewGroup.TRANSLATION_Y, 0.0f);
+        ofFloat.setDuration(150L);
+        ofFloat.setInterpolator(n63.h);
+        ofFloat.start();
+        w44Var.E(1, 0);
+        if (b34Var != null) {
+            b34Var.j(0, true);
         }
     }
 }

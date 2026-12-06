@@ -1,32 +1,29 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_update;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class bca implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kea b;
-    public final /* synthetic */ TL_update.TL_updateNewChannelMessage c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class bca extends View {
+    public final /* synthetic */ TL_stars.StarGift a;
+    public final /* synthetic */ float b;
 
-    public /* synthetic */ bca(kea keaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, byte b) {
-        this.a = b;
-        this.b = keaVar;
-        this.c = tL_updateNewChannelMessage;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bca(Context context, TL_stars.StarGift starGift, float f) {
+        super(context);
+        this.a = starGift;
+        this.b = f;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
-        kea keaVar = this.b;
-        switch (b) {
-            case 0:
-                keaVar.getMessagesController().W3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
-                break;
-            default:
-                keaVar.getMessagesController().W3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
-                break;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.a == null) {
+            super.onMeasure(i, i2);
+        } else {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.b), TLObject.FLAG_30), i2);
         }
     }
 }

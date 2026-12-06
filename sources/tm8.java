@@ -1,48 +1,54 @@
 // default package
 
-import android.os.Handler;
-import android.os.Message;
-import java.util.TreeMap;
+import android.os.Bundle;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class tm8 implements Handler.Callback {
-    public final z17 a;
-    public final ghd b;
-    public y73 f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public final TreeMap e = new TreeMap();
-    public final Handler d = wjc.q(this);
-    public final ds c = new ds((byte) 1);
+public final class tm8 {
+    public static final tm8 b = new sm8().b();
+    public static final String c;
+    public final on4 a;
 
-    public tm8(y73 y73Var, ghd ghdVar, z17 z17Var) {
-        this.f = y73Var;
-        this.b = ghdVar;
-        this.a = z17Var;
+    static {
+        String str = dkc.a;
+        c = "0";
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        if (!this.r) {
-            if (message.what != 1) {
-                return false;
+    public tm8(on4 on4Var) {
+        this.a = on4Var;
+    }
+
+    public final boolean a(int i) {
+        return this.a.a.get(i);
+    }
+
+    public final Bundle b() {
+        Bundle bundle = new Bundle();
+        ArrayList<Integer> arrayList = new ArrayList<>();
+        int i = 0;
+        while (true) {
+            on4 on4Var = this.a;
+            if (i >= on4Var.a.size()) {
+                bundle.putIntegerArrayList(c, arrayList);
+                return bundle;
             }
-            rm8 rm8Var = (rm8) message.obj;
-            long j = rm8Var.a;
-            long j2 = rm8Var.b;
-            Long valueOf = Long.valueOf(j2);
-            TreeMap treeMap = this.e;
-            Long l = (Long) treeMap.get(valueOf);
-            if (l == null) {
-                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
-                return true;
-            }
-            if (l.longValue() > j) {
-                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
-            }
+            arrayList.add(Integer.valueOf(on4Var.a(i)));
+            i++;
         }
-        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof tm8) {
+            return this.a.equals(((tm8) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

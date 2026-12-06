@@ -1,14 +1,16 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
 public final class s3d {
-    public Bitmap a;
-    public Bitmap b;
-    public int c;
-    public int d;
-    public int e;
-    public boolean f;
+    public final RectF a;
+    public final Matrix b;
+
+    public s3d(RectF rectF, Matrix matrix) {
+        this.a = rectF;
+        this.b = matrix;
+    }
 }

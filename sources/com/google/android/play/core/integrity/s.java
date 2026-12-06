@@ -2,35 +2,35 @@ package com.google.android.play.core.integrity;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 final class s {
-    private final rcd a;
-    private final rcd b;
-    private final rcd c;
-    private final rcd d;
-    private final rcd e;
+    private final xcd a;
+    private final xcd b;
+    private final xcd c;
+    private final xcd d;
+    private final xcd e;
 
     public s(Context context, r rVar) {
         ad adVar;
         m mVar;
         m mVar2;
         if (context == null) {
-            b8d.i("instance cannot be null");
+            i8d.i("instance cannot be null");
             throw null;
         }
-        uk0 uk0Var = new uk0(context, false);
-        this.a = uk0Var;
+        y43 y43Var = new y43(context, (byte) 1);
+        this.a = y43Var;
         adVar = ac.a;
-        ncd b = ncd.b(adVar);
+        tcd b = tcd.b(adVar);
         this.b = b;
         mVar = l.a;
-        au auVar = new au(uk0Var, mVar);
+        au auVar = new au(y43Var, mVar);
         this.c = auVar;
         mVar2 = l.a;
-        ncd b2 = ncd.b(new al(uk0Var, b, auVar, mVar2));
+        tcd b2 = tcd.b(new al(y43Var, b, auVar, mVar2));
         this.d = b2;
-        this.e = ncd.b(new ab(b2));
+        this.e = tcd.b(new ab(b2));
     }
 
     public final IntegrityManager a() {

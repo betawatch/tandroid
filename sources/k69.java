@@ -1,34 +1,45 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class k69 extends ViewOutlineProvider {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l69 b;
+public final /* synthetic */ class k69 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ mkc c;
+    public final /* synthetic */ e d;
 
-    public /* synthetic */ k69(l69 l69Var, byte b) {
-        this.a = b;
-        this.b = l69Var;
+    public /* synthetic */ k69(String str, mkc mkcVar, e eVar) {
+        this.b = str;
+        this.c = mkcVar;
+        this.d = eVar;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        l69 l69Var = this.b;
+        e eVar = this.d;
+        mkc mkcVar = this.c;
+        String str = this.b;
         switch (b) {
             case 0:
-                float translationY = view.getTranslationY() + view.getTop();
-                float translationX = view.getTranslationX() + view.getLeft();
-                outline.setRoundRect(Math.round(l69Var.n - translationX), Math.round(l69Var.r - translationY), Math.round(l69Var.s - translationX), Math.round(l69Var.w - translationY), l69Var.x);
+                m69.p(eVar, 0, new k69(str, mkcVar, eVar));
                 break;
             default:
-                int height = view.getHeight();
-                outline.setRoundRect(l69Var.b0, l69Var.c0, view.getWidth() - l69Var.b0, view.getHeight() - l69Var.d0, ((height - r3) - l69Var.d0) / 2.0f);
-                break;
+                if (str == null) {
+                    h41.b0(eVar).N(fg6.M0(2131745534, null), fg6.M0(2131751063, null)).j();
+                    break;
+                } else {
+                    mkcVar.a(str);
+                    break;
+                }
         }
+    }
+
+    public /* synthetic */ k69(e eVar, String str, mkc mkcVar) {
+        this.d = eVar;
+        this.b = str;
+        this.c = mkcVar;
     }
 }

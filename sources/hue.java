@@ -1,80 +1,112 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.view.GestureDetector;
-import android.view.ViewConfiguration;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.LaunchActivity;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public abstract class hue {
-    public static no4 a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class hue extends ffe {
+    private static final hue zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private int zzg;
+    private hwe zzh;
+    private int zzi;
 
-    public static void a(LaunchActivity launchActivity, boolean z, boolean z2) {
-        no4 no4Var = a;
-        byte b = 1;
-        if (z != (no4Var != null)) {
-            if (z) {
-                no4 no4Var2 = new no4(launchActivity);
-                no4Var2.r = new io4(no4Var2, (byte) 3);
-                no4Var2.F = new ArrayList();
-                lo4 lo4Var = new lo4(no4Var2);
-                no4Var2.e = launchActivity.getSharedPreferences("floating_debug", 0);
-                no4Var2.G = ViewConfiguration.get(launchActivity).getScaledTouchSlop();
-                or3 or3Var = new or3(launchActivity, lo4Var);
-                ((GestureDetector) or3Var.a).setIsLongpressEnabled(false);
-                fu fuVar = new fu(no4Var2, launchActivity, or3Var, (byte) 14);
-                no4Var2.a = fuVar;
-                ImageView imageView = new ImageView(launchActivity);
-                imageView.setImageResource(R.drawable.device_phone_android);
-                jwb.s(imageView, lvb.O9, null, PorterDuff.Mode.SRC_IN);
-                fuVar.addView(imageView);
-                fuVar.setVisibility(8);
-                no4Var2.addView(fuVar, j0f.c(56.0f, 56));
-                LinearLayout linearLayout = new LinearLayout(launchActivity);
-                no4Var2.x = linearLayout;
-                linearLayout.setOrientation(1);
-                linearLayout.setVisibility(8);
-                TextView textView = new TextView(launchActivity);
-                no4Var2.y = textView;
-                textView.setTextSize(1, 20.0f);
-                textView.setText(ag6.M0(2131751603, null));
-                textView.setTypeface(pl.o());
-                textView.setPadding(pl.M(24.0f), pl.M(19.0f), pl.M(24.0f), pl.M(19.0f));
-                linearLayout.addView(textView, j0f.o(-1, -2));
-                td9 td9Var = new td9(launchActivity, null);
-                no4Var2.E = td9Var;
-                td9Var.setLayoutManager(new g96());
-                td9Var.setAdapter(new q30(no4Var2, launchActivity));
-                td9Var.setOnItemClickListener(new fk4(no4Var2, b));
-                linearLayout.addView(td9Var, j0f.l(1.0f, -1, 0));
-                no4Var2.addView(linearLayout, j0f.d(-1, -1.0f, 0, 8.0f, 8.0f, 8.0f, 8.0f));
-                no4Var2.d();
-                no4Var2.setFitsSystemWindows(true);
-                no4Var2.setWillNotDraw(false);
-                a = no4Var2;
-                launchActivity.v0.addView(no4Var2, new FrameLayout.LayoutParams(-1, -1));
-                no4 no4Var3 = a;
-                no4Var3.a.setVisibility(0);
-                axa axaVar = new axa(new zn4(0.0f));
-                axaVar.m = cq1.k(1000.0f, 750.0f, 0.75f);
-                axaVar.b(new g20(no4Var3, (byte) 4));
-                axaVar.h();
-            } else {
-                no4Var.getClass();
-                launchActivity.v0.removeView(a);
-                a = null;
-            }
-            if (z2) {
-                tla.s1 = z;
-                tla.x();
+    static {
+        hue hueVar = new hue();
+        zzb = hueVar;
+        ffe.k(hue.class, hueVar);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v2, types: [doe] */
+    /* JADX WARN: Type inference failed for: r2v1, types: [ffe, java.lang.Object] */
+    public static hue n(byte[] bArr, qae qaeVar) {
+        hue hueVar = zzb;
+        int length = bArr.length;
+        if (length != 0) {
+            ?? r2 = (ffe) hueVar.d(4);
+            try {
+                ?? a = lne.c.a(r2.getClass());
+                fq6 fq6Var = new fq6();
+                qaeVar.getClass();
+                a.a(r2, bArr, 0, length, fq6Var);
+                a.zzf(r2);
+                hueVar = r2;
+            } catch (IOException e) {
+                if (e.getCause() instanceof wge) {
+                    throw ((wge) e.getCause());
+                }
+                throw new wge(e.getMessage(), e);
+            } catch (IndexOutOfBoundsException unused) {
+                i8d.m("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+                return null;
+            } catch (wge e2) {
+                throw e2;
+            } catch (xqe e3) {
+                i8d.m(e3.getMessage());
+                return null;
             }
         }
+        if (hueVar == null || ffe.c(hueVar, true)) {
+            return hueVar;
+        }
+        i8d.m(new xqe().getMessage());
+        return null;
+    }
+
+    public static void p(hue hueVar, fxe fxeVar) {
+        hueVar.zzi = fxeVar.a;
+        hueVar.zzd |= 4;
+    }
+
+    public static /* synthetic */ void q(hue hueVar, hwe hweVar) {
+        hueVar.zzh = hweVar;
+        hueVar.zzd |= 2;
+    }
+
+    public static /* synthetic */ void r(hue hueVar, h1f h1fVar) {
+        hueVar.zzf = h1fVar;
+        hueVar.zze = 7;
+    }
+
+    public static /* synthetic */ void s(hue hueVar, f4f f4fVar) {
+        hueVar.zzf = f4fVar;
+        hueVar.zze = 6;
+    }
+
+    public static /* synthetic */ void t(hue hueVar, int i) {
+        hueVar.zzg = i - 1;
+        hueVar.zzd |= 1;
+    }
+
+    public static vte u() {
+        return (vte) zzb.f();
+    }
+
+    @Override // ffe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new xne(zzb, "\u0004\u0006\u0001\u0001\u0001\u0007\u0006\u0000\u0000\u0000\u0001᠌\u0000\u0002ဉ\u0001\u0004<\u0000\u0005᠌\u0002\u0006<\u0000\u0007<\u0000", new Object[]{"zzf", "zze", "zzd", "zzg", b4e.c, "zzh", nze.class, "zzi", b4e.e, f4f.class, h1f.class});
+        }
+        if (i2 == 3) {
+            return new hue();
+        }
+        if (i2 == 4) {
+            return new vte(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
+    }
+
+    public final h1f o() {
+        return this.zze == 7 ? (h1f) this.zzf : h1f.o();
     }
 }

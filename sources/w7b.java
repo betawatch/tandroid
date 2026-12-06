@@ -1,82 +1,93 @@
 // default package
 
-import java.util.ArrayList;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final class w7b {
+    public static final w7b f = new w7b(s1c.b, 0, 0, 0);
+    public final int a;
+    public final s1c b;
+    public final int c;
+    public final int d;
+    public final byte e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w7b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c9b b;
-    public final /* synthetic */ ArrayList c;
-
-    public /* synthetic */ w7b(c9b c9bVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = c9bVar;
-        this.c = arrayList;
+    public w7b(s1c s1cVar, int i, int i2, int i3) {
+        this.b = s1cVar;
+        this.a = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i2 > 62 ? (byte) 21 : i2 > 31 ? (byte) 20 : i2 > 0 ? (byte) 10 : (byte) 0;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean z;
-        byte b = this.a;
-        int i = 0;
-        ArrayList arrayList = this.c;
-        c9b c9bVar = this.b;
-        switch (b) {
-            case 0:
-                fdb fdbVar = c9bVar.D0;
-                fdbVar.getClass();
-                int size = arrayList.size();
-                int i2 = 0;
-                while (true) {
-                    if (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        if (!fdbVar.j.containsKey((Integer) obj)) {
-                            z = true;
-                        }
-                    } else {
-                        z = false;
-                    }
-                }
-                if (!fdbVar.q(0, arrayList, z)) {
-                    c9bVar.m0();
-                    c9bVar.r0();
-                    break;
-                }
-                break;
-            default:
-                ArrayList arrayList2 = c9bVar.w0;
-                ArrayList arrayList3 = c9bVar.v0;
-                c9bVar.A0 = false;
-                if (!arrayList.isEmpty()) {
-                    int size2 = arrayList.size();
-                    for (int i3 = 0; i3 < size2; i3++) {
-                        e97 e97Var = (e97) arrayList.get(i3);
-                        int i4 = c9bVar.t0.get(e97Var.f1(), -1);
-                        if (i4 >= 0 && ((z8b) arrayList3.get(i4)).b() == e97Var.f1()) {
-                            ((z8b) arrayList3.get(i4)).b = e97Var;
-                        }
-                    }
-                    arrayList2.clear();
-                    int size3 = arrayList3.size();
-                    while (true) {
-                        if (i < size3) {
-                            z8b z8bVar = (z8b) arrayList3.get(i);
-                            if (z8bVar.b == null) {
-                                c9bVar.s0 = z8bVar.b();
-                            } else {
-                                arrayList2.add(z8bVar);
-                                i++;
-                            }
-                        }
-                    }
-                    c9bVar.r0();
-                    c9bVar.T.setItemAnimator(null);
-                    c9bVar.C0.e();
-                    break;
-                }
-                break;
+    public final w7b a(int i) {
+        s1c s1cVar = this.b;
+        int i2 = this.a;
+        int i3 = this.d;
+        if (i2 == 4 || i2 == 2) {
+            int[] iArr = kk5.b[i2];
+            i2 = 0;
+            int i4 = iArr[0];
+            int i5 = 65535 & i4;
+            int i6 = i4 >> 16;
+            s1cVar.getClass();
+            i3 += i6;
+            s1cVar = new uta(s1cVar, i5, i6);
         }
+        int i7 = this.c;
+        int i8 = (i7 == 0 || i7 == 31) ? 18 : i7 == 62 ? 9 : 8;
+        int i9 = i7 + 1;
+        w7b w7bVar = new w7b(s1cVar, i2, i9, i3 + i8);
+        return i9 == 2078 ? w7bVar.b(i + 1) : w7bVar;
+    }
+
+    public final w7b b(int i) {
+        int i2 = this.c;
+        if (i2 == 0) {
+            return this;
+        }
+        s1c s1cVar = this.b;
+        s1cVar.getClass();
+        return new w7b(new tj0(s1cVar, i - i2, i2), this.a, 0, this.d);
+    }
+
+    public final boolean c(w7b w7bVar) {
+        int i = this.d + (kk5.b[this.a][w7bVar.a] >> 16);
+        int i2 = w7bVar.c;
+        int i3 = this.c;
+        if (i3 < i2) {
+            i += w7bVar.e - this.e;
+        } else if (i3 > i2 && i2 > 0) {
+            i += 10;
+        }
+        return i <= w7bVar.d;
+    }
+
+    public final w7b d(int i, int i2) {
+        int i3 = this.d;
+        s1c s1cVar = this.b;
+        int i4 = this.a;
+        if (i != i4) {
+            int i5 = kk5.b[i4][i];
+            int i6 = 65535 & i5;
+            int i7 = i5 >> 16;
+            s1cVar.getClass();
+            i3 += i7;
+            s1cVar = new uta(s1cVar, i6, i7);
+        }
+        int i8 = i == 2 ? 4 : 5;
+        s1cVar.getClass();
+        return new w7b(new uta(s1cVar, i2, i8), i, 0, i3 + i8);
+    }
+
+    public final w7b e(int i, int i2) {
+        int i3 = this.a;
+        int i4 = i3 == 2 ? 4 : 5;
+        int i5 = kk5.d[i3][i];
+        s1c s1cVar = this.b;
+        s1cVar.getClass();
+        return new w7b(new uta(new uta(s1cVar, i5, i4), i2, 5), i3, 0, this.d + i4 + 5);
+    }
+
+    public final String toString() {
+        return String.format("%s bits=%d bytes=%d", kk5.a[this.a], Integer.valueOf(this.d), Integer.valueOf(this.c));
     }
 }

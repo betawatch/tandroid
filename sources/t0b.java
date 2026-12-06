@@ -1,112 +1,27 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class t0b extends Drawable {
-    public final Paint a;
-    public final LinearGradient[] b;
-    public final Matrix c;
-    public final um d;
-    private final Path e;
-    public final e7b f;
-    public int g;
-    public int h;
+public final class t0b extends ClickableSpan {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ m2b b;
 
-    public t0b() {
-        Paint paint = new Paint(1);
-        Paint paint2 = new Paint(1);
-        this.a = new Paint(1);
-        this.b = new LinearGradient[2];
-        this.c = new Matrix();
-        this.d = new um(1.0f, new yma((Object) this, (byte) 15), 0L, 420L, j63.h);
-        this.e = new Path();
-        this.f = new e7b(1, 45);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setColor(117440511);
-        paint.setStrokeWidth(pl.O(1.0f));
-        paint2.setStyle(style);
-        paint2.setColor(301989887);
-        paint2.setStrokeWidth(pl.O(0.6666667f));
+    public t0b(m2b m2bVar, long j) {
+        this.b = m2bVar;
+        this.a = j;
     }
 
-    public final void a(int i, int i2) {
-        if (this.g == i && this.h == i2) {
-            return;
-        }
-        LinearGradient[] linearGradientArr = this.b;
-        linearGradientArr[0] = linearGradientArr[1];
-        this.g = i;
-        this.h = i2;
-        linearGradientArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.d.e(true, 0.0f);
-        invalidateSelf();
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.b.T1(this.a);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        pl.P.set(getBounds());
-        float M = pl.M(24.0f);
-        int i = 0;
-        float e = this.d.e(false, 1.0f);
-        while (true) {
-            LinearGradient[] linearGradientArr = this.b;
-            if (i >= linearGradientArr.length) {
-                this.e.rewind();
-                Path path = this.e;
-                RectF rectF = pl.P;
-                path.addRoundRect(rectF, M, M, Path.Direction.CW);
-                canvas.save();
-                canvas.clipPath(this.e);
-                e7b e7bVar = this.f;
-                e7bVar.g(rectF);
-                e7bVar.h = 30.0f;
-                e7bVar.d();
-                e7bVar.a(canvas, lvb.p1(0.6f, -1));
-                invalidateSelf();
-                canvas.restore();
-                pl.Q(canvas, rectF, M);
-                return;
-            }
-            if (linearGradientArr[i] != null) {
-                float pow = (float) Math.pow(1.0f - Math.abs(i - e), 0.5d);
-                if (pow > 0.0f) {
-                    Matrix matrix = this.c;
-                    matrix.reset();
-                    RectF rectF2 = pl.P;
-                    matrix.postScale(rectF2.width() / 100.0f, 1.0f);
-                    linearGradientArr[i].setLocalMatrix(matrix);
-                    LinearGradient linearGradient = linearGradientArr[i];
-                    Paint paint = this.a;
-                    paint.setShader(linearGradient);
-                    paint.setAlpha((int) (pow * 255.0f));
-                    canvas.drawRoundRect(rectF2, M, M, paint);
-                }
-            }
-            i++;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
     }
 }

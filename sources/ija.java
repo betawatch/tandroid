@@ -1,176 +1,94 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.style.ImageSpan;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public abstract class ija {
-    public static void a(int i, long j, xu0 xu0Var) {
-        TLRPC.User X1 = kh7.s1(i).X1(Long.valueOf(j));
-        TLRPC.UserFull Y1 = kh7.s1(i).Y1(j);
-        if (Y1 == null) {
-            kh7.s1(i).f3(X1, 0, true, new h71((Object) xu0Var, i, (Object) X1, (byte) 5));
-        } else {
-            b(i, X1, Y1, xu0Var);
+public final class ija extends ImageSpan {
+    public static lac b;
+    public final /* synthetic */ byte a = 1;
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public ija() {
+        super(r0, 0);
+        lac lacVar = b;
+        if (lacVar == null) {
+            lacVar = new lac(svb.o2);
+            b = lacVar;
         }
+        float textSize = svb.o2.getTextSize() * 0.89f;
+        int i = (int) (0.02f * textSize);
+        getDrawable().setBounds(0, i, (int) textSize, ((int) (textSize * 1.25f)) + i);
     }
 
-    public static void b(final int i, final TLRPC.User user, final TLRPC.UserFull userFull, final xu0 xu0Var) {
-        if (userFull.bot_can_manage_emoji_status) {
-            xu0Var.a(Boolean.FALSE, "allowed");
-            return;
-        }
-        Context X = pl.X(LaunchActivity.H1);
-        if (X == null) {
-            X = a.b;
-        }
-        final Context context = X;
-        TLRPC.User f = nic.h(i).f();
-        final boolean[] zArr = new boolean[1];
-        final boolean[] zArr2 = new boolean[1];
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, context);
-        hja hjaVar = new hja(f);
-        int i2 = lvb.L5;
-        int w0 = lvb.w0(null, i2, false);
-        qd qdVar = alertDialog$Builder.a;
-        qdVar.c0 = hjaVar;
-        qdVar.d0 = w0;
-        qdVar.e0 = -1;
-        alertDialog$Builder.m(i2, null);
-        alertDialog$Builder.a.U = pl.U2(ag6.a0(null, null, 2131753073, bjc.r(user), bjc.r(user)));
-        alertDialog$Builder.j(ag6.M0(2131753075, null), new nd() { // from class: dja
-            @Override // nd
-            public final void n(qd qdVar2, int i3) {
-                int i4 = i;
-                boolean p = nic.h(i4).p();
-                boolean[] zArr3 = zArr2;
-                boolean[] zArr4 = zArr;
-                xu0 xu0Var2 = xu0Var;
-                if (!p) {
-                    new mr8((e) new fja(null), 12, false).show();
-                    if (zArr3[0] || zArr4[0]) {
-                        return;
-                    }
-                    zArr4[0] = true;
-                    xu0Var2.a(Boolean.TRUE, "cancelled");
-                    return;
+    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        switch (this.a) {
+            case 0:
+                Drawable drawable = getDrawable();
+                canvas.save();
+                int i6 = paint.getFontMetricsInt().descent;
+                canvas.translate(f, ((i4 + i6) - ((i6 - r3.ascent) / 2)) - ((drawable.getBounds().bottom - drawable.getBounds().top) / 2));
+                if (fg6.a0) {
+                    canvas.scale(-1.0f, 1.0f, drawable.getIntrinsicWidth() / 2, drawable.getIntrinsicHeight() / 2);
                 }
-                zArr3[0] = true;
-                TLRPC.User user2 = user;
-                ija.e(context, i4, user2.id);
-                TL_bots.toggleUserEmojiStatusPermission toggleuseremojistatuspermission = new TL_bots.toggleUserEmojiStatusPermission();
-                toggleuseremojistatuspermission.bot = kh7.s1(i4).q1(user2);
-                toggleuseremojistatuspermission.enabled = true;
-                ConnectionsManager.getInstance(i4).sendRequest(toggleuseremojistatuspermission, new du8(zArr4, xu0Var2, userFull));
-            }
-        });
-        alertDialog$Builder.g(ag6.M0(2131753074, null), null);
-        qd qdVar2 = alertDialog$Builder.a;
-        qdVar2.show();
-        qdVar2.setOnDismissListener(new k23(zArr2, zArr, context, i, user, xu0Var));
-    }
-
-    public static void c() {
-        Context context = a.b;
-        if (context != null) {
-            for (int i = 0; i < 4; i++) {
-                context.getSharedPreferences("botemojistatus_" + i, 0).edit().clear().apply();
-            }
+                drawable.draw(canvas);
+                canvas.restore();
+                break;
+            default:
+                super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+                break;
         }
     }
 
-    public static boolean d(Activity activity, int i, long j) {
-        if (activity == null) {
-            return false;
-        }
-        return wx6.w("requested_", j, activity.getSharedPreferences("botemojistatus_" + i, 0), false);
-    }
-
-    public static void e(Context context, int i, long j) {
-        if (context == null) {
-            return;
-        }
-        context.getSharedPreferences("botemojistatus_" + i, 0).edit().putBoolean("requested_" + j, true).apply();
-    }
-
-    public static void f(final int i, final TLRPC.User user, long j, final int i2, final xu0 xu0Var) {
-        TLRPC.Document e = em.e(i, j);
-        if (e != null) {
-            g(i, user, e, i2, new bja(xu0Var, e, (byte) 1));
-        } else {
-            em.g(i).b(j, new bm() { // from class: cja
-                @Override // bm
-                public final void a(TLRPC.Document document) {
-                    pl.e3(new g01(i, user, document, i2, xu0Var));
+    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                Rect bounds = getDrawable().getBounds();
+                if (fontMetricsInt != null) {
+                    Paint.FontMetricsInt fontMetricsInt2 = paint.getFontMetricsInt();
+                    int i3 = fontMetricsInt2.descent;
+                    int i4 = fontMetricsInt2.ascent;
+                    int i5 = ((i3 - i4) / 2) + i4;
+                    int i6 = (bounds.bottom - bounds.top) / 2;
+                    int i7 = i5 - i6;
+                    fontMetricsInt.ascent = i7;
+                    fontMetricsInt.top = i7;
+                    int i8 = i5 + i6;
+                    fontMetricsInt.bottom = i8;
+                    fontMetricsInt.descent = i8;
                 }
-            });
+                return bounds.right;
+            default:
+                return getDrawable().getBounds().width();
         }
     }
 
-    public static void g(int i, TLRPC.User user, TLRPC.Document document, int i2, fkc fkcVar) {
-        SpannableStringBuilder U2;
-        if (document instanceof TLRPC.TL_documentEmpty) {
-            fkcVar.a("SUGGESTED_EMOJI_INVALID");
-            return;
+    @Override // android.text.style.ReplacementSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 1:
+                float textSize = textPaint.getTextSize() * 0.89f;
+                int i = (int) (0.02f * textSize);
+                getDrawable().setBounds(0, i, (int) textSize, ((int) (textSize * 1.25f)) + i);
+                super.updateDrawState(textPaint);
+                break;
+            default:
+                super.updateDrawState(textPaint);
+                break;
         }
-        Context X = pl.X(LaunchActivity.H1);
-        if (X == null) {
-            X = a.b;
-        }
-        ConnectionsManager.getInstance(i).getCurrentTime();
-        TLRPC.User f = nic.h(i).f();
-        boolean[] zArr = new boolean[1];
-        boolean[] zArr2 = new boolean[1];
-        if (i2 > 0) {
-            int i3 = i2 / 86400;
-            int i4 = (i2 - (86400 * i3)) / 3600;
-            int round = Math.round((r9 - (i4 * 3600)) / 60.0f);
-            StringBuilder sb = new StringBuilder();
-            if (i3 > 0) {
-                if (sb.length() > 0) {
-                    sb.append(" ");
-                }
-                sb.append(ag6.G(i3, "BotEmojiStatusSetRequestForDay", new Object[0]));
-            }
-            if (i4 > 0) {
-                if (sb.length() > 0) {
-                    sb.append(" ");
-                }
-                sb.append(ag6.G(i4, "BotEmojiStatusSetRequestForHour", new Object[0]));
-            }
-            if (round > 0) {
-                if (sb.length() > 0) {
-                    sb.append(" ");
-                }
-                sb.append(ag6.G(round, "BotEmojiStatusSetRequestForMinute", new Object[0]));
-            }
-            U2 = pl.U2(ag6.a0(null, null, 2131753070, bjc.r(user), sb));
-        } else {
-            U2 = pl.U2(ag6.a0(null, null, 2131753071, bjc.r(user)));
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, X);
-        hja hjaVar = new hja(f, document);
-        int i5 = lvb.L5;
-        int w0 = lvb.w0(null, i5, false);
-        qd qdVar = alertDialog$Builder.a;
-        qdVar.c0 = hjaVar;
-        qdVar.d0 = w0;
-        qdVar.e0 = -1;
-        alertDialog$Builder.m(i5, null);
-        alertDialog$Builder.a.U = U2;
-        alertDialog$Builder.j(ag6.M0(2131753076, null), new on0(i, zArr2, document, i2, zArr, fkcVar));
-        alertDialog$Builder.g(ag6.M0(2131752562, null), null);
-        qd qdVar2 = alertDialog$Builder.a;
-        qdVar2.show();
-        qdVar2.setOnDismissListener(new lf(zArr2, zArr, fkcVar, (byte) 8));
+    }
+
+    public /* synthetic */ ija(Drawable drawable) {
+        super(drawable);
     }
 }

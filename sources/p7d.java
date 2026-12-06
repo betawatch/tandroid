@@ -1,215 +1,114 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewParent;
-import android.webkit.CookieManager;
-import android.webkit.WebSettings;
-import android.webkit.WebView;
-import android.widget.FrameLayout;
-import java.net.URLEncoder;
-import java.util.ArrayList;
+import j$.util.DesugarCollections;
 import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final class p7d extends e {
-    public WebView a;
-    public s7 b;
-    public ty2 c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String h;
-    public final e97 n;
-    public final String r;
-    public wqa s;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public abstract class p7d {
+    public static final vo a;
+    public static final vo b;
+    public static final vo c;
+    public static final vo d;
+    public static final vo e;
 
-    public p7d(String str, String str2, String str3, String str4, e97 e97Var) {
-        super(null);
-        this.s = new wqa((Object) this, (byte) 19);
-        this.d = str;
-        this.e = str2;
-        this.f = str3;
-        this.n = e97Var;
-        this.r = str4;
-        StringBuilder sb = new StringBuilder("https://");
-        sb.append(kh7.s1(this.currentAccount).P2);
-        sb.append("/");
-        sb.append(str2);
-        sb.append(TextUtils.isEmpty(str4) ? "" : a10.i("?game=", str4));
-        this.h = sb.toString();
+    static {
+        new vo("VISUAL_STATE_CALLBACK", "VISUAL_STATE_CALLBACK", (byte) 0);
+        new vo("OFF_SCREEN_PRERASTER", "OFF_SCREEN_PRERASTER", (byte) 0);
+        new vo("SAFE_BROWSING_ENABLE", "SAFE_BROWSING_ENABLE", (byte) 3);
+        new vo("DISABLED_ACTION_MODE_MENU_ITEMS", "DISABLED_ACTION_MODE_MENU_ITEMS", (byte) 1);
+        new vo("START_SAFE_BROWSING", "START_SAFE_BROWSING", (byte) 4);
+        new vo("SAFE_BROWSING_WHITELIST", "SAFE_BROWSING_WHITELIST", (byte) 4);
+        new vo("SAFE_BROWSING_WHITELIST", "SAFE_BROWSING_ALLOWLIST", (byte) 4);
+        new vo("SAFE_BROWSING_ALLOWLIST", "SAFE_BROWSING_WHITELIST", (byte) 4);
+        new vo("SAFE_BROWSING_ALLOWLIST", "SAFE_BROWSING_ALLOWLIST", (byte) 4);
+        new vo("SAFE_BROWSING_PRIVACY_POLICY_URL", "SAFE_BROWSING_PRIVACY_POLICY_URL", (byte) 4);
+        new vo("SERVICE_WORKER_BASIC_USAGE", "SERVICE_WORKER_BASIC_USAGE", (byte) 1);
+        new vo("SERVICE_WORKER_CACHE_MODE", "SERVICE_WORKER_CACHE_MODE", (byte) 1);
+        new vo("SERVICE_WORKER_CONTENT_ACCESS", "SERVICE_WORKER_CONTENT_ACCESS", (byte) 1);
+        new vo("SERVICE_WORKER_FILE_ACCESS", "SERVICE_WORKER_FILE_ACCESS", (byte) 1);
+        new vo("SERVICE_WORKER_BLOCK_NETWORK_LOADS", "SERVICE_WORKER_BLOCK_NETWORK_LOADS", (byte) 1);
+        new vo("SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST", "SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST", (byte) 1);
+        new vo("RECEIVE_WEB_RESOURCE_ERROR", "RECEIVE_WEB_RESOURCE_ERROR", (byte) 0);
+        new vo("RECEIVE_HTTP_ERROR", "RECEIVE_HTTP_ERROR", (byte) 0);
+        new vo("SHOULD_OVERRIDE_WITH_REDIRECTS", "SHOULD_OVERRIDE_WITH_REDIRECTS", (byte) 1);
+        new vo("SAFE_BROWSING_HIT", "SAFE_BROWSING_HIT", (byte) 4);
+        new vo("WEB_RESOURCE_REQUEST_IS_REDIRECT", "WEB_RESOURCE_REQUEST_IS_REDIRECT", (byte) 1);
+        new vo("WEB_RESOURCE_ERROR_GET_DESCRIPTION", "WEB_RESOURCE_ERROR_GET_DESCRIPTION", (byte) 0);
+        new vo("WEB_RESOURCE_ERROR_GET_CODE", "WEB_RESOURCE_ERROR_GET_CODE", (byte) 0);
+        new vo("SAFE_BROWSING_RESPONSE_BACK_TO_SAFETY", "SAFE_BROWSING_RESPONSE_BACK_TO_SAFETY", (byte) 4);
+        new vo("SAFE_BROWSING_RESPONSE_PROCEED", "SAFE_BROWSING_RESPONSE_PROCEED", (byte) 4);
+        new vo("SAFE_BROWSING_RESPONSE_SHOW_INTERSTITIAL", "SAFE_BROWSING_RESPONSE_SHOW_INTERSTITIAL", (byte) 4);
+        new vo("WEB_MESSAGE_PORT_POST_MESSAGE", "WEB_MESSAGE_PORT_POST_MESSAGE", (byte) 0);
+        new vo("WEB_MESSAGE_PORT_CLOSE", "WEB_MESSAGE_PORT_CLOSE", (byte) 0);
+        a = new vo("WEB_MESSAGE_ARRAY_BUFFER", "WEB_MESSAGE_ARRAY_BUFFER", (byte) 2);
+        new vo("WEB_MESSAGE_PORT_SET_MESSAGE_CALLBACK", "WEB_MESSAGE_PORT_SET_MESSAGE_CALLBACK", (byte) 0);
+        new vo("CREATE_WEB_MESSAGE_CHANNEL", "CREATE_WEB_MESSAGE_CHANNEL", (byte) 0);
+        new vo("POST_WEB_MESSAGE", "POST_WEB_MESSAGE", (byte) 0);
+        new vo("WEB_MESSAGE_CALLBACK_ON_MESSAGE", "WEB_MESSAGE_CALLBACK_ON_MESSAGE", (byte) 0);
+        new vo("GET_WEB_VIEW_CLIENT", "GET_WEB_VIEW_CLIENT", (byte) 3);
+        new vo("GET_WEB_CHROME_CLIENT", "GET_WEB_CHROME_CLIENT", (byte) 3);
+        new vo("GET_WEB_VIEW_RENDERER", "GET_WEB_VIEW_RENDERER", (byte) 6);
+        new vo("WEB_VIEW_RENDERER_TERMINATE", "WEB_VIEW_RENDERER_TERMINATE", (byte) 6);
+        new vo("TRACING_CONTROLLER_BASIC_USAGE", "TRACING_CONTROLLER_BASIC_USAGE", (byte) 5);
+        new v7b();
+        new v7b();
+        new v7b();
+        new vo("WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE", "WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE", (byte) 6);
+        new n7d();
+        new vo("PROXY_OVERRIDE", "PROXY_OVERRIDE:3", (byte) 2);
+        b = new vo("MULTI_PROCESS", "MULTI_PROCESS_QUERY", (byte) 2);
+        new vo("FORCE_DARK", "FORCE_DARK", (byte) 6);
+        new vo("FORCE_DARK_STRATEGY", "FORCE_DARK_BEHAVIOR", (byte) 2);
+        c = new vo("WEB_MESSAGE_LISTENER", "WEB_MESSAGE_LISTENER", (byte) 2);
+        d = new vo("DOCUMENT_START_SCRIPT", "DOCUMENT_START_SCRIPT:1", (byte) 2);
+        new vo("PROXY_OVERRIDE_REVERSE_BYPASS", "PROXY_OVERRIDE_REVERSE_BYPASS", (byte) 2);
+        new vo("GET_VARIATIONS_HEADER", "GET_VARIATIONS_HEADER", (byte) 2);
+        new vo("ENTERPRISE_AUTHENTICATION_APP_LINK_POLICY", "ENTERPRISE_AUTHENTICATION_APP_LINK_POLICY", (byte) 2);
+        new vo("GET_COOKIE_INFO", "GET_COOKIE_INFO", (byte) 2);
+        new vo("REQUESTED_WITH_HEADER_ALLOW_LIST", "REQUESTED_WITH_HEADER_ALLOW_LIST", (byte) 2);
+        new vo("USER_AGENT_METADATA", "USER_AGENT_METADATA", (byte) 2);
+        new o7d("MULTI_PROFILE", "MULTI_PROFILE", (byte) 0);
+        new vo("ATTRIBUTION_REGISTRATION_BEHAVIOR", "ATTRIBUTION_BEHAVIOR", (byte) 2);
+        new vo("WEBVIEW_MEDIA_INTEGRITY_API_STATUS", "WEBVIEW_INTEGRITY_API_STATUS", (byte) 2);
+        new vo("MUTE_AUDIO", "MUTE_AUDIO", (byte) 2);
+        new vo("WEB_AUTHENTICATION", "WEB_AUTHENTICATION", (byte) 2);
+        new vo("SPECULATIVE_LOADING_STATUS", "SPECULATIVE_LOADING", (byte) 2);
+        new vo("BACK_FORWARD_CACHE", "BACK_FORWARD_CACHE", (byte) 2);
+        new vo("DELETE_BROWSING_DATA", "WEB_STORAGE_DELETE_BROWSING_DATA", (byte) 2);
+        new o7d("PREFETCH_URL_V4", "PREFETCH_URL_V4", (byte) 1);
+        new vo("IMPLEMENTATION_ONLY_FEATURE", "ASYNC_WEBVIEW_STARTUP", (byte) 2);
+        new vo("DEFAULT_TRAFFICSTATS_TAGGING", "DEFAULT_TRAFFICSTATS_TAGGING", (byte) 2);
+        new vo("PRERENDER_URL_V2", "PRERENDER_URL_V2", (byte) 2);
+        new vo("SPECULATIVE_LOADING_CONFIG_V2", "SPECULATIVE_LOADING_CONFIG_V2", (byte) 2);
+        new vo("SAVE_STATE", "SAVE_STATE", (byte) 2);
+        new vo("WEB_VIEW_NAVIGATION_CLIENT_BASIC_USAGE", "WEB_VIEW_NAVIGATION_CLIENT_BASIC_USAGE", (byte) 2);
+        e = new vo("CACHE_PROVIDER", "PROVIDER_WEAKLY_REF_WEBVIEW", (byte) 2);
+        new vo("PAYMENT_REQUEST", "PAYMENT_REQUEST", (byte) 2);
+        new vo("WEBVIEW_BUILDER", "WEBVIEW_BUILDER", (byte) 2);
     }
 
-    public static void a0(String str, e97 e97Var, Activity activity, String str2, String str3) {
-        String str4;
-        try {
-            SharedPreferences sharedPreferences = a.b.getSharedPreferences("botshare", 0);
-            String string = sharedPreferences.getString(String.valueOf(e97Var.f1()), null);
-            StringBuilder sb = new StringBuilder(string != null ? string : "");
-            StringBuilder sb2 = new StringBuilder("tgShareScoreUrl=" + URLEncoder.encode("tgb://share_game_score?hash=", "UTF-8"));
-            if (string == null) {
-                char[] cArr = {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
-                for (int i = 0; i < 20; i++) {
-                    sb.append(cArr[Utilities.b.nextInt(52)]);
-                }
+    public static boolean a(String str) {
+        Set<wo> unmodifiableSet = DesugarCollections.unmodifiableSet(wo.c);
+        HashSet hashSet = new HashSet();
+        for (wo woVar : unmodifiableSet) {
+            if (woVar.a.equals(str)) {
+                hashSet.add(woVar);
             }
-            sb2.append((CharSequence) sb);
-            int indexOf = str.indexOf(35);
-            if (indexOf < 0) {
-                str4 = str + "#" + ((Object) sb2);
-            } else {
-                String substring = str.substring(indexOf + 1);
-                if (substring.indexOf(61) >= 0 || substring.indexOf(63) >= 0) {
-                    str4 = str + "&" + ((Object) sb2);
-                } else if (substring.length() > 0) {
-                    str4 = str + "?" + ((Object) sb2);
-                } else {
-                    str4 = str + ((Object) sb2);
-                }
-            }
-            SharedPreferences.Editor edit = sharedPreferences.edit();
-            edit.putInt(((Object) sb) + "_date", (int) (System.currentTimeMillis() / 1000));
-            SerializedData serializedData = new SerializedData(e97Var.k.getObjectSize());
-            e97Var.k.serializeToStream(serializedData);
-            edit.putString(((Object) sb) + "_m", Utilities.f(serializedData.toByteArray()));
-            String str5 = ((Object) sb) + "_link";
-            StringBuilder sb3 = new StringBuilder();
-            sb3.append("https://");
-            sb3.append(kh7.s1(e97Var.K1).P2);
-            sb3.append("/");
-            sb3.append(str3);
-            sb3.append(TextUtils.isEmpty(str2) ? "" : "?game=" + str2);
-            edit.putString(str5, sb3.toString());
-            edit.commit();
-            l11.q(activity, str4, false);
-            serializedData.cleanup();
-        } catch (Exception e) {
-            ef4.g(e, true);
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(lvb.I7));
-        hashSet.add(Integer.valueOf(lvb.H7));
-        hashSet.add(Integer.valueOf(lvb.d6));
-        hashSet.add(Integer.valueOf(lvb.E7));
-        hashSet.add(Integer.valueOf(lvb.D7));
-        hashSet.add(Integer.valueOf(lvb.t8));
-        hashSet.add(Integer.valueOf(lvb.A8));
-        hashSet.add(Integer.valueOf(lvb.v8));
-        hashSet.add(Integer.valueOf(lvb.s8));
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setActionBarMenuOnItemClick(new n7d(this));
-        r6 w = this.actionBar.w();
-        this.b = w.g(1, R.drawable.share, pl.M(54.0f));
-        w.a(0, R.drawable.ic_ab_other).e(2, R.drawable.msg_openin, ag6.M0(2131747470, null));
-        this.actionBar.setTitle(this.f);
-        this.actionBar.setSubtitle("@" + this.e);
-        ty2 ty2Var = new ty2(context, 1);
-        this.c = ty2Var;
-        this.b.addView(ty2Var, j0f.c(-1.0f, -1));
-        this.c.setAlpha(0.0f);
-        this.c.setScaleX(0.1f);
-        this.c.setScaleY(0.1f);
-        this.c.setVisibility(4);
-        pl.u(context, true);
-        WebView webView = new WebView(context);
-        this.a = webView;
-        webView.getSettings().setJavaScriptEnabled(true);
-        this.a.getSettings().setDomStorageEnabled(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        this.a.setLayerType(2, null);
-        this.a.getSettings().setLayoutAlgorithm(WebSettings.LayoutAlgorithm.TEXT_AUTOSIZING);
-        this.a.getSettings().setMediaPlaybackRequiresUserGesture(false);
-        this.a.getSettings().setMixedContentMode(0);
-        CookieManager.getInstance().setAcceptThirdPartyCookies(this.a, true);
-        this.a.addJavascriptInterface(new o7d(this), "TelegramWebviewProxy");
-        this.a.setWebViewClient(new fv(this, (byte) 4));
-        frameLayout.addView(this.a, j0f.c(-1.0f, -1));
-        return this.fragmentView;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(new lwb(this.actionBar, TLObject.FLAG_31, (Class[]) null, (Paint) null, (Drawable[]) null, (kwb) null, lvb.G8));
-        arrayList.add(new lwb(this.actionBar, TLObject.FLAG_30, (Class[]) null, (Paint) null, (Drawable[]) null, (kwb) null, lvb.E8));
-        arrayList.add(new lwb(this.actionBar, 1073741832, (Class[]) null, (Paint) null, (Drawable[]) null, (kwb) null, lvb.F8));
-        return arrayList;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        if (hashSet.isEmpty()) {
+            ql4.i("Unknown feature ".concat(str));
+            return false;
+        }
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            wo woVar2 = (wo) it.next();
+            if (woVar2.a() || woVar2.b()) {
+                return true;
+            }
+        }
         return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        pl.u(getParentActivity(), false);
-        pl.r(this.s);
-        this.a.setLayerType(0, null);
-        this.s = null;
-        try {
-            ViewParent parent = this.a.getParent();
-            if (parent != null) {
-                ((FrameLayout) parent).removeView(this.a);
-            }
-            this.a.stopLoading();
-            this.a.loadUrl("about:blank");
-            this.a.destroy();
-            this.a = null;
-        } catch (Exception e) {
-            ef4.g(e, true);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onResume() {
-        super.onResume();
-        pl.r(this.s);
-        this.s.run();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onThemeColorsChanged() {
-        try {
-            org.telegram.ui.ActionBar.a aVar = this.actionBar;
-            if (aVar != null) {
-                aVar.M(lvb.w0(null, lvb.G8, false), false);
-            }
-        } catch (Exception e) {
-            ef4.g(e, true);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        WebView webView;
-        if (!z || z2 || (webView = this.a) == null) {
-            return;
-        }
-        webView.loadUrl(this.d);
     }
 }

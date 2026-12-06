@@ -1,47 +1,63 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class rpf extends c4 {
-    public static final Parcelable.Creator<rpf> CREATOR = new tsf((byte) 1);
-    public int a;
-    public int b;
-    public int c;
-    public long d;
-    public int e;
+public final class rpf extends eff implements ScheduledFuture, lc6, Future {
+    public final xof b;
+    public final ScheduledFuture c;
 
-    public static rpf b(oo3 oo3Var) {
-        rpf rpfVar = new rpf();
-        pd0 pd0Var = (pd0) oo3Var.b;
-        rpfVar.a = pd0Var.a;
-        rpfVar.b = pd0Var.b;
-        rpfVar.e = pd0Var.c;
-        rpfVar.c = 0;
-        rpfVar.d = 0L;
-        return rpfVar;
+    public rpf(xof xofVar, ScheduledFuture scheduledFuture) {
+        this.b = xofVar;
+        this.c = scheduledFuture;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        int i2 = this.a;
-        q6f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        int i3 = this.b;
-        q6f.q(parcel, 3, 4);
-        parcel.writeInt(i3);
-        int i4 = this.c;
-        q6f.q(parcel, 4, 4);
-        parcel.writeInt(i4);
-        long j = this.d;
-        q6f.q(parcel, 5, 8);
-        parcel.writeLong(j);
-        int i5 = this.e;
-        q6f.q(parcel, 6, 4);
-        parcel.writeInt(i5);
-        q6f.s(parcel, r);
+    @Override // lc6
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        boolean cancel = this.b.cancel(z);
+        if (cancel) {
+            this.c.cancel(z);
+        }
+        return cancel;
+    }
+
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Delayed delayed) {
+        return this.c.compareTo(delayed);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override // java.util.concurrent.Delayed
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.c.getDelay(timeUnit);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.b.a instanceof pof;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

@@ -1,33 +1,54 @@
 // default package
 
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public final /* synthetic */ class le6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ne6 b;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes3.dex */
-public final class le6 implements VideoSink {
-    public volatile VideoSink a;
-    public volatile int b;
-    public volatile int c;
-    public final ka6 d = new ka6(this, (byte) 4);
-    public final /* synthetic */ me6 e;
-
-    public le6(me6 me6Var) {
-        this.e = me6Var;
+    public /* synthetic */ le6(ne6 ne6Var, byte b) {
+        this.a = b;
+        this.b = ne6Var;
     }
 
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        int rotatedWidth = videoFrame.getRotatedWidth();
-        int rotatedHeight = videoFrame.getRotatedHeight();
-        if (rotatedWidth != this.b || rotatedHeight != this.c) {
-            this.b = rotatedWidth;
-            this.c = rotatedHeight;
-            pl.e3(this.d);
-        }
-        VideoSink videoSink = this.a;
-        if (videoSink != null) {
-            videoSink.onFrame(videoFrame);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ne6 ne6Var = this.b;
+        switch (b) {
+            case 0:
+                ne6Var.u();
+                yt7.f(ne6Var.e).k(yt7.H2, Long.valueOf(ne6Var.s.id));
+                ne6Var.E(true);
+                break;
+            case 1:
+                ne6Var.A();
+                break;
+            case 2:
+                ne6Var.B();
+                break;
+            case 3:
+                yt7.f(ne6Var.e).k(yt7.H2, Long.valueOf(ne6Var.j()));
+                break;
+            case 4:
+            case 7:
+                ne6Var.G();
+                break;
+            case 5:
+                ne6Var.B();
+                break;
+            case 6:
+                if (!ne6Var.w) {
+                    ne6Var.x();
+                    break;
+                }
+                break;
+            case 8:
+                ne6Var.A();
+                break;
+            default:
+                ne6Var.f();
+                break;
         }
     }
 }

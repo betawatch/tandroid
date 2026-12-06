@@ -1,56 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class cde implements Cloneable {
-    public final afe a;
-    public afe b;
+public final class cde extends dff {
+    public final /* synthetic */ byte b;
 
-    public cde(afe afeVar) {
-        this.a = afeVar;
-        if (afeVar.m()) {
-            zf6.i("Default instance must be immutable.");
-            throw null;
+    @Override // dff
+    public final void b(Exception exc) {
+        switch (this.b) {
+            case 0:
+                exc.printStackTrace();
+                break;
+            default:
+                exc.printStackTrace();
+                break;
         }
-        this.b = (afe) afeVar.d(4);
-    }
-
-    public final afe a() {
-        boolean m = this.b.m();
-        afe afeVar = this.b;
-        if (m) {
-            afeVar.getClass();
-            fne.c.a(afeVar.getClass()).zzf(afeVar);
-            afeVar.j();
-            afeVar = this.b;
-        }
-        afeVar.getClass();
-        if (afe.c(afeVar, true)) {
-            return afeVar;
-        }
-        throw new sqe();
-    }
-
-    public final void b() {
-        if (this.b.m()) {
-            return;
-        }
-        afe afeVar = (afe) this.a.d(4);
-        fne.c.a(afeVar.getClass()).zzg(afeVar, this.b);
-        this.b = afeVar;
-    }
-
-    public final Object clone() {
-        cde cdeVar = (cde) this.a.d(5);
-        boolean m = this.b.m();
-        afe afeVar = this.b;
-        if (m) {
-            afeVar.getClass();
-            fne.c.a(afeVar.getClass()).zzf(afeVar);
-            afeVar.j();
-            afeVar = this.b;
-        }
-        cdeVar.b = afeVar;
-        return cdeVar;
     }
 }

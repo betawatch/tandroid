@@ -1,28 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class t5f implements b7f {
-    public b7f[] a;
-
-    @Override // b7f
-    public final boolean zza(Class cls) {
-        for (b7f b7fVar : this.a) {
-            if (b7fVar.zza(cls)) {
-                return true;
-            }
+public abstract class t5f {
+    public static rv5 a(int i, int i2) {
+        if (i2 > Integer.MIN_VALUE) {
+            return new rv5(i, i2 - 1, 1);
         }
-        return false;
-    }
-
-    @Override // b7f
-    public final p9f zzb(Class cls) {
-        for (b7f b7fVar : this.a) {
-            if (b7fVar.zza(cls)) {
-                return b7fVar.zzb(cls);
-            }
-        }
-        String name = cls.getName();
-        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
+        rv5 rv5Var = rv5.d;
+        return rv5.d;
     }
 }

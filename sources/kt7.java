@@ -1,27 +1,29 @@
 // default package
 
-import android.view.View;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class kt7 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ jt7 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ rt7 c;
+public final class kt7 extends c4 {
+    public static final Parcelable.Creator<kt7> CREATOR = new zsf((byte) 9);
+    public final String a;
+    public final int b;
+    public final String c;
 
-    public kt7(rt7 rt7Var, jt7 jt7Var, int i) {
-        this.c = rt7Var;
-        this.a = jt7Var;
+    public kt7(String str, int i, String str2) {
+        this.a = str;
         this.b = i;
+        this.c = str2;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        this.c.a(this.a, this.b);
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        this.c.n(this.a, this.b);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 2, this.a);
+        u6f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        u6f.l(parcel, 4, this.c);
+        u6f.s(parcel, r);
     }
 }

@@ -1,259 +1,84 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class jaa extends FrameLayout {
-    public final LinearLayout a;
-    public final Paint b;
-    public final TextView c;
-    public final TextView d;
-    public final RectF e;
-    public float f;
-    public float h;
-    public final RectF n;
-    public float r;
-    public boolean s;
-    public final nh9 w;
-    public ValueAnimator x;
-    public final /* synthetic */ raa y;
+public final class jaa {
+    public final ImageReceiver a;
+    public int b;
+    public StaticLayout c;
+    public final TextPaint d;
+    public jba e;
+    public final /* synthetic */ kaa f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jaa(raa raaVar, Context context) {
-        super(context);
-        this.y = raaVar;
-        final byte b = 1;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.e = new RectF();
-        this.n = new RectF();
-        this.r = 1.0f;
-        int i = lvb.i6;
-        w73 w73Var = raaVar.s;
-        paint.setColor(lvb.v0(i, w73Var));
-        LinearLayout linearLayout = new LinearLayout(context);
-        final byte b2 = 0;
-        linearLayout.setOrientation(0);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setText(ag6.M0(2131754271, null));
-        int i2 = lvb.j5;
-        jwb.X(textView, i2, w73Var);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(pl.o());
-        textView.setPadding(pl.M(12.0f), pl.M(4.0f), pl.M(12.0f), pl.M(4.0f));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setText(ag6.M0(2131751737, null));
-        jwb.X(textView2, i2, w73Var);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(pl.o());
-        textView2.setPadding(pl.M(12.0f), pl.M(4.0f), pl.M(12.0f), pl.M(4.0f));
-        linearLayout.setPadding(0, pl.M(6.0f), 0, pl.M(6.0f));
-        linearLayout.addView(textView, j0f.t(-2, -2, 0, 13, 0, 0, 0));
-        linearLayout.addView(textView2, j0f.t(-2, -2, 0, 0, 0, 0, 0));
-        LinearLayout linearLayout2 = new LinearLayout(getContext());
-        this.a = linearLayout2;
-        linearLayout2.setPadding(pl.M(6.0f), 0, pl.M(6.0f), 0);
-        ShapeDrawable b0 = lvb.b0(pl.M(26.0f), lvb.v0(i, w73Var));
-        fwb M = jwb.M(i);
-        linearLayout2.setBackground(b0);
-        jwb.j(linearLayout2, b0, M, null, w73Var);
-        linearLayout2.setOrientation(0);
-        nh9 nh9Var = new nh9(getContext());
-        this.w = nh9Var;
-        nh9Var.r = true;
-        nh9Var.a(R.drawable.menu_views_reactions3, false);
-        ImageView imageView = new ImageView(getContext());
-        imageView.setScaleType(ImageView.ScaleType.FIT_XY);
-        imageView.setImageDrawable(nh9Var);
-        imageView.setPadding(pl.M(1.0f), pl.M(1.0f), pl.M(1.0f), pl.M(1.0f));
-        linearLayout2.addView(imageView, j0f.o(26, 26));
-        ImageView imageView2 = new ImageView(getContext());
-        imageView2.setImageResource(R.drawable.arrow_more);
-        linearLayout2.addView(imageView2, j0f.o(16, 26));
-        addView(linearLayout, j0f.c(-2.0f, -2));
-        addView(linearLayout2, j0f.d(-2, -2.0f, 5, 13.0f, 6.0f, 13.0f, 6.0f));
-        textView.setOnClickListener(new View.OnClickListener(this) { // from class: gaa
-            public final /* synthetic */ jaa b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                jaa jaaVar = this.b;
-                switch (b3) {
-                    case 0:
-                        raa raaVar2 = jaaVar.y;
-                        faa faaVar = raaVar2.P;
-                        if (faaVar.b) {
-                            faaVar.b = false;
-                            raaVar2.g(true);
-                            raaVar2.e();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        raa raaVar3 = jaaVar.y;
-                        faa faaVar2 = raaVar3.P;
-                        if (!faaVar2.b) {
-                            faaVar2.b = true;
-                            raaVar3.g(true);
-                            raaVar3.e();
-                            break;
-                        }
-                        break;
-                    default:
-                        raa raaVar4 = jaaVar.y;
-                        iaa iaaVar = new iaa(jaaVar, jaaVar.getContext(), raaVar4.s);
-                        raaVar4.f = iaaVar;
-                        LinearLayout linearLayout3 = jaaVar.a;
-                        int M2 = (-linearLayout3.getMeasuredHeight()) - pl.M(8.0f);
-                        iaaVar.a = true;
-                        ((n8) iaaVar.b).showAsDropDown(linearLayout3, 0, M2);
-                        break;
-                }
-            }
-        });
-        textView2.setOnClickListener(new View.OnClickListener(this) { // from class: gaa
-            public final /* synthetic */ jaa b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                jaa jaaVar = this.b;
-                switch (b3) {
-                    case 0:
-                        raa raaVar2 = jaaVar.y;
-                        faa faaVar = raaVar2.P;
-                        if (faaVar.b) {
-                            faaVar.b = false;
-                            raaVar2.g(true);
-                            raaVar2.e();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        raa raaVar3 = jaaVar.y;
-                        faa faaVar2 = raaVar3.P;
-                        if (!faaVar2.b) {
-                            faaVar2.b = true;
-                            raaVar3.g(true);
-                            raaVar3.e();
-                            break;
-                        }
-                        break;
-                    default:
-                        raa raaVar4 = jaaVar.y;
-                        iaa iaaVar = new iaa(jaaVar, jaaVar.getContext(), raaVar4.s);
-                        raaVar4.f = iaaVar;
-                        LinearLayout linearLayout3 = jaaVar.a;
-                        int M2 = (-linearLayout3.getMeasuredHeight()) - pl.M(8.0f);
-                        iaaVar.a = true;
-                        ((n8) iaaVar.b).showAsDropDown(linearLayout3, 0, M2);
-                        break;
-                }
-            }
-        });
-        final byte b3 = 2;
-        linearLayout2.setOnClickListener(new View.OnClickListener(this) { // from class: gaa
-            public final /* synthetic */ jaa b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b32 = b3;
-                jaa jaaVar = this.b;
-                switch (b32) {
-                    case 0:
-                        raa raaVar2 = jaaVar.y;
-                        faa faaVar = raaVar2.P;
-                        if (faaVar.b) {
-                            faaVar.b = false;
-                            raaVar2.g(true);
-                            raaVar2.e();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        raa raaVar3 = jaaVar.y;
-                        faa faaVar2 = raaVar3.P;
-                        if (!faaVar2.b) {
-                            faaVar2.b = true;
-                            raaVar3.g(true);
-                            raaVar3.e();
-                            break;
-                        }
-                        break;
-                    default:
-                        raa raaVar4 = jaaVar.y;
-                        iaa iaaVar = new iaa(jaaVar, jaaVar.getContext(), raaVar4.s);
-                        raaVar4.f = iaaVar;
-                        LinearLayout linearLayout3 = jaaVar.a;
-                        int M2 = (-linearLayout3.getMeasuredHeight()) - pl.M(8.0f);
-                        iaaVar.a = true;
-                        ((n8) iaaVar.b).showAsDropDown(linearLayout3, 0, M2);
-                        break;
-                }
-            }
-        });
+    public jaa(kaa kaaVar) {
+        this.f = kaaVar;
+        ImageReceiver imageReceiver = new ImageReceiver(kaaVar);
+        this.a = imageReceiver;
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        imageReceiver.A1 = true;
+        imageReceiver.q0(ul.M(6.0f));
+        textPaint.setColor(-1);
+        textPaint.setTextSize(ul.M(13.0f));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Rect rect;
-        float f;
-        if (this.y.U) {
-            boolean z = this.s;
-            TextView textView = this.d;
-            float f2 = 0.5f;
-            TextView textView2 = this.c;
-            if (z) {
-                rect = pl.Q;
-                textView.getHitRect(rect);
-                f = 1.0f;
-            } else {
-                rect = pl.Q;
-                textView2.getHitRect(rect);
-                f = 0.5f;
-                f2 = 1.0f;
-            }
-            RectF rectF = this.n;
-            rectF.set(rect);
-            float f3 = this.r;
-            if (f3 != 1.0f) {
-                f2 = pl.T1(this.f, f2, f3);
-                f = pl.T1(this.h, f, this.r);
-                pl.X1(this.r, this.e, rectF, rectF);
-            }
-            textView2.setAlpha(f2);
-            textView.setAlpha(f);
-            float height = rectF.height() / 2.0f;
-            canvas.drawRoundRect(rectF, height, height, this.b);
+    public final void a(int i) {
+        kaa kaaVar = this.f;
+        ArrayList arrayList = kaaVar.F;
+        if (i < 0 || i >= arrayList.size()) {
+            return;
         }
-        super.dispatchDraw(canvas);
+        this.e = (jba) arrayList.get(i);
+        boolean z = kaaVar.w;
+        ImageReceiver imageReceiver = this.a;
+        if (z) {
+            imageReceiver.I();
+        }
+        jba jbaVar = this.e;
+        TL_stories.StoryItem storyItem = jbaVar.a;
+        if (storyItem != null) {
+            meb.x(imageReceiver, storyItem);
+        } else {
+            udb udbVar = jbaVar.b;
+            n55[] n55VarArr = meb.a;
+            if (udbVar.c.K) {
+                imageReceiver.Z(sr5.g(udbVar.f), "320_180", null, null, null, 0L, null, null, 0);
+            } else {
+                imageReceiver.Z(sr5.g(udbVar.e), "320_180", null, null, null, 0L, null, null, 0);
+            }
+        }
+        b();
+    }
+
+    public final void b() {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        TL_stories.StoryItem storyItem = this.e.a;
+        if (storyItem != null) {
+            kaa.a(spannableStringBuilder, storyItem.views, false);
+        }
+        if (spannableStringBuilder.length() == 0) {
+            this.c = null;
+            return;
+        }
+        kaa kaaVar = this.f;
+        int i = (int) (kaaVar.K + 1.0f);
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
+        TextPaint textPaint = this.d;
+        StaticLayout c = d8b.c(spannableStringBuilder, textPaint, i, alignment, 0.0f, null, ConnectionsManager.DEFAULT_DATACENTER_ID, 1, true);
+        this.c = c;
+        if (c.getLineCount() > 1) {
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("");
+            kaa.a(spannableStringBuilder2, this.e.a.views, true);
+            this.c = d8b.c(spannableStringBuilder2, textPaint, (int) (kaaVar.K + 1.0f), alignment, 0.0f, null, ConnectionsManager.DEFAULT_DATACENTER_ID, 2, true);
+        }
     }
 }

@@ -1,85 +1,49 @@
 // default package
 
-import android.os.Bundle;
-import android.text.TextUtils;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.HashMap;
-import java.util.WeakHashMap;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public abstract class l5a extends View.AccessibilityDelegate {
-    public static final String c = "android.widget.SeekBar";
-    public final HashMap a = new HashMap(4);
-    public final fd b = new fd(this, 18);
+public final class l5a extends FrameLayout {
+    private final Path a;
+    public final /* synthetic */ n5a b;
 
-    public boolean a() {
-        return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l5a(n5a n5aVar, Activity activity) {
+        super(activity);
+        this.b = n5aVar;
+        this.a = new Path();
     }
 
-    public boolean b() {
-        return true;
-    }
-
-    public abstract void c(boolean z);
-
-    public CharSequence d() {
-        return null;
-    }
-
-    public void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        accessibilityNodeInfo.setClassName(c);
-        CharSequence d = d();
-        if (!TextUtils.isEmpty(d)) {
-            accessibilityNodeInfo.setText(d);
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        n5a n5aVar = this.b;
+        RectF rectF = n5aVar.S;
+        if (view == n5aVar.O || view == n5aVar.y) {
+            canvas.save();
+            canvas.clipRect(0.0f, ul.T1(n5aVar.U, 0.0f, n5aVar.s), getWidth(), ul.T1(n5aVar.V, getHeight(), n5aVar.s));
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
         }
-        if (a()) {
-            accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD);
+        if (view != n5aVar.Q) {
+            return super.drawChild(canvas, view, j);
         }
-        if (b()) {
-            accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD);
-        }
-    }
-
-    public final void f(AccessibilityNodeInfo accessibilityNodeInfo) {
-        e(null, accessibilityNodeInfo);
-    }
-
-    public boolean g(View view, int i, Bundle bundle) {
-        if (i != 4096 && i != 8192) {
-            return false;
-        }
-        c(i == 8192);
-        if (view != null) {
-            WeakHashMap weakHashMap = zoc.a;
-            if (view.isAttachedToWindow()) {
-                HashMap hashMap = this.a;
-                Runnable runnable = (Runnable) hashMap.get(view);
-                if (runnable == null) {
-                    runnable = new r3a((Object) this, (Object) view, (byte) 4);
-                    hashMap.put(view, runnable);
-                    view.addOnAttachStateChangeListener(this.b);
-                } else {
-                    view.removeCallbacks(runnable);
-                }
-                view.postDelayed(runnable, 400L);
-            }
-        }
-        return true;
-    }
-
-    @Override // android.view.View.AccessibilityDelegate
-    public final void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-        e(view, accessibilityNodeInfo);
-    }
-
-    @Override // android.view.View.AccessibilityDelegate
-    public final boolean performAccessibilityAction(View view, int i, Bundle bundle) {
-        if (super.performAccessibilityAction(view, i, bundle)) {
-            return true;
-        }
-        return g(view, i, bundle);
+        canvas.save();
+        this.a.rewind();
+        this.a.addCircle(rectF.centerX() + n5aVar.O.getX(), rectF.centerY() + n5aVar.O.getY(), rectF.width() / 2.0f, Path.Direction.CW);
+        canvas.clipPath(this.a);
+        canvas.clipRect(0.0f, ul.T1(n5aVar.U, 0.0f, n5aVar.s), getWidth(), ul.T1(n5aVar.V, getHeight(), n5aVar.s));
+        canvas.translate(-n5aVar.Q.getX(), -n5aVar.Q.getY());
+        canvas.translate(n5aVar.O.getX() + rectF.left, n5aVar.O.getY() + rectF.top);
+        canvas.scale(rectF.width() / n5aVar.Q.getMeasuredWidth(), rectF.height() / n5aVar.Q.getMeasuredHeight(), n5aVar.Q.getX(), n5aVar.Q.getY());
+        boolean drawChild2 = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild2;
     }
 }

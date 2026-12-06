@@ -1,68 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class s12 extends FrameLayout {
-    private final Path a;
-    public final oo3 b;
-    public int c;
-    public final /* synthetic */ w22 d;
+public final class s12 extends qj8 {
+    public final /* synthetic */ ct6 a;
+    public final /* synthetic */ b32 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s12(w22 w22Var, Context context) {
-        super(context);
-        this.d = w22Var;
-        this.a = new Path();
-        this.b = new oo3((byte) 8);
+    public s12(b32 b32Var, ct6 ct6Var) {
+        this.b = b32Var;
+        this.a = ct6Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        w22 w22Var = this.d;
-        hm0 hm0Var = w22Var.K1;
-        if (hm0Var != null) {
-            hm0Var.setBounds(0, (int) w22Var.Z2, getMeasuredWidth(), getMeasuredHeight());
-            hm0Var.draw(canvas);
-        }
-        float M = pl.M(20.0f);
-        int M2 = pl.M(7.0f);
-        int M3 = pl.M(7.0f);
-        RectF rectF = pl.P;
-        float f = M2;
-        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), getHeight() - M3);
-        this.a.rewind();
-        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.a);
-        canvas.saveLayerAlpha(rectF, rt7.d4, 31);
-        super.dispatchDraw(canvas);
-        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), pl.M(6.0f) + M2);
-        oo3 oo3Var = this.b;
-        oo3Var.r(canvas, rectF, 1, 1.0f);
-        rectF.set(getPaddingLeft(), (getHeight() - M3) - pl.M(6.0f), getWidth() - getPaddingRight(), getHeight() - M3);
-        oo3Var.r(canvas, rectF, 3, 1.0f);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = this.c;
-        ImageView imageView = this.d.C0;
-        int top = i5 - imageView.getTop();
-        super.onLayout(z, i, i2, i3, i4);
-        this.c = getHeight();
-        if (imageView.getVisibility() != 0 || getHeight() - imageView.getTop() == top) {
+    @Override // qj8, wj8
+    public final void L(int i, lmc lmcVar, final boolean z, final int i2, int i3, final boolean z2) {
+        b32 b32Var = this.b;
+        b32Var.u4 = true;
+        if (b32Var.d3 == null) {
             return;
         }
-        imageView.setTranslationY(imageView.getTranslationY() + ((getHeight() - imageView.getTop()) - top));
-        imageView.animate().translationY(0.0f).setDuration(320L).setInterpolator(j63.h).start();
+        final ct6 ct6Var = this.a;
+        ct6Var.s = lmcVar;
+        xj.X(b32Var.N2, 0L, b32Var.f0() + 1, new mkc() { // from class: r12
+            @Override // mkc
+            public final void a(Object obj) {
+                ArrayList arrayList = ChatAttachAlertPhotoLayout.M1;
+                arrayList.clear();
+                HashMap hashMap = ChatAttachAlertPhotoLayout.L1;
+                hashMap.clear();
+                arrayList.add(0);
+                hashMap.put(0, ct6Var);
+                s12.this.b.d3.C0(7, true, z, i2, 0, 0L, false, z2, ((Long) obj).longValue());
+            }
+        });
     }
 }

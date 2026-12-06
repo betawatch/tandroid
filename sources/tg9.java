@@ -1,7 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.app.RemoteInput;
+import android.os.Build;
+import android.os.Bundle;
+import java.util.HashSet;
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public interface tg9 {
-    void call();
+public final class tg9 {
+    public final String a;
+    public final Bundle b;
+    public final HashSet c;
+
+    public tg9(String str, Bundle bundle, HashSet hashSet) {
+        this.a = str;
+        this.b = bundle;
+        this.c = hashSet;
+    }
+
+    public static RemoteInput[] a(tg9[] tg9VarArr) {
+        if (tg9VarArr == null) {
+            return null;
+        }
+        RemoteInput[] remoteInputArr = new RemoteInput[tg9VarArr.length];
+        for (int i = 0; i < tg9VarArr.length; i++) {
+            tg9 tg9Var = tg9VarArr[i];
+            tg9Var.getClass();
+            RemoteInput.Builder addExtras = new RemoteInput.Builder("extra_voice_reply").setLabel(tg9Var.a).setChoices(null).setAllowFreeFormInput(true).addExtras(tg9Var.b);
+            if (Build.VERSION.SDK_INT >= 26) {
+                Iterator it = tg9Var.c.iterator();
+                while (it.hasNext()) {
+                    m10.j(addExtras, (String) it.next());
+                }
+            }
+            if (Build.VERSION.SDK_INT >= 29) {
+                js.s(addExtras);
+            }
+            remoteInputArr[i] = addExtras.build();
+        }
+        return remoteInputArr;
+    }
 }

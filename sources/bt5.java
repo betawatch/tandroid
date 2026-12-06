@@ -1,80 +1,28 @@
 // default package
 
-import j$.util.Collection;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class bt5 extends ls5 implements Collection, java.util.Collection {
-    public static final /* synthetic */ int d = 0;
-    public transient yf9 b;
-    public transient dt5 c;
+public final class bt5 {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    @Override // java.util.Collection
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof bt5)) {
-            return false;
-        }
-        bt5 bt5Var = (bt5) obj;
-        eg9 eg9Var = (eg9) this;
-        if (eg9Var.size() != bt5Var.size() || o().size() != bt5Var.o().size()) {
-            return false;
-        }
-        for (cx7 cx7Var : bt5Var.o()) {
-            if (eg9Var.e.b(cx7Var.a) != cx7Var.a()) {
-                return false;
-            }
-        }
-        return true;
+    public bt5(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override // ls5
-    public final rs5 h() {
-        yf9 yf9Var = this.b;
-        if (yf9Var != null) {
-            return yf9Var;
-        }
-        rs5 h = super.h();
-        this.b = (yf9) h;
-        return h;
-    }
-
-    @Override // java.util.Collection
-    public final int hashCode() {
-        return f7f.c(o());
-    }
-
-    @Override // ls5
-    public final int i(int i, Object[] objArr) {
-        khc it = o().iterator();
-        while (it.hasNext()) {
-            cx7 cx7Var = (cx7) it.next();
-            Arrays.fill(objArr, i, cx7Var.a() + i, cx7Var.a);
-            i += cx7Var.a();
-        }
-        return i;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
-    /* renamed from: n */
-    public final khc iterator() {
-        return new ys5(o().iterator());
-    }
-
-    public final dt5 o() {
-        dt5 dt5Var = this.c;
-        if (dt5Var == null) {
-            dt5Var = isEmpty() ? fg9.s : new at5(this, (byte) 0);
-            this.c = dt5Var;
-        }
-        return dt5Var;
-    }
-
-    @Override // java.util.AbstractCollection
-    public final String toString() {
-        return o().toString();
+    public final IllegalArgumentException a() {
+        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
+        Object obj = this.a;
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.b);
+        sb.append(" and ");
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.c);
+        return new IllegalArgumentException(sb.toString());
     }
 }

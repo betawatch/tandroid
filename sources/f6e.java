@@ -1,25 +1,19 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class f6e {
-    public static final f6e b;
-    public static final f6e c;
-    public final CancellationException a;
+public final class f6e implements IInterface {
+    public final IBinder a;
 
-    static {
-        if (vhf.d) {
-            c = null;
-            b = null;
-        } else {
-            c = new f6e(null);
-            b = new f6e(null);
-        }
+    public f6e(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    public f6e(CancellationException cancellationException) {
-        this.a = cancellationException;
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

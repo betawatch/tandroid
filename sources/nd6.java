@@ -1,265 +1,107 @@
 // default package
 
-import android.graphics.Typeface;
-import android.util.Pair;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.Comparator;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class nd6 implements Comparator {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class nd6 implements rd9, gkc {
+    public final /* synthetic */ rb8 a;
 
-    public /* synthetic */ nd6(byte b) {
-        this.a = b;
+    public /* synthetic */ nd6(rb8 rb8Var) {
+        this.a = rb8Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0039, code lost:
-    
-        if (r7 < r0) goto L40;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0044, code lost:
-    
-        if (r7 > r0) goto L40;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x004d, code lost:
-    
-        if (r7 < r8) goto L40;
-     */
-    @Override // java.util.Comparator
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int compare(Object obj, Object obj2) {
-        int compare;
-        int i;
+    @Override // rd9
+    public final void c(float f, float f2, int i, View view) {
         int i2;
         int i3;
         int i4;
-        int i5;
-        int i6;
-        switch (this.a) {
-            case 0:
-                return ((Integer) ((Pair) obj).first).intValue() - ((Integer) ((Pair) obj2).first).intValue();
-            case 1:
-                long j = nic.h(((Integer) obj).intValue()).Z;
-                long j2 = nic.h(((Integer) obj2).intValue()).Z;
-                if (j > j2) {
-                    return 1;
-                }
-                return j >= j2 ? 0 : -1;
-            case 2:
-                km5 km5Var = (km5) obj;
-                km5 km5Var2 = (km5) obj2;
-                int compare2 = Integer.compare(km5Var.b, km5Var2.b);
-                return compare2 == 0 ? Integer.compare(km5Var2.d, km5Var.d) : compare2;
-            case 3:
-                e97 e97Var = (e97) obj;
-                e97 e97Var2 = (e97) obj2;
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                int f1 = e97Var.f1();
-                int f12 = e97Var2.f1();
-                long j3 = e97Var.k.grouped_id;
-                long j4 = e97Var2.k.grouped_id;
-                if (f1 >= 0 || f12 >= 0) {
-                    if (j3 == 0 || j3 != j4) {
-                        return Integer.compare(f1, f12);
-                    }
-                    compare = Integer.compare(f12, f1);
-                } else {
-                    if (j3 == 0 || j3 != j4) {
-                        return Integer.compare(f12, f1);
-                    }
-                    compare = Integer.compare(f1, f12);
-                }
-                return -compare;
-            case 4:
-                double d = ((TLRPC.TL_topPeer) obj).rating;
-                double d2 = ((TLRPC.TL_topPeer) obj2).rating;
-                if (d <= d2) {
-                    return d < d2 ? 1 : 0;
-                }
-                return -1;
-            case 5:
-                double d3 = ((TLRPC.TL_topPeer) obj).rating;
-                double d4 = ((TLRPC.TL_topPeer) obj2).rating;
-                if (d3 <= d4) {
-                    return d3 < d4 ? 1 : 0;
-                }
-                return -1;
-            case 6:
-                double d5 = ((TLRPC.TL_topPeer) obj).rating;
-                double d6 = ((TLRPC.TL_topPeer) obj2).rating;
-                if (d5 <= d6) {
-                    return d5 < d6 ? 1 : 0;
-                }
-                return -1;
-            case 7:
-                int i7 = ((TLRPC.MessageEntity) obj).offset;
-                int i8 = ((TLRPC.MessageEntity) obj2).offset;
-                if (i7 > i8) {
-                    return 1;
-                }
-                return i7 >= i8 ? 0 : -1;
-            case 8:
-                return Integer.compare(((TLRPC.MessageEntity) obj).offset, ((TLRPC.MessageEntity) obj2).offset);
-            case 9:
-                int i9 = ((TLRPC.MessageEntity) obj).offset;
-                int i10 = ((TLRPC.MessageEntity) obj2).offset;
-                if (i9 > i10) {
-                    return 1;
-                }
-                return i9 >= i10 ? 0 : -1;
-            case 10:
-                return Double.compare(((TLRPC.TL_topPeer) obj2).rating, ((TLRPC.TL_topPeer) obj).rating);
-            case 11:
-                int i11 = ((TLRPC.MessageEntity) obj).offset;
-                int i12 = ((TLRPC.MessageEntity) obj2).offset;
-                if (i11 > i12) {
-                    return 1;
-                }
-                return i11 >= i12 ? 0 : -1;
-            case 12:
-                return ((String) obj2).length() - ((String) obj).length();
-            case 13:
-                return ((w87) obj).a - ((w87) obj2).a;
-            case 14:
-                return pl.A(((TLRPC.Updates) obj).pts, ((TLRPC.Updates) obj2).pts);
-            case 15:
-                return ((e97) obj2).f1() - ((e97) obj).f1();
-            case 16:
-                e97 e97Var3 = (e97) obj;
-                e97 e97Var4 = (e97) obj2;
-                if (e97Var3.k.date != e97Var4.k.date || e97Var3.f1() < 0 || e97Var4.f1() < 0) {
-                    i = e97Var4.k.date;
-                    i2 = e97Var3.k.date;
-                } else {
-                    i = e97Var4.f1();
-                    i2 = e97Var3.f1();
-                }
-                return i - i2;
-            case 17:
-                return ((e97) obj2).f1() - ((e97) obj).f1();
-            case 18:
-                TLRPC.Update update = (TLRPC.Update) obj;
-                TLRPC.Update update2 = (TLRPC.Update) obj2;
-                int V1 = kh7.V1(update);
-                int V12 = kh7.V1(update2);
-                if (V1 != V12) {
-                    return pl.A(V1, V12);
-                }
-                if (V1 == 0) {
-                    return pl.A(kh7.T1(update), kh7.T1(update2));
-                }
-                if (V1 == 1) {
-                    return pl.A(update instanceof TL_update.TL_updateNewEncryptedMessage ? ((TL_update.TL_updateNewEncryptedMessage) update).qts : 0, update2 instanceof TL_update.TL_updateNewEncryptedMessage ? ((TL_update.TL_updateNewEncryptedMessage) update2).qts : 0);
-                }
-                if (V1 == 2) {
-                    long S1 = kh7.S1(update);
-                    long S12 = kh7.S1(update2);
-                    if (S1 == S12) {
-                        return pl.A(kh7.T1(update), kh7.T1(update2));
-                    }
-                    Typeface typeface = pl.a;
-                    if (S1 != S12) {
-                        return S1 > S12 ? 1 : -1;
-                    }
-                }
-                return 0;
-            case 19:
-                TLRPC.TL_savedReactionTag tL_savedReactionTag = (TLRPC.TL_savedReactionTag) obj;
-                TLRPC.TL_savedReactionTag tL_savedReactionTag2 = (TLRPC.TL_savedReactionTag) obj2;
-                int i13 = tL_savedReactionTag.count;
-                int i14 = tL_savedReactionTag2.count;
-                return i13 == i14 ? Long.compare(kh7.P1(tL_savedReactionTag2.reaction) ^ Long.MIN_VALUE, kh7.P1(tL_savedReactionTag.reaction) ^ Long.MIN_VALUE) : i14 - i13;
-            case 20:
-                TLRPC.TL_savedReactionTag tL_savedReactionTag3 = (TLRPC.TL_savedReactionTag) obj;
-                TLRPC.TL_savedReactionTag tL_savedReactionTag4 = (TLRPC.TL_savedReactionTag) obj2;
-                int i15 = tL_savedReactionTag3.count;
-                int i16 = tL_savedReactionTag4.count;
-                return i15 == i16 ? Long.compare(kh7.P1(tL_savedReactionTag4.reaction) ^ Long.MIN_VALUE, kh7.P1(tL_savedReactionTag3.reaction) ^ Long.MIN_VALUE) : i16 - i15;
-            case 21:
-                int i17 = ((qg7) obj).f;
-                int i18 = ((qg7) obj2).f;
-                if (i17 > i18) {
-                    return 1;
-                }
-                return i17 >= i18 ? 0 : -1;
-            case 22:
-                TLRPC.Updates updates = (TLRPC.Updates) obj;
-                TLRPC.Updates updates2 = (TLRPC.Updates) obj2;
-                return pl.A(updates instanceof TLRPC.TL_updatesCombined ? updates.seq_start : updates.seq, updates2 instanceof TLRPC.TL_updatesCombined ? updates2.seq_start : updates2.seq);
-            case 23:
-                return pl.A(((TLRPC.Updates) obj).pts, ((TLRPC.Updates) obj2).pts);
-            case 24:
-                return pl.A(((TLRPC.Updates) obj).pts, ((TLRPC.Updates) obj2).pts);
-            case 25:
-                int i19 = ((qg7) obj).f;
-                int i20 = ((qg7) obj2).f;
-                if (i19 > i20) {
-                    return 1;
-                }
-                return i19 >= i20 ? 0 : -1;
-            case 26:
-                int i21 = ((qg7) obj).f;
-                int i22 = ((qg7) obj2).f;
-                if (i21 > i22) {
-                    return 1;
-                }
-                return i21 >= i22 ? 0 : -1;
-            case 27:
-                int i23 = ((mn3) obj).b;
-                int i24 = ((mn3) obj2).b;
-                if (i23 < i24) {
-                    return 1;
-                }
-                return i23 <= i24 ? 0 : -1;
-            case 28:
-                TLRPC.Message message = (TLRPC.Message) obj;
-                TLRPC.Message message2 = (TLRPC.Message) obj2;
-                if (e97.g3(message.id) || e97.g3(message2.id)) {
-                    int i25 = message.date;
-                    int i26 = message2.date;
-                    if (i25 > i26) {
-                        return -1;
-                    }
-                    if (i25 >= i26) {
-                        if (e97.g3(message.id) && !e97.g3(message2.id)) {
-                            return -1;
-                        }
-                        if ((e97.g3(message.id) || !e97.g3(message2.id)) && (i3 = message.id) <= (i4 = message2.id)) {
-                            if (i3 < i4) {
-                                return -1;
-                            }
-                            return 0;
-                        }
-                    }
-                    return 1;
-                }
-                int i27 = message.id;
-                if (i27 <= 0 || (i6 = message2.id) <= 0) {
-                    if (i27 >= 0 || (i5 = message2.id) >= 0) {
-                        int i28 = message.date;
-                        int i29 = message2.date;
-                        if (i28 > i29) {
-                            return -1;
-                        }
-                    } else if (i27 < i5) {
-                        return -1;
-                    }
-                } else if (i27 > i6) {
-                    return -1;
-                }
+        rb8 rb8Var = this.a;
+        xu xuVar = rb8Var.c;
+        ArrayList arrayList = rb8Var.r;
+        ee6 ee6Var = ((ce6) view).f;
+        int i5 = rb8Var.O;
+        int currentTime = ConnectionsManager.getInstance(i5).getCurrentTime();
+        HashSet hashSet = new HashSet();
+        int i6 = 0;
+        int i7 = 0;
+        while (true) {
+            if (i7 >= ee6Var.f.size()) {
                 break;
-            default:
-                return Integer.compare(((e97) obj).f1(), ((e97) obj2).f1());
+            }
+            de6 de6Var = (de6) ee6Var.f.get(i7);
+            long j = de6Var.g;
+            if (j > 0 && currentTime - de6Var.d <= nk5.b(i5, (int) j, 0)) {
+                hashSet.add(Integer.valueOf(de6Var.a));
+            }
+            i7++;
         }
+        ne6 ne6Var = rb8Var.Q;
+        long m = ne6Var != null ? ne6Var.m() : 0L;
+        int i8 = 0;
+        int i9 = 0;
+        while (true) {
+            i2 = -1;
+            if (i8 >= arrayList.size()) {
+                i3 = -1;
+                break;
+            }
+            de6 de6Var2 = (de6) arrayList.get(i8);
+            if (de6Var2.b || !de6Var2.e || de6Var2.g >= m) {
+                if (!hashSet.contains(Integer.valueOf(de6Var2.a)) || (rb8Var.x == ee6Var.b && (i4 = rb8Var.y) != 0 && de6Var2.a >= i4)) {
+                    i9++;
+                }
+            }
+            i8++;
+        }
+        if (i3 < 0) {
+            int i10 = 0;
+            while (true) {
+                if (i6 >= arrayList.size()) {
+                    break;
+                }
+                de6 de6Var3 = (de6) arrayList.get(i6);
+                if (de6Var3.b || !de6Var3.e || de6Var3.g >= m) {
+                    if (hashSet.contains(Integer.valueOf(de6Var3.a))) {
+                        i2 = de6Var3.a;
+                        break;
+                    }
+                    i10++;
+                }
+                i6++;
+            }
+            i9 = i10;
+        } else {
+            i2 = i3;
+        }
+        if (i2 < 0) {
+            return;
+        }
+        rb8Var.x = ee6Var.b;
+        rb8Var.y = i2;
+        rb8Var.E = true;
+        ne9 itemAnimator = xuVar.getItemAnimator();
+        xuVar.setItemAnimator(null);
+        rb8Var.d.h1(i9, xuVar.getHeight() / 2, true);
+        rb8Var.e.g(i9);
+        xuVar.setItemAnimator(itemAnimator);
     }
 
-    public /* synthetic */ nd6(kh7 kh7Var, byte b) {
-        this.a = b;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // gkc
+    public final Object f(Integer num, Object obj) {
+        return this.a.f((Long) obj);
+    }
+
+    @Override // rd9
+    public final boolean o0(View view) {
+        return false;
+    }
+
+    @Override // rd9
+    public final void Q(View view, float f, float f2) {
     }
 }

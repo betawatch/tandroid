@@ -1,50 +1,36 @@
 // default package
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class d82 implements s42 {
-    public final /* synthetic */ fkc a;
-    public final /* synthetic */ e51 b;
-    public final /* synthetic */ e c;
+public final class d82 extends qj8 {
+    public boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ t82 c;
 
-    public d82(e51 e51Var, fkc fkcVar, e eVar) {
-        this.a = fkcVar;
-        this.b = e51Var;
-        this.c = eVar;
+    public d82(t82 t82Var, int i) {
+        this.c = t82Var;
+        this.b = i;
     }
 
-    @Override // s42
-    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        if (!arrayList.isEmpty()) {
-            this.a.a(new pn8((String) arrayList.get(0)));
-        }
-        this.b.W(true);
-    }
-
-    @Override // s42
-    public final void n(ArrayList arrayList, boolean z, int i, long j) {
-        if (!arrayList.isEmpty()) {
-            this.a.a(new qn8((jea) arrayList.get(0)));
-        }
-        this.b.W(true);
-    }
-
-    @Override // s42
-    public final void z() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.c.getParentActivity().startActivityForResult(intent, 28);
-        } catch (Exception e) {
-            ef4.g(e, true);
+    @Override // qj8, wj8
+    public final void C() {
+        if (this.a) {
+            this.c.r0(this.b);
         }
     }
 
-    @Override // s42
-    public final void T() {
+    @Override // qj8, wj8
+    public final void I() {
+        this.c.v0(this.b, null);
+    }
+
+    @Override // qj8, wj8
+    public final void W() {
+        this.a = true;
+    }
+
+    @Override // qj8, wj8
+    public final boolean y() {
+        return false;
     }
 }

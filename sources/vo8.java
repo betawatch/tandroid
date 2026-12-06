@@ -1,76 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class vo8 extends ld2 {
-    private final Path Pd;
-    public final Paint Qd;
-    public final /* synthetic */ byte[] Rd;
-    public final /* synthetic */ int Sd;
-    public final /* synthetic */ int Td;
-    public final /* synthetic */ xo8 Ud;
+public final /* synthetic */ class vo8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fp8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vo8(xo8 xo8Var, Context context, int i, hvb hvbVar, byte[] bArr, int i2, int i3) {
-        super(context, i, false, null, hvbVar);
-        this.Ud = xo8Var;
-        this.Rd = bArr;
-        this.Sd = i2;
-        this.Td = i3;
-        this.Pd = new Path();
-        this.Qd = new Paint(1);
+    public /* synthetic */ vo8(fp8 fp8Var, boolean z) {
+        this.a = (byte) 0;
+        this.b = fp8Var;
     }
 
-    @Override // ld2
-    public final void j1(Canvas canvas) {
-        this.V4 = 0;
-        this.W4 = this.T4.size() - 1;
-        this.X4 = (-pl.M(7.0f)) * this.Ud.E;
-        super.j1(canvas);
-    }
-
-    @Override // ld2, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        int Y1 = Y1(this.Rd);
-        float X1 = X1(Y1);
-        float W1 = W1(Y1);
-        RectF rectF = pl.P;
-        rectF.set(getPollButtonsLeft(), X1, getPollButtonsRight(), W1);
-        float f = rectF.top;
-        float M = pl.M(3.0f);
-        xo8 xo8Var = this.Ud;
-        rectF.top = pl.T1(M, xo8Var.W ? -pl.M(3.0f) : 0.0f, xo8Var.E) + f;
-        float f2 = rectF.bottom;
-        boolean z = xo8Var.W;
-        float M2 = pl.M(3.0f);
-        if (!z) {
-            M2 = pl.T1(M2, 0.0f, xo8Var.E);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        fp8 fp8Var = this.b;
+        switch (b) {
+            case 0:
+                ul.e3(new vo8(fp8Var, (byte) 3));
+                qd2 qd2Var = fp8Var.M;
+                if (qd2Var != null) {
+                    qd2Var.setVisibility(0);
+                    qd2 qd2Var2 = fp8Var.M;
+                    qd2Var2.f6 = null;
+                    qd2Var2.invalidate();
+                }
+                zu1 zu1Var = fp8Var.f0;
+                if (zu1Var != null) {
+                    ul.e3(zu1Var);
+                    fp8Var.f0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                fp8Var.b(false);
+                break;
+            case 2:
+                fp8Var.b(false);
+                break;
+            default:
+                fp8Var.c();
+                break;
         }
-        rectF.bottom = f2 + M2;
-        this.Pd.rewind();
-        this.Pd.addRoundRect(rectF, pl.M(8.0f), pl.M(8.0f), Path.Direction.CW);
-        Paint paint = this.Qd;
-        paint.setColor(0);
-        paint.setShadowLayer(pl.M(2.0f), 0.0f, pl.M(0.66f), lvb.p1(xo8Var.E * 0.2f, -16777216));
-        canvas.drawRoundRect(rectF, pl.M(8.0f), pl.M(8.0f), paint);
-        canvas.clipPath(this.Pd);
-        d1(canvas);
-        canvas.restore();
     }
 
-    @Override // ld2, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(this.Sd, this.Td);
-    }
-
-    @Override // ld2, android.view.View
-    public final void setPressed(boolean z) {
+    public /* synthetic */ vo8(fp8 fp8Var, byte b) {
+        this.a = b;
+        this.b = fp8Var;
     }
 }

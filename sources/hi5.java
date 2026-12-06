@@ -1,39 +1,72 @@
 // default package
 
-import android.util.SparseArray;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class hi5 {
-    public final j9c a;
-    public final boolean b;
-    public final boolean c;
-    public final lw4 f;
-    public byte[] g;
-    public int h;
-    public int i;
-    public long j;
-    public long l;
-    public long p;
-    public long q;
-    public boolean r;
-    public boolean s;
-    public final SparseArray d = new SparseArray();
-    public final SparseArray e = new SparseArray();
-    public gi5 m = new gi5();
-    public gi5 n = new gi5();
-    public boolean k = false;
-    public boolean o = false;
+    public static final byte[] e = {0, 0, 1};
+    public byte[] a;
+    public int b;
+    public int c;
+    public boolean d;
 
-    public hi5(j9c j9cVar, boolean z, boolean z2) {
-        this.a = j9cVar;
-        this.b = z;
-        this.c = z2;
-        byte[] bArr = new byte[128];
-        this.g = bArr;
-        this.f = new lw4(bArr, 0, 0);
-        gi5 gi5Var = this.n;
-        gi5Var.b = false;
-        gi5Var.a = false;
+    public final void a(int i, int i2, byte[] bArr) {
+        if (this.d) {
+            int i3 = i2 - i;
+            byte[] bArr2 = this.a;
+            int length = bArr2.length;
+            int i4 = this.b + i3;
+            if (length < i4) {
+                bArr2 = Arrays.copyOf(bArr2, i4 << 1);
+                this.a = bArr2;
+            }
+            System.arraycopy(bArr, i, bArr2, this.b, i3);
+            this.b += i3;
+        }
+    }
+
+    public final int b() {
+        int i;
+        int i2;
+        if (this.d || (i2 = (i = this.c) + 4) > this.b) {
+            this.d = true;
+            return 0;
+        }
+        byte[] bArr = this.a;
+        int i3 = (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+        this.c = i2;
+        return i3;
+    }
+
+    public final String c() {
+        int i;
+        int i2;
+        int i3;
+        if (this.d || (i = this.c) >= (i2 = this.b)) {
+            this.d = true;
+            return null;
+        }
+        byte[] bArr = this.a;
+        int i4 = bArr[i] & 255;
+        if (i4 != 254) {
+            i3 = 1;
+        } else {
+            if (i + 4 > i2) {
+                this.d = true;
+                return null;
+            }
+            i4 = (bArr[i + 1] & 255) | ((bArr[i + 2] & 255) << 8) | ((bArr[i + 3] & 255) << 16);
+            i3 = 4;
+        }
+        int i5 = (i3 + i4 + 3) & (-4);
+        if (i + i5 > i2) {
+            this.d = true;
+            return null;
+        }
+        String str = new String(bArr, i + i3, i4, StandardCharsets.UTF_8);
+        this.c += i5;
+        return str;
     }
 }

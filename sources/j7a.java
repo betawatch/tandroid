@@ -1,25 +1,40 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class j7a extends FrameLayout {
-    public FrameLayout a;
-    public aj b;
-    public dr8 c;
-    public String d;
-    public ValueAnimator e;
-    public float f;
-    public Boolean h;
-    public ValueAnimator n;
+public final class j7a extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Integer b;
 
-    @Override // android.widget.FrameLayout, android.view.View
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ j7a(Context context, Integer num, byte b) {
+        super(context);
+        this.a = b;
+        this.b = num;
+    }
+
+    @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        setPadding(pl.M(5.0f), pl.M(8.0f), pl.M(5.0f), pl.M(8.0f));
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + pl.M(44.0f), TLObject.FLAG_30));
+        byte b = this.a;
+        Integer num = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    break;
+                }
+                break;
+            default:
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,27 +1,42 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class fg4 extends xy2 {
-    public hg4 a;
-    public of4 b;
-    public boolean c;
-    public /* synthetic */ Object d;
-    public final /* synthetic */ hg4 e;
-    public int f;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class fg4 {
+    public final int a;
+    public final TLRPC.Document b;
+    public final String c;
+    public final k97 d;
+    public final String e;
+    public boolean f;
+    public boolean g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fg4(hg4 hg4Var, xy2 xy2Var) {
-        super(xy2Var);
-        this.e = hg4Var;
+    public fg4(int i, k97 k97Var, TLRPC.Document document, String str) {
+        this.a = i;
+        this.d = k97Var;
+        this.b = document;
+        this.c = str;
+        this.e = TextUtils.isEmpty(str) ? df4.s(null, document) : str;
+        a();
     }
 
-    @Override // og0
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= TLObject.FLAG_31;
-        return this.e.a(null, this);
+    public final void a() {
+        boolean z = false;
+        String str = this.c;
+        boolean u = str != null ? iq1.u(str) : false;
+        int i = this.a;
+        if (!u) {
+            df4.H(i);
+            u = df4.K(this.b).exists();
+        }
+        this.f = u;
+        String str2 = this.e;
+        if (!TextUtils.isEmpty(str2) && df4.H(i).U(str2)) {
+            z = true;
+        }
+        this.g = z;
     }
 }

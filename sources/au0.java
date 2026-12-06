@@ -1,102 +1,56 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class au0 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ju0 b;
-    public final /* synthetic */ long c;
+public final class au0 extends x08 {
+    public final /* synthetic */ byte M;
+    public final /* synthetic */ Object N;
 
-    public /* synthetic */ au0(ju0 ju0Var, long j, byte b) {
-        this.a = b;
-        this.b = ju0Var;
-        this.c = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ au0(byte b, Context context, Object obj) {
+        super(context, null);
+        this.M = b;
+        this.N = obj;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        byte b = this.M;
+        Object obj = this.N;
+        switch (b) {
             case 0:
-                final byte b = 1;
-                final ju0 ju0Var = this.b;
-                final long j = this.c;
-                pl.e3(new Runnable() { // from class: cu0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b2 = b;
-                        long j2 = j;
-                        TLObject tLObject2 = tLObject;
-                        ju0 ju0Var2 = ju0Var;
-                        switch (b2) {
-                            case 0:
-                                boolean z = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
-                                HashMap hashMap = ju0Var2.e;
-                                if (z) {
-                                    hashMap.put(Long.valueOf(j2), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                } else {
-                                    hashMap.put(Long.valueOf(j2), null);
-                                }
-                                ju0Var2.d.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
-                                rt7.f(ju0Var2.a).k(rt7.F3, Long.valueOf(j2));
-                                break;
-                            default:
-                                boolean z2 = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
-                                HashMap hashMap2 = ju0Var2.c;
-                                if (z2) {
-                                    hashMap2.put(Long.valueOf(j2), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                } else {
-                                    hashMap2.put(Long.valueOf(j2), null);
-                                }
-                                ju0Var2.b.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
-                                rt7.f(ju0Var2.a).k(rt7.F3, Long.valueOf(j2));
-                                break;
-                        }
+                eu0 eu0Var = (eu0) obj;
+                bu0 bu0Var = eu0Var.a0;
+                if (bu0Var != null && !bu0Var.isFocusable()) {
+                    eu0Var.a0.setFocusable(true);
+                    eu0Var.a0.setFocusableInTouchMode(true);
+                    int H1 = eu0Var.e.H1(1);
+                    if (H1 >= 0 && H1 < eu0Var.e.h3.E.size()) {
+                        eu0Var.e.G0();
+                        eu0Var.e.C0(H1);
                     }
-                });
+                    eu0Var.a0.requestFocus();
+                }
                 break;
             default:
-                final byte b2 = 0;
-                final ju0 ju0Var2 = this.b;
-                final long j2 = this.c;
-                pl.e3(new Runnable() { // from class: cu0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b22 = b2;
-                        long j22 = j2;
-                        TLObject tLObject2 = tLObject;
-                        ju0 ju0Var22 = ju0Var2;
-                        switch (b22) {
-                            case 0:
-                                boolean z = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
-                                HashMap hashMap = ju0Var22.e;
-                                if (z) {
-                                    hashMap.put(Long.valueOf(j22), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                } else {
-                                    hashMap.put(Long.valueOf(j22), null);
-                                }
-                                ju0Var22.d.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
-                                rt7.f(ju0Var22.a).k(rt7.F3, Long.valueOf(j22));
-                                break;
-                            default:
-                                boolean z2 = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
-                                HashMap hashMap2 = ju0Var22.c;
-                                if (z2) {
-                                    hashMap2.put(Long.valueOf(j22), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                } else {
-                                    hashMap2.put(Long.valueOf(j22), null);
-                                }
-                                ju0Var22.b.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
-                                rt7.f(ju0Var22.a).k(rt7.F3, Long.valueOf(j22));
-                                break;
-                        }
+                pk1 pk1Var = (pk1) obj;
+                mhc mhcVar = pk1Var.X0;
+                bu0 bu0Var2 = pk1Var.O0;
+                if (bu0Var2 != null && !bu0Var2.isFocusable()) {
+                    bu0Var2.setFocusable(true);
+                    bu0Var2.setFocusableInTouchMode(true);
+                    int H12 = mhcVar.H1(3);
+                    if (H12 >= 0 && H12 < mhcVar.h3.E.size()) {
+                        mhcVar.G0();
+                        mhcVar.C0(H12);
                     }
-                });
+                    bu0Var2.requestFocus();
+                }
                 break;
         }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

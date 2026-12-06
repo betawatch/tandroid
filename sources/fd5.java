@@ -1,33 +1,38 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class fd5 extends cg5 {
-    public final /* synthetic */ id5 h0;
+public final /* synthetic */ class fd5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gd5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fd5(id5 id5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.h0 = id5Var;
+    public /* synthetic */ fd5(gd5 gd5Var, byte b) {
+        this.a = b;
+        this.b = gd5Var;
     }
 
-    @Override // cg5
-    public final void d(cg5 cg5Var) {
-        nd5 nd5Var = this.h0.N;
-        nd5 nd5Var2 = nd5.o5;
-        nd5Var.v1(cg5Var);
-    }
-
-    @Override // cg5, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (pl.Q1()) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(pl.M(420.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
-        } else {
-            super.onMeasure(i, i2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        gd5 gd5Var = this.b;
+        switch (b) {
+            case 0:
+                vb vbVar = gd5Var.b;
+                if (vbVar != null) {
+                    vbVar.setVisibility(0);
+                }
+                ul.f3(new fd5(gd5Var, (byte) 2), 16L);
+                break;
+            case 1:
+                vb vbVar2 = gd5Var.b;
+                if (vbVar2 != null) {
+                    vbVar2.setVisibility(4);
+                    break;
+                }
+                break;
+            default:
+                gd5Var.b();
+                break;
         }
     }
 }

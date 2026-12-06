@@ -1,32 +1,33 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class yid extends c4 {
-    public static final Parcelable.Creator<yid> CREATOR = new shd((byte) 14);
-    public final boolean a;
+public final class yid extends er2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ gr2 h;
 
-    public yid(boolean z) {
-        this.a = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ yid(gr2 gr2Var, byte b) {
+        super(gr2Var, (byte) 0);
+        this.f = b;
+        this.h = gr2Var;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof yid) && this.a == ((yid) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        q6f.s(parcel, r);
+    @Override // er2
+    public final Object b(int i) {
+        byte b = this.f;
+        gr2 gr2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = gr2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new pkd(gr2Var, i);
+            default:
+                Object[] objArr2 = gr2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
+        }
     }
 }

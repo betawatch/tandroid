@@ -1,44 +1,103 @@
 // default package
 
+import android.content.Context;
+import android.graphics.PorterDuff;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class e3a extends lb9 {
-    public final /* synthetic */ f3a g0;
+public abstract class e3a extends FrameLayout implements kvb {
+    public final View a;
+    public final ImageView b;
+    public final f7 c;
+    public final bu0 d;
+    public final nvb e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e3a(f3a f3aVar, int i, View view, TLRPC.TL_reactionCount tL_reactionCount, hvb hvbVar) {
-        super(null, i, view, tL_reactionCount, true, hvbVar);
-        this.g0 = f3aVar;
+    public e3a(Context context, float f, nvb nvbVar) {
+        super(context);
+        this.e = nvbVar;
+        View view = new View(context);
+        this.a = view;
+        view.setBackgroundDrawable(svb.b0(ul.M(18.0f), svb.w0(svb.O5, nvbVar)));
+        addView(view, n0f.i(-1.0f, 36.0f, 8388659, f, 11.0f, f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setImageResource(R.drawable.smiles_inputsearch);
+        qwb.s(imageView, svb.Q5, nvbVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, n0f.i(36.0f, 36.0f, 8388659, f + 2.0f, 11.0f, 0.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.b = imageView2;
+        imageView2.setScaleType(scaleType);
+        f7 f7Var = new f7(this, (byte) 3);
+        this.c = f7Var;
+        imageView2.setImageDrawable(f7Var);
+        f7Var.f = ul.M(7.0f);
+        imageView2.setScaleX(0.1f);
+        imageView2.setScaleY(0.1f);
+        imageView2.setAlpha(0.0f);
+        addView(imageView2, n0f.i(36.0f, 36.0f, 8388661, f, 11.0f, f, 0.0f));
+        imageView2.setOnClickListener(new gu8(this, (byte) 17));
+        bu0 bu0Var = new bu0(this, context);
+        this.d = bu0Var;
+        bu0Var.setTextSize(1, 16.0f);
+        qwb.D(bu0Var, svb.P5, nvbVar);
+        qwb.X(bu0Var, svb.R5, nvbVar);
+        bu0Var.setBackgroundDrawable(null);
+        bu0Var.setPadding(0, 0, 0, 0);
+        bu0Var.setMaxLines(1);
+        bu0Var.setLines(1);
+        bu0Var.setSingleLine(true);
+        bu0Var.setGravity(n0f.y() | 16);
+        bu0Var.setImeOptions(268435459);
+        qwb.l(bu0Var, 30, svb.Bi, nvbVar);
+        bu0Var.setCursorSize(ul.M(20.0f));
+        bu0Var.setCursorWidth(1.5f);
+        float f2 = f + 2.0f;
+        addView(bu0Var, n0f.i(-1.0f, 40.0f, 8388659, f2 + 38.0f, 9.0f, f2 + 30.0f, 0.0f));
+        bu0Var.addTextChangedListener(new fm6(this, (byte) 8));
+        bu0Var.setOnEditorActionListener(new t6(this, (byte) 21));
     }
 
-    @Override // lb9
-    public final boolean e() {
-        return this.v > 0 || this.t || this.E.l != 1.0f;
+    public abstract void a(String str);
+
+    public ml2 getProgressDrawable() {
+        return this.c;
     }
 
-    @Override // lb9
-    public final boolean h() {
-        return !e();
+    public View getSearchBackground() {
+        return this.a;
     }
 
-    @Override // lb9
-    public final int i() {
-        return 18;
+    public EditTextBoldCursor getSearchEditText() {
+        return this.d;
     }
 
-    @Override // lb9
-    public final void r(float f) {
-        int i = this.h;
-        f3a f3aVar = this.g0;
-        boolean z = f3aVar.e;
-        g3a g3aVar = f3aVar.s;
-        this.M = mo2.f(f, i, lvb.v0(z ? lvb.wk : lvb.mb, g3aVar.c));
-        int f2 = mo2.f(f, this.f, f3aVar.e ? lvb.v0(lvb.tk, g3aVar.c) : 0);
-        this.N = f2;
-        this.M = lvb.v(f2, this.M);
-        this.O = mo2.f(f, this.g, f3aVar.e ? 1526726655 : lvb.v0(lvb.nb, g3aVar.c));
+    public void setHint(String str) {
+        this.d.setHint(str);
+    }
+
+    @Override // kvb
+    public final void updateColors() {
+        View view = this.a;
+        if (view != null) {
+            try {
+                svb.C1(svb.w0(svb.O5, this.e), view.getBackground());
+                view.invalidate();
+            } catch (Exception e) {
+                if4.g(e, true);
+                return;
+            }
+        }
+        invalidate();
+    }
+
+    @Override // kvb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

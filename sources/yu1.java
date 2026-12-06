@@ -1,38 +1,22 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yu1 implements tj7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public abstract class yu1 extends ce9 implements beb {
+    public final /* synthetic */ gw1 g3;
 
-    public /* synthetic */ yu1(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yu1(gw1 gw1Var, Context context, ew1 ew1Var) {
+        super(context, ew1Var);
+        this.g3 = gw1Var;
     }
 
-    @Override // tj7
-    public final void a(int i) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.Document document = (TLRPC.Document) obj;
-                bw1 bw1Var = ((lv1) obj2).a;
-                if (i > 0 && bw1Var.getParentActivity() != null && bw1Var.fragmentView != null) {
-                    c41.b0(bw1Var).m(e97.K3(document) ? b41.H : b41.J, i, 0, 0, bw1Var.Da).j();
-                    break;
-                }
-                break;
-            default:
-                ((int[]) obj2)[0] = i;
-                ((xd2) obj).run();
-                break;
-        }
+    @Override // beb
+    public final void b(int[] iArr) {
+        gw1 gw1Var = this.g3;
+        iArr[0] = ((int) gw1Var.R9) - ul.M(4.0f);
+        iArr[1] = to9.f(3.0f, gw1Var.A0.getPaddingBottom(), gw1Var.A0.getMeasuredHeight());
     }
 }

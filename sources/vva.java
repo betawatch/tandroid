@@ -1,11 +1,42 @@
 // default package
 
-import android.view.ViewGroup;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class vva {
-    public abstract void a(ViewGroup viewGroup);
+public final class vva extends o3 {
+    public static final /* synthetic */ xu4 f;
+    public static final /* synthetic */ xu4 h;
+    public float e;
 
-    public abstract void b();
+    static {
+        ya4 ya4Var = new ya4(vva.class, "SoundMediaHeaderBox.java");
+        f = ya4Var.e(ya4Var.d("getBalance", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "float"));
+        h = ya4Var.e(ya4Var.d("toString", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "java.lang.String"));
+    }
+
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.e = pye.e(byteBuffer);
+        pye.f(byteBuffer);
+    }
+
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        rye.c(byteBuffer, this.e);
+        rye.d(0, byteBuffer);
+    }
+
+    public final String toString() {
+        z6d b = ya4.b(h, this, this);
+        bj9.a().getClass();
+        bj9.b(b);
+        StringBuilder sb = new StringBuilder("SoundMediaHeaderBox[balance=");
+        iq1.s(ya4.b(f, this, this));
+        sb.append(this.e);
+        sb.append("]");
+        return sb.toString();
+    }
 }

@@ -1,30 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class jrd extends bnd {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public abstract class jrd {
+    public static final eb4 a;
+    public static final eb4[] b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public jrd(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        xff.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r ? 1 : 0;
+    static {
+        eb4 eb4Var = new eb4("auth_api_credentials_begin_sign_in", 9L);
+        eb4 eb4Var2 = new eb4("auth_api_credentials_sign_out", 2L);
+        a = eb4Var2;
+        b = new eb4[]{eb4Var, eb4Var2, new eb4("auth_api_credentials_authorize", 1L), new eb4("auth_api_credentials_revoke_access", 1L), new eb4("auth_api_credentials_save_password", 4L), new eb4("auth_api_credentials_get_sign_in_intent", 6L), new eb4("auth_api_credentials_save_account_linking_token", 3L), new eb4("auth_api_credentials_get_phone_number_hint_intent", 3L)};
     }
 }

@@ -1,49 +1,32 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Arrays;
+import android.os.Build;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class wo extends zp5 {
+public abstract class wo {
+    public static final HashSet c = new HashSet();
+    public final String a;
     public final String b;
-    public final String c;
-    public final short d;
-    public final byte[] e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public wo(int i, String str, String str2, byte[] bArr) {
-        super("APIC");
-        this.b = str;
-        this.c = str2;
-        this.d = i;
-        this.e = bArr;
+    public wo(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        c.add(this);
     }
 
-    @Override // zp5, jk7
-    public final void b(tx6 tx6Var) {
-        tx6Var.a(this.d, this.e);
+    public boolean a() {
+        return Build.VERSION.SDK_INT >= 33;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
+    public boolean b() {
+        HashSet hashSet = uo.a;
+        String str = this.b;
+        if (hashSet.contains(str)) {
             return true;
         }
-        if (obj == null || wo.class != obj.getClass()) {
-            return false;
-        }
-        wo woVar = (wo) obj;
-        return this.d == woVar.d && this.b.equals(woVar.b) && Objects.equals(this.c, woVar.c) && Arrays.equals(this.e, woVar.e);
-    }
-
-    public final int hashCode() {
-        int j = zt2.j((527 + this.d) * 31, 31, this.b);
-        String str = this.c;
-        return Arrays.hashCode(this.e) + ((j + (str != null ? str.hashCode() : 0)) * 31);
-    }
-
-    @Override // zp5
-    public final String toString() {
-        return this.a + ": mimeType=" + this.b + ", description=" + this.c;
+        String str2 = Build.TYPE;
+        return ("eng".equals(str2) || "userdebug".equals(str2)) && hashSet.contains(str.concat(":dev"));
     }
 }

@@ -1,33 +1,40 @@
 // default package
 
-import java.util.concurrent.FutureTask;
-import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class f0d implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicBoolean b;
-    public final /* synthetic */ FutureTask c;
+    public final /* synthetic */ WalletEngine2 b;
+    public final /* synthetic */ byte[] c;
+    public final /* synthetic */ g95 d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ fkc f;
 
-    public /* synthetic */ f0d(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
+    public /* synthetic */ f0d(WalletEngine2 walletEngine2, byte[] bArr, g95 g95Var, String str, fkc fkcVar, byte b) {
         this.a = b;
-        this.b = atomicBoolean;
-        this.c = futureTask;
+        this.b = walletEngine2;
+        this.c = bArr;
+        this.d = g95Var;
+        this.e = str;
+        this.f = fkcVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        FutureTask futureTask = this.c;
-        AtomicBoolean atomicBoolean = this.b;
+        fkc fkcVar = this.f;
+        String str = this.e;
+        g95 g95Var = this.d;
+        byte[] bArr = this.c;
+        WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                WalletEngine2.lambda$emulateSend$21(atomicBoolean, futureTask);
+                walletEngine2.lambda$signMessage$14(bArr, g95Var, str, fkcVar);
                 break;
             default:
-                WalletEngine2.lambda$emulateSendNFT$26(atomicBoolean, futureTask);
+                walletEngine2.lambda$prepareTonConnectTransfer$5(bArr, g95Var, str, fkcVar);
                 break;
         }
     }

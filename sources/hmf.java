@@ -1,31 +1,14 @@
 // default package
 
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class hmf extends bcd {
-    public final dp5 Z(ix7 ix7Var, String str, int i, ix7 ix7Var2) {
-        Parcel R = R();
-        ltd.b(R, ix7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        ltd.b(R, ix7Var2);
-        Parcel P = P(R, 2);
-        dp5 T = ix7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
+public final class hmf extends gcd {
+    public final /* synthetic */ tde b;
 
-    public final dp5 a0(ix7 ix7Var, String str, int i, ix7 ix7Var2) {
-        Parcel R = R();
-        ltd.b(R, ix7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        ltd.b(R, ix7Var2);
-        Parcel P = P(R, 3);
-        dp5 T = ix7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hmf(tde tdeVar) {
+        super((byte) 11, false);
+        this.b = tdeVar;
+        attachInterface(this, "com.google.android.gms.safetynet.internal.ISafetyNetCallbacks");
     }
 }

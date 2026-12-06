@@ -1,24 +1,21 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+import android.graphics.drawable.ShapeDrawable;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class y9c extends c4 {
-    public static final Parcelable.Creator<y9c> CREATOR = new shd((byte) 25);
-    public int a;
-    public String b;
-    public String c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class y9c extends ShapeDrawable.ShaderFactory {
+    public final /* synthetic */ yp5 a;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        int i2 = this.a;
-        q6f.q(parcel, 1, 4);
-        parcel.writeInt(i2);
-        q6f.l(parcel, 2, this.b);
-        q6f.l(parcel, 3, this.c);
-        q6f.s(parcel, r);
+    public y9c(yp5 yp5Var) {
+        this.a = yp5Var;
+    }
+
+    @Override // android.graphics.drawable.ShapeDrawable.ShaderFactory
+    public final Shader resize(int i, int i2) {
+        yp5 yp5Var = this.a;
+        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, yp5Var.a, yp5Var.b, Shader.TileMode.CLAMP);
     }
 }

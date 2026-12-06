@@ -1,107 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class lu2 extends y11 {
-    public final w11 G;
+import android.content.SharedPreferences;
+import j$.util.DesugarCollections;
+import java.util.HashSet;
+import java.util.Set;
+import org.telegram.tgnet.TLRPC;
 
-    public lu2(int i, w11 w11Var) {
-        super(i);
-        this.G = w11Var;
-        if (w11Var != w11.a) {
-            if (i >= 1) {
-                return;
-            }
-            rla.j(tg4.o(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
-            throw null;
-        }
-        throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + hf9.a(y11.class).b() + " instead").toString());
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final class lu2 extends yt2 {
+    public final Set d;
+    public final int e;
+    public volatile Set f;
+
+    public lu2(String str, Set set, int i) {
+        super(str);
+        Set unmodifiableSet = DesugarCollections.unmodifiableSet(new HashSet(set));
+        this.d = unmodifiableSet;
+        this.e = i;
+        this.f = unmodifiableSet;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x00b2, code lost:
-    
-        return r8;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object G(Object obj, boolean z) {
-        w11 w11Var = this.G;
-        w11 w11Var2 = w11.c;
-        vgc vgcVar = vgc.a;
-        if (w11Var == w11Var2) {
-            Object d = super.d(obj);
-            return (!(d instanceof pk1) || (d instanceof ok1)) ? d : vgcVar;
+    @Override // yt2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        String str;
+        if (!(jSONValue instanceof TLRPC.TL_jsonArray)) {
+            return false;
         }
-        Object obj2 = a21.d;
-        rk1 rk1Var = (rk1) rx.a.getObjectVolatile(this, y11.E);
-        while (true) {
-            long andIncrement = y11.b.getAndIncrement(this);
-            long j = 1152921504606846975L & andIncrement;
-            boolean r = r(andIncrement, false);
-            int i = a21.b;
-            long j2 = i;
-            long j3 = j / j2;
-            int i2 = (int) (j % j2);
-            if (rk1Var.d != j3) {
-                rk1 i3 = i(j3, rk1Var);
-                if (i3 != null) {
-                    rk1Var = i3;
-                } else if (r) {
-                    return new ok1(n());
-                }
+        TLRPC.TL_jsonArray tL_jsonArray = (TLRPC.TL_jsonArray) jSONValue;
+        HashSet hashSet = new HashSet();
+        int size = tL_jsonArray.value.size();
+        for (int i = 0; i < size; i++) {
+            TLRPC.JSONValue jSONValue2 = tL_jsonArray.value.get(i);
+            if ((jSONValue2 instanceof TLRPC.TL_jsonString) && (str = ((TLRPC.TL_jsonString) jSONValue2).value) != null) {
+                hashSet.add(str);
             }
-            int D = D(rk1Var, i2, obj, j, obj2, r);
-            if (D == 0) {
-                rk1Var.b();
-                return vgcVar;
-            }
-            if (D == 1) {
-                break;
-            }
-            if (D != 2) {
-                if (D == 3) {
-                    xob.c("unexpected");
-                    return null;
-                }
-                if (D == 4) {
-                    if (j < m()) {
-                        rk1Var.b();
-                    }
-                    return new ok1(n());
-                }
-                if (D == 5) {
-                    rk1Var.b();
-                }
-            } else {
-                if (r) {
-                    rk1Var.i();
-                    return new ok1(n());
-                }
-                gwc gwcVar = obj2 instanceof gwc ? (gwc) obj2 : null;
-                if (gwcVar != null) {
-                    gwcVar.a(rk1Var, i2 + i);
-                }
-                f((rk1Var.d * j2) + i2);
-            }
+        }
+        if (hashSet.equals(this.f)) {
+            return false;
+        }
+        this.f = DesugarCollections.unmodifiableSet(hashSet);
+        editor.putStringSet(e(), new HashSet(hashSet));
+        return true;
+    }
+
+    @Override // yt2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e != 2 || this.f.equals(this.d)) {
+            return false;
+        }
+        this.f = this.d;
+        editor.remove(e());
+        return true;
+    }
+
+    @Override // yt2
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            Set<String> stringSet = sharedPreferences.getStringSet(e(), null);
+            this.f = stringSet == null ? this.d : DesugarCollections.unmodifiableSet(new HashSet(stringSet));
+        } catch (ClassCastException e) {
+            if4.g(e, true);
+            this.f = this.d;
         }
     }
 
-    @Override // y11, hba
-    public final Object a(wy2 wy2Var, Object obj) {
-        if (G(obj, true) instanceof ok1) {
-            throw n();
-        }
-        return vgc.a;
-    }
-
-    @Override // y11, hba
-    public final Object d(Object obj) {
-        return G(obj, false);
-    }
-
-    @Override // y11
-    public final boolean u() {
-        return this.G == w11.b;
+    public final String toString() {
+        return this.a + "=" + this.f;
     }
 }

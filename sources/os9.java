@@ -1,98 +1,105 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
+import android.graphics.Canvas;
+import android.text.Layout;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class os9 extends FrameLayout {
-    public final tm9 a;
-    public TL_iv.pageTableCell b;
+public final class os9 extends bm9 implements kvb, stb {
+    public final nvb n;
+    public final en9 r;
+    public ms9 s;
+    public final ArrayList w;
+    public boolean x;
 
-    public os9(Context context, hvb hvbVar) {
+    public os9(Context context, nvb nvbVar) {
         super(context);
-        tm9 tm9Var = new tm9(context, hvbVar);
-        this.a = tm9Var;
-        tm9Var.setTextSize(1, Math.max(8, tla.R0 - 2));
-        tm9Var.setAllowNewlines(true);
-        setCompact(false);
-        addView(tm9Var, j0f.e(-1, -2, 51));
+        this.w = new ArrayList();
+        this.n = nvbVar;
+        f(ul.M(16.0f), ul.M(1.0f), ul.M(16.0f), ul.M(8.0f));
+        en9 en9Var = new en9(context, nvbVar);
+        this.r = en9Var;
+        en9Var.setPadding(ul.M(2.0f), ul.M(1.0f), ul.M(2.0f), ul.M(1.0f));
+        en9Var.setAllowNewlines(false);
+        en9Var.setInputType(147457);
+        en9Var.setGravity(8388659);
+        en9Var.setTextSize(1, Math.max(8, fma.R0 - 2));
+        en9Var.setTypeface(ul.p1("fonts/rmedium.ttf"));
+        en9Var.setTextColorKey(svb.Di);
+        en9Var.setAccentHint(true);
+        en9Var.setHint(fg6.M0(2131754005, null));
+        en9Var.setListener(new cp8(this, (byte) 10));
+        en9Var.setDelegate(new am9(this, (byte) 7));
+        addView(en9Var, n0f.e(-1, -2, 51));
+        updateColors();
     }
 
-    public final void a() {
-        tm9 tm9Var = this.a;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) tm9Var.getLayoutParams();
-        TL_iv.pageTableCell pagetablecell = this.b;
-        int i = pagetablecell.align_right ? 5 : pagetablecell.align_center ? 1 : 3;
-        layoutParams.gravity = pagetablecell.valign_middle ? i | 16 : pagetablecell.valign_bottom ? i | 80 : i | 48;
-        tm9Var.setLayoutParams(layoutParams);
-        TL_iv.pageTableCell pagetablecell2 = this.b;
-        tm9Var.setGravity(pagetablecell2.align_right ? 53 : pagetablecell2.align_center ? 49 : 51);
-        tm9Var.setTypeface(null);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:6:0x001e, code lost:
-    
-        if ((bt9.q(0, r0.length(), r0) & 1) == 0) goto L8;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(TL_iv.pageTableCell pagetablecell) {
-        boolean z;
-        this.b = pagetablecell;
-        a();
-        CharSequence h = kqb.h(pagetablecell);
-        if (pagetablecell.header) {
-            z = true;
-            if (h.length() != 0) {
-            }
-            tm9 tm9Var = this.a;
-            tm9Var.setAutoBold(z);
-            tm9Var.setTextSilently(ux3.m(h, tm9Var.getPaint().getFontMetricsInt(), false, null, 0));
-            tm9Var.f();
-        }
-        z = false;
-        tm9 tm9Var2 = this.a;
-        tm9Var2.setAutoBold(z);
-        tm9Var2.setTextSilently(ux3.m(h, tm9Var2.getPaint().getFontMetricsInt(), false, null, 0));
-        tm9Var2.f();
+    @Override // kvb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(svb.Di));
     }
 
     @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        tm9 tm9Var = this.a;
-        if (tm9Var.getVisibility() == 0 && motionEvent.getActionMasked() != 3) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            boolean z = x >= ((float) tm9Var.getLeft()) && x < ((float) tm9Var.getRight());
-            boolean z2 = y < ((float) tm9Var.getTop()) || y >= ((float) tm9Var.getBottom());
-            if (z && z2 && tm9Var.getHeight() > 0) {
-                float max = Math.max(0.0f, Math.min(y - tm9Var.getTop(), tm9Var.getHeight() - 1));
-                MotionEvent obtain = MotionEvent.obtain(motionEvent);
-                obtain.setLocation(x - tm9Var.getLeft(), max);
-                boolean onTouchEvent = tm9Var.onTouchEvent(obtain);
-                obtain.recycle();
-                return onTouchEvent;
+    public final void dispatchDraw(Canvas canvas) {
+        ms9 ms9Var = this.s;
+        ttb textSelectionHelper = ms9Var != null ? ((vo9) ms9Var).a.getTextSelectionHelper() : null;
+        if (textSelectionHelper != null) {
+            ArrayList arrayList = this.w;
+            arrayList.clear();
+            j(arrayList);
+            for (int i = 0; i < arrayList.size(); i++) {
+                dub dubVar = (dub) arrayList.get(i);
+                canvas.save();
+                canvas.translate(dubVar.getX(), dubVar.getY());
+                textSelectionHelper.Y(canvas, this, i);
+                canvas.restore();
             }
         }
-        return super.dispatchTouchEvent(motionEvent);
+        super.dispatchDraw(canvas);
     }
 
-    public void setCompact(boolean z) {
-        tm9 tm9Var = this.a;
-        if (z) {
-            tm9Var.setPadding(pl.M(5.0f), pl.M(5.0f), pl.M(5.0f), pl.M(5.0f));
-            tm9Var.setMinHeight(pl.M(18.0f));
+    public final void g() {
+        ql0 ql0Var;
+        ms9 ms9Var = this.s;
+        if (ms9Var == null || (ql0Var = this.a) == null) {
+            return;
+        }
+        long j = ql0Var.t;
+        TL_iv.RichText f = mt9.f(this.r.getText());
+        HashMap hashMap = ((vo9) ms9Var).a.v3;
+        if (f == null || (f instanceof TL_iv.textEmpty)) {
+            hashMap.remove(Long.valueOf(j));
         } else {
-            tm9Var.setPadding(pl.M(12.0f), pl.M(8.0f), pl.M(12.0f), pl.M(9.0f));
-            tm9Var.setMinHeight(pl.M(36.0f));
+            hashMap.put(Long.valueOf(j), f);
         }
     }
 
-    public void setLocked(boolean z) {
-        this.a.setLocked(z);
+    public ql0 getRow() {
+        return this.a;
+    }
+
+    @Override // stb
+    public final void j(ArrayList arrayList) {
+        en9 en9Var = this.r;
+        Layout layout = en9Var.getLayout();
+        if (layout == null) {
+            return;
+        }
+        arrayList.add(new ls9(layout, en9Var.getPaddingLeft() + en9Var.getLeft(), en9Var.getPaddingTop() + en9Var.getTop(), (byte) 0));
+    }
+
+    @Override // kvb
+    public final void updateColors() {
+        en9 en9Var = this.r;
+        en9Var.updateColors();
+        int i = svb.Di;
+        nvb nvbVar = this.n;
+        en9Var.setTextColor(svb.w0(i, nvbVar));
+        en9Var.setHintTextColor(svb.r1(0.5f, svb.w0(i, nvbVar)));
     }
 }

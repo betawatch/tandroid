@@ -1,39 +1,34 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class sy4 {
-    public final List a;
-    public final boolean b;
+public final class sy4 implements b8b {
+    public final qkc a;
+    public final TaskCompletionSource b;
 
-    public sy4(List list, boolean z) {
-        this.a = list;
-        this.b = z;
-        if (list.isEmpty()) {
-            zf6.i("credentialOptions should not be empty");
-            throw null;
+    public sy4(qkc qkcVar, TaskCompletionSource taskCompletionSource) {
+        this.a = qkcVar;
+        this.b = taskCompletionSource;
+    }
+
+    @Override // b8b
+    public final boolean a(Exception exc) {
+        this.b.trySetException(exc);
+        return true;
+    }
+
+    @Override // b8b
+    public final boolean b(lb0 lb0Var) {
+        if (lb0Var.b == 4 && !this.a.a(lb0Var)) {
+            String str = lb0Var.c;
+            if (str != null) {
+                this.b.setResult(new cb0(lb0Var.e, lb0Var.f, str));
+                return true;
+            }
+            i8d.i("Null token");
         }
-        if (list.size() > 1) {
-            List list2 = list;
-            int i = 0;
-            if (!(list2 instanceof Collection) || !list2.isEmpty()) {
-                Iterator it = list2.iterator();
-                while (it.hasNext()) {
-                    if ((((i43) it.next()) instanceof uy4) && (i = i + 1) < 0) {
-                        throw new ArithmeticException("Count overflow has happened.");
-                    }
-                }
-            }
-            if (i > 0 && i != this.a.size()) {
-                zf6.i("Digital Credential Option cannot be used with other credential option.");
-                throw null;
-            }
-            for (i43 i43Var : this.a) {
-            }
-        }
+        return false;
     }
 }

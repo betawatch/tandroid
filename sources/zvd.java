@@ -1,19 +1,100 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class zvd implements gx7 {
-    public static final zvd a = new zvd();
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Map;
 
-    static {
-        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)), 3)), 4)), 5)));
+/* loaded from: classes.dex */
+public abstract class zvd extends mmd {
+    private static Map<Object, zvd> zzjr = new ConcurrentHashMap();
+    protected gbe zzjp;
+    private int zzjq;
+
+    public zvd() {
+        this.zzex = 0;
+        this.zzjp = gbe.e;
+        this.zzjq = -1;
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static Object b(Method method, zvd zvdVar, Object... objArr) {
+        Throwable e;
+        String str;
+        try {
+            return method.invoke(zvdVar, objArr);
+        } catch (IllegalAccessException e2) {
+            e = e2;
+            str = "Couldn't use Java reflection to implement protocol message reflection.";
+            lec.g(str, e);
+            return null;
+        } catch (InvocationTargetException e3) {
+            e = e3.getCause();
+            if (e instanceof RuntimeException) {
+                throw ((RuntimeException) e);
+            }
+            if (e instanceof Error) {
+                throw ((Error) e);
+            }
+            str = "Unexpected exception thrown by generated accessor method.";
+            lec.g(str, e);
+            return null;
         }
-        throw null;
+    }
+
+    public static void c(Class cls, zvd zvdVar) {
+        zzjr.put(cls, zvdVar);
+    }
+
+    public static zvd d(Class cls) {
+        zvd zvdVar = zzjr.get(cls);
+        if (zvdVar == null) {
+            try {
+                Class.forName(cls.getName(), true, cls.getClassLoader());
+                zvdVar = zzjr.get(cls);
+            } catch (ClassNotFoundException e) {
+                du3.e("Class initialization cannot fail.", e);
+                return null;
+            }
+        }
+        if (zvdVar != null) {
+            return zvdVar;
+        }
+        String name = cls.getName();
+        throw new IllegalStateException(name.length() != 0 ? "Unable to get default instance for: ".concat(name) : new String("Unable to get default instance for: "));
+    }
+
+    public abstract Object a(int i);
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!((zvd) a(6)).getClass().isInstance(obj)) {
+            return false;
+        }
+        w6e w6eVar = w6e.c;
+        w6eVar.getClass();
+        return w6eVar.a(getClass()).f(this, (zvd) obj);
+    }
+
+    public final int hashCode() {
+        int i = this.zzex;
+        if (i != 0) {
+            return i;
+        }
+        w6e w6eVar = w6e.c;
+        w6eVar.getClass();
+        int e = w6eVar.a(getClass()).e(this);
+        this.zzex = e;
+        return e;
+    }
+
+    public final String toString() {
+        String obj = super.toString();
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ");
+        sb.append(obj);
+        urd.b(this, sb, 0);
+        return sb.toString();
     }
 }

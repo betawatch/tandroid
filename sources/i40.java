@@ -1,41 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.io.File;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class i40 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ aj2 b;
-    public final /* synthetic */ ob3 c;
+public final class i40 {
+    public final long a;
+    public final File b;
+    public long c;
+    public boolean d = true;
+    public boolean e;
 
-    public /* synthetic */ i40(aj2 aj2Var, ob3 ob3Var, byte b) {
-        this.a = b;
-        this.b = aj2Var;
-        this.c = ob3Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                aj2 aj2Var = this.b;
-                ob3 ob3Var = this.c;
-                synchronized (ob3Var) {
-                }
-                m40 m40Var = (m40) aj2Var.c;
-                String str = wjc.a;
-                dc3 dc3Var = ((o84) m40Var).a.s;
-                ck R = dc3Var.R((d47) dc3Var.d.e);
-                dc3Var.V(R, 1013, new zb3(R, ob3Var, (byte) 15));
-                break;
-            default:
-                aj2 aj2Var2 = this.b;
-                ob3 ob3Var2 = this.c;
-                m40 m40Var2 = (m40) aj2Var2.c;
-                String str2 = wjc.a;
-                dc3 dc3Var2 = ((o84) m40Var2).a.s;
-                ck U = dc3Var2.U();
-                dc3Var2.V(U, 1007, new zb3(U, ob3Var2, (byte) 10));
-                break;
-        }
+    public i40(long j, File file) {
+        this.a = j;
+        this.b = file;
     }
 }

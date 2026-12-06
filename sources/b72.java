@@ -1,119 +1,63 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.camera.CameraView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public abstract class b72 extends ij8 {
+public final class b72 implements CameraView.CameraViewDelegate {
     public final /* synthetic */ ChatAttachAlertPhotoLayout a;
 
     public b72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
         this.a = chatAttachAlertPhotoLayout;
     }
 
-    @Override // ij8, oj8
-    public final int D(int i, emc emcVar) {
-        boolean z;
+    @Override // org.telegram.messenger.camera.CameraView.CameraViewDelegate
+    public final void onCameraInit() {
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
-        s62 s62Var = chatAttachAlertPhotoLayout.K;
-        s62 s62Var2 = chatAttachAlertPhotoLayout.Q;
-        w22 w22Var = chatAttachAlertPhotoLayout.d;
-        if (w22Var.W2 < 0 || ChatAttachAlertPhotoLayout.L1.size() < w22Var.W2 || w(i)) {
-            boolean z2 = ChatAttachAlertPhotoLayout.J1;
-            ws6 t0 = chatAttachAlertPhotoLayout.t0(i);
-            if (t0 != null && !chatAttachAlertPhotoLayout.m0(t0)) {
-                if (ChatAttachAlertPhotoLayout.L1.size() + 1 <= chatAttachAlertPhotoLayout.y0()) {
-                    int e0 = chatAttachAlertPhotoLayout.e0(t0, -1);
-                    if (e0 == -1) {
-                        e0 = ChatAttachAlertPhotoLayout.M1.indexOf(Integer.valueOf(t0.C));
-                        z = true;
-                    } else {
-                        t0.s = null;
-                        z = false;
-                    }
-                    t0.s = emcVar;
-                    int childCount = s62Var2.getChildCount();
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 >= childCount) {
-                            break;
-                        }
-                        View childAt = s62Var2.getChildAt(i2);
-                        if (!(childAt instanceof le8) || ((Integer) childAt.getTag()).intValue() != i) {
-                            i2++;
-                        } else if ((w22Var.k1 instanceof bw1) && w22Var.X2) {
-                            ((le8) childAt).c(e0, z, false);
-                        } else {
-                            ((le8) childAt).c(-1, z, false);
-                        }
-                    }
-                    int childCount2 = s62Var.getChildCount();
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= childCount2) {
-                            break;
-                        }
-                        View childAt2 = s62Var.getChildAt(i3);
-                        if (!(childAt2 instanceof le8) || ((Integer) childAt2.getTag()).intValue() != i) {
-                            i3++;
-                        } else if ((w22Var.k1 instanceof bw1) && w22Var.X2) {
-                            ((le8) childAt2).c(e0, z, false);
-                        } else {
-                            ((le8) childAt2).c(-1, z, false);
-                        }
-                    }
-                    w22Var.m1(z ? 1 : 2);
-                    return e0;
-                }
+        ImageView imageView = chatAttachAlertPhotoLayout.D0;
+        ImageView[] imageViewArr = chatAttachAlertPhotoLayout.h0;
+        h72 h72Var = chatAttachAlertPhotoLayout.e0;
+        if (h72Var == null || h72Var.getCameraSession() == null) {
+            return;
+        }
+        String currentFlashMode = chatAttachAlertPhotoLayout.e0.getCameraSession().getCurrentFlashMode();
+        String nextFlashMode = chatAttachAlertPhotoLayout.e0.getCameraSession().getNextFlashMode();
+        if (currentFlashMode == null || nextFlashMode == null) {
+            return;
+        }
+        if (currentFlashMode.equals(nextFlashMode)) {
+            for (int i = 0; i < 2; i++) {
+                imageViewArr[i].setVisibility(4);
+                imageViewArr[i].setAlpha(0.0f);
+                imageViewArr[i].setTranslationY(0.0f);
+            }
+        } else {
+            ChatAttachAlertPhotoLayout.H0(imageViewArr[0], chatAttachAlertPhotoLayout.e0.getCameraSession().getCurrentFlashMode());
+            int i2 = 0;
+            while (i2 < 2) {
+                imageViewArr[i2].setVisibility(i2 == 0 ? 0 : 4);
+                imageViewArr[i2].setAlpha((i2 == 0 && chatAttachAlertPhotoLayout.n0) ? 1.0f : 0.0f);
+                imageViewArr[i2].setTranslationY(0.0f);
+                i2++;
             }
         }
-        return -1;
-    }
-
-    @Override // ij8, oj8
-    public final int G() {
-        return ChatAttachAlertPhotoLayout.L1.size();
-    }
-
-    @Override // ij8, oj8
-    public final boolean O() {
-        w22 w22Var = this.a.d;
-        return w22Var != null && w22Var.o1;
-    }
-
-    @Override // ij8, oj8
-    public final int S(int i) {
-        boolean z = ChatAttachAlertPhotoLayout.J1;
-        ws6 t0 = this.a.t0(i);
-        if (t0 == null) {
-            return -1;
+        imageView.setImageResource(chatAttachAlertPhotoLayout.e0.isFrontface() ? R.drawable.camera_revert1 : R.drawable.camera_revert2);
+        imageView.setVisibility(chatAttachAlertPhotoLayout.e0.hasFrontFaceCamera() ? 0 : 4);
+        if (chatAttachAlertPhotoLayout.n0) {
+            return;
         }
-        return ChatAttachAlertPhotoLayout.M1.indexOf(Integer.valueOf(t0.C));
-    }
-
-    @Override // ij8, oj8
-    public final ArrayList d() {
-        return ChatAttachAlertPhotoLayout.M1;
-    }
-
-    @Override // ij8, oj8
-    public final void m() {
-        boolean z = ChatAttachAlertPhotoLayout.J1;
-        this.a.O0();
-    }
-
-    @Override // ij8, oj8
-    public final HashMap u() {
-        return ChatAttachAlertPhotoLayout.L1;
-    }
-
-    @Override // ij8, oj8
-    public final boolean w(int i) {
-        boolean z = ChatAttachAlertPhotoLayout.J1;
-        ws6 t0 = this.a.t0(i);
-        return t0 != null && ChatAttachAlertPhotoLayout.L1.containsKey(Integer.valueOf(t0.C));
+        AnimatorSet animatorSet = new AnimatorSet();
+        chatAttachAlertPhotoLayout.d0 = animatorSet;
+        animatorSet.playTogether(ObjectAnimator.ofFloat(chatAttachAlertPhotoLayout.e0, (Property<h72, Float>) View.ALPHA, 0.0f, 1.0f));
+        chatAttachAlertPhotoLayout.d0.setDuration(180L);
+        chatAttachAlertPhotoLayout.d0.addListener(new f91(this, (byte) 18));
+        chatAttachAlertPhotoLayout.d0.start();
     }
 }

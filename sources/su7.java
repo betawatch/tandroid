@@ -1,54 +1,70 @@
 // default package
 
 import android.app.Notification;
-import android.os.Parcel;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import java.util.ArrayList;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class su7 {
-    public final String a;
-    public final int b;
-    public final String c;
-    public final Notification d;
+    public final CharSequence a;
+    public final long b;
+    public final qd8 c;
+    public final Bundle d = new Bundle();
+    public String e;
+    public Uri f;
 
-    public su7(String str, int i, String str2, Notification notification) {
-        this.a = str;
-        this.b = i;
-        this.c = str2;
-        this.d = notification;
+    public su7(CharSequence charSequence, long j, qd8 qd8Var) {
+        this.a = charSequence;
+        this.b = j;
+        this.c = qd8Var;
     }
 
-    public final void a(cp5 cp5Var) {
-        String str = this.a;
-        int i = this.b;
-        String str2 = this.c;
-        ap5 ap5Var = (ap5) cp5Var;
-        ap5Var.getClass();
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken(cp5.g);
-            obtain.writeString(str);
-            obtain.writeInt(i);
-            obtain.writeString(str2);
-            Notification notification = this.d;
-            if (notification != null) {
-                obtain.writeInt(1);
-                notification.writeToParcel(obtain, 0);
-            } else {
-                obtain.writeInt(0);
+    public static Bundle[] a(ArrayList arrayList) {
+        Bundle[] bundleArr = new Bundle[arrayList.size()];
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            su7 su7Var = (su7) arrayList.get(i);
+            qd8 qd8Var = su7Var.c;
+            Bundle bundle = new Bundle();
+            CharSequence charSequence = su7Var.a;
+            if (charSequence != null) {
+                bundle.putCharSequence("text", charSequence);
             }
-            ap5Var.a.transact(1, obtain, null, 1);
-        } finally {
-            obtain.recycle();
+            bundle.putLong("time", su7Var.b);
+            bundle.putCharSequence("sender", qd8Var.a);
+            if (Build.VERSION.SDK_INT >= 28) {
+                bundle.putParcelable("sender_person", ru7.a(yo.G(qd8Var)));
+            } else {
+                bundle.putBundle("person", qd8Var.b());
+            }
+            String str = su7Var.e;
+            if (str != null) {
+                bundle.putString(TeXSymbolParser.TYPE_ATTR, str);
+            }
+            Uri uri = su7Var.f;
+            if (uri != null) {
+                bundle.putParcelable("uri", uri);
+            }
+            bundle.putBundle("extras", su7Var.d);
+            bundleArr[i] = bundle;
         }
+        return bundleArr;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("NotifyTask[packageName:");
-        sb.append(this.a);
-        sb.append(", id:");
-        sb.append(this.b);
-        sb.append(", tag:");
-        return a10.k(sb, this.c, "]");
+    public final Notification.MessagingStyle.Message b() {
+        int i = Build.VERSION.SDK_INT;
+        long j = this.b;
+        qd8 qd8Var = this.c;
+        CharSequence charSequence = this.a;
+        Notification.MessagingStyle.Message b = i >= 28 ? ru7.b(charSequence, j, yo.G(qd8Var)) : qu7.a(charSequence, j, qd8Var.a);
+        String str = this.e;
+        if (str != null) {
+            qu7.b(b, str, this.f);
+        }
+        return b;
     }
 }

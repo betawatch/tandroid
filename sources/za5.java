@@ -1,30 +1,20 @@
 // default package
 
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class za5 extends a30 {
-    public final /* synthetic */ LaunchActivity E;
-    public final /* synthetic */ nd5 F;
+public final class za5 extends ee3 {
+    public final /* synthetic */ td5 F;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public za5(nd5 nd5Var, LaunchActivity launchActivity, LaunchActivity launchActivity2) {
-        super(launchActivity);
-        this.F = nd5Var;
-        this.E = launchActivity2;
+    public za5(td5 td5Var) {
+        this.F = td5Var;
     }
 
-    @Override // a30
-    public final TextView a() {
-        TextView textView = new TextView(this.E);
-        tg4.x(textView, lvb.Yg, null, 1, 20.0f);
-        textView.setGravity(51);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setOnClickListener(new ig3(this, textView, (byte) 24));
-        return textView;
+    @Override // ee3
+    public final void P(ef9 ef9Var) {
+        td5 td5Var = this.F;
+        td5Var.F1.invalidate();
+        td5Var.P3.invalidate();
+        td5Var.b.invalidate();
+        td5Var.A1();
     }
 }

@@ -1,26 +1,51 @@
 // default package
 
-import java.util.ArrayDeque;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class qu2 {
-    public final Object a;
-    public final uz0 b;
-    public cga d;
-    public mm8 e;
-    public boolean f;
-    public nzb h;
-    public r9c i;
-    public final ArrayDeque c = new ArrayDeque();
-    public mm8 g = mm8.b;
+public final class qu2 extends k7d {
+    public final /* synthetic */ byte b;
 
-    public qu2(Object obj, uz0 uz0Var, cga cgaVar, mm8 mm8Var, nzb nzbVar, r9c r9cVar) {
-        this.a = obj;
-        this.b = uz0Var;
-        this.d = cgaVar;
-        this.e = mm8Var;
-        this.h = nzbVar;
-        this.i = r9cVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qu2(String str, e7d e7dVar, int i, byte b) {
+        super(str, e7dVar, i);
+        this.b = b;
+    }
+
+    @Override // k7d
+    public final void a() {
+        byte b = this.b;
+        e7d e7dVar = this.a;
+        switch (b) {
+            case 0:
+                try {
+                    e7dVar.b();
+                    break;
+                } catch (f7d e) {
+                    dl4 dl4Var = e7dVar.d;
+                    dl4Var.d(e);
+                    ArrayList arrayList = (ArrayList) dl4Var.u();
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        a85 a85Var = (a85) obj;
+                        try {
+                            try {
+                                ul.e3(new vt6((Object) a85Var.c, dl4Var.b, a85Var.a, (Object) "connect error: ".concat(b85.b(e)), (byte) 25));
+                            } catch (Throwable unused) {
+                            }
+                        } catch (Throwable unused2) {
+                            a85Var.getClass();
+                        }
+                    }
+                    return;
+                }
+            default:
+                e7dVar.d();
+                break;
+        }
     }
 }

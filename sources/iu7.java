@@ -1,16 +1,25 @@
 // default package
 
 import android.app.Notification;
-import android.app.Person;
+import android.app.PendingIntent;
+import androidx.core.graphics.drawable.IconCompat;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class iu7 {
-    public static Notification.MessagingStyle a(Person person) {
-        return new Notification.MessagingStyle(person);
-    }
-
-    public static Notification.MessagingStyle b(Notification.MessagingStyle messagingStyle, boolean z) {
-        return messagingStyle.setGroupConversation(z);
+    public static Notification.BubbleMetadata a(ju7 ju7Var) {
+        if (ju7Var == null) {
+            return null;
+        }
+        PendingIntent pendingIntent = ju7Var.a;
+        IconCompat iconCompat = ju7Var.b;
+        iconCompat.getClass();
+        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder(pendingIntent, dye.a(iconCompat, null));
+        builder.setDeleteIntent(null).setAutoExpandBubble((ju7Var.d & 1) != 0).setSuppressNotification((ju7Var.d & 2) != 0);
+        int i = ju7Var.c;
+        if (i != 0) {
+            builder.setDesiredHeight(i);
+        }
+        return builder.build();
     }
 }

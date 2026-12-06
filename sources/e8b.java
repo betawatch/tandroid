@@ -1,15 +1,31 @@
 // default package
 
-import android.graphics.Canvas;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class e8b extends n8b {
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (getTranslationY() != 0.0f) {
-            canvas.drawColor(lvb.w0(null, lvb.d6, false));
+public final /* synthetic */ class e8b implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l9b b;
+
+    public /* synthetic */ e8b(l9b l9bVar, byte b) {
+        this.a = b;
+        this.b = l9bVar;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        l9b l9bVar = this.b;
+        switch (b) {
+            case 0:
+                l9bVar.i0(tLObject);
+                break;
+            default:
+                l9bVar.j0(tLObject);
+                break;
         }
-        super.onDraw(canvas);
     }
 }

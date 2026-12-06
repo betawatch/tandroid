@@ -1,89 +1,62 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.Arrays;
+import java.text.SimpleDateFormat;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class v2e extends afe {
-    private static final v2e zzb;
-    private yfe zzd = lne.e;
+public abstract class v2e {
+    public static final StringBuilder a;
 
     static {
-        v2e v2eVar = new v2e();
-        zzb = v2eVar;
-        afe.k(v2e.class, v2eVar);
+        Locale locale = Locale.ROOT;
+        new SimpleDateFormat("MM-dd HH:mm:ss.SSS", locale);
+        new SimpleDateFormat("MM-dd HH:mm:ss", locale);
+        a = new StringBuilder(33);
     }
 
-    public static o2e n() {
-        return (o2e) zzb.f();
-    }
-
-    public static void o(v2e v2eVar, ArrayList arrayList) {
-        yfe yfeVar = v2eVar.zzd;
-        if (!((a5e) yfeVar).a) {
-            yfeVar = yfeVar.zzd(yfeVar.size() << 1);
-            v2eVar.zzd = yfeVar;
+    public static void a(long j, StringBuilder sb) {
+        if (j == 0) {
+            sb.append("0s");
+            return;
         }
-        Charset charset = fge.a;
-        int size = arrayList.size();
-        if (yfeVar instanceof ArrayList) {
-            ((ArrayList) yfeVar).ensureCapacity(yfeVar.size() + size);
-        } else if (yfeVar instanceof lne) {
-            lne lneVar = (lne) yfeVar;
-            int i = lneVar.c + size;
-            int length = lneVar.b.length;
-            if (i > length) {
-                if (length != 0) {
-                    while (length < i) {
-                        length = Math.max(((length * 3) / 2) + 1, 10);
-                    }
-                    lneVar.b = Arrays.copyOf(lneVar.b, length);
-                } else {
-                    lneVar.b = new Object[Math.max(i, 10)];
-                }
-            }
-        }
-        int size2 = yfeVar.size();
-        int size3 = arrayList.size();
-        for (int i2 = 0; i2 < size3; i2++) {
-            Object obj = arrayList.get(i2);
-            if (obj == null) {
-                String o = tg4.o(yfeVar.size() - size2, "Element at index ", " is null.");
-                int size4 = yfeVar.size();
-                while (true) {
-                    size4--;
-                    if (size4 < size2) {
-                        b8d.i(o);
-                        return;
-                    }
-                    yfeVar.remove(size4);
-                }
+        sb.ensureCapacity(sb.length() + 27);
+        boolean z = false;
+        if (j < 0) {
+            sb.append("-");
+            if (j != Long.MIN_VALUE) {
+                j = -j;
             } else {
-                yfeVar.add(obj);
+                j = Long.MAX_VALUE;
+                z = true;
             }
         }
-    }
-
-    @Override // afe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+        if (j >= 86400000) {
+            sb.append(j / 86400000);
+            sb.append("d");
+            j %= 86400000;
         }
-        if (i2 == 2) {
-            return new rne(zzb, "\u0004\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzd", h2e.class});
+        if (true == z) {
+            j = 25975808;
         }
-        if (i2 == 3) {
-            return new v2e();
+        if (j >= 3600000) {
+            sb.append(j / 3600000);
+            sb.append("h");
+            j %= 3600000;
         }
-        if (i2 == 4) {
-            return new o2e(zzb);
+        if (j >= 60000) {
+            sb.append(j / 60000);
+            sb.append("m");
+            j %= 60000;
         }
-        if (i2 == 5) {
-            return zzb;
+        if (j >= 1000) {
+            sb.append(j / 1000);
+            sb.append("s");
+            j %= 1000;
         }
-        throw null;
+        if (j > 0) {
+            sb.append(j);
+            sb.append("ms");
+        }
     }
 }

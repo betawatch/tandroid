@@ -1,38 +1,42 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
+import android.content.Context;
+import android.view.ViewGroup;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class ns8 extends View implements evb {
-    public TextPaint a;
-    public int b;
+public final class ns8 extends be9 {
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ os8 d;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        TextPaint textPaint = this.a;
-        canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, textPaint);
-        qr8.d().f(-pl.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - pl.M(1.5f), qr8.d().e());
-        canvas.drawText("+" + this.b, measuredWidth, (int) (measuredHeight - ((textPaint.ascent() + textPaint.descent()) / 2.0f)), textPaint);
+    public ns8(os8 os8Var, Context context) {
+        this.d = os8Var;
+        this.c = context;
     }
 
-    @Override // evb
-    public final void updateColors() {
-        try {
-            this.a.setColor(lvb.w0(null, lvb.a7, false));
-            invalidate();
-        } catch (Exception e) {
-            ef4.g(e, true);
-        }
+    @Override // be9
+    public final boolean D(ef9 ef9Var) {
+        return !((qs8) this.d.n.d.get(ef9Var.b())).a.current;
     }
 
-    @Override // evb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // ie9
+    public final int b() {
+        return this.d.n.d.size();
+    }
+
+    @Override // ie9
+    public final void t(ef9 ef9Var, int i) {
+        bt8 bt8Var = (bt8) ef9Var.a;
+        PremiumPreviewFragment premiumPreviewFragment = this.d.n;
+        bt8Var.a((qs8) premiumPreviewFragment.d.get(i), i != b() - 1);
+        bt8Var.c(premiumPreviewFragment.e == i, false);
+    }
+
+    @Override // ie9
+    public final ef9 x(ViewGroup viewGroup, int i) {
+        ms8 ms8Var = new ms8(this, this.c);
+        ms8Var.setCirclePaintProvider(new bf8((Object) this, (Object) ms8Var, (byte) 8));
+        return new md9(ms8Var);
     }
 }

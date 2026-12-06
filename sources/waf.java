@@ -1,24 +1,44 @@
 // default package
 
 import android.content.Context;
-import java.util.concurrent.atomic.AtomicLong;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class waf {
-    public final sd4 a;
-    public final AtomicLong b;
+    public static vuf j;
+    public static final hjd k;
+    public final String a;
+    public final String b;
+    public final baf c;
+    public final uqa d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
 
-    public waf(Context context, byte b) {
-        switch (b) {
-            case 1:
-                this.b = new AtomicLong(-1L);
-                this.a = new sd4(context, sd4.o, new urb("mlkit:vision"), z35.c);
-                break;
-            default:
-                this.b = new AtomicLong(-1L);
-                this.a = new sd4(context, sd4.o, new urb("mlkit:natural_language"), z35.c);
-                break;
-        }
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        k = new hjd(objArr);
+    }
+
+    public waf(Context context, uqa uqaVar, baf bafVar, String str) {
+        this.a = context.getPackageName();
+        this.b = cp2.a(context);
+        this.d = uqaVar;
+        this.c = bafVar;
+        lcf.o();
+        this.g = str;
+        in6.u0();
+        this.e = in6.G0(new pl7(this, (byte) 5));
+        in6.u0();
+        uqaVar.getClass();
+        this.f = in6.G0(new laf(uqaVar, (byte) 0));
+        hjd hjdVar = k;
+        this.h = hjdVar.containsKey(str) ? dv3.d(context, (String) hjdVar.get(str), false) : -1;
     }
 }

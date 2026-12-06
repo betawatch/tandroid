@@ -1,39 +1,54 @@
 // default package
 
-import android.content.ComponentName;
+import android.os.Bundle;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class q07 {
-    public final j07 a;
-    public final ArrayList b = new ArrayList();
-    public final boolean c;
-    public final qj4 d;
-    public hr4 e;
+    public ArrayList a = new ArrayList();
 
-    public q07(j07 j07Var, boolean z) {
-        this.a = j07Var;
-        this.d = (qj4) j07Var.d;
-        this.c = z;
-    }
-
-    public final r07 a(String str) {
-        ArrayList arrayList = this.b;
+    public final void a(ArrayList arrayList) {
+        if (arrayList.isEmpty()) {
+            return;
+        }
         int size = arrayList.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            r07 r07Var = (r07) obj;
-            if (r07Var.b.equals(str)) {
-                return r07Var;
+            String str = (String) obj;
+            if (str == null) {
+                eg6.i("category must not be null");
+                return;
+            }
+            ArrayList arrayList2 = this.a;
+            if (arrayList2 == null) {
+                arrayList2 = new ArrayList();
+                this.a = arrayList2;
+            }
+            if (!arrayList2.contains(str)) {
+                this.a.add(str);
             }
         }
-        return null;
     }
 
-    public final String toString() {
-        return "MediaRouter.RouteProviderInfo{ packageName=" + ((ComponentName) this.d.b).getPackageName() + " }";
+    public final r07 b() {
+        if (this.a == null) {
+            return r07.c;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putStringArrayList("controlCategories", this.a);
+        return new r07(bundle, this.a);
+    }
+
+    public final void c(StringBuilder sb) {
+        sb.append(((Boolean) xg4.l(1, this.a)).booleanValue() ? "</ol>" : "</ul>");
+    }
+
+    public final void d(StringBuilder sb) {
+        while (!this.a.isEmpty()) {
+            c(sb);
+        }
     }
 }

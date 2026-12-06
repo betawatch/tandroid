@@ -1,34 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.EditText;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class z96 extends EditText {
+public final /* synthetic */ class z96 implements vj, td, mua {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ ja6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ z96(Context context, byte b) {
-        super(context);
+    public /* synthetic */ z96(ja6 ja6Var, byte b) {
         this.a = b;
+        this.b = ja6Var;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
+    @Override // vj
+    public final void B(int i, int i2, boolean z) {
+        this.b.a0(i);
+    }
+
+    @Override // mua
+    public final void j(int i) {
+        byte b = this.a;
+        ja6 ja6Var = this.b;
+        switch (b) {
+            case 2:
+                if (i >= ja6Var.P.size()) {
+                    ja6Var.x.setText("");
+                    break;
+                } else {
+                    ja6Var.x.setText(fg6.s(ja6Var.getConnectionsManager().getCurrentTime() + ((Integer) r0.get(i)).intValue(), false));
+                    break;
                 }
-                break;
             default:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
+                ja6Var.G.clearFocus();
+                ja6Var.O = true;
+                ArrayList arrayList = ja6Var.R;
+                int size = arrayList.size();
+                ea6 ea6Var = ja6Var.G;
+                if (i < size) {
+                    ea6Var.setText(((Integer) arrayList.get(i)).toString());
+                } else {
+                    ea6Var.setText("");
                 }
+                ja6Var.O = false;
                 break;
         }
-        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // mua
+    public final void n() {
+        byte b = this.a;
+    }
+
+    @Override // td
+    public final void r(wd wdVar, int i) {
+        ja6 ja6Var = this.b;
+        ja6Var.T.a(ja6Var.e);
+        ja6Var.finishFragment();
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
     }
 }

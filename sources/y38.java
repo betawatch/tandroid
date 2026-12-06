@@ -1,37 +1,30 @@
 // default package
 
-import java.io.Serializable;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class y38 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a48 b;
+    public final /* synthetic */ jy c;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class y38 implements Serializable {
-    public final Object a;
-    public final Object b;
-
-    public y38(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public /* synthetic */ y38(a48 a48Var, jy jyVar, byte b) {
+        this.a = b;
+        this.b = a48Var;
+        this.c = jyVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jy jyVar = this.c;
+        a48 a48Var = this.b;
+        switch (b) {
+            case 0:
+                a48Var.p(jyVar, true);
+                break;
+            default:
+                a48Var.f.f(new y38(a48Var, jyVar, (byte) 0));
+                break;
         }
-        if (!(obj instanceof y38)) {
-            return false;
-        }
-        y38 y38Var = (y38) obj;
-        return yv5.a(this.a, y38Var.a) && yv5.a(this.b, y38Var.b);
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = (obj == null ? 0 : obj.hashCode()) * 31;
-        Object obj2 = this.b;
-        return hashCode + (obj2 != null ? obj2.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "(" + this.a + ", " + this.b + ')';
     }
 }

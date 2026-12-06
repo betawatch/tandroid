@@ -20,14 +20,14 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public class ListMenuItemView extends LinearLayout implements k77, AbsListView.SelectionBoundsAdjuster {
+public class ListMenuItemView extends LinearLayout implements q77, AbsListView.SelectionBoundsAdjuster {
     public final Drawable E;
     public final boolean F;
     public LayoutInflater G;
     public boolean H;
-    public s67 a;
+    public y67 a;
     public ImageView b;
     public RadioButton c;
     public TextView d;
@@ -43,16 +43,16 @@ public class ListMenuItemView extends LinearLayout implements k77, AbsListView.S
 
     public ListMenuItemView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        du9 u = du9.u(getContext(), attributeSet, p89.r, R.attr.listMenuViewStyle);
-        this.s = u.l(5);
-        TypedArray typedArray = (TypedArray) u.c;
+        ou9 v = ou9.v(getContext(), attributeSet, y89.r, R.attr.listMenuViewStyle);
+        this.s = v.o(5);
+        TypedArray typedArray = (TypedArray) v.c;
         this.w = typedArray.getResourceId(1, -1);
         this.y = typedArray.getBoolean(7, false);
         this.x = context;
-        this.E = u.l(8);
+        this.E = v.o(8);
         TypedArray obtainStyledAttributes = context.getTheme().obtainStyledAttributes(null, new int[]{android.R.attr.divider}, R.attr.dropDownListViewStyle, 0);
         this.F = obtainStyledAttributes.hasValue(0);
-        u.x();
+        v.y();
         obtainStyledAttributes.recycle();
     }
 
@@ -80,37 +80,37 @@ public class ListMenuItemView extends LinearLayout implements k77, AbsListView.S
     /* JADX WARN: Removed duplicated region for block: B:13:0x003b  */
     /* JADX WARN: Removed duplicated region for block: B:20:0x0055  */
     /* JADX WARN: Removed duplicated region for block: B:47:0x0115  */
-    @Override // k77
+    @Override // q77
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a(s67 s67Var) {
+    public final void a(y67 y67Var) {
         boolean z;
         String sb;
-        this.a = s67Var;
-        boolean isVisible = s67Var.isVisible();
-        o67 o67Var = s67Var.n;
+        this.a = y67Var;
+        boolean isVisible = y67Var.isVisible();
+        u67 u67Var = y67Var.n;
         int i = 0;
         setVisibility(isVisible ? 0 : 8);
-        setTitle(s67Var.e);
-        setCheckable(s67Var.isCheckable());
-        if (o67Var.o()) {
-            if ((o67Var.n() ? s67Var.j : s67Var.h) != 0) {
+        setTitle(y67Var.e);
+        setCheckable(y67Var.isCheckable());
+        if (u67Var.o()) {
+            if ((u67Var.n() ? y67Var.j : y67Var.h) != 0) {
                 z = true;
-                o67Var.n();
+                u67Var.n();
                 if (z) {
-                    s67 s67Var2 = this.a;
-                    o67 o67Var2 = s67Var2.n;
-                    if (o67Var2.o()) {
+                    y67 y67Var2 = this.a;
+                    u67 u67Var2 = y67Var2.n;
+                    if (u67Var2.o()) {
                     }
                 }
                 i = 8;
                 if (i == 0) {
                     TextView textView = this.f;
-                    s67 s67Var3 = this.a;
-                    o67 o67Var3 = s67Var3.n;
-                    Context context = o67Var3.a;
-                    char c = o67Var3.n() ? s67Var3.j : s67Var3.h;
+                    y67 y67Var3 = this.a;
+                    u67 u67Var3 = y67Var3.n;
+                    Context context = u67Var3.a;
+                    char c = u67Var3.n() ? y67Var3.j : y67Var3.h;
                     if (c == 0) {
                         sb = "";
                     } else {
@@ -119,13 +119,13 @@ public class ListMenuItemView extends LinearLayout implements k77, AbsListView.S
                         if (ViewConfiguration.get(context).hasPermanentMenuKey()) {
                             sb2.append(resources.getString(R.string.abc_prepend_shortcut_label));
                         }
-                        int i2 = o67Var3.n() ? s67Var3.k : s67Var3.i;
-                        s67.c(i2, 65536, resources.getString(R.string.abc_menu_meta_shortcut_label), sb2);
-                        s67.c(i2, TLObject.FLAG_12, resources.getString(R.string.abc_menu_ctrl_shortcut_label), sb2);
-                        s67.c(i2, 2, resources.getString(R.string.abc_menu_alt_shortcut_label), sb2);
-                        s67.c(i2, 1, resources.getString(R.string.abc_menu_shift_shortcut_label), sb2);
-                        s67.c(i2, 4, resources.getString(R.string.abc_menu_sym_shortcut_label), sb2);
-                        s67.c(i2, 8, resources.getString(R.string.abc_menu_function_shortcut_label), sb2);
+                        int i2 = u67Var3.n() ? y67Var3.k : y67Var3.i;
+                        y67.c(i2, 65536, resources.getString(R.string.abc_menu_meta_shortcut_label), sb2);
+                        y67.c(i2, TLObject.FLAG_12, resources.getString(R.string.abc_menu_ctrl_shortcut_label), sb2);
+                        y67.c(i2, 2, resources.getString(R.string.abc_menu_alt_shortcut_label), sb2);
+                        y67.c(i2, 1, resources.getString(R.string.abc_menu_shift_shortcut_label), sb2);
+                        y67.c(i2, 4, resources.getString(R.string.abc_menu_sym_shortcut_label), sb2);
+                        y67.c(i2, 8, resources.getString(R.string.abc_menu_function_shortcut_label), sb2);
                         if (c == '\b') {
                             sb2.append(resources.getString(R.string.abc_menu_delete_shortcut_label));
                         } else if (c == '\n') {
@@ -142,14 +142,14 @@ public class ListMenuItemView extends LinearLayout implements k77, AbsListView.S
                 if (this.f.getVisibility() != i) {
                     this.f.setVisibility(i);
                 }
-                setIcon(s67Var.getIcon());
-                setEnabled(s67Var.isEnabled());
-                setSubMenuArrowVisible(s67Var.hasSubMenu());
-                setContentDescription(s67Var.q);
+                setIcon(y67Var.getIcon());
+                setEnabled(y67Var.isEnabled());
+                setSubMenuArrowVisible(y67Var.hasSubMenu());
+                setContentDescription(y67Var.q);
             }
         }
         z = false;
-        o67Var.n();
+        u67Var.n();
         if (z) {
         }
         i = 8;
@@ -157,10 +157,10 @@ public class ListMenuItemView extends LinearLayout implements k77, AbsListView.S
         }
         if (this.f.getVisibility() != i) {
         }
-        setIcon(s67Var.getIcon());
-        setEnabled(s67Var.isEnabled());
-        setSubMenuArrowVisible(s67Var.hasSubMenu());
-        setContentDescription(s67Var.q);
+        setIcon(y67Var.getIcon());
+        setEnabled(y67Var.isEnabled());
+        setSubMenuArrowVisible(y67Var.hasSubMenu());
+        setContentDescription(y67Var.q);
     }
 
     @Override // android.widget.AbsListView.SelectionBoundsAdjuster
@@ -173,15 +173,15 @@ public class ListMenuItemView extends LinearLayout implements k77, AbsListView.S
         rect.top = this.n.getHeight() + layoutParams.topMargin + layoutParams.bottomMargin + rect.top;
     }
 
-    @Override // k77
-    public s67 getItemData() {
+    @Override // q77
+    public y67 getItemData() {
         return this.a;
     }
 
     @Override // android.view.View
     public final void onFinishInflate() {
         super.onFinishInflate();
-        WeakHashMap weakHashMap = zoc.a;
+        WeakHashMap weakHashMap = gpc.a;
         setBackground(this.s);
         TextView textView = (TextView) findViewById(R.id.title);
         this.d = textView;
@@ -312,7 +312,7 @@ public class ListMenuItemView extends LinearLayout implements k77, AbsListView.S
     }
 
     public void setIcon(Drawable drawable) {
-        o67 o67Var = this.a.n;
+        u67 u67Var = this.a.n;
         boolean z = this.H;
         if (z || this.y) {
             ImageView imageView = this.b;

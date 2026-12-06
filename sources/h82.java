@@ -1,132 +1,139 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Point;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class h82 extends View {
-    public final /* synthetic */ byte a;
+public final class h82 implements x34 {
+    public final /* synthetic */ mkc a;
+    public final /* synthetic */ j51 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ h82(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public h82(mkc mkcVar, j51 j51Var) {
+        this.a = mkcVar;
+        this.b = j51Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 14:
-                canvas.drawLine(ag6.a0 ? 0.0f : pl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ag6.a0 ? pl.M(20.0f) : 0), getMeasuredHeight() - 1, lvb.j0);
-                break;
-            case 15:
-                canvas.drawLine(ag6.a0 ? 0.0f : pl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ag6.a0 ? pl.M(20.0f) : 0), getMeasuredHeight() - 1, lvb.j0);
-                break;
-            case 16:
-                canvas.drawLine(ag6.a0 ? 0.0f : pl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ag6.a0 ? pl.M(20.0f) : 0), getMeasuredHeight() - 1, lvb.j0);
-                break;
-            case 17:
-                canvas.drawLine(ag6.a0 ? 0.0f : pl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ag6.a0 ? pl.M(20.0f) : 0), getMeasuredHeight() - 1, lvb.j0);
-                break;
-            case 27:
-                super.onDraw(canvas);
-                canvas.drawLine(0.0f, pl.M(14.0f), 2.0f, getMeasuredHeight() - pl.M(14.0f), lvb.j0);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
+    @Override // x34
+    public final boolean A() {
+        return false;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(6.0f), TLObject.FLAG_30));
-                break;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (pl.q.y * 0.4f), TLObject.FLAG_30));
-                break;
-            case 3:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(300.0f), TLObject.FLAG_30));
-                break;
-            case 4:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(60.0f), TLObject.FLAG_30));
-                break;
-            case 5:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(52.0f), TLObject.FLAG_30));
-                break;
-            case 6:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(4.0f), TLObject.FLAG_30));
-                break;
-            case 7:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(81.0f), TLObject.FLAG_30));
-                break;
-            case 8:
-                Point point = pl.q;
-                int i3 = point.x;
-                int i4 = point.y;
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (i4 * (i3 < i4 ? 0.56f : 0.3f)), TLObject.FLAG_30));
-                break;
-            case 9:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(nd5.q5 ? 0.0f : 8.0f), TLObject.FLAG_30));
-                break;
-            case 10:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(5.0f), TLObject.FLAG_30));
-                break;
-            case 11:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(16.0f), TLObject.FLAG_30));
-                break;
-            case 12:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(52.0f), TLObject.FLAG_30));
-                break;
-            case 13:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(8.0f), TLObject.FLAG_30));
-                break;
-            case 14:
-            case 15:
-            case 16:
-            case 17:
-            case 27:
-            default:
-                super.onMeasure(i, i2);
-                break;
-            case 18:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(12.0f), TLObject.FLAG_30));
-                break;
-            case 19:
-                setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(36.0f));
-                break;
-            case 20:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(68.0f), TLObject.FLAG_30));
-                break;
-            case 21:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(7.33f), TLObject.FLAG_30));
-                break;
-            case 22:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(16.0f), TLObject.FLAG_30));
-                break;
-            case 23:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(52.0f), TLObject.FLAG_30));
-                break;
-            case 24:
-                super.onMeasure(i, i2);
-                setPivotX(getMeasuredWidth() / 2);
-                setPivotY(getMeasuredHeight());
-                break;
-            case 25:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(52.0f), TLObject.FLAG_30));
-                break;
-            case 26:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(32.0f), TLObject.FLAG_30));
-                break;
-            case 28:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(4.0f), TLObject.FLAG_30));
-                break;
-        }
+    @Override // x34
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // x34
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // x34
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // x34
+    public final int f() {
+        return 0;
+    }
+
+    @Override // x34
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // x34
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // x34
+    public final boolean l() {
+        return false;
+    }
+
+    @Override // x34
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override // x34
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        this.a.a(new do8(null, document));
+        this.b.W(true);
+    }
+
+    @Override // x34
+    public final void x(View view, TLRPC.Document document, String str, Object obj, g97 g97Var, boolean z, int i) {
+        this.a.a(new do8(obj, document));
+        this.b.W(true);
+    }
+
+    @Override // x34
+    public final boolean z() {
+        return false;
+    }
+
+    @Override // x34
+    public final void g(vdc vdcVar) {
+    }
+
+    @Override // x34
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override // x34
+    public final void j(int i) {
+    }
+
+    @Override // x34
+    public final void m(String str) {
+    }
+
+    @Override // x34
+    public final void n() {
+    }
+
+    @Override // x34
+    public final void p() {
+    }
+
+    @Override // x34
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override // x34
+    public final void r(int i) {
+    }
+
+    @Override // x34
+    public final void s(ArrayList arrayList) {
+    }
+
+    @Override // x34
+    public final void t() {
+    }
+
+    @Override // x34
+    public final void v() {
+    }
+
+    @Override // x34
+    public final void y(long j) {
+    }
+
+    @Override // x34
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override // x34
+    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override // x34
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
     }
 }

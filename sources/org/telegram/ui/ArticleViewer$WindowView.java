@@ -25,9 +25,9 @@ import org.telegram.messenger.video.VideoPlayerHolderBase;
 import org.telegram.tgnet.TLObject;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public class ArticleViewer$WindowView extends FrameLayout implements evb {
+public class ArticleViewer$WindowView extends FrameLayout implements kvb {
     public int E;
     public int F;
     public int G;
@@ -58,7 +58,7 @@ public class ArticleViewer$WindowView extends FrameLayout implements evb {
     public final boolean a(MotionEvent motionEvent) {
         m mVar;
         o oVar = this.I;
-        fx fxVar = oVar.L;
+        kx kxVar = oVar.L;
         if (oVar.w0 == null && !oVar.V0 && oVar.Q.getVisibility() != 0 && !oVar.Q0.w()) {
             if (motionEvent != null && motionEvent.getAction() == 0 && !this.d && !this.c) {
                 this.b = motionEvent.getPointerId(0);
@@ -78,18 +78,18 @@ public class ArticleViewer$WindowView extends FrameLayout implements evb {
                 this.s.addMovement(motionEvent);
                 m mVar2 = oVar.v0[0];
                 this.H = mVar2 == null || !mVar2.e() || (oVar.v0[0].e.b(true) && !oVar.v0[0].e.c);
-                if ((fxVar == null || !fxVar.I) && this.c && !this.d && max >= pl.b1(true, 0.4f) && Math.abs(max) / 3 > abs && this.H) {
+                if ((kxVar == null || !kxVar.I) && this.c && !this.d && max >= ul.b1(true, 0.4f) && Math.abs(max) / 3 > abs && this.H) {
                     b(motionEvent);
                 } else if (this.d) {
                     oVar.d = null;
                     oVar.f = null;
                     if (this.e && (mVar = oVar.v0[0]) != null) {
                         mVar.setTranslationX(max);
-                    } else if (fxVar != null) {
-                        fxVar.J = max / getWidth();
-                        fxVar.c.invalidate();
-                        fxVar.u();
-                        fxVar.r();
+                    } else if (kxVar != null) {
+                        kxVar.J = max / getWidth();
+                        kxVar.c.invalidate();
+                        kxVar.s();
+                        kxVar.r();
                     } else {
                         a aVar = oVar.h0;
                         float f = max;
@@ -106,13 +106,13 @@ public class ArticleViewer$WindowView extends FrameLayout implements evb {
                 velocityTracker2.computeCurrentVelocity(1000);
                 float xVelocity = this.s.getXVelocity();
                 float yVelocity = this.s.getYVelocity();
-                if ((fxVar == null || !fxVar.I) && !this.d && xVelocity >= 3500.0f && xVelocity > Math.abs(yVelocity)) {
+                if ((kxVar == null || !kxVar.I) && !this.d && xVelocity >= 3500.0f && xVelocity > Math.abs(yVelocity)) {
                     b(motionEvent);
                 }
                 if (this.d) {
                     boolean z = this.e;
                     View view = z ? oVar.v0[0] : oVar.h0;
-                    float x = (z || fxVar == null) ? view.getX() : fxVar.J * fxVar.c.getWidth();
+                    float x = (z || kxVar == null) ? view.getX() : kxVar.J * kxVar.c.getWidth();
                     boolean z2 = (x < ((float) view.getMeasuredWidth()) * 0.3f && (xVelocity < 2500.0f || xVelocity < yVelocity)) || !this.H;
                     AnimatorSet animatorSet = new AnimatorSet();
                     Property property = View.TRANSLATION_X;
@@ -120,20 +120,20 @@ public class ArticleViewer$WindowView extends FrameLayout implements evb {
                         x = view.getMeasuredWidth() - x;
                         if (this.e) {
                             animatorSet.playTogether(ObjectAnimator.ofFloat(oVar.v0[0], (Property<m, Float>) property, view.getMeasuredWidth()));
-                        } else if (fxVar != null) {
-                            animatorSet.playTogether(fxVar.l(1.0f));
+                        } else if (kxVar != null) {
+                            animatorSet.playTogether(kxVar.l(1.0f));
                         } else {
                             animatorSet.playTogether(ObjectAnimator.ofFloat(oVar.h0, (Property<a, Float>) property, view.getMeasuredWidth()), ObjectAnimator.ofFloat(this, o.f1, view.getMeasuredWidth()));
                         }
                     } else if (this.e) {
                         animatorSet.playTogether(ObjectAnimator.ofFloat(oVar.v0[0], (Property<m, Float>) property, 0.0f));
-                    } else if (fxVar != null) {
-                        animatorSet.playTogether(fxVar.l(0.0f));
+                    } else if (kxVar != null) {
+                        animatorSet.playTogether(kxVar.l(0.0f));
                     } else {
                         animatorSet.playTogether(ObjectAnimator.ofFloat(oVar.h0, (Property<a, Float>) property, 0.0f), ObjectAnimator.ofFloat(this, o.f1, 0.0f));
                     }
-                    animatorSet.setDuration(Math.max((int) ((420.0f / view.getMeasuredWidth()) * x), rt7.Y3));
-                    animatorSet.setInterpolator(j63.h);
+                    animatorSet.setDuration(Math.max((int) ((420.0f / view.getMeasuredWidth()) * x), yt7.Y3));
+                    animatorSet.setInterpolator(n63.h);
                     animatorSet.addListener(new n(this, z2));
                     animatorSet.start();
                     oVar.V0 = true;
@@ -156,8 +156,8 @@ public class ArticleViewer$WindowView extends FrameLayout implements evb {
                     velocityTracker4.recycle();
                     this.s = null;
                 }
-                mtb mtbVar = oVar.Q0;
-                if (mtbVar != null && !mtbVar.w()) {
+                ttb ttbVar = oVar.Q0;
+                if (ttbVar != null && !ttbVar.w()) {
                     oVar.Q0.e(false);
                 }
             }
@@ -168,28 +168,28 @@ public class ArticleViewer$WindowView extends FrameLayout implements evb {
         return false;
     }
 
-    @Override // evb
+    @Override // kvb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(lvb.Gl));
-        hashSet.add(Integer.valueOf(lvb.d6));
-        hashSet.add(Integer.valueOf(lvb.G6));
-        hashSet.add(Integer.valueOf(lvb.y6));
-        hashSet.add(Integer.valueOf(lvb.J6));
-        hashSet.add(Integer.valueOf(lvb.K6));
-        hashSet.add(Integer.valueOf(lvb.k6));
-        hashSet.add(Integer.valueOf(lvb.d7));
-        hashSet.add(Integer.valueOf(lvb.M6));
-        hashSet.add(Integer.valueOf(lvb.Ld));
+        hashSet.add(Integer.valueOf(svb.El));
+        hashSet.add(Integer.valueOf(svb.d6));
+        hashSet.add(Integer.valueOf(svb.G6));
+        hashSet.add(Integer.valueOf(svb.y6));
+        hashSet.add(Integer.valueOf(svb.J6));
+        hashSet.add(Integer.valueOf(svb.K6));
+        hashSet.add(Integer.valueOf(svb.k6));
+        hashSet.add(Integer.valueOf(svb.d7));
+        hashSet.add(Integer.valueOf(svb.M6));
+        hashSet.add(Integer.valueOf(svb.Ld));
     }
 
     public final void b(MotionEvent motionEvent) {
-        ju juVar;
+        ou ouVar;
         this.c = false;
         this.d = true;
         this.n = (int) motionEvent.getX();
         o oVar = this.I;
         ArrayList arrayList = oVar.e0;
-        if (arrayList.size() <= 1 || ((juVar = oVar.i0) != null && (juVar.U || juVar.a0))) {
+        if (arrayList.size() <= 1 || ((ouVar = oVar.i0) != null && (ouVar.U || ouVar.a0))) {
             this.e = false;
         } else {
             this.e = true;
@@ -255,19 +255,19 @@ public class ArticleViewer$WindowView extends FrameLayout implements evb {
         }
         o oVar = this.I;
         boolean isFocused = oVar.i0.W.isFocused();
-        ju juVar = oVar.i0;
+        ou ouVar = oVar.i0;
         if (isFocused) {
-            juVar.W.clearFocus();
-            pl.v1(oVar.i0.W);
+            ouVar.W.clearFocus();
+            ul.v1(oVar.i0.W);
             return true;
         }
-        if (juVar.c0.isFocused()) {
+        if (ouVar.c0.isFocused()) {
             oVar.i0.c0.clearFocus();
-            pl.v1(oVar.i0.c0);
+            ul.v1(oVar.i0.c0);
             return true;
         }
         if (oVar.p0) {
-            pl.v1(this);
+            ul.v1(this);
             return true;
         }
         m mVar = oVar.v0[0];
@@ -288,7 +288,7 @@ public class ArticleViewer$WindowView extends FrameLayout implements evb {
             motionEvent.offsetLocation(-oVar.h0.getX(), -oVar.h0.getY());
             return oVar.S0.h(motionEvent);
         }
-        xtb m = oVar.Q0.m(getContext());
+        eub m = oVar.Q0.m(getContext());
         MotionEvent obtain = MotionEvent.obtain(motionEvent);
         obtain.offsetLocation(-oVar.h0.getX(), -oVar.h0.getY());
         if (!oVar.Q0.w() || !oVar.Q0.m(getContext()).onTouchEvent(obtain)) {
@@ -328,7 +328,7 @@ public class ArticleViewer$WindowView extends FrameLayout implements evb {
                 }
                 oVar.o0.setColor(((int) (min * 153.0f)) << 24);
                 canvas.drawRect(0.0f, 0.0f, i, getHeight(), oVar.o0);
-                float max = Math.max(0.0f, Math.min(f / pl.M(20.0f), 1.0f));
+                float max = Math.max(0.0f, Math.min(f / ul.M(20.0f), 1.0f));
                 Drawable drawable = oVar.n0;
                 drawable.setBounds(i - drawable.getIntrinsicWidth(), view.getTop(), i, view.getBottom());
                 oVar.n0.setAlpha((int) (max * 255.0f));
@@ -454,12 +454,12 @@ public class ArticleViewer$WindowView extends FrameLayout implements evb {
         if (oVar.U != null) {
             setMeasuredDimension(size, size2);
             WindowInsets windowInsets = oVar.U;
-            if (pl.y) {
-                int i3 = pl.q.y;
+            if (ul.y) {
+                int i3 = ul.q.y;
                 if (size2 > i3) {
                     size2 = i3;
                 }
-                size2 += pl.m;
+                size2 += ul.m;
             }
             int systemWindowInsetBottom = size2 - windowInsets.getSystemWindowInsetBottom();
             size -= windowInsets.getSystemWindowInsetLeft() + windowInsets.getSystemWindowInsetRight();
@@ -478,7 +478,7 @@ public class ArticleViewer$WindowView extends FrameLayout implements evb {
             setMeasuredDimension(size, size2);
         }
         if (oVar.L == null) {
-            oVar.p0 = size2 < pl.q.y - pl.M(100.0f);
+            oVar.p0 = size2 < ul.q.y - ul.M(100.0f);
         }
         oVar.h0.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
         oVar.Q.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
@@ -502,9 +502,9 @@ public class ArticleViewer$WindowView extends FrameLayout implements evb {
         oVar.m0.setAlpha(i);
         oVar.y0.setAlpha(i);
         this.x = f;
-        l66 l66Var = oVar.W0;
-        if (l66Var != null) {
-            l66Var.b(oVar.W && f == 1.0f && this.w == 0.0f);
+        q66 q66Var = oVar.W0;
+        if (q66Var != null) {
+            q66Var.b(oVar.W && f == 1.0f && this.w == 0.0f);
         }
         invalidate();
     }
@@ -512,29 +512,29 @@ public class ArticleViewer$WindowView extends FrameLayout implements evb {
     public void setInnerTranslationX(float f) {
         this.w = f;
         o oVar = this.I;
-        l66 l66Var = oVar.W0;
-        if (l66Var != null) {
-            l66Var.b(oVar.W && this.x == 1.0f && f == 0.0f);
+        q66 q66Var = oVar.W0;
+        if (q66Var != null) {
+            q66Var.b(oVar.W && this.x == 1.0f && f == 0.0f);
         }
         invalidate();
     }
 
-    @Override // evb
+    @Override // kvb
     public final void updateColors() {
-        uw uwVar;
-        ry0 ry0Var;
-        qy0 qy0Var;
+        zw zwVar;
+        wy0 wy0Var;
+        vy0 vy0Var;
         Paint paint;
         m mVar;
         m mVar2;
         m[] mVarArr;
         int i;
-        pw pwVar;
+        uw uwVar;
         HashSet hashSet = o.d1;
         o oVar = this.I;
-        fx fxVar = oVar.L;
+        kx kxVar = oVar.L;
         try {
-            int w0 = lvb.w0(null, lvb.Gl, false);
+            int x0 = svb.x0(null, svb.El, false);
             m[] mVarArr2 = oVar.v0;
             if (mVarArr2 != null) {
                 int i2 = 0;
@@ -544,38 +544,38 @@ public class ArticleViewer$WindowView extends FrameLayout implements evb {
                         break;
                     }
                     m mVar3 = mVarArr[i2];
-                    if (mVar3 != null && (i = mVar3.E) != w0) {
+                    if (mVar3 != null && (i = mVar3.E) != x0) {
                         if (mVar3.x == i) {
-                            mVar3.x = w0;
+                            mVar3.x = x0;
                         }
                         if (mVar3.y == i) {
-                            mVar3.y = w0;
+                            mVar3.y = x0;
                         }
-                        mVar3.E = w0;
-                        if (mVar3.n && (pwVar = mVar3.r) != null) {
-                            pwVar.b(pl.B(w0) <= 0.721f, false);
+                        mVar3.E = x0;
+                        if (mVar3.n && (uwVar = mVar3.r) != null) {
+                            uwVar.b(ul.B(x0) <= 0.721f, false);
                         }
                     }
                     i2++;
                 }
                 mVarArr2 = mVarArr;
             }
-            ju juVar = oVar.i0;
-            if (juVar != null) {
-                juVar.setMenuColors((mVarArr2 == null || (mVar2 = mVarArr2[0]) == null || !tla.r0) ? w0 : mVar2.getBackgroundColor());
-                ju juVar2 = oVar.i0;
+            ou ouVar = oVar.i0;
+            if (ouVar != null) {
+                ouVar.setMenuColors((mVarArr2 == null || (mVar2 = mVarArr2[0]) == null || !fma.r0) ? x0 : mVar2.getBackgroundColor());
+                ou ouVar2 = oVar.i0;
                 m[] mVarArr3 = oVar.v0;
-                juVar2.d((mVarArr3 == null || (mVar = mVarArr3[0]) == null || !tla.r0) ? w0 : mVar.getActionBarColor(), false);
+                ouVar2.d((mVarArr3 == null || (mVar = mVarArr3[0]) == null || !fma.r0) ? x0 : mVar.getActionBarColor(), false);
             }
             Paint paint2 = oVar.m0;
             if (paint2 != null) {
-                paint2.setColor(w0);
+                paint2.setColor(x0);
             }
             if (oVar.A0 && (paint = oVar.z0) != null) {
-                paint.setColor(fxVar == null ? lvb.w0(null, lvb.a7, true) : lvb.w0(null, lvb.a7, false));
+                paint.setColor(kxVar == null ? svb.x0(null, svb.a7, true) : svb.x0(null, svb.a7, false));
             }
-            if (fxVar != null && (ry0Var = fxVar.e) != null && (qy0Var = ry0Var.b) != null) {
-                pl.o3(qy0Var, fxVar.f());
+            if (kxVar != null && (wy0Var = kxVar.e) != null && (vy0Var = wy0Var.b) != null) {
+                ul.o3(vy0Var, kxVar.f());
             }
             if (oVar.m0 != null && o.s1 != null) {
                 o.e0(oVar);
@@ -588,11 +588,11 @@ public class ArticleViewer$WindowView extends FrameLayout implements evb {
                         break;
                     }
                     m mVar4 = mVarArr4[i3];
-                    if (mVar4 != null && (uwVar = mVar4.b) != null) {
-                        for (int i4 = 0; i4 < uwVar.getChildCount(); i4++) {
-                            View childAt = uwVar.getChildAt(i4);
-                            if ((childAt instanceof hw) && ((hw) childAt).e != null) {
-                                ((hw) childAt).e.invalidate();
+                    if (mVar4 != null && (zwVar = mVar4.b) != null) {
+                        for (int i4 = 0; i4 < zwVar.getChildCount(); i4++) {
+                            View childAt = zwVar.getChildAt(i4);
+                            if ((childAt instanceof mw) && ((mw) childAt).e != null) {
+                                ((mw) childAt).e.invalidate();
                             }
                             childAt.invalidate();
                         }
@@ -605,7 +605,7 @@ public class ArticleViewer$WindowView extends FrameLayout implements evb {
                 articleViewer$WindowView.invalidate();
             }
         } catch (Exception e) {
-            ef4.g(e, true);
+            if4.g(e, true);
         }
     }
 }

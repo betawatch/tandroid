@@ -1,49 +1,13 @@
 // default package
 
-import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class wg1 extends u5f {
-    public e97 a;
-    public int b = 0;
-    public boolean c = true;
-    public int d = 0;
-    public int e;
-    public final /* synthetic */ xg1 f;
-
-    public wg1(xg1 xg1Var) {
-        this.f = xg1Var;
-    }
-
-    @Override // u5f
-    public final void a() {
-        e97 e97Var = this.a;
-        xg1 xg1Var = this.f;
-        if (e97Var != null) {
-            int indexOf = xg1Var.q0.indexOf(e97Var) + xg1Var.F.f;
-            if (indexOf >= 0) {
-                xg1Var.y.h1(indexOf, this.e, false);
-            }
-        } else {
-            xg1Var.y.h1(this.b, this.d, this.c);
-        }
-        this.a = null;
-        xg1Var.W = true;
-        xg1Var.i1();
-        pl.e3(new ts0(this, (byte) 27));
-    }
-
-    @Override // u5f
-    public final void c() {
-        xg1 xg1Var = this.f;
-        xg1Var.L0 = xg1Var.getNotificationCenter().p(xg1.S0, xg1Var.L0, true);
-    }
-
-    @Override // u5f
-    public final void d(View view) {
-        if (view instanceof ld2) {
-            this.f.h.add((ld2) view);
-        }
+public final class wg1 extends km1 {
+    @Override // km1, android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setVisibleToUser(true);
     }
 }

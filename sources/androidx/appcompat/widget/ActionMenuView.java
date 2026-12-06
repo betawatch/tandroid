@@ -16,20 +16,20 @@ import androidx.appcompat.view.menu.ActionMenuItemView;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public class ActionMenuView extends b96 implements n67, l77 {
-    public o67 G;
+public class ActionMenuView extends g96 implements t67, r77 {
+    public u67 G;
     public Context H;
     public int I;
     public boolean J;
-    public c9 K;
-    public ct8 L;
+    public d9 K;
+    public he9 L;
     public boolean M;
     public int N;
     public final int O;
     public final int P;
-    public f9 Q;
+    public g9 Q;
 
     public ActionMenuView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 0);
@@ -41,44 +41,44 @@ public class ActionMenuView extends b96 implements n67, l77 {
         this.I = 0;
     }
 
-    public static e9 i() {
-        e9 e9Var = new e9(-2, -2);
-        e9Var.a = false;
-        ((LinearLayout.LayoutParams) e9Var).gravity = 16;
-        return e9Var;
+    public static f9 i() {
+        f9 f9Var = new f9(-2, -2);
+        f9Var.a = false;
+        ((LinearLayout.LayoutParams) f9Var).gravity = 16;
+        return f9Var;
     }
 
-    public static e9 j(ViewGroup.LayoutParams layoutParams) {
-        e9 e9Var;
+    public static f9 j(ViewGroup.LayoutParams layoutParams) {
+        f9 f9Var;
         if (layoutParams == null) {
             return i();
         }
-        if (layoutParams instanceof e9) {
-            e9 e9Var2 = (e9) layoutParams;
-            e9Var = new e9(e9Var2);
-            e9Var.a = e9Var2.a;
+        if (layoutParams instanceof f9) {
+            f9 f9Var2 = (f9) layoutParams;
+            f9Var = new f9(f9Var2);
+            f9Var.a = f9Var2.a;
         } else {
-            e9Var = new e9(layoutParams);
+            f9Var = new f9(layoutParams);
         }
-        if (((LinearLayout.LayoutParams) e9Var).gravity <= 0) {
-            ((LinearLayout.LayoutParams) e9Var).gravity = 16;
+        if (((LinearLayout.LayoutParams) f9Var).gravity <= 0) {
+            ((LinearLayout.LayoutParams) f9Var).gravity = 16;
         }
-        return e9Var;
+        return f9Var;
     }
 
-    @Override // n67
-    public final boolean a(s67 s67Var) {
-        return this.G.q(s67Var, null, 0);
+    @Override // t67
+    public final boolean a(y67 y67Var) {
+        return this.G.q(y67Var, null, 0);
     }
 
-    @Override // l77
-    public final void b(o67 o67Var) {
-        this.G = o67Var;
+    @Override // r77
+    public final void b(u67 u67Var) {
+        this.G = u67Var;
     }
 
-    @Override // b96, android.view.ViewGroup
+    @Override // g96, android.view.ViewGroup
     public final boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
-        return layoutParams instanceof e9;
+        return layoutParams instanceof f9;
     }
 
     @Override // android.view.View
@@ -86,65 +86,65 @@ public class ActionMenuView extends b96 implements n67, l77 {
         return false;
     }
 
-    @Override // b96
+    @Override // g96
     /* renamed from: e */
-    public final /* bridge */ /* synthetic */ a96 generateDefaultLayoutParams() {
+    public final /* bridge */ /* synthetic */ f96 generateDefaultLayoutParams() {
         return i();
     }
 
-    @Override // b96
+    @Override // g96
     /* renamed from: f */
-    public final a96 generateLayoutParams(AttributeSet attributeSet) {
-        return new e9(getContext(), attributeSet);
+    public final f96 generateLayoutParams(AttributeSet attributeSet) {
+        return new f9(getContext(), attributeSet);
     }
 
-    @Override // b96
+    @Override // g96
     /* renamed from: g */
-    public final /* bridge */ /* synthetic */ a96 generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
+    public final /* bridge */ /* synthetic */ f96 generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return j(layoutParams);
     }
 
-    @Override // b96, android.view.ViewGroup
+    @Override // g96, android.view.ViewGroup
     public final /* bridge */ /* synthetic */ ViewGroup.LayoutParams generateDefaultLayoutParams() {
         return i();
     }
 
-    @Override // b96, android.view.ViewGroup
+    @Override // g96, android.view.ViewGroup
     public final ViewGroup.LayoutParams generateLayoutParams(AttributeSet attributeSet) {
-        return new e9(getContext(), attributeSet);
+        return new f9(getContext(), attributeSet);
     }
 
     public Menu getMenu() {
-        o67 o67Var = this.G;
-        if (o67Var != null) {
-            return o67Var;
+        u67 u67Var = this.G;
+        if (u67Var != null) {
+            return u67Var;
         }
         Context context = getContext();
-        o67 o67Var2 = new o67(context);
-        this.G = o67Var2;
-        o67Var2.e = new p35(this);
-        c9 c9Var = new c9(context);
-        this.K = c9Var;
-        c9Var.x = true;
-        c9Var.y = true;
-        c9Var.e = new fff((byte) 13);
-        this.G.b(c9Var, this.H);
-        c9 c9Var2 = this.K;
-        c9Var2.n = this;
-        o67 o67Var3 = c9Var2.c;
-        this.G = o67Var3;
-        return o67Var3;
+        u67 u67Var2 = new u67(context);
+        this.G = u67Var2;
+        u67Var2.e = new v35(this, (byte) 3);
+        d9 d9Var = new d9(context);
+        this.K = d9Var;
+        d9Var.x = true;
+        d9Var.y = true;
+        d9Var.e = new lff((byte) 13);
+        this.G.b(d9Var, this.H);
+        d9 d9Var2 = this.K;
+        d9Var2.n = this;
+        u67 u67Var3 = d9Var2.c;
+        this.G = u67Var3;
+        return u67Var3;
     }
 
     public Drawable getOverflowIcon() {
         getMenu();
-        c9 c9Var = this.K;
-        b9 b9Var = c9Var.r;
-        if (b9Var != null) {
-            return b9Var.getDrawable();
+        d9 d9Var = this.K;
+        c9 c9Var = d9Var.r;
+        if (c9Var != null) {
+            return c9Var.getDrawable();
         }
-        if (c9Var.w) {
-            return c9Var.s;
+        if (d9Var.w) {
+            return d9Var.s;
         }
         return null;
     }
@@ -164,20 +164,20 @@ public class ActionMenuView extends b96 implements n67, l77 {
         }
         KeyEvent.Callback childAt = getChildAt(i - 1);
         KeyEvent.Callback childAt2 = getChildAt(i);
-        if (i < getChildCount() && (childAt instanceof d9)) {
-            z = ((d9) childAt).b();
+        if (i < getChildCount() && (childAt instanceof e9)) {
+            z = ((e9) childAt).b();
         }
-        return (i <= 0 || !(childAt2 instanceof d9)) ? z : z | ((d9) childAt2).c();
+        return (i <= 0 || !(childAt2 instanceof e9)) ? z : z | ((e9) childAt2).c();
     }
 
     @Override // android.view.View
     public final void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
-        c9 c9Var = this.K;
-        if (c9Var != null) {
-            c9Var.j();
+        d9 d9Var = this.K;
+        if (d9Var != null) {
+            d9Var.j();
             if (this.K.g()) {
-                this.K.e();
+                this.K.d();
                 this.K.l();
             }
         }
@@ -186,18 +186,18 @@ public class ActionMenuView extends b96 implements n67, l77 {
     @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        c9 c9Var = this.K;
-        if (c9Var != null) {
-            c9Var.e();
-            z8 z8Var = c9Var.K;
-            if (z8Var == null || !z8Var.b()) {
+        d9 d9Var = this.K;
+        if (d9Var != null) {
+            d9Var.d();
+            a9 a9Var = d9Var.K;
+            if (a9Var == null || !a9Var.b()) {
                 return;
             }
-            z8Var.i.dismiss();
+            a9Var.i.dismiss();
         }
     }
 
-    @Override // b96, android.view.ViewGroup, android.view.View
+    @Override // g96, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int width;
         int i5;
@@ -210,24 +210,24 @@ public class ActionMenuView extends b96 implements n67, l77 {
         int dividerWidth = getDividerWidth();
         int i7 = i3 - i;
         int paddingRight = (i7 - getPaddingRight()) - getPaddingLeft();
-        boolean a = wqc.a(this);
+        boolean a = drc.a(this);
         int i8 = 0;
         int i9 = 0;
         for (int i10 = 0; i10 < childCount; i10++) {
             View childAt = getChildAt(i10);
             if (childAt.getVisibility() != 8) {
-                e9 e9Var = (e9) childAt.getLayoutParams();
-                if (e9Var.a) {
+                f9 f9Var = (f9) childAt.getLayoutParams();
+                if (f9Var.a) {
                     int measuredWidth = childAt.getMeasuredWidth();
                     if (k(i10)) {
                         measuredWidth += dividerWidth;
                     }
                     int measuredHeight = childAt.getMeasuredHeight();
                     if (a) {
-                        i5 = getPaddingLeft() + ((LinearLayout.LayoutParams) e9Var).leftMargin;
+                        i5 = getPaddingLeft() + ((LinearLayout.LayoutParams) f9Var).leftMargin;
                         width = i5 + measuredWidth;
                     } else {
-                        width = (getWidth() - getPaddingRight()) - ((LinearLayout.LayoutParams) e9Var).rightMargin;
+                        width = (getWidth() - getPaddingRight()) - ((LinearLayout.LayoutParams) f9Var).rightMargin;
                         i5 = width - measuredWidth;
                     }
                     int i11 = i6 - (measuredHeight / 2);
@@ -235,7 +235,7 @@ public class ActionMenuView extends b96 implements n67, l77 {
                     paddingRight -= measuredWidth;
                     i8 = 1;
                 } else {
-                    paddingRight -= (childAt.getMeasuredWidth() + ((LinearLayout.LayoutParams) e9Var).leftMargin) + ((LinearLayout.LayoutParams) e9Var).rightMargin;
+                    paddingRight -= (childAt.getMeasuredWidth() + ((LinearLayout.LayoutParams) f9Var).leftMargin) + ((LinearLayout.LayoutParams) f9Var).rightMargin;
                     k(i10);
                     i9++;
                 }
@@ -256,14 +256,14 @@ public class ActionMenuView extends b96 implements n67, l77 {
             int width2 = getWidth() - getPaddingRight();
             for (int i15 = 0; i15 < childCount; i15++) {
                 View childAt3 = getChildAt(i15);
-                e9 e9Var2 = (e9) childAt3.getLayoutParams();
-                if (childAt3.getVisibility() != 8 && !e9Var2.a) {
-                    int i16 = width2 - ((LinearLayout.LayoutParams) e9Var2).rightMargin;
+                f9 f9Var2 = (f9) childAt3.getLayoutParams();
+                if (childAt3.getVisibility() != 8 && !f9Var2.a) {
+                    int i16 = width2 - ((LinearLayout.LayoutParams) f9Var2).rightMargin;
                     int measuredWidth3 = childAt3.getMeasuredWidth();
                     int measuredHeight3 = childAt3.getMeasuredHeight();
                     int i17 = i6 - (measuredHeight3 / 2);
                     childAt3.layout(i16 - measuredWidth3, i17, i16, measuredHeight3 + i17);
-                    width2 = i16 - ((measuredWidth3 + ((LinearLayout.LayoutParams) e9Var2).leftMargin) + max);
+                    width2 = i16 - ((measuredWidth3 + ((LinearLayout.LayoutParams) f9Var2).leftMargin) + max);
                 }
             }
             return;
@@ -271,14 +271,14 @@ public class ActionMenuView extends b96 implements n67, l77 {
         int paddingLeft = getPaddingLeft();
         for (int i18 = 0; i18 < childCount; i18++) {
             View childAt4 = getChildAt(i18);
-            e9 e9Var3 = (e9) childAt4.getLayoutParams();
-            if (childAt4.getVisibility() != 8 && !e9Var3.a) {
-                int i19 = paddingLeft + ((LinearLayout.LayoutParams) e9Var3).leftMargin;
+            f9 f9Var3 = (f9) childAt4.getLayoutParams();
+            if (childAt4.getVisibility() != 8 && !f9Var3.a) {
+                int i19 = paddingLeft + ((LinearLayout.LayoutParams) f9Var3).leftMargin;
                 int measuredWidth4 = childAt4.getMeasuredWidth();
                 int measuredHeight4 = childAt4.getMeasuredHeight();
                 int i20 = i6 - (measuredHeight4 / 2);
                 childAt4.layout(i19, i20, i19 + measuredWidth4, measuredHeight4 + i20);
-                paddingLeft = measuredWidth4 + ((LinearLayout.LayoutParams) e9Var3).rightMargin + max + i19;
+                paddingLeft = measuredWidth4 + ((LinearLayout.LayoutParams) f9Var3).rightMargin + max + i19;
             }
         }
     }
@@ -287,14 +287,14 @@ public class ActionMenuView extends b96 implements n67, l77 {
     /* JADX WARN: Type inference failed for: r11v12, types: [boolean, int] */
     /* JADX WARN: Type inference failed for: r11v14 */
     /* JADX WARN: Type inference failed for: r11v37 */
-    @Override // b96, android.view.View
+    @Override // g96, android.view.View
     public final void onMeasure(int i, int i2) {
         int i3;
         int i4;
         ?? r11;
         int i5;
         int i6;
-        o67 o67Var;
+        u67 u67Var;
         boolean z = this.M;
         boolean z2 = View.MeasureSpec.getMode(i) == 1073741824;
         this.M = z2;
@@ -302,16 +302,16 @@ public class ActionMenuView extends b96 implements n67, l77 {
             this.N = 0;
         }
         int size = View.MeasureSpec.getSize(i);
-        if (this.M && (o67Var = this.G) != null && size != this.N) {
+        if (this.M && (u67Var = this.G) != null && size != this.N) {
             this.N = size;
-            o67Var.p(true);
+            u67Var.p(true);
         }
         int childCount = getChildCount();
         if (!this.M || childCount <= 0) {
             for (int i7 = 0; i7 < childCount; i7++) {
-                e9 e9Var = (e9) getChildAt(i7).getLayoutParams();
-                ((LinearLayout.LayoutParams) e9Var).rightMargin = 0;
-                ((LinearLayout.LayoutParams) e9Var).leftMargin = 0;
+                f9 f9Var = (f9) getChildAt(i7).getLayoutParams();
+                ((LinearLayout.LayoutParams) f9Var).rightMargin = 0;
+                ((LinearLayout.LayoutParams) f9Var).leftMargin = 0;
             }
             super.onMeasure(i, i2);
             return;
@@ -355,16 +355,16 @@ public class ActionMenuView extends b96 implements n67, l77 {
                 if (z4) {
                     childAt.setPadding(i3, 0, i3, 0);
                 }
-                e9 e9Var2 = (e9) childAt.getLayoutParams();
-                e9Var2.f = false;
-                e9Var2.c = 0;
-                e9Var2.b = 0;
-                e9Var2.d = false;
-                ((LinearLayout.LayoutParams) e9Var2).leftMargin = 0;
-                ((LinearLayout.LayoutParams) e9Var2).rightMargin = 0;
-                e9Var2.e = z4 && !TextUtils.isEmpty(((ActionMenuItemView) childAt).getText());
-                int i20 = e9Var2.a ? 1 : i10;
-                e9 e9Var3 = (e9) childAt.getLayoutParams();
+                f9 f9Var2 = (f9) childAt.getLayoutParams();
+                f9Var2.f = false;
+                f9Var2.c = 0;
+                f9Var2.b = 0;
+                f9Var2.d = false;
+                ((LinearLayout.LayoutParams) f9Var2).leftMargin = 0;
+                ((LinearLayout.LayoutParams) f9Var2).rightMargin = 0;
+                f9Var2.e = z4 && !TextUtils.isEmpty(((ActionMenuItemView) childAt).getText());
+                int i20 = f9Var2.a ? 1 : i10;
+                f9 f9Var3 = (f9) childAt.getLayoutParams();
                 int i21 = i10;
                 i5 = i12;
                 int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(childMeasureSpec) - i19, View.MeasureSpec.getMode(childMeasureSpec));
@@ -384,14 +384,14 @@ public class ActionMenuView extends b96 implements n67, l77 {
                         i6 = 2;
                     }
                 }
-                e9Var3.d = !e9Var3.a && z6;
-                e9Var3.b = i6;
+                f9Var3.d = !f9Var3.a && z6;
+                f9Var3.b = i6;
                 childAt.measure(View.MeasureSpec.makeMeasureSpec(i6 * i5, TLObject.FLAG_30), makeMeasureSpec);
                 i15 = Math.max(i15, i6);
-                if (e9Var2.d) {
+                if (f9Var2.d) {
                     i17++;
                 }
-                if (e9Var2.a) {
+                if (f9Var2.a) {
                     z3 = true;
                 }
                 i10 = i21 - i6;
@@ -418,10 +418,10 @@ public class ActionMenuView extends b96 implements n67, l77 {
             int i28 = 0;
             while (i28 < childCount2) {
                 int i29 = i13;
-                e9 e9Var4 = (e9) getChildAt(i28).getLayoutParams();
+                f9 f9Var4 = (f9) getChildAt(i28).getLayoutParams();
                 boolean z9 = z7;
-                if (e9Var4.d) {
-                    int i30 = e9Var4.b;
+                if (f9Var4.d) {
+                    int i30 = f9Var4.b;
                     if (i30 < i26) {
                         j2 = 1 << i28;
                         i26 = i30;
@@ -445,11 +445,11 @@ public class ActionMenuView extends b96 implements n67, l77 {
             int i32 = 0;
             while (i32 < childCount2) {
                 View childAt2 = getChildAt(i32);
-                e9 e9Var5 = (e9) childAt2.getLayoutParams();
+                f9 f9Var5 = (f9) childAt2.getLayoutParams();
                 boolean z11 = z3;
                 long j3 = 1 << i32;
                 if ((j2 & j3) != 0) {
-                    if (z10 && e9Var5.e) {
+                    if (z10 && f9Var5.e) {
                         r11 = 1;
                         r11 = 1;
                         if (i25 == 1) {
@@ -458,10 +458,10 @@ public class ActionMenuView extends b96 implements n67, l77 {
                     } else {
                         r11 = 1;
                     }
-                    e9Var5.b += r11;
-                    e9Var5.f = r11;
+                    f9Var5.b += r11;
+                    f9Var5.f = r11;
                     i25--;
-                } else if (e9Var5.b == i31) {
+                } else if (f9Var5.b == i31) {
                     j |= j3;
                 }
                 i32++;
@@ -476,11 +476,11 @@ public class ActionMenuView extends b96 implements n67, l77 {
         if (i25 > 0 && j != 0 && (i25 < i14 - 1 || z12 || i15 > 1)) {
             float bitCount = Long.bitCount(j);
             if (!z12) {
-                if ((j & 1) != 0 && !((e9) getChildAt(0).getLayoutParams()).e) {
+                if ((j & 1) != 0 && !((f9) getChildAt(0).getLayoutParams()).e) {
                     bitCount -= 0.5f;
                 }
                 int i33 = childCount2 - 1;
-                if ((j & (1 << i33)) != 0 && !((e9) getChildAt(i33).getLayoutParams()).e) {
+                if ((j & (1 << i33)) != 0 && !((f9) getChildAt(i33).getLayoutParams()).e) {
                     bitCount -= 0.5f;
                 }
             }
@@ -489,25 +489,25 @@ public class ActionMenuView extends b96 implements n67, l77 {
             for (int i35 = 0; i35 < childCount2; i35++) {
                 if ((j & (1 << i35)) != 0) {
                     View childAt3 = getChildAt(i35);
-                    e9 e9Var6 = (e9) childAt3.getLayoutParams();
+                    f9 f9Var6 = (f9) childAt3.getLayoutParams();
                     if (childAt3 instanceof ActionMenuItemView) {
-                        e9Var6.c = i34;
-                        e9Var6.f = true;
-                        if (i35 == 0 && !e9Var6.e) {
-                            ((LinearLayout.LayoutParams) e9Var6).leftMargin = (-i34) / 2;
+                        f9Var6.c = i34;
+                        f9Var6.f = true;
+                        if (i35 == 0 && !f9Var6.e) {
+                            ((LinearLayout.LayoutParams) f9Var6).leftMargin = (-i34) / 2;
                         }
                         z13 = true;
-                    } else if (e9Var6.a) {
-                        e9Var6.c = i34;
-                        e9Var6.f = true;
-                        ((LinearLayout.LayoutParams) e9Var6).rightMargin = (-i34) / 2;
+                    } else if (f9Var6.a) {
+                        f9Var6.c = i34;
+                        f9Var6.f = true;
+                        ((LinearLayout.LayoutParams) f9Var6).rightMargin = (-i34) / 2;
                         z13 = true;
                     } else {
                         if (i35 != 0) {
-                            ((LinearLayout.LayoutParams) e9Var6).leftMargin = i34 / 2;
+                            ((LinearLayout.LayoutParams) f9Var6).leftMargin = i34 / 2;
                         }
                         if (i35 != childCount2 - 1) {
-                            ((LinearLayout.LayoutParams) e9Var6).rightMargin = i34 / 2;
+                            ((LinearLayout.LayoutParams) f9Var6).rightMargin = i34 / 2;
                         }
                     }
                 }
@@ -517,9 +517,9 @@ public class ActionMenuView extends b96 implements n67, l77 {
         if (z8) {
             for (int i36 = 0; i36 < childCount2; i36++) {
                 View childAt4 = getChildAt(i36);
-                e9 e9Var7 = (e9) childAt4.getLayoutParams();
-                if (e9Var7.f) {
-                    childAt4.measure(View.MeasureSpec.makeMeasureSpec((e9Var7.b * i24) + e9Var7.c, TLObject.FLAG_30), childMeasureSpec);
+                f9 f9Var7 = (f9) childAt4.getLayoutParams();
+                if (f9Var7.f) {
+                    childAt4.measure(View.MeasureSpec.makeMeasureSpec((f9Var7.b * i24) + f9Var7.c, TLObject.FLAG_30), childMeasureSpec);
                 }
             }
         }
@@ -530,19 +530,19 @@ public class ActionMenuView extends b96 implements n67, l77 {
         this.K.H = z;
     }
 
-    public void setOnMenuItemClickListener(f9 f9Var) {
-        this.Q = f9Var;
+    public void setOnMenuItemClickListener(g9 g9Var) {
+        this.Q = g9Var;
     }
 
     public void setOverflowIcon(Drawable drawable) {
         getMenu();
-        c9 c9Var = this.K;
-        b9 b9Var = c9Var.r;
-        if (b9Var != null) {
-            b9Var.setImageDrawable(drawable);
+        d9 d9Var = this.K;
+        c9 c9Var = d9Var.r;
+        if (c9Var != null) {
+            c9Var.setImageDrawable(drawable);
         } else {
-            c9Var.w = true;
-            c9Var.s = drawable;
+            d9Var.w = true;
+            d9Var.s = drawable;
         }
     }
 
@@ -561,13 +561,13 @@ public class ActionMenuView extends b96 implements n67, l77 {
         }
     }
 
-    public void setPresenter(c9 c9Var) {
-        this.K = c9Var;
-        c9Var.n = this;
-        this.G = c9Var.c;
+    public void setPresenter(d9 d9Var) {
+        this.K = d9Var;
+        d9Var.n = this;
+        this.G = d9Var.c;
     }
 
-    @Override // b96, android.view.ViewGroup
+    @Override // g96, android.view.ViewGroup
     public final /* bridge */ /* synthetic */ ViewGroup.LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return j(layoutParams);
     }

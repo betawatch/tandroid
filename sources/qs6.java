@@ -1,55 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
+import org.telegram.messenger.a;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class qs6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ss6 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ float c;
 
-    public /* synthetic */ qs6(ss6 ss6Var, int i, byte b) {
+    public /* synthetic */ qs6(String str, float f, byte b) {
         this.a = b;
-        this.b = ss6Var;
-        this.c = i;
+        this.b = str;
+        this.c = f;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ss6 ss6Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                try {
-                    ss6Var.b.n(i);
-                    break;
-                } catch (Exception e) {
-                    ef4.g(e, true);
-                    return;
-                }
-            case 1:
-                try {
-                    ss6Var.b.n(i);
-                    break;
-                } catch (Exception e2) {
-                    ef4.g(e2, true);
-                    return;
-                }
-            case 2:
-                try {
-                    ss6Var.b.n(i);
-                    break;
-                } catch (Exception e3) {
-                    ef4.g(e3, true);
-                    return;
-                }
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
+                break;
             default:
-                try {
-                    ss6Var.b.n(i);
-                    break;
-                } catch (Exception e4) {
-                    ef4.g(e4, true);
-                }
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
+                break;
         }
     }
 }

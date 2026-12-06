@@ -1,55 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Set;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class gd3 implements uj5, vj5 {
-    public final p66 a;
-    public final Context b;
-    public final m39 c;
-    public final Set d;
-    public final Executor e;
+public abstract class gd3 {
+    public static final bg3 a;
 
-    public gd3(Context context, String str, Set set, m39 m39Var, Executor executor) {
-        this.a = new p66(new ns2(context, str, (byte) 1));
-        this.d = set;
-        this.e = executor;
-        this.c = m39Var;
-        this.b = context;
-    }
-
-    public final synchronized int a() {
-        long currentTimeMillis = System.currentTimeMillis();
-        xj5 xj5Var = (xj5) this.a.get();
-        if (!xj5Var.g(currentTimeMillis)) {
-            return 1;
+    static {
+        String str;
+        bg3 bg3Var;
+        int i = tob.a;
+        try {
+            str = System.getProperty("kotlinx.coroutines.main.delay");
+        } catch (SecurityException unused) {
+            str = null;
         }
-        xj5Var.e();
-        return 3;
-    }
-
-    public final Task b() {
-        if (Build.VERSION.SDK_INT >= 24 ? ji0.k(this.b) : true) {
-            return Tasks.call(this.e, new fd3(this, (byte) 0));
-        }
-        return Tasks.forResult("");
-    }
-
-    public final void c() {
-        if (this.d.size() <= 0) {
-            Tasks.forResult(null);
-            return;
-        }
-        if (Build.VERSION.SDK_INT >= 24 ? ji0.k(this.b) : true) {
-            Tasks.call(this.e, new fd3(this, (byte) 1));
+        if (str != null ? Boolean.parseBoolean(str) : false) {
+            ve3 ve3Var = ir3.a;
+            ui5 ui5Var = qn6.a;
+            ui5 ui5Var2 = ui5Var.e;
+            bg3Var = ui5Var;
+            if (ui5Var == null) {
+                bg3Var = fd3.w;
+            }
         } else {
-            Tasks.forResult(null);
+            bg3Var = fd3.w;
         }
+        a = bg3Var;
     }
 }

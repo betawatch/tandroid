@@ -1,37 +1,54 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class k6a implements nd, xc9 {
-    public final /* synthetic */ g8a a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes.dex */
+public abstract class k6a extends nt2 implements ht7 {
+    public static final /* synthetic */ AtomicIntegerFieldUpdater e = AtomicIntegerFieldUpdater.newUpdater(k6a.class, "cleanedAndPointers$volatile");
+    public static final /* synthetic */ long f = wx.a.objectFieldOffset(k6a.class.getDeclaredField("cleanedAndPointers$volatile"));
+    private volatile /* synthetic */ int cleanedAndPointers$volatile;
+    public final long d;
 
-    public /* synthetic */ k6a(g8a g8aVar) {
-        this.a = g8aVar;
+    public k6a(long j, k6a k6aVar, int i) {
+        super(k6aVar);
+        this.d = j;
+        this.cleanedAndPointers$volatile = i << 16;
     }
 
-    @Override // xc9
-    public final void e() {
-        this.a.l();
+    @Override // nt2
+    public final boolean d() {
+        return wx.a.getIntVolatile(this, f) == g() && c() != null;
     }
 
-    @Override // nd
-    public final void n(qd qdVar, int i) {
-        g8a g8aVar = this.a;
-        int i2 = g8aVar.W;
-        ConnectionsManager.getInstance(i2).sendRequest(new TL_account.clearRecentEmojiStatuses(), null);
-        sw6 d0 = sw6.d0(i2);
-        ArrayList[] arrayListArr = d0.F0;
-        ArrayList arrayList = arrayListArr[0];
-        if (arrayList != null) {
-            arrayList.clear();
+    public final boolean f() {
+        return e.addAndGet(this, -65536) == g() && c() != null;
+    }
+
+    public abstract int g();
+
+    public abstract void h(int i, oz2 oz2Var);
+
+    public final void i() {
+        if (e.incrementAndGet(this) == g()) {
+            e();
         }
-        d0.E0[0] = 0;
-        d0.getMessagesStorage().a.b(new rt6(d0, (byte) 9));
-        ArrayList arrayList2 = arrayListArr[0];
-        g8aVar.B(false, true, true);
+    }
+
+    public final boolean j() {
+        while (true) {
+            Unsafe unsafe = wx.a;
+            long j = f;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile == this.g() && this.c() != null) {
+                return false;
+            }
+            k6a k6aVar = this;
+            if (unsafe.compareAndSwapInt(k6aVar, j, intVolatile, intVolatile + 65536)) {
+                return true;
+            }
+            this = k6aVar;
+        }
     }
 }

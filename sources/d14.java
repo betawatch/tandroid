@@ -1,37 +1,22 @@
 // default package
 
-import android.text.InputFilter;
-import android.widget.TextView;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class d14 extends mse {
-    public final c14 a;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class d14 extends c14 {
+    public final /* synthetic */ e14 P;
 
-    public d14(TextView textView) {
-        this.a = new c14(textView);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d14(e14 e14Var, Context context, int i) {
+        super(e14Var.s, context, i);
+        this.P = e14Var;
     }
 
-    @Override // mse
-    public final InputFilter[] a(InputFilter[] inputFilterArr) {
-        return !(lz3.j != null) ? inputFilterArr : this.a.a(inputFilterArr);
-    }
-
-    @Override // mse
-    public final void b(boolean z) {
-        if (lz3.j != null) {
-            this.a.b(z);
-        }
-    }
-
-    @Override // mse
-    public final void c(boolean z) {
-        boolean z2 = lz3.j != null;
-        c14 c14Var = this.a;
-        if (z2) {
-            c14Var.c(z);
-        } else {
-            c14Var.c = z;
-        }
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        this.P.d(motionEvent);
+        return super.onTouchEvent(motionEvent);
     }
 }

@@ -1,60 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.util.List;
+import java.util.ListIterator;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class pjd extends zjd {
-    public final transient zjd r;
+public final class pjd extends d3 implements ListIterator {
+    public final /* synthetic */ m3 e;
 
-    public pjd(zjd zjdVar) {
-        super((byte) 3);
-        this.r = zjdVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pjd(m3 m3Var, int i) {
+        super(m3Var, ((List) m3Var.c).listIterator(i), (byte) 0);
+        this.e = m3Var;
     }
 
-    @Override // zjd, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        zjd zjdVar = this.r;
-        jhf.a(i, zjdVar.size());
-        return zjdVar.get((zjdVar.size() - 1) - i);
-    }
-
-    @Override // zjd, java.util.List
-    public final int indexOf(Object obj) {
-        int lastIndexOf = this.r.lastIndexOf(obj);
-        if (lastIndexOf >= 0) {
-            return (r1.size() - 1) - lastIndexOf;
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        m3 m3Var = this.e;
+        boolean isEmpty = m3Var.isEmpty();
+        b();
+        ((ListIterator) this.b).add(obj);
+        ((okd) m3Var.h).d++;
+        if (isEmpty) {
+            m3Var.k();
         }
-        return -1;
     }
 
-    @Override // zjd, java.util.List
-    public final int lastIndexOf(Object obj) {
-        int indexOf = this.r.indexOf(obj);
-        if (indexOf >= 0) {
-            return (r1.size() - 1) - indexOf;
-        }
-        return -1;
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        b();
+        return ((ListIterator) this.b).hasPrevious();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r.size();
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        b();
+        return ((ListIterator) this.b).nextIndex();
     }
 
-    @Override // zjd
-    public final zjd y() {
-        return this.r;
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        b();
+        return ((ListIterator) this.b).previous();
     }
 
-    @Override // zjd, java.util.List
-    /* renamed from: z, reason: merged with bridge method [inline-methods] */
-    public final zjd subList(int i, int i2) {
-        zjd zjdVar = this.r;
-        jhf.b(i, i2, zjdVar.size());
-        return zjdVar.subList(zjdVar.size() - i2, zjdVar.size() - i).y();
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        b();
+        return ((ListIterator) this.b).previousIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        b();
+        ((ListIterator) this.b).set(obj);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pjd(m3 m3Var) {
+        super(m3Var, (byte) 0);
+        this.e = m3Var;
     }
 }

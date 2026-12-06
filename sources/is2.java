@@ -1,146 +1,70 @@
 // default package
 
-import android.app.Dialog;
-import android.content.Context;
-import android.os.Build;
-import android.os.Bundle;
+import android.os.Looper;
+import android.os.SystemClock;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.window.OnBackInvokedDispatcher;
-import org.telegram.messenger.beta.R;
+import android.view.ViewTreeObserver;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public class is2 extends Dialog implements p76, m0a {
-    public r76 a;
-    public final ey b;
-    public final cy7 c;
+public final class is2 implements ViewTreeObserver.OnDrawListener, Runnable, Executor {
+    public Runnable b;
+    public final /* synthetic */ ks2 d;
+    public final long a = SystemClock.uptimeMillis() + 10000;
+    public boolean c = false;
 
-    public is2(Context context, int i) {
-        super(context, i);
-        this.b = new ey(this);
-        this.c = new cy7(new be2(this, (byte) 13));
+    public is2(ks2 ks2Var) {
+        this.d = ks2Var;
     }
 
-    public static final void b(is2 is2Var) {
-        super.onBackPressed();
-    }
-
-    public final void a() {
-        Window window = getWindow();
-        window.getClass();
-        View decorView = window.getDecorView();
-        decorView.getClass();
-        decorView.setTag(R.id.view_tree_lifecycle_owner, this);
-        Window window2 = getWindow();
-        window2.getClass();
-        View decorView2 = window2.getDecorView();
-        decorView2.getClass();
-        decorView2.setTag(R.id.view_tree_on_back_pressed_dispatcher_owner, this);
-        Window window3 = getWindow();
-        window3.getClass();
-        View decorView3 = window3.getDecorView();
-        decorView3.getClass();
-        decorView3.setTag(R.id.view_tree_saved_state_registry_owner, this);
-    }
-
-    @Override // android.app.Dialog
-    public void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
-        view.getClass();
-        a();
-        super.addContentView(view, layoutParams);
-    }
-
-    @Override // m0a
-    public final bp g() {
-        return (bp) this.b.d;
-    }
-
-    @Override // p76
-    public final r76 m() {
-        r76 r76Var = this.a;
-        if (r76Var != null) {
-            return r76Var;
+    public final void a(View view) {
+        if (this.c) {
+            return;
         }
-        r76 r76Var2 = new r76(this);
-        this.a = r76Var2;
-        return r76Var2;
+        this.c = true;
+        view.getViewTreeObserver().addOnDrawListener(this);
     }
 
-    @Override // android.app.Dialog
-    public final void onBackPressed() {
-        this.c.a();
-    }
-
-    @Override // android.app.Dialog
-    public void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        if (Build.VERSION.SDK_INT >= 33) {
-            OnBackInvokedDispatcher onBackInvokedDispatcher = getOnBackInvokedDispatcher();
-            onBackInvokedDispatcher.getClass();
-            cy7 cy7Var = this.c;
-            cy7Var.getClass();
-            cy7Var.e = onBackInvokedDispatcher;
-            cy7Var.b(cy7Var.g);
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.b = runnable;
+        View decorView = this.d.getWindow().getDecorView();
+        if (!this.c) {
+            decorView.postOnAnimation(new ge2(this, (byte) 12));
+        } else if (Looper.myLooper() == Looper.getMainLooper()) {
+            decorView.invalidate();
+        } else {
+            decorView.postInvalidate();
         }
-        this.b.g(bundle);
-        r76 r76Var = this.a;
-        if (r76Var == null) {
-            r76Var = new r76(this);
-            this.a = r76Var;
+    }
+
+    @Override // android.view.ViewTreeObserver.OnDrawListener
+    public final void onDraw() {
+        boolean z;
+        Runnable runnable = this.b;
+        if (runnable == null) {
+            if (SystemClock.uptimeMillis() > this.a) {
+                this.c = false;
+                this.d.getWindow().getDecorView().post(this);
+                return;
+            }
+            return;
         }
-        r76Var.e(f76.ON_CREATE);
-    }
-
-    @Override // android.app.Dialog
-    public final Bundle onSaveInstanceState() {
-        Bundle onSaveInstanceState = super.onSaveInstanceState();
-        onSaveInstanceState.getClass();
-        this.b.h(onSaveInstanceState);
-        return onSaveInstanceState;
-    }
-
-    @Override // android.app.Dialog
-    public final void onStart() {
-        super.onStart();
-        r76 r76Var = this.a;
-        if (r76Var == null) {
-            r76Var = new r76(this);
-            this.a = r76Var;
+        runnable.run();
+        this.b = null;
+        jy jyVar = this.d.s;
+        synchronized (jyVar.c) {
+            z = jyVar.b;
         }
-        r76Var.e(f76.ON_RESUME);
-    }
-
-    @Override // android.app.Dialog
-    public void onStop() {
-        r76 r76Var = this.a;
-        if (r76Var == null) {
-            r76Var = new r76(this);
-            this.a = r76Var;
+        if (z) {
+            this.c = false;
+            this.d.getWindow().getDecorView().post(this);
         }
-        r76Var.e(f76.ON_DESTROY);
-        this.a = null;
-        super.onStop();
     }
 
-    @Override // android.app.Dialog
-    public void setContentView(View view) {
-        view.getClass();
-        a();
-        super.setContentView(view);
-    }
-
-    @Override // android.app.Dialog
-    public void setContentView(int i) {
-        a();
-        super.setContentView(i);
-    }
-
-    @Override // android.app.Dialog
-    public void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
-        view.getClass();
-        a();
-        super.setContentView(view, layoutParams);
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.d.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(this);
     }
 }

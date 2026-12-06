@@ -1,129 +1,121 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.Process;
-import java.util.Arrays;
-import java.util.List;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class a0e extends c4 {
-    public static final Parcelable.Creator<a0e> CREATOR = new p2e(14);
-    public final int a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final int e;
-    public final String f;
-    public final a0e h;
-    public final l4e n;
-
-    static {
-        Process.myUid();
-        Process.myPid();
+public abstract class a0e {
+    /*  JADX ERROR: NullPointerException in pass: LoopRegionVisitor
+        java.lang.NullPointerException: Cannot invoke "jadx.core.dex.instructions.args.SSAVar.use(jadx.core.dex.instructions.args.RegisterArg)" because "ssaVar" is null
+        	at jadx.core.dex.nodes.InsnNode.rebindArgs(InsnNode.java:493)
+        	at jadx.core.dex.instructions.mods.TernaryInsn.rebindArgs(TernaryInsn.java:92)
+        	at jadx.core.dex.visitors.regions.TernaryMod.replaceWithTernary(TernaryMod.java:340)
+        	at jadx.core.dex.visitors.regions.TernaryMod.processOneBranchTernary(TernaryMod.java:272)
+        	at jadx.core.dex.visitors.regions.TernaryMod.makeTernaryInsn(TernaryMod.java:77)
+        	at jadx.core.dex.visitors.regions.TernaryMod.processRegion(TernaryMod.java:62)
+        	at jadx.core.dex.visitors.regions.TernaryMod.enterRegion(TernaryMod.java:45)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:67)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at java.base/java.util.Collections$UnmodifiableCollection.forEach(Collections.java:1118)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverse(DepthRegionTraversal.java:19)
+        	at jadx.core.dex.visitors.regions.TernaryMod.process(TernaryMod.java:35)
+        	at jadx.core.dex.visitors.regions.IfRegionVisitor.process(IfRegionVisitor.java:34)
+        	at jadx.core.dex.visitors.regions.LoopRegionVisitor.visit(LoopRegionVisitor.java:57)
+        */
+    public static boolean a(java.lang.String r6, java.lang.String r7) {
+        /*
+            int r0 = r6.length()
+            if (r6 == r7) goto L2e
+            int r1 = r7.length()
+            r2 = 0
+            if (r0 != r1) goto L2d
+            r1 = r2
+        Le:
+            if (r1 >= r0) goto L2e
+            char r3 = r6.charAt(r1)
+            char r4 = r7.charAt(r1)
+            if (r3 == r4) goto L2a
+            r3 = r3 | 32
+            int r3 = r3 + (-97)
+            char r3 = (char) r3
+            r5 = 26
+            if (r3 >= r5) goto L2d
+            r4 = r4 | 32
+            int r4 = r4 + (-97)
+            char r4 = (char) r4
+            if (r3 != r4) goto L2d
+        L2a:
+            int r1 = r1 + 1
+            goto Le
+        L2d:
+            return r2
+        L2e:
+            r6 = 1
+            return r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: a0e.a(java.lang.String, java.lang.String):boolean");
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public a0e(int i, int i2, String str, String str2, String str3, int i3, List list, a0e a0eVar) {
-        r4e r4eVar;
-        r4e r4eVar2;
-        l4e l4eVar;
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = str2;
-        this.f = str3;
-        this.e = i3;
-        d4e d4eVar = l4e.b;
-        if (list instanceof y3e) {
-            l4eVar = (l4e) ((y3e) list);
-            if (l4eVar.k()) {
-                Object[] array = l4eVar.toArray(y3e.a);
-                int length = array.length;
-                if (length == 0) {
-                    r4eVar2 = r4e.e;
-                    l4eVar = r4eVar2;
-                } else {
-                    r4eVar = new r4e(length, array);
-                    l4eVar = r4eVar;
+    public static boolean b(char c) {
+        return c >= 'A' && c <= 'Z';
+    }
+
+    public static String c(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length) {
+            if (b(str.charAt(i))) {
+                char[] charArray = str.toCharArray();
+                while (i < length) {
+                    char c = charArray[i];
+                    if (b(c)) {
+                        charArray[i] = (char) (c ^ ' ');
+                    }
+                    i++;
                 }
+                return String.valueOf(charArray);
             }
-        } else {
-            Object[] array2 = list.toArray();
-            int length2 = array2.length;
-            for (int i4 = 0; i4 < length2; i4++) {
-                if (array2[i4] == null) {
-                    b8d.i(io9.j(i4, "at index "));
-                    throw null;
+            i++;
+        }
+        return str;
+    }
+
+    public static String d(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length) {
+            char charAt = str.charAt(i);
+            if (charAt >= 'a' && charAt <= 'z') {
+                char[] charArray = str.toCharArray();
+                while (i < length) {
+                    char c = charArray[i];
+                    if (c >= 'a' && c <= 'z') {
+                        charArray[i] = (char) (c ^ ' ');
+                    }
+                    i++;
                 }
+                return String.valueOf(charArray);
             }
-            if (length2 == 0) {
-                r4eVar2 = r4e.e;
-                l4eVar = r4eVar2;
-            } else {
-                r4eVar = new r4e(length2, array2);
-                l4eVar = r4eVar;
-            }
+            i++;
         }
-        this.n = l4eVar;
-        this.h = a0eVar;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof a0e)) {
-            return false;
-        }
-        a0e a0eVar = (a0e) obj;
-        return this.a == a0eVar.a && this.b == a0eVar.b && this.e == a0eVar.e && this.c.equals(a0eVar.c) && lef.a(this.d, a0eVar.d) && lef.a(this.f, a0eVar.f) && lef.a(this.h, a0eVar.h) && this.n.equals(a0eVar.n);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.c, this.d, this.f});
-    }
-
-    public final String toString() {
-        String str = this.c;
-        int length = str.length() + 18;
-        String str2 = this.d;
-        if (str2 != null) {
-            length += str2.length();
-        }
-        StringBuilder sb = new StringBuilder(length);
-        sb.append(this.a);
-        sb.append("/");
-        sb.append(str);
-        if (str2 != null) {
-            sb.append("[");
-            if (str2.startsWith(str)) {
-                sb.append((CharSequence) str2, str.length(), str2.length());
-            } else {
-                sb.append(str2);
-            }
-            sb.append("]");
-        }
-        String str3 = this.f;
-        if (str3 != null) {
-            sb.append("/");
-            sb.append(Integer.toHexString(str3.hashCode()));
-        }
-        return sb.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        q6f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        q6f.l(parcel, 3, this.c);
-        q6f.l(parcel, 4, this.d);
-        q6f.q(parcel, 5, 4);
-        parcel.writeInt(this.e);
-        q6f.l(parcel, 6, this.f);
-        q6f.k(parcel, 7, this.h, i);
-        q6f.p(parcel, 8, this.n);
-        q6f.s(parcel, r);
+        return str;
     }
 }

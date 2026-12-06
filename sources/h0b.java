@@ -1,37 +1,29 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class h0b extends AnimatorListenerAdapter {
+public final /* synthetic */ class h0b implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ z98 b;
-    public final /* synthetic */ d2b c;
+    public final /* synthetic */ m2b b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public h0b(d2b d2bVar, int i, z98 z98Var) {
-        this.c = d2bVar;
-        this.a = i;
-        this.b = z98Var;
+    public /* synthetic */ h0b(m2b m2bVar, byte b) {
+        this.a = b;
+        this.b = m2bVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        d2b d2bVar = this.c;
-        d2bVar.J1();
-        n0b n0bVar = d2bVar.X1;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        n0bVar.setVisibility(b == 0 ? 0 : 8);
-        d2bVar.j2.setVisibility(b == 1 ? 0 : 8);
-        d2bVar.s2.setVisibility(b == 2 ? 0 : 8);
-        d2bVar.u2.setVisibility(b == 3 ? 0 : 8);
-        d2bVar.w2();
-        d2bVar.T2 = null;
-        z98 z98Var = this.b;
-        if (z98Var != null) {
-            z98Var.run();
+        m2b m2bVar = this.b;
+        switch (b) {
+            case 0:
+                m2bVar.b2.setLoading(false);
+                break;
+            default:
+                m2bVar.b2.setLoading(false);
+                break;
         }
     }
 }

@@ -1,181 +1,422 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.PointF;
+import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
 import android.graphics.Typeface;
-import android.view.View;
-import android.view.ViewGroup;
+import android.net.Uri;
+import android.net.wifi.WifiManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.provider.Settings;
+import android.telephony.SignalStrength;
+import android.telephony.SubscriptionInfo;
+import android.telephony.SubscriptionManager;
+import android.telephony.TelephonyManager;
+import android.text.TextUtils;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.Space;
 import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.util.List;
+import java.util.Locale;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class rl6 extends FrameLayout {
-    public static final /* synthetic */ int G = 0;
-    public final PointF E;
-    public int F;
-    public final or3 a;
-    public final ViewGroup b;
-    public final View c;
-    public final View d;
-    public final View e;
-    public final iac f;
-    public final at4 h;
-    public final TextView n;
-    public final TextView r;
-    public final TextView s;
-    public final TextView w;
-    public final FrameLayout x;
-    public boolean y;
+public final class rl6 extends qua {
+    public final ImageView a;
+    public final g61 b;
+    public final p94[] c;
+    public Bundle d;
+    public String e;
+    public boolean f;
+    public String h;
+    public String n;
+    public long r;
+    public int s;
+    public final /* synthetic */ im6 w;
 
-    public rl6(Context context, ViewGroup viewGroup, View view, String str, final or3 or3Var) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rl6(im6 im6Var, Context context) {
         super(context);
-        PointF pointF = new PointF();
-        this.E = pointF;
-        this.b = viewGroup;
-        this.c = view;
-        this.a = or3Var;
-        View view2 = new View(getContext());
-        this.d = view2;
-        view2.setOnClickListener(new ol6(this));
-        addView(view2, j0f.c(-1.0f, -1));
-        View view3 = new View(getContext());
-        this.e = view3;
-        view3.setBackgroundColor(TLObject.FLAG_30);
-        view3.setAlpha(0.0f);
-        addView(view3, j0f.c(-1.0f, -1));
-        iac iacVar = new iac(getContext());
-        this.f = iacVar;
-        iacVar.setTransformType(1);
-        final byte b = 0;
-        iacVar.setDrawBackground(false);
-        at4 at4Var = new at4(null, context, false);
-        this.h = at4Var;
-        at4Var.addView(iacVar, j0f.e(56, 56, 17));
-        at4Var.a(iacVar);
-        at4Var.setOnClickListener(new View.OnClickListener() { // from class: pl6
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view4) {
-                byte b2 = b;
-                or3 or3Var2 = or3Var;
-                rl6 rl6Var = this;
-                switch (b2) {
-                    case 0:
-                        or3Var2.U(rl6Var);
-                        break;
-                    default:
-                        or3Var2.U(rl6Var);
-                        break;
-                }
-            }
-        });
-        at4Var.setContentDescription(ag6.M0(2131751311, null));
-        addView(at4Var, j0f.e(56, 56, 51));
+        nvb nvbVar;
+        nvb nvbVar2;
+        nvb nvbVar3;
+        nvb nvbVar4;
+        this.w = im6Var;
+        p94[] p94VarArr = {r4, r4, r4};
+        this.c = p94VarArr;
+        this.s = -1;
+        setOrientation(1);
+        setClipChildren(false);
+        setClipToPadding(false);
+        setPadding(0, 0, 0, ul.M(16.0f));
         FrameLayout frameLayout = new FrameLayout(context);
-        this.x = frameLayout;
-        addView(frameLayout, j0f.d(-1, 140.0f, 49, 24.0f, 0.0f, 24.0f, 0.0f));
+        frameLayout.setClipChildren(false);
+        frameLayout.setClipToPadding(false);
+        addView(frameLayout, n0f.o(-1, yt7.d3));
+        xb xbVar = new xb(context, (byte) 4);
+        frameLayout.addView(xbVar, n0f.e(-1, yt7.d3, yt7.D1));
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setImageResource(R.drawable.ic_ab_other);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        int i = svb.G6;
+        nvbVar = ((e) im6Var).resourceProvider;
+        qwb.s(imageView, i, nvbVar, PorterDuff.Mode.SRC_IN);
+        int i2 = svb.i6;
+        kg0 f0 = svb.f0(svb.x0(null, i2, false), 1, -1);
+        mwb M = qwb.M(i2);
+        imageView.setBackground(f0);
+        qwb.j(imageView, f0, null, M, null);
+        frameLayout.addView(imageView, n0f.d(32, 32.0f, 53, 0.0f, 16.0f, -2.0f, 0.0f));
+        mb4 mb4Var = new mb4(context, 1, 1, (byte) 2);
+        mb4Var.setStarParticlesView(xbVar);
+        Bitmap createBitmap = Bitmap.createBitmap(50, 50, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        int i3 = svb.Bk;
+        canvas.drawColor(qo2.f(0.5f, svb.x0(null, i3, false), svb.x0(null, svb.h5, false)));
+        mb4Var.setBackgroundBitmap(createBitmap);
+        ew4 ew4Var = mb4Var.b;
+        ew4Var.z = i3;
+        ew4Var.A = svb.Ak;
+        ew4Var.b();
+        frameLayout.addView(mb4Var, n0f.e(yt7.p2, yt7.p2, 1));
         TextView textView = new TextView(context);
-        this.n = textView;
-        textView.setText(ag6.M0(2131751773, null));
-        textView.setTextSize(1, 14.0f);
-        textView.setSingleLine();
-        TextView l = xq8.l(frameLayout, textView, j0f.d(-1, -2.0f, ag6.a0 ? 5 : 3, 24.0f, 20.0f, 24.0f, 0.0f), context);
-        this.r = l;
-        l.setText(str);
-        l.setTextSize(1, 18.0f);
-        l.setTypeface(pl.o());
-        l.setSingleLine();
-        frameLayout.addView(l, j0f.d(-1, -2.0f, ag6.a0 ? 5 : 3, 24.0f, 48.0f, 24.0f, 0.0f));
-        int M = pl.M(16.0f);
-        TextView textView2 = new TextView(context);
-        this.s = textView2;
-        textView2.setText(ag6.M0(2131751292, null));
-        textView2.setSingleLine();
-        textView2.setTextSize(1, 16.0f);
-        int M2 = pl.M(6.0f);
-        int i = lvb.Ni;
-        textView2.setBackground(lvb.H0(M2, lvb.w0(null, i, false)));
-        textView2.setOnClickListener(new ol6(this, or3Var));
-        Typeface typeface = Typeface.DEFAULT_BOLD;
-        textView2.setTypeface(typeface);
-        int i2 = M / 2;
-        textView2.setPadding(M, i2, M, i2);
-        TextView l2 = xq8.l(frameLayout, textView2, j0f.d(-2, -2.0f, (ag6.a0 ? 5 : 3) | 80, 8.0f, 8.0f, 8.0f, 8.0f), context);
-        this.w = l2;
-        l2.setText(ag6.M0(2131752109, null));
-        l2.setSingleLine();
-        final byte b2 = 1;
-        l2.setTextSize(1, 16.0f);
-        l2.setBackground(lvb.H0(pl.M(6.0f), lvb.w0(null, i, false)));
-        l2.setOnClickListener(new View.OnClickListener() { // from class: pl6
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view4) {
-                byte b22 = b2;
-                or3 or3Var2 = or3Var;
-                rl6 rl6Var = this;
-                switch (b22) {
-                    case 0:
-                        or3Var2.U(rl6Var);
-                        break;
-                    default:
-                        or3Var2.U(rl6Var);
-                        break;
-                }
-            }
-        });
-        l2.setTypeface(typeface);
-        l2.setPadding(M, i2, M, i2);
-        frameLayout.addView(l2, j0f.d(-2, -2.0f, (ag6.a0 ? 3 : 5) | 80, 8.0f, 8.0f, 8.0f, 8.0f));
-        pqc.b(view, viewGroup, pointF);
-        at4Var.setTranslationX(pointF.x);
-        at4Var.setTranslationY(pointF.y);
-        requestLayout();
-        b();
+        textView.setText(fg6.M0(2131745639, null));
+        xg4.w(textView, i, null, 1, 20.0f);
+        textView.setGravity(17);
+        frameLayout.addView(textView, n0f.d(-1, -2.0f, 49, 16.0f, 152.0f, 16.0f, 0.0f));
+        nvbVar2 = ((e) im6Var).resourceProvider;
+        p94 p94Var = new p94(1, nvbVar2, context);
+        p94Var.a(R.drawable.menu_high_price, fg6.M0(2131745653, null), fg6.M0(2131745655, null));
+        addView(p94VarArr[0], n0f.t(-1, -2, 55, 0, 0, 0, 6));
+        nvbVar3 = ((e) im6Var).resourceProvider;
+        p94 p94Var2 = new p94(1, nvbVar3, context);
+        p94Var2.a(R.drawable.menu_feature_code, fg6.M0(2131745651, null), fg6.M0(2131745652, null));
+        addView(p94VarArr[1], n0f.t(-1, -2, 55, 0, 0, 0, 6));
+        nvbVar4 = ((e) im6Var).resourceProvider;
+        p94 p94Var3 = new p94(1, nvbVar4, context);
+        p94Var3.a(R.drawable.menu_feature_hands, ul.G2(ul.P2(fg6.M0(2131745646, null), -1, 0, new ml6(this, (byte) 1), null), true, ul.M(2.6666667f), ul.M(1.0f)), fg6.M0(2131745650, null));
+        addView(p94VarArr[2], n0f.t(-1, -2, 55, 0, 0, 0, 6));
+        addView(new Space(context), n0f.p(0, 0, 1.0f, yt7.D1));
+        g61 i4 = pvb.i(24, null, context, true);
+        this.b = i4;
+        i4.setLoading(true);
+        addView(i4, n0f.t(-1, 48, 7, 0, 16, 0, 16));
     }
 
-    public final void a() {
-        if (this.y) {
+    @Override // qua
+    public final void g() {
+        int i;
+        if (this.s >= 0) {
+            i = ((e) this.w).currentAccount;
+            ConnectionsManager.getInstance(i).cancelRequest(this.s, true);
+            this.s = -1;
+        }
+        this.f = false;
+        this.b.setLoading(false);
+    }
+
+    @Override // qua
+    public final void m(Bundle bundle, boolean z) {
+        String string;
+        int i;
+        String str;
+        String str2;
+        String str3;
+        String str4;
+        long j;
+        String str5;
+        String str6;
+        int i2;
+        this.d = bundle;
+        String i0 = fg6.i0(2131750474, bundle == null ? null : bundle.getString("country"));
+        if (bundle == null) {
+            str = i0;
+            str2 = null;
+            str4 = null;
+            string = null;
+            str3 = null;
+            str6 = null;
+            str5 = null;
+            i = 0;
+            j = 0;
+        } else {
+            String string2 = bundle.getString("product");
+            string = bundle.getString("phoneFormated");
+            String string3 = bundle.getString("phoneHash");
+            String string4 = bundle.getString("support_email_email");
+            String string5 = bundle.getString("support_email_subject");
+            String string6 = bundle.getString("currency");
+            long j2 = bundle.getLong("amount");
+            i = bundle.getInt("premium_days");
+            str = i0;
+            str2 = string4;
+            str3 = string2;
+            str4 = string5;
+            j = j2;
+            str5 = string6;
+            str6 = string3;
+        }
+        boolean isEmpty = TextUtils.isEmpty(str);
+        p94[] p94VarArr = this.c;
+        if (isEmpty) {
+            p94VarArr[0].c.setText(fg6.M0(2131745655, null));
+            i2 = 0;
+        } else {
+            i2 = 0;
+            p94VarArr[0].c.setText(fg6.a0(null, null, 2131745654, str));
+        }
+        p94VarArr[2].setSubtitle(i == 7 ? fg6.M0(2131745650, null) : fg6.H(',', "SMSFee3TextDays", i));
+        this.a.setOnClickListener(new qg((Object) this, (Object) str2, (Object) str4, (Object) string, (byte) 12));
+        g61 g61Var = this.b;
+        g61Var.setEnabled(true);
+        g61Var.setOnClickListener(null);
+        if (!j21.b()) {
+            int i3 = i2;
+            int i4 = i;
+            String str7 = str6;
+            if (TextUtils.isEmpty(str3)) {
+                g61Var.setVisibility(8);
+                return;
+            }
+            g61Var.setVisibility(i3);
+            g61Var.setLoading(true);
+            hc7 hc7Var = new hc7((Object) this, (Object) str3, (Object) str7, (Object) string, i4, (byte) 21);
+            if (gj0.h().j()) {
+                hc7Var.run();
+                return;
+            } else {
+                gj0.h().i.add(hc7Var);
+                return;
+            }
+        }
+        if (TextUtils.isEmpty(str5) || j <= 0) {
+            boolean z2 = i2;
+            g61Var.setVisibility(z2 ? 1 : 0);
+            g61Var.setLoading(z2);
+            g61Var.setEnabled(z2);
+            g61Var.i(fg6.M0(2131743510, null), z2, true);
             return;
         }
-        this.y = true;
-        ((cm6) this.a.a).h0.c0 = null;
-        ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(250L);
-        duration.addListener(new ql6(this, (byte) 1));
-        duration.addUpdateListener(new nl6(this, (byte) 0));
-        duration.setInterpolator(j63.f);
-        duration.start();
+        boolean z3 = i2;
+        g61Var.setVisibility(z3 ? 1 : 0);
+        g61Var.setLoading(z3);
+        Object[] objArr = new Object[1];
+        objArr[z3 ? 1 : 0] = gj0.h().e(j, str5);
+        g61Var.i(fg6.a0(null, null, 2131745640, objArr), z3, true);
+        g61Var.g(i == 7 ? fg6.M0(2131745644, null) : fg6.H(',', "SMSFeePurchaseTextDays", i), z3);
+        g61Var.setOnClickListener(new ct0(this, str5, j, str6, string, i));
     }
 
-    public final void b() {
-        int w0 = lvb.w0(null, lvb.O9, false);
-        iac iacVar = this.f;
-        iacVar.setColor(w0);
-        iacVar.setBackgroundColor(lvb.w0(null, lvb.P9, false));
-        int w02 = lvb.w0(null, lvb.h5, false);
-        FrameLayout frameLayout = this.x;
-        if (frameLayout.getBackground() == null) {
-            frameLayout.setBackground(lvb.b0(pl.M(12.0f), w02));
-        } else if (w02 != this.F) {
-            lvb.A1(w02, frameLayout.getBackground());
-            frameLayout.invalidate();
+    /* JADX WARN: Can't wrap try/catch for region: R(37:0|1|2|3|4|(1:6)(1:91)|7|8|(1:10)(1:90)|11|12|13|14|(1:16)(1:87)|(1:86)|(1:83)|(3:24|(4:27|(5:29|30|(1:32)(1:36)|33|34)(1:37)|35|25)|38)|40|41|(4:74|75|(1:77)(1:80)|78)(1:43)|44|45|46|(2:48|(11:50|51|52|53|(1:55)|56|(1:68)(1:60)|61|(1:63)|64|66))|72|51|52|53|(0)|56|(1:58)|68|61|(0)|64|66|(1:(0))) */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x01f4  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x0248 A[Catch: Exception -> 0x027c, TryCatch #2 {Exception -> 0x027c, blocks: (B:3:0x0005, B:6:0x004d, B:7:0x005e, B:10:0x0066, B:11:0x006f, B:40:0x0173, B:44:0x01b7, B:51:0x01d9, B:56:0x01f5, B:60:0x0214, B:61:0x021f, B:63:0x0248, B:64:0x0255, B:43:0x01b4, B:82:0x01b0, B:89:0x0170, B:90:0x006a, B:91:0x0055, B:75:0x017b, B:77:0x0199, B:80:0x01ab, B:14:0x00bc, B:16:0x00c8, B:18:0x00d0, B:21:0x00e0, B:24:0x00ec, B:25:0x00f0, B:27:0x00f6, B:30:0x0106, B:33:0x0166, B:36:0x0162, B:83:0x00e6, B:86:0x00da), top: B:2:0x0005, inners: #0, #1 }] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void n(String str, String str2, String str3) {
+        boolean z;
+        int i;
+        String str4;
+        WifiManager wifiManager;
+        try {
+            boolean z2 = false;
+            PackageInfo packageInfo = a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0);
+            Locale locale = Locale.US;
+            String str5 = packageInfo.versionName + " (" + packageInfo.versionCode + ")";
+            Intent intent = new Intent("android.intent.action.SENDTO");
+            intent.setData(Uri.parse("mailto:"));
+            if (TextUtils.isEmpty(str)) {
+                intent.putExtra("android.intent.extra.EMAIL", new String[]{"sms@telegram.org"});
+            } else {
+                intent.putExtra("android.intent.extra.EMAIL", new String[]{str});
+            }
+            if (TextUtils.isEmpty(str2)) {
+                intent.putExtra("android.intent.extra.SUBJECT", "Android Registration/Login Billing Issue #billing_issue");
+            } else {
+                intent.putExtra("android.intent.extra.SUBJECT", str2);
+            }
+            StringBuilder sb = new StringBuilder();
+            sb.append("Technical Details (PLEASE DO NOT EDIT OR REMOVE)\n");
+            sb.append("Device: ");
+            sb.append(Build.MANUFACTURER);
+            sb.append(" ");
+            sb.append(Build.MODEL);
+            sb.append("\n");
+            sb.append("OS version: SDK ");
+            int i2 = Build.VERSION.SDK_INT;
+            sb.append(i2);
+            sb.append("\n");
+            sb.append("Locale: ");
+            sb.append(Locale.getDefault());
+            sb.append("\n");
+            sb.append("\n");
+            sb.append("Target Phone: +");
+            sb.append(str3);
+            sb.append("\n");
+            sb.append("\n");
+            try {
+                SubscriptionManager from = SubscriptionManager.from(getContext());
+                List<SubscriptionInfo> completeActiveSubscriptionInfoList = i2 >= 30 ? from.getCompleteActiveSubscriptionInfoList() : null;
+                if ((completeActiveSubscriptionInfoList == null || completeActiveSubscriptionInfoList.isEmpty()) && i2 >= 28) {
+                    completeActiveSubscriptionInfoList = from.getAccessibleSubscriptionInfoList();
+                }
+                if (completeActiveSubscriptionInfoList == null || completeActiveSubscriptionInfoList.isEmpty()) {
+                    completeActiveSubscriptionInfoList = from.getActiveSubscriptionInfoList();
+                }
+                if (completeActiveSubscriptionInfoList != null) {
+                    for (SubscriptionInfo subscriptionInfo : completeActiveSubscriptionInfoList) {
+                        String number = subscriptionInfo.getNumber();
+                        if (!TextUtils.isEmpty(number)) {
+                            String str6 = "SIM" + subscriptionInfo.getSimSlotIndex();
+                            sb.append(str6);
+                            sb.append(".Phone: ");
+                            sb.append(number);
+                            sb.append("\n");
+                            sb.append(str6);
+                            sb.append(".MCC: ");
+                            sb.append(subscriptionInfo.getMcc());
+                            sb.append("\n");
+                            sb.append(str6);
+                            sb.append(".MNC: ");
+                            sb.append(subscriptionInfo.getMnc());
+                            sb.append("\n");
+                            sb.append(str6);
+                            sb.append(".Carrier: ");
+                            sb.append(TextUtils.isEmpty(subscriptionInfo.getCarrierName()) ? "unknown" : subscriptionInfo.getCarrierName());
+                            sb.append("\n\n");
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                if4.g(e, true);
+            }
+            if (Build.VERSION.SDK_INT >= 29) {
+                try {
+                    TelephonyManager telephonyManager = (TelephonyManager) getContext().getSystemService(TelephonyManager.class);
+                    SignalStrength signalStrength = telephonyManager.getSignalStrength();
+                    if (signalStrength != null) {
+                        sb.append("Signal: ");
+                        sb.append(signalStrength.getLevel());
+                        sb.append("/4\n");
+                    } else {
+                        sb.append("Signal: unknown\n");
+                    }
+                } catch (Exception e2) {
+                    if4.g(e2, true);
+                }
+            } else {
+                sb.append("Signal: unknown\n");
+            }
+            sb.append("Wi-Fi: ");
+            Context context = getContext();
+            Typeface typeface = ul.a;
+            try {
+                wifiManager = (WifiManager) context.getApplicationContext().getSystemService("wifi");
+            } catch (Exception unused) {
+            }
+            if (wifiManager != null) {
+                if (wifiManager.isWifiEnabled()) {
+                    z = true;
+                    sb.append(z);
+                    sb.append("\n");
+                    sb.append("Airplane Mode: ");
+                    if (Settings.Global.getInt(getContext().getContentResolver(), "airplane_mode_on", 0) != 0) {
+                        z2 = true;
+                    }
+                    sb.append(z2);
+                    sb.append("\n");
+                    sb.append("\n");
+                    sb.append("App: ");
+                    sb.append((int) j21.d);
+                    sb.append("\n");
+                    i = packageInfo.versionCode % 10;
+                    if (i != 1 || i == 2) {
+                        str4 = "store";
+                    } else {
+                        a.t();
+                        a.m();
+                        str4 = "beta";
+                    }
+                    sb.append("App version: ");
+                    sb.append(str5);
+                    sb.append(" ");
+                    sb.append(str4);
+                    sb.append("\n");
+                    sb.append("\n");
+                    sb.append("Issue: ");
+                    sb.append("billing_issue");
+                    sb.append("\n");
+                    if (!TextUtils.isEmpty(this.e)) {
+                        sb.append("Error: ");
+                        sb.append(this.e);
+                        sb.append("\n");
+                    }
+                    sb.append("\n\n================================================\n");
+                    sb.append("WRITE YOUR COMMENT HERE:\n");
+                    sb.append("\n");
+                    sb.append("\n");
+                    intent.putExtra("android.intent.extra.TEXT", sb.toString());
+                    getContext().startActivity(Intent.createChooser(intent, "Send email..."));
+                }
+            }
+            z = false;
+            sb.append(z);
+            sb.append("\n");
+            sb.append("Airplane Mode: ");
+            if (Settings.Global.getInt(getContext().getContentResolver(), "airplane_mode_on", 0) != 0) {
+            }
+            sb.append(z2);
+            sb.append("\n");
+            sb.append("\n");
+            sb.append("App: ");
+            sb.append((int) j21.d);
+            sb.append("\n");
+            i = packageInfo.versionCode % 10;
+            if (i != 1) {
+            }
+            str4 = "store";
+            sb.append("App version: ");
+            sb.append(str5);
+            sb.append(" ");
+            sb.append(str4);
+            sb.append("\n");
+            sb.append("\n");
+            sb.append("Issue: ");
+            sb.append("billing_issue");
+            sb.append("\n");
+            if (!TextUtils.isEmpty(this.e)) {
+            }
+            sb.append("\n\n================================================\n");
+            sb.append("WRITE YOUR COMMENT HERE:\n");
+            sb.append("\n");
+            sb.append("\n");
+            intent.putExtra("android.intent.extra.TEXT", sb.toString());
+            getContext().startActivity(Intent.createChooser(intent, "Send email..."));
+        } catch (Exception unused2) {
+            this.w.z1(fg6.M0(R.string.AppName, null), fg6.M0(2131747878, "NoMailInstalled"));
         }
-        this.F = w02;
-        this.n.setTextColor(lvb.w0(null, lvb.q5, false));
-        this.r.setTextColor(lvb.w0(null, lvb.j5, false));
-        int i = lvb.Ni;
-        this.s.setTextColor(lvb.w0(null, i, false));
-        this.w.setTextColor(lvb.w0(null, i, false));
-        this.h.updateColors();
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        FrameLayout frameLayout = this.x;
-        int measuredHeight = frameLayout.getMeasuredHeight();
-        int translationY = (int) (this.h.getTranslationY() - pl.M(32.0f));
-        frameLayout.layout(frameLayout.getLeft(), translationY - measuredHeight, frameLayout.getRight(), translationY);
+    public final void o() {
+        int i;
+        if (this.f) {
+            TLRPC.TL_checkPaidAuth tL_checkPaidAuth = new TLRPC.TL_checkPaidAuth();
+            tL_checkPaidAuth.form_id = this.r;
+            tL_checkPaidAuth.phone_number = this.h;
+            tL_checkPaidAuth.phone_code_hash = this.n;
+            i = ((e) this.w).currentAccount;
+            this.s = ConnectionsManager.getInstance(i).sendRequest(tL_checkPaidAuth, new v55(this, (byte) 9), 1096);
+        }
     }
 }

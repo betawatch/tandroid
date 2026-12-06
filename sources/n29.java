@@ -1,34 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class n29 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t29 b;
+import android.animation.ValueAnimator;
 
-    public /* synthetic */ n29(t29 t29Var, byte b) {
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class n29 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s29 b;
+
+    public /* synthetic */ n29(s29 s29Var, byte b) {
         this.a = b;
-        this.b = t29Var;
+        this.b = s29Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        t29 t29Var = this.b;
+        s29 s29Var = this.b;
         switch (b) {
             case 0:
-                t29Var.e0 = true;
-                break;
-            case 1:
-                t29Var.u();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                s29Var.R = floatValue;
+                s29Var.r.setUseGyroscope(floatValue);
                 break;
             default:
-                if (!t29Var.k0) {
-                    fy6 fy6Var = t29Var.J;
-                    fy6Var.getClass();
-                    fy6Var.g(t29Var);
-                    break;
-                }
+                s29Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                s29Var.e();
                 break;
         }
     }

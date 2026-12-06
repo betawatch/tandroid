@@ -1,38 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import java.io.Serializable;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class tz9 {
-    public final long a;
-    public final long b;
-    public final long c;
+public final class tz9 implements t66, Serializable {
+    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(tz9.class, Object.class, "b");
+    public volatile yu4 a;
+    public volatile Object b;
 
-    public tz9(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // t66
+    public final Object getValue() {
+        Object obj = this.b;
+        zj5 zj5Var = zj5.d;
+        if (obj != zj5Var) {
+            return obj;
         }
-        if (obj == null || tz9.class != obj.getClass()) {
-            return false;
+        yu4 yu4Var = this.a;
+        if (yu4Var != null) {
+            Object invoke = yu4Var.invoke();
+            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = c;
+            while (!atomicReferenceFieldUpdater.compareAndSet(this, zj5Var, invoke)) {
+                if (atomicReferenceFieldUpdater.get(this) != zj5Var) {
+                }
+            }
+            this.a = null;
+            return invoke;
         }
-        tz9 tz9Var = (tz9) obj;
-        return this.a == tz9Var.a && this.c == tz9Var.c && this.b == tz9Var.b;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        int i = ((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31;
-        long j3 = this.c;
-        return i + ((int) (j3 ^ (j3 >>> 32)));
+        return this.b;
     }
 
     public final String toString() {
-        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
+        return this.b != zj5.d ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
     }
 }

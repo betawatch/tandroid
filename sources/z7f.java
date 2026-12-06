@@ -1,23 +1,23 @@
 // default package
 
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class z7f {
-    public static k0e a(nlb nlbVar) {
-        fud fudVar = (fud) al7.c().a(fud.class);
-        tze tzeVar = (tze) fudVar.a.c(nlbVar);
-        Executor executor = (Executor) fudVar.b.a.get();
-        orf b = wrf.b();
-        k0e k0eVar = new k0e(tzeVar, executor);
-        jg4 jg4Var = new jg4();
-        jg4Var.c = shf.b;
-        wqb wqbVar = new wqb((byte) 18, false);
-        wqbVar.c = nlbVar.a();
-        wqbVar.b = jif.b;
-        jg4Var.d = new unf(wqbVar);
-        wub.c(1, new ee1(b, new ey(jg4Var, 1), mif.O4, b.c(), (byte) 5));
-        return k0eVar;
+public final class z7f implements nx7 {
+    public static final z7f a = new z7f();
+    public static final yd4 b = new yd4("inferenceCommonLogEvent", f10.n(pvb.p(kvd.class, new ftd(1))));
+    public static final yd4 c = new yd4("imageInfo", f10.n(pvb.p(kvd.class, new ftd(2))));
+    public static final yd4 d = new yd4("subjectSegmenterOptions", f10.n(pvb.p(kvd.class, new ftd(3))));
+    public static final yd4 e = new yd4("subjectInfos", f10.n(pvb.p(kvd.class, new ftd(4))));
+    public static final yd4 f = new yd4("qualityScores", f10.n(pvb.p(kvd.class, new ftd(5))));
+
+    @Override // t54
+    public final void a(Object obj, Object obj2) {
+        lof lofVar = (lof) obj;
+        ox7 ox7Var = (ox7) obj2;
+        ox7Var.a(b, lofVar.a);
+        ox7Var.a(c, lofVar.b);
+        ox7Var.a(d, lofVar.c);
+        ox7Var.a(e, lofVar.d);
+        ox7Var.a(f, lofVar.e);
     }
 }

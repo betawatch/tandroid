@@ -1,66 +1,93 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final class p49 extends c4 {
-    public static final Parcelable.Creator<p49> CREATOR;
-    public final t49 a;
-    public final mne b;
-    public final ArrayList c;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public final class p49 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q49 b;
 
-    static {
-        lvd.y(2, ywd.a, ywd.b);
-        CREATOR = new shd((byte) 27);
+    public /* synthetic */ p49(q49 q49Var, byte b) {
+        this.a = b;
+        this.b = q49Var;
     }
 
-    public p49(String str, byte[] bArr, ArrayList arrayList) {
-        mne mneVar = mne.c;
-        mne o = mne.o(bArr.length, bArr);
-        n4f.h(str);
-        try {
-            this.a = t49.a(str);
-            this.b = o;
-            this.c = arrayList;
-        } catch (s49 e) {
-            throw new IllegalArgumentException(e);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        q49 q49Var = this.b;
+        switch (b) {
+            case 0:
+                q49Var.Z(true);
+                break;
+            case 1:
+                if (!q49Var.L) {
+                    EditTextBoldCursor editTextBoldCursor = q49Var.a[1];
+                    int selectionStart = editTextBoldCursor.getSelectionStart();
+                    String obj = editTextBoldCursor.getText().toString();
+                    StringBuilder sb = new StringBuilder(obj.length());
+                    int i = 0;
+                    while (i < obj.length()) {
+                        int i2 = i + 1;
+                        String substring = obj.substring(i, i2);
+                        if ("0123456789".contains(substring)) {
+                            sb.append(substring);
+                        }
+                        i = i2;
+                    }
+                    q49Var.L = true;
+                    int intValue = Utilities.z(sb.toString()).intValue();
+                    if (intValue < 0 || intValue > 65535 || !obj.equals(sb.toString())) {
+                        if (intValue < 0) {
+                            editTextBoldCursor.setText("0");
+                        } else if (intValue > 65535) {
+                            editTextBoldCursor.setText("65535");
+                        } else {
+                            editTextBoldCursor.setText(sb.toString());
+                        }
+                    } else if (selectionStart >= 0) {
+                        editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+                    }
+                    q49Var.L = false;
+                    q49Var.Z(true);
+                    break;
+                }
+                break;
+            default:
+                q49Var.Z(true);
+                break;
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof p49)) {
-            return false;
-        }
-        p49 p49Var = (p49) obj;
-        ArrayList arrayList = p49Var.c;
-        if (!this.a.equals(p49Var.a) || !k3f.a(this.b, p49Var.b)) {
-            return false;
-        }
-        ArrayList arrayList2 = this.c;
-        return arrayList2 == null ? arrayList == null : arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String b = a1e.b(this.b.p());
-        return a10.k(wub.m("PublicKeyCredentialDescriptor{\n type=", valueOf, ", \n id=", b, ", \n transports="), String.valueOf(this.c), "}");
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        this.a.getClass();
-        q6f.l(parcel, 2, "public-key");
-        q6f.c(parcel, 3, this.b.p());
-        q6f.p(parcel, 4, this.c);
-        q6f.s(parcel, r);
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -1,25 +1,26 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class m9a extends ReplacementSpan {
-    public final byte a;
+public final class m9a extends l31 {
+    public int c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public m9a(int i) {
-        this.a = i;
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return pl.M(this.a);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    @Override // d31, kvb
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            int themedColor = getThemedColor(svb.wj);
+            gf0 gf0Var = this.a;
+            if (gf0Var != null && themedColor != this.c) {
+                this.c = themedColor;
+                gf0Var.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
+            }
+            invalidate();
+        } catch (Exception e) {
+            if4.g(e, true);
+        }
     }
 }

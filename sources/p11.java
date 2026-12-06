@@ -1,52 +1,36 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class p11 extends u11 {
-    @Override // u11
-    public final float a() {
-        return 0.3f;
+public class p11 {
+    public Runnable a;
+    public Runnable b;
+    public Runnable c;
+
+    public final void a(boolean z) {
+        Runnable runnable = this.b;
+        if (runnable != null) {
+            runnable.run();
+        }
+        c(z);
     }
 
-    @Override // u11
-    public final int b() {
-        return -10742;
+    public void b() {
+        c(false);
     }
 
-    @Override // u11
-    public final float c() {
-        return 0.5f;
+    public void c(boolean z) {
+        Runnable runnable = this.c;
+        if (runnable != null) {
+            runnable.run();
+        }
     }
 
-    @Override // u11
-    public final int d() {
-        return R.raw.photo_marker;
-    }
-
-    @Override // u11
-    public final float e() {
-        return 0.45f;
-    }
-
-    @Override // u11
-    public final float f() {
-        return 0.4f;
-    }
-
-    @Override // u11
-    public final float g() {
-        return 1.5f;
-    }
-
-    @Override // u11
-    public final float j() {
-        return 0.04f;
-    }
-
-    @Override // u11
-    public final int k() {
-        return R.drawable.paint_elliptical_brush;
+    public void d() {
+        Runnable runnable = this.a;
+        if (runnable != null) {
+            runnable.run();
+            this.a = null;
+        }
     }
 }

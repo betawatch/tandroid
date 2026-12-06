@@ -1,27 +1,17 @@
 // default package
 
-import android.media.VolumeProvider;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class awc extends VolumeProvider {
-    public final /* synthetic */ s04 a;
+public final class awc {
+    public static final String b;
+    public final String a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public awc(s04 s04Var, int i, int i2, int i3) {
-        super(i, i2, i3);
-        this.a = s04Var;
+    static {
+        String str = dkc.a;
+        b = "0";
     }
 
-    @Override // android.media.VolumeProvider
-    public final void onAdjustVolume(int i) {
-        s04 s04Var = this.a;
-        ((t35) ((oo3) s04Var.f).d).a.post(new r35(s04Var, i, (byte) 1));
-    }
-
-    @Override // android.media.VolumeProvider
-    public final void onSetVolumeTo(int i) {
-        s04 s04Var = this.a;
-        ((t35) ((oo3) s04Var.f).d).a.post(new r35(s04Var, i, (byte) 0));
+    public awc(String str) {
+        this.a = str;
     }
 }

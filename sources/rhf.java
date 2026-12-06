@@ -1,51 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class rhf extends rrf {
-    private static final rhf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-
-    static {
-        rhf rhfVar = new rhf();
-        zzb = rhfVar;
-        rrf.e(rhf.class, rhfVar);
+public abstract class rhf {
+    public rof a(xof xofVar) {
+        rof rofVar;
+        rof rofVar2 = rof.d;
+        synchronized (xofVar) {
+            rofVar = xofVar.b;
+            if (rofVar != rofVar2) {
+                xofVar.b = rofVar2;
+            }
+        }
+        return rofVar;
     }
 
-    public static phf l() {
-        return (phf) zzb.j();
+    public vof b(xof xofVar) {
+        vof vofVar;
+        vof vofVar2 = vof.c;
+        synchronized (xofVar) {
+            vofVar = xofVar.c;
+            if (vofVar != vofVar2) {
+                xofVar.c = vofVar2;
+            }
+        }
+        return vofVar;
     }
 
-    public static /* synthetic */ void m(rhf rhfVar, int i) {
-        rhfVar.zzd |= 2;
-        rhfVar.zzf = i;
+    public void c(vof vofVar, vof vofVar2) {
+        vofVar.b = vofVar2;
     }
 
-    public static /* synthetic */ void n(rhf rhfVar, int i) {
-        rhfVar.zze = i - 1;
-        rhfVar.zzd |= 1;
+    public void d(vof vofVar, Thread thread) {
+        vofVar.a = thread;
     }
 
-    @Override // rrf
-    public final Object h(int i, rrf rrfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public boolean e(xof xofVar, rof rofVar, rof rofVar2) {
+        synchronized (xofVar) {
+            if (xofVar.b != rofVar) {
+                return false;
+            }
+            xofVar.b = rofVar2;
+            return true;
         }
-        if (i2 == 2) {
-            return new otf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", lif.y, "zzf"});
+    }
+
+    public boolean f(xof xofVar, Object obj, Object obj2) {
+        synchronized (xofVar) {
+            if (xofVar.a != obj) {
+                return false;
+            }
+            xofVar.a = obj2;
+            return true;
         }
-        if (i2 == 3) {
-            return new rhf();
+    }
+
+    public boolean g(xof xofVar, vof vofVar, vof vofVar2) {
+        synchronized (xofVar) {
+            if (xofVar.c != vofVar) {
+                return false;
+            }
+            xofVar.c = vofVar2;
+            return true;
         }
-        if (i2 == 4) {
-            return new phf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

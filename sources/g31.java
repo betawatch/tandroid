@@ -2,31 +2,83 @@
 
 import android.content.Context;
 import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.widget.ImageView;
 import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public class g31 extends p21 {
-    public final bf0 a;
-    public final TextView b;
+public class g31 extends u21 {
+    public final g99 a;
+    public TextView b;
+    public int c;
 
-    public g31(Context context, hvb hvbVar) {
-        super(context, hvbVar);
-        bf0 bf0Var = new bf0(getContext());
-        this.a = bf0Var;
-        TextView textView = new TextView(getContext());
-        this.b = textView;
-        addView(bf0Var, j0f.i(30.0f, 30.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
-        textView.setGravity(8388611);
-        textView.setPadding(0, pl.M(8.0f), 0, pl.M(8.0f));
-        jwb.X(textView, lvb.yj, hvbVar);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(Typeface.SANS_SERIF);
-        addView(textView, j0f.i(-1.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+    public g31(Context context, nvb nvbVar) {
+        super(context, nvbVar);
+        g99 g99Var = new g99(context);
+        this.a = g99Var;
+        g99Var.setScaleType(ImageView.ScaleType.CENTER);
+        addView(g99Var, n0f.h(56.0f, 48.0f, 8388627));
+        f31 f31Var = new f31(context, null, (byte) 0);
+        f31Var.setDisablePaddingsOffset(true);
+        this.b = f31Var;
+        yt7.i(f31Var);
+        this.b.setSingleLine();
+        this.b.setTypeface(Typeface.SANS_SERIF);
+        this.b.setTextSize(1, 15.0f);
+        this.b.setEllipsize(TextUtils.TruncateAt.END);
+        this.b.setPadding(0, ul.M(8.0f), 0, ul.M(8.0f));
+        addView(this.b, n0f.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+        qwb.G(this.b, svb.vj, nvbVar);
+        setTextColor(getThemedColor(svb.wj));
+        setBackground(getThemedColor(svb.uj));
     }
 
-    @Override // y21
+    public final void g(int i, int i2, int i3, String... strArr) {
+        g99 g99Var = this.a;
+        g99Var.f(i, i2, i3, null);
+        for (String str : strArr) {
+            g99Var.h(this.c, str);
+        }
+    }
+
+    @Override // d31
     public CharSequence getAccessibilityText() {
         return this.b.getText();
+    }
+
+    public final void h(int i, String... strArr) {
+        g(i, 32, 32, strArr);
+    }
+
+    public final void i(TLRPC.Document document, String... strArr) {
+        g99 g99Var = this.a;
+        g99Var.setAutoRepeat(true);
+        g99Var.g(36, 36, document);
+        for (String str : strArr) {
+            g99Var.h(this.c, str);
+        }
+    }
+
+    @Override // d31
+    public final void onShow() {
+        super.onShow();
+        this.a.d();
+    }
+
+    public void setIconPaddingBottom(int i) {
+        this.a.setLayoutParams(n0f.i(56.0f, 48 - i, 8388627, 0.0f, 0.0f, 0.0f, i));
+    }
+
+    public void setTextColor(int i) {
+        this.c = i;
+        this.b.setTextColor(i);
+    }
+
+    public g31(int i, int i2, nvb nvbVar, Context context) {
+        this(context, nvbVar);
+        setBackground(i);
+        setTextColor(i2);
     }
 }

@@ -1,149 +1,80 @@
 // default package
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class j61 implements Iterator {
-    public final /* synthetic */ byte a = 1;
-    public int b = 0;
-    public final int c;
-    public final /* synthetic */ Object d;
+public final class j61 extends vg0 {
+    public final i61 a;
+    public Uri b;
+    public byte[] c;
+    public int d;
+    public int e;
+    public boolean f;
 
-    public j61(eqd eqdVar) {
-        this.d = eqdVar;
-        this.c = eqdVar.size();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j61(byte[] bArr) {
+        super(false);
+        i61 i61Var = new i61(bArr);
+        this.a = i61Var;
+        u4f.f(bArr.length > 0);
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        switch (this.a) {
-            case 0:
-                if (this.b < this.c) {
-                }
-                break;
-            case 1:
-                if (this.b < this.c) {
-                }
-                break;
-            case 2:
-                if (this.b < this.c) {
-                }
-                break;
-            case 3:
-                if (this.b < this.c) {
-                }
-                break;
-            case 4:
-                if (this.b < this.c) {
-                }
-                break;
-            default:
-                if (this.b < this.c) {
-                }
-                break;
+    @Override // l93
+    public final void close() {
+        if (this.f) {
+            this.f = false;
+            transferEnded();
         }
-        return false;
+        this.b = null;
+        this.c = null;
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        byte b = this.a;
-        int i = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                int i2 = this.b;
-                if (i2 < i) {
-                    this.b = i2 + 1;
-                    return Byte.valueOf(((m61) obj).m(i2));
-                }
-                ea5.o();
-                return null;
-            case 1:
-                try {
-                    int i3 = this.b;
-                    this.b = i3 + 1;
-                    return Byte.valueOf(((eqd) obj).j(i3));
-                } catch (IndexOutOfBoundsException e) {
-                    throw new NoSuchElementException(e.getMessage());
-                }
-            case 2:
-                int i4 = this.b;
-                if (i4 < i) {
-                    this.b = i4 + 1;
-                    return Byte.valueOf(((x7e) obj).i(i4));
-                }
-                ea5.o();
-                return null;
-            case 3:
-                int i5 = this.b;
-                if (i5 < i) {
-                    this.b = i5 + 1;
-                    return Byte.valueOf(((mne) obj).i(i5));
-                }
-                ea5.o();
-                return null;
-            case 4:
-                int i6 = this.b;
-                if (i6 < i) {
-                    this.b = i6 + 1;
-                    return Byte.valueOf(((pve) obj).k(i6));
-                }
-                ea5.o();
-                return null;
-            default:
-                int i7 = this.b;
-                if (i7 < i) {
-                    this.b = i7 + 1;
-                    return Byte.valueOf(((tqf) obj).i(i7));
-                }
-                ea5.o();
-                return null;
+    @Override // l93
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override // l93
+    public final long open(r93 r93Var) {
+        transferInitializing(r93Var);
+        Uri uri = r93Var.a;
+        long j = r93Var.f;
+        this.b = uri;
+        byte[] bArr = this.a.a;
+        this.c = bArr;
+        long j2 = r93Var.e;
+        if (j2 > bArr.length) {
+            throw new o93(2008);
         }
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+        int i = (int) j2;
+        this.d = i;
+        int length = bArr.length - i;
+        this.e = length;
+        if (j != -1) {
+            this.e = (int) Math.min(length, j);
         }
+        this.f = true;
+        transferStarted(r93Var);
+        return j != -1 ? j : this.e;
     }
 
-    public j61(x7e x7eVar) {
-        this.d = x7eVar;
-        this.c = x7eVar.j();
-    }
-
-    public j61(mne mneVar) {
-        this.d = mneVar;
-        this.c = mneVar.k();
-    }
-
-    public j61(tqf tqfVar) {
-        this.d = tqfVar;
-        this.c = tqfVar.j();
-    }
-
-    public j61(pve pveVar) {
-        this.d = pveVar;
-        this.c = pveVar.i();
-    }
-
-    public j61(m61 m61Var) {
-        this.d = m61Var;
-        this.c = m61Var.size();
+    @Override // d93
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        int i3 = this.e;
+        if (i3 == 0) {
+            return -1;
+        }
+        int min = Math.min(i2, i3);
+        byte[] bArr2 = this.c;
+        bArr2.getClass();
+        System.arraycopy(bArr2, this.d, bArr, i, min);
+        this.d += min;
+        this.e -= min;
+        bytesTransferred(min);
+        return min;
     }
 }

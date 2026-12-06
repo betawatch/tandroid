@@ -1,51 +1,29 @@
 // default package
 
-import java.util.HashMap;
+import android.content.Context;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class wld implements q54 {
-    public final /* synthetic */ byte a;
-    public final HashMap b;
-    public final HashMap c;
-
-    public wld(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                break;
-            case 2:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                break;
-            default:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                break;
+public final class wld implements os2, cv3 {
+    @Override // cv3
+    public final ud0 a(Context context, String str, bv3 bv3Var) {
+        ud0 ud0Var = new ud0();
+        int a = bv3Var.a(context, str, true);
+        ud0Var.b = a;
+        if (a != 0) {
+            ud0Var.c = 1;
+            return ud0Var;
         }
+        int b = bv3Var.b(context, str);
+        ud0Var.a = b;
+        if (b != 0) {
+            ud0Var.c = -1;
+        }
+        return ud0Var;
     }
 
-    @Override // q54
-    public final /* bridge */ /* synthetic */ q54 a(Class cls, gx7 gx7Var) {
-        byte b = this.a;
-        HashMap hashMap = this.c;
-        HashMap hashMap2 = this.b;
-        switch (b) {
-            case 0:
-                hashMap2.put(cls, gx7Var);
-                hashMap.remove(cls);
-                break;
-            case 1:
-                hashMap2.put(cls, gx7Var);
-                hashMap.remove(cls);
-                break;
-            default:
-                hashMap2.put(cls, gx7Var);
-                hashMap.remove(cls);
-                break;
-        }
-        return this;
+    @Override // os2
+    public final Object d0(vn2 vn2Var) {
+        return new v74(vn2Var.e(il7.class));
     }
 }

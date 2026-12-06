@@ -1,25 +1,17 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public abstract class d7f {
-    public static void a(jo5 jo5Var) {
-        if (jo5Var != null) {
-            try {
-                io5 io5Var = (io5) jo5Var;
-                Parcel obtain = Parcel.obtain();
-                try {
-                    obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-                    obtain.writeInt(0);
-                    io5Var.a.transact(3006, obtain, null, 1);
-                } finally {
-                    obtain.recycle();
-                }
-            } catch (RemoteException unused) {
-            }
+    public static final k6a a(Object obj) {
+        if (obj != zf3.a) {
+            return (k6a) obj;
         }
+        fpb.c("Does not contain segment");
+        return null;
+    }
+
+    public static final boolean b(Object obj) {
+        return obj == zf3.a;
     }
 }

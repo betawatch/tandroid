@@ -1,1100 +1,487 @@
 // default package
 
-import android.app.Notification;
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
-import android.app.PendingIntent;
-import android.content.Intent;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.content.res.Resources;
-import android.graphics.Color;
-import android.graphics.drawable.AdaptiveIconDrawable;
-import android.media.RingtoneManager;
-import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
-import android.os.SystemClock;
-import android.text.TextUtils;
-import android.util.Log;
-import com.google.firebase.messaging.FirebaseMessagingService;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.telegram.tgnet.TLObject;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class wo2 {
-    public static final AtomicInteger a = new AtomicInteger((int) SystemClock.elapsedRealtime());
+public final class wo2 {
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public final mga a;
+    public final int b;
+    public final int c;
+    public final Bundle d;
+    public final us5 e;
+    public final boolean f;
+    public final Object g;
 
-    /* JADX WARN: Can't wrap try/catch for region: R(75:0|1|(3:2|3|(1:5))|234|7|8|(3:210|211|(73:213|(66:215|(1:217)|11|(1:13)|14|(1:16)|17|(57:19|(1:196)|23|(1:25)|26|(1:28)(2:186|(1:191)(1:190))|29|(1:31)|32|(1:34)(5:174|(1:176)|177|(1:179)(1:185)|(1:181)(2:182|(1:184)))|35|(1:37)(6:153|(4:156|(2:163|164)(1:166)|165|154)|169|170|(1:172)|173)|38|(1:40)(1:152)|(1:42)|43|(39:148|149|(1:49)|50|(1:52)|53|(33:139|(1:143)|(1:57)|58|(29:134|(1:138)|(1:62)|63|(25:131|(1:133)|(1:67)|68|(21:127|128|(1:72)|73|(3:117|118|(18:120|(1:122)|123|(1:77)|78|(4:80|81|82|(2:84|(12:86|(3:88|(1:93)(1:91)|92)|94|(1:96)|97|(1:99)|100|(1:102)|103|(1:105)|106|107)(2:109|110))(2:111|112))|116|(0)|94|(0)|97|(0)|100|(0)|103|(0)|106|107)(2:124|125))|75|(0)|78|(0)|116|(0)|94|(0)|97|(0)|100|(0)|103|(0)|106|107)|70|(0)|73|(0)|75|(0)|78|(0)|116|(0)|94|(0)|97|(0)|100|(0)|103|(0)|106|107)|65|(0)|68|(0)|70|(0)|73|(0)|75|(0)|78|(0)|116|(0)|94|(0)|97|(0)|100|(0)|103|(0)|106|107)|60|(0)|63|(0)|65|(0)|68|(0)|70|(0)|73|(0)|75|(0)|78|(0)|116|(0)|94|(0)|97|(0)|100|(0)|103|(0)|106|107)|55|(0)|58|(0)|60|(0)|63|(0)|65|(0)|68|(0)|70|(0)|73|(0)|75|(0)|78|(0)|116|(0)|94|(0)|97|(0)|100|(0)|103|(0)|106|107)|45|(39:144|145|(0)|50|(0)|53|(0)|55|(0)|58|(0)|60|(0)|63|(0)|65|(0)|68|(0)|70|(0)|73|(0)|75|(0)|78|(0)|116|(0)|94|(0)|97|(0)|100|(0)|103|(0)|106|107)|47|(0)|50|(0)|53|(0)|55|(0)|58|(0)|60|(0)|63|(0)|65|(0)|68|(0)|70|(0)|73|(0)|75|(0)|78|(0)|116|(0)|94|(0)|97|(0)|100|(0)|103|(0)|106|107)|197|(2:205|206)|(1:204)|23|(0)|26|(0)(0)|29|(0)|32|(0)(0)|35|(0)(0)|38|(0)(0)|(0)|43|(0)|45|(0)|47|(0)|50|(0)|53|(0)|55|(0)|58|(0)|60|(0)|63|(0)|65|(0)|68|(0)|70|(0)|73|(0)|75|(0)|78|(0)|116|(0)|94|(0)|97|(0)|100|(0)|103|(0)|106|107)|218|(69:220|(1:222)|11|(0)|14|(0)|17|(0)|197|(1:199)|205|206|(1:202)|204|23|(0)|26|(0)(0)|29|(0)|32|(0)(0)|35|(0)(0)|38|(0)(0)|(0)|43|(0)|45|(0)|47|(0)|50|(0)|53|(0)|55|(0)|58|(0)|60|(0)|63|(0)|65|(0)|68|(0)|70|(0)|73|(0)|75|(0)|78|(0)|116|(0)|94|(0)|97|(0)|100|(0)|103|(0)|106|107)(1:230)|223|(3:225|(1:227)(1:229)|228)|11|(0)|14|(0)|17|(0)|197|(0)|205|206|(0)|204|23|(0)|26|(0)(0)|29|(0)|32|(0)(0)|35|(0)(0)|38|(0)(0)|(0)|43|(0)|45|(0)|47|(0)|50|(0)|53|(0)|55|(0)|58|(0)|60|(0)|63|(0)|65|(0)|68|(0)|70|(0)|73|(0)|75|(0)|78|(0)|116|(0)|94|(0)|97|(0)|100|(0)|103|(0)|106|107))|10|11|(0)|14|(0)|17|(0)|197|(0)|205|206|(0)|204|23|(0)|26|(0)(0)|29|(0)|32|(0)(0)|35|(0)(0)|38|(0)(0)|(0)|43|(0)|45|(0)|47|(0)|50|(0)|53|(0)|55|(0)|58|(0)|60|(0)|63|(0)|65|(0)|68|(0)|70|(0)|73|(0)|75|(0)|78|(0)|116|(0)|94|(0)|97|(0)|100|(0)|103|(0)|106|107) */
-    /* JADX WARN: Code restructure failed: missing block: B:208:0x0156, code lost:
-    
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:209:0x0157, code lost:
-    
-        android.util.Log.w("FirebaseMessaging", "Couldn't get own application info: " + r0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:6:0x001a, code lost:
-    
-        if (r0 != null) goto L7;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:102:0x050b  */
-    /* JADX WARN: Removed duplicated region for block: B:105:0x051e  */
-    /* JADX WARN: Removed duplicated region for block: B:117:0x0421 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:127:0x03e1 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:131:0x03b0  */
-    /* JADX WARN: Removed duplicated region for block: B:134:0x037a  */
-    /* JADX WARN: Removed duplicated region for block: B:139:0x0343  */
-    /* JADX WARN: Removed duplicated region for block: B:13:0x00e3  */
-    /* JADX WARN: Removed duplicated region for block: B:144:0x0301 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:148:0x02da A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:152:0x029e  */
-    /* JADX WARN: Removed duplicated region for block: B:153:0x023a  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x00f2  */
-    /* JADX WARN: Removed duplicated region for block: B:174:0x01f5  */
-    /* JADX WARN: Removed duplicated region for block: B:186:0x0191  */
-    /* JADX WARN: Removed duplicated region for block: B:199:0x0149  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x010f  */
-    /* JADX WARN: Removed duplicated region for block: B:202:0x0168  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0182  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x018f  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x01c4  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x01e7  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0236  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x029c  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x02cc  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0312  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x0335  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x0368  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x03a0  */
-    /* JADX WARN: Removed duplicated region for block: B:67:0x03cf  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x040f  */
-    /* JADX WARN: Removed duplicated region for block: B:77:0x045a  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x0468  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x04d2  */
-    /* JADX WARN: Removed duplicated region for block: B:96:0x04f9  */
-    /* JADX WARN: Removed duplicated region for block: B:99:0x0503  */
-    /* JADX WARN: Type inference failed for: r0v100 */
-    /* JADX WARN: Type inference failed for: r0v146 */
-    /* JADX WARN: Type inference failed for: r0v147 */
-    /* JADX WARN: Type inference failed for: r0v94, types: [int] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static y17 a(FirebaseMessagingService firebaseMessagingService, xx6 xx6Var) {
-        Bundle bundle;
-        String string;
-        String packageName;
-        PackageManager packageManager;
-        String d;
-        String d2;
-        String e;
-        int i;
-        String e2;
-        Uri defaultUri;
-        String e3;
-        Intent launchIntentForPackage;
-        PendingIntent activity;
-        PendingIntent broadcast;
-        String e4;
-        Integer valueOf;
-        String e5;
-        Integer b;
-        Integer b2;
-        Integer b3;
-        String e6;
-        Long valueOf2;
-        JSONArray c;
-        long[] jArr;
-        JSONArray c2;
-        int[] iArr;
-        ?? r0;
-        String e7;
-        int i2;
-        try {
-            ApplicationInfo applicationInfo = firebaseMessagingService.getPackageManager().getApplicationInfo(firebaseMessagingService.getPackageName(), 128);
-            if (applicationInfo != null) {
-                bundle = applicationInfo.metaData;
-            }
-        } catch (PackageManager.NameNotFoundException e8) {
-            Log.w("FirebaseMessaging", "Couldn't get own application info: " + e8);
-        }
-        bundle = Bundle.EMPTY;
-        Bundle bundle2 = bundle;
-        String e9 = xx6Var.e("gcm.n.android_channel_id");
-        if (Build.VERSION.SDK_INT >= 26) {
-            if (firebaseMessagingService.getPackageManager().getApplicationInfo(firebaseMessagingService.getPackageName(), 0).targetSdkVersion >= 26) {
-                NotificationManager notificationManager = (NotificationManager) firebaseMessagingService.getSystemService(NotificationManager.class);
-                if (!TextUtils.isEmpty(e9)) {
-                    if (notificationManager.getNotificationChannel(e9) == null) {
-                        Log.w("FirebaseMessaging", "Notification Channel requested (" + e9 + ") has not been created by the app. Manifest configuration, or default, value will be used.");
-                    }
-                    packageName = firebaseMessagingService.getPackageName();
-                    Resources resources = firebaseMessagingService.getResources();
-                    packageManager = firebaseMessagingService.getPackageManager();
-                    eu7 eu7Var = new eu7(firebaseMessagingService, e9);
-                    d = xx6Var.d(resources, packageName, "gcm.n.title");
-                    if (!TextUtils.isEmpty(d)) {
-                        eu7Var.e(d);
-                    }
-                    d2 = xx6Var.d(resources, packageName, "gcm.n.body");
-                    if (!TextUtils.isEmpty(d2)) {
-                        eu7Var.d(d2);
-                        zt7 zt7Var = new zt7((byte) 0);
-                        zt7Var.f = eu7.c(d2);
-                        eu7Var.i(zt7Var);
-                    }
-                    e = xx6Var.e("gcm.n.icon");
-                    if (!TextUtils.isEmpty(e)) {
-                        i = resources.getIdentifier(e, "drawable", packageName);
-                        if ((i == 0 || !b(resources, i)) && ((i = resources.getIdentifier(e, "mipmap", packageName)) == 0 || !b(resources, i))) {
-                            Log.w("FirebaseMessaging", "Icon resource " + e + " not found. Notification will use default icon.");
-                        }
-                        Notification notification = eu7Var.F;
-                        notification.icon = i;
-                        e2 = xx6Var.e("gcm.n.sound2");
-                        if (TextUtils.isEmpty(e2)) {
-                            e2 = xx6Var.e("gcm.n.sound");
-                        }
-                        if (TextUtils.isEmpty(e2)) {
-                            defaultUri = null;
-                        } else if ("default".equals(e2) || resources.getIdentifier(e2, "raw", packageName) == 0) {
-                            defaultUri = RingtoneManager.getDefaultUri(2);
-                        } else {
-                            defaultUri = Uri.parse("android.resource://" + packageName + "/raw/" + e2);
-                        }
-                        if (defaultUri != null) {
-                            notification.sound = defaultUri;
-                            notification.audioStreamType = -1;
-                            notification.audioAttributes = du7.a(du7.e(du7.c(du7.b(), 4), 5));
-                        }
-                        e3 = xx6Var.e("gcm.n.click_action");
-                        if (TextUtils.isEmpty(e3)) {
-                            String e10 = xx6Var.e("gcm.n.link_android");
-                            if (TextUtils.isEmpty(e10)) {
-                                e10 = xx6Var.e("gcm.n.link");
-                            }
-                            Uri parse = !TextUtils.isEmpty(e10) ? Uri.parse(e10) : null;
-                            if (parse != null) {
-                                launchIntentForPackage = new Intent("android.intent.action.VIEW");
-                                launchIntentForPackage.setPackage(packageName);
-                                launchIntentForPackage.setData(parse);
-                            } else {
-                                launchIntentForPackage = packageManager.getLaunchIntentForPackage(packageName);
-                                if (launchIntentForPackage == null) {
-                                    Log.w("FirebaseMessaging", "No activity found to launch app");
-                                }
-                            }
-                        } else {
-                            launchIntentForPackage = new Intent(e3);
-                            launchIntentForPackage.setPackage(packageName);
-                            launchIntentForPackage.setFlags(TLObject.FLAG_28);
-                        }
-                        AtomicInteger atomicInteger = a;
-                        if (launchIntentForPackage == null) {
-                            activity = null;
-                        } else {
-                            launchIntentForPackage.addFlags(67108864);
-                            Bundle bundle3 = xx6Var.a;
-                            Bundle bundle4 = new Bundle(bundle3);
-                            for (String str : bundle3.keySet()) {
-                                if (str.startsWith("google.c.") || str.startsWith("gcm.n.") || str.startsWith("gcm.notification.")) {
-                                    bundle4.remove(str);
-                                }
-                            }
-                            launchIntentForPackage.putExtras(bundle4);
-                            if (xx6Var.a("google.c.a.e")) {
-                                launchIntentForPackage.putExtra("gcm.n.analytics_data", xx6Var.g());
-                            }
-                            activity = PendingIntent.getActivity(firebaseMessagingService, atomicInteger.incrementAndGet(), launchIntentForPackage, 1140850688);
-                        }
-                        eu7Var.g = activity;
-                        broadcast = !xx6Var.a("google.c.a.e") ? null : PendingIntent.getBroadcast(firebaseMessagingService, atomicInteger.incrementAndGet(), new Intent("com.google.android.c2dm.intent.RECEIVE").setPackage(firebaseMessagingService.getPackageName()).putExtra("wrapped_intent", new Intent("com.google.firebase.messaging.NOTIFICATION_DISMISS").putExtras(xx6Var.g())), 1140850688);
-                        if (broadcast != null) {
-                            notification.deleteIntent = broadcast;
-                        }
-                        e4 = xx6Var.e("gcm.n.color");
-                        if (!TextUtils.isEmpty(e4)) {
-                            try {
-                                valueOf = Integer.valueOf(Color.parseColor(e4));
-                            } catch (IllegalArgumentException unused) {
-                                Log.w("FirebaseMessaging", "Color is invalid: " + e4 + ". Notification will use default color.");
-                            }
-                            if (valueOf != null) {
-                                eu7Var.w = valueOf.intValue();
-                            }
-                            eu7Var.f(16, !xx6Var.a("gcm.n.sticky"));
-                            eu7Var.t = xx6Var.a("gcm.n.local_only");
-                            e5 = xx6Var.e("gcm.n.ticker");
-                            if (e5 != null) {
-                                eu7Var.k(e5);
-                            }
-                            b = xx6Var.b("gcm.n.notification_priority");
-                            if (b != null) {
-                                if (b.intValue() < -2 || b.intValue() > 2) {
-                                    Log.w("FirebaseMessaging", "notificationPriority is invalid " + b + ". Skipping setting notificationPriority.");
-                                }
-                                if (b != null) {
-                                    eu7Var.j = b.intValue();
-                                }
-                                b2 = xx6Var.b("gcm.n.visibility");
-                                if (b2 != null) {
-                                    if (b2.intValue() < -1 || b2.intValue() > 1) {
-                                        Log.w("NotificationParams", "visibility is invalid: " + b2 + ". Skipping setting visibility.");
-                                    }
-                                    if (b2 != null) {
-                                        eu7Var.x = b2.intValue();
-                                    }
-                                    b3 = xx6Var.b("gcm.n.notification_count");
-                                    if (b3 != null) {
-                                        if (b3.intValue() < 0) {
-                                            Log.w("FirebaseMessaging", "notificationCount is invalid: " + b3 + ". Skipping setting notificationCount.");
-                                        }
-                                        if (b3 != null) {
-                                            eu7Var.i = b3.intValue();
-                                        }
-                                        e6 = xx6Var.e("gcm.n.event_time");
-                                        if (!TextUtils.isEmpty(e6)) {
-                                            try {
-                                                valueOf2 = Long.valueOf(Long.parseLong(e6));
-                                            } catch (NumberFormatException unused2) {
-                                                Log.w("NotificationParams", "Couldn't parse value of " + xx6.k("gcm.n.event_time") + "(" + e6 + ") into a long");
-                                            }
-                                            if (valueOf2 != null) {
-                                                eu7Var.k = true;
-                                                notification.when = valueOf2.longValue();
-                                            }
-                                            c = xx6Var.c("gcm.n.vibrate_timings");
-                                            if (c != null) {
-                                                try {
-                                                } catch (NumberFormatException | JSONException unused3) {
-                                                    Log.w("NotificationParams", "User defined vibrateTimings is invalid: " + c + ". Skipping setting vibrateTimings.");
-                                                }
-                                                if (c.length() <= 1) {
-                                                    throw new JSONException("vibrateTimings have invalid length");
-                                                }
-                                                int length = c.length();
-                                                jArr = new long[length];
-                                                for (int i3 = 0; i3 < length; i3++) {
-                                                    jArr[i3] = c.optLong(i3);
-                                                }
-                                                if (jArr != null) {
-                                                    notification.vibrate = jArr;
-                                                }
-                                                c2 = xx6Var.c("gcm.n.light_settings");
-                                                if (c2 != null) {
-                                                    int[] iArr2 = new int[3];
-                                                    try {
-                                                    } catch (IllegalArgumentException e11) {
-                                                        Log.w("NotificationParams", "LightSettings is invalid: " + c2 + ". " + e11.getMessage() + ". Skipping setting LightSettings");
-                                                    } catch (JSONException unused4) {
-                                                        Log.w("NotificationParams", "LightSettings is invalid: " + c2 + ". Skipping setting LightSettings");
-                                                    }
-                                                    if (c2.length() != 3) {
-                                                        throw new JSONException("lightSettings don't have all three fields");
-                                                    }
-                                                    int parseColor = Color.parseColor(c2.optString(0));
-                                                    if (parseColor == -16777216) {
-                                                        throw new IllegalArgumentException("Transparent color is invalid");
-                                                    }
-                                                    iArr2[0] = parseColor;
-                                                    iArr2[1] = c2.optInt(1);
-                                                    iArr2[2] = c2.optInt(2);
-                                                    iArr = iArr2;
-                                                    if (iArr != null) {
-                                                        int i4 = iArr[0];
-                                                        int i5 = iArr[1];
-                                                        int i6 = iArr[2];
-                                                        notification.ledARGB = i4;
-                                                        notification.ledOnMS = i5;
-                                                        notification.ledOffMS = i6;
-                                                        notification.flags = (notification.flags & (-2)) | ((i5 == 0 || i6 == 0) ? 0 : 1);
-                                                    }
-                                                    boolean a2 = xx6Var.a("gcm.n.default_sound");
-                                                    boolean z = a2;
-                                                    if (xx6Var.a("gcm.n.default_vibrate_timings")) {
-                                                        z = (a2 ? 1 : 0) | 2;
-                                                    }
-                                                    r0 = z;
-                                                    if (xx6Var.a("gcm.n.default_light_settings")) {
-                                                        r0 = (z ? 1 : 0) | 4;
-                                                    }
-                                                    notification.defaults = r0;
-                                                    if ((r0 & 4) != 0) {
-                                                        notification.flags |= 1;
-                                                    }
-                                                    e7 = xx6Var.e("gcm.n.tag");
-                                                    if (TextUtils.isEmpty(e7)) {
-                                                        e7 = "FCM-Notification:" + SystemClock.uptimeMillis();
-                                                    }
-                                                    return new y17(eu7Var, e7, false, (byte) 15);
-                                                }
-                                                iArr = null;
-                                                if (iArr != null) {
-                                                }
-                                                boolean a22 = xx6Var.a("gcm.n.default_sound");
-                                                boolean z2 = a22;
-                                                if (xx6Var.a("gcm.n.default_vibrate_timings")) {
-                                                }
-                                                r0 = z2;
-                                                if (xx6Var.a("gcm.n.default_light_settings")) {
-                                                }
-                                                notification.defaults = r0;
-                                                if ((r0 & 4) != 0) {
-                                                }
-                                                e7 = xx6Var.e("gcm.n.tag");
-                                                if (TextUtils.isEmpty(e7)) {
-                                                }
-                                                return new y17(eu7Var, e7, false, (byte) 15);
-                                            }
-                                            jArr = null;
-                                            if (jArr != null) {
-                                            }
-                                            c2 = xx6Var.c("gcm.n.light_settings");
-                                            if (c2 != null) {
-                                            }
-                                            iArr = null;
-                                            if (iArr != null) {
-                                            }
-                                            boolean a222 = xx6Var.a("gcm.n.default_sound");
-                                            boolean z22 = a222;
-                                            if (xx6Var.a("gcm.n.default_vibrate_timings")) {
-                                            }
-                                            r0 = z22;
-                                            if (xx6Var.a("gcm.n.default_light_settings")) {
-                                            }
-                                            notification.defaults = r0;
-                                            if ((r0 & 4) != 0) {
-                                            }
-                                            e7 = xx6Var.e("gcm.n.tag");
-                                            if (TextUtils.isEmpty(e7)) {
-                                            }
-                                            return new y17(eu7Var, e7, false, (byte) 15);
-                                        }
-                                        valueOf2 = null;
-                                        if (valueOf2 != null) {
-                                        }
-                                        c = xx6Var.c("gcm.n.vibrate_timings");
-                                        if (c != null) {
-                                        }
-                                        jArr = null;
-                                        if (jArr != null) {
-                                        }
-                                        c2 = xx6Var.c("gcm.n.light_settings");
-                                        if (c2 != null) {
-                                        }
-                                        iArr = null;
-                                        if (iArr != null) {
-                                        }
-                                        boolean a2222 = xx6Var.a("gcm.n.default_sound");
-                                        boolean z222 = a2222;
-                                        if (xx6Var.a("gcm.n.default_vibrate_timings")) {
-                                        }
-                                        r0 = z222;
-                                        if (xx6Var.a("gcm.n.default_light_settings")) {
-                                        }
-                                        notification.defaults = r0;
-                                        if ((r0 & 4) != 0) {
-                                        }
-                                        e7 = xx6Var.e("gcm.n.tag");
-                                        if (TextUtils.isEmpty(e7)) {
-                                        }
-                                        return new y17(eu7Var, e7, false, (byte) 15);
-                                    }
-                                    b3 = null;
-                                    if (b3 != null) {
-                                    }
-                                    e6 = xx6Var.e("gcm.n.event_time");
-                                    if (!TextUtils.isEmpty(e6)) {
-                                    }
-                                    valueOf2 = null;
-                                    if (valueOf2 != null) {
-                                    }
-                                    c = xx6Var.c("gcm.n.vibrate_timings");
-                                    if (c != null) {
-                                    }
-                                    jArr = null;
-                                    if (jArr != null) {
-                                    }
-                                    c2 = xx6Var.c("gcm.n.light_settings");
-                                    if (c2 != null) {
-                                    }
-                                    iArr = null;
-                                    if (iArr != null) {
-                                    }
-                                    boolean a22222 = xx6Var.a("gcm.n.default_sound");
-                                    boolean z2222 = a22222;
-                                    if (xx6Var.a("gcm.n.default_vibrate_timings")) {
-                                    }
-                                    r0 = z2222;
-                                    if (xx6Var.a("gcm.n.default_light_settings")) {
-                                    }
-                                    notification.defaults = r0;
-                                    if ((r0 & 4) != 0) {
-                                    }
-                                    e7 = xx6Var.e("gcm.n.tag");
-                                    if (TextUtils.isEmpty(e7)) {
-                                    }
-                                    return new y17(eu7Var, e7, false, (byte) 15);
-                                }
-                                b2 = null;
-                                if (b2 != null) {
-                                }
-                                b3 = xx6Var.b("gcm.n.notification_count");
-                                if (b3 != null) {
-                                }
-                                b3 = null;
-                                if (b3 != null) {
-                                }
-                                e6 = xx6Var.e("gcm.n.event_time");
-                                if (!TextUtils.isEmpty(e6)) {
-                                }
-                                valueOf2 = null;
-                                if (valueOf2 != null) {
-                                }
-                                c = xx6Var.c("gcm.n.vibrate_timings");
-                                if (c != null) {
-                                }
-                                jArr = null;
-                                if (jArr != null) {
-                                }
-                                c2 = xx6Var.c("gcm.n.light_settings");
-                                if (c2 != null) {
-                                }
-                                iArr = null;
-                                if (iArr != null) {
-                                }
-                                boolean a222222 = xx6Var.a("gcm.n.default_sound");
-                                boolean z22222 = a222222;
-                                if (xx6Var.a("gcm.n.default_vibrate_timings")) {
-                                }
-                                r0 = z22222;
-                                if (xx6Var.a("gcm.n.default_light_settings")) {
-                                }
-                                notification.defaults = r0;
-                                if ((r0 & 4) != 0) {
-                                }
-                                e7 = xx6Var.e("gcm.n.tag");
-                                if (TextUtils.isEmpty(e7)) {
-                                }
-                                return new y17(eu7Var, e7, false, (byte) 15);
-                            }
-                            b = null;
-                            if (b != null) {
-                            }
-                            b2 = xx6Var.b("gcm.n.visibility");
-                            if (b2 != null) {
-                            }
-                            b2 = null;
-                            if (b2 != null) {
-                            }
-                            b3 = xx6Var.b("gcm.n.notification_count");
-                            if (b3 != null) {
-                            }
-                            b3 = null;
-                            if (b3 != null) {
-                            }
-                            e6 = xx6Var.e("gcm.n.event_time");
-                            if (!TextUtils.isEmpty(e6)) {
-                            }
-                            valueOf2 = null;
-                            if (valueOf2 != null) {
-                            }
-                            c = xx6Var.c("gcm.n.vibrate_timings");
-                            if (c != null) {
-                            }
-                            jArr = null;
-                            if (jArr != null) {
-                            }
-                            c2 = xx6Var.c("gcm.n.light_settings");
-                            if (c2 != null) {
-                            }
-                            iArr = null;
-                            if (iArr != null) {
-                            }
-                            boolean a2222222 = xx6Var.a("gcm.n.default_sound");
-                            boolean z222222 = a2222222;
-                            if (xx6Var.a("gcm.n.default_vibrate_timings")) {
-                            }
-                            r0 = z222222;
-                            if (xx6Var.a("gcm.n.default_light_settings")) {
-                            }
-                            notification.defaults = r0;
-                            if ((r0 & 4) != 0) {
-                            }
-                            e7 = xx6Var.e("gcm.n.tag");
-                            if (TextUtils.isEmpty(e7)) {
-                            }
-                            return new y17(eu7Var, e7, false, (byte) 15);
-                        }
-                        i2 = bundle2.getInt("com.google.firebase.messaging.default_notification_color", 0);
-                        if (i2 != 0) {
-                            try {
-                                valueOf = Integer.valueOf(firebaseMessagingService.getColor(i2));
-                            } catch (Resources.NotFoundException unused5) {
-                                Log.w("FirebaseMessaging", "Cannot find the color resource referenced in AndroidManifest.");
-                            }
-                            if (valueOf != null) {
-                            }
-                            eu7Var.f(16, !xx6Var.a("gcm.n.sticky"));
-                            eu7Var.t = xx6Var.a("gcm.n.local_only");
-                            e5 = xx6Var.e("gcm.n.ticker");
-                            if (e5 != null) {
-                            }
-                            b = xx6Var.b("gcm.n.notification_priority");
-                            if (b != null) {
-                            }
-                            b = null;
-                            if (b != null) {
-                            }
-                            b2 = xx6Var.b("gcm.n.visibility");
-                            if (b2 != null) {
-                            }
-                            b2 = null;
-                            if (b2 != null) {
-                            }
-                            b3 = xx6Var.b("gcm.n.notification_count");
-                            if (b3 != null) {
-                            }
-                            b3 = null;
-                            if (b3 != null) {
-                            }
-                            e6 = xx6Var.e("gcm.n.event_time");
-                            if (!TextUtils.isEmpty(e6)) {
-                            }
-                            valueOf2 = null;
-                            if (valueOf2 != null) {
-                            }
-                            c = xx6Var.c("gcm.n.vibrate_timings");
-                            if (c != null) {
-                            }
-                            jArr = null;
-                            if (jArr != null) {
-                            }
-                            c2 = xx6Var.c("gcm.n.light_settings");
-                            if (c2 != null) {
-                            }
-                            iArr = null;
-                            if (iArr != null) {
-                            }
-                            boolean a22222222 = xx6Var.a("gcm.n.default_sound");
-                            boolean z2222222 = a22222222;
-                            if (xx6Var.a("gcm.n.default_vibrate_timings")) {
-                            }
-                            r0 = z2222222;
-                            if (xx6Var.a("gcm.n.default_light_settings")) {
-                            }
-                            notification.defaults = r0;
-                            if ((r0 & 4) != 0) {
-                            }
-                            e7 = xx6Var.e("gcm.n.tag");
-                            if (TextUtils.isEmpty(e7)) {
-                            }
-                            return new y17(eu7Var, e7, false, (byte) 15);
-                        }
-                        valueOf = null;
-                        if (valueOf != null) {
-                        }
-                        eu7Var.f(16, !xx6Var.a("gcm.n.sticky"));
-                        eu7Var.t = xx6Var.a("gcm.n.local_only");
-                        e5 = xx6Var.e("gcm.n.ticker");
-                        if (e5 != null) {
-                        }
-                        b = xx6Var.b("gcm.n.notification_priority");
-                        if (b != null) {
-                        }
-                        b = null;
-                        if (b != null) {
-                        }
-                        b2 = xx6Var.b("gcm.n.visibility");
-                        if (b2 != null) {
-                        }
-                        b2 = null;
-                        if (b2 != null) {
-                        }
-                        b3 = xx6Var.b("gcm.n.notification_count");
-                        if (b3 != null) {
-                        }
-                        b3 = null;
-                        if (b3 != null) {
-                        }
-                        e6 = xx6Var.e("gcm.n.event_time");
-                        if (!TextUtils.isEmpty(e6)) {
-                        }
-                        valueOf2 = null;
-                        if (valueOf2 != null) {
-                        }
-                        c = xx6Var.c("gcm.n.vibrate_timings");
-                        if (c != null) {
-                        }
-                        jArr = null;
-                        if (jArr != null) {
-                        }
-                        c2 = xx6Var.c("gcm.n.light_settings");
-                        if (c2 != null) {
-                        }
-                        iArr = null;
-                        if (iArr != null) {
-                        }
-                        boolean a222222222 = xx6Var.a("gcm.n.default_sound");
-                        boolean z22222222 = a222222222;
-                        if (xx6Var.a("gcm.n.default_vibrate_timings")) {
-                        }
-                        r0 = z22222222;
-                        if (xx6Var.a("gcm.n.default_light_settings")) {
-                        }
-                        notification.defaults = r0;
-                        if ((r0 & 4) != 0) {
-                        }
-                        e7 = xx6Var.e("gcm.n.tag");
-                        if (TextUtils.isEmpty(e7)) {
-                        }
-                        return new y17(eu7Var, e7, false, (byte) 15);
-                    }
-                    i = bundle2.getInt("com.google.firebase.messaging.default_notification_icon", 0);
-                    if (i != 0 || !b(resources, i)) {
-                        i = packageManager.getApplicationInfo(packageName, 0).icon;
-                    }
-                    if (i != 0 || !b(resources, i)) {
-                        i = 17301651;
-                    }
-                    Notification notification2 = eu7Var.F;
-                    notification2.icon = i;
-                    e2 = xx6Var.e("gcm.n.sound2");
-                    if (TextUtils.isEmpty(e2)) {
-                    }
-                    if (TextUtils.isEmpty(e2)) {
-                    }
-                    if (defaultUri != null) {
-                    }
-                    e3 = xx6Var.e("gcm.n.click_action");
-                    if (TextUtils.isEmpty(e3)) {
-                    }
-                    AtomicInteger atomicInteger2 = a;
-                    if (launchIntentForPackage == null) {
-                    }
-                    eu7Var.g = activity;
-                    if (!xx6Var.a("google.c.a.e")) {
-                    }
-                    if (broadcast != null) {
-                    }
-                    e4 = xx6Var.e("gcm.n.color");
-                    if (!TextUtils.isEmpty(e4)) {
-                    }
-                    i2 = bundle2.getInt("com.google.firebase.messaging.default_notification_color", 0);
-                    if (i2 != 0) {
-                    }
-                    valueOf = null;
-                    if (valueOf != null) {
-                    }
-                    eu7Var.f(16, !xx6Var.a("gcm.n.sticky"));
-                    eu7Var.t = xx6Var.a("gcm.n.local_only");
-                    e5 = xx6Var.e("gcm.n.ticker");
-                    if (e5 != null) {
-                    }
-                    b = xx6Var.b("gcm.n.notification_priority");
-                    if (b != null) {
-                    }
-                    b = null;
-                    if (b != null) {
-                    }
-                    b2 = xx6Var.b("gcm.n.visibility");
-                    if (b2 != null) {
-                    }
-                    b2 = null;
-                    if (b2 != null) {
-                    }
-                    b3 = xx6Var.b("gcm.n.notification_count");
-                    if (b3 != null) {
-                    }
-                    b3 = null;
-                    if (b3 != null) {
-                    }
-                    e6 = xx6Var.e("gcm.n.event_time");
-                    if (!TextUtils.isEmpty(e6)) {
-                    }
-                    valueOf2 = null;
-                    if (valueOf2 != null) {
-                    }
-                    c = xx6Var.c("gcm.n.vibrate_timings");
-                    if (c != null) {
-                    }
-                    jArr = null;
-                    if (jArr != null) {
-                    }
-                    c2 = xx6Var.c("gcm.n.light_settings");
-                    if (c2 != null) {
-                    }
-                    iArr = null;
-                    if (iArr != null) {
-                    }
-                    boolean a2222222222 = xx6Var.a("gcm.n.default_sound");
-                    boolean z222222222 = a2222222222;
-                    if (xx6Var.a("gcm.n.default_vibrate_timings")) {
-                    }
-                    r0 = z222222222;
-                    if (xx6Var.a("gcm.n.default_light_settings")) {
-                    }
-                    notification2.defaults = r0;
-                    if ((r0 & 4) != 0) {
-                    }
-                    e7 = xx6Var.e("gcm.n.tag");
-                    if (TextUtils.isEmpty(e7)) {
-                    }
-                    return new y17(eu7Var, e7, false, (byte) 15);
-                }
-                e9 = bundle2.getString("com.google.firebase.messaging.default_notification_channel_id");
-                if (!TextUtils.isEmpty(e9)) {
-                    if (notificationManager.getNotificationChannel(e9) == null) {
-                        Log.w("FirebaseMessaging", "Notification Channel set in AndroidManifest.xml has not been created by the app. Default value will be used.");
-                    }
-                    packageName = firebaseMessagingService.getPackageName();
-                    Resources resources2 = firebaseMessagingService.getResources();
-                    packageManager = firebaseMessagingService.getPackageManager();
-                    eu7 eu7Var2 = new eu7(firebaseMessagingService, e9);
-                    d = xx6Var.d(resources2, packageName, "gcm.n.title");
-                    if (!TextUtils.isEmpty(d)) {
-                    }
-                    d2 = xx6Var.d(resources2, packageName, "gcm.n.body");
-                    if (!TextUtils.isEmpty(d2)) {
-                    }
-                    e = xx6Var.e("gcm.n.icon");
-                    if (!TextUtils.isEmpty(e)) {
-                    }
-                    i = bundle2.getInt("com.google.firebase.messaging.default_notification_icon", 0);
-                    if (i != 0) {
-                    }
-                    i = packageManager.getApplicationInfo(packageName, 0).icon;
-                    if (i != 0) {
-                    }
-                    i = 17301651;
-                    Notification notification22 = eu7Var2.F;
-                    notification22.icon = i;
-                    e2 = xx6Var.e("gcm.n.sound2");
-                    if (TextUtils.isEmpty(e2)) {
-                    }
-                    if (TextUtils.isEmpty(e2)) {
-                    }
-                    if (defaultUri != null) {
-                    }
-                    e3 = xx6Var.e("gcm.n.click_action");
-                    if (TextUtils.isEmpty(e3)) {
-                    }
-                    AtomicInteger atomicInteger22 = a;
-                    if (launchIntentForPackage == null) {
-                    }
-                    eu7Var2.g = activity;
-                    if (!xx6Var.a("google.c.a.e")) {
-                    }
-                    if (broadcast != null) {
-                    }
-                    e4 = xx6Var.e("gcm.n.color");
-                    if (!TextUtils.isEmpty(e4)) {
-                    }
-                    i2 = bundle2.getInt("com.google.firebase.messaging.default_notification_color", 0);
-                    if (i2 != 0) {
-                    }
-                    valueOf = null;
-                    if (valueOf != null) {
-                    }
-                    eu7Var2.f(16, !xx6Var.a("gcm.n.sticky"));
-                    eu7Var2.t = xx6Var.a("gcm.n.local_only");
-                    e5 = xx6Var.e("gcm.n.ticker");
-                    if (e5 != null) {
-                    }
-                    b = xx6Var.b("gcm.n.notification_priority");
-                    if (b != null) {
-                    }
-                    b = null;
-                    if (b != null) {
-                    }
-                    b2 = xx6Var.b("gcm.n.visibility");
-                    if (b2 != null) {
-                    }
-                    b2 = null;
-                    if (b2 != null) {
-                    }
-                    b3 = xx6Var.b("gcm.n.notification_count");
-                    if (b3 != null) {
-                    }
-                    b3 = null;
-                    if (b3 != null) {
-                    }
-                    e6 = xx6Var.e("gcm.n.event_time");
-                    if (!TextUtils.isEmpty(e6)) {
-                    }
-                    valueOf2 = null;
-                    if (valueOf2 != null) {
-                    }
-                    c = xx6Var.c("gcm.n.vibrate_timings");
-                    if (c != null) {
-                    }
-                    jArr = null;
-                    if (jArr != null) {
-                    }
-                    c2 = xx6Var.c("gcm.n.light_settings");
-                    if (c2 != null) {
-                    }
-                    iArr = null;
-                    if (iArr != null) {
-                    }
-                    boolean a22222222222 = xx6Var.a("gcm.n.default_sound");
-                    boolean z2222222222 = a22222222222;
-                    if (xx6Var.a("gcm.n.default_vibrate_timings")) {
-                    }
-                    r0 = z2222222222;
-                    if (xx6Var.a("gcm.n.default_light_settings")) {
-                    }
-                    notification22.defaults = r0;
-                    if ((r0 & 4) != 0) {
-                    }
-                    e7 = xx6Var.e("gcm.n.tag");
-                    if (TextUtils.isEmpty(e7)) {
-                    }
-                    return new y17(eu7Var2, e7, false, (byte) 15);
-                }
-                Log.w("FirebaseMessaging", "Missing Default Notification Channel metadata in AndroidManifest. Default value will be used.");
-                e9 = "fcm_fallback_notification_channel";
-                if (notificationManager.getNotificationChannel("fcm_fallback_notification_channel") == null) {
-                    int identifier = firebaseMessagingService.getResources().getIdentifier("fcm_fallback_notification_channel_label", "string", firebaseMessagingService.getPackageName());
-                    if (identifier == 0) {
-                        Log.e("FirebaseMessaging", "String resource \"fcm_fallback_notification_channel_label\" is not found. Using default string channel name.");
-                        string = "Misc";
-                    } else {
-                        string = firebaseMessagingService.getString(identifier);
-                    }
-                    notificationManager.createNotificationChannel(new NotificationChannel("fcm_fallback_notification_channel", string, 3));
-                }
-                packageName = firebaseMessagingService.getPackageName();
-                Resources resources22 = firebaseMessagingService.getResources();
-                packageManager = firebaseMessagingService.getPackageManager();
-                eu7 eu7Var22 = new eu7(firebaseMessagingService, e9);
-                d = xx6Var.d(resources22, packageName, "gcm.n.title");
-                if (!TextUtils.isEmpty(d)) {
-                }
-                d2 = xx6Var.d(resources22, packageName, "gcm.n.body");
-                if (!TextUtils.isEmpty(d2)) {
-                }
-                e = xx6Var.e("gcm.n.icon");
-                if (!TextUtils.isEmpty(e)) {
-                }
-                i = bundle2.getInt("com.google.firebase.messaging.default_notification_icon", 0);
-                if (i != 0) {
-                }
-                i = packageManager.getApplicationInfo(packageName, 0).icon;
-                if (i != 0) {
-                }
-                i = 17301651;
-                Notification notification222 = eu7Var22.F;
-                notification222.icon = i;
-                e2 = xx6Var.e("gcm.n.sound2");
-                if (TextUtils.isEmpty(e2)) {
-                }
-                if (TextUtils.isEmpty(e2)) {
-                }
-                if (defaultUri != null) {
-                }
-                e3 = xx6Var.e("gcm.n.click_action");
-                if (TextUtils.isEmpty(e3)) {
-                }
-                AtomicInteger atomicInteger222 = a;
-                if (launchIntentForPackage == null) {
-                }
-                eu7Var22.g = activity;
-                if (!xx6Var.a("google.c.a.e")) {
-                }
-                if (broadcast != null) {
-                }
-                e4 = xx6Var.e("gcm.n.color");
-                if (!TextUtils.isEmpty(e4)) {
-                }
-                i2 = bundle2.getInt("com.google.firebase.messaging.default_notification_color", 0);
-                if (i2 != 0) {
-                }
-                valueOf = null;
-                if (valueOf != null) {
-                }
-                eu7Var22.f(16, !xx6Var.a("gcm.n.sticky"));
-                eu7Var22.t = xx6Var.a("gcm.n.local_only");
-                e5 = xx6Var.e("gcm.n.ticker");
-                if (e5 != null) {
-                }
-                b = xx6Var.b("gcm.n.notification_priority");
-                if (b != null) {
-                }
-                b = null;
-                if (b != null) {
-                }
-                b2 = xx6Var.b("gcm.n.visibility");
-                if (b2 != null) {
-                }
-                b2 = null;
-                if (b2 != null) {
-                }
-                b3 = xx6Var.b("gcm.n.notification_count");
-                if (b3 != null) {
-                }
-                b3 = null;
-                if (b3 != null) {
-                }
-                e6 = xx6Var.e("gcm.n.event_time");
-                if (!TextUtils.isEmpty(e6)) {
-                }
-                valueOf2 = null;
-                if (valueOf2 != null) {
-                }
-                c = xx6Var.c("gcm.n.vibrate_timings");
-                if (c != null) {
-                }
-                jArr = null;
-                if (jArr != null) {
-                }
-                c2 = xx6Var.c("gcm.n.light_settings");
-                if (c2 != null) {
-                }
-                iArr = null;
-                if (iArr != null) {
-                }
-                boolean a222222222222 = xx6Var.a("gcm.n.default_sound");
-                boolean z22222222222 = a222222222222;
-                if (xx6Var.a("gcm.n.default_vibrate_timings")) {
-                }
-                r0 = z22222222222;
-                if (xx6Var.a("gcm.n.default_light_settings")) {
-                }
-                notification222.defaults = r0;
-                if ((r0 & 4) != 0) {
-                }
-                e7 = xx6Var.e("gcm.n.tag");
-                if (TextUtils.isEmpty(e7)) {
-                }
-                return new y17(eu7Var22, e7, false, (byte) 15);
-            }
-        }
-        e9 = null;
-        packageName = firebaseMessagingService.getPackageName();
-        Resources resources222 = firebaseMessagingService.getResources();
-        packageManager = firebaseMessagingService.getPackageManager();
-        eu7 eu7Var222 = new eu7(firebaseMessagingService, e9);
-        d = xx6Var.d(resources222, packageName, "gcm.n.title");
-        if (!TextUtils.isEmpty(d)) {
-        }
-        d2 = xx6Var.d(resources222, packageName, "gcm.n.body");
-        if (!TextUtils.isEmpty(d2)) {
-        }
-        e = xx6Var.e("gcm.n.icon");
-        if (!TextUtils.isEmpty(e)) {
-        }
-        i = bundle2.getInt("com.google.firebase.messaging.default_notification_icon", 0);
-        if (i != 0) {
-        }
-        i = packageManager.getApplicationInfo(packageName, 0).icon;
-        if (i != 0) {
-        }
-        i = 17301651;
-        Notification notification2222 = eu7Var222.F;
-        notification2222.icon = i;
-        e2 = xx6Var.e("gcm.n.sound2");
-        if (TextUtils.isEmpty(e2)) {
-        }
-        if (TextUtils.isEmpty(e2)) {
-        }
-        if (defaultUri != null) {
-        }
-        e3 = xx6Var.e("gcm.n.click_action");
-        if (TextUtils.isEmpty(e3)) {
-        }
-        AtomicInteger atomicInteger2222 = a;
-        if (launchIntentForPackage == null) {
-        }
-        eu7Var222.g = activity;
-        if (!xx6Var.a("google.c.a.e")) {
-        }
-        if (broadcast != null) {
-        }
-        e4 = xx6Var.e("gcm.n.color");
-        if (!TextUtils.isEmpty(e4)) {
-        }
-        i2 = bundle2.getInt("com.google.firebase.messaging.default_notification_color", 0);
-        if (i2 != 0) {
-        }
-        valueOf = null;
-        if (valueOf != null) {
-        }
-        eu7Var222.f(16, !xx6Var.a("gcm.n.sticky"));
-        eu7Var222.t = xx6Var.a("gcm.n.local_only");
-        e5 = xx6Var.e("gcm.n.ticker");
-        if (e5 != null) {
-        }
-        b = xx6Var.b("gcm.n.notification_priority");
-        if (b != null) {
-        }
-        b = null;
-        if (b != null) {
-        }
-        b2 = xx6Var.b("gcm.n.visibility");
-        if (b2 != null) {
-        }
-        b2 = null;
-        if (b2 != null) {
-        }
-        b3 = xx6Var.b("gcm.n.notification_count");
-        if (b3 != null) {
-        }
-        b3 = null;
-        if (b3 != null) {
-        }
-        e6 = xx6Var.e("gcm.n.event_time");
-        if (!TextUtils.isEmpty(e6)) {
-        }
-        valueOf2 = null;
-        if (valueOf2 != null) {
-        }
-        c = xx6Var.c("gcm.n.vibrate_timings");
-        if (c != null) {
-        }
-        jArr = null;
-        if (jArr != null) {
-        }
-        c2 = xx6Var.c("gcm.n.light_settings");
-        if (c2 != null) {
-        }
-        iArr = null;
-        if (iArr != null) {
-        }
-        boolean a2222222222222 = xx6Var.a("gcm.n.default_sound");
-        boolean z222222222222 = a2222222222222;
-        if (xx6Var.a("gcm.n.default_vibrate_timings")) {
-        }
-        r0 = z222222222222;
-        if (xx6Var.a("gcm.n.default_light_settings")) {
-        }
-        notification2222.defaults = r0;
-        if ((r0 & 4) != 0) {
-        }
-        e7 = xx6Var.e("gcm.n.tag");
-        if (TextUtils.isEmpty(e7)) {
-        }
-        return new y17(eu7Var222, e7, false, (byte) 15);
+    static {
+        String str = dkc.a;
+        h = "0";
+        i = "1";
+        j = "2";
+        k = "4";
+        l = "5";
+        m = "8";
+        n = "9";
     }
 
-    public static boolean b(Resources resources, int i) {
-        if (Build.VERSION.SDK_INT != 26) {
-            return true;
-        }
-        try {
-            if (!(resources.getDrawable(i, null) instanceof AdaptiveIconDrawable)) {
+    public wo2(mga mgaVar, int i2, int i3, Bundle bundle, boolean z, us5 us5Var, Object obj) {
+        this.a = mgaVar;
+        this.b = i2;
+        this.c = i3;
+        this.d = new Bundle(bundle);
+        this.f = z;
+        this.e = us5Var;
+        this.g = obj;
+    }
+
+    public static boolean b(int i2, List list) {
+        for (int i3 = 0; i3 < list.size(); i3++) {
+            if (((wo2) list.get(i3)).e.b(0) == i2) {
                 return true;
             }
-            Log.e("FirebaseMessaging", "Adaptive icons cannot be used in notifications. Ignoring icon id: " + i);
+        }
+        return false;
+    }
+
+    public static wo2 c(mga mgaVar) {
+        String str = mgaVar.b;
+        Bundle bundle = mgaVar.c;
+        if (str.startsWith("androidx.media3.session.PLAYER_COMMAND_")) {
+            int parseInt = Integer.parseInt(str.substring(39));
+            Object g = g(h(parseInt), bundle);
+            vo2 vo2Var = new vo2();
+            u4f.e("sessionCommand is already set. Only one of sessionCommand and playerCommand should be set.", ((mga) vo2Var.d) == null);
+            vo2Var.a = parseInt;
+            vo2Var.g = k(h(parseInt), g);
+            return vo2Var.a();
+        }
+        int parseInt2 = Integer.parseInt(str.substring(40));
+        Object g2 = g(parseInt2 == 40010 ? 5 : 0, bundle);
+        vo2 vo2Var2 = new vo2();
+        mga mgaVar2 = new mga(parseInt2);
+        u4f.e("playerCommands is already set. Only one of sessionCommand and playerCommand should be set.", vo2Var2.a == -1);
+        vo2Var2.d = mgaVar2;
+        vo2Var2.g = k(mgaVar2.a == 40010 ? 5 : 0, g2);
+        return vo2Var2.a();
+    }
+
+    public static ig9 f(List list) {
+        int b;
+        if (list.isEmpty()) {
+            ws5 ws5Var = ys5.b;
+            return ig9.e;
+        }
+        int i2 = -1;
+        int i3 = -1;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            wo2 wo2Var = (wo2) list.get(i4);
+            boolean z = wo2Var.f;
+            us5 us5Var = wo2Var.e;
+            if (z && wo2Var.a()) {
+                int i5 = 0;
+                while (true) {
+                    if (i5 < us5Var.b && (b = us5Var.b(i5)) != 6) {
+                        if (i2 == -1 && b == 2) {
+                            i2 = i4;
+                            break;
+                        }
+                        if (i3 == -1 && b == 3) {
+                            i3 = i4;
+                            break;
+                        }
+                        i5++;
+                    }
+                }
+            }
+        }
+        vs5 p = ys5.p();
+        if (i2 != -1) {
+            p.c(((wo2) list.get(i2)).d(2));
+        }
+        if (i3 != -1) {
+            p.c(((wo2) list.get(i3)).d(3));
+        }
+        for (int i6 = 0; i6 < list.size(); i6++) {
+            wo2 wo2Var2 = (wo2) list.get(i6);
+            if (wo2Var2.f && wo2Var2.a() && i6 != i2 && i6 != i3 && wo2Var2.e.a(6)) {
+                p.c(wo2Var2.d(6));
+            }
+        }
+        return p.f();
+    }
+
+    public static Object g(int i2, Bundle bundle) {
+        if (!bundle.containsKey("androidx.media3.session.CUSTOM_COMMAND_PARAMETER")) {
+            return null;
+        }
+        switch (i2) {
+            case 1:
+                return Long.valueOf(bundle.getLong("androidx.media3.session.CUSTOM_COMMAND_PARAMETER"));
+            case 2:
+                return Integer.valueOf(bundle.getInt("androidx.media3.session.CUSTOM_COMMAND_PARAMETER"));
+            case 3:
+                return Boolean.valueOf(bundle.getBoolean("androidx.media3.session.CUSTOM_COMMAND_PARAMETER"));
+            case 4:
+                return Float.valueOf(bundle.getFloat("androidx.media3.session.CUSTOM_COMMAND_PARAMETER"));
+            case 5:
+                Bundle bundle2 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
+                bundle2.getClass();
+                return u99.a(bundle2);
+            case 6:
+                Bundle bundle3 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
+                bundle3.getClass();
+                return tx6.a(10, bundle3);
+            case 7:
+                Bundle bundle4 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
+                bundle4.getClass();
+                return by6.b(10, bundle4);
+            case 8:
+                Bundle bundle5 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
+                bundle5.getClass();
+                return u9c.b(bundle5);
+            default:
+                return null;
+        }
+    }
+
+    public static int h(int i2) {
+        if (i2 == 1) {
+            return 3;
+        }
+        if (i2 == 5) {
+            return 1;
+        }
+        if (i2 == 10) {
+            return 2;
+        }
+        if (i2 == 19) {
+            return 7;
+        }
+        if (i2 == 24) {
+            return 4;
+        }
+        if (i2 == 29) {
+            return 8;
+        }
+        if (i2 == 31) {
+            return 6;
+        }
+        switch (i2) {
+            case 13:
+                return 4;
+            case 14:
+                return 3;
+            case 15:
+                return 2;
+            default:
+                return 0;
+        }
+    }
+
+    public static boolean i(String str) {
+        return str.startsWith("androidx.media3.session.PLAYER_COMMAND_") || str.startsWith("androidx.media3.session.SESSION_COMMAND_");
+    }
+
+    public static Object k(int i2, Object obj) {
+        if (obj == null) {
+            return null;
+        }
+        switch (i2) {
+            case 1:
+                if (obj instanceof Integer) {
+                    obj = Long.valueOf(((Integer) obj).longValue());
+                }
+                u4f.e("Parameter has incorrect type.", obj instanceof Long);
+                break;
+            case 2:
+                u4f.e("Parameter has incorrect type.", obj instanceof Integer);
+                break;
+            case 3:
+                u4f.e("Parameter has incorrect type.", obj instanceof Boolean);
+                break;
+            case 4:
+                if (obj instanceof Double) {
+                    obj = Float.valueOf(((Double) obj).floatValue());
+                }
+                u4f.e("Parameter has incorrect type.", obj instanceof Float);
+                break;
+            case 5:
+                u4f.e("Parameter has incorrect type.", obj instanceof u99);
+                break;
+            case 6:
+                u4f.e("Parameter has incorrect type.", obj instanceof tx6);
+                break;
+            case 7:
+                u4f.e("Parameter has incorrect type.", obj instanceof by6);
+                break;
+            case 8:
+                u4f.e("Parameter has incorrect type.", obj instanceof u9c);
+                break;
+        }
+        return obj;
+    }
+
+    public final boolean a() {
+        Object obj = this.g;
+        mga mgaVar = this.a;
+        if (mgaVar != null) {
+            int i2 = mgaVar.a;
+            if (i2 != 0) {
+                return i2 == 40010 && obj != null;
+            }
+            return true;
+        }
+        int i3 = this.b;
+        if (i3 != 19) {
+            if (i3 != 24) {
+                if (i3 != 29 && i3 != 31) {
+                    switch (i3) {
+                        case 1:
+                        case 2:
+                        case 3:
+                        case 4:
+                        case 6:
+                        case 7:
+                        case 8:
+                        case 9:
+                        case 11:
+                        case 12:
+                        case 14:
+                            break;
+                        case 5:
+                        case 10:
+                        case 13:
+                        case 15:
+                            break;
+                        default:
+                            return false;
+                    }
+                }
+            }
+            return true;
+        }
+        return obj != null;
+    }
+
+    public final wo2 d(int i2) {
+        String str;
+        Bundle bundle = this.d;
+        mga mgaVar = this.a;
+        if (mgaVar != null && mgaVar.a == 0) {
+            us5 us5Var = new us5(new int[]{i2}, 1);
+            if (this.e.equals(us5Var)) {
+                return this;
+            }
+            return new wo2(this.a, this.b, this.c, new Bundle(bundle), this.f, us5Var, this.g);
+        }
+        Bundle bundle2 = Bundle.EMPTY;
+        if (this.g != null) {
+            bundle2 = new Bundle();
+            l("androidx.media3.session.CUSTOM_COMMAND_PARAMETER", 10, bundle2);
+        }
+        if (mgaVar != null) {
+            str = "androidx.media3.session.SESSION_COMMAND_" + mgaVar.a;
+        } else {
+            str = "androidx.media3.session.PLAYER_COMMAND_" + this.b;
+        }
+        return new wo2(new mga(str, bundle2), -1, this.c, bundle, this.f, new us5(new int[]{i2}, 1), null);
+    }
+
+    public final void e(xm8 xm8Var) {
+        if (this.f) {
+            Object obj = this.g;
+            int i2 = this.b;
+            if (i2 == 19) {
+                if (obj != null) {
+                    xm8Var.j0((by6) obj);
+                    return;
+                }
+                return;
+            }
+            if (i2 == 24) {
+                if (obj != null) {
+                    xm8Var.R(((Float) obj).floatValue());
+                    return;
+                } else if (xm8Var.D() == 0.0f) {
+                    xm8Var.a0();
+                    return;
+                } else {
+                    xm8Var.C0();
+                    return;
+                }
+            }
+            if (i2 == 29) {
+                if (obj != null) {
+                    xm8Var.M((u9c) obj);
+                    return;
+                }
+                return;
+            }
+            if (i2 == 31) {
+                if (obj != null) {
+                    xm8Var.q0((tx6) obj);
+                    return;
+                }
+                return;
+            }
+            switch (i2) {
+                case 1:
+                    if (obj == null) {
+                        xm8Var.V(!xm8Var.s());
+                        break;
+                    } else {
+                        xm8Var.V(((Boolean) obj).booleanValue());
+                        break;
+                    }
+                case 2:
+                    xm8Var.a();
+                    break;
+                case 3:
+                    xm8Var.stop();
+                    break;
+                case 4:
+                    xm8Var.E();
+                    break;
+                case 5:
+                    if (obj != null) {
+                        xm8Var.f(((Long) obj).longValue());
+                        break;
+                    }
+                    break;
+                case 6:
+                    xm8Var.C();
+                    break;
+                case 7:
+                    xm8Var.S();
+                    break;
+                case 8:
+                    xm8Var.d0();
+                    break;
+                case 9:
+                    xm8Var.J0();
+                    break;
+                case 10:
+                    if (obj != null) {
+                        xm8Var.W(((Integer) obj).intValue());
+                        break;
+                    }
+                    break;
+                case 11:
+                    xm8Var.L0();
+                    break;
+                case 12:
+                    xm8Var.K0();
+                    break;
+                case 13:
+                    if (obj != null) {
+                        xm8Var.d(((Float) obj).floatValue());
+                        break;
+                    }
+                    break;
+                case 14:
+                    if (obj == null) {
+                        xm8Var.v(!xm8Var.F0());
+                        break;
+                    } else {
+                        xm8Var.v(((Boolean) obj).booleanValue());
+                        break;
+                    }
+                case 15:
+                    if (obj != null) {
+                        xm8Var.n0(((Integer) obj).intValue());
+                        break;
+                    }
+                    break;
+            }
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof wo2)) {
             return false;
-        } catch (Resources.NotFoundException unused) {
-            Log.e("FirebaseMessaging", "Couldn't find resource " + i + ", treating it as an invalid icon");
-            return false;
+        }
+        wo2 wo2Var = (wo2) obj;
+        return Objects.equals(this.a, wo2Var.a) && this.b == wo2Var.b && this.c == wo2Var.c && this.f == wo2Var.f && this.e.equals(wo2Var.e) && Objects.equals(this.g, wo2Var.g);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.b), 0, Integer.valueOf(this.c), "", Boolean.valueOf(this.f), null, this.e, this.g);
+    }
+
+    public final Bundle j(int i2) {
+        Bundle bundle = new Bundle();
+        mga mgaVar = this.a;
+        if (mgaVar != null) {
+            bundle.putBundle(h, mgaVar.a());
+        }
+        int i3 = this.b;
+        if (i3 != -1) {
+            bundle.putInt(i, i3);
+        }
+        int i4 = this.c;
+        if (i4 != 0) {
+            bundle.putInt(j, i4);
+        }
+        Bundle bundle2 = this.d;
+        if (!bundle2.isEmpty()) {
+            bundle.putBundle(k, bundle2);
+        }
+        boolean z = this.f;
+        if (!z) {
+            bundle.putBoolean(l, z);
+        }
+        us5 us5Var = this.e;
+        if (us5Var.b != 1 || us5Var.b(0) != 6) {
+            bundle.putIntArray(m, Arrays.copyOfRange(us5Var.a, 0, us5Var.b));
+        }
+        if (this.g != null) {
+            l(n, i2, bundle);
+        }
+        return bundle;
+    }
+
+    public final void l(String str, int i2, Bundle bundle) {
+        mga mgaVar = this.a;
+        int h2 = mgaVar != null ? mgaVar.a == 40010 ? 5 : 0 : h(this.b);
+        Object obj = this.g;
+        switch (h2) {
+            case 1:
+                bundle.putLong(str, ((Long) obj).longValue());
+                break;
+            case 2:
+                bundle.putInt(str, ((Integer) obj).intValue());
+                break;
+            case 3:
+                bundle.putBoolean(str, ((Boolean) obj).booleanValue());
+                break;
+            case 4:
+                bundle.putFloat(str, ((Float) obj).floatValue());
+                break;
+            case 5:
+                bundle.putBundle(str, ((u99) obj).c());
+                break;
+            case 6:
+                bundle.putBundle(str, ((tx6) obj).b(i2, false));
+                break;
+            case 7:
+                bundle.putBundle(str, ((by6) obj).c(i2));
+                break;
+            case 8:
+                bundle.putBundle(str, ((u9c) obj).c());
+                break;
         }
     }
 }

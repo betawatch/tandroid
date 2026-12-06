@@ -1,110 +1,33 @@
 // default package
 
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bt3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ak7 b;
-    public final /* synthetic */ ct3 c;
+public final class bt3 implements oz2 {
+    public final /* synthetic */ oz2 a;
+    public final Throwable b;
 
-    public /* synthetic */ bt3(ak7 ak7Var, ct3 ct3Var, byte b) {
-        this.a = b;
-        this.b = ak7Var;
-        this.c = ct3Var;
+    public bt3(oz2 oz2Var, Throwable th) {
+        this.a = oz2Var;
+        this.b = th;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        SQLiteDatabase sQLiteDatabase;
-        SQLiteDatabase sQLiteDatabase2;
-        byte b = this.a;
-        int i = 0;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        ct3 ct3Var = this.c;
-        ak7 ak7Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    try {
-                        sQLiteDatabase2 = ak7Var.b;
-                    } catch (Exception e) {
-                        ef4.g(e, true);
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    }
-                    if (sQLiteDatabase2 != null) {
-                        sQLitePreparedStatement = sQLiteDatabase2.executeFast("REPLACE INTO story_drafts VALUES (?, ?, ?, ?)");
-                        sQLitePreparedStatement.requery();
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(true);
-                        ct3Var.b(nativeByteBuffer);
-                        NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(nativeByteBuffer.length());
-                        ct3Var.b(nativeByteBuffer2);
-                        sQLitePreparedStatement.bindLong(1, ct3Var.a);
-                        sQLitePreparedStatement.bindLong(2, ct3Var.b);
-                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer2);
-                        if (ct3Var.G) {
-                            i = 1;
-                        } else if (ct3Var.M) {
-                            i = 2;
-                        }
-                        sQLitePreparedStatement.bindInteger(4, i);
-                        sQLitePreparedStatement.step();
-                        nativeByteBuffer2.reuse();
-                        sQLitePreparedStatement.dispose();
-                        sQLitePreparedStatement.dispose();
-                        return;
-                    }
-                    return;
-                } catch (Throwable th) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th;
-                }
-            default:
-                try {
-                    try {
-                        sQLiteDatabase = ak7Var.b;
-                    } catch (Exception e2) {
-                        ef4.g(e2, true);
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    }
-                    if (sQLiteDatabase != null) {
-                        sQLitePreparedStatement = sQLiteDatabase.executeFast("INSERT INTO story_drafts VALUES (?, ?, ?, ?)");
-                        sQLitePreparedStatement.requery();
-                        NativeByteBuffer nativeByteBuffer3 = new NativeByteBuffer(true);
-                        ct3Var.b(nativeByteBuffer3);
-                        NativeByteBuffer nativeByteBuffer4 = new NativeByteBuffer(nativeByteBuffer3.length());
-                        ct3Var.b(nativeByteBuffer4);
-                        sQLitePreparedStatement.bindLong(1, ct3Var.a);
-                        sQLitePreparedStatement.bindLong(2, ct3Var.b);
-                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer4);
-                        if (ct3Var.G) {
-                            i = 1;
-                        } else if (ct3Var.M) {
-                            i = 2;
-                        }
-                        sQLitePreparedStatement.bindInteger(4, i);
-                        sQLitePreparedStatement.step();
-                        nativeByteBuffer4.reuse();
-                        sQLitePreparedStatement.dispose();
-                        sQLitePreparedStatement.dispose();
-                        return;
-                    }
-                    return;
-                } catch (Throwable th2) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th2;
-                }
-        }
+    @Override // oz2
+    public final Object fold(Object obj, ov4 ov4Var) {
+        return this.a.fold(obj, ov4Var);
+    }
+
+    @Override // oz2
+    public final mz2 get(nz2 nz2Var) {
+        return this.a.get(nz2Var);
+    }
+
+    @Override // oz2
+    public final oz2 minusKey(nz2 nz2Var) {
+        return this.a.minusKey(nz2Var);
+    }
+
+    @Override // oz2
+    public final oz2 plus(oz2 oz2Var) {
+        return this.a.plus(oz2Var);
     }
 }

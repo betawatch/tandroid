@@ -1,343 +1,348 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.os.SystemClock;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.util.LongSparseArray;
+import android.util.SparseArray;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.regex.Pattern;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
 public final class l04 extends FrameLayout {
-    public final ya6 a;
-    public final TextView b;
-    public final TextView c;
-    public final TextView d;
-    public final dr8 e;
-    public final s7 f;
-    public final boolean h;
-    public final pv0 n;
-    public TLRPC.TL_messages_stickerSet r;
-    public boolean s;
-    public float w;
-    public ValueAnimator x;
-    public final /* synthetic */ p04 y;
+    public final /* synthetic */ t04 E;
+    public final Paint a;
+    private Path b;
+    public Boolean c;
+    public boolean d;
+    public final SparseArray e;
+    public final ArrayList f;
+    public final ArrayList h;
+    public final ArrayList n;
+    public final ArrayList r;
+    public final zm s;
+    public ImageReceiver w;
+    public boolean x;
+    public final zm y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l04(p04 p04Var, Context context, boolean z) {
+    public l04(t04 t04Var, Context context) {
         super(context);
+        this.E = t04Var;
+        this.a = new Paint();
+        this.b = new Path();
+        this.c = null;
+        this.e = new SparseArray();
+        this.f = new ArrayList();
+        this.h = new ArrayList();
+        this.n = new ArrayList();
+        this.r = new ArrayList();
+        n63 n63Var = n63.h;
+        this.s = new zm(this, 0L, 350L, n63Var);
+        this.y = new zm(this, 0L, 320L, n63Var);
+    }
+
+    public final void a() {
+        um[] umVarArr;
+        t04 t04Var = this.E;
+        zw zwVar = t04Var.m1;
+        if (zwVar == null) {
+            umVarArr = new um[0];
+        } else {
+            um[] umVarArr2 = new um[zwVar.getChildCount()];
+            for (int i = 0; i < zwVar.getChildCount(); i++) {
+                View childAt = zwVar.getChildAt(i);
+                if (childAt instanceof m04) {
+                    umVarArr2[i] = ((m04) childAt).c;
+                }
+            }
+            umVarArr = umVarArr2;
+        }
+        t04Var.h1 = um.update(3, this, umVarArr, (LongSparseArray<jm>) t04Var.h1);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
         float f;
         float f2;
+        SparseArray sparseArray;
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        k04 k04Var;
         float f3;
-        this.y = p04Var;
-        this.n = new pv0(this, (byte) 4);
-        final byte b = 0;
-        this.s = false;
-        this.w = 0.0f;
-        this.h = z;
-        final byte b2 = 1;
-        if (z) {
-            f = 32.0f;
-        } else {
-            Pattern pattern = p04.L1;
-            float f4 = 8.0f;
-            if (nic.h(p04Var.a).p()) {
-                f2 = 28.0f;
-                f3 = 16.0f;
+        float f4;
+        um umVar;
+        PorterDuffColorFilter porterDuffColorFilter;
+        Canvas canvas2 = canvas;
+        t04 t04Var = this.E;
+        xj2 xj2Var = t04Var.v1;
+        zw zwVar = t04Var.m1;
+        if (this.d) {
+            int w0 = svb.w0(svb.h5, t04Var.H0);
+            Paint paint = this.a;
+            paint.setColor(w0);
+            svb.m(paint);
+            this.b.reset();
+            float y0 = t04Var.y0();
+            float d = this.s.d(y0 <= ((float) t04Var.b.getPaddingTop()));
+            float f5 = 0.0f;
+            float T1 = ul.T1(y0, 0.0f, d);
+            if (this.w != null) {
+                float M = ul.M(140.0f);
+                float M2 = ul.M(20.0f);
+                if (T1 < M + M2) {
+                    this.x = false;
+                }
+                f = 20.0f;
+                f2 = 2.0f;
+                this.w.setAlpha(this.y.d(this.x));
+                float alpha = this.w.getAlpha();
+                ImageReceiver imageReceiver = this.w;
+                if (alpha > 0.0f) {
+                    float alpha2 = ((imageReceiver.getAlpha() * 0.4f) + 0.6f) * M;
+                    float f6 = (T1 - M2) - (M / 2.0f);
+                    float f7 = alpha2 / 2.0f;
+                    this.w.i0((getWidth() / 2.0f) - f7, f6 - f7, alpha2, alpha2);
+                    this.w.h(canvas2, null);
+                } else {
+                    imageReceiver.K();
+                    this.w = null;
+                }
             } else {
-                f3 = 16.0f;
-                f2 = 28.0f;
-                dr8 dr8Var = new dr8(pl.M(4.0f), p04Var.H0, context, false);
-                this.e = dr8Var;
-                dr8Var.b(ag6.M0(2131743472, null), new View.OnClickListener(this) { // from class: j04
-                    public final /* synthetic */ l04 b;
-
-                    {
-                        this.b = this;
+                f = 20.0f;
+                f2 = 2.0f;
+            }
+            float f8 = 1.0f;
+            float M3 = ul.M((1.0f - d) * 14.0f);
+            RectF rectF = ul.P;
+            rectF.set(getPaddingLeft(), T1, getWidth() - getPaddingRight(), getBottom() + M3);
+            this.b.addRoundRect(rectF, M3, M3, Path.Direction.CW);
+            canvas2.drawPath(this.b, paint);
+            boolean z = d > 0.5f;
+            Boolean bool = this.c;
+            if (bool == null || z != bool.booleanValue()) {
+                this.c = Boolean.valueOf(z);
+                t04Var.E0(z);
+            }
+            svb.s0.setColor(svb.w0(svb.xj, t04Var.H0));
+            svb.s0.setAlpha((int) (t1f.a(T1 / ul.M(f), 0.0f, 1.0f) * svb.s0.getAlpha()));
+            int M4 = ul.M(36.0f);
+            float M5 = T1 + ul.M(10.0f);
+            rectF.set((getMeasuredWidth() - M4) / 2, M5, (getMeasuredWidth() + M4) / 2, ul.M(4.0f) + M5);
+            canvas2.drawRoundRect(rectF, ul.M(f2), ul.M(f2), svb.s0);
+            t04Var.o1.setVisibility((zwVar.canScrollVertically(1) || t04Var.r1.getVisibility() == 0) ? 0 : 4);
+            if (zwVar != null) {
+                canvas2.save();
+                canvas2.translate(zwVar.getLeft(), zwVar.getY() + 0.0f);
+                canvas2.clipRect(0, 0, zwVar.getWidth(), zwVar.getHeight());
+                float f9 = 255.0f;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, zwVar.getWidth(), zwVar.getHeight(), (int) (zwVar.getAlpha() * 255.0f), 31);
+                int i = 0;
+                while (true) {
+                    sparseArray = this.e;
+                    int size = sparseArray.size();
+                    arrayList = this.n;
+                    if (i >= size) {
+                        break;
                     }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b3 = b;
-                        l04 l04Var = this.b;
-                        switch (b3) {
-                            case 0:
-                                p04 p04Var2 = l04Var.y;
-                                p04Var2.G1 = SystemClock.elapsedRealtime();
-                                p04Var2.C0();
-                                break;
-                            case 1:
-                                p04.z0(l04Var.n, l04Var.r, true, null, null);
-                                l04Var.a(true, true);
-                                break;
-                            case 2:
-                                pv0 pv0Var = l04Var.n;
-                                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = l04Var.r;
-                                zx3 zx3Var = new zx3(l04Var, (byte) 5);
-                                Pattern pattern2 = p04.L1;
-                                if (pv0Var != null && tL_messages_stickerSet != null && pv0Var.getFragmentView() != null) {
-                                    sw6.d0(pv0Var.getCurrentAccount()).j2(pv0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, pv0Var, null, true, true, zx3Var, true);
+                    ArrayList arrayList3 = (ArrayList) sparseArray.valueAt(i);
+                    arrayList3.clear();
+                    arrayList.add(arrayList3);
+                    i++;
+                }
+                sparseArray.clear();
+                int i2 = 0;
+                while (i2 < zwVar.getChildCount()) {
+                    View childAt = zwVar.getChildAt(i2);
+                    if (childAt instanceof m04) {
+                        m04 m04Var = (m04) childAt;
+                        if (m04Var.isPressed()) {
+                            float f10 = m04Var.e;
+                            if (f10 != f8) {
+                                m04Var.e = Utilities.i(f10 + 0.16f, f8, f5);
+                                m04Var.invalidate();
+                            }
+                        }
+                        if (t04Var.h1 == null || (umVar = m04Var.c) == null) {
+                            f3 = f8;
+                        } else {
+                            f3 = f8;
+                            jm jmVar = (jm) t04Var.h1.get(umVar.getDocumentId());
+                            if (jmVar != null) {
+                                int w02 = svb.w0(svb.G6, t04Var.H0);
+                                if (w02 != t04Var.K1 || (porterDuffColorFilter = t04Var.J1) == null) {
+                                    t04Var.K1 = w02;
+                                    f4 = f9;
+                                    porterDuffColorFilter = new PorterDuffColorFilter(w02, PorterDuff.Mode.SRC_IN);
+                                    t04Var.J1 = porterDuffColorFilter;
+                                } else {
+                                    f4 = f9;
                                 }
-                                l04Var.a(false, true);
+                                jmVar.setColorFilter(porterDuffColorFilter);
+                                ArrayList arrayList4 = (ArrayList) sparseArray.get(childAt.getTop());
+                                if (arrayList4 == null) {
+                                    arrayList4 = !arrayList.isEmpty() ? (ArrayList) xg4.l(1, arrayList) : new ArrayList();
+                                    sparseArray.put(childAt.getTop(), arrayList4);
+                                }
+                                arrayList4.add(m04Var);
+                            }
+                        }
+                        f4 = f9;
+                    } else {
+                        f3 = f8;
+                        f4 = f9;
+                        canvas2.save();
+                        canvas2.translate(childAt.getLeft(), childAt.getTop());
+                        childAt.draw(canvas2);
+                        canvas2.restore();
+                    }
+                    i2++;
+                    f8 = f3;
+                    f9 = f4;
+                    f5 = 0.0f;
+                }
+                float f11 = f8;
+                float f12 = f9;
+                ArrayList arrayList5 = this.h;
+                arrayList5.clear();
+                ArrayList arrayList6 = this.f;
+                arrayList5.addAll(arrayList6);
+                arrayList6.clear();
+                long currentTimeMillis = System.currentTimeMillis();
+                int i3 = 0;
+                while (true) {
+                    int size2 = sparseArray.size();
+                    arrayList2 = this.r;
+                    if (i3 >= size2) {
+                        break;
+                    }
+                    ArrayList arrayList7 = (ArrayList) sparseArray.valueAt(i3);
+                    View view = (View) arrayList7.get(0);
+                    zwVar.getClass();
+                    int S = RecyclerView.S(view);
+                    SparseArray sparseArray2 = sparseArray;
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 >= arrayList5.size()) {
+                            k04Var = null;
+                            break;
+                        } else {
+                            if (((k04) arrayList5.get(i4)).N == S) {
+                                k04Var = (k04) arrayList5.get(i4);
+                                arrayList5.remove(i4);
                                 break;
-                            default:
-                                l04Var.f.U(null, null);
-                                break;
+                            }
+                            i4++;
                         }
                     }
-                }, false);
-                dr8Var.setIcon(R.raw.unlock_icon);
-                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) dr8Var.getIconView().getLayoutParams();
-                marginLayoutParams.leftMargin = pl.M(1.0f);
-                marginLayoutParams.topMargin = pl.M(1.0f);
-                int M = pl.M(20.0f);
-                marginLayoutParams.height = M;
-                marginLayoutParams.width = M;
-                ((ViewGroup.MarginLayoutParams) dr8Var.getTextView().getLayoutParams()).leftMargin = pl.M(3.0f);
-                dr8Var.getChildAt(0).setPadding(pl.M(8.0f), 0, pl.M(8.0f), 0);
-                addView(dr8Var, j0f.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
-                dr8Var.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(pl.M(28.0f), TLObject.FLAG_30));
-                f4 = (pl.M(16.0f) + dr8Var.getMeasuredWidth()) / pl.p;
-            }
-            float f5 = f4;
-            TextView textView = new TextView(context);
-            this.c = textView;
-            textView.setTypeface(pl.o());
-            jwb.X(textView, lvb.Ji, p04Var.H0);
-            int i = lvb.Fi;
-            fg0 e = dvb.e(lvb.v0(i, p04Var.H0), 14.0f);
-            fwb M2 = jwb.M(i);
-            fwb e2 = jwb.e(i);
-            hvb hvbVar = p04Var.H0;
-            textView.setBackground(e);
-            jwb.j(textView, e, M2, e2, hvbVar);
-            textView.setText(ag6.M0(2131754479, null));
-            textView.setPadding(pl.M(18.0f), 0, pl.M(18.0f), 0);
-            textView.setGravity(17);
-            textView.setOnClickListener(new View.OnClickListener(this) { // from class: j04
-                public final /* synthetic */ l04 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    byte b3 = b2;
-                    l04 l04Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            p04 p04Var2 = l04Var.y;
-                            p04Var2.G1 = SystemClock.elapsedRealtime();
-                            p04Var2.C0();
-                            break;
-                        case 1:
-                            p04.z0(l04Var.n, l04Var.r, true, null, null);
-                            l04Var.a(true, true);
-                            break;
-                        case 2:
-                            pv0 pv0Var = l04Var.n;
-                            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = l04Var.r;
-                            zx3 zx3Var = new zx3(l04Var, (byte) 5);
-                            Pattern pattern2 = p04.L1;
-                            if (pv0Var != null && tL_messages_stickerSet != null && pv0Var.getFragmentView() != null) {
-                                sw6.d0(pv0Var.getCurrentAccount()).j2(pv0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, pv0Var, null, true, true, zx3Var, true);
-                            }
-                            l04Var.a(false, true);
-                            break;
-                        default:
-                            l04Var.f.U(null, null);
-                            break;
-                    }
-                }
-            });
-            addView(textView, j0f.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
-            textView.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(pl.M(f2), TLObject.FLAG_30));
-            float max = Math.max(f5, (pl.M(f3) + textView.getMeasuredWidth()) / pl.p);
-            TextView textView2 = new TextView(context);
-            this.d = textView2;
-            textView2.setTypeface(pl.o());
-            jwb.X(textView2, i, p04Var.H0);
-            fg0 Y = lvb.Y(lvb.v0(i, p04Var.H0) & 268435455, 4, 4);
-            fwb g = jwb.g(i, 15);
-            hvb hvbVar2 = p04Var.H0;
-            textView2.setBackground(Y);
-            jwb.j(textView2, Y, null, g, hvbVar2);
-            textView2.setText(ag6.M0(2131744453, null));
-            textView2.setPadding(pl.M(12.0f), 0, pl.M(12.0f), 0);
-            textView2.setGravity(17);
-            final byte b3 = 2;
-            textView2.setOnClickListener(new View.OnClickListener(this) { // from class: j04
-                public final /* synthetic */ l04 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    byte b32 = b3;
-                    l04 l04Var = this.b;
-                    switch (b32) {
-                        case 0:
-                            p04 p04Var2 = l04Var.y;
-                            p04Var2.G1 = SystemClock.elapsedRealtime();
-                            p04Var2.C0();
-                            break;
-                        case 1:
-                            p04.z0(l04Var.n, l04Var.r, true, null, null);
-                            l04Var.a(true, true);
-                            break;
-                        case 2:
-                            pv0 pv0Var = l04Var.n;
-                            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = l04Var.r;
-                            zx3 zx3Var = new zx3(l04Var, (byte) 5);
-                            Pattern pattern2 = p04.L1;
-                            if (pv0Var != null && tL_messages_stickerSet != null && pv0Var.getFragmentView() != null) {
-                                sw6.d0(pv0Var.getCurrentAccount()).j2(pv0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, pv0Var, null, true, true, zx3Var, true);
-                            }
-                            l04Var.a(false, true);
-                            break;
-                        default:
-                            l04Var.f.U(null, null);
-                            break;
-                    }
-                }
-            });
-            textView2.setClickable(false);
-            addView(textView2, j0f.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
-            textView2.setScaleX(0.0f);
-            textView2.setScaleY(0.0f);
-            textView2.setAlpha(0.0f);
-            textView2.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(pl.M(f2), TLObject.FLAG_30));
-            f = Math.max(max, (pl.M(f3) + textView2.getMeasuredWidth()) / pl.p);
-        }
-        float f6 = f;
-        Pattern pattern2 = p04.L1;
-        ya6 ya6Var = new ya6(context, p04Var.H0);
-        this.a = ya6Var;
-        ya6Var.setPadding(pl.M(2.0f), 0, pl.M(2.0f), 0);
-        ya6Var.setTypeface(pl.o());
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        ya6Var.setEllipsize(truncateAt);
-        ya6Var.setSingleLine(true);
-        ya6Var.setLines(1);
-        jwb.G(ya6Var, lvb.J6, p04Var.H0);
-        jwb.X(ya6Var, lvb.j5, p04Var.H0);
-        if (!z) {
-            ya6Var.setTextSize(1, 17.0f);
-            addView(ya6Var, j0f.i(-1.0f, -2.0f, 8388659, 6.0f, 10.0f, f6, 0.0f));
-            TextView textView3 = new TextView(context);
-            this.b = textView3;
-            textView3.setTextSize(1, 13.0f);
-            jwb.X(textView3, lvb.q5, p04Var.H0);
-            textView3.setEllipsize(truncateAt);
-            textView3.setSingleLine(true);
-            textView3.setLines(1);
-            addView(textView3, j0f.i(-1.0f, -2.0f, 8388659, 8.0f, 31.66f, f6, 0.0f));
-            return;
-        }
-        ya6Var.setTextSize(1, 20.0f);
-        addView(ya6Var, j0f.i(-1.0f, -2.0f, 8388659, 12.0f, 11.0f, f6, 0.0f));
-        s7 s7Var = new s7(context, null, 0, lvb.v0(lvb.Aj, p04Var.H0), false, p04Var.H0);
-        this.f = s7Var;
-        s7Var.setLongClickEnabled(false);
-        s7Var.setSubMenuOpenSide(2);
-        s7Var.setIcon(R.drawable.ic_ab_other);
-        int i2 = lvb.Ej;
-        fg0 f0 = lvb.f0(lvb.v0(i2, p04Var.H0), 1, -1);
-        fwb M3 = jwb.M(i2);
-        hvb hvbVar3 = p04Var.H0;
-        s7Var.setBackground(f0);
-        jwb.j(s7Var, f0, null, M3, hvbVar3);
-        addView(s7Var, j0f.d(40, 40.0f, 53, 0.0f, 5.0f, 5.0f - (p04Var.s0 / pl.p), 0.0f));
-        s7Var.e(1, R.drawable.msg_share, ag6.M0(2131744444, null));
-        s7Var.e(2, R.drawable.msg_link, ag6.M0(2131751719, null));
-        final byte b4 = 3;
-        s7Var.setOnClickListener(new View.OnClickListener(this) { // from class: j04
-            public final /* synthetic */ l04 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b32 = b4;
-                l04 l04Var = this.b;
-                switch (b32) {
-                    case 0:
-                        p04 p04Var2 = l04Var.y;
-                        p04Var2.G1 = SystemClock.elapsedRealtime();
-                        p04Var2.C0();
-                        break;
-                    case 1:
-                        p04.z0(l04Var.n, l04Var.r, true, null, null);
-                        l04Var.a(true, true);
-                        break;
-                    case 2:
-                        pv0 pv0Var = l04Var.n;
-                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = l04Var.r;
-                        zx3 zx3Var = new zx3(l04Var, (byte) 5);
-                        Pattern pattern22 = p04.L1;
-                        if (pv0Var != null && tL_messages_stickerSet != null && pv0Var.getFragmentView() != null) {
-                            sw6.d0(pv0Var.getCurrentAccount()).j2(pv0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, pv0Var, null, true, true, zx3Var, true);
+                    if (k04Var == null) {
+                        if (arrayList2.isEmpty()) {
+                            k04Var = new k04(this);
+                            k04Var.l(7);
+                        } else {
+                            k04Var = (k04) xg4.l(1, arrayList2);
                         }
-                        l04Var.a(false, true);
-                        break;
-                    default:
-                        l04Var.f.U(null, null);
-                        break;
+                        k04Var.N = S;
+                        k04Var.e();
+                    }
+                    arrayList6.add(k04Var);
+                    k04Var.O = arrayList7;
+                    canvas2.save();
+                    canvas2.translate(0.0f, view.getY() + view.getPaddingTop());
+                    k04 k04Var2 = k04Var;
+                    Canvas canvas3 = canvas2;
+                    k04Var2.a(canvas3, currentTimeMillis, getMeasuredWidth(), view.getMeasuredHeight() - view.getPaddingBottom(), 1.0f);
+                    canvas2 = canvas3;
+                    canvas2.restore();
+                    i3++;
+                    sparseArray = sparseArray2;
+                }
+                for (int i5 = 0; i5 < arrayList5.size(); i5++) {
+                    if (arrayList2.size() < 3) {
+                        arrayList2.add((k04) arrayList5.get(i5));
+                        ((k04) arrayList5.get(i5)).O = null;
+                        ((k04) arrayList5.get(i5)).k();
+                    } else {
+                        ((k04) arrayList5.get(i5)).f();
+                    }
+                }
+                arrayList5.clear();
+                canvas2.restore();
+                canvas2.restore();
+                if (zwVar.getAlpha() < f11) {
+                    int width = getWidth() / 2;
+                    int height = (getHeight() + ((int) M5)) / 2;
+                    int M6 = ul.M(16.0f);
+                    xj2Var.setAlpha((int) ((f11 - zwVar.getAlpha()) * f12));
+                    xj2Var.setBounds(width - M6, height - M6, width + M6, height + M6);
+                    xj2Var.draw(canvas2);
+                    invalidate();
                 }
             }
-        });
-        s7Var.setDelegate(new kw3(p04Var, (byte) 3));
-        s7Var.setContentDescription(ag6.M0(2131754834, null));
-    }
-
-    public final void a(boolean z, boolean z2) {
-        TextView textView;
-        if (this.s != z) {
-            this.s = z;
-            ValueAnimator valueAnimator = this.x;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.x = null;
-            }
-            TextView textView2 = this.c;
-            if (textView2 == null || (textView = this.d) == null) {
-                return;
-            }
-            textView2.setClickable(!z);
-            textView.setClickable(z);
-            if (z2) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.w, z ? 1.0f : 0.0f);
-                this.x = ofFloat;
-                ofFloat.addUpdateListener(new gt1(this, (byte) 24));
-                this.x.setInterpolator(j63.h);
-                this.x.setDuration(250L);
-                this.x.start();
-                return;
-            }
-            this.w = z ? 1.0f : 0.0f;
-            textView2.setScaleX(z ? 0.0f : 1.0f);
-            textView2.setScaleY(z ? 0.0f : 1.0f);
-            textView2.setAlpha(z ? 0.0f : 1.0f);
-            textView.setScaleX(z ? 1.0f : 0.0f);
-            textView.setScaleY(z ? 1.0f : 0.0f);
-            textView.setAlpha(z ? 1.0f : 0.0f);
+            super.dispatchDraw(canvas);
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(this.h ? 42.0f : 56.0f), TLObject.FLAG_30));
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            t04 t04Var = this.E;
+            if (y < t04Var.y0() - ul.M(6.0f)) {
+                t04Var.dismiss();
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.d = true;
+        ImageReceiver imageReceiver = this.w;
+        if (imageReceiver != null) {
+            imageReceiver.I();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        ArrayList arrayList;
+        super.onDetachedFromWindow();
+        int i = 0;
+        this.d = false;
+        int i2 = 0;
+        while (true) {
+            arrayList = this.f;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            ((k04) arrayList.get(i2)).f();
+            i2++;
+        }
+        while (true) {
+            ArrayList arrayList2 = this.r;
+            if (i >= arrayList2.size()) {
+                break;
+            }
+            ((k04) arrayList2.get(i)).f();
+            i++;
+        }
+        arrayList.clear();
+        um.release(this, (LongSparseArray<jm>) this.E.h1);
+        ImageReceiver imageReceiver = this.w;
+        if (imageReceiver != null) {
+            imageReceiver.K();
+        }
     }
 }

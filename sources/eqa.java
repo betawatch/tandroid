@@ -1,529 +1,443 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Region;
-import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.util.SparseArray;
 import android.view.View;
-import android.view.ViewGroup;
+import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.gms.tasks.OnSuccessListener;
-import java.io.File;
-import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.CheckBoxBase;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.StickersActivity;
-import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.f0;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class eqa implements qr5, t3d, zjc, qz4, xz2, sa4, dkc, i98, lg0, OnSuccessListener, nd, ojb, wwa, CameraController.VideoTakeCallback, ux7, kv2, Vector.TLDeserializer, rra {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* loaded from: classes2.dex */
+public abstract class eqa extends ipa {
+    public final HashSet l3;
+    public final ArrayList m3;
+    public final ArrayList n3;
+    public final ArrayList o3;
+    public TextPaint p3;
+    public StaticLayout q3;
+    public float r3;
+    public float s3;
+    public ejc t3;
+    public int u3;
+    public final ArrayList v3;
 
-    public /* synthetic */ eqa(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public eqa(Context context) {
+        super(context, null);
+        this.l3 = new HashSet();
+        this.m3 = new ArrayList();
+        this.n3 = new ArrayList();
+        this.o3 = new ArrayList();
+        this.v3 = new ArrayList();
     }
 
-    @Override // sa4
-    public final void A(int i, float f, float f2, ta4 ta4Var) {
-        View view = ((f2b) this.b).b;
-        if (view instanceof em1) {
-            ((em1) view).U();
-        } else {
-            view.invalidate();
-        }
+    public abstract boolean H1();
+
+    public boolean I1() {
+        return true;
     }
 
-    @Override // ux7
-    public final tad A0(View view, tad tadVar) {
-        ujb ujbVar = (ujb) this.b;
-        nu5 I0 = pl.I0(tadVar, false);
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) ujbVar.w.getLayoutParams();
-        marginLayoutParams.topMargin = ujbVar.c ? 0 : tadVar.d();
-        marginLayoutParams.bottomMargin = ujbVar.c ? tadVar.a.f(2).d : tadVar.a();
-        marginLayoutParams.leftMargin = I0.a;
-        marginLayoutParams.rightMargin = I0.c;
-        ijb ijbVar = ujbVar.s;
-        if (ijbVar != null) {
-            ijbVar.requestLayout();
-        }
-        jjb jjbVar = ujbVar.w;
-        if (jjbVar != null) {
-            jjbVar.requestLayout();
-        }
-        return tad.b;
+    public boolean J1() {
+        return true;
     }
 
-    @Override // qr5
-    public final void L(ImageReceiver imageReceiver) {
-        byte b = this.a;
-    }
-
-    @Override // qz4
-    public final void a(Canvas canvas) {
-        bwa bwaVar = (bwa) this.b;
-        canvas.save();
-        canvas.translate(bwaVar.a.getX(), bwaVar.a.getY());
-        bwaVar.a.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // kv2
-    public final void accept(Object obj) {
-        ((os5) this.b).c((o63) obj);
-    }
-
-    @Override // rra
-    public final float b(RecyclerView recyclerView) {
-        return tra.j(recyclerView);
-    }
-
-    @Override // qr5
-    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        int v;
-        e97 e97Var;
-        u89 y;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                fqa fqaVar = (fqa) obj;
-                ImageReceiver imageReceiver2 = fqaVar.d;
-                ImageReceiver imageReceiver3 = fqaVar.c;
-                if (z && !z2 && (e97Var = fqaVar.n) != null && e97Var.u2() && imageReceiver3.n() != null) {
-                    if (imageReceiver2.n() != null) {
-                        imageReceiver2.n().recycle();
-                    }
-                    imageReceiver2.f0(Utilities.D(imageReceiver3.n(), false));
-                }
-                if (z && !z2 && fqaVar.x0 && imageReceiver3.n() != null) {
-                    int J0 = pl.J0(imageReceiver3.n());
-                    fqaVar.a = J0;
-                    CheckBoxBase checkBoxBase = fqaVar.Q;
-                    if (checkBoxBase != null && checkBoxBase.x != (v = lvb.v(J0, lvb.p1(0.25f, -1)))) {
-                        checkBoxBase.x = v;
-                        checkBoxBase.b();
-                        break;
-                    }
-                }
-                break;
-            default:
-                dbb dbbVar = (dbb) obj;
-                if (z && !z2 && (y = imageReceiver.y()) != null) {
-                    dbbVar.q(y);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // i98
-    public final void c(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 7:
-                yjc yjcVar = (yjc) obj;
-                if (i != 1) {
-                    if (i != 3) {
-                        yjcVar.a(Boolean.FALSE, null);
-                        break;
-                    }
-                } else {
-                    yjcVar.a(Boolean.TRUE, null);
-                    break;
-                }
-                break;
-            case 8:
-                az4 az4Var = (az4) obj;
-                if (i != 1) {
-                    if (i != 3) {
-                        az4Var.a(Boolean.FALSE, null);
-                        break;
-                    }
-                } else {
-                    az4Var.a(Boolean.TRUE, null);
-                    break;
-                }
-                break;
-            default:
-                gg2 gg2Var = (gg2) obj;
-                if (i != 1) {
-                    if (i != 3) {
-                        gg2Var.a(Boolean.FALSE, null);
-                        break;
-                    }
-                } else {
-                    gg2Var.a(Boolean.TRUE, null);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // wwa
-    public final void d(swa swaVar, float f, float f2) {
-        oeb oebVar = (oeb) this.b;
-        if (oebVar.v.y) {
-            return;
-        }
-        swaVar.q = new neb(oebVar, (byte) 2);
-        float sqrt = (float) Math.sqrt(Math.pow(r0.getHeight(), 2.0d) + Math.pow(r0.getWidth(), 2.0d));
-        ArrayList arrayList = oebVar.i;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((swa) obj).k(f, f2, sqrt, false);
-        }
-    }
-
-    @Override // org.telegram.tgnet.Vector.TLDeserializer
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLRPC.PhotoSize lambda$readParams$0;
-        TLRPC.PhotoSize lambda$readParams$02;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 24:
-                lambda$readParams$0 = ((TLRPC.TL_stickerSet) obj).lambda$readParams$0(inputSerializedData, i, z);
-                return lambda$readParams$0;
-            default:
-                lambda$readParams$02 = ((TLRPC.TL_stickerSet_layer143) obj).lambda$readParams$0(inputSerializedData, i, z);
-                return lambda$readParams$02;
-        }
-    }
-
-    @Override // t3d
-    public final void e(int i, int i2) {
-        bua buaVar = (bua) this.b;
-        buaVar.x = i;
-        buaVar.y = i2;
-        vta vtaVar = buaVar.M;
-        if (vtaVar != null) {
-            vtaVar.invalidate();
-        }
-    }
-
-    @Override // ojb
-    public final void f(float f, Canvas canvas, RectF rectF, boolean z) {
-        Path path = (Path) this.b;
-        if (z) {
-            return;
-        }
-        path.rewind();
-        float pow = (float) Math.pow(f, 2.0d);
-        path.addCircle((rectF.right + pl.M(7.0f)) - (pl.M(14.0f) * pow), (rectF.bottom + pl.M(7.0f)) - (pl.M(14.0f) * pow), pl.M(11.0f), Path.Direction.CW);
-        canvas.clipPath(path, Region.Op.DIFFERENCE);
-    }
-
-    @Override // zjc
-    public final Object g(Integer num, Object obj) {
-        return (CharSequence) ((sb) this.b).a((Integer) obj);
-    }
-
-    @Override // rra
-    public final RecyclerView h(View view) {
-        ((s6b) this.b).getClass();
-        return ((q6b) view).a;
-    }
-
-    @Override // dkc
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        e S;
-        byte b = this.a;
-        Object obj3 = this.b;
-        switch (b) {
-            case 6:
-                ((o4b) obj3).S((ArrayList) obj, (Integer) obj2, (Long) number, (ArrayList) serializable, (ArrayList) serializable2);
-                break;
-            case 10:
-                q6b q6bVar = (q6b) obj3;
-                rfc rfcVar = (rfc) obj;
-                Object obj4 = rfcVar.H;
-                if (!(obj4 instanceof TL_stars.StarsTransaction)) {
-                    if ((obj4 instanceof TL_wallet.walletTransaction) && (S = LaunchActivity.S()) != null) {
-                        S.presentFragment(new pyc());
-                        break;
-                    }
-                } else {
-                    t6b.l1(q6bVar.getContext(), false, 0L, q6bVar.c, (TL_stars.StarsTransaction) rfcVar.H, q6bVar.b);
-                    break;
-                }
-                break;
-            case 23:
-                ((kmb) obj3).a0((rfc) obj);
-                break;
-            default:
-                ((i0c) obj3).a0((rfc) obj, (View) obj2);
-                break;
-        }
-    }
-
-    @Override // xz2
-    public final void k(long j) {
-        ((r1b) this.b).f();
-    }
-
-    @Override // nd
-    public final void n(qd qdVar, int i) {
+    /* JADX WARN: Code restructure failed: missing block: B:205:0x0114, code lost:
+    
+        if (getAnimateToColumnsCount() > getColumnsCount()) goto L49;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:49:0x00fd, code lost:
+    
+        if (getAnimateToColumnsCount() >= getColumnsCount()) goto L45;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:50:0x0116, code lost:
+    
+        r23 = 0;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:109:0x0275  */
+    /* JADX WARN: Removed duplicated region for block: B:114:0x0282  */
+    /* JADX WARN: Removed duplicated region for block: B:126:0x0374  */
+    /* JADX WARN: Removed duplicated region for block: B:132:0x03ba A[SYNTHETIC] */
+    @Override // ce9, android.view.ViewGroup, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public void dispatchDraw(Canvas canvas) {
+        float f;
+        float f2;
+        int i;
         int i2;
         int i3;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 15:
-                bcb bcbVar = (bcb) obj;
-                bcbVar.e.presentFragment(new StickersActivity(bcbVar.d ? 1 : 0, null));
-                qdVar.dismiss();
-                break;
-            case 16:
-                pl.v1((ccb) obj);
-                qdVar.dismiss();
-                break;
-            case 27:
-                ThemeActivity themeActivity = ((vvb) obj).a;
-                boolean D0 = themeActivity.D0(pl.Q1() ? 18 : 16);
-                if (themeActivity.C0(17, true)) {
-                    D0 = true;
+        int i4;
+        int i5;
+        float f3;
+        float f4;
+        float f5;
+        int i6;
+        float f6;
+        float f7;
+        boolean z;
+        int i7;
+        Float valueOf = Float.valueOf(1.0f);
+        kd9 movingAdapter = getMovingAdapter();
+        kd9 supportingAdapter = getSupportingAdapter();
+        if (!J1() || getAdapter() != movingAdapter) {
+            for (int i8 = 0; i8 < getChildCount(); i8++) {
+                View childAt = getChildAt(i8);
+                int S = oqa.S(childAt);
+                float floatValue = (S == 0 || getMessageAlphaEnter() == null || getMessageAlphaEnter().get(S, null) == null) ? 1.0f : getMessageAlphaEnter().get(S, valueOf).floatValue();
+                if (childAt instanceof hma) {
+                    ((hma) childAt).setEnterAnimationAlpha(floatValue);
+                } else if (childAt instanceof cma) {
+                    ((cma) childAt).setEnterAnimationAlpha(floatValue);
                 }
-                if (D0) {
-                    f0 f0Var = themeActivity.a;
-                    i2 = themeActivity.textSizeRow;
-                    f0Var.h(i2, new Object());
-                    f0 f0Var2 = themeActivity.a;
-                    i3 = themeActivity.bubbleRadiusRow;
-                    f0Var2.h(i3, new Object());
-                }
-                if (themeActivity.c != null) {
-                    kvb O0 = lvb.O0("Blue");
-                    kvb B0 = lvb.B0();
-                    SparseArray sparseArray = O0.b0;
-                    byte b2 = lvb.n;
-                    jvb jvbVar = (jvb) sparseArray.get(b2);
-                    if (jvbVar != null) {
-                        gvb gvbVar = new gvb();
-                        gvbVar.c = "d";
-                        gvbVar.a = "Blue_99_wp.jpg";
-                        gvbVar.b = "Blue_99_wp.jpg";
-                        jvbVar.y = gvbVar;
-                        O0.v(gvbVar);
-                    }
-                    if (O0 == B0) {
-                        if (O0.Z == b2) {
-                            lvb.s1(true);
-                            break;
-                        } else {
-                            lvb.I1(B0, themeActivity.f == 1, b2, null);
-                            themeActivity.a.g(themeActivity.r0);
-                            break;
-                        }
-                    } else {
-                        O0.u(b2);
-                        lvb.x1(O0, true, false, true, false, false);
-                        themeActivity.c.H1(O0, null);
-                        themeActivity.c.C0(0);
-                        break;
-                    }
-                }
-                break;
-            default:
-                cyb cybVar = ((gxb) obj).a;
-                kvb kvbVar = cybVar.g0;
-                lvb.j0(kvbVar, cybVar.w, true);
-                lvb.o();
-                lvb.r1(false, false);
-                rt7.e().k(rt7.y4, kvbVar, Boolean.valueOf(cybVar.h0), null, -1);
-                cybVar.finishFragment();
-                break;
-        }
-    }
-
-    @Override // org.telegram.messenger.camera.CameraController.VideoTakeCallback
-    public final void onFinishVideoRecording(String str, long j) {
-        bib bibVar = (bib) this.b;
-        bjb bjbVar = bibVar.a;
-        lc9 lc9Var = bjbVar.P0;
-        int i = bjbVar.c;
-        if (lc9Var != null) {
-            lc9Var.g(true);
-        }
-        if (bjbVar.q0()) {
-            bjbVar.s.d();
-        }
-        if (bjbVar.H1 == null || bjbVar.C0 == null) {
+            }
+            super.dispatchDraw(canvas);
             return;
         }
-        bjbVar.R1 = false;
-        bjbVar.S1 = false;
-        hd1 hd1Var = bjbVar.D0;
-        if (hd1Var != null) {
-            hd1Var.g(false);
-        }
-        if (j <= 800) {
-            bjbVar.f(false, true);
-            bjbVar.d0(false);
-            bjbVar.K0.b(false, true);
-            lc9 lc9Var2 = bjbVar.P0;
-            if (lc9Var2 != null) {
-                lc9Var2.g(true);
-            }
-            try {
-                bjbVar.H1.delete();
-                bjbVar.H1 = null;
-            } catch (Exception e) {
-                ef4.g(e, true);
-            }
-            if (str != null) {
-                try {
-                    new File(str).delete();
-                    return;
-                } catch (Exception e2) {
-                    ef4.g(e2, true);
-                    return;
+        float measuredHeight = getMeasuredHeight();
+        boolean H1 = H1();
+        HashSet hashSet = this.l3;
+        ArrayList arrayList = this.n3;
+        ArrayList arrayList2 = this.o3;
+        ArrayList arrayList3 = this.m3;
+        ArrayList arrayList4 = this.v3;
+        if (H1) {
+            int i9 = -1;
+            int i10 = -1;
+            f2 = 1.0f;
+            int i11 = -1;
+            for (int i12 = 0; i12 < getChildCount(); i12++) {
+                int S2 = RecyclerView.S(getChildAt(i12));
+                if (S2 >= 0 && (S2 > i10 || i10 == -1)) {
+                    i10 = S2;
+                }
+                if (S2 >= 0 && (S2 < i11 || i11 == -1)) {
+                    i11 = S2;
                 }
             }
-            return;
-        }
-        bjbVar.i0(false, true);
-        lfb o = lfb.o(bjbVar.H1, str, j);
-        o.J0 = bjbVar.w0;
-        o.K0 = bjbVar.x0;
-        o.A();
-        bjbVar.f(false, true);
-        bjbVar.d0(false);
-        bjbVar.K0.b(false, true);
-        lc9 lc9Var3 = bjbVar.P0;
-        if (lc9Var3 != null) {
-            lc9Var3.g(true);
-        }
-        if (!bjbVar.B0.i()) {
-            bjbVar.L1 = o;
-            hhb.a(i, o);
-            bjbVar.M1 = false;
-            int videoWidth = bjbVar.C0.getVideoWidth();
-            int videoHeight = bjbVar.C0.getVideoHeight();
-            if (videoWidth > 0 && videoHeight > 0) {
-                lfb lfbVar = bjbVar.L1;
-                lfbVar.k0 = videoWidth;
-                lfbVar.l0 = videoHeight;
-                lfbVar.z();
-            }
-            bjbVar.K(new zhb(bibVar, (byte) 3), 0L);
-            return;
-        }
-        bjbVar.H1 = null;
-        o.P = 1.0f;
-        if (bjbVar.B0.l(o)) {
-            lfb a = lfb.a(bjbVar.B0.getLayout(), bjbVar.B0.getContent());
-            bjbVar.L1 = a;
-            hhb.a(i, a);
-            bjbVar.M1 = false;
-            int videoWidth2 = bjbVar.C0.getVideoWidth();
-            int videoHeight2 = bjbVar.C0.getVideoHeight();
-            if (videoWidth2 > 0 && videoHeight2 > 0) {
-                lfb lfbVar2 = bjbVar.L1;
-                lfbVar2.k0 = videoWidth2;
-                lfbVar2.l0 = videoHeight2;
-                lfbVar2.z();
-            }
-        }
-        bjbVar.m0(true);
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 12:
-                h71 h71Var = (h71) obj2;
-                llb llbVar = (llb) obj;
-                ArrayList arrayList = new ArrayList();
-                for (int i = 0; i < llbVar.a.size(); i++) {
-                    klb klbVar = (klb) llbVar.a.get(i);
-                    rab rabVar = new rab();
-                    rabVar.a = klbVar.a;
-                    rabVar.b = klbVar.d;
-                    rabVar.c = klbVar.e;
-                    rabVar.d = klbVar.b;
-                    rabVar.e = klbVar.c;
-                    arrayList.add(rabVar);
-                }
-                h71Var.a(arrayList);
-                break;
-            default:
-                sab sabVar = (sab) obj2;
-                List list = (List) obj;
-                if (list.size() <= 0) {
-                    ef4.b("objimg: no objects");
+            i2 = -1;
+            int i13 = 0;
+            while (true) {
+                f = measuredHeight;
+                if (i13 >= getSupportingListView().getChildCount()) {
                     break;
+                }
+                ipa supportingListView = getSupportingListView();
+                View childAt2 = getSupportingListView().getChildAt(i13);
+                supportingListView.getClass();
+                int S3 = RecyclerView.S(childAt2);
+                int i14 = i11;
+                if (S3 >= 0 && (S3 > i9 || i9 == -1)) {
+                    i9 = S3;
+                }
+                if (S3 >= 0 && (S3 < i2 || i2 == -1)) {
+                    i2 = S3;
+                }
+                i13++;
+                i11 = i14;
+                measuredHeight = f;
+            }
+            i3 = i11;
+            if (i3 < 0 || i2 < 0 || getPinchCenterPosition() < 0) {
+                i7 = 0;
+                i4 = 0;
+            } else {
+                int i15 = i9;
+                int ceil = (int) Math.ceil(movingAdapter.b() / getColumnsCount());
+                int i16 = i10;
+                int ceil2 = (int) Math.ceil(movingAdapter.b() / getAnimateToColumnsCount());
+                int pinchCenterPosition = ((getPinchCenterPosition() / getAnimateToColumnsCount()) - (i2 / getAnimateToColumnsCount())) - ((getPinchCenterPosition() / getColumnsCount()) - (i3 / getColumnsCount()));
+                i4 = (i3 / getColumnsCount()) - pinchCenterPosition < 0 ? pinchCenterPosition : pinchCenterPosition;
+                if ((i2 / getAnimateToColumnsCount()) + i4 < 0) {
+                }
+                if (((i15 / getColumnsCount()) + i4 >= ceil && getAnimateToColumnsCount() > getColumnsCount()) || ((i16 / getAnimateToColumnsCount()) - i4 >= ceil2 && getAnimateToColumnsCount() < getColumnsCount())) {
+                    i4 = 0;
+                }
+                i7 = (int) ((getAnimateToColumnsCount() - getColumnsCount()) * ((getPinchCenterPosition() % getColumnsCount()) / (getColumnsCount() - 1)));
+            }
+            arrayList4.clear();
+            hashSet.clear();
+            arrayList3.clear();
+            arrayList.clear();
+            arrayList2.clear();
+            this.u3 = 0;
+            for (int i17 = 0; i17 < getSupportingListView().getChildCount(); i17++) {
+                View childAt3 = getSupportingListView().getChildAt(i17);
+                if (childAt3.getTop() <= getMeasuredHeight() && childAt3.getBottom() >= 0) {
+                    if (childAt3 instanceof sqa) {
+                        arrayList4.add((sqa) childAt3);
+                    } else if (childAt3 instanceof TextView) {
+                        this.u3++;
+                    }
+                }
+            }
+            arrayList3.addAll(arrayList4);
+            jd9 fastScroll = getFastScroll();
+            if (fastScroll != null && fastScroll.getTag() != null) {
+                float H = movingAdapter.H(this);
+                float H2 = supportingAdapter.H(getSupportingListView());
+                float f8 = movingAdapter.E(this) ? 1.0f : 0.0f;
+                float f9 = supportingAdapter.E(getSupportingListView()) ? 1.0f : 0.0f;
+                fastScroll.setProgress((getChangeColumnsProgress() * H2) + ((1.0f - getChangeColumnsProgress()) * H));
+                fastScroll.setVisibilityAlpha((getChangeColumnsProgress() * f9) + ((1.0f - getChangeColumnsProgress()) * f8));
+            }
+            i = i7;
+        } else {
+            f = measuredHeight;
+            f2 = 1.0f;
+            i = 0;
+            i2 = 0;
+            i3 = 0;
+            i4 = 0;
+        }
+        int i18 = 0;
+        while (i18 < getChildCount()) {
+            View childAt4 = getChildAt(i18);
+            if (childAt4.getTop() > getMeasuredHeight() || childAt4.getBottom() < 0) {
+                if (childAt4 instanceof sqa) {
+                    sqa sqaVar = (sqa) getChildAt(i18);
+                    sqaVar.w = null;
+                    sqaVar.T = 0.0f;
+                    sqaVar.U = 0.0f;
+                    sqaVar.setTranslationX(0.0f);
+                    sqaVar.setTranslationY(0.0f);
+                    sqaVar.j(!H1(), 1.0f);
+                }
+            } else if (childAt4 instanceof sqa) {
+                sqa sqaVar2 = (sqa) getChildAt(i18);
+                G1(sqaVar2);
+                k97 messageObject = sqaVar2.getMessageObject();
+                if (messageObject == null || getMessageAlphaEnter() == null) {
+                    f6 = 2.0f;
                 } else {
-                    int i2 = ((kq5) list.get(0)).c;
-                    String[] strArr = g3f.a;
-                    String str = null;
-                    if (strArr == null) {
-                        strArr = new String[]{"👥", "🔥", "📚", "🏔", "🧊", "🍱", null, "🚰", "🧸", "🗿", "🍔", "🚜", "🛷", "🐠", "🎪", null, "🪑", "🧔", "🌉", "🩰", "🐦", "🚣", "🏞", null, "🏭", "🎓", "🍶", "🌿", "🌸", "🛋", "😎", "🏗", "🎡", "🐠", "🤿", "🐶", "⛵", "🎨", "🏆", "🧗", "🏸", "🦁", "🚲", "🏟", null, "⛵", "🙂", "🏄", "🍟", "🌇", "🌭", "🩳", "🚌", "🐂", "🌌", "🐹", "🪨", "👥", "👗", "👣", null, "🐻", "🍽", "🗼", "🧱", "🗑", "👤", "🏄", "👙", "🎢", "🏕", "🎠", "🚽", "😆", "🎈", "🎤", "👗", "🚧", "📦", "🐠", "🧺", "🌼", "🛒", "🥊", "💍", "💎", "🎰", "🚗", "🪜", "💻", "🍳", "📽️", "🪑", "🖼", "🍷", "🚢", "🛳", "👥", "🧗", "🕳", "👔", "🛠", "🌊", "🤡", "🎉", "🚴", "☄️", "🎓", "🏟", "🎄", "⛪", "🕰", "👨", "🐄", "🌴", "🖥", "🥌", "🍲", "🐱", "🧃", "🍚", null, "👥", "🏙", null, "🧸", "🍪", "🟩", "🕎", "🧶", "🛹", "✂️", "💅", "🥤", "🍴", "📜", null, "👘", "🧸", "📱", "🚦", "❄️", "🇵🇷", "⛓", "💃", "🏜", "🎅", "🦃", "🤵", "👄", "🏜", "🦕", "👳\u200d♂️", "🔥", "🛏", "🥽", "🐉", "🛋", "🛷", "🧢", "📋", "🎩", "🍨", "🐎", "🧶", "👕", "🧣", "🏖", "⚽", "🖤", "🎧", "🏛", "🚘", "🛹", "🦢", "🍖", "🥅", "🧁", "🐕", "🚤", "🌳", "☕", "⚽", "🧸", "🍲", "🧍", "📖", "🍉", "🍜", "✨", "💼", "🌳", "🐕", "🌲", "🚩", "⛵", "🦶", "🧥", null, "🛏", null, "🛁", "🗻", "🤸\u200d♀️", "👂", "🌸", "🐚", "👵", "🏛", "👁️", "🛏", "⚖️", "🎒", "🐎", "✨", "🛸", "💇", "🧸", "👥", "🪟", "🌟", "🐱", "🐄", "🐞", "❄️", "💍", "🚪", "💎", "🧶", "🏺", "🧥", "❤️", "💪", "🏍", "💰", "🕌", "🍽", "💃", "🛶", "🏖", "🧾", "🏞", "🚨", "🐴", "🧥", "📯", "⌚", "🧱", "🤿", "👖", "🏊", "🎸", "🎭", "🤘", "🌕", "🧥", "💍", "📱", "🪖", "🍽", "🎉", "🌌", "📰", "🗞", null, "🎹", "🪴", "🛂", "🐧", "🐕", "🏰", "🏵", "🏇", "📝", "🎶", "⛵", "🍕", "🐾", "🧵", "🐦", "🛹", "🏄", "🏉", "💄", "🏞", "🏁", "🚣", "🛣", "🏃", "🛋", "🏠", "⭐", "🏅", "👟", "🚤", "🪐", "😴", "🤲", "🏊", "🏫", "🍣", "🛋", "🦸", "😎", "⛷", "🚢", "🎵", "📚", "🏙", "🌋", "📺", "🐎", "💉", "🚆", "🚪", "🥤", "🚗", "👜", "💡", "🎫", "🍷", "🍗", "🎡", "🏄", "💻", null, null, "🏡", "🎣", "❤️", "🌱", "☕", "🍞", "🏖", null, "🏛", "🚁", "⛰", "🦆", "🌱", "🐢", "🐊", "🎶", "👟", "🧶", "💍", "🎤", "🎡", "🏂", "🚤", "🧱", "🚀", "🏠", "🏖", "🌈", "🌿", "👨", "🌷", "👗", "🏞", "🐶", "🦸", "🌸", "🍽", "🔊", "⛪", "🏢", "✈️", "🐾", "🐂", "🪑", "🛕", "🦋", "👠", "🏃", "🪡", "🍳", "🏰", "🌌", "🐛", "🏎", null, "✈️", "🚣", "🧵", "🤵", "🎢", "🍲", "🥦", "🚲", "👖", "🪴", "🗄", "🎂", "💺", "✈️", null, "🌫", "🎆", "🚜", "🦭", "📚", "💇", "⚡", "🚐", "🐱", "🚗", "👖", "🌾", "🤿", "☔", "🛣", "⛵", "🐶", "🔳", "🍽", "👰", "💧", null, "🍴", "🚙", "👶", "👓", "🚗", "✈️", "✋", "🐎", "🏞", "🍽", "⚾", "🍷", "👰", "🌿", "🥧", "🎒", "🃏", "🦹", "🪖", "🛶", "🤳", "🛺", "🏚", "🏹", "🚀", null, "⛈", "⛑"};
-                        g3f.a = strArr;
+                    f6 = 2.0f;
+                    if (getMessageAlphaEnter().get(messageObject.f1(), null) != null) {
+                        f7 = getMessageAlphaEnter().get(messageObject.f1(), valueOf).floatValue();
+                        boolean H12 = H1();
+                        if (sqaVar2.x != f7) {
+                            sqaVar2.x = f7;
+                            if (!H12) {
+                                sqaVar2.invalidate();
+                            }
+                        }
+                        if (H1()) {
+                            int a = (((aa5) sqaVar2.getLayoutParams()).a() % getColumnsCount()) + i;
+                            int animateToColumnsCount = (getAnimateToColumnsCount() * (((((aa5) sqaVar2.getLayoutParams()).a() - i3) / getColumnsCount()) + i4)) + a + this.u3;
+                            if (a >= 0 && a < getAnimateToColumnsCount() && animateToColumnsCount >= 0 && animateToColumnsCount < arrayList4.size()) {
+                                float T1 = ul.T1(f2, (((sqa) arrayList4.get(animateToColumnsCount)).getMeasuredWidth() - ul.O(f6)) / (sqaVar2.getMeasuredWidth() - ul.O(f6)), getChangeColumnsProgress());
+                                float left = sqaVar2.getLeft();
+                                float top = sqaVar2.getTop();
+                                float left2 = ((sqa) arrayList4.get(animateToColumnsCount)).getLeft();
+                                float top2 = ((sqa) arrayList4.get(animateToColumnsCount)).getTop();
+                                sqaVar2.setPivotX(0.0f);
+                                sqaVar2.setPivotY(0.0f);
+                                sqaVar2.j(!H1(), T1);
+                                sqaVar2.setTranslationX(getChangeColumnsProgress() * (left2 - left));
+                                sqaVar2.setTranslationY(getChangeColumnsProgress() * (top2 - top));
+                                sqa sqaVar3 = (sqa) arrayList4.get(animateToColumnsCount);
+                                float changeColumnsProgress = getChangeColumnsProgress();
+                                int animateToColumnsCount2 = getAnimateToColumnsCount();
+                                sqaVar2.w = sqaVar3;
+                                sqaVar2.T = changeColumnsProgress;
+                                sqaVar2.U = animateToColumnsCount2;
+                                hashSet.add((sqa) arrayList4.get(animateToColumnsCount));
+                                arrayList2.add(sqaVar2);
+                                canvas.save();
+                                canvas.translate(sqaVar2.getX(), sqaVar2.getY());
+                                sqaVar2.draw(canvas);
+                                canvas.restore();
+                                if (sqaVar2.getY() < f) {
+                                    f = sqaVar2.getY();
+                                }
+                                z = true;
+                                if (!z) {
+                                    if (H1()) {
+                                        arrayList.add(sqaVar2);
+                                    }
+                                    sqaVar2.w = null;
+                                    sqaVar2.T = 0.0f;
+                                    sqaVar2.U = 0.0f;
+                                    sqaVar2.setTranslationX(0.0f);
+                                    sqaVar2.setTranslationY(0.0f);
+                                    sqaVar2.j(!H1(), 1.0f);
+                                }
+                            }
+                        }
+                        z = false;
+                        if (!z) {
+                        }
                     }
-                    if (i2 >= 0 && i2 < strArr.length) {
-                        str = strArr[i2];
-                    }
-                    sabVar.d0 = str;
-                    StringBuilder sb = new StringBuilder("objimg: detected #");
-                    sb.append(((kq5) list.get(0)).c);
-                    sb.append(" ");
-                    sb.append(sabVar.d0);
-                    sb.append(" ");
-                    io9.r(((kq5) list.get(0)).a, sb);
-                    ux3.g(sabVar.d0);
-                    break;
                 }
-                break;
+                f7 = f2;
+                boolean H122 = H1();
+                if (sqaVar2.x != f7) {
+                }
+                if (H1()) {
+                }
+                z = false;
+                if (!z) {
+                }
+            }
+            i18++;
+            f2 = 1.0f;
+        }
+        float f10 = 1.25f;
+        float f11 = 255.0f;
+        if (H1() && !arrayList3.isEmpty()) {
+            float changeColumnsProgress2 = getChangeColumnsProgress() + ((1.0f - getChangeColumnsProgress()) * (getAnimateToColumnsCount() / getColumnsCount()));
+            float changeColumnsProgress3 = getChangeColumnsProgress() + ((1.0f - getChangeColumnsProgress()) * (((getMeasuredWidth() / getColumnsCount()) - ul.O(2.0f)) / ((getMeasuredWidth() / getAnimateToColumnsCount()) - ul.O(2.0f))));
+            float measuredWidth = getMeasuredWidth() / getColumnsCount();
+            float measuredWidth2 = getMeasuredWidth() / getAnimateToColumnsCount();
+            float ceil3 = (float) (((Math.ceil(getMeasuredWidth() / getAnimateToColumnsCount()) - ul.O(2.0f)) * changeColumnsProgress3) + ul.O(2.0f));
+            if (I1()) {
+                ceil3 *= 1.25f;
+            }
+            float f12 = ceil3;
+            int i19 = 0;
+            while (i19 < arrayList3.size()) {
+                sqa sqaVar4 = (sqa) arrayList3.get(i19);
+                if (hashSet.contains(sqaVar4)) {
+                    f5 = changeColumnsProgress3;
+                    i6 = i19;
+                    f4 = f10;
+                } else {
+                    sqaVar4.w = null;
+                    sqaVar4.T = 0.0f;
+                    sqaVar4.U = 0.0f;
+                    int a2 = ((aa5) sqaVar4.getLayoutParams()).a() % getAnimateToColumnsCount();
+                    int i20 = a2 - i;
+                    int a3 = ((((aa5) sqaVar4.getLayoutParams()).a() - i2) / getAnimateToColumnsCount()) - i4;
+                    canvas.save();
+                    f4 = f10;
+                    canvas.translate((getChangeColumnsProgress() * a2 * measuredWidth2) + ((1.0f - getChangeColumnsProgress()) * i20 * measuredWidth), (a3 * f12) + f);
+                    sqaVar4.j(!H1(), changeColumnsProgress3);
+                    if (i20 < getColumnsCount()) {
+                        f5 = changeColumnsProgress3;
+                        i6 = i19;
+                        canvas.saveLayerAlpha(0.0f, 0.0f, sqaVar4.getMeasuredWidth() * changeColumnsProgress2, sqaVar4.getMeasuredHeight() * changeColumnsProgress2, (int) (getChangeColumnsProgress() * 255.0f), 31);
+                        sqaVar4.draw(canvas);
+                        canvas.restore();
+                    } else {
+                        f5 = changeColumnsProgress3;
+                        i6 = i19;
+                        sqaVar4.draw(canvas);
+                    }
+                    canvas.restore();
+                }
+                i19 = i6 + 1;
+                f10 = f4;
+                changeColumnsProgress3 = f5;
+            }
+        }
+        float f13 = f10;
+        super.dispatchDraw(canvas);
+        if (H1()) {
+            float changeColumnsProgress4 = (1.0f - getChangeColumnsProgress()) + (getChangeColumnsProgress() * (getColumnsCount() / getAnimateToColumnsCount()));
+            float changeColumnsProgress5 = (1.0f - getChangeColumnsProgress()) + (getChangeColumnsProgress() * (((getMeasuredWidth() / getAnimateToColumnsCount()) - ul.O(2.0f)) / ((getMeasuredWidth() / getColumnsCount()) - ul.O(2.0f))));
+            float ceil4 = (float) (((Math.ceil(getMeasuredWidth() / getColumnsCount()) - ul.O(2.0f)) * changeColumnsProgress5) + ul.O(2.0f));
+            if (I1()) {
+                ceil4 *= f13;
+            }
+            float f14 = ceil4;
+            float measuredWidth3 = getMeasuredWidth() / getColumnsCount();
+            float measuredWidth4 = getMeasuredWidth() / getAnimateToColumnsCount();
+            int i21 = 0;
+            while (i21 < arrayList.size()) {
+                sqa sqaVar5 = (sqa) arrayList.get(i21);
+                int a4 = ((aa5) sqaVar5.getLayoutParams()).a() % getColumnsCount();
+                int a5 = ((((aa5) sqaVar5.getLayoutParams()).a() - i3) / getColumnsCount()) + i4;
+                int i22 = a4 + i;
+                canvas.save();
+                sqaVar5.j(!H1(), changeColumnsProgress5);
+                canvas.translate((getChangeColumnsProgress() * i22 * measuredWidth4) + ((1.0f - getChangeColumnsProgress()) * a4 * measuredWidth3), (a5 * f14) + f);
+                if (i22 < getAnimateToColumnsCount()) {
+                    i5 = i21;
+                    f3 = f11;
+                    canvas.saveLayerAlpha(0.0f, 0.0f, sqaVar5.getMeasuredWidth() * changeColumnsProgress4, sqaVar5.getMeasuredHeight() * changeColumnsProgress4, (int) ((1.0f - getChangeColumnsProgress()) * f11), 31);
+                    sqaVar5.draw(canvas);
+                    canvas.restore();
+                } else {
+                    i5 = i21;
+                    f3 = f11;
+                    sqaVar5.draw(canvas);
+                }
+                canvas.restore();
+                i21 = i5 + 1;
+                f11 = f3;
+            }
+            float f15 = f11;
+            if (arrayList2.isEmpty()) {
+                return;
+            }
+            canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), (int) (getChangeColumnsProgress() * f15), 31);
+            for (int i23 = 0; i23 < arrayList2.size(); i23++) {
+                sqa sqaVar6 = (sqa) arrayList2.get(i23);
+                if (sqaVar6.w != null) {
+                    canvas.save();
+                    canvas.translate(sqaVar6.getX(), sqaVar6.getY());
+                    sqaVar6.w.j(false, ((sqaVar6.getMeasuredWidth() - ul.M(2.0f)) * sqaVar6.y) / (sqaVar6.w.getMeasuredWidth() - ul.M(2.0f)));
+                    sqaVar6.w.draw(canvas);
+                    canvas.restore();
+                }
+            }
+            canvas.restore();
         }
     }
 
-    @Override // rra
-    public final /* synthetic */ void q(RecyclerView recyclerView) {
-        io9.d(recyclerView);
+    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        kd9 movingAdapter = getMovingAdapter();
+        if (J1() && getAdapter() == movingAdapter && H1() && (view instanceof sqa)) {
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
     }
 
-    @Override // qr5
-    public final void z0(int i, Drawable drawable) {
-        byte b = this.a;
+    public int getAnimateToColumnsCount() {
+        return 3;
     }
 
-    private final void m(ImageReceiver imageReceiver) {
+    public float getChangeColumnsProgress() {
+        return 0.0f;
     }
 
-    private final void o(ImageReceiver imageReceiver) {
+    public int getColumnsCount() {
+        return 3;
     }
 
-    private final void i(int i, Drawable drawable) {
+    public SparseArray<Float> getMessageAlphaEnter() {
+        return null;
     }
 
-    private final void l(int i, Drawable drawable) {
+    public kd9 getMovingAdapter() {
+        return null;
     }
 
-    @Override // sa4
-    public final void J(float f, int i) {
+    public int getPinchCenterPosition() {
+        return 0;
+    }
+
+    public kd9 getSupportingAdapter() {
+        return null;
+    }
+
+    public ipa getSupportingListView() {
+        return null;
+    }
+
+    public void G1(sqa sqaVar) {
+    }
+
+    public eqa(Context context, nvb nvbVar) {
+        super(context, nvbVar);
+        this.l3 = new HashSet();
+        this.m3 = new ArrayList();
+        this.n3 = new ArrayList();
+        this.o3 = new ArrayList();
+        this.v3 = new ArrayList();
     }
 }

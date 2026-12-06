@@ -1,28 +1,19 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class e4f {
-    public static boolean a(jd8 jd8Var, jd8 jd8Var2) {
-        if (jd8Var == null) {
-            if (jd8Var2 == null) {
-                return true;
-            }
-        } else if (jd8Var2 != null) {
-            String str = jd8Var.d;
-            String str2 = jd8Var2.d;
-            return (str == null && str2 == null) ? Objects.equals(Objects.toString(jd8Var.a), Objects.toString(jd8Var2.a)) && Objects.equals(jd8Var.c, jd8Var2.c) && Boolean.valueOf(jd8Var.e).equals(Boolean.valueOf(jd8Var2.e)) && Boolean.valueOf(jd8Var.f).equals(Boolean.valueOf(jd8Var2.f)) : Objects.equals(str, str2);
-        }
-        return false;
+public final class e4f implements nx7 {
+    public static final e4f a = new e4f();
+
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)), 4)));
     }
 
-    public static int b(jd8 jd8Var) {
-        if (jd8Var == null) {
-            return 0;
+    @Override // t54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        String str = jd8Var.d;
-        return str != null ? str.hashCode() : Objects.hash(jd8Var.a, jd8Var.c, Boolean.valueOf(jd8Var.e), Boolean.valueOf(jd8Var.f));
+        throw null;
     }
 }

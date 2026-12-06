@@ -1,20 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public enum v1c extends f4c {
-    public v1c() {
-        super("RawtextEndTagOpen", 14);
+public final class v1c extends c4 {
+    public static final Parcelable.Creator<v1c> CREATOR = new pmd((byte) 9);
+    public final t1c a;
+    public final String b;
+
+    static {
+        new v1c("supported", null);
+        new v1c("not-supported", null);
     }
 
-    @Override // f4c
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        if (jl1Var.o()) {
-            p1cVar.d(false);
-            p1cVar.c = f4c.F;
-        } else {
-            p1cVar.h("</");
-            p1cVar.c = f4c.e;
+    public v1c(String str, String str2) {
+        r4f.h(str);
+        try {
+            this.a = t1c.a(str);
+            this.b = str2;
+        } catch (u1c e) {
+            throw new IllegalArgumentException(e);
         }
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof v1c)) {
+            return false;
+        }
+        v1c v1cVar = (v1c) obj;
+        return rdf.a(this.a, v1cVar.a) && rdf.a(this.b, v1cVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 2, this.a.a);
+        u6f.l(parcel, 3, this.b);
+        u6f.s(parcel, r);
     }
 }

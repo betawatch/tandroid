@@ -1,36 +1,41 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class b73 extends AnimatorListenerAdapter {
+public final /* synthetic */ class b73 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ d73 b;
+    public final /* synthetic */ h73 b;
 
-    public /* synthetic */ b73(d73 d73Var, byte b) {
+    public /* synthetic */ b73(h73 h73Var, byte b) {
         this.a = b;
-        this.b = d73Var;
+        this.b = h73Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        d73 d73Var = this.b;
+        h73 h73Var = this.b;
         switch (b) {
             case 0:
-                d73Var.f();
+                h73Var.a.invalidate();
                 break;
             default:
-                d73Var.a(false);
-                d73Var.j = 0.0f;
-                za9 za9Var = d73Var.n;
-                za9Var.setCustomEmojiEnterProgress(Utilities.i(0.0f, 1.0f, 0.0f));
-                za9Var.setSkipDraw(false);
-                d73Var.c.setVisibility(8);
-                d73Var.f();
+                ku kuVar = h73Var.c;
+                if (kuVar.getParent() != null) {
+                    if (h73Var.d) {
+                        ul.D2(kuVar);
+                    } else {
+                        try {
+                            h73Var.b.removeView(kuVar);
+                        } catch (Exception unused) {
+                        }
+                    }
+                    u79 u79Var = h73Var.q;
+                    if (u79Var != null) {
+                        u79Var.run();
+                        break;
+                    }
+                }
                 break;
         }
     }

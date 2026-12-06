@@ -1,26 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.text.Editable;
-import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class bi9 extends dw3 {
-    public final /* synthetic */ ci9 F;
+public final class bi9 extends FrameLayout {
+    public View a;
+    public TextView b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bi9(ci9 ci9Var, Context context, hvb hvbVar) {
-        super(context, "", true, false, 1024, hvbVar);
-        this.F = ci9Var;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(80.0f), TLObject.FLAG_30));
     }
 
-    @Override // dw3
-    public final void b(Editable editable) {
-        ci9 ci9Var = this.F;
-        b61 b61Var = ci9Var.s;
-        if (b61Var != null) {
-            b61Var.setEnabled(ci9Var.d.optional || !TextUtils.isEmpty(ci9Var.n.getText()));
-        }
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

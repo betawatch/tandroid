@@ -1,51 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+import android.os.Bundle;
+import android.text.TextUtils;
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
 public final class mga {
-    public static final lga Companion = new lga();
-    public final String a;
+    public static final ig9 d;
+    public static final ig9 e;
+    public static final ig9 f;
+    public static final ig9 g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public final int a;
     public final String b;
-    public final int c;
-    public final long d;
+    public final Bundle c;
 
-    public /* synthetic */ mga(int i, String str, String str2, int i2, long j) {
-        if (15 != (i & 15)) {
-            l4f.a(i, 15, kga.a.d());
-            throw null;
-        }
-        this.a = str;
-        this.b = str2;
-        this.c = i2;
-        this.d = j;
+    static {
+        ws5 ws5Var = ys5.b;
+        ig9 ig9Var = ig9.e;
+        d = ig9Var;
+        e = ys5.u(40010);
+        Object[] objArr = {50000, 50001, 50002, 50003, 50004, 50005, 50006};
+        i3f.a(7, objArr);
+        f = ys5.o(7, objArr);
+        g = ig9Var;
+        String str = dkc.a;
+        h = "0";
+        i = "1";
+        j = "2";
+    }
+
+    public mga(int i2) {
+        u4f.e("commandCode shouldn't be COMMAND_CODE_CUSTOM", i2 != 0);
+        this.a = i2;
+        this.b = "";
+        this.c = Bundle.EMPTY;
+    }
+
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(h, this.a);
+        bundle.putString(i, this.b);
+        bundle.putBundle(j, this.c);
+        return bundle;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
         if (!(obj instanceof mga)) {
             return false;
         }
         mga mgaVar = (mga) obj;
-        return yv5.a(this.a, mgaVar.a) && yv5.a(this.b, mgaVar.b) && this.c == mgaVar.c && this.d == mgaVar.d;
+        return this.a == mgaVar.a && TextUtils.equals(this.b, mgaVar.b);
     }
 
     public final int hashCode() {
-        int j = (zt2.j(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
-        long j2 = this.d;
-        return j + ((int) (j2 ^ (j2 >>> 32)));
+        return Objects.hash(this.b, Integer.valueOf(this.a));
     }
 
-    public final String toString() {
-        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
-    }
-
-    public mga(String str, String str2, int i, long j) {
-        str2.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = j;
+    public mga(String str, Bundle bundle) {
+        this.a = 0;
+        this.b = str;
+        bundle.getClass();
+        this.c = new Bundle(bundle);
     }
 }

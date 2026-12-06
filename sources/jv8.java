@@ -1,91 +1,106 @@
 // default package
 
-import java.util.concurrent.CancellationException;
-import sun.misc.Unsafe;
+import android.app.ActivityManager;
+import android.app.Application;
+import android.content.Context;
+import android.os.Build;
+import android.os.Process;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class jv8 extends c2 implements yf1, hba {
-    public final y11 e;
+public final class jv8 {
+    public static final jv8 a = new jv8();
 
-    public jv8(jz2 jz2Var, y11 y11Var) {
-        super(jz2Var, true);
-        this.e = y11Var;
-    }
-
-    @Override // c2
-    public final void P(Throwable th, boolean z) {
-        if (this.e.c(th, false) || z) {
-            return;
+    public static ArrayList a(Context context) {
+        List<ActivityManager.RunningAppProcessInfo> list;
+        context.getClass();
+        int i = context.getApplicationInfo().uid;
+        String str = context.getApplicationInfo().processName;
+        Object systemService = context.getSystemService("activity");
+        ActivityManager activityManager = systemService instanceof ActivityManager ? (ActivityManager) systemService : null;
+        if (activityManager == null || (list = activityManager.getRunningAppProcesses()) == null) {
+            list = f54.a;
         }
-        ome.a(this.d, th);
-    }
-
-    @Override // c2
-    public final void Q(Object obj) {
-        this.e.c(null, false);
-    }
-
-    public final void S(d43 d43Var) {
-        Unsafe unsafe;
-        Unsafe unsafe2;
-        y11 y11Var = this.e;
-        y11Var.getClass();
-        long j = y11.s;
-        do {
-            unsafe = rx.a;
-            if (unsafe.compareAndSwapObject(y11Var, y11.s, (Object) null, d43Var)) {
-                return;
+        ArrayList arrayList = new ArrayList();
+        for (Object obj : list) {
+            if (obj != null) {
+                arrayList.add(obj);
             }
-        } while (unsafe.getObjectVolatile(y11Var, j) == null);
+        }
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj2 = arrayList.get(i3);
+            i3++;
+            if (((ActivityManager.RunningAppProcessInfo) obj2).uid == i) {
+                arrayList2.add(obj2);
+            }
+        }
+        ArrayList arrayList3 = new ArrayList(pn2.c(arrayList2, 10));
+        int size2 = arrayList2.size();
+        while (i2 < size2) {
+            Object obj3 = arrayList2.get(i2);
+            i2++;
+            ActivityManager.RunningAppProcessInfo runningAppProcessInfo = (ActivityManager.RunningAppProcessInfo) obj3;
+            ji5 ji5Var = new ji5();
+            String str2 = runningAppProcessInfo.processName;
+            if (str2 == null) {
+                i8d.i("Null processName");
+                return null;
+            }
+            ji5Var.e = str2;
+            ji5Var.a = runningAppProcessInfo.pid;
+            byte b = (byte) (ji5Var.d | 1);
+            ji5Var.b = runningAppProcessInfo.importance;
+            ji5Var.d = (byte) (b | 2);
+            ji5Var.c = dw5.a(str2, str);
+            ji5Var.d = (byte) (ji5Var.d | 4);
+            arrayList3.add(ji5Var.a());
+        }
+        return arrayList3;
+    }
+
+    public final s13 b(Context context) {
+        Object obj;
+        String str;
+        context.getClass();
+        int myPid = Process.myPid();
+        ArrayList a2 = a(context);
+        int size = a2.size();
+        int i = 0;
         while (true) {
-            Object objectVolatile = rx.a.getObjectVolatile(y11Var, j);
-            ct8 ct8Var = a21.q;
-            if (objectVolatile != ct8Var) {
-                if (objectVolatile == a21.r) {
-                    xob.c("Another handler was already registered and successfully invoked");
-                    return;
-                } else {
-                    ea5.i(objectVolatile, "Another handler is already registered: ");
-                    return;
-                }
+            if (i >= size) {
+                obj = null;
+                break;
             }
-            ct8 ct8Var2 = a21.r;
-            do {
-                unsafe2 = rx.a;
-                if (unsafe2.compareAndSwapObject(y11Var, y11.s, ct8Var, ct8Var2)) {
-                    d43Var.invoke(y11Var.k());
-                    return;
-                }
-            } while (unsafe2.getObjectVolatile(y11Var, j) == ct8Var);
+            obj = a2.get(i);
+            i++;
+            if (((ga0) ((s13) obj)).b == myPid) {
+                break;
+            }
         }
-    }
-
-    @Override // hba
-    public final Object a(wy2 wy2Var, Object obj) {
-        return this.e.a(wy2Var, obj);
-    }
-
-    @Override // a06, mz5
-    public final void cancel(CancellationException cancellationException) {
-        if (isCancelled()) {
-            return;
+        s13 s13Var = (s13) obj;
+        if (s13Var != null) {
+            return s13Var;
         }
-        if (cancellationException == null) {
-            cancellationException = new nz5(l(), null, this);
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 > 33) {
+            str = Process.myProcessName();
+            str.getClass();
+        } else if (i2 < 28 || (str = Application.getProcessName()) == null) {
+            str = "";
         }
-        j(cancellationException);
-    }
-
-    @Override // hba
-    public final Object d(Object obj) {
-        return this.e.d(vgc.a);
-    }
-
-    @Override // a06
-    public final void j(CancellationException cancellationException) {
-        CancellationException M = a06.M(this, cancellationException);
-        this.e.c(M, true);
-        i(M);
+        ji5 ji5Var = new ji5();
+        ji5Var.e = str;
+        ji5Var.a = myPid;
+        byte b = (byte) (ji5Var.d | 1);
+        ji5Var.b = 0;
+        ji5Var.c = false;
+        ji5Var.d = (byte) (((byte) (b | 2)) | 4);
+        return ji5Var.a();
     }
 }

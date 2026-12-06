@@ -1,13 +1,97 @@
 // default package
 
-import android.os.Build;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Map;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class yfd {
-    public static final int a;
+public final class yfd extends ffd {
+    public final orb b;
+    public final TaskCompletionSource c;
+    public final grf d;
 
-    static {
-        a = Build.VERSION.SDK_INT >= 31 ? 33554432 : 0;
+    public yfd(int i, orb orbVar, TaskCompletionSource taskCompletionSource, grf grfVar) {
+        super(i);
+        this.c = taskCompletionSource;
+        this.b = orbVar;
+        this.d = grfVar;
+        if (i == 2 && orbVar.b) {
+            eg6.i("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
+            throw null;
+        }
+    }
+
+    @Override // agd
+    public final void a(Status status) {
+        Exception a;
+        switch (this.d.a) {
+            case 13:
+                a = kzd.a(status);
+                break;
+            default:
+                int i = status.a;
+                int i2 = status.a;
+                String str = status.b;
+                if (i != 8) {
+                    if (str == null) {
+                        str = c6e.a(i2);
+                    }
+                    a = new kl4(str);
+                    break;
+                } else {
+                    if (str == null) {
+                        str = c6e.a(i2);
+                    }
+                    a = new y40(str);
+                    break;
+                }
+        }
+        this.c.trySetException(a);
+    }
+
+    @Override // agd
+    public final void b(RuntimeException runtimeException) {
+        this.c.trySetException(runtimeException);
+    }
+
+    @Override // agd
+    public final void c(bec becVar, boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        Map map = (Map) becVar.c;
+        TaskCompletionSource taskCompletionSource = this.c;
+        map.put(taskCompletionSource, valueOf);
+        taskCompletionSource.getTask().addOnCompleteListener(new cxa(becVar, taskCompletionSource));
+    }
+
+    @Override // agd
+    public final void d(xed xedVar) {
+        TaskCompletionSource taskCompletionSource = this.c;
+        try {
+            this.b.c(xedVar.b, taskCompletionSource);
+        } catch (DeadObjectException e) {
+            throw e;
+        } catch (RemoteException e2) {
+            a(agd.e(e2));
+        } catch (RuntimeException e3) {
+            taskCompletionSource.trySetException(e3);
+        }
+    }
+
+    @Override // ffd
+    public final eb4[] f(xed xedVar) {
+        return this.b.a;
+    }
+
+    @Override // ffd
+    public final boolean g(xed xedVar) {
+        return this.b.b;
+    }
+
+    @Override // ffd
+    public final int h(xed xedVar) {
+        return this.b.c;
     }
 }

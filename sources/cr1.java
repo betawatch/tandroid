@@ -1,31 +1,26 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class cr1 implements nt7 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ pt6 b;
-    public final /* synthetic */ bw1 c;
-    public final /* synthetic */ bw1 d;
+public final class cr1 extends sb2 {
+    public final /* synthetic */ gw1 N;
 
-    public cr1(bw1 bw1Var, int i, pt6 pt6Var, bw1 bw1Var2) {
-        this.d = bw1Var;
-        this.a = i;
-        this.b = pt6Var;
-        this.c = bw1Var2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cr1(gw1 gw1Var, Activity activity, int i, TLRPC.Document document, nvb nvbVar) {
+        super(activity, i, document, nvbVar);
+        this.N = gw1Var;
     }
 
-    @Override // nt7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3;
-        int i4 = rt7.C;
-        if (i == i4 && ((Integer) objArr[10]).intValue() == this.a) {
-            this.b.run();
-            pl.f3(new br1(this.c, i, i2, objArr, (byte) 0), 50L);
-            i3 = ((e) this.d).currentAccount;
-            rt7.f(i3).n(this, i4);
-        }
+    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        float y = getY();
+        gw1 gw1Var = this.N;
+        float y2 = gw1Var.g1.getY() + y;
+        this.K = gw1Var.m1.getBackgroundSizeY();
+        this.J = y2;
     }
 }

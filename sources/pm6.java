@@ -1,45 +1,23 @@
 // default package
 
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class pm6 extends pbd {
-    public final HashMap l;
-    public final HashMap m;
+public final class pm6 implements s16 {
+    public static final pm6 a = new pm6();
+    public static final lt8 b = new lt8("kotlin.Long", kt8.e);
 
-    public pm6(qh0 qh0Var) {
-        super(new wp6(qh0Var, false));
-        this.l = new HashMap();
-        this.m = new HashMap();
+    @Override // s16
+    public final void b(f40 f40Var, Object obj) {
+        f40Var.e(((Number) obj).longValue());
     }
 
-    @Override // qh0
-    public final gy6 c(d47 d47Var, z17 z17Var, long j) {
-        return this.k.c(d47Var, z17Var, j);
+    @Override // s16
+    public final Object c(ktf ktfVar) {
+        return Long.valueOf(ktfVar.f());
     }
 
-    @Override // pbd, qh0
-    public final nzb h() {
-        return new om6(((wp6) this.k).o, (byte) 0);
-    }
-
-    @Override // pbd, qh0
-    public final boolean j() {
-        return false;
-    }
-
-    @Override // qh0
-    public final void o(gy6 gy6Var) {
-        this.k.o(gy6Var);
-        d47 d47Var = (d47) this.m.remove(gy6Var);
-        if (d47Var != null) {
-            this.l.remove(d47Var);
-        }
-    }
-
-    @Override // pbd
-    public final d47 z(d47 d47Var) {
-        return d47Var;
+    @Override // s16
+    public final tfa d() {
+        return b;
     }
 }

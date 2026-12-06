@@ -1,381 +1,383 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.io.File;
-import java.io.FileOutputStream;
+import android.app.Activity;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.RendererCommon;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.ProxyListActivity;
+import org.telegram.ui.SaveToGallerySettingsActivity;
+import org.telegram.ui.SecretMediaViewer;
+import org.telegram.ui.SessionsActivity;
+import org.telegram.ui.StickersActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.UserInfoActivity;
+import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public abstract class qu8 extends FrameLayout implements VoIPService.StateListener {
-    public final boolean E;
-    public boolean a;
-    public final vpc b;
-    public final u8 c;
-    public final LinearLayout d;
-    public final x89 e;
-    public final TextView[] f;
-    public final ztc h;
-    public byte n;
-    public byte r;
-    public boolean s;
-    public boolean w;
-    public float x;
-    public int y;
+public final class qu8 extends d6 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public qu8(LaunchActivity launchActivity, boolean z) {
-        super(launchActivity);
-        byte b = 1;
-        this.n = (byte) 1;
-        this.r = (byte) 1;
-        this.E = z;
-        byte b2 = 2;
-        byte b3 = 3;
-        this.f = new TextView[z ? 3 : 2];
-        vpc vpcVar = new vpc(launchActivity);
-        this.b = vpcVar;
-        pl.y3(vpcVar, 2130706432);
-        vpcVar.setAdapter(new jf5(this, b3));
-        vpcVar.setPageMargin(0);
-        vpcVar.setOffscreenPageLimit(1);
-        addView(vpcVar, j0f.c(-1.0f, -1));
-        vpcVar.b(new ou8(this));
-        ztc ztcVar = new ztc(launchActivity, false, false);
-        this.h = ztcVar;
-        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
-        ytc ytcVar = ztcVar.d;
-        ytcVar.setScalingType(scalingType);
-        ztcVar.b0 = (byte) 1;
-        ztcVar.d0 = true;
-        ytcVar.setAlpha(0.0f);
-        ytcVar.setRotateTextureWithScreen(true);
-        ytcVar.setUseCameraRotation(true);
-        addView(ztcVar, j0f.c(-1.0f, -1));
-        a aVar = new a(launchActivity, null);
-        aVar.setBackButtonDrawable(new ee0(false));
-        aVar.setBackgroundColor(0);
-        jwb.l(aVar, 1, lvb.Yg, null);
-        aVar.setOccupyStatusBar(true);
-        aVar.setActionBarMenuOnItemClick(new ku8(this, b));
-        addView(aVar);
-        u8 u8Var = new u8(this, getContext());
-        this.c = u8Var;
-        u8Var.setMinWidth(pl.M(64.0f));
-        u8Var.setTag(-1);
-        u8Var.setTextSize(1, 14.0f);
-        int i = lvb.eh;
-        jwb.X(u8Var, i, null);
-        u8Var.setGravity(17);
-        u8Var.setTypeface(pl.o());
-        u8Var.setText(ag6.M0(2131742833, null));
-        int M = pl.M(6.0f);
-        int o = mo2.o(lvb.w0(null, i, false), 76);
-        u8Var.setForeground(lvb.i0(M, M, M, M, 0, o, o));
-        u8Var.setPadding(0, pl.M(12.0f), 0, pl.M(12.0f));
-        u8Var.setOnClickListener(new au8(this, b2));
-        addView(u8Var, j0f.d(-1, 48.0f, 80, 0.0f, 0.0f, 0.0f, 64.0f));
-        LinearLayout linearLayout = new LinearLayout(launchActivity);
-        this.d = linearLayout;
-        addView(linearLayout, j0f.e(-2, 64, 80));
-        int i2 = 0;
-        while (true) {
-            TextView[] textViewArr = this.f;
-            if (i2 >= textViewArr.length) {
+    public /* synthetic */ qu8(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // d6
+    public final void b(int i) {
+        vw8 vw8Var;
+        a aVar;
+        a aVar2;
+        int i2;
+        int i3;
+        nvb nvbVar;
+        int i4;
+        byte b = this.a;
+        byte b2 = 4;
+        d6 d6Var = null;
+        boolean z = true;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                if (i == -1) {
+                    ((su8) obj).finishFragment();
+                    break;
+                }
                 break;
-            }
-            textViewArr[i2] = new TextView(launchActivity);
-            this.f[i2].setTextSize(1, 12.0f);
-            this.f[i2].setTextColor(-1);
-            this.f[i2].setTypeface(pl.o());
-            this.f[i2].setPadding(pl.M(10.0f), 0, pl.M(10.0f), 0);
-            this.f[i2].setGravity(16);
-            this.f[i2].setSingleLine(true);
-            this.d.addView(this.f[i2], j0f.o(-2, -1));
-            if (i2 == 0) {
-                if (this.E) {
-                    this.f[i2].setText(ag6.M0(2131742852, null));
+            case 1:
+                if (i == -1) {
+                    ((wu8) obj).a(false, false);
+                    break;
                 }
-                this.f[i2].setText(ag6.M0(2131742998, null));
-            } else {
-                if (i2 != 1 || !this.E) {
-                    this.f[i2].setText(ag6.M0(2131743086, null));
+                break;
+            case 2:
+                if (i == -1) {
+                    ((gsc) obj).a(false, false);
+                    break;
                 }
-                this.f[i2].setText(ag6.M0(2131742998, null));
-            }
-            this.f[i2].setOnClickListener(new w0(this, i2, (byte) 19));
-            i2++;
-        }
-        setAlpha(0.0f);
-        setTranslationX(pl.M(32.0f));
-        animate().alpha(1.0f).translationX(0.0f).setDuration(150L).start();
-        setWillNotDraw(false);
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null) {
-            this.h.d.setMirror(sharedInstance.isFrontFaceCamera());
-            this.h.d.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), new pu8());
-            sharedInstance.setLocalSink(this.h.d, false);
-        }
-        this.b.setCurrentItem(this.E ? 1 : 0);
-        x89 x89Var = new x89(launchActivity);
-        this.e = x89Var;
-        x89Var.setPadding(pl.M(9.0f), pl.M(9.0f), pl.M(9.0f), pl.M(9.0f));
-        x89Var.setBackground(lvb.K(pl.M(48.0f), mo2.o(-16777216, 76)));
-        u89 u89Var = new u89(R.raw.voice_mini, pl.M(24.0f), pl.M(24.0f), true, null);
-        x89Var.setAnimation(u89Var);
-        x89Var.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        this.w = true;
-        u89Var.I(69);
-        x89Var.setOnClickListener(new cy5(this, u89Var, (byte) 27));
-        addView(x89Var, j0f.d(48, 48.0f, 83, 24.0f, 0.0f, 0.0f, 136.0f));
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (this.a) {
-            return;
-        }
-        this.a = true;
-        c();
-        nd5 nd5Var = ((ec5) this).F;
-        boolean z3 = nd5Var.p2.w;
-        nd5Var.p2 = null;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (z2) {
-            if (sharedInstance != null) {
-                sharedInstance.setupCaptureDevice(z, z3);
-            }
-            if (z && sharedInstance != null) {
-                sharedInstance.setVideoState(false, 0);
-            }
-            nd5Var.G1(true, false);
-            nd5Var.P2.B();
-            nd5Var.y0(true);
-            nd5Var.k1.requestLayout();
-        } else if (sharedInstance != null) {
-            sharedInstance.setVideoState(false, 0);
-        }
-        animate().alpha(0.0f).translationX(pl.M(32.0f)).setDuration(150L).setListener(new e58(this, (byte) 24));
-        invalidate();
-    }
-
-    public final void b() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (this.n == this.r || sharedInstance == null) {
-            return;
-        }
-        boolean isFrontFaceCamera = sharedInstance.isFrontFaceCamera();
-        byte b = this.n;
-        if ((b == 1 && !isFrontFaceCamera) || (b == 2 && isFrontFaceCamera)) {
-            c();
-            this.s = false;
-            VoIPService.getSharedInstance().switchCamera();
-            this.h.setAlpha(0.0f);
-        }
-        this.r = this.n;
-    }
-
-    public final void c() {
-        ztc ztcVar = this.h;
-        if (this.s) {
-            try {
-                Bitmap bitmap = ztcVar.d.getBitmap();
-                if (bitmap != null) {
-                    Bitmap createBitmap = Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), ztcVar.d.getMatrix(), true);
-                    bitmap.recycle();
-                    Bitmap createScaledBitmap = Bitmap.createScaledBitmap(createBitmap, 80, (int) (createBitmap.getHeight() / (createBitmap.getWidth() / 80.0f)), true);
-                    if (createScaledBitmap != null) {
-                        if (createScaledBitmap != createBitmap) {
-                            createBitmap.recycle();
+                break;
+            case 3:
+                ProfileActivity profileActivity = (ProfileActivity) obj;
+                if (i != 1592593678) {
+                    if (i == -1) {
+                        vw8 vw8Var2 = profileActivity.O;
+                        if (vw8Var2 == null || !vw8Var2.F(true)) {
+                            if (!profileActivity.J0 && (vw8Var = profileActivity.O) != null && vw8Var.s0()) {
+                                profileActivity.onBackPressed(true);
+                                break;
+                            } else if (!profileActivity.J0) {
+                                profileActivity.finishFragment();
+                                break;
+                            } else {
+                                Bundle bundle = new Bundle();
+                                bundle.putLong("chat_id", profileActivity.f1);
+                                bundle.putLong("user_id", profileActivity.e1);
+                                profileActivity.presentFragment(new u69(bundle));
+                                break;
+                            }
                         }
-                        Utilities.blurBitmap(createScaledBitmap, 7);
-                        createScaledBitmap.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(new File(org.telegram.messenger.a.h(), "cthumb" + ((int) this.r) + ".jpg")));
-                        View findViewWithTag = this.b.findViewWithTag(Integer.valueOf(this.r - (!this.E ? 1 : 0)));
-                        if (findViewWithTag instanceof ImageView) {
-                            ((ImageView) findViewWithTag).setImageBitmap(createScaledBitmap);
+                    } else {
+                        aVar = ((e) profileActivity).actionBar;
+                        if (aVar != null) {
+                            aVar2 = ((e) profileActivity).actionBar;
+                            d6Var = aVar2.getActionBarMenuOnItemClick();
+                        }
+                        if (d6Var != null) {
+                            d6Var.b(i);
+                            break;
+                        }
+                    }
+                } else {
+                    vw8 vw8Var3 = profileActivity.O;
+                    if (vw8Var3 != null) {
+                        mna mnaVar = vw8Var3.b0;
+                        if (mnaVar != null && mnaVar.h()) {
+                            mnaVar.j();
+                        }
+                        pna pnaVar = vw8Var3.c0;
+                        if (pnaVar != null && pnaVar.f) {
+                            vw8Var3.v1(true);
+                            break;
                         }
                     }
                 }
-            } catch (Throwable unused) {
-            }
-        }
-    }
-
-    public final void d() {
-        int i = this.y;
-        TextView[] textViewArr = this.f;
-        TextView textView = textViewArr[i];
-        TextView textView2 = i < textViewArr.length + (-1) ? textViewArr[i + 1] : null;
-        getMeasuredWidth();
-        float measuredWidth = (textView.getMeasuredWidth() / 2) + textView.getLeft();
-        float measuredWidth2 = (getMeasuredWidth() / 2) - measuredWidth;
-        if (textView2 != null) {
-            measuredWidth2 -= (((textView2.getMeasuredWidth() / 2) + textView2.getLeft()) - measuredWidth) * this.x;
-        }
-        for (int i2 = 0; i2 < textViewArr.length; i2++) {
-            int i3 = this.y;
-            float f = 0.9f;
-            float f2 = 0.7f;
-            if (i2 >= i3 && i2 <= i3 + 1) {
-                float f3 = this.x;
-                float f4 = 0.3f * f3;
-                if (i2 == i3) {
-                    f2 = 1.0f - f4;
-                    f = 1.0f - (f3 * 0.1f);
-                } else {
-                    f2 = 0.7f + f4;
-                    f = 0.9f + (f3 * 0.1f);
+                break;
+            case 4:
+                if (i == -1) {
+                    ((ProxyListActivity) obj).finishFragment();
+                    break;
                 }
-            }
-            textViewArr[i2].setAlpha(f2);
-            textViewArr[i2].setScaleX(f);
-            textViewArr[i2].setScaleY(f);
+                break;
+            case 5:
+                q49 q49Var = (q49) obj;
+                boolean z2 = q49Var.J;
+                ema emaVar = q49Var.K;
+                if (i != -1) {
+                    if (i == 1 && q49Var.getParentActivity() != null) {
+                        ab6 a = k49.a();
+                        a.o(q49Var.w);
+                        String obj2 = q49Var.a[0].getText().toString();
+                        if (obj2 == null) {
+                            obj2 = "";
+                        }
+                        a.c = obj2;
+                        a.b = q49Var.w == 3 ? 0 : Utilities.z(q49Var.a[1].getText().toString()).intValue();
+                        String obj3 = q49Var.w == 1 ? q49Var.a[2].getText().toString() : "";
+                        if (obj3 == null) {
+                            obj3 = "";
+                        }
+                        a.d = obj3;
+                        String obj4 = q49Var.w == 1 ? q49Var.a[3].getText().toString() : "";
+                        if (obj4 == null) {
+                            obj4 = "";
+                        }
+                        a.e = obj4;
+                        String obj5 = q49Var.w != 1 ? q49Var.a[4].getText().toString() : "";
+                        a.f = obj5 != null ? obj5 : "";
+                        emaVar.a = a.c();
+                        SharedPreferences e1 = qh7.e1();
+                        SharedPreferences.Editor edit = e1.edit();
+                        if (z2) {
+                            fma.a(emaVar);
+                            fma.w1 = emaVar;
+                            edit.putBoolean("proxy_enabled", true);
+                        } else {
+                            z = e1.getBoolean("proxy_enabled", false);
+                            fma.y();
+                        }
+                        if (z2 || fma.w1 == emaVar) {
+                            emaVar.a.i(edit);
+                            ConnectionsManager.setProxySettings(z, emaVar.a);
+                        }
+                        edit.commit();
+                        yt7.e().k(yt7.F4, new Object[0]);
+                        q49Var.finishFragment();
+                        break;
+                    }
+                } else {
+                    q49Var.finishFragment();
+                    break;
+                }
+                break;
+            case 6:
+                z79 z79Var = (z79) obj;
+                ArrayList arrayList = z79Var.b;
+                if (i != -1) {
+                    if (i != 1) {
+                        if (i == 2) {
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, z79Var.getResourceProvider(), z79Var.getParentActivity());
+                            String G = fg6.G(arrayList.size(), "BusinessRepliesDeleteTitle", new Object[0]);
+                            wd wdVar = alertDialog$Builder.a;
+                            wdVar.S = G;
+                            wdVar.U = fg6.G(arrayList.size(), "BusinessRepliesDeleteMessage", new Object[0]);
+                            alertDialog$Builder.j(fg6.M0(2131745996, null), new z58((Object) this, (byte) 23));
+                            alertDialog$Builder.g(fg6.M0(2131752563, null), null);
+                            z79Var.showDialog(wdVar);
+                            break;
+                        }
+                    } else if (arrayList.size() == 1) {
+                        int intValue = ((Integer) arrayList.get(0)).intValue();
+                        i2 = ((e) z79Var).currentAccount;
+                        c89 c = d89.f(i2).c(intValue);
+                        if (c != null) {
+                            Activity parentActivity = z79Var.getParentActivity();
+                            i3 = ((e) z79Var).currentAccount;
+                            nvbVar = ((e) z79Var).resourceProvider;
+                            z79.h0(parentActivity, i3, null, c, nvbVar, new mr0(this, intValue, b2));
+                            break;
+                        }
+                    }
+                } else if (!arrayList.isEmpty()) {
+                    z79Var.e0();
+                    break;
+                } else {
+                    z79Var.finishFragment();
+                    break;
+                }
+                break;
+            case 7:
+                if (i == -1) {
+                    ((nb9) obj).finishFragment();
+                    break;
+                }
+                break;
+            case 8:
+                if (i == -1) {
+                    ((pk9) obj).finishFragment();
+                    break;
+                }
+                break;
+            case 9:
+                if (i == -1) {
+                    ((gl9) obj).finishFragment();
+                    break;
+                }
+                break;
+            case 10:
+                if (i == -1) {
+                    ((mw9) obj).finishFragment();
+                    break;
+                }
+                break;
+            case 11:
+                if (i == -1) {
+                    ((SaveToGallerySettingsActivity) obj).finishFragment();
+                    break;
+                }
+                break;
+            case 12:
+                if (i == -1) {
+                    ((SecretMediaViewer) obj).c(true, false);
+                    break;
+                }
+                break;
+            case 13:
+                if (i == -1) {
+                    ((SessionsActivity) obj).finishFragment();
+                    break;
+                }
+                break;
+            case 14:
+                yia yiaVar = (yia) obj;
+                if (i != -1) {
+                    if (i == 2) {
+                        yiaVar.k0(new lm6(null));
+                        break;
+                    }
+                } else if (!yiaVar.O) {
+                    yiaVar.finishFragment();
+                    break;
+                } else {
+                    Bundle bundle2 = new Bundle();
+                    bundle2.putLong("user_id", yiaVar.getUserConfig().e());
+                    bundle2.putBoolean("immediate", true);
+                    yiaVar.presentFragment(new u69(bundle2));
+                    break;
+                }
+                break;
+            case 15:
+                ((qla) obj).onBackPressed();
+                break;
+            case 16:
+                if (i == -1) {
+                    ((l9b) obj).finishFragment();
+                    break;
+                }
+                break;
+            case 17:
+                StickersActivity stickersActivity = (StickersActivity) obj;
+                if (i != -1) {
+                    stickersActivity.o0(i);
+                    break;
+                } else if (stickersActivity.onBackPressed(true)) {
+                    stickersActivity.finishFragment();
+                    break;
+                }
+                break;
+            case 18:
+                if (i == -1) {
+                    ((smb) obj).finishFragment();
+                    break;
+                }
+                break;
+            case 19:
+                syb sybVar = (syb) obj;
+                if (i != -1) {
+                    if (i == 1) {
+                        sybVar.e0();
+                        break;
+                    }
+                } else {
+                    sybVar.finishFragment();
+                    break;
+                }
+                break;
+            case 20:
+                if (i == -1) {
+                    ((p0c) obj).finishFragment();
+                    break;
+                }
+                break;
+            case 21:
+                if (i == -1) {
+                    ((v4c) obj).finishFragment();
+                    break;
+                }
+                break;
+            case 22:
+                if (i == -1) {
+                    ((r7c) obj).finishFragment();
+                    break;
+                }
+                break;
+            case 23:
+                if (i == -1) {
+                    TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) obj;
+                    if (twoStepVerificationActivity.Y < 0) {
+                        twoStepVerificationActivity.finishFragment();
+                        break;
+                    } else {
+                        twoStepVerificationActivity.C0();
+                        break;
+                    }
+                }
+                break;
+            case 24:
+                if (i == -1) {
+                    ((jhc) obj).finishFragment();
+                    break;
+                }
+                break;
+            case 25:
+                UserInfoActivity userInfoActivity = (UserInfoActivity) obj;
+                if (i != -1) {
+                    if (i == 1) {
+                        userInfoActivity.h0(true);
+                        break;
+                    }
+                } else if (userInfoActivity.onBackPressed(true)) {
+                    userInfoActivity.finishFragment();
+                    break;
+                }
+                break;
+            case 26:
+                UsersSelectActivity usersSelectActivity = (UsersSelectActivity) obj;
+                if (i != -1) {
+                    if (i == 1) {
+                        usersSelectActivity.c0();
+                        break;
+                    }
+                } else {
+                    usersSelectActivity.finishFragment();
+                    break;
+                }
+                break;
+            default:
+                e2d e2dVar = (e2d) obj;
+                if (i != -1) {
+                    if (i != 2) {
+                        if (i == 3) {
+                            e2dVar.t0();
+                            break;
+                        }
+                    } else {
+                        Activity parentActivity2 = e2dVar.getParentActivity();
+                        i4 = ((e) e2dVar).currentAccount;
+                        wyc.O0(i4, e2dVar.getResourceProvider(), parentActivity2);
+                        break;
+                    }
+                } else {
+                    e2dVar.finishFragment();
+                    break;
+                }
+                break;
         }
-        this.d.setTranslationX(measuredWidth2);
-        this.c.invalidate();
-        boolean z = this.E;
-        ztc ztcVar = this.h;
-        if (z && this.y == 0 && this.x <= 0.0f) {
-            ztcVar.setVisibility(4);
-            return;
-        }
-        ztcVar.setVisibility(0);
-        int i4 = this.y + (!z ? 1 : 0);
-        byte b = this.n;
-        float f5 = this.x;
-        if (i4 == b) {
-            ztcVar.setTranslationX((-f5) * getMeasuredWidth());
-        } else {
-            ztcVar.setTranslationX((1.0f - f5) * getMeasuredWidth());
-        }
-    }
-
-    public int getBackgroundColor() {
-        return mo2.o(lvb.w0(null, lvb.Xg, false), (int) (getAlpha() * 1.0f * 255.0f));
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        if (getParent() != null) {
-            ((View) getParent()).invalidate();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null) {
-            sharedInstance.registerStateListener(this);
-        }
-    }
-
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onCameraFirstFrameAvailable() {
-        if (this.s) {
-            return;
-        }
-        this.s = true;
-        this.h.animate().alpha(1.0f).setDuration(250L);
-    }
-
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onCameraSwitch(boolean z) {
-        if (VoIPService.getSharedInstance() != null) {
-            this.h.d.setMirror(VoIPService.getSharedInstance().isFrontFaceCamera());
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null) {
-            sharedInstance.unregisterStateListener(this);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        d();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        boolean z = View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2);
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) this.c.getLayoutParams();
-        if (z) {
-            int M = pl.M(80.0f);
-            marginLayoutParams.leftMargin = M;
-            marginLayoutParams.rightMargin = M;
-        } else {
-            int M2 = pl.M(16.0f);
-            marginLayoutParams.leftMargin = M2;
-            marginLayoutParams.rightMargin = M2;
-        }
-        x89 x89Var = this.e;
-        if (x89Var != null) {
-            ViewGroup.MarginLayoutParams marginLayoutParams2 = (ViewGroup.MarginLayoutParams) x89Var.getLayoutParams();
-            if (z) {
-                int M3 = pl.M(88.0f);
-                marginLayoutParams2.leftMargin = M3;
-                marginLayoutParams2.rightMargin = M3;
-            } else {
-                int M4 = pl.M(24.0f);
-                marginLayoutParams2.leftMargin = M4;
-                marginLayoutParams2.rightMargin = M4;
-            }
-        }
-        super.onMeasure(i, i2);
-        measureChildWithMargins(this.d, 0, 0, View.MeasureSpec.makeMeasureSpec(pl.M(64.0f), TLObject.FLAG_30), 0);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return true;
-    }
-
-    public void setBottomPadding(int i) {
-        ((FrameLayout.LayoutParams) this.c.getLayoutParams()).bottomMargin = pl.M(64.0f) + i;
-        ((FrameLayout.LayoutParams) this.d.getLayoutParams()).bottomMargin = i;
-        ((FrameLayout.LayoutParams) this.e.getLayoutParams()).bottomMargin = pl.M(136.0f) + i;
-    }
-
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onAudioSettingsChanged() {
-    }
-
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onScreenOnChange(boolean z) {
-    }
-
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onSignalBarsCountChanged(int i) {
-    }
-
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onStateChanged(int i) {
-    }
-
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onVideoAvailableChange(boolean z) {
-    }
-
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onMediaStateUpdated(int i, int i2) {
     }
 }

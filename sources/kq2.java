@@ -1,71 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes3.dex */
-public final class kq2 extends FrameLayout {
-    public final um a;
-    public float b;
-    private final Path c;
-    public final /* synthetic */ oq2 d;
+public final class kq2 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sq2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kq2(oq2 oq2Var, Context context) {
-        super(context);
-        this.d = oq2Var;
-        this.a = new um(250L, this, j63.h);
-        this.c = new Path();
+    public /* synthetic */ kq2(sq2 sq2Var, byte b) {
+        this.a = b;
+        this.b = sq2Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        oq2 oq2Var = this.d;
-        View[] viewPages = oq2Var.j1.getViewPages();
-        this.b = 0.0f;
-        for (View view : viewPages) {
-            if (view != null) {
-                mq2 mq2Var = (mq2) view;
-                this.b = (mq2Var.b() * Utilities.i(1.0f - Math.abs(mq2Var.getTranslationX() / mq2Var.getMeasuredWidth()), 1.0f, 0.0f)) + this.b;
-                if (mq2Var.getVisibility() == 0) {
-                    mq2Var.c();
-                }
-            }
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        sq2 sq2Var = this.b;
+        switch (b) {
+            case 0:
+                String obj = editable.toString();
+                boolean isEmpty = TextUtils.isEmpty(sq2Var.H1);
+                sq2Var.H1 = obj;
+                sq2Var.v1.h(0L, sq2Var.k1, 0L, 0L, null, false, obj, isEmpty);
+                break;
+            default:
+                sq2Var.I1 = editable.toString();
+                sq2Var.w1.h3.O(true);
+                break;
         }
-        float e = this.a.e(false, this.b <= ((float) pl.m) ? 1.0f : 0.0f);
-        float max = (Math.max(pl.m, this.b) - (pl.m * e)) - (pl.M(10.0f) * Math.max(oq2Var.h1.e, oq2Var.i1.e));
-        this.b = max;
-        RectF rectF = pl.P;
-        rectF.set(oq2Var.s0, max, getWidth() - oq2Var.s0, pl.M(8.0f) + getHeight());
-        float W1 = pl.W1(e, pl.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, W1, W1, oq2Var.F1);
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, W1, W1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.b) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        this.d.dismiss();
-        return true;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

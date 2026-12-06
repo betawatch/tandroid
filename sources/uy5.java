@@ -1,92 +1,90 @@
 // default package
 
-import java.util.Iterator;
+import android.animation.Animator;
+import android.animation.ValueAnimator;
+import android.view.View;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class uy5 extends khc {
-    public int b;
-    public Object c;
-    public final /* synthetic */ byte d;
-    public final Iterator e;
-    public final /* synthetic */ Object f;
+public final class uy5 implements Animator.AnimatorListener {
+    public final /* synthetic */ int E;
+    public final /* synthetic */ ef9 F;
+    public final /* synthetic */ yy5 G;
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final ef9 e;
+    public final byte f;
+    public final ValueAnimator h;
+    public boolean n;
+    public float r;
+    public float s;
+    public boolean w = false;
+    public boolean x = false;
+    public float y;
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public uy5(wha whaVar) {
-        this();
-        this.d = (byte) 1;
-        this.f = whaVar;
-        this.e = whaVar.a.iterator();
+    /* JADX WARN: Multi-variable type inference failed */
+    public uy5(yy5 yy5Var, ef9 ef9Var, int i, float f, float f2, float f3, float f4, int i2, ef9 ef9Var2) {
+        this.G = yy5Var;
+        this.E = i2;
+        this.F = ef9Var2;
+        this.f = i;
+        this.e = ef9Var;
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.h = ofFloat;
+        ofFloat.addUpdateListener(new ff0(this, (byte) 7));
+        ofFloat.setTarget(ef9Var.a);
+        ofFloat.addListener(this);
+        this.y = 0.0f;
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        Object next;
-        q4f.p(this.b != 4);
-        int F = xq8.F(this.b);
-        if (F == 0) {
-            return true;
+    public final void a(Animator animator) {
+        if (!this.x) {
+            this.e.q(true);
         }
-        if (F != 2) {
-            this.b = 4;
-            byte b = this.d;
-            Object obj = null;
-            Object obj2 = this.f;
-            Iterator it = this.e;
-            switch (b) {
-                case 0:
-                    while (it.hasNext()) {
-                        next = it.next();
-                        if (((eq8) obj2).apply(next)) {
-                            obj = next;
-                            break;
-                        }
-                    }
-                    this.b = 3;
-                    break;
-                default:
-                    while (it.hasNext()) {
-                        next = it.next();
-                        if (((wha) obj2).b.contains(next)) {
-                            obj = next;
-                            break;
-                        }
-                    }
-                    this.b = 3;
-                    break;
+        this.x = true;
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        this.y = 1.0f;
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        a(animator);
+        if (this.w) {
+            return;
+        }
+        int i = this.E;
+        ef9 ef9Var = this.F;
+        yy5 yy5Var = this.G;
+        if (i <= 0) {
+            yy5Var.y.a(yy5Var.I, ef9Var);
+        } else {
+            yy5Var.a.add(ef9Var.a);
+            this.n = true;
+            if (i > 0) {
+                yy5Var.I.post(new dw4(yy5Var, this, i));
             }
-            this.c = obj;
-            if (this.b != 3) {
-                this.b = 1;
-                return true;
-            }
         }
-        return false;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (!hasNext()) {
-            ea5.o();
-            return null;
+        View view = yy5Var.N;
+        View view2 = ef9Var.a;
+        if (view == view2 && view2 == view) {
+            yy5Var.N = null;
         }
-        this.b = 2;
-        Object obj = this.c;
-        this.c = null;
-        return obj;
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public uy5(Iterator it, eq8 eq8Var) {
-        this();
-        this.d = (byte) 0;
-        this.e = it;
-        this.f = eq8Var;
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationRepeat(Animator animator) {
     }
 
-    public uy5() {
-        super((byte) 0);
-        this.b = 2;
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
     }
 }

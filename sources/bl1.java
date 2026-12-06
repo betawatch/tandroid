@@ -2,57 +2,36 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public class bl1 extends gl1 {
-    public final /* synthetic */ byte a = 1;
-    public final Object b;
+public final class bl1 extends gq5 {
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final String[] e;
+    public final gq5[] f;
 
-    public bl1(String str) {
-        char[] charArray = str.toString().toCharArray();
-        this.b = charArray;
-        Arrays.sort(charArray);
+    public bl1(String str, boolean z, boolean z2, String[] strArr, gq5[] gq5VarArr) {
+        super("CTOC");
+        this.b = str;
+        this.c = z;
+        this.d = z2;
+        this.e = strArr;
+        this.f = gq5VarArr;
     }
 
-    @Override // gl1
-    public final boolean b(char c) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return Arrays.binarySearch((char[]) obj, c) >= 0;
-            default:
-                return !((gl1) obj).b(c);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override // gl1
-    public final gl1 c() {
-        switch (this.a) {
-            case 1:
-                return (gl1) this.b;
-            default:
-                return super.c();
+        if (obj == null || bl1.class != obj.getClass()) {
+            return false;
         }
+        bl1 bl1Var = (bl1) obj;
+        return this.c == bl1Var.c && this.d == bl1Var.d && this.b.equals(bl1Var.b) && Arrays.equals(this.e, bl1Var.e) && Arrays.equals(this.f, bl1Var.f);
     }
 
-    public final String toString() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                StringBuilder sb = new StringBuilder("CharMatcher.anyOf(\"");
-                for (char c : (char[]) obj) {
-                    sb.append(gl1.d(c));
-                }
-                sb.append("\")");
-                return sb.toString();
-            default:
-                return ((gl1) obj) + ".negate()";
-        }
-    }
-
-    public bl1(gl1 gl1Var) {
-        this.b = gl1Var;
+    public final int hashCode() {
+        return this.b.hashCode() + ((((527 + (this.c ? 1 : 0)) * 31) + (this.d ? 1 : 0)) * 31);
     }
 }

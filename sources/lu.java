@@ -2,47 +2,49 @@
 
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public final class lu extends o8f {
+public final class lu extends g2e {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ o b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ lu(o oVar, byte b) {
+    public /* synthetic */ lu(Object obj, byte b) {
         this.a = b;
-        this.b = oVar;
+        this.b = obj;
     }
 
-    @Override // o8f
-    public final void a(boolean z) {
+    @Override // g2e, ly0
+    public final void a() {
+        switch (this.a) {
+            case 3:
+                ((qla) this.b).P1 = true;
+                break;
+        }
+    }
+
+    @Override // g2e, ly0
+    public final boolean b() {
+        boolean z;
         byte b = this.a;
-        o oVar = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                if (z) {
-                    oVar.i0.h(false);
-                    break;
+                o oVar = (o) obj;
+                ttb ttbVar = oVar.R0;
+                if (ttbVar == null || !ttbVar.w()) {
+                    return true;
                 }
+                oVar.R0.e(false);
+                return false;
+            case 1:
+                z = ((d95) obj).m;
+                break;
+            case 2:
+                z = ((u95) obj).d;
                 break;
             default:
-                ly0 ly0Var = oVar.J;
-                if (ly0Var != null) {
-                    ly0Var.C0 = z;
-                    break;
-                }
-                break;
+                return super.b();
         }
-    }
-
-    @Override // o8f
-    public final void b() {
-        switch (this.a) {
-            case 0:
-                if (pl.E3()) {
-                    new c41(this.b.h0, null).i(ag6.M0(2131743788, null)).j();
-                    break;
-                }
-                break;
-        }
+        return !z;
     }
 }

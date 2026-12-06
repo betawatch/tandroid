@@ -1,181 +1,371 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.text.TextUtils;
-import java.io.IOException;
-import java.io.RandomAccessFile;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.text.Editable;
+import android.text.Layout;
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.LeadingMarginSpan;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.TreeSet;
 import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.RLottieNative;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes2.dex */
-public class t89 extends u89 {
-    public volatile RLottieNative V0;
-    public boolean W0;
-    public boolean X0;
-    public volatile boolean Y0;
-    public boolean Z0;
-    public final int a1;
-    public int b1;
+public final class t89 implements LeadingMarginSpan {
+    public final float[] E;
+    private final Path F;
+    public final Paint G;
+    public final float[] H;
+    private final Path I;
+    public int J;
+    public ff4 K;
+    public SpannableString L;
+    public final boolean a;
+    public boolean b = true;
+    public int c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public final s89 s;
+    public ml w;
+    public final Drawable x;
+    public final Paint y;
 
-    public t89(String str, int i, int i2) {
-        super(i, i2);
-        String x2;
-        this.a1 = -1;
-        this.K = (byte) 1;
-        if ("🎲".equals(str)) {
-            x2 = pl.x2(null, R.raw.diceloop);
-            this.a1 = 60;
-        } else {
-            x2 = "🎯".equals(str) ? pl.x2(null, R.raw.dartloop) : null;
-        }
-        getPaint().setFlags(2);
-        if (TextUtils.isEmpty(x2)) {
-            return;
-        }
-        this.n0 = RLottieNative.b(x2, this.e, null, null);
+    public t89(boolean z, boolean z2, s89 s89Var) {
+        Paint paint = new Paint(1);
+        this.y = paint;
+        this.E = new float[8];
+        this.F = new Path();
+        Paint paint2 = new Paint(1);
+        this.G = paint2;
+        this.H = new float[8];
+        this.I = new Path();
+        this.J = -1;
+        this.a = z;
+        this.s = s89Var;
+        this.e = z2;
+        this.x = f10.e(a.b, R.drawable.mini_quote);
+        paint2.setColor(this.J);
+        paint.setColor(qo2.o(this.J, 30));
     }
 
-    @Override // u89
-    public void d() {
-        byte b = this.K;
-        if (b != 1) {
-            if (b == 2) {
-                int i = this.b0 + 1;
-                if (i < this.b1) {
-                    this.b0 = i;
-                    return;
-                } else {
-                    this.O = true;
-                    this.N++;
-                    return;
+    public static void c(SpannableStringBuilder spannableStringBuilder) {
+        TreeSet treeSet = new TreeSet();
+        HashMap hashMap = new HashMap();
+        s89[] s89VarArr = (s89[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), s89.class);
+        int i = 0;
+        while (true) {
+            if (i >= s89VarArr.length) {
+                break;
+            }
+            s89 s89Var = s89VarArr[i];
+            int spanStart = spannableStringBuilder.getSpanStart(s89Var);
+            int spanEnd = spannableStringBuilder.getSpanEnd(s89Var);
+            treeSet.add(Integer.valueOf(spanStart));
+            hashMap.put(Integer.valueOf(spanStart), Integer.valueOf((hashMap.containsKey(Integer.valueOf(spanStart)) ? ((Integer) hashMap.get(Integer.valueOf(spanStart))).intValue() : 0) | (s89Var.a.e ? 16 : 1)));
+            treeSet.add(Integer.valueOf(spanEnd));
+            hashMap.put(Integer.valueOf(spanEnd), Integer.valueOf((hashMap.containsKey(Integer.valueOf(spanEnd)) ? ((Integer) hashMap.get(Integer.valueOf(spanEnd))).intValue() : 0) | 2));
+            spannableStringBuilder.removeSpan(s89Var);
+            spannableStringBuilder.removeSpan(s89Var.a);
+            i++;
+        }
+        Iterator it = treeSet.iterator();
+        int i2 = 0;
+        int i3 = 0;
+        boolean z = false;
+        while (it.hasNext()) {
+            Integer num = (Integer) it.next();
+            int intValue = num.intValue();
+            int intValue2 = ((Integer) hashMap.get(num)).intValue();
+            if (i2 != intValue) {
+                int i4 = intValue - 1;
+                int i5 = (i4 < 0 || i4 >= spannableStringBuilder.length() || spannableStringBuilder.charAt(i4) != '\n') ? intValue : intValue - 1;
+                if (i3 > 0) {
+                    e(spannableStringBuilder, i2, i5, z);
+                }
+                i2 = intValue + 1;
+                if (i2 >= spannableStringBuilder.length() || spannableStringBuilder.charAt(intValue) != '\n') {
+                    i2 = intValue;
                 }
             }
-            return;
-        }
-        int i2 = this.b0 + 1;
-        int i3 = this.a1;
-        if (i3 == -1) {
-            i3 = this.e[0];
-        }
-        if (i2 < i3) {
-            this.b0 = i2;
-            return;
-        }
-        this.b0 = 0;
-        this.O = false;
-        if (this.V0 != null) {
-            this.K = (byte) 2;
-        }
-        if (this.E) {
-            this.y = null;
-            this.E = false;
-        }
-    }
-
-    @Override // u89
-    public int e() {
-        if (this.m0) {
-            return 3;
-        }
-        return (this.n0 == null || (this.K == 2 && this.V0 == null)) ? 2 : 1;
-    }
-
-    @Override // u89
-    public void l() {
-        if (this.W) {
-            i();
-            if (this.Q == null && this.n0 != null) {
-                z(true);
+            if ((intValue2 & 2) != 0) {
+                i3--;
+            }
+            if ((intValue2 & 1) != 0 || (intValue2 & 16) != 0) {
+                i3++;
+                z = (intValue2 & 16) != 0;
             }
         }
-        if (this.n0 == null && this.V0 == null && this.C0 == null) {
-            A();
+        if (i2 >= spannableStringBuilder.length() || i3 <= 0) {
             return;
         }
-        this.U = true;
-        if (!r()) {
-            stop();
-        }
-        if (this.l0) {
-            E();
+        e(spannableStringBuilder, i2, spannableStringBuilder.length(), z);
+    }
+
+    public static void d(Spannable spannable, int i, int i2, boolean z) {
+        t89[] t89VarArr = (t89[]) spannable.getSpans(i, i2, t89.class);
+        if (t89VarArr == null || t89VarArr.length <= 0) {
+            int j = Utilities.j(i, spannable.length(), 0);
+            int j2 = Utilities.j(i2, spannable.length(), 0);
+            s89 s89Var = new s89();
+            t89 t89Var = new t89(false, z, s89Var);
+            s89Var.a = t89Var;
+            t89Var.c = j;
+            t89Var.d = j2;
+            spannable.setSpan(s89Var, j, j2, 33);
+            spannable.setSpan(t89Var, j, j2, 33);
         }
     }
 
-    @Override // u89
-    public final boolean s() {
-        return this.Z0;
+    public static int e(Editable editable, int i, int i2, boolean z) {
+        if (editable == null) {
+            return -1;
+        }
+        int j = Utilities.j(i, editable.length(), 0);
+        int j2 = Utilities.j(i2, editable.length(), 0);
+        if (j > 0 && editable.charAt(j - 1) != '\n') {
+            editable.insert(j, "\n");
+            j++;
+            j2++;
+        }
+        int i3 = j2 + 1;
+        if (j2 >= editable.length() || editable.charAt(j2) != '\n') {
+            editable.insert(j2, "\n");
+        }
+        s89 s89Var = new s89();
+        t89 t89Var = new t89(true, z, s89Var);
+        s89Var.a = t89Var;
+        t89Var.c = j;
+        t89Var.d = j2;
+        editable.setSpan(t89Var, Utilities.j(j, editable.length(), 0), Utilities.j(j2, editable.length(), 0), 33);
+        editable.setSpan(s89Var, Utilities.j(j, editable.length(), 0), Utilities.j(j2, editable.length(), 0), 33);
+        editable.insert(Utilities.j(j2, editable.length(), 0), "\ufeff");
+        editable.delete(Utilities.j(j2, editable.length(), 0), Utilities.j(i3, editable.length(), 0));
+        return i3;
     }
 
-    @Override // u89
-    public final boolean v() {
-        return false;
-    }
-
-    @Override // u89
-    public int x(Bitmap bitmap, boolean z) {
-        RLottieNative rLottieNative;
-        byte b = this.K;
-        if (b == 1) {
-            rLottieNative = this.n0;
-        } else if (b == 2) {
-            rLottieNative = this.V0;
-            if (this.Y0) {
-                this.b0 = this.b1 - 1;
-            }
-        } else {
-            rLottieNative = this.n0;
-        }
-        return rLottieNative.c(this.b0, bitmap, z) < 0 ? 2 : 1;
-    }
-
-    @Override // u89
-    public void y(boolean z) {
-        this.l0 = false;
-        this.m0 = true;
-        i();
-        g();
-        if (this.Z0 || this.W0) {
-            this.X0 = true;
-            return;
-        }
-        if (this.Q != null || this.y0) {
-            this.W = true;
-            return;
-        }
-        z(z);
-        cl0 cl0Var = this.C0;
-        if (cl0Var != null) {
-            RandomAccessFile randomAccessFile = cl0Var.s;
-            if (randomAccessFile != null) {
-                try {
-                    randomAccessFile.close();
-                } catch (IOException e) {
-                    e.printStackTrace();
+    /* JADX WARN: Removed duplicated region for block: B:105:0x01bb  */
+    /* JADX WARN: Removed duplicated region for block: B:64:0x0125  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static ArrayList f(jw3 jw3Var, Layout layout, ArrayList arrayList, boolean[] zArr) {
+        CharSequence charSequence;
+        t89[] t89VarArr;
+        boolean z;
+        boolean z2;
+        int lineStart;
+        int i;
+        boolean z3;
+        int i2;
+        jw3 jw3Var2 = jw3Var;
+        if (layout != null) {
+            CharSequence text = layout.getText();
+            if (text != null && (text instanceof Spannable)) {
+                Spannable spannable = (Spannable) text;
+                if (arrayList != null) {
+                    arrayList.clear();
                 }
-                cl0Var.s = null;
+                boolean z4 = false;
+                t89[] t89VarArr2 = (t89[]) spannable.getSpans(0, spannable.length(), t89.class);
+                ArrayList arrayList2 = arrayList;
+                int i3 = 0;
+                while (i3 < t89VarArr2.length) {
+                    t89 t89Var = t89VarArr2[i3];
+                    boolean z5 = t89Var.n;
+                    p89 p89Var = new p89(jw3Var2, layout, spannable, t89Var);
+                    if (t89Var.a) {
+                        int i4 = t89Var.c;
+                        if (i4 == 0 || text.charAt(i4 - 1) == '\n') {
+                            if (t89Var.d != text.length() && text.charAt(t89Var.d) != '\n') {
+                                int i5 = t89Var.d;
+                                while (i5 <= text.length() && i5 != text.length() && text.charAt(i5) != '\n') {
+                                    i5++;
+                                }
+                                spannable.removeSpan(t89VarArr2[i3]);
+                                spannable.removeSpan(t89VarArr2[i3].s);
+                                spannable.setSpan(t89VarArr2[i3], t89Var.c, i5, 33);
+                                spannable.setSpan(t89VarArr2[i3].s, t89Var.c, i5, 33);
+                                p89Var = new p89(jw3Var2, layout, spannable, t89VarArr2[i3]);
+                            }
+                            boolean z6 = spannable instanceof SpannableStringBuilder;
+                            t89 t89Var2 = p89Var.e;
+                            if (z6) {
+                                SpannableStringBuilder spannableStringBuilder = (SpannableStringBuilder) spannable;
+                                int i6 = t89Var2.d - 1;
+                                boolean z7 = (i6 < 0 || spannableStringBuilder.charAt(i6) != '\n') ? z4 : true;
+                                if (p89Var.b()) {
+                                    int i7 = t89Var2.d;
+                                    if (i7 - 2 >= 0) {
+                                        z = true;
+                                        if (layout.getLineRight(layout.getLineForOffset(i7 - 1)) - ul.M(12.0f) > p89Var.d - (t89Var2.K != null ? (ul.M(23.66f) + r12.a) + (ul.M(3.333f) << 1) : ul.M(23.66f) + (ul.M(3.333f) << 1))) {
+                                            z3 = true;
+                                            if (z7 != z3) {
+                                                int i8 = t89Var2.d;
+                                                if (z7) {
+                                                    i2 = i8 - 1;
+                                                    spannableStringBuilder.delete(i8 - 1, i8);
+                                                    charSequence = text;
+                                                    t89VarArr = t89VarArr2;
+                                                } else {
+                                                    i2 = i8 + 2;
+                                                    boolean z8 = (Selection.getSelectionStart(spannableStringBuilder) == t89Var2.d && Selection.getSelectionStart(spannableStringBuilder) == Selection.getSelectionEnd(spannableStringBuilder)) ? z : z4;
+                                                    int i9 = t89Var2.d;
+                                                    if (t89Var2.L == null) {
+                                                        SpannableString spannableString = new SpannableString("\n");
+                                                        t89Var2.L = spannableString;
+                                                        charSequence = text;
+                                                        t89VarArr = t89VarArr2;
+                                                        spannableString.setSpan(new r89(), 0, t89Var2.L.length(), 33);
+                                                    } else {
+                                                        charSequence = text;
+                                                        t89VarArr = t89VarArr2;
+                                                    }
+                                                    spannableStringBuilder.insert(i9, (CharSequence) t89Var2.L);
+                                                    if (z8) {
+                                                        int selectionStart = Selection.getSelectionStart(spannableStringBuilder);
+                                                        int i10 = t89Var2.d;
+                                                        if (selectionStart != i10) {
+                                                            Selection.setSelection(spannableStringBuilder, i10, i10);
+                                                        }
+                                                    }
+                                                }
+                                                t89Var2.d = Math.min(i2, spannable.length());
+                                                spannable.removeSpan(t89VarArr[i3]);
+                                                spannable.removeSpan(t89VarArr[i3].s);
+                                                spannable.setSpan(t89VarArr[i3], t89Var2.c, t89Var2.d, 33);
+                                                spannable.setSpan(t89VarArr[i3].s, t89Var2.c, t89Var2.d, 33);
+                                                if (zArr != null) {
+                                                    zArr[0] = z;
+                                                }
+                                            } else {
+                                                charSequence = text;
+                                                t89VarArr = t89VarArr2;
+                                            }
+                                        }
+                                        z3 = z4;
+                                        if (z7 != z3) {
+                                        }
+                                    }
+                                }
+                                z = true;
+                                z3 = z4;
+                                if (z7 != z3) {
+                                }
+                            } else {
+                                charSequence = text;
+                                t89VarArr = t89VarArr2;
+                                z = true;
+                            }
+                            ml mlVar = t89Var2.w;
+                            if (mlVar != null) {
+                                spannable.removeSpan(mlVar);
+                            }
+                            if (t89Var2.e && (lineStart = layout.getLineStart(Math.min(layout.getLineForOffset(t89Var2.c) + 3, layout.getLineCount()))) < (i = t89Var2.d)) {
+                                ml mlVar2 = t89Var2.w;
+                                if (mlVar2 == null) {
+                                    mlVar2 = new ml(t89Var2);
+                                    t89Var2.w = mlVar2;
+                                }
+                                spannable.setSpan(mlVar2, lineStart, i, 33);
+                            }
+                        } else {
+                            spannable.removeSpan(t89VarArr2[i3]);
+                            spannable.removeSpan(t89VarArr2[i3].s);
+                            ml mlVar3 = t89VarArr2[i3].w;
+                            if (mlVar3 != null) {
+                                spannable.removeSpan(mlVar3);
+                            }
+                            charSequence = text;
+                            t89VarArr = t89VarArr2;
+                            z2 = z4;
+                            i3++;
+                            jw3Var2 = jw3Var;
+                            z4 = z2;
+                            text = charSequence;
+                            t89VarArr2 = t89VarArr;
+                        }
+                    } else {
+                        charSequence = text;
+                        t89VarArr = t89VarArr2;
+                        z = true;
+                    }
+                    if (arrayList2 == null) {
+                        arrayList2 = new ArrayList();
+                    }
+                    if (t89VarArr[i3].n == z5 || zArr == null) {
+                        z2 = false;
+                    } else {
+                        z2 = false;
+                        zArr[0] = z;
+                    }
+                    arrayList2.add(p89Var);
+                    i3++;
+                    jw3Var2 = jw3Var;
+                    z4 = z2;
+                    text = charSequence;
+                    t89VarArr2 = t89VarArr;
+                }
+                return arrayList2;
             }
-            cl0Var.r = true;
-            this.C0 = null;
+            if (arrayList != null) {
+                arrayList.clear();
+            }
+        } else if (arrayList != null) {
+            arrayList.clear();
+            return arrayList;
         }
-        A();
+        return arrayList;
     }
 
-    @Override // u89
-    public final void z(boolean z) {
-        RLottieNative rLottieNative = this.n0;
-        RLottieNative rLottieNative2 = this.V0;
-        this.n0 = null;
-        this.V0 = null;
-        if (rLottieNative == null && rLottieNative2 == null) {
-            return;
+    public static ArrayList g(Layout layout, ArrayList arrayList) {
+        if (layout != null) {
+            CharSequence text = layout.getText();
+            if (text != null && (text instanceof Spanned)) {
+                Spanned spanned = (Spanned) text;
+                if (arrayList != null) {
+                    arrayList.clear();
+                }
+                for (t89 t89Var : (t89[]) spanned.getSpans(0, spanned.length(), t89.class)) {
+                    boolean z = t89Var.n;
+                    p89 p89Var = new p89(null, layout, spanned, t89Var);
+                    if (arrayList == null) {
+                        arrayList = new ArrayList();
+                    }
+                    arrayList.add(p89Var);
+                }
+                return arrayList;
+            }
+            if (arrayList != null) {
+                arrayList.clear();
+            }
+        } else if (arrayList != null) {
+            arrayList.clear();
+            return arrayList;
         }
-        qy8 qy8Var = new qy8(rLottieNative, rLottieNative2, (byte) 21);
-        if (z) {
-            xq3.a(qy8Var);
-        } else {
-            Utilities.e.b(qy8Var);
-        }
+        return arrayList;
+    }
+
+    @Override // android.text.style.LeadingMarginSpan
+    public final int getLeadingMargin(boolean z) {
+        return ul.M(this.b ? 8.0f : 10.0f);
+    }
+
+    @Override // android.text.style.LeadingMarginSpan
+    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
     }
 }

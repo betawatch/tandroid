@@ -1,14 +1,25 @@
 // default package
 
-import android.os.Build;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public abstract class pp5 {
-    public static final dt5 a;
+public abstract class pp5 extends gcd {
+    public pp5() {
+        super("com.google.android.gms.common.api.internal.IStatusCallback", (byte) 1);
+    }
 
-    static {
-        Integer valueOf = Integer.valueOf(rt7.a4);
-        a = Build.VERSION.SDK_INT < 32 ? dt5.p(4, 12, valueOf, 6396, 4) : dt5.s(12, valueOf, 6396, 4, 3145980, 82172, 737532, 9126140, 33904892, 202070268, 744444, 67108860, 743676, 3152124, 88316, 81980, 205215996, 3890172);
+    public abstract void T(Status status);
+
+    @Override // gcd
+    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
+        if (i != 1) {
+            return false;
+        }
+        Status status = (Status) hfd.a(parcel, Status.CREATOR);
+        hfd.d(parcel);
+        T(status);
+        return true;
     }
 }
